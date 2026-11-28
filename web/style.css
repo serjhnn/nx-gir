@@ -1484,12 +1484,13 @@ body.home .bar::before,
   border-top: 1px solid #d4a23c;
   white-space: nowrap;
   text-align: right;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
+  font-family: "nx Dzeragir", "nx Bolorgir",
+    "nx Noto Serif Armenian", Georgia, serif;
+  letter-spacing: 0.06em;
   color: #f3dfae;
   text-shadow: 0 1px 6px rgb(0 0 0 / 0.8);
-  font-weight: 500;
-  font-size: clamp(0.4rem, 2.2cqw, 0.66rem);
+  font-weight: 400;
+  font-size: clamp(0.6rem, 3.4cqw, 1.05rem);
 }
 .wide .top-banner img {
   object-position: 50% 46%;
