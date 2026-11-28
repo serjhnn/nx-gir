@@ -282,10 +282,13 @@ def test_searchable(tmp_path, files):
         f'hreflang="hy" href="{bs.SITE}/hy/blog/welcome/"'
     ) in html
     canon = bs.SITE + "/en/blog/welcome/"
+    row = sm.split(f"<url><loc>{canon}</loc>")[1]
+    row = row.split("</url>")[0]
+    assert row.startswith("<lastmod>2026-11-07</lastmod>")
+    # with its versions in the other languages
     assert (
-        f"<url><loc>{canon}</loc>"
-        "<lastmod>2026-11-07</lastmod></url>"
-    ) in sm
+        f'hreflang="hy" href="{bs.SITE}/hy/blog/welcome/"'
+    ) in row
     assert '<a href="/en/blog/welcome/">' in index
     assert (out / "hy/blog/welcome/index.html").exists()
     # the blog's list
@@ -730,3 +733,139 @@ def test_part_page_head(tmp_path, files):
     title = "Ի սկզբանէ էր Բանն, ած։"
     assert f"<title>{title} · Գրաբար · Նախագիր" in html
     assert "<h1>" + title + "</h1>" in html
+
+
+def git(root, *args, date="2026-01-02T12:00:00"):
+    env = {
+        "GIT_AUTHOR_DATE": date,
+        "GIT_COMMITTER_DATE": date,
+        "GIT_AUTHOR_NAME": "t",
+        "GIT_AUTHOR_EMAIL": "t@t",
+        "GIT_COMMITTER_NAME": "t",
+        "GIT_COMMITTER_EMAIL": "t@t",
+        "PATH": "/usr/bin:/bin:/usr/local/bin",
+    }
+    subprocess.run(
+        ["git", "-C", str(root), *args],
+        check=True,
+        capture_output=True,
+        env=env,
+    )
+
+
+def test_git_dates(tmp_path):
+    # the day of the last commit that changed a file
+    assert bs.git_dates(tmp_path) == {}
+    git(tmp_path, "init", "-q")
+    (tmp_path / "a.txt").write_text("1")
+    (tmp_path / "b.txt").write_text("1")
+    git(tmp_path, "add", ".")
+    git(tmp_path, "commit", "-qm", "one")
+    (tmp_path / "a.txt").write_text("2")
+    git(
+        tmp_path,
+        "commit",
+        "-qam",
+        "two",
+        date="2026-03-04T12:00:00",
+    )
+    got = bs.git_dates(tmp_path)
+    assert got == {
+        "a.txt": "2026-03-04",
+        "b.txt": "2026-01-02",
+    }
+
+
+def test_git_dates_not_in_a_shallow_clone(tmp_path):
+    src = tmp_path / "src"
+    src.mkdir()
+    git(src, "init", "-q")
+    for i in (1, 2):
+        (src / "a.txt").write_text(str(i))
+        git(src, "add", ".")
+        git(src, "commit", "-qm", str(i))
+    clone = tmp_path / "clone"
+    subprocess.run(
+        [
+            "git",
+            "clone",
+            "-q",
+            "--depth",
+            "1",
+            f"file://{src}",
+            str(clone),
+        ],
+        check=True,
+        capture_output=True,
+    )
+    # every file would have the one commit's day
+    assert bs.git_dates(clone) == {}
+
+
+def test_lastmods(tmp_path):
+    links = [
+        ("hy/b/grabar/a/b", "B"),
+        ("hy/library/a", "A"),
+        ("hy/library", "Library"),
+        ("en/blog", "Blog"),
+    ]
+    parts = {
+        "grabar/a/b/01.txt": "2026-02-01",
+        "ashkharhabar/a/b/01.txt": "2026-05-01",
+        "grabar/a/c/01.txt": "2026-09-09",
+        "grabar/x/b/01.txt": "2026-12-12",
+    }
+    dates = {"authors/a.hy.md": "2026-06-01"}
+    got = bs.lastmods(links, parts, dates)
+    assert got == {
+        "hy/b/grabar/a/b": "2026-05-01",
+        "hy/library/a": "2026-09-09",
+    }
+
+
+def test_sitemap_has_hreflang():
+    u = bs.SITE + "/en/blog/x/"
+    bs.ALTS.clear()
+    bs.ALTS[u] = [
+        ("en", u),
+        ("hy", bs.SITE + "/hy/blog/x/"),
+    ]
+    xml = bs.sitemap(
+        [(u, "2026-01-01"), (bs.SITE + "/en/about/", "")]
+    )
+    assert "xmlns:xhtml=" in xml
+    assert (
+        f"<loc>{u}</loc><lastmod>2026-01-01</lastmod>"
+        in xml
+    )
+    assert (
+        '<xhtml:link rel="alternate" hreflang="hy"'
+        f' href="{bs.SITE}/hy/blog/x/"/>'
+    ) in xml
+    # a page with no other language: no links
+    row = xml.split("<url>")[2]
+    assert "xhtml:link" not in row
+    bs.ALTS.clear()
+
+
+def test_part_ld_translations():
+    have = {
+        "grabar/a/b/01.txt",
+        "ashkharhabar/a/b/01.txt",
+        "grabar/a/b/02.txt",
+    }
+    orig = bs.part_ld("grabar/a/b/01.txt", None, None, have)
+    assert orig["workTranslation"]["url"] == (
+        bs.route_url("hy/read/ashkharhabar/a/b/01.txt")
+    )
+    tr = bs.part_ld(
+        "ashkharhabar/a/b/01.txt", None, None, have
+    )
+    assert tr["translationOfWork"]["url"] == (
+        bs.route_url("hy/read/grabar/a/b/01.txt")
+    )
+    # no translation of this part
+    alone = bs.part_ld(
+        "grabar/a/b/02.txt", None, None, have
+    )
+    assert "workTranslation" not in alone

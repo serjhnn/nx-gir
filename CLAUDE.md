@@ -543,7 +543,17 @@
   `all_names()`), book (`hy/b/<folder>/`) and blog
   post (`<lang>/blog/<slug>/`), `sitemap.xml`
   and `robots.txt`; tested in
-  `tests/test_site.py`. `bucket()` and `BUCKETS` must
+  `tests/test_site.py`. The sitemap names each
+  page's other languages (hreflang, `ALTS`) and
+  dates books, volumes and authors by the last git
+  commit of their files (`git_dates()`; so the
+  Pages workflow checks out the whole history, and
+  a shallow clone gets no dates). Each page has
+  JSON-LD, og: and twitter: lines (`route_page()`,
+  `social_head()`); a part of a book names its
+  author and its translation or original, and a
+  blog post its author (`AUTHOR`, by line
+  `postMeta()` in `app.js`). `bucket()` and `BUCKETS` must
   match `app.js` (a test checks it). It also writes
   `nxgir-site.zip` only with `--zip` (not built now,
   kept for later: `offline_zip()`, the site without
@@ -598,7 +608,7 @@
   Captions stay in the top band (Instagram's buttons
   cover the bottom and right)
 - `scripts/render-og.py`: makes
-  `web/og-image.png`, the link preview image
+  `web/og-image.jpg`, the link preview image
   (`og:image` in `web/index.html`, for LinkedIn
   and others), from the user's poster
   `docs/og-poster.png` (art: kept as given),

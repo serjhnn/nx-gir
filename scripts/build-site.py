@@ -97,6 +97,7 @@ import importlib.util
 import json
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import time
@@ -187,7 +188,7 @@ NOT_OFFLINE = tuple(f"{x}/" for x in LANGS) + (
 )
 # not saved by "Save for offline" either (sw.js)
 NOT_SAVED = NOT_OFFLINE + (
-    "og-image.png",
+    "og-image.jpg",
     "download.json",
     ZIP,
     MARK,
@@ -622,6 +623,17 @@ HOME = {
 }
 
 
+def lang_alt(suffix):
+    """The links in the head (hreflang) of a page that
+    is in each language, <lang>/<suffix>."""
+    return "".join(
+        '<link rel="alternate" hreflang='
+        f'"{lang}" href='
+        f'"{htm.escape(route_url(f"{lang}/{suffix}"))}">\n'
+        for lang in LANGS
+    )
+
+
 def home_alt():
     """The top page in each language, for the head
     of each (hreflang); the root, which opens the
@@ -657,6 +669,11 @@ def home_pages(out):
     return links
 
 
+# the versions of a page in other languages, as the
+# head of each page names them: {address: [(hreflang,
+# address)]}; filled by route_page(), written to the
+# sitemap by searchable()
+ALTS = {}
 # og:locale of each language of the pages
 OG_LOCALE = {"hy": "hy_AM", "en": "en_US", "ru": "ru_RU"}
 # the site as a thing, for structured data: the
@@ -889,6 +906,13 @@ def route_page(out, path, text, alt="", lang="hy", **kw):
         )
     if kw.get("image"):
         html = picture(html, *kw["image"])
+    # its other languages, for the sitemap
+    for code, href in re.findall(
+        r'hreflang="([^"]+)" href="([^"]+)"', alt
+    ):
+        ALTS.setdefault(route_url(path), []).append(
+            (code, htm.unescape(href))
+        )
     keys = ("kind", "ld", "date", "trail", "home")
     head = social_head(
         lang,
@@ -1341,6 +1365,7 @@ def list_page(out, path, title, desc, items, lang="hy"):
         title=title,
         desc=desc,
         text=f"<p>{esc(desc)}</p>\n<ul>\n{li}</ul>",
+        alt=lang_alt(path.partition("/")[2]),
     )
     return path, title
 
@@ -1527,6 +1552,7 @@ def hub_pages(out, app, dirs):
             title=title,
             desc=desc,
             text=f'<ul lang="en">\n{li}</ul>',
+            alt=lang_alt("timeline"),
         )
         links.append((f"{lang}/timeline", title))
     for lang in LANGS:
@@ -1538,21 +1564,35 @@ def hub_pages(out, app, dirs):
             title=title,
             desc=desc,
             text=f"<p>{esc(desc)}</p>",
+            alt=lang_alt("about"),
         )
         links.append((f"{lang}/about", title))
     return links
 
 
-def part_ld(name, credit, author=None):
+def part_ld(name, credit, author=None, names=()):
     """What a part of a book is, for structured data:
     its language (Grabar is xcl; a translation of ours
-    is Modern Armenian), its author (a Person, or None)
-    and, for a translation, the license of its credit
+    is Modern Armenian), its author (a Person, or None),
+    the part it is a translation of or the translation
+    of it, if names (all the files) has it, and, for a
+    translation, the license of its credit
     (licensed())."""
-    top = name.partition("/")[0]
+    top, _, rest = name.partition("/")
     ld = {"inLanguage": LANG_OF.get(top, "hy")}
     if author:
         ld["author"] = author
+    other = {
+        "ashkharhabar": ("grabar", "translationOfWork"),
+        "grabar": ("ashkharhabar", "workTranslation"),
+    }.get(top)
+    if other and f"{other[0]}/{rest}" in names:
+        ld[other[1]] = {
+            "@type": "CreativeWork",
+            "url": route_url(
+                page_path(f"{other[0]}/{rest}")
+            ),
+        }
     if credit:
         ld["license"] = credit["url"]
     return ld
@@ -1639,6 +1679,124 @@ def part_head(name, lines, author=None):
     return title, f"{head}. {cut}".strip()
 
 
+def git_dates(root=ROOT):
+    """{file: "YYYY-MM-DD"}: the day of the last commit
+    that changed each file of the repository at root,
+    from one pass over its history. {} with no git, or
+    in a shallow clone, where every file would get the
+    day of the one commit it has."""
+    git = [
+        "git",
+        "-C",
+        str(root),
+        "-c",
+        "core.quotepath=off",
+    ]
+    try:
+        shallow = subprocess.run(
+            git + ["rev-parse", "--is-shallow-repository"],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout.strip()
+        if shallow != "false":
+            return {}
+        log = subprocess.run(
+            git
+            + ["log", "--format=\x01%cs", "--name-only"],
+            capture_output=True,
+            text=True,
+            check=True,
+        ).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return {}
+    dates, day = {}, ""
+    for line in log.splitlines():
+        if line.startswith("\x01"):
+            day = line[1:]
+        elif line:
+            dates.setdefault(line, day)
+    return dates
+
+
+def part_dates(files, dates):
+    """{name: day} of the files of the shelf that git
+    knows (git_dates())."""
+    out = {}
+    for name, _, src in files:
+        try:
+            rel = Path(src).resolve().relative_to(ROOT)
+        except ValueError:
+            continue
+        if str(rel) in dates:
+            out[name] = dates[str(rel)]
+    return out
+
+
+def lastmods(links, parts, dates):
+    """{path: day} for the pages made of several files:
+    a book's page (hy/b/<folder>/) is as new as its
+    newest part, in the original or the translation;
+    an author's (hy/library/<id>/), as its books or
+    its card (authors/<id>.<lang>.md). parts is
+    part_dates()."""
+    out = {}
+    for path, _ in links:
+        if path.startswith("hy/b/"):
+            key = path[5:].partition("/")[2] + "/"
+            days = [
+                d
+                for n, d in parts.items()
+                if n.partition("/")[2].startswith(key)
+            ]
+        elif path.startswith("hy/library/") and (
+            path != "hy/library"
+        ):
+            aid = path.rpartition("/")[2]
+            days = [
+                d
+                for n, d in parts.items()
+                if n.split("/")[1:2] == [aid]
+            ] + [
+                d
+                for f, d in dates.items()
+                if f.startswith(f"authors/{aid}.")
+            ]
+        else:
+            continue
+        if days:
+            out[path] = max(days)
+    return out
+
+
+def sitemap(urls):
+    """sitemap.xml for urls, [(address, day)]: each with
+    its versions in other languages (ALTS, hreflang)."""
+    esc = htm.escape
+    rows = []
+    for u, d in urls:
+        alt = ALTS.get(u, [])
+        rows.append(
+            f"<url><loc>{esc(u)}</loc>"
+            + (f"<lastmod>{d}</lastmod>" if d else "")
+            + "".join(
+                '<xhtml:link rel="alternate" hreflang='
+                f'"{code}" href="{esc(href)}"/>'
+                for code, href in alt
+                if len(alt) > 1
+            )
+            + "</url>\n"
+        )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/'
+        'schemas/sitemap/0.9" '
+        'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+        + "".join(rows)
+        + "</urlset>\n"
+    )
+
+
 def searchable(out, app, files, dirs=()):
     """What search engines need to find the pages:
     the paths of app.js are all the one top page to
@@ -1656,6 +1814,8 @@ def searchable(out, app, files, dirs=()):
     reads the address."""
     esc = htm.escape
     links = []
+    ALTS.clear()
+    have = {name for name, _, _ in files}
     names = web.authors(app)["names"]
     hy_names = {
         a["folder"].rpartition("/")[2]: a["name"]
@@ -1690,7 +1850,9 @@ def searchable(out, app, files, dirs=()):
             alt=lic,
             og_type="article",
             kind="CreativeWork",
-            ld=part_ld(name, web.credit(app, name), who),
+            ld=part_ld(
+                name, web.credit(app, name), who, have
+            ),
         )
         links.append((path, title))
     links += home_pages(out)
@@ -1701,23 +1863,21 @@ def searchable(out, app, files, dirs=()):
     more, dated = map_pages(out, app)
     links += more
     posts += dated
+    ALTS[SITE + "/"] = [
+        (lang, route_url(lang)) for lang in LANGS
+    ] + [("x-default", SITE + "/")]
+    dates = git_dates()
+    mods = part_dates(files, dates)
+    mods = {
+        page_path(n): d for n, d in mods.items()
+    } | lastmods(links, mods, dates)
     urls = [(SITE + "/", "")]
-    urls += [(route_url(p), "") for p, _ in links]
+    urls += [
+        (route_url(p), mods.get(p, "")) for p, _ in links
+    ]
     urls += [(route_url(p), d) for p, _, d in posts]
     links += [(p, t) for p, t, _ in posts]
-    (out / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/'
-        'schemas/sitemap/0.9">\n'
-        + "".join(
-            f"<url><loc>{esc(u)}</loc>"
-            + (f"<lastmod>{d}</lastmod>" if d else "")
-            + "</url>\n"
-            for u, d in urls
-        )
-        + "</urlset>\n",
-        "utf-8",
-    )
+    (out / "sitemap.xml").write_text(sitemap(urls), "utf-8")
     (out / "robots.txt").write_text(
         f"User-agent: *\nAllow: /\n\n"
         f"Sitemap: {SITE}/sitemap.xml\n",
