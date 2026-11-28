@@ -1224,8 +1224,7 @@ def map_pages(out, app):
                 path,
                 lang=lang,
                 title=p["names"][lang],
-                desc=describe([""] + leads)
-                or p["names"][lang],
+                desc=place_desc(p["names"][lang], leads),
                 text="\n".join(body),
                 alt=sibs,
                 ld={"mainEntity": place_node(p, lang)},
@@ -1246,6 +1245,13 @@ def place_node(place, lang):
             "longitude": place["lon"],
         },
     }
+
+
+def place_desc(name, leads):
+    """The description of a place's page: its name and
+    the start of the stories that name it."""
+    cut = describe([""] + leads)
+    return f"{name}: {cut}" if cut else name
 
 
 def kinds_of(place, lang):
@@ -1297,6 +1303,30 @@ def part_href(part):
     return "/" + page_path(part["name"]) + "/"
 
 
+def volume_title(title, authors, top):
+    """The head title of a book's page: the title, the
+    authors the title does not name, and Grabar or
+    translation, so that two books of one name (a
+    Պատմութիւն each) and a book and its translation
+    do not share a title."""
+    label = PART_KIND.get(top, ("", ""))[0]
+    who = ", ".join(
+        a["name"] for a in authors if a["name"] not in title
+    )
+    return " · ".join(x for x in (title, who, label) if x)
+
+
+def volume_desc(title, by, top):
+    """The description of a book's page: what it is,
+    its title, its authors in each language."""
+    kind = PART_KIND.get(top, ("", ""))[1]
+    return " ".join(
+        x
+        for x in (f"{kind}.", f"{title}: {by}")
+        if x != "."
+    ).strip()
+
+
 def volume_pages(out, app, dirs, names):
     """hy/b/<folder>/ for the folder of each book of
     grabar/ and ashkharhabar/ (a book's page in the
@@ -1332,7 +1362,10 @@ def volume_pages(out, app, dirs, names):
             out,
             path,
             title=title,
-            desc=f"{title}: " + by,
+            head_title=volume_title(
+                title, v["authors"], top
+            ),
+            desc=volume_desc(title, by, top),
             text="\n".join(body),
             og_type="book",
             kind="Book",
@@ -1398,6 +1431,17 @@ def cards_page(out, app):
     return "hy/reference", title
 
 
+def author_desc(title, text, books):
+    """The description of an author's page: their name
+    in each language and the start of the card about
+    them (text, its paragraphs), or, with no card, their
+    books."""
+    cut = describe([""] + text)
+    if not cut:
+        cut = "Գրաբար · Grabar: " + ", ".join(books[:4])
+    return f"{title}: {cut}".strip()
+
+
 def author_page(out, app, author, books, ids, names):
     """hy/library/<id>/: an author with the card about
     them (authors/), in each language it has, and
@@ -1428,9 +1472,10 @@ def author_page(out, app, author, books, ids, names):
         out,
         path,
         title=title,
-        desc=f"{title}: "
-        + describe(
-            [""] + (card[0]["text"] if aid in ids else [])
+        desc=author_desc(
+            title,
+            card[0]["text"] if aid in ids else [],
+            [b["title"] for b in author["books"]],
         ),
         text="\n".join(body),
         og_type="profile",

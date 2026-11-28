@@ -869,3 +869,38 @@ def test_part_ld_translations():
         "grabar/a/b/02.txt", None, None, have
     )
     assert "workTranslation" not in alone
+
+
+def test_volume_title_and_desc():
+    who = [{"id": "a", "name": "Ա Բ"}]
+    # two books of one name, and a book and its
+    # translation, have titles of their own
+    assert bs.volume_title("Պատմութիւն", who, "grabar") == (
+        "Պատմութիւն · Ա Բ · Գրաբար"
+    )
+    assert bs.volume_title(
+        "Պատմութիւն", who, "ashkharhabar"
+    ) == ("Պատմութիւն · Ա Բ · Աշխարհաբար")
+    # an author the title names is not said twice
+    assert bs.volume_title(
+        "Ա Բ, Տարեգիրք", who, "grabar"
+    ) == ("Ա Բ, Տարեգիրք · Գրաբար")
+    desc = bs.volume_desc(
+        "Պատմութիւն", "Ա Բ · A B", "grabar"
+    )
+    assert desc == "Գրաբար · Grabar. Պատմութիւն: Ա Բ · A B"
+
+
+def test_author_desc():
+    got = bs.author_desc("Ա", ["Բանն էր։"], ["Գիրք"])
+    assert got == "Ա: Բանն էր։"
+    # no card: the books
+    got = bs.author_desc("Ա", [], list("12345"))
+    assert got == "Ա: Գրաբար · Grabar: 1, 2, 3, 4"
+
+
+def test_place_desc():
+    assert bs.place_desc("Բջնի", ["Բանն էր։"]) == (
+        "Բջնի: Բանն էր։"
+    )
+    assert bs.place_desc("Բջնի", []) == "Բջնի"
