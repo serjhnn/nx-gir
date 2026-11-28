@@ -352,7 +352,7 @@ const UI = {
     "co.w.pc.how": "ChatGPT-ն դիտարկչով՝ նույն GitHub"
       + " հավելումով, կամ git-ով. պատճենեք շտեմարանը,"
       + " ավելացրեք ձեր ֆայլը և բացեք pull request։",
-    "co.w.pc.go": "Ձեռնարկ՝ CONTRIBUTING.md",
+    "co.w.pc.go": "Տեսանյութ և քայլերը",
     "co.gh": "Նախագիծը GitHub-ում",
     "co.lic1": "Թարգմանությունները տարածվում են ",
     "co.lic2": " լիցենզիայով. թարգմանություն ուղարկելով՝"
@@ -885,7 +885,7 @@ const UI = {
     "co.w.pc.how": "ChatGPT in the browser with the same"
       + " GitHub plugin, or git: copy the repository, add"
       + " your file and open a pull request.",
-    "co.w.pc.go": "Guide: CONTRIBUTING.md",
+    "co.w.pc.go": "Video and steps",
     "co.gh": "The project on GitHub",
     "co.lic1": "Translations are under ",
     "co.lic2": "; by sending one you agree to publish it"
@@ -1420,7 +1420,7 @@ const UI = {
     "co.w.pc.how": "ChatGPT в браузере с тем же плагином"
       + " GitHub или git: сделайте копию репозитория,"
       + " добавьте файл и откройте pull request.",
-    "co.w.pc.go": "Руководство: CONTRIBUTING.md",
+    "co.w.pc.go": "Видео и шаги",
     "co.gh": "Проект на GitHub",
     "co.lic1": "Переводы распространяются по лицензии ",
     "co.lic2": "; отправляя перевод, вы соглашаетесь"

@@ -38,6 +38,14 @@ The steps, with screenshots, are in the blog post
 (`blog/2026-11-28-chatgpt-pull-request.en.md`,
 `/blog/chatgpt-pull-request` on the site).
 
+## Sending a translation from a computer
+
+The same, in the browser. The video and steps are
+in the blog post "Send a translation from a
+computer with ChatGPT"
+(`blog/2026-11-28-pc-pull-request.en.md`,
+`/blog/pc-pull-request` on the site).
+
 ## License of contributions
 
 - **Translations** (`books/ashkharhabar/`, except

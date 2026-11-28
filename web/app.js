@@ -4075,7 +4075,6 @@ async function featuresPage(want) {
 // need two kinds of work: first drafts made with
 // AI for the parts not yet translated, and people
 // who read the drafts beside the Grabar
-const HOWTO = REPO + "/blob/main/CONTRIBUTING.md";
 
 // in each language
 const WAYS = {
@@ -4152,7 +4151,7 @@ const WAYS = {
 // how it goes, and the guide for it
 const WAY_ROWS = [
   ["mobile", "#/blog/chatgpt-pull-request"],
-  ["pc", HOWTO],
+  ["pc", "#/blog/pc-pull-request"],
 ];
 
 function waysTable() {
