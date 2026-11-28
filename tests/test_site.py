@@ -651,11 +651,9 @@ def test_post_ld():
         ld = bs.post_ld(lang)
         who = ld["author"]
         assert who["name"] == bs.AUTHOR[lang]
-        # the same initials in every language: no
-        # other names to give
-        assert who["name"] == "S.O."
-        assert "alternateName" not in who
-        # a pen name: no link to a person's profiles
-        assert "sameAs" not in who
-        assert "url" not in who
+        # the other names and the initials
+        assert len(who["alternateName"]) == 3
+        assert who["alternateName"][-1] == "S.O."
+        assert who["url"] == bs.route_url(f"{lang}/about")
+        assert who["sameAs"] == bs.AUTHOR_LINKS
         assert ld["publisher"]["name"] == "nxGir"

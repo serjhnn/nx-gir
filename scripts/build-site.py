@@ -678,30 +678,38 @@ def site_node(lang=""):
     return node
 
 
-# the name posts go under: initials, in Latin letters
-# in every language, not the full name
-# (the About page names the people behind the site)
-AUTHOR = {"hy": "S.O.", "en": "S.O.", "ru": "S.O."}
-# profiles of the author to link from a post's
-# structured data; none, so that the name stands alone
-AUTHOR_LINKS = []
+# the author of the posts, as the About page names
+# them (structured data only: no byline on the page)
+AUTHOR = {
+    "hy": "Սերգեյ Օհանյան",
+    "en": "Sergey Ohanyan",
+    "ru": "Сергей Оганян",
+}
+# the initials they sign with, also given as a name
+INITIALS = "S.O."
+# the profiles the About page links
+AUTHOR_LINKS = [
+    "https://github.com/serjhnn",
+    "https://www.instagram.com/srg77.h",
+]
 
 
 def post_ld(lang):
     """Who a post is by, for its structured data: the
     author (their name in lang, the others as
-    alternateName, and the profiles of AUTHOR_LINKS, if
-    any) and the project as publisher."""
+    alternateName, with the initials, the About page
+    and the profiles) and the project as publisher."""
     who = {
         "@type": "Person",
         "@id": SITE + "/#author",
         "name": AUTHOR[lang],
+        "alternateName": [
+            v for k, v in AUTHOR.items() if k != lang
+        ]
+        + [INITIALS],
+        "url": route_url(f"{lang}/about"),
+        "sameAs": AUTHOR_LINKS,
     }
-    alt = sorted(set(AUTHOR.values()) - {AUTHOR[lang]})
-    if alt:
-        who["alternateName"] = alt
-    if AUTHOR_LINKS:
-        who["sameAs"] = AUTHOR_LINKS
     return {
         "author": who,
         "publisher": {
