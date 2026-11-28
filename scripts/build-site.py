@@ -678,6 +678,43 @@ def site_node(lang=""):
     return node
 
 
+# the author of the site, as the About page names them,
+# with the profiles it links
+AUTHOR = {
+    "hy": "Սերգեյ Օհանյան",
+    "en": "Sergey Ohanyan",
+    "ru": "Сергей Оганян",
+}
+AUTHOR_LINKS = [
+    "https://github.com/serjhnn",
+    "https://www.instagram.com/srg77.h",
+]
+
+
+def post_ld(lang):
+    """Who a post is by, for its structured data: the
+    author (their name in lang, the others as
+    alternateName, linked to the About page and the
+    profiles) and the project as publisher."""
+    return {
+        "author": {
+            "@type": "Person",
+            "@id": SITE + "/#author",
+            "name": AUTHOR[lang],
+            "alternateName": [
+                v for k, v in AUTHOR.items() if k != lang
+            ],
+            "url": route_url(f"{lang}/about"),
+            "sameAs": AUTHOR_LINKS,
+        },
+        "publisher": {
+            "@type": "Organization",
+            "name": "nxGir",
+            "url": SITE + "/",
+        },
+    }
+
+
 def person_node(names, aid, hy=""):
     """An author as a schema.org Person: the name in
     Armenian, the other languages' names as
@@ -984,6 +1021,7 @@ def post_pages(out, app, comics=False):
                 og_type="article",
                 kind="Article" if comics else "BlogPosting",
                 date=p["date"],
+                ld=post_ld(v["lang"]),
                 trail=[
                     (
                         LISTS[kind][v["lang"]][0],

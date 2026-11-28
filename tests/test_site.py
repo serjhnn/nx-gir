@@ -644,3 +644,15 @@ def test_post_image():
     )
     assert bs.post_image([("img", "a.svg", "x")]) is None
     assert bs.post_image([("p", "text")]) is None
+
+
+def test_post_ld():
+    for lang in bs.LANGS:
+        ld = bs.post_ld(lang)
+        who = ld["author"]
+        assert who["name"] == bs.AUTHOR[lang]
+        assert len(who["alternateName"]) == 2
+        assert bs.AUTHOR[lang] not in who["alternateName"]
+        assert who["url"] == bs.route_url(f"{lang}/about")
+        assert who["sameAs"] == bs.AUTHOR_LINKS
+        assert ld["publisher"]["name"] == "nxGir"
