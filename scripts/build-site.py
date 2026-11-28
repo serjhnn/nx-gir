@@ -651,9 +651,149 @@ def home_pages(out):
             desc=desc,
             text=f"<p>{htm.escape(desc)}</p>",
             alt=home_alt(),
+            home=True,
         )
         links.append((lang, title))
     return links
+
+
+# og:locale of each language of the pages
+OG_LOCALE = {"hy": "hy_AM", "en": "en_US", "ru": "ru_RU"}
+# the site as a thing, for structured data: the
+# pages point at it by its id
+SITE_ID = SITE + "/#website"
+
+
+def site_node(lang=""):
+    """The site, as a schema.org WebSite."""
+    node = {
+        "@type": "WebSite",
+        "@id": SITE_ID,
+        "url": SITE + "/",
+        "name": "Նախագիր · nxGir",
+        "alternateName": ["nxGir", "Նախագիր", "nxgir.am"],
+    }
+    if lang:
+        node["inLanguage"] = lang
+    return node
+
+
+def person_node(names, aid, hy=""):
+    """An author as a schema.org Person: the name in
+    Armenian, the other languages' names as
+    alternateName (all_names())."""
+    got = names.get(aid, {})
+    main = hy or got.get("hy", "")
+    node = {"@type": "Person", "name": main}
+    alt = [
+        got[x]
+        for x in ("en", "ru")
+        if got.get(x) and got[x] != main
+    ]
+    if alt:
+        node["alternateName"] = alt
+    return node
+
+
+def crumb_node(trail, lang):
+    """A schema.org BreadcrumbList: trail is
+    [(name, path)], the page itself last; the top
+    page of lang comes first."""
+    items = [("nxGir", lang)] + list(trail)
+    return {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": i,
+                "name": name,
+                "item": route_url(path),
+            }
+            for i, (name, path) in enumerate(items, 1)
+        ],
+    }
+
+
+def ld_script(graph):
+    """The <script> of structured data (JSON-LD) for a
+    graph of nodes. "<" is escaped, so that no text
+    can close the tag."""
+    text = json.dumps(
+        {"@context": "https://schema.org", "@graph": graph},
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).replace("<", "\\u003c")
+    return (
+        '<script type="application/ld+json">'
+        f"{text}</script>\n"
+    )
+
+
+def social_head(lang, canon, title, desc, **kw):
+    """The lines for the head of a page that tell
+    sites and search engines what it is: og:locale and
+    its alternates, and the structured data (the page,
+    in kw: kind, ld, date, trail, home)."""
+    node = {
+        "@type": kw.get("kind", "WebPage"),
+        "@id": canon + "#page",
+        "url": canon,
+        "name": title,
+        "description": desc,
+        "inLanguage": lang,
+        "isPartOf": {"@id": SITE_ID},
+    }
+    if kw.get("date"):
+        node["datePublished"] = kw["date"]
+    node.update(kw.get("ld") or {})
+    graph = [node]
+    if kw.get("trail"):
+        trail = list(kw["trail"]) + [(title, kw["path"])]
+        graph.append(crumb_node(trail, lang))
+    if kw.get("home"):
+        graph.append(site_node(lang))
+    meta = (
+        '<meta property="og:locale"'
+        f' content="{OG_LOCALE[lang]}">\n'
+    )
+    meta += "".join(
+        '<meta property="og:locale:alternate"'
+        f' content="{v}">\n'
+        for k, v in OG_LOCALE.items()
+        if k != lang
+    )
+    return meta + ld_script(graph)
+
+
+def picture(html, src, alt):
+    """html with the preview picture of the page (the
+    file src of the site, alt its description) in place
+    of the site's: its size is not known, so the
+    og:image:width and height lines go."""
+    esc = htm.escape
+    link = esc(url(src))
+    html = sub(
+        r'<meta property="og:image"\s+content="[^"]*">',
+        f'<meta property="og:image" content="{link}">',
+        html,
+    )
+    html = sub(
+        r'<meta name="twitter:image"\s+content="[^"]*">',
+        f'<meta name="twitter:image" content="{link}">',
+        html,
+    )
+    html = sub(
+        r'<meta property="og:image:alt"\s+content="[^"]*">',
+        f'<meta property="og:image:alt"'
+        f' content="{esc(alt)}">',
+        html,
+    )
+    return re.sub(
+        r'<meta property="og:image:(width|height)"'
+        r'\s+content="[^"]*">\n',
+        "",
+        html,
+    )
 
 
 def route_page(out, path, text, alt="", lang="hy", **kw):
@@ -685,7 +825,7 @@ def route_page(out, path, text, alt="", lang="hy", **kw):
         ("title", title),
         ("description", desc),
         ("url", canon),
-        ("type", "article"),
+        ("type", kw.get("og_type", "website")),
     ):
         html = sub(
             rf'<meta property="og:{prop}"\s+'
@@ -693,10 +833,32 @@ def route_page(out, path, text, alt="", lang="hy", **kw):
             f'<meta property="og:{prop}" content="{val}">',
             html,
         )
+    for prop, val in (
+        ("title", title),
+        ("description", desc),
+    ):
+        html = sub(
+            rf'<meta name="twitter:{prop}"\s+'
+            r'content="[^"]*">',
+            f'<meta name="twitter:{prop}" content="{val}">',
+            html,
+        )
+    if kw.get("image"):
+        html = picture(html, *kw["image"])
+    keys = ("kind", "ld", "date", "trail", "home")
+    head = social_head(
+        lang,
+        route_url(path),
+        kw["title"],
+        kw["desc"],
+        path=path,
+        **{k: kw[k] for k in keys if k in kw},
+    )
     html = html.replace(
         "</head>",
         f'<link rel="canonical" href="{canon}">\n'
         + alt
+        + head
         + "</head>",
         1,
     )
@@ -760,6 +922,22 @@ def blog_block(block, lang="hy"):
     return f"<{tag}>{named(htm.escape(text))}</{tag}>"
 
 
+def post_image(blocks):
+    """The first picture of a post as (file of the
+    site, description), for its link preview, or
+    None: an img block, or the still of a video."""
+    for b in blocks:
+        if b[0] == "img":
+            src, alt = b[1], b[2]
+        elif b[0] == "video":
+            src, alt = b[3], b[2]
+        else:
+            continue
+        if src.lower().endswith((".jpg", ".png", ".webp")):
+            return f"img/{src}", alt
+    return None
+
+
 def post_pages(out, app, comics=False):
     """Each version of each blog post as a page,
     <lang>/blog/<slug>/, which names the others
@@ -803,6 +981,16 @@ def post_pages(out, app, comics=False):
                 desc=describe([""] + paras),
                 text=text,
                 alt=alt if len(vs) > 1 else "",
+                og_type="article",
+                kind="Article" if comics else "BlogPosting",
+                date=p["date"],
+                trail=[
+                    (
+                        LISTS[kind][v["lang"]][0],
+                        f"{v['lang']}/{kind}",
+                    )
+                ],
+                image=post_image(v["blocks"]),
             )
             links.append((path, v["title"], p["date"]))
     return links
@@ -959,9 +1147,24 @@ def map_pages(out, app):
                 or p["names"][lang],
                 text="\n".join(body),
                 alt=sibs,
+                ld={"mainEntity": place_node(p, lang)},
+                trail=[(MAP_PAGE[lang][0], f"{lang}/map")],
             )
             dated.append((path, p["names"][lang], newest))
     return links, dated
+
+
+def place_node(place, lang):
+    """A place of the map as a schema.org Place."""
+    return {
+        "@type": "Place",
+        "name": place["names"][lang],
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": place["lat"],
+            "longitude": place["lon"],
+        },
+    }
 
 
 def kinds_of(place, lang):
@@ -1000,6 +1203,12 @@ def all_names(names, aid, hy=""):
         if n and n not in seen:
             seen.append(n)
     return " · ".join(seen)
+
+
+# the language of the text in each folder of books:
+# Grabar is Classical Armenian (xcl), a translation
+# Modern Armenian
+LANG_OF = {"grabar": "xcl", "ashkharhabar": "hy"}
 
 
 def part_href(part):
@@ -1044,6 +1253,16 @@ def volume_pages(out, app, dirs, names):
             title=title,
             desc=f"{title}: " + by,
             text="\n".join(body),
+            og_type="book",
+            kind="Book",
+            ld={
+                "inLanguage": LANG_OF.get(top, "hy"),
+                "author": [
+                    person_node(names, a["id"], a["name"])
+                    for a in v["authors"]
+                ],
+            },
+            trail=[("Library", "hy/library")],
         )
         links.append((path, title))
         folders_.add(f)
@@ -1132,6 +1351,14 @@ def author_page(out, app, author, books, ids, names):
             [""] + (card[0]["text"] if aid in ids else [])
         ),
         text="\n".join(body),
+        og_type="profile",
+        kind="ProfilePage",
+        ld={
+            "mainEntity": person_node(
+                names, aid, author["name"]
+            )
+        },
+        trail=[("Library", "hy/library")],
     )
     return path, title
 
@@ -1259,6 +1486,18 @@ def hub_pages(out, app, dirs):
     return links
 
 
+def part_ld(name, credit):
+    """What a part of a book is, for structured data:
+    its language (Grabar is xcl; a translation of ours
+    is Modern Armenian) and, for a translation, the
+    license of its credit (licensed())."""
+    top = name.partition("/")[0]
+    ld = {"inLanguage": LANG_OF.get(top, "hy")}
+    if credit:
+        ld["license"] = credit["url"]
+    return ld
+
+
 def searchable(out, app, files, dirs=()):
     """What search engines need to find the pages:
     the paths of app.js are all the one top page to
@@ -1295,6 +1534,9 @@ def searchable(out, app, files, dirs=()):
             desc=describe(lines),
             text=text,
             alt=lic,
+            og_type="article",
+            kind="CreativeWork",
+            ld=part_ld(name, web.credit(app, name)),
         )
         links.append((path, title))
     links += home_pages(out)
@@ -1348,6 +1590,7 @@ def searchable(out, app, files, dirs=()):
     canon = (
         f'<link rel="canonical" href="{SITE}/">\n'
         + home_alt()
+        + ld_script([site_node()])
     )
     html = html.replace("</head>", canon + "</head>")
     index.write_text(html, "utf-8")

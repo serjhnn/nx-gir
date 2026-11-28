@@ -555,3 +555,92 @@ def test_all_names():
     assert bs.all_names(names, "a") == "Ա · A · Б"
     assert bs.all_names(names, "a", "Ա") == "Ա · A · Б"
     assert bs.all_names(names, "x", "Ք") == "Ք"
+
+
+def ld_of(html):
+    """The structured data of a page, as parsed."""
+    m = re.search(
+        r'<script type="application/ld\+json">'
+        r"(.*?)</script>",
+        html,
+        re.S,
+    )
+    return json.loads(m.group(1))["@graph"]
+
+
+def test_social_tags(tmp_path, files):
+    # every page tells sites what it is: og: and
+    # twitter: lines, its locale, structured data
+    out = tmp_path / "site"
+    bs.build(out, files)
+    page = out / "hy/read/grabar/john.txt/index.html"
+    html = page.read_text("utf-8")
+    assert 'name="twitter:card"' in html
+    assert 'property="og:site_name"' in html
+    assert 'property="og:locale" content="hy_AM"' in html
+    assert 'content="en_US"' in html
+    assert 'property="og:type" content="article"' in html
+    title = "Ի սկզբանէ էր Բանն, ած։"
+    assert f'name="twitter:title" content="{title}"' in html
+    node = ld_of(html)[0]
+    assert node["@type"] == "CreativeWork"
+    assert node["name"] == title
+    assert node["inLanguage"] == "xcl"
+    assert node["isPartOf"] == {"@id": bs.SITE_ID}
+    # the top page of a language is the site
+    for lang in bs.LANGS:
+        home = out / lang / "index.html"
+        graph = ld_of(home.read_text("utf-8"))
+        kinds = [n["@type"] for n in graph]
+        assert kinds == ["WebPage", "WebSite"]
+        assert graph[1]["inLanguage"] == lang
+    root = ld_of((out / "index.html").read_text("utf-8"))
+    assert root[0]["@id"] == bs.SITE_ID
+    assert "ld+json" not in (
+        (out / "404.html").read_text("utf-8")
+    )
+
+
+def test_ld_script_escapes():
+    text = bs.ld_script([{"name": "</script><b>"}])
+    assert text.count("</script>") == 1
+    assert "\\u003c/script>" in text
+    got = json.loads(
+        text.split(">", 1)[1].rsplit("<", 1)[0]
+    )
+    assert got["@graph"][0]["name"] == "</script><b>"
+
+
+def test_nodes():
+    names = {"a": {"hy": "Ա", "en": "A", "ru": "А"}}
+    assert bs.person_node(names, "a") == {
+        "@type": "Person",
+        "name": "Ա",
+        "alternateName": ["A", "А"],
+    }
+    # nothing known: no alternate names
+    assert "alternateName" not in bs.person_node(
+        {}, "b", "Բ"
+    )
+    trail = bs.crumb_node([("Blog", "en/blog")], "en")
+    items = trail["itemListElement"]
+    assert [i["position"] for i in items] == [1, 2]
+    assert items[1]["item"] == bs.SITE + "/en/blog/"
+
+
+def test_post_image():
+    blocks = [
+        ("p", "text"),
+        ("video", "id", "A video", "still.webp"),
+        ("img", "pic.jpg", "A pic"),
+    ]
+    assert bs.post_image(blocks) == (
+        "img/still.webp",
+        "A video",
+    )
+    assert bs.post_image(blocks[2:]) == (
+        "img/pic.jpg",
+        "A pic",
+    )
+    assert bs.post_image([("img", "a.svg", "x")]) is None
+    assert bs.post_image([("p", "text")]) is None
