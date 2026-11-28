@@ -653,6 +653,7 @@ def test_post_ld():
         assert who["name"] == bs.AUTHOR[lang]
         assert len(who["alternateName"]) == 2
         assert bs.AUTHOR[lang] not in who["alternateName"]
-        assert who["url"] == bs.route_url(f"{lang}/about")
-        assert who["sameAs"] == bs.AUTHOR_LINKS
+        # a pen name: no link to a person's profiles
+        assert "sameAs" not in who
+        assert "url" not in who
         assert ld["publisher"]["name"] == "nxGir"
