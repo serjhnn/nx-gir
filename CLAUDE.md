@@ -484,11 +484,12 @@
   first);
   `route()` calls `followLang()`, which sends
   `langchange` for what is drawn once (menus, tab
-  bar). The per-page pickers (blog, comics, map,
-  Features, cards and Reference, announcements,
-  word meanings) start from `LANG`; a pick holds
-  until the language changes (`pagePick`). Word
-  meanings: Armenian for hy, English for en and ru
+  bar). The slider is the only language picker:
+  the blog, comics, map, Features, cards, Reference
+  and announcements are in `LANG` (a page falls back
+  to a version it has). Only the word meanings have
+  a picker of their own, which holds until the
+  language changes (`pagePick`). Word meanings: Armenian for hy, English for en and ru
   (no Russian yet). The Timeline's events and the
   limits on Statistics stay in English.
 - `web/`: the web pages (plain HTML, CSS, JS, no

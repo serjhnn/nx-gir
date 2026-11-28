@@ -2920,12 +2920,11 @@ function longDay(iso, lang) {
   return day(iso, true);
 }
 
-// The pages with a language picker of their own
-// (the blog, comics, map and Features; the author
-// cards and Reference; the announcements; the
-// meanings of words) show the language of the
-// address; one picked there is kept for that kind
-// of page until the language of the site changes.
+// The meanings of words have a language picker of
+// their own; one picked there is kept until the
+// language of the site changes. Every other page
+// is in the language of the address (the language
+// slider is the only picker).
 const pagePick = {};
 window.addEventListener("langchange", () => {
   for (const k of Object.keys(pagePick)) {
@@ -2941,14 +2940,9 @@ try {
   }
 } catch (e) {}
 
-// the language of the blog's pages: the one picked
-// there, else the site's
+// the language of the blog's pages: the site's
 function blogLang() {
-  return pagePick.blog || LANG;
-}
-
-function setBlogLang(lang) {
-  pagePick.blog = lang;
+  return LANG;
 }
 
 // a post's version in lang, or its first one
@@ -3143,18 +3137,6 @@ async function blogPage(path) {
     const lang = have.has(blogLang()) || !langs.length
       ? blogLang() : langs[0];
     const t = BLOG[lang];
-    const pick = h("div", { class: "filters outline",
-      role: "group", "aria-label": "Language" },
-    langs.map((l) => {
-      const b = h("button", { type: "button",
-        lang: l, "aria-pressed": String(l === lang) },
-      BLOG[l].name);
-      b.addEventListener("click", () => {
-        setBlogLang(l);
-        draw();
-      });
-      return b;
-    }));
     // "All", then one tab for each theme
     const tabs = h("nav", { class: "filters outline themes",
       "aria-label": "Themes", lang },
@@ -3181,7 +3163,6 @@ async function blogPage(path) {
       one ? null : h("p", { class: "sub", lang },
         named(t.sub)),
       one ? null : tabs,
-      langs.length > 1 ? pick : null,
       one ? placeChips(one, names, lang) : null,
       h("div", {
         class: "blog" + (one ? " one p-" + one.slug : "") },
@@ -3277,18 +3258,6 @@ async function comicsPage(path) {
     const lang = have.has(blogLang()) || !langs.length
       ? blogLang() : langs[0];
     const t = COMICS_UI[lang];
-    const pick = h("div", { class: "filters outline",
-      role: "group", "aria-label": "Language" },
-    langs.map((l) => {
-      const b = h("button", { type: "button",
-        lang: l, "aria-pressed": String(l === lang) },
-      BLOG[l].name);
-      b.addEventListener("click", () => {
-        setBlogLang(l);
-        draw();
-      });
-      return b;
-    }));
     document.title = (one ? version(one, lang).title
       + " · " : "") + t.title + " · " + NAME;
     show(
@@ -3299,7 +3268,6 @@ async function comicsPage(path) {
       one ? null : h("h1", { lang }, t.title),
       one ? null : h("p", { class: "sub", lang },
         t.sub),
-      langs.length > 1 ? pick : null,
       one ? placeChips(one, names, lang) : null,
       one ? h("div", { class: "blog one comics" },
         comicItem(one, lang))
@@ -3416,7 +3384,7 @@ async function mapPage(path) {
   const data = await api("map");
   const places = data.places;
   const by = new Map(places.map((p) => [p.id, p]));
-  const st = { lang: blogLang(), filter: "all",
+  const st = { lang: LANG, filter: "all",
     sel: by.has(want) ? want : "",
     s: 1, x: 0, y: 0 };
   const shown = (p) => st.filter === "all"
@@ -3658,10 +3626,6 @@ async function mapPage(path) {
         st.y = 0;
         apply();
       })));
-    const hasLang = (l) => places.some((p) =>
-      p.stories.some((s) =>
-        s.versions.some((v) => v.lang === l)));
-    const langs = Object.keys(BLOG).filter(hasLang);
     const group = (items, now, set) => h("div", {
       class: "filters outline", role: "group" },
     items.map(([k, label, lg]) => {
@@ -3670,13 +3634,6 @@ async function mapPage(path) {
       b.addEventListener("click", () => set(k));
       return b;
     }));
-    const pickLang = group(
-      langs.map((l) => [l, BLOG[l].name, l]), lang,
-      (l) => {
-        st.lang = l;
-        setBlogLang(l);
-        draw();
-      });
     const pickShow = group(
       ["all", "blog", "comics", "places"].map((k) =>
         [k, t[k], lang]), st.filter,
@@ -3710,7 +3667,6 @@ async function mapPage(path) {
         h("a", { href: "#/" }, BLOG[lang].home)),
       h("h1", { lang }, t.title),
       h("p", { class: "sub", lang }, t.sub),
-      langs.length > 1 ? pickLang : null,
       pickShow,
       h("div", { class: "map-wrap" }, view),
       h("p", { class: "m3-go" },
@@ -4049,18 +4005,6 @@ async function featuresPage(want) {
       || !langs.length ? blogLang() : langs[0];
     const v = data.versions.find((x) =>
       x.lang === lang);
-    const pick = h("div", { class: "filters outline",
-      role: "group", "aria-label": "Language" },
-    langs.map((l) => {
-      const b = h("button", { type: "button",
-        lang: l, "aria-pressed": String(l === lang) },
-      BLOG[l].name);
-      b.addEventListener("click", () => {
-        setBlogLang(l);
-        draw();
-      });
-      return b;
-    }));
     document.title = (v ? v.title : "Features")
       + " · " + NAME;
     const [intro, list] = v ? featureCards(v.blocks)
@@ -4070,7 +4014,6 @@ async function featuresPage(want) {
         h("a", { href: "#/" }, BLOG[lang].home)),
       h("h1", { lang }, v ? v.title : "Features"),
       h("div", { lang }, intro),
-      langs.length > 1 ? pick : null,
       v ? h("div", { lang }, list)
         : h("p", { class: "empty" }, t("nothing")));
   };
@@ -4900,11 +4843,10 @@ function bookItem(b, row, ...more) {
 }
 
 // the language of an author's or book's card: the
-// one picked on a card, else the site's, else
-// English, else the first it has
+// site's, else English, else the first it has
 function authorLang(a) {
   const has = a.versions.map((v) => v.lang);
-  return [pagePick.author || LANG, "en"]
+  return [LANG, "en"]
     .find((l) => has.includes(l)) || has[0];
 }
 
@@ -4950,20 +4892,6 @@ function infoCard(a) {
     const shut = h("button", { type: "button",
       class: "shut", "aria-label": ui.close }, "×");
     shut.addEventListener("click", close);
-    const langs = a.versions.length > 1 ? h("div",
-      { class: "ai-langs" }, ...a.versions.map((x) => {
-        const b = h("button", { type: "button",
-          lang: x.lang,
-          "aria-pressed": String(x.lang === lang) },
-        LANG_LABEL[x.lang] || x.lang);
-        b.addEventListener("click", () => {
-          try {
-            pagePick.author = x.lang;
-          } catch (e) {}
-          draw(x.lang);
-        });
-        return b;
-      })) : null;
     const links = [
       ...a.places.map((p) => h("a", {
         href: "#/map/" + enc(p.id) },
@@ -4990,7 +4918,6 @@ function infoCard(a) {
             v.years) : null,
           v.role ? h("p", { class: "ai-role" },
             v.role) : null)),
-      langs,
       ...v.text.map((t) => h("p", {}, t)),
       links.length ? h("div", { class: "ai-links" },
         ...links) : null,
@@ -5130,14 +5057,13 @@ function chipRow(name, items, now, pick) {
 }
 
 // #/reference: every book written about (authors/),
-// a card each, in the Library's order; the language
-// of the cards is the one of the author cards
-// (pagePick.author). The chips keep the books of one
+// a card each, in the Library's order, in the
+// language of the site. The chips keep the books of one
 // kind (GROUPS in nxgir_authors.py) or century, and
 // the find box those whose name, authors, kind or
 // time have its words.
 async function referencePage() {
-  let lang = pagePick.author || LANG;
+  let lang = LANG;
   if (!(lang in CARDS_UI)) lang = "hy";
   let data = await api("book-cards?lang=" + lang);
   let q = "";
@@ -5204,25 +5130,6 @@ async function referencePage() {
     input.placeholder = ui.find;
     input.setAttribute("aria-label", ui.find);
     none.textContent = ui.none;
-    const pick = h("div", { class: "filters outline",
-      role: "group", "aria-label": "Language" },
-    data.langs.map((l) => {
-      const b = h("button", { type: "button",
-        lang: l, "aria-pressed": String(l === lang) },
-      LANG_LABEL[l] || l);
-      b.addEventListener("click", async () => {
-        if (l === lang) return;
-        try {
-          data = await api("book-cards?lang=" + l);
-        } catch (e) {
-          return;
-        }
-        lang = l;
-        pagePick.author = l;
-        draw();
-      });
-      return b;
-    }));
     head.setAttribute("lang", lang);
     chips.setAttribute("lang", lang);
     head.replaceChildren(
@@ -5233,8 +5140,7 @@ async function referencePage() {
         ui.count(data.books.length, n), " · ",
         h("a", { href: "#/library" }, ui.library)),
       tip(ui.tip + " ", h("a", { href: "#/search" },
-        ui.tipgo + " →")),
-      pick);
+        ui.tipgo + " →")));
     drawChips();
     grid.replaceChildren(
       ...data.books.map((c) => bookCard(c, ui)));
@@ -5296,10 +5202,9 @@ function newsItem(a0, lang) {
 
 // #/news: narrow banners, newest first; #/news/<id>
 // one announcement
-// the language of the announcements: the one
-// picked here, else the site's
+// the language of the announcements: the site's
 function newsLang() {
-  return pagePick.news || LANG;
+  return LANG;
 }
 
 function newsPage(id) {
@@ -5311,18 +5216,6 @@ function newsPage(id) {
   const draw = () => {
     const lang = newsLang();
     const t = NEWS_UI[lang];
-    const pick = h("div", { class: "filters outline news-lang",
-      role: "group", "aria-label": "Language" },
-    LANGS.map((l) => {
-      const b = h("button", { type: "button",
-        lang: l, "aria-pressed": String(l === lang) },
-      BLOG[l].name);
-      b.addEventListener("click", () => {
-        pagePick.news = l;
-        draw();
-      });
-      return b;
-    }));
     document.title = (one ? newsText(one, lang).title
       + " · " : "") + t.title + " · " + NAME;
     show(
@@ -5331,7 +5224,6 @@ function newsPage(id) {
         one ? [" · ", h("a", { href: "#/news" },
           t.title)] : null),
       one ? null : h("h1", { lang }, t.title),
-      one ? null : pick,
       one ? newsItem(one, lang)
         : h("div", { class: "news-list" },
           NEWS.map((a) => newsBanner(a, lang))));

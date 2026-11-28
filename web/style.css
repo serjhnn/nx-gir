@@ -1403,9 +1403,6 @@ body.home .bar::before,
 
 /* #/news: the banners of the top page, one under
    the other */
-.filters.news-lang {
-  margin-top: 1rem;
-}
 .news-list {
   margin: 1rem 0 2rem;
 }
@@ -5050,24 +5047,6 @@ body.home .search-wrap {
   margin: 0.15rem 0 0;
   color: var(--muted);
   font-size: 0.88rem;
-}
-.ai-langs {
-  display: flex;
-  gap: 0.3rem;
-  margin: 0.8rem 0 0.2rem;
-}
-.ai-langs button {
-  padding: 0.2rem 0.65rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: none;
-  color: var(--muted);
-  font-size: 0.8rem;
-  cursor: pointer;
-}
-.ai-langs [aria-pressed="true"] {
-  border-color: var(--accent);
-  color: var(--accent-ink);
 }
 .ai-card > p {
   font-size: 1rem;
