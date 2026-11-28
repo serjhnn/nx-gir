@@ -651,8 +651,10 @@ def test_post_ld():
         ld = bs.post_ld(lang)
         who = ld["author"]
         assert who["name"] == bs.AUTHOR[lang]
-        assert len(who["alternateName"]) == 2
-        assert bs.AUTHOR[lang] not in who["alternateName"]
+        # the same initials in every language: no
+        # other names to give
+        assert who["name"] == "S.O."
+        assert "alternateName" not in who
         # a pen name: no link to a person's profiles
         assert "sameAs" not in who
         assert "url" not in who

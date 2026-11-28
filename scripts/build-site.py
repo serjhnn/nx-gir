@@ -678,9 +678,10 @@ def site_node(lang=""):
     return node
 
 
-# the name posts go under: initials, not the full name
+# the name posts go under: initials, in Latin letters
+# in every language, not the full name
 # (the About page names the people behind the site)
-AUTHOR = {"hy": "Ս. Օ.", "en": "SO", "ru": "С. О."}
+AUTHOR = {"hy": "S.O.", "en": "S.O.", "ru": "S.O."}
 # profiles of the author to link from a post's
 # structured data; none, so that the name stands alone
 AUTHOR_LINKS = []
@@ -695,10 +696,10 @@ def post_ld(lang):
         "@type": "Person",
         "@id": SITE + "/#author",
         "name": AUTHOR[lang],
-        "alternateName": [
-            v for k, v in AUTHOR.items() if k != lang
-        ],
     }
+    alt = sorted(set(AUTHOR.values()) - {AUTHOR[lang]})
+    if alt:
+        who["alternateName"] = alt
     if AUTHOR_LINKS:
         who["sameAs"] = AUTHOR_LINKS
     return {
