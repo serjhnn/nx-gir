@@ -657,3 +657,11 @@ def test_post_ld():
         assert who["url"] == bs.route_url(f"{lang}/about")
         assert who["sameAs"] == bs.AUTHOR_LINKS
         assert ld["publisher"]["name"] == "nxGir"
+
+
+def test_post_byline():
+    html = bs.post_byline("2026-11-10", "en")
+    assert '<time datetime="2026-11-10">' in html
+    assert 'rel="author" href="/en/about/"' in html
+    assert ">Sergey Ohanyan</a>" in html
+    assert "Սերգեյ Օհանյան" in bs.post_byline("", "hy")

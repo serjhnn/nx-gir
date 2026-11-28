@@ -1037,9 +1037,12 @@ body.home .bar::before,
 .blog .post:last-child {
   border-bottom: 0;
 }
-.blog .post time {
+.blog .post .post-meta {
   color: var(--muted);
   font-size: 0.85rem;
+}
+.blog .post .post-meta a {
+  color: inherit;
 }
 .blog .post h2 {
   margin: 0.2rem 0 0.8rem;
@@ -3975,7 +3978,7 @@ body.reading.full .bar {
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
   color: var(--ink);
 }
-.p-mkhitar-gosh .post time {
+.p-mkhitar-gosh .post .post-meta {
   color: #7a5426;
   font-style: italic;
 }

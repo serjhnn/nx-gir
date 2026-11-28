@@ -166,6 +166,7 @@ const UI = {
       + "մարդը վերանայի։ Կոդը և տեքստերը GitHub-ում "
       + "են, և ցանկացողը կարող է օգնել։",
     "ab.author.h": "Հեղինակը",
+    "post.author": "Սերգեյ Օհանյան",
     "ab.author.t":
       "Նախագիրը ստեղծում են Սերգեյ Օհանյանը և "
       + "Claude-ը՝ Anthropic-ի արհեստական "
@@ -698,6 +699,7 @@ const UI = {
       + "and the texts are on GitHub, and anyone can "
       + "help.",
     "ab.author.h": "The author",
+    "post.author": "Sergey Ohanyan",
     "ab.author.t":
       "nxGir is made by Sergey Ohanyan together "
       + "with Claude, an AI assistant made by "
@@ -1230,6 +1232,7 @@ const UI = {
       + "проверит человек. Код и тексты лежат на "
       + "GitHub, помочь может каждый.",
     "ab.author.h": "Автор",
+    "post.author": "Сергей Оганян",
     "ab.author.t":
       "nxGir делают Сергей Оганян и Claude — "
       + "ИИ-помощник от Anthropic, который помогает "

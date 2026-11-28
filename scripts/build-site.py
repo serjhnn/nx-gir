@@ -964,6 +964,17 @@ def blog_block(block, lang="hy"):
     return f"<{tag}>{named(htm.escape(text))}</{tag}>"
 
 
+def post_byline(date, lang):
+    """The line over a post's text: its date and its
+    author, linked to the About page (postMeta() in
+    app.js)."""
+    return (
+        f'<p><time datetime="{date}">{date}</time> · '
+        f'<a rel="author" href="/{lang}/about/">'
+        f"{htm.escape(AUTHOR[lang])}</a></p>\n"
+    )
+
+
 def post_image(blocks):
     """The first picture of a post as (file of the
     site, description), for its link preview, or
@@ -1008,7 +1019,8 @@ def post_pages(out, app, comics=False):
         )
         for v in vs:
             path = page_of(v)
-            text = "\n".join(
+            text = post_byline(p["date"], v["lang"])
+            text += "\n".join(
                 blog_block(b, v["lang"])
                 for b in v["blocks"]
             )

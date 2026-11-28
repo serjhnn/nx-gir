@@ -3047,6 +3047,16 @@ function promptBlock(text) {
     h("pre", { lang: "en" }, text), b);
 }
 
+// the line over a post's title: its date and its
+// author, linked to the About page
+function postMeta(date, lang) {
+  return h("div", { class: "post-meta" },
+    h("time", { datetime: date }, longDay(date, lang)),
+    " · ",
+    h("a", { href: "#/about", rel: "author" },
+      t("post.author")));
+}
+
 // one post: its date, title and text (parse()
 // in nxgir_blog.py: ["p", text], ["h", text],
 // ["img", file, alt], ["video", id, alt, still] or
@@ -3056,8 +3066,7 @@ function postItem(p, lang) {
   const v = version(p, lang);
   return h("article", { class: "post p-" + p.slug,
     id: "post-" + p.slug, lang: v.lang },
-  h("time", { datetime: p.date },
-    longDay(p.date, v.lang)),
+  postMeta(p.date, v.lang),
   h("h2", {},
     h("a", { href: "#/blog/" + p.slug },
       named(v.title))),
@@ -3227,8 +3236,7 @@ function comicItem(s, lang) {
   const v = version(s, lang);
   return h("article", { class: "post comic p-" + s.slug,
     lang: v.lang },
-  h("time", { datetime: s.date },
-    longDay(s.date, v.lang)),
+  postMeta(s.date, v.lang),
   h("h2", {}, named(v.title)),
   v.blocks.map(([kind, text, alt, still]) =>
     kind === "video"
