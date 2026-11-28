@@ -848,6 +848,8 @@ def route_page(out, path, text, alt="", lang="hy", **kw):
     over the words, reading the address."""
     esc = htm.escape
     title, desc = esc(kw["title"]), esc(kw["desc"])
+    # the title of the head, if not the heading's
+    head_title = esc(kw.get("head_title", kw["title"]))
     canon = esc(route_url(path))
     html = (out / "index.html").read_text("utf-8")
     html = html.replace(
@@ -855,7 +857,7 @@ def route_page(out, path, text, alt="", lang="hy", **kw):
     )
     html = sub(
         r"<title>.*?</title>",
-        f"<title>{title} · Նախագիր | nxGir</title>",
+        f"<title>{head_title} · Նախագիր | nxGir</title>",
         html,
     )
     html = sub(
@@ -864,7 +866,7 @@ def route_page(out, path, text, alt="", lang="hy", **kw):
         html,
     )
     for prop, val in (
-        ("title", title),
+        ("title", head_title),
         ("description", desc),
         ("url", canon),
         ("type", kw.get("og_type", "website")),
@@ -876,7 +878,7 @@ def route_page(out, path, text, alt="", lang="hy", **kw):
             html,
         )
     for prop, val in (
-        ("title", title),
+        ("title", head_title),
         ("description", desc),
     ):
         html = sub(
@@ -1541,16 +1543,100 @@ def hub_pages(out, app, dirs):
     return links
 
 
-def part_ld(name, credit):
+def part_ld(name, credit, author=None):
     """What a part of a book is, for structured data:
     its language (Grabar is xcl; a translation of ours
-    is Modern Armenian) and, for a translation, the
-    license of its credit (licensed())."""
+    is Modern Armenian), its author (a Person, or None)
+    and, for a translation, the license of its credit
+    (licensed())."""
     top = name.partition("/")[0]
     ld = {"inLanguage": LANG_OF.get(top, "hy")}
+    if author:
+        ld["author"] = author
     if credit:
         ld["license"] = credit["url"]
     return ld
+
+
+# what a part is, in the title and the description of
+# its page: Grabar or a translation of ours
+PART_KIND = {
+    "grabar": ("Գրաբար", "Գրաբար · Grabar"),
+    "ashkharhabar": (
+        "Աշխարհաբար",
+        "Աշխարհաբար թարգմանություն"
+        " · Modern Armenian translation",
+    ),
+}
+# the works with no one author, named in the book
+NO_AUTHOR = ("bible",)
+# the start of a text that is no text: the marks of a
+# section or a chapter (ԳԼՈՒԽ Ա, [Ա], ***, -)
+MARKS_RE = re.compile(
+    r"^(?:[\s*\-]+|\[[^\]]*\]|(?:ԳԼՈՒԽ|Գլուխ)"
+    r"\s+(?:\[[^\]]*\]|[\w\-]+\.?))+"
+)
+# how much of a text a description quotes
+EXCERPT = 100
+
+
+def part_author(name, authors):
+    """The author id of the part at name
+    (grabar/<author>/<book>/NN.txt), or "": none for
+    a work with no author (NO_AUTHOR) or a single
+    file. authors is {id: hy name}."""
+    parts = name.split("/")
+    aid = parts[1] if len(parts) > 3 else ""
+    return (
+        aid
+        if aid in authors and aid not in NO_AUTHOR
+        else ""
+    )
+
+
+def part_head(name, lines, author=None):
+    """The head title and the description of the page
+    of a part of a book, from its lines (the first is
+    its title, "Book · 1/3") and its author (a Person
+    node of person_node(), or None): the title says
+    who and what kind of text, the description opens
+    with the kind and the author in each language,
+    then the book, the part and the start of the
+    text with no marks. Returns (title, desc)."""
+    top = name.partition("/")[0]
+    label, kind = PART_KIND.get(top, ("", ""))
+    first = lines[0].strip() if lines else ""
+    book, _, last = first.rpartition(" · ")
+    if not re.fullmatch(r"\d+/\d+", last):
+        book, last = first, ""
+    # the author, unless the title already names them
+    named_ = author and author["name"] not in first
+    title = " · ".join(
+        x
+        for x in (first, named_ and author["name"], label)
+        if x
+    )
+    who = ""
+    if author:
+        others = ", ".join(author.get("alternateName", []))
+        who = author["name"] + (
+            f" ({others})" if others else ""
+        )
+    body = [x.strip() for x in lines[1:] if x.strip()]
+    text = " ".join(body)
+    while True:
+        short = MARKS_RE.sub("", text)
+        if short == text:
+            break
+        text = short
+    cut = describe([""] + [text], EXCERPT)
+    head = f"{kind}. " if kind else ""
+    if who:
+        head += f"{who}, "
+    head += f"«{book}»"
+    if last:
+        head += f", մաս {last}"
+    return title, f"{head}. {cut}".strip()
 
 
 def searchable(out, app, files, dirs=()):
@@ -1570,6 +1656,11 @@ def searchable(out, app, files, dirs=()):
     reads the address."""
     esc = htm.escape
     links = []
+    names = web.authors(app)["names"]
+    hy_names = {
+        a["folder"].rpartition("/")[2]: a["name"]
+        for a in web.library(app)["authors"]
+    }
     for name, _, _ in files:
         lines = web.book_text(app, name).splitlines()
         if not lines:
@@ -1582,16 +1673,24 @@ def searchable(out, app, files, dirs=()):
             if x.strip()
         )
         lic, text = licensed(web.credit(app, name), text)
+        aid = part_author(name, hy_names)
+        who = (
+            person_node(names, aid, hy_names[aid])
+            if aid
+            else None
+        )
+        head_title, desc = part_head(name, lines, who)
         route_page(
             out,
             path,
             title=title,
-            desc=describe(lines),
+            head_title=head_title,
+            desc=desc,
             text=text,
             alt=lic,
             og_type="article",
             kind="CreativeWork",
-            ld=part_ld(name, web.credit(app, name)),
+            ld=part_ld(name, web.credit(app, name), who),
         )
         links.append((path, title))
     links += home_pages(out)

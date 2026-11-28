@@ -225,7 +225,9 @@ def test_searchable(tmp_path, files):
     canon = bs.SITE + "/hy/read/grabar/john.txt/"
     assert f'rel="canonical" href="{canon}"' in html
     assert f'property="og:url" content="{canon}"' in html
-    assert "Ի սկզբանէ էր Բանն, ած։ · Նախագիր" in html
+    assert (
+        "Ի սկզբանէ էր Բանն, ած։ · Գրաբար · Նախագիր" in html
+    )
     # the app itself is there, over a path
     assert '<base href="/">' in html
     assert 'src="app.js?v=' in html
@@ -581,7 +583,8 @@ def test_social_tags(tmp_path, files):
     assert 'content="en_US"' in html
     assert 'property="og:type" content="article"' in html
     title = "Ի սկզբանէ էր Բանն, ած։"
-    assert f'name="twitter:title" content="{title}"' in html
+    head = f"{title} · Գրաբար"
+    assert f'name="twitter:title" content="{head}"' in html
     node = ld_of(html)[0]
     assert node["@type"] == "CreativeWork"
     assert node["name"] == title
@@ -665,3 +668,65 @@ def test_post_byline():
     assert 'rel="author" href="/en/about/"' in html
     assert ">Sergey Ohanyan</a>" in html
     assert "Սերգեյ Օհանյան" in bs.post_byline("", "hy")
+
+
+WHO = {
+    "@type": "Person",
+    "name": "Ա Բ",
+    "alternateName": ["A B", "А Б"],
+}
+
+
+def test_part_head():
+    lines = [
+        "Գիրք · 6/18",
+        "ԳԼՈՒԽ [Ա] ***",
+        "Գլուխ ԽԳ. Բանն էր։",
+    ]
+    title, desc = bs.part_head(
+        "grabar/a/b/06.txt", lines, WHO
+    )
+    assert title == "Գիրք · 6/18 · Ա Բ · Գրաբար"
+    assert desc == (
+        "Գրաբար · Grabar. Ա Բ (A B, А Б), «Գիրք», "
+        "մաս 6/18. Բանն էր։"
+    )
+    # a translation says so; no author, no title part
+    title, desc = bs.part_head(
+        "ashkharhabar/a/b/06.txt", lines[:1] + lines[2:]
+    )
+    assert title == "Գիրք · 6/18 · Աշխարհաբար"
+    assert desc.startswith(
+        "Աշխարհաբար թարգմանություն · Mod"
+    )
+    assert "A B" not in desc
+    # a title that has the author already
+    lines = ["Ա Բ, Գիրք · 1/2", "Տ"]
+    title, _ = bs.part_head("grabar/a/b/1.txt", lines, WHO)
+    assert title == "Ա Բ, Գիրք · 1/2 · Գրաբար"
+    # a title with no number
+    title, desc = bs.part_head(
+        "grabar/b/1.txt", ["Գիրք", "Տ"]
+    )
+    assert title == "Գիրք · Գրաբար"
+    assert "մաս" not in desc
+
+
+def test_part_author():
+    ids = {"a": "Ա", "bible": "Աստվածաշունչ"}
+    assert bs.part_author("grabar/a/b/01.txt", ids) == "a"
+    assert bs.part_author("grabar/z/b/01.txt", ids) == ""
+    # a work with no one author, a single file
+    path = "grabar/bible/new-testament/1-x.txt"
+    assert bs.part_author(path, ids) == ""
+    assert bs.part_author("grabar/a/1.txt", ids) == ""
+
+
+def test_part_page_head(tmp_path, files):
+    out = tmp_path / "site"
+    bs.build(out, files)
+    page = out / "hy/read/grabar/john.txt/index.html"
+    html = page.read_text("utf-8")
+    title = "Ի սկզբանէ էր Բանն, ած։"
+    assert f"<title>{title} · Գրաբար · Նախագիր" in html
+    assert "<h1>" + title + "</h1>" in html
