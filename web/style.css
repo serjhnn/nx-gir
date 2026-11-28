@@ -1490,7 +1490,7 @@ body.home .bar::before,
   color: #f3dfae;
   text-shadow: 0 1px 6px rgb(0 0 0 / 0.8);
   font-weight: 400;
-  font-size: clamp(0.6rem, 3.4cqw, 1.05rem);
+  font-size: clamp(0.5rem, 2.6cqw, 0.8rem);
 }
 .wide .top-banner img {
   object-position: 50% 46%;
