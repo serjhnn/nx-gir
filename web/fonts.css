@@ -326,8 +326,8 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("fonts/arian-grqi-400-normal.ttf")
-    format("truetype");
+  src: url("fonts/arian-grqi-400-normal.woff2")
+    format("woff2");
 }
 
 @font-face {
@@ -335,8 +335,8 @@
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("fonts/arian-grqi-400-italic.ttf")
-    format("truetype");
+  src: url("fonts/arian-grqi-400-italic.woff2")
+    format("woff2");
 }
 
 @font-face {
@@ -344,8 +344,8 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("fonts/arian-serif-400-normal.ttf")
-    format("truetype");
+  src: url("fonts/arian-serif-400-normal.woff2")
+    format("woff2");
 }
 
 @font-face {
@@ -353,8 +353,8 @@
   font-style: italic;
   font-weight: 400;
   font-display: swap;
-  src: url("fonts/arian-serif-400-italic.ttf")
-    format("truetype");
+  src: url("fonts/arian-serif-400-italic.woff2")
+    format("woff2");
 }
 
 @font-face {
@@ -362,8 +362,8 @@
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url("fonts/arian-serif-700-normal.ttf")
-    format("truetype");
+  src: url("fonts/arian-serif-700-normal.woff2")
+    format("woff2");
 }
 
 @font-face {
@@ -371,8 +371,8 @@
   font-style: italic;
   font-weight: 700;
   font-display: swap;
-  src: url("fonts/arian-serif-700-italic.ttf")
-    format("truetype");
+  src: url("fonts/arian-serif-700-italic.woff2")
+    format("woff2");
 }
 
 /* Faulmann: the file as it came, whole; its small
@@ -384,8 +384,8 @@
   font-weight: 400;
   font-display: swap;
   size-adjust: 160%;
-  src: url("fonts/faulmann-400-normal.ttf")
-    format("truetype");
+  src: url("fonts/faulmann-400-normal.woff2")
+    format("woff2");
 }
 
 /* Armeniapedia Geghagrutyun: the file as it came;
@@ -397,8 +397,8 @@
   font-weight: 400;
   font-display: swap;
   size-adjust: 120%;
-  src: url("fonts/geghagrutyun-400-normal.ttf")
-    format("truetype");
+  src: url("fonts/geghagrutyun-400-normal.woff2")
+    format("woff2");
 }
 
 /* Tumanian's Handwriting: the file as it came;
@@ -409,8 +409,8 @@
   font-weight: 400;
   font-display: swap;
   size-adjust: 145%;
-  src: url("fonts/tumanian-400-normal.ttf")
-    format("truetype");
+  src: url("fonts/tumanian-400-normal.woff2")
+    format("woff2");
 }
 
 /* nxGir Bolorgir: our own, written with a broad

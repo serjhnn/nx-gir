@@ -52,6 +52,14 @@ came. It carries "Copyright (c) 2005 by Ruben
 Tarumian. All rights reserved."; its terms are the
 author's words quoted above.
 
+The Arian, Faulmann, Geghagrutyun and Tumanian files
+here are .woff2: the .ttf of the zips packed as woff2
+(fontTools, `TTFont(f).flavor = "woff2"`), with
+nothing else changed: the same outlines, names and
+license lines (checked glyph by glyph), at 40 to 50
+percent of the size. The `.ttf` was 272 KB for Arian
+Grqi, the default book font, and is 97 KB now.
+
 The Noto, EB Garamond and Old Standard files are the
 woff2 files of the Fontsource npm packages
 (`@fontsource/noto-serif-armenian`,
