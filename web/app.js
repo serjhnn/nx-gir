@@ -1651,13 +1651,20 @@ window.addEventListener("scroll", () => {
     "scrolled", window.scrollY > 40);
 }, { passive: true });
 
+// the Old book paper has its own picture, made once
+// (scripts/render-banner.py): no filter at runtime
+function bannerSrc() {
+  return paperNow() === "parchment"
+    ? "banner-book.jpg" : "banner.jpg";
+}
+
 // the picture at the very top of the top page,
 // with a short line in its corner; a click on it
 // leads to #/about, the link in the other corner
 // is for a keyboard
 function topBanner() {
   return h("div", { class: "top-banner" },
-    h("img", { src: "banner.jpg", alt: "",
+    h("img", { src: bannerSrc(), alt: "",
       width: "1600", height: "550",
       fetchpriority: "high" }),
     h("a", { class: "banner-all", href: "#/about",
@@ -6555,6 +6562,11 @@ function applyView() {
     root.dataset.paper = PAPERS[view.paper];
   } else delete root.dataset.paper;
   bakePaper();
+  document.querySelectorAll(".top-banner img")
+    .forEach((im) => {
+      const src = bannerSrc();
+      if (!im.src.endsWith(src)) im.src = src;
+    });
   // the bars in the reader: fixed, or hiding on
   // scrolling down (style.css, .bars-fixed)
   document.body.classList.toggle("bars-fixed",

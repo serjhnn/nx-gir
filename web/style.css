@@ -1476,51 +1476,6 @@ body.home .bar::before,
     linear-gradient(0deg, rgb(0 0 0 / 0.45),
       rgb(0 0 0 / 0) 40%);
 }
-/* only on the Old book paper, a plate from an old
-   book: the picture faded to brown ink, yellowed
-   paper over it (grain, spots, browned edges), a
-   ruled frame */
-:root[data-paper="parchment"] .top-banner img {
-  filter: sepia(0.9) saturate(0.6) contrast(0.78)
-    brightness(1.35);
-}
-:root[data-paper="parchment"] .top-banner::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-  background:
-    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/\
-2000/svg' width='300' height='300'><filter id='n' x='0' y=\
-'0' width='1' height='1'><feTurbulence type='fractalNoise'\
- baseFrequency='0.9' numOctaves='2' seed='4' stitchTiles='\
-stitch'/><feColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.18 0\
- 0 0 0 0.05 0 0 0 0.9 -0.3'/></filter><rect width='100%' h\
-eight='100%' filter='url(%23n)'/></svg>"),
-    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/\
-2000/svg' width='600' height='400'><filter id='n' x='0' y=\
-'0' width='1' height='1'><feTurbulence type='fractalNoise'\
- baseFrequency='0.012' numOctaves='3' seed='9' stitchTiles\
-='stitch'/><feColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.\
-27 0 0 0 0 0.08 0 0 1.6 0 -0.55'/></filter><rect width='10\
-0%' height='100%' filter='url(%23n)'/></svg>"),
-    linear-gradient(270deg, rgb(40 22 8 / 0.7),
-      rgb(40 22 8 / 0.3) 18%, rgb(40 22 8 / 0) 40%),
-    radial-gradient(ellipse at center,
-      rgb(240 222 176) 45%, rgb(165 115 60) 100%);
-}
-/* the frame: a thin and a thick rule, as a plate has */
-:root[data-paper="parchment"] .top-banner::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 0.4rem;
-  pointer-events: none;
-  border: 1px solid rgb(60 36 16 / 0.7);
-  box-shadow: 0 0 0 3px rgb(236 214 160 / 0.35),
-    0 0 0 4px rgb(60 36 16 / 0.55);
-}
 /* one line at every width: the letters shrink
    with the banner (cqw), so a phone gets less */
 .top-text {
