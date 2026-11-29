@@ -1457,21 +1457,34 @@ body.home .bar::before,
   margin: 0.5rem 0 1.25rem;
   overflow: hidden;
   border-radius: 14px;
-  background: #3a2815;
+  background: #1d140e;
 }
-/* a plate from an old book: the picture faded to
-   brown ink, yellowed paper over it (grain, spots,
-   browned edges), a ruled frame */
 .top-banner img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 50%;
+}
+.top-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(270deg, rgb(12 7 3 / 0.9),
+      rgb(12 7 3 / 0.6) 18%, rgb(12 7 3 / 0) 40%),
+    linear-gradient(0deg, rgb(0 0 0 / 0.45),
+      rgb(0 0 0 / 0) 40%);
+}
+/* only on the Old book paper, a plate from an old
+   book: the picture faded to brown ink, yellowed
+   paper over it (grain, spots, browned edges), a
+   ruled frame */
+:root[data-paper="parchment"] .top-banner img {
   filter: sepia(0.9) saturate(0.6) contrast(0.78)
     brightness(1.35);
 }
-.top-banner::after {
+:root[data-paper="parchment"] .top-banner::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1498,7 +1511,7 @@ eight='100%' filter='url(%23n)'/></svg>"),
       rgb(240 222 176) 45%, rgb(165 115 60) 100%);
 }
 /* the frame: a thin and a thick rule, as a plate has */
-.top-banner::before {
+:root[data-paper="parchment"] .top-banner::before {
   content: "";
   position: absolute;
   z-index: 1;
