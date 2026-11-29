@@ -3789,24 +3789,10 @@ body.reading.full .bar {
 }
 
 /* the theme menu: the theme button opens it, the
-   themes and the papers in two groups (themeMenu in
+   themes and the papers in one list (themeMenu in
    app.js; .font-list and .font-opt above) */
 .theme-menu {
   display: inline-flex;
-}
-
-.theme-head {
-  margin: 0.35rem 0.8rem 0.2rem;
-  color: var(--muted);
-  font-size: 0.75rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.theme-group + .theme-group {
-  margin-top: 0.3rem;
-  padding-top: 0.3rem;
-  border-top: 1px solid var(--panel-rule);
 }
 
 .theme-list .font-opt {
@@ -3882,10 +3868,6 @@ body.reading.full .bar {
   grid-template-columns:
     repeat(auto-fill, minmax(9.5rem, 1fr));
   gap: 0.25rem;
-}
-
-.tools.collapsed.open .view .theme-head {
-  grid-column: 1 / -1;
 }
 
 /* -- the phone view --

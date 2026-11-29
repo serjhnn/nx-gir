@@ -829,11 +829,12 @@ function crumbs(path, last, above) {
 
 // -- theme --
 
-// The theme button opens a menu: the themes (the
-// system's, light, dark, black) and the papers
-// behind the page (PAPERS, as in the text
-// settings once). themeMenu holds the button and
-// the menu; it moves to the reading tools and back.
+// The theme button opens a menu, one list: the
+// themes (the system's, light, dark, black) and the
+// papers behind the page (PAPERS, as in the text
+// settings once); each applies on its own.
+// themeMenu holds the button and the menu; it moves
+// to the reading tools and back.
 const button = document.getElementById("theme");
 const topBar = button.parentNode;
 const themeMenu = h("div",
@@ -923,10 +924,6 @@ function themeItems() {
     });
     return o;
   };
-  const group = (name, opts) => h("div",
-    { class: "theme-group", role: "group",
-      "aria-label": name },
-    h("p", { class: "theme-head" }, name), opts);
   const themes = ["system"].concat(THEMES)
     .map((k) => opt(k, h("span", {
       class: "theme-sample", "data-sample": k,
@@ -937,8 +934,9 @@ function themeItems() {
       class: "paper-sample", "data-paper": p,
       lang: "hy" }, "Աա"), t("paper." + p),
     () => setPaper(i)));
-  return [group(t("theme.themes"), themes),
-    group(t("r.paper"), papers)];
+  // one list: each choice applies on its own
+  return [h("div", { class: "theme-group" },
+    themes.concat(papers))];
 }
 
 function themeAway(e) {
@@ -5497,20 +5495,20 @@ function settingsPage() {
     FONT_NAMES[f], view.font === i,
     () => set({ font: i }))));
     const picked = themePicked();
+    // one list: each choice applies on its own
     const themes = h("div", { class: "set-grid",
-      role: "radiogroup",
+      role: "group",
       "aria-label": t("theme.themes") },
     ["system"].concat(THEMES).map((k) => card(
       h("span", { class: "theme-sample",
         "data-sample": k, lang: "hy" }, "Աա"),
       t("theme." + k), picked === k,
-      () => { setTheme(k); draw(); })));
-    const papers = h("div", { class: "set-grid",
-      role: "radiogroup", "aria-label": t("r.paper") },
-    PAPERS.map((k, i) => card(h("span", {
-      class: "paper-sample", "data-paper": k,
-      lang: "hy" }, "Աա"), t("paper." + k),
-    view.paper === i, () => setPaper(i) || draw())));
+      () => { setTheme(k); draw(); })).concat(
+      PAPERS.map((k, i) => card(h("span", {
+        class: "paper-sample", "data-paper": k,
+        lang: "hy" }, "Աա"), t("paper." + k),
+      view.paper === i,
+      () => setPaper(i) || draw()))));
     box.replaceChildren(
       sample,
       part(t("r.text"),
@@ -5541,7 +5539,6 @@ function settingsPage() {
           t("set.undernote"))),
       part(t("r.font"), fonts),
       part(t("theme.themes"), themes),
-      part(t("r.paper"), papers),
       part(t("set.reading"),
         sw(t("r.bars"), view.hideBars,
           () => set({ hideBars: !view.hideBars }),
