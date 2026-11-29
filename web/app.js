@@ -832,7 +832,8 @@ function crumbs(path, last, above) {
 // The theme button opens a menu, one list: the
 // themes (the system's, light, dark, black) and the
 // papers behind the page (PAPERS, as in the text
-// settings once); each applies on its own.
+// settings once, but not plain); one is picked: a
+// theme clears the paper, a paper replaces it.
 // themeMenu holds the button and the menu; it moves
 // to the reading tools and back.
 const button = document.getElementById("theme");
@@ -903,8 +904,9 @@ function drawTheme() {
   button.setAttribute("aria-label", button.title);
   themeMenu.querySelectorAll("[data-pick]")
     .forEach((o) => o.setAttribute("aria-checked",
-      String(o.dataset.pick === themePicked()
-        || o.dataset.pick === "paper:" + p)));
+      String(p === "plain"
+        ? o.dataset.pick === themePicked()
+        : o.dataset.pick === "paper:" + p)));
 }
 
 // the menu, made when first opened (PAPERS and the
@@ -928,13 +930,17 @@ function themeItems() {
     .map((k) => opt(k, h("span", {
       class: "theme-sample", "data-sample": k,
       lang: "hy" }, "Աա"), t("theme." + k),
-    () => setTheme(k)));
-  const papers = PAPERS.map((p, i) => opt(
-    "paper:" + p, h("span", {
+    () => {
+      setPaper(PAPERS.indexOf("plain"));
+      setTheme(k);
+    }));
+  const papers = PAPERS.map((p, i) => p === "plain"
+    ? null : opt("paper:" + p, h("span", {
       class: "paper-sample", "data-paper": p,
       lang: "hy" }, "Աա"), t("paper." + p),
-    () => setPaper(i)));
-  // one list: each choice applies on its own
+    () => setPaper(i))).filter(Boolean);
+  // one list, one choice: a theme (on plain paper)
+  // or a paper
   return [h("div", { class: "theme-group" },
     themes.concat(papers))];
 }

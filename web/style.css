@@ -5403,6 +5403,11 @@ body.home .search-wrap {
   .lib-tabs {
     z-index: 22;
   }
+  /* an open menu of the bar is over all of them */
+  body.home .bar:has(.theme-list:not([hidden]),
+    .menu-panel:not([hidden])) {
+    z-index: 30;
+  }
   body.home .bar {
     top: 6px;
     width: auto;
