@@ -427,10 +427,11 @@ blog posts, `library/`, `map/`, ...): the app with
 its own title, description and words, and a
 `sitemap.xml` that `robots.txt` names. Any other path
 gets `404.html`, the plain app, which reads the
-address. To get it into Google, add `nxgir.am` once in
+address. It is in Google: `nxgir.am` was added in
 [Google Search Console](https://search.google.com/search-console)
-(a domain property, proved with a DNS TXT record)
-and submit `https://nxgir.am/sitemap.xml` there.
+(a domain property, proved with a DNS TXT record) on
+2026-11-29, and `https://nxgir.am/sitemap.xml` was
+submitted there. Keep the TXT record in the DNS.
 
 `.github/workflows/pages.yml` builds and publishes it
 on every push to `main`. Turn it on once: in the
