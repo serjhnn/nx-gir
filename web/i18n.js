@@ -427,7 +427,7 @@ const UI = {
       + " կա)։ Այն ինքն իրեն չի թարմացվում։",
     "off.dl": "Ներբեռնել zip-ը",
     // search
-    "s.box": "Որոնել գրքերում",
+    "s.box": "Որոնել գրադարանում",
     "s.where": (part, line) => (part ? "մաս " + part
   + " · " : "") + "տող " + line,
     "s.alllines": (n) => "Բոլոր " + nf(n) + " տողերը →",
@@ -959,7 +959,7 @@ const UI = {
       + " too). It does not update itself.",
     "off.dl": "Download the zip",
     // search
-    "s.box": "Search the books",
+    "s.box": "Search in the library",
     "s.where": (part, line) => (part ? "part " + part
   + " · " : "") + "line " + line,
     "s.alllines": (n) => "All " + nf(n) + " lines →",
@@ -1495,7 +1495,7 @@ const UI = {
       + " Сам он не обновляется.",
     "off.dl": "Скачать zip",
     // search
-    "s.box": "Искать в книгах",
+    "s.box": "Искать в библиотеке",
     "s.where": (part, line) => (part ? "часть " + part
   + " · " : "") + "строка " + line,
     "s.alllines": (n) => "Все " + nf(n) + " "
