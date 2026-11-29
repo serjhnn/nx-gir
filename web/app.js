@@ -895,6 +895,7 @@ function paperNow() {
 }
 
 function drawTheme() {
+  drawBanner();
   button.replaceChildren(
     icon(ICONS[THEME_ICONS[theme()]]));
   const p = paperNow();
@@ -1651,11 +1652,20 @@ window.addEventListener("scroll", () => {
     "scrolled", window.scrollY > 40);
 }, { passive: true });
 
-// the Old book paper has its own picture, made once
-// (scripts/render-banner.py): no filter at runtime
+// the plate of an old book is the banner everywhere
+// but on black, made once (scripts/render-banner.py):
+// no filter at runtime
 function bannerSrc() {
-  return paperNow() === "parchment"
-    ? "banner-book.jpg" : "banner.jpg";
+  return theme() === "black" && paperNow() === "plain"
+    ? "banner.jpg" : "banner-book.jpg";
+}
+
+function drawBanner() {
+  const src = bannerSrc();
+  document.querySelectorAll(".top-banner img")
+    .forEach((im) => {
+      if (!im.src.endsWith(src)) im.src = src;
+    });
 }
 
 // the picture at the very top of the top page,
@@ -6562,11 +6572,7 @@ function applyView() {
     root.dataset.paper = PAPERS[view.paper];
   } else delete root.dataset.paper;
   bakePaper();
-  document.querySelectorAll(".top-banner img")
-    .forEach((im) => {
-      const src = bannerSrc();
-      if (!im.src.endsWith(src)) im.src = src;
-    });
+  drawBanner();
   // the bars in the reader: fixed, or hiding on
   // scrolling down (style.css, .bars-fixed)
   document.body.classList.toggle("bars-fixed",
