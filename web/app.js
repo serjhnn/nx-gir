@@ -279,9 +279,10 @@ const ICONS = {
   // the look menu: the system's (a screen), papyrus
   // (a reed), vellum (a quill), a candle
   screen: ["M4 5h16v11H4z", "M9 20h6M12 16v4"],
-  reed: ["M12 21V9",
-    "M12 13c-4 0-6-3-6-7c4 0 6 3 6 7z",
-    "M12 16c4 0 6-3 6-7c-4 0-6 3-6 7z"],
+  reed: ["M12 22V3",
+    "M12 9c-3 0-5-2-6-5c3 0 5 2 6 5z",
+    "M12 14c3 0 5-2 6-5c-3 0-5 2-6 5z",
+    "M12 19c-3 0-5-2-6-5c3 0 5 2 6 5z"],
   quill: ["M20 4c-8 0-13 5-14 13l-2 3",
     "M20 4c0 8-5 13-13 13", "M9 14h6"],
   candle: ["M9 12h6v9H9z", "M12 12v-2",
@@ -860,7 +861,7 @@ const THEME_ICONS = {
   light: "sun", dark: "moon", black: "night",
   system: "screen" };
 const PAPER_ICONS = {
-  plain: "left", papyrus: "reed", parchment: "scroll",
+  plain: "left", papyrus: "reed", parchment: "book",
   vellum: "quill", candle: "candle" };
 
 function theme() {
