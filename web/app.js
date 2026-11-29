@@ -1738,7 +1738,7 @@ function mapBanner() {
 function mapBannerLink() {
   return h("a", { class: "join-banner map-banner",
     href: "#/map", lang: LANG },
-  h("img", { src: "img/map/base.webp", alt: "",
+  picImg("img/map/base.webp", { alt: "",
     width: "1536", height: "1024",
     loading: "lazy" }),
   h("span", { class: "join-text" },

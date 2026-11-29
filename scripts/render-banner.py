@@ -24,8 +24,10 @@ import numpy as np
 from PIL import Image, ImageFilter
 
 WEB = Path(__file__).resolve().parent.parent / "web"
-# the pictures of the banners (not the painted map)
+# the pictures of the banners (the painted map's
+# banner too; the Map page keeps the map as painted)
 BANNERS = [
+    "img/map/base.webp",
     "banner.jpg",
     "contribute.jpg",
     "zenob-glak-face.jpg",
