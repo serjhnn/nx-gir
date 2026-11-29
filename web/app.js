@@ -5543,7 +5543,9 @@ function settingsPage() {
     FONT_NAMES[f], view.font === i,
     () => set({ font: i }))));
     const picked = themePicked();
-    // one list: each choice applies on its own
+    const plain = PAPERS.indexOf("plain");
+    // one list, one choice (as in the theme menu): a
+    // theme on plain paper, or a paper
     const themes = h("div", { class: "set-grid",
       role: "group",
       "aria-label": t("theme.themes") },
@@ -5551,13 +5553,20 @@ function settingsPage() {
       h("span", { class: "theme-sample",
         "data-sample": k },
       icon(ICONS[THEME_ICONS[k]])),
-      t("theme." + k), picked === k,
-      () => { setTheme(k); draw(); })).concat(
-      PAPERS.map((k, i) => card(h("span", {
-        class: "paper-sample", "data-paper": k },
-      icon(ICONS[PAPER_ICONS[k]])), t("paper." + k),
-      view.paper === i,
-      () => setPaper(i) || draw()))));
+      t("theme." + k),
+      view.paper === plain && picked === k,
+      () => {
+        setPaper(plain);
+        setTheme(k);
+        draw();
+      })).concat(
+      PAPERS.map((k, i) => k === "plain" ? null
+        : card(h("span", {
+          class: "paper-sample", "data-paper": k },
+        icon(ICONS[PAPER_ICONS[k]])), t("paper." + k),
+        view.paper === i,
+        () => setPaper(i) || draw()))
+        .filter(Boolean)));
     box.replaceChildren(
       sample,
       part(t("r.text"),
