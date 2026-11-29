@@ -34,3 +34,25 @@ Sparapet's Taregirk spoke of "chapters 410-513 and
   `build-site.py` too.
 - [ ] Look at each rule in `contents()` and decide:
   chapters, or only a way to move about the part.
+
+## Web worker for search
+
+Idea (2026-11-29): build the search index and run
+queries in a Web Worker, so typing stays smooth.
+Not sure it pays; measure first.
+
+- [ ] Measure the index build and a typical query
+  with the CPU slowed 4-6x (Chrome DevTools). If a
+  query takes under about 50 ms, a worker is not
+  worth the extra memory and code.
+- [ ] If it is: a classic worker from a real file
+  (`web/search-worker.js`, `importScripts()`; no
+  blob: URL, no module worker, for old browsers and
+  the CSP), started on the first search, not at
+  page load.
+- [ ] Keep the index only in the worker; send back
+  the results, not the index (memory).
+- [ ] Fall back to the search on the main thread
+  when `window.Worker` is missing or fails.
+- [ ] Add the file to `offline_list()` and `sw.js`;
+  check the CSP allows `worker-src 'self'`.
