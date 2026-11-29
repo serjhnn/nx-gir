@@ -188,8 +188,7 @@ const UI = {
     "video.play": "Դիտել տեսանյութը",
     "video.note": "Տեսանյութը բեռնվում է YouTube-ից միայն սեղմելուց հետո։",
     "video.youtube": "Դիտել YouTube-ում",
-    "theme.pick": (now, paper) => "Ոճ՝ " + now
-      + (paper ? " · " + paper : ""),
+    "theme.pick": (now) => "Ոճ՝ " + now,
     "theme.system": "Ինչպես համակարգում",
     "theme.themes": "Ոճ",
     "theme.menu": "Ոճ և թուղթ",
@@ -721,8 +720,7 @@ const UI = {
     "video.play": "Play the video",
     "video.note": "The video loads from YouTube only when you play it.",
     "video.youtube": "Watch on YouTube",
-    "theme.pick": (now, paper) => "Theme: " + now
-      + (paper ? " · " + paper : ""),
+    "theme.pick": (now) => "Theme: " + now,
     "theme.system": "As the system",
     "theme.themes": "Theme",
     "theme.menu": "Theme and paper",
@@ -1252,8 +1250,7 @@ const UI = {
     "video.play": "Смотреть видео",
     "video.note": "Видео загружается с YouTube только после нажатия.",
     "video.youtube": "Смотреть на YouTube",
-    "theme.pick": (now, paper) => "Тема: " + now
-      + (paper ? " · " + paper : ""),
+    "theme.pick": (now) => "Тема: " + now,
     "theme.system": "Как в системе",
     "theme.themes": "Тема",
     "theme.menu": "Тема и бумага",

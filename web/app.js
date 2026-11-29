@@ -915,9 +915,9 @@ function drawTheme() {
   // a paper, if one is picked, else the theme
   button.replaceChildren(icon(ICONS[p === "plain"
     ? THEME_ICONS[theme()] : PAPER_ICONS[p]]));
-  button.title = t("theme.pick",
-    t("theme." + themePicked()),
-    p === "plain" ? "" : t("paper." + p));
+  // one choice: the paper's name, else the theme's
+  button.title = t("theme.pick", p === "plain"
+    ? t("theme." + themePicked()) : t("paper." + p));
   button.setAttribute("aria-label", button.title);
   themeMenu.querySelectorAll("[data-pick]")
     .forEach((o) => o.setAttribute("aria-checked",
