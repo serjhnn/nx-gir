@@ -849,7 +849,7 @@ h1 {
   .top-btns > .theme-menu {
     margin-left: auto;
   }
-  /* the menu across the bar, not off its left */
+  /* the menu under the bar, narrow, at its right */
   .bar {
     position: relative;
   }
@@ -858,9 +858,9 @@ h1 {
   }
   .top-btns > .theme-menu > .theme-list {
     top: 3.4rem;
-    left: 16px;
+    left: auto;
     right: 16px;
-    width: auto;
+    width: min(15rem, calc(100vw - 32px));
   }
   .lang-slider {
     order: 3;
