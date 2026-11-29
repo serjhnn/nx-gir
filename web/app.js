@@ -1652,18 +1652,27 @@ window.addEventListener("scroll", () => {
     "scrolled", window.scrollY > 40);
 }, { passive: true });
 
-// the plate of an old book is the banner everywhere
-// but on black, made once (scripts/render-banner.py):
-// no filter at runtime
-function bannerSrc() {
-  return theme() === "black" && paperNow() === "plain"
-    ? "banner.jpg" : "banner-book.jpg";
+// the banners are plates from an old book everywhere
+// but on black: x.jpg is shown as x-book.jpg, made
+// once (scripts/render-banner.py), so the page does
+// no filtering. An img with data-pic is redrawn when
+// the theme or the paper changes (drawBanner())
+function pic(name) {
+  if (theme() === "black" && paperNow() === "plain") {
+    return name;
+  }
+  return name.replace(/(\.\w+)$/, "-book$1");
+}
+
+function picImg(name, attrs) {
+  return h("img", Object.assign(
+    { src: pic(name), "data-pic": name }, attrs));
 }
 
 function drawBanner() {
-  const src = bannerSrc();
-  document.querySelectorAll(".top-banner img")
+  document.querySelectorAll("img[data-pic]")
     .forEach((im) => {
+      const src = pic(im.dataset.pic);
       if (!im.src.endsWith(src)) im.src = src;
     });
 }
@@ -1674,7 +1683,7 @@ function drawBanner() {
 // is for a keyboard
 function topBanner() {
   return h("div", { class: "top-banner" },
-    h("img", { src: bannerSrc(), alt: "",
+    picImg("banner.jpg", { alt: "",
       width: "1600", height: "550",
       fetchpriority: "high" }),
     h("a", { class: "banner-all", href: "#/about",
@@ -1708,7 +1717,7 @@ function devBanner() {
 function joinBanner() {
   return h("a", { class: "join-banner",
     href: "#/contribute", lang: LANG },
-  h("img", { src: "contribute.jpg", alt: "",
+  picImg("contribute.jpg", { alt: "",
     width: "1200", height: "675" }),
   h("span", { class: "join-text" },
     h("b", {}, t("join.title")),
@@ -1750,7 +1759,7 @@ function newsBanner(a = NEWS[0],
   const to = "#/news/" + a.id;
   return h("div", { class: "join-banner news-banner",
     lang },
-  h("img", { src: a.face, alt: "",
+  picImg(a.face, { alt: "",
     width: "600", height: "400" }),
   // the whole banner, for a mouse or a finger; the
   // links below are for a keyboard

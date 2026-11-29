@@ -11,9 +11,10 @@ and numpy.
   render-banner.py --out DIR   write there, not beside
                                the picture
 
-web/x.jpg gives web/x-book.jpg. The page uses
-banner-book.jpg (bannerSrc() in app.js); the others
-are made when wanted.
+web/x.jpg gives web/x-book.jpg. The page shows it in
+place of x.jpg on every theme but black (pic() in
+app.js). Run it again after a new banner picture, and
+list the picture in BANNERS.
 """
 
 import argparse
