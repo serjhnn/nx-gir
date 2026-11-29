@@ -3844,6 +3844,15 @@ body.reading.full .bar {
   color: #e8e6de;
 }
 
+/* an icon in a sample, drawn in its color */
+.theme-sample svg,
+.paper-sample svg {
+  display: block;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0.15rem auto;
+}
+
 /* the system's: half light, half dark */
 .theme-sample[data-sample="system"] {
   border-color: #8a8880;

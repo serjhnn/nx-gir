@@ -276,6 +276,16 @@ const ICONS = {
     "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z",
     "M17 3v4M15 5h4",
   ],
+  // the look menu: the system's (a screen), papyrus
+  // (a reed), vellum (a quill), a candle
+  screen: ["M4 5h16v11H4z", "M9 20h6M12 16v4"],
+  reed: ["M12 21V9",
+    "M12 13c-4 0-6-3-6-7c4 0 6 3 6 7z",
+    "M12 16c4 0 6-3 6-7c-4 0-6 3-6 7z"],
+  quill: ["M20 4c-8 0-13 5-14 13l-2 3",
+    "M20 4c0 8-5 13-13 13", "M9 14h6"],
+  candle: ["M9 12h6v9H9z", "M12 12v-2",
+    "M12 3c2 2 2 4 0 6c-2-2-2-4 0-6z"],
   left: ["M4 6h16M4 10h10M4 14h16M4 18h10"],
   // lines with an up-down arrow beside them
   spacing: ["M11 6h9M11 12h9M11 18h9",
@@ -847,7 +857,11 @@ button.setAttribute("aria-expanded", "false");
 
 const THEMES = ["light", "dark", "black"];
 const THEME_ICONS = {
-  light: "sun", dark: "moon", black: "night" };
+  light: "sun", dark: "moon", black: "night",
+  system: "screen" };
+const PAPER_ICONS = {
+  plain: "left", papyrus: "reed", parchment: "scroll",
+  vellum: "quill", candle: "candle" };
 
 function theme() {
   const t = document.documentElement.dataset.theme;
@@ -929,16 +943,16 @@ function themeItems() {
   };
   const themes = ["system"].concat(THEMES)
     .map((k) => opt(k, h("span", {
-      class: "theme-sample", "data-sample": k,
-      lang: "hy" }, "Աա"), t("theme." + k),
+      class: "theme-sample", "data-sample": k },
+    icon(ICONS[THEME_ICONS[k]])), t("theme." + k),
     () => {
       setPaper(PAPERS.indexOf("plain"));
       setTheme(k);
     }));
   const papers = PAPERS.map((p, i) => p === "plain"
     ? null : opt("paper:" + p, h("span", {
-      class: "paper-sample", "data-paper": p,
-      lang: "hy" }, "Աա"), t("paper." + p),
+      class: "paper-sample", "data-paper": p },
+    icon(ICONS[PAPER_ICONS[p]])), t("paper." + p),
     () => setPaper(i))).filter(Boolean);
   // one list, one choice: a theme (on plain paper)
   // or a paper
@@ -5533,12 +5547,13 @@ function settingsPage() {
       "aria-label": t("theme.themes") },
     ["system"].concat(THEMES).map((k) => card(
       h("span", { class: "theme-sample",
-        "data-sample": k, lang: "hy" }, "Աա"),
+        "data-sample": k },
+      icon(ICONS[THEME_ICONS[k]])),
       t("theme." + k), picked === k,
       () => { setTheme(k); draw(); })).concat(
       PAPERS.map((k, i) => card(h("span", {
-        class: "paper-sample", "data-paper": k,
-        lang: "hy" }, "Աա"), t("paper." + k),
+        class: "paper-sample", "data-paper": k },
+      icon(ICONS[PAPER_ICONS[k]])), t("paper." + k),
       view.paper === i,
       () => setPaper(i) || draw()))));
     box.replaceChildren(
