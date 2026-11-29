@@ -911,9 +911,10 @@ function paperNow() {
 
 function drawTheme() {
   drawBanner();
-  button.replaceChildren(
-    icon(ICONS[THEME_ICONS[theme()]]));
   const p = paperNow();
+  // a paper, if one is picked, else the theme
+  button.replaceChildren(icon(ICONS[p === "plain"
+    ? THEME_ICONS[theme()] : PAPER_ICONS[p]]));
   button.title = t("theme.pick",
     t("theme." + themePicked()),
     p === "plain" ? "" : t("paper." + p));
