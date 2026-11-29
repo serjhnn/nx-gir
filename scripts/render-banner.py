@@ -1,19 +1,35 @@
 #!/usr/bin/env python3
-"""Make web/banner-book.jpg, the top banner as a plate
-from an old book (shown on the Old book paper).
+"""Make the banners look like plates from an old book.
 
-The picture is web/banner.jpg faded to brown ink on
-yellowed paper: grain, spots of age, browned edges.
-Done once here, so the page does no filtering of its
-own. Needs Pillow and numpy.
+Each picture is faded to brown ink on yellowed paper:
+grain, spots of age, browned edges. Done once here, so
+the page does no filtering of its own. Needs Pillow
+and numpy.
+
+  render-banner.py             all the banners (BANNERS)
+  render-banner.py a.jpg ...   only these pictures
+  render-banner.py --out DIR   write there, not beside
+                               the picture
+
+web/x.jpg gives web/x-book.jpg. The page uses
+banner-book.jpg (bannerSrc() in app.js); the others
+are made when wanted.
 """
 
+import argparse
 from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageFilter
 
 WEB = Path(__file__).resolve().parent.parent / "web"
+# the pictures of the banners (not the painted map)
+BANNERS = [
+    "banner.jpg",
+    "contribute.jpg",
+    "zenob-glak-face.jpg",
+    "smbat-sparapet-face.jpg",
+]
 INK = np.array([52, 32, 16], float)
 PAPER = np.array([240, 222, 176], float)
 EDGE = np.array([150, 100, 52], float)
@@ -34,6 +50,8 @@ def make(src, out, seed=7):
     rng = np.random.default_rng(seed)
     im = Image.open(src).convert("RGB")
     w, h = im.size
+    # sizes of the effects are for a picture 1600 wide
+    sc = w / 1600
     rgb = np.asarray(im, np.float32)
     lum = rgb @ np.array([0.299, 0.587, 0.114])
     lum = (lum / 255) ** 0.8
@@ -42,12 +60,12 @@ def make(src, out, seed=7):
     k = lum[..., None]
     out_rgb = INK + (PAPER - INK) * k
     # grain, fine and uneven
-    fine = noise(rng, (h, w), 0.7)
+    fine = noise(rng, (h, w), 0.7 * sc)
     out_rgb *= (0.9 + 0.2 * fine)[..., None]
     # soft stains, a few darker spots of age
-    cloud = noise(rng, (h, w), 40)
+    cloud = noise(rng, (h, w), 40 * sc)
     out_rgb *= (0.82 + 0.3 * cloud)[..., None]
-    spots = noise(rng, (h, w), 6)
+    spots = noise(rng, (h, w), 6 * sc)
     spots = np.clip((spots - 0.78) * 5, 0, 1)
     out_rgb *= (1 - 0.3 * spots)[..., None]
     # browned edges, more at the sides
@@ -65,6 +83,28 @@ def make(src, out, seed=7):
     )
 
 
+def main():
+    ap = argparse.ArgumentParser(
+        description=__doc__,
+        formatter_class=argparse.RawTextHelpFormatter,
+    )
+    ap.add_argument(
+        "pictures",
+        nargs="*",
+        help="pictures to convert (default: BANNERS)",
+    )
+    ap.add_argument("--out", help="the folder to write")
+    a = ap.parse_args()
+    srcs = [Path(p) for p in a.pictures]
+    if not srcs:
+        srcs = [WEB / b for b in BANNERS]
+    for src in srcs:
+        dest = Path(a.out) if a.out else src.parent
+        dest.mkdir(parents=True, exist_ok=True)
+        out = dest / f"{src.stem}-book{src.suffix}"
+        make(src, out)
+        print("wrote", out)
+
+
 if __name__ == "__main__":
-    make(WEB / "banner.jpg", WEB / "banner-book.jpg")
-    print("wrote", WEB / "banner-book.jpg")
+    main()
