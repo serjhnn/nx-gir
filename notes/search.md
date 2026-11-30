@@ -249,6 +249,10 @@ Run `check-limits.py --site --record` after it.
      queries from real lines (2026-11-30): it brings 14
      of the 32 misses into the first 20.
 
+The story, the examples, the measured numbers and how
+to test step 4: `search-similar-lines.md`; the evaluation
+scripts are in `search-eval/`.
+
 ## Open questions
 
 None now.

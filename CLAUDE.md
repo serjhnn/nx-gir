@@ -530,7 +530,10 @@
   author also by its English and Russian names from
   `authors/` (`/api/authors`); tested in
   `tests/test_search.py`. The plan, what is built
-  and what is next: `notes/search.md`
+  and what is next: `notes/search.md`; similar lines,
+  phrases and slips (the story, the numbers, how to test
+  and the evaluation in `notes/search-eval/`):
+  `notes/search-similar-lines.md`
 - `scripts/build-site.py`: the read-only copy of the
   web reader for GitHub Pages (`site/`, published by
   `.github/workflows/pages.yml`): the answers of the
