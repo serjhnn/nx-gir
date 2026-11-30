@@ -1502,6 +1502,19 @@ function rememberTab(hash, y) {
   }
 }
 
+// Continue: the book read last, else the readings
+async function continueTo() {
+  let to = "#/recent";
+  try {
+    const data = await api("recent");
+    const last = data.items[0];
+    if (last) to = "#/read/" + enc(last.name);
+  } catch (err) {
+    // the list of readings instead
+  }
+  goTo(to);
+}
+
 async function tabClick(e) {
   const a = e.target.closest("a[data-tab]");
   if (!a || e.defaultPrevented) return;
@@ -1511,15 +1524,7 @@ async function tabClick(e) {
   if (key === "continue") {
     e.preventDefault();
     if (now === "continue") return; // already reading
-    let to = "#/recent";
-    try {
-      const data = await api("recent");
-      const last = data.items[0];
-      if (last) to = "#/read/" + enc(last.name);
-    } catch (err) {
-      // the list of readings instead
-    }
-    goTo(to);
+    continueTo();
   } else if (key === now) {
     if (window.scrollY > 4) {
       e.preventDefault();
@@ -1647,20 +1652,22 @@ function sideNav() {
   icon(ICONS.menu));
   toggle.addEventListener("click", () => set(
     state() === "open" ? "rail" : "open"));
-  const link = ([href, ic, label]) => {
+  const link = ([href, ic, label, key]) => {
     const a = ic !== "logo" ? menuLink(
       [href, ic, label]) : h("a", { class: "icon-btn",
       href }, logoMark(), t(label));
     // the name stays as a tip in the rail
     a.title = t(label);
-    a.dataset.page = href.split("/")[1];
+    // Continue opens the book, not the readings
+    if (key === "continue") a.dataset.continue = "1";
+    else a.dataset.page = href.split("/")[1];
     return a;
   };
   const mark = () => {
     const top = hashNow().slice(1).split(/[/?]/)[1];
     const now = tabFor(hashNow().replace(/^#\/?/, ""));
     for (const a of nav.querySelectorAll("a")) {
-      const k = a.dataset.page;
+      const k = a.dataset.page || "-";
       const on = k === (top || "")
         || (k === "library" && now === "library");
       if (on) a.setAttribute("aria-current", "page");
@@ -1677,6 +1684,8 @@ function sideNav() {
         h("span", {}, t("nav.menu"))),
       ...[[["#/", "logo", "nav.home"],
         ["#/library", "book", "nav.library"],
+        ["#/recent", "resume", "nav.continue",
+          "continue"],
         ["#/search", "search", "nav.search"]],
       ...MORE].map((g, i) => h("div",
         { class: "side-group" },
@@ -1686,6 +1695,12 @@ function sideNav() {
     mark();
   };
   draw();
+  nav.addEventListener("click", (e) => {
+    const a = e.target.closest("a[data-continue]");
+    if (!a || e.defaultPrevented) return;
+    e.preventDefault();
+    continueTo();
+  });
   window.addEventListener("langchange", draw);
   window.addEventListener("navigate", mark);
   document.body.append(nav, toggle);
