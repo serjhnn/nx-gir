@@ -9092,6 +9092,9 @@ async function searchPage(query) {
       h("a", { href: "#/" }, t("home"))),
     h("h1", {}, t("nav.search")),
     withHome(searchBox(q)),
+    // for an exact match: the words in quotes
+    q.match(SEARCH_WORD) ? h("p", { class: "hint s-tip" },
+      t("s.exact")) : null,
   ];
   const say = (...x) => show(...head,
     h("p", { class: "sub" }, ...x));

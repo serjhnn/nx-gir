@@ -456,6 +456,8 @@ const UI = {
     "s.q": "Որոնում՝ ",
     "s.nth": (r, n) => "արդյունք " + nf(r) + " / " + nf(n),
     "s.msim": "Նման",
+    "s.exact": "Ճշգրիտ համընկնման համար բառերը գրեք"
+      + " չակերտներում՝ \"արքային Հայոց\"։",
     "s.first": (n) => "Որոնվում են միայն առաջին " + n
       + " բառը։",
     "s.missing": "Չեն գտնվել․",
@@ -1008,6 +1010,8 @@ const UI = {
     "s.q": "Search: ",
     "s.nth": (r, n) => "result " + nf(r) + " of " + nf(n),
     "s.msim": "Similar",
+    "s.exact": "For an exact match, write the words in"
+      + " quotes: \"արքային Հայոց\".",
     "s.first": (n) => "Only the first " + n
       + " words are searched.",
     "s.missing": "Not found:",
@@ -1567,6 +1571,8 @@ const UI = {
     "s.nth": (r, n) => "результат " + nf(r) + " из "
   + nf(n),
     "s.msim": "Похожие",
+    "s.exact": "Для точного совпадения пишите слова в"
+      + " кавычках: \"արքային Հայոց\".",
     "s.first": (n) => "Ищутся только первые " + n
       + " слов.",
     "s.missing": "Не найдены:",

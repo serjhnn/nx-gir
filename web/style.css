@@ -4795,6 +4795,10 @@ body.home .search-wrap {
 .s-modes {
   margin-top: 0.4rem;
 }
+/* the note under the search box: exact match */
+.s-tip {
+  margin: 0.5rem 0 1rem;
+}
 /* "search deeper": reads more of the lines found */
 .s-deeper {
   display: table;
