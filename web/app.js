@@ -1403,7 +1403,12 @@ function headerMenu() {
     panel.hidden = !on;
     more.setAttribute("aria-expanded", String(on));
   };
-  more.addEventListener("click", () => open(panel.hidden));
+  more.addEventListener("click", () => {
+    if (typeof sideWide === "function" && sideWide()) {
+      setSide(!document.documentElement.classList
+        .contains("side-off"));
+    } else open(panel.hidden);
+  });
   panel.addEventListener("click", (e) => {
     if (e.target.closest("a")) open(false);
   });
@@ -1610,6 +1615,75 @@ const tabs = tabBar();
 // the ☰ menu of the wider pages: every page of the tab
 // bar and its More sheet (MORE is defined above)
 headerMenu();
+
+// the menu at the left of a wide screen (desktop
+// mode, 60rem and more, not in the reader): the
+// same pages as the ☰ list; the ☰ button and the
+// button in its head hide it and show it again
+// (.side-off on <html>, kept as nxgir-side)
+const sideWide = () => window.matchMedia(
+  "(min-width: 60rem)").matches
+  && document.documentElement.classList
+    .contains("wide")
+  && !document.body.classList.contains("reading");
+
+function sideNav() {
+  const html = document.documentElement;
+  try {
+    if (localStorage.getItem("nxgir-side") === "0") {
+      html.classList.add("side-off");
+    }
+  } catch (e) {}
+  const nav = h("nav", { class: "sidenav" });
+  const set = (off) => {
+    html.classList.toggle("side-off", off);
+    try {
+      localStorage.setItem("nxgir-side",
+        off ? "0" : "1");
+    } catch (e) {}
+    window.dispatchEvent(new Event("sidechange"));
+  };
+  const link = ([href, ic, label]) => {
+    if (ic !== "logo") return menuLink(
+      [href, ic, label]);
+    return h("a", { class: "icon-btn", href },
+      logoMark(), t(label));
+  };
+  const mark = () => {
+    const top = hashNow().slice(1).split(/[/?]/)[1];
+    const now = tabFor(hashNow().replace(/^#\/?/, ""));
+    for (const a of nav.querySelectorAll("a")) {
+      const k = a.getAttribute("href").split("/")[1];
+      const on = k === (top || "")
+        || (k === "library" && now === "library");
+      if (on) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    }
+  };
+  const draw = () => {
+    nav.lang = LANG;
+    nav.setAttribute("aria-label", t("nav.menu"));
+    const hide = h("button", { class: "icon-btn side-x",
+      type: "button", title: t("nav.hide"),
+      "aria-label": t("nav.hide") }, icon(ICONS.back));
+    hide.addEventListener("click", () => set(true));
+    nav.replaceChildren(
+      h("div", { class: "side-head" },
+        h("span", {}, t("nav.menu")), hide),
+      ...[[["#/", "logo", "nav.home"],
+        ["#/library", "book", "nav.library"],
+        ["#/search", "search", "nav.search"]],
+      ...MORE].map((g) => h("div",
+        { class: "side-group" }, g.map(link))));
+    mark();
+  };
+  draw();
+  window.addEventListener("langchange", draw);
+  window.addEventListener("navigate", mark);
+  document.body.append(nav);
+  return set;
+}
+const setSide = sideNav();
 
 // in the reader the bars (the tab bar, the toolbar
 // at the top) show on scrolling up, and go again on

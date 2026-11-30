@@ -6195,3 +6195,103 @@ button.cta-main {
 .contact {
   scroll-margin-top: 4rem;
 }
+
+/* -- the menu at the left of a wide screen
+   (sideNav() in app.js): desktop mode, 60rem and
+   more, not in the reader. The page moves right to
+   make room for it, and back when it is hidden
+   (.side-off on <html>) -- */
+
+.sidenav {
+  display: none;
+}
+
+@media (min-width: 60rem) {
+  .wide .sidenav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 30;
+    width: 14rem;
+    padding: 12px 10px 2rem;
+    overflow-y: auto;
+    background-color: var(--bg);
+    background-image: var(--paper-img);
+    background-size: var(--paper-size);
+    background-attachment: fixed;
+    border-right: 1px solid var(--rule);
+  }
+  .wide .sidenav .side-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 8px 0 12px;
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .wide .sidenav .side-x {
+    padding: 6px 8px;
+  }
+  .wide .sidenav .side-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--rule);
+  }
+  .wide .sidenav .side-group:first-of-type {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .wide .sidenav a.icon-btn {
+    display: flex;
+    gap: 0.7rem;
+    width: auto;
+    padding: 0.5rem 0.7rem;
+    border-color: transparent;
+    border-radius: 10px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .wide .sidenav a.icon-btn svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--accent-ink);
+  }
+  .wide .sidenav a.icon-btn:hover {
+    background: var(--hover);
+  }
+  .wide .sidenav a[aria-current="page"] {
+    background: var(--hover);
+    border-color: var(--accent);
+  }
+  /* the page, to the right of it */
+  .wide body .bar,
+  .wide body main {
+    margin-left: max(14rem,
+      calc((100% - 44rem) / 2));
+    margin-right: auto;
+  }
+}
+
+/* hidden, or in the reader: no menu, the page back
+   in the middle (same weight as the rules above,
+   and after them) */
+:root.side-off .sidenav,
+body.reading .sidenav {
+  display: none;
+}
+
+:root.side-off body .bar,
+:root.side-off body main,
+:root.wide body.reading .bar,
+:root.wide body.reading main {
+  margin-left: auto;
+}

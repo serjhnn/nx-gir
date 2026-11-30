@@ -121,3 +121,7 @@ The whole site speaks the language you choose: press Հայ, Eng or Рус at th
 ## About the project
 
 The About page, linked from the footer and from the author's name there, says what nxGir is, what you can do with it and who makes it.
+
+## A menu at the left on a computer
+
+On a wide screen in desktop mode, a menu with every page stands at the left, the current page marked. The ☰ button at the top, or the arrow in its head, hides it and shows it again, and the site remembers your choice. It is not in the reader, where the text has the whole width; on a phone the tab bar is used instead.
