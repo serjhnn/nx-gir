@@ -6183,7 +6183,7 @@ button.cta-main {
     align-items: center;
     /* beside the ☰ button, which stands over it */
     height: 40px;
-    padding: 2px 0 0 68px;
+    padding: 0 0 0 68px;
     color: var(--muted);
     /* the page's font, the size of the items below */
     font-family: inherit;
@@ -6192,18 +6192,24 @@ button.cta-main {
     text-transform: uppercase;
     letter-spacing: 0.08em;
   }
+  /* centered by its capitals, in any font */
+  .wide .sidenav .side-head span {
+    text-box: trim-both cap alphabetic;
+  }
   /* the ☰ button in the upper left corner of the
      page, over the menu when it is open and where
      the menu was when it is hidden */
   .wide .side-toggle {
     display: flex;
-    justify-content: center;
+    /* its icon over the icons of the items below it
+       (their padding), in the rail over the middle */
+    justify-content: flex-start;
     box-sizing: border-box;
     /* as wide as an item of the rail (--side-w less
        the padding and the border), in every state */
     width: calc(4.4rem - 17px);
     height: 40px;
-    padding: 0;
+    padding: 0 0 0 0.7rem;
     border-radius: 10px;
     color: var(--accent-ink);
     /* no frame until the pointer is over it */
@@ -6213,6 +6219,11 @@ button.cta-main {
     top: 12px;
     left: 8px;
     z-index: 31;
+  }
+  .wide .side-toggle svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
   }
   .wide .side-toggle:hover,
   .wide .side-toggle:focus-visible {
@@ -6273,6 +6284,10 @@ button.cta-main {
 :is(:root.side-rail, :root:has(body.reading)) .sidenav {
   gap: 0.5rem;
   padding: 64px 8px 2rem;
+}
+:root.side-rail .side-toggle {
+  justify-content: center;
+  padding: 0;
 }
 :is(:root.side-rail, :root:has(body.reading)) .sidenav .side-head,
 :is(:root.side-rail, :root:has(body.reading)) .sidenav .side-sec {
