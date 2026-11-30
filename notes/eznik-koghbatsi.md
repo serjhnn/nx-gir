@@ -9,19 +9,15 @@ Files:
 
 The work is in four books. The two Grabar files are
 titled `Եղծ աղանդոց · 1/2` and `Եղծ աղանդոց · 2/2`.
-Part 1 has 976 lines and part 2 has 430. Every
-translation line is the same paragraph as the Grabar
-line at the same number, and blank lines are in the
-same places. The line numbers and ranges in this note
-are "reader lines" (one sentence each, as the reader
-shows them), not file lines: part 1 has 2,042 and
-part 2 has 904 of them.
+Both files were split into one sentence per line,
+retaining paragraph breaks. The wording of the Grabar
+files was not changed by the sentence split.
 
 ## Part 1
 
 Translated in full on 2026-12-01 by GPT-6 into modern
-Eastern Armenian. The translation has the same 976
-lines and blank-line positions as the Grabar.
+Eastern Armenian. The translation has the same 2,042
+reader lines and blank-line positions as the Grabar.
 All 63 section markers are copied exactly. The
 structural check reports: lines and blank lines match;
 no changed locked lines; no old spelling `եւ`; no Latin
@@ -73,7 +69,7 @@ Doubtful OCR readings remain a matter for human review.
 ## Part 2
 
 Translated in full on 2026-12-01 by GPT-6 into modern
-Eastern Armenian. The translation has the same 430
+Eastern Armenian. The translation has the same 904
 lines and blank-line positions as the Grabar. All 26
 section markers are copied exactly. The structural
 check found no missing sentence endings, no old
