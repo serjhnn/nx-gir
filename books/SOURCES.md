@@ -533,6 +533,13 @@ reader lines; no `։` lacked a following space.
 The translation leaves out Digilib's inline page
 references and page-folio marks, and joins words split
 by page breaks. The section markers are kept exactly.
+
+The first part contains a repeated passage: the block
+under `[Գ]` repeats the preceding block under `[Բ]`.
+This repetition is present in the Grabar source and was
+preserved in the translation. The first part has one
+instance of `։` without a following space; this was
+counted when splitting it into reader lines.
 Choices and uncertain readings for the translation
 are in `notes/eznik-koghbatsi.md`.
 
