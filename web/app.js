@@ -9087,6 +9087,9 @@ async function searchPage(query) {
     .split(",").filter(Boolean));
   document.title = (q ? q + " · " : "")
     + t("nav.search") + " · " + NAME;
+  // the blog post on how search works
+  const how = () => h("a", { class: "s-how",
+    href: "#/blog/search" }, t("s.how") + " →");
   const head = [
     h("p", { class: "crumbs" },
       h("a", { href: "#/" }, t("home"))),
@@ -9094,12 +9097,12 @@ async function searchPage(query) {
     withHome(searchBox(q)),
     // for an exact match: the words in quotes
     q.match(SEARCH_WORD) ? h("p", { class: "hint s-tip" },
-      t("s.exact")) : null,
+      t("s.exact"), " ", how()) : null,
   ];
   const say = (...x) => show(...head,
     h("p", { class: "sub" }, ...x));
   if (!q.match(SEARCH_WORD)) {
-    say(t("s.hint"));
+    say(t("s.hint"), " ", how());
     return;
   }
   // the first search of `nxgir web` waits for its

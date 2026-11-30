@@ -4799,6 +4799,11 @@ body.home .search-wrap {
 .s-tip {
   margin: 0.5rem 0 1rem;
 }
+/* the small link to the post on how search works */
+.s-how {
+  color: var(--accent);
+  white-space: nowrap;
+}
 /* "search deeper": reads more of the lines found */
 .s-deeper {
   display: table;
