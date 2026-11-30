@@ -6147,7 +6147,7 @@ button.cta-main {
   --side-w: 15.5rem;
 }
 
-:root.side-rail {
+:is(:root.side-rail, :root:has(body.reading)) {
   --side-w: 4.4rem;
 }
 
@@ -6271,38 +6271,49 @@ button.cta-main {
 
 /* the rail: icons only, the names are tips (same
    weight as the rules above, and after them) */
-:root.side-rail .sidenav {
+:is(:root.side-rail, :root:has(body.reading)) .sidenav {
   gap: 0.5rem;
   padding: 64px 8px 2rem;
 }
-:root.side-rail .sidenav .side-head,
-:root.side-rail .sidenav .side-sec {
+:is(:root.side-rail, :root:has(body.reading)) .sidenav .side-head,
+:is(:root.side-rail, :root:has(body.reading)) .sidenav .side-sec {
   display: none;
 }
-:root.side-rail .sidenav .side-group + .side-group {
+:is(:root.side-rail, :root:has(body.reading)) .sidenav .side-group + .side-group {
   padding-top: 0.5rem;
   border-top: 1px solid var(--rule);
 }
-:root.side-rail .sidenav a.icon-btn {
+:is(:root.side-rail, :root:has(body.reading)) .sidenav a.icon-btn {
   justify-content: center;
   /* the hidden name is still an item of the row */
   gap: 0;
   padding: 0;
   font-size: 0;
 }
-:root.side-rail .sidenav a.icon-btn svg {
+:is(:root.side-rail, :root:has(body.reading)) .sidenav a.icon-btn svg {
   width: 22px;
   height: 22px;
 }
 
-/* in the reader: no menu, the page back in the
-   middle */
-body.reading .sidenav,
+/* in the reader the menu is only the rail, with no
+   ☰ button, and the page keeps clear of it: its own
+   room (the body's padding), centered in what is
+   left */
 :root.wide body.reading .side-toggle {
   display: none;
+}
+
+:root:has(body.reading) .sidenav {
+  padding-top: 12px;
 }
 
 :root.wide body.reading .bar,
 :root.wide body.reading main {
   margin-left: auto;
+}
+
+@media (min-width: 60rem) {
+  .wide body.reading {
+    padding-left: var(--side-w);
+  }
 }

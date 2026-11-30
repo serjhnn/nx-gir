@@ -1629,7 +1629,9 @@ function sideNav() {
     const top = hashNow().slice(1).split(/[/?]/)[1];
     const now = tabFor(hashNow().replace(/^#\/?/, ""));
     for (const a of nav.querySelectorAll("a")) {
-      const k = a.dataset.page || "-";
+      // reading a book is Continue
+      const k = a.dataset.continue ? "read"
+        : a.dataset.page || "-";
       const on = k === (top || "")
         || (k === "library" && now === "library");
       if (on) a.setAttribute("aria-current", "page");
@@ -1661,6 +1663,7 @@ function sideNav() {
     const a = e.target.closest("a[data-continue]");
     if (!a || e.defaultPrevented) return;
     e.preventDefault();
+    if (hashNow().startsWith("#/read/")) return;
     continueTo();
   });
   window.addEventListener("langchange", draw);
