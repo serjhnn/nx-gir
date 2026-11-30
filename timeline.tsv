@@ -135,5 +135,7 @@
 2026-11-30	Site		A menu at the left	On a wide screen the pages stand in a menu at the left, which the menu button hides and shows again.	
 2026-11-30	Site		Search for similar lines	Two to four words list the nearest lines, ranked, with typos corrected; quotes search an exact phrase.	
 2026-11-30	Site		Search deeper and better ranking	Long lines and slips find their line, common words count in the ranking, and a button reads up to 800 lines when more match.	
+2026-12-01	Translation	*	Eznik, Եղծ աղանդոց part 1	The first part of Eznik Koghbatsi's work is available in modern Eastern Armenian, line by line with the Grabar.	grabar/eznik-koghbatsi/1-yeghts-aghandots/01.txt
+2026-12-01	Translation	*	Eznik, Եղծ աղանդոց part 2	The second part of Eznik Koghbatsi's work is available in modern Eastern Armenian, line by line with the Grabar.	grabar/eznik-koghbatsi/1-yeghts-aghandots/02.txt
 next	Translation		All of Amaran hator in modern Armenian	Then the other works of Grigor Tatevatsi.	
 next	Site		A contents page for each book	What each part of a book is about.	

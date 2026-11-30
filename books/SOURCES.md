@@ -510,6 +510,39 @@ Notes:
   `ashkharhabar/` (no `։` without a following space
   in any of these files).
 
+## grabar/eznik-koghbatsi/
+
+Եղծ աղանդոց, the four-book work of Եզնիկ Կողբացի
+(Eznik Koghbatsi), from Digilib, book
+[162](https://www.digilib.am/book/162/). The work is
+in the public domain; Digilib does not state a license
+for its typed copy.
+
+| Folder | Work | Digilib | Parts |
+|--------|------|---------|------:|
+| `1-yeghts-aghandots/` | Եղծ աղանդոց | [162](https://www.digilib.am/book/162/) | 2 |
+
+The Grabar files `01.txt` and `02.txt` are the two
+parts. They were cut into reader lines: one sentence
+per line after `։`, with a blank line where a Digilib
+paragraph ended. Only line breaks changed. Part 1 has
+976 source lines and 2,042 reader lines; one `։` had
+no space after it. Part 2 has 430 source lines and 904
+reader lines; no `։` lacked a following space.
+
+The translation leaves out Digilib's inline page
+references and page-folio marks, and joins words split
+by page breaks. The section markers are kept exactly.
+
+The first part contains a repeated passage: the block
+under `[Գ]` repeats the preceding block under `[Բ]`.
+This repetition is present in the Grabar source and was
+preserved in the translation. The first part has one
+instance of `։` without a following space; this was
+counted when splitting it into reader lines.
+Choices and uncertain readings for the translation
+are in `notes/eznik-koghbatsi.md`.
+
 ## grabar/grigor-narekatsi/
 
 The Book of Lamentations of Grigor Narekatsi
