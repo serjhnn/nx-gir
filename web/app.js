@@ -8534,7 +8534,8 @@ function lineScore(text, groups, wt) {
   }
   const have = [...new Set(ev.map((e) => e[1]))];
   if (!have.length) {
-    return { m: 0, gap: 0, inorder: false, score: 0 };
+    return { m: 0, gap: 0, inorder: false, score: 0,
+      have: [] };
   }
   // the shortest stretch with each word found
   const count = new Map();
@@ -8564,7 +8565,7 @@ function lineScore(text, groups, wt) {
   const cov = have.reduce((s, i) => s + wt[i], 0) / all;
   const score = cov * (0.35 + 0.65 / (1 + gap / 5))
     + (inorder && have.length > 1 ? 0.05 : 0);
-  return { m: have.length, gap, inorder, score };
+  return { m: have.length, gap, inorder, score, have };
 }
 
 // does a line have the words of a phrase, each next to
@@ -8599,10 +8600,16 @@ async function textsOf(ids, parts) {
 // The lines nearest to the words: those with all of
 // them, then those with all but one (a lone word of
 // two only if it is rare), the best RANK_MAX by their
-// weight read and ranked (lineScore). {ranked, cut}.
-async function similarLines(alive, parts) {
+// weight read and ranked (lineScore). A word too common
+// to search (`common`, [word, lines]) picks no line but
+// counts when the lines are ranked: it is looked for in
+// their text, so that "եւ պատարագ ի" prefers the lines
+// with those words in a row. {ranked, cut}.
+async function similarLines(alive, parts, common = []) {
   const wt = alive.map((x) =>
     Math.log10(2e6 / (x.got.size + 1)));
+  const wtAll = wt.concat(common.map(([, n]) =>
+    Math.log10(2e6 / (n + 1))));
   const need = needOf(alive.length);
   const by = new Map();
   alive.forEach((x, i) => {
@@ -8623,12 +8630,16 @@ async function similarLines(alive, parts) {
   const top = pool.slice(0, RANK_MAX);
   const texts = await textsOf(top.map((x) => x.id),
     parts);
-  const groups = alive.map((x) => new Set(x.keys));
+  const groups = alive.map((x) => new Set(x.keys))
+    .concat(common.map(([w]) => new Set([loose(w)])));
   const ranked = top.map(({ id }) => {
     const t = texts.get(id);
-    const r = t ? lineScore(t, groups, wt) : null;
-    return { id, of: alive.length,
-      m: r ? r.m : need, score: r ? r.score : 0 };
+    const r = t ? lineScore(t, groups, wtAll) : null;
+    // the words that pick lines: how many of them
+    const m = r ? r.have.filter((i) => i < alive.length)
+      .length : need;
+    return { id, of: alive.length, m,
+      score: r ? r.score : 0 };
   }).filter((x) => x.m >= need);
   ranked.sort((x, y) => y.score - x.score
     || byId(x.id, y.id));
@@ -8675,8 +8686,8 @@ async function findLines(q, forms = true,
   const alive = used.filter((x) => x.got.size);
   if (!used.length) return out;
   if (kind === "similar") {
-    const r = await similarLines(alive,
-      await partsOf());
+    const r = await similarLines(alive, await partsOf(),
+      common);
     out.ranked = r.ranked;
     out.cut = r.cut;
     out.lines = r.ranked.map((x) => x.id);
