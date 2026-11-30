@@ -32,6 +32,8 @@ the same functions (nxgir_web.py):
     data/stats.json                 /api/stats, with
         this site's size and build time
     data/search/parts.json          /api/search-parts
+    data/search/fuzzy/<p|s>/<n>.json
+        /api/search-fuzzy (nxgir_search.py)
     data/search/<n>.json            /api/search, the
         words of the searched books (nxgir_search.py),
         spread over BUCKETS files by bucket() of their
@@ -409,6 +411,16 @@ def search_files(data, app):
         found[bucket(key)][key] = index.entry(key)
     for n, part in enumerate(found):
         write_json(data / "search" / f"{n}.json", part)
+    for kind in "ps":
+        for n in range(web.srch.FUZZ):
+            write_json(
+                data
+                / "search"
+                / "fuzzy"
+                / kind
+                / f"{n}.json",
+                index.fuzzy(kind, n),
+            )
     for name in index.parts:
         text = web.book_text(app, name)
         n = len(text.splitlines())

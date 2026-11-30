@@ -207,6 +207,37 @@ Run `check-limits.py --site --record` after it.
    selected text.)
 3. Abbreviations, a word's start, inside one book.
 
+4. (Built 2026-11-30.) Similar lines, phrases, slips:
+   - **Similar** (`similarLines()`, `lineScore()` in
+     `app.js`): for 2 to 4 words (`SIM_MAX`) the
+     lines with all of them, then with all but one (of
+     two words, a lone one only if it has `RARE` lines
+     or fewer). The best `RANK_MAX` (200) by the weight
+     of their words (rare more) have their text read
+     and are scored: the share of the weight, less when
+     the words are far apart (`gap`, words between the
+     nearest of them), a little more in the typed
+     order. A flat list, 20 at a time; a line with
+     some of the words says `3/4 words`. "All words"
+     (`&m=all`) is the old search by author. More than
+     4 words, or one, is that too.
+   - **Phrase**: words in quotes (`parseQuery()`), the
+     lines that have all of them (as written, no
+     forms), then the order is checked in the line
+     files (`hasPhrase()`), `PHRASE_MAX` lines at most.
+   - **Slips** (`fuzzyKeys()`, `near1()`): a word with
+     no line, or `FUZZ_FEW` or fewer (a slip in a
+     book), is also searched as the keys one edit away
+     (a letter changed, left out, added, two swapped)
+     that have `FUZZ_MORE` times as many lines, 5 at
+     most. The fuzzy shards: the keys of 4 letters or
+     more by their first two letters (`p`) and by
+     their last two (`s`), 64 files each, ask both
+     (an edit leaves one of the two whole):
+     `/api/search-fuzzy`, `data/search/fuzzy/`.
+     Nothing is kept in memory but the two shards a
+     word needs; the line files kept are `LINE_FILES`.
+
 ## Open questions
 
 None now.

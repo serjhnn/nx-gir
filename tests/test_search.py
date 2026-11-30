@@ -400,3 +400,195 @@ def test_lemmas_join_a_word_with_an_article():
     assert srch.loose("թագաւորն") in got[0]
     assert srch.loose("զթագաւոր") in got[0]
     assert srch.loose("հարց") not in got[0]
+
+
+# -- fuzzy shards, and the ranking in app.js --
+
+
+def test_fuzz_bucket_is_the_same_in_js():
+    assert 0 <= srch.fuzz_bucket("աս") < srch.FUZZ
+    assert srch.fuzz_bucket("աս") == srch.fuzz_bucket("աս")
+
+
+def fuzz_index():
+    return srch.build(
+        [
+            (
+                "grabar/x/b/01.txt",
+                "Բ · 1/1\nպատերազմ պատերազմ\n"
+                "պատերազմ ծով\nաստղ\n",
+            )
+        ]
+    )
+
+
+def test_fuzzy_shards_hold_keys_by_two_letters():
+    idx = fuzz_index()
+    got = {}
+    for n in range(srch.FUZZ):
+        got.update(idx.fuzzy("p", n))
+    # keys under FUZZ_MIN letters (ծով) are left out
+    assert got["պա"] == [["պատերազմ", 2]]
+    assert got["աս"] == [["աստղ", 1]]
+    assert "ծո" not in got
+    ends = {}
+    for n in range(srch.FUZZ):
+        ends.update(idx.fuzzy("s", n))
+    assert ends["զմ"] == [["պատերազմ", 2]]
+    # a group is only in its own file
+    n = srch.fuzz_bucket("պա")
+    assert "պա" in idx.fuzzy("p", n)
+    assert "պա" not in idx.fuzzy("p", (n + 1) % srch.FUZZ)
+
+
+def test_api_search_fuzzy(app):
+    import nxgir_web as web
+
+    n = srch.fuzz_bucket("թա")
+    got = web.get(
+        app,
+        "/api/search-fuzzy",
+        {"k": ["p"], "n": [str(n)]},
+    )
+    assert got["թա"][0][0] == "թագավոր"
+    with pytest.raises(web.ApiError):
+        web.get(app, "/api/search-fuzzy", {"k": ["x"]})
+    with pytest.raises(web.ApiError):
+        web.get(
+            app,
+            "/api/search-fuzzy",
+            {"k": ["p"], "n": [str(srch.FUZZ)]},
+        )
+
+
+def run_js(names, code, data):
+    """Run functions of app.js in Node on data."""
+    js = (ROOT / "web/app.js").read_text("utf-8")
+    src = (
+        "const SEARCH_WORD = /\\p{L}+(?:[՛՜՞՟'’]"
+        "\\p{L}*)*/gu;\n"
+        + "".join(js_function(js, n) for n in names)
+        + "const d = JSON.parse(require('fs')"
+        ".readFileSync(0, 'utf8'));\n" + code
+    )
+    got = subprocess.run(
+        ["node", "-e", src],
+        input=json.dumps(data),
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    return json.loads(got)
+
+
+NODE = pytest.mark.skipif(
+    not shutil.which("node"), reason="needs Node.js"
+)
+
+
+@NODE
+def test_near1_one_edit():
+    pairs = [
+        ["պատերազմ", "պատրազմ"],  # left out
+        ["պատերազմ", "պատերազմմ"],  # added
+        ["պատերազմ", "պատերազմ"],  # same
+        ["պատերազմ", "պատերազմն"],
+        ["պատերազմ", "պատրեազմ"],  # two swapped
+        ["պատերազմ", "պատարազմ"],  # changed
+        ["պատերազմ", "պատրազ"],  # two edits
+        ["աստղ", "աղստ"],  # two swapped, too far
+    ]
+    got = run_js(
+        ["near1"],
+        "console.log(JSON.stringify(d.map(([a, b]) =>"
+        " near1(a, b))))",
+        pairs,
+    )
+    assert got == [
+        True,
+        True,
+        False,
+        True,
+        True,
+        True,
+        False,
+        False,
+    ]
+
+
+@NODE
+def test_parse_query_and_mode():
+    qs = [
+        "արքայ Հայոց",
+        '"արքայ Հայոց" պատերազմ',
+        "արքայ",
+        "ա բ գ դ ե",
+        "ա ա",
+    ]
+    got = run_js(
+        ["parseQuery", "searchMode"],
+        "const SIM_MAX = 4;\n"
+        "console.log(JSON.stringify(d.map((q) =>"
+        " [parseQuery(q).words.length,"
+        " parseQuery(q).phrase, searchMode(q, 'similar'),"
+        " searchMode(q, 'all')])))",
+        qs,
+    )
+    assert got == [
+        [2, None, "similar", "all"],
+        [3, ["արքայ", "Հայոց"], "phrase", "phrase"],
+        [1, None, "all", "all"],
+        [5, None, "all", "all"],
+        [1, None, "all", "all"],
+    ]
+
+
+@NODE
+def test_line_score_ranks_near_and_in_order():
+    """All words together and in order beat all words
+    far apart, which beat some of the words."""
+    near = "Եւ արքայ Հայոց պատերազմ եղեւ"
+    far = (
+        "արքայ "
+        + "բառ " * 30
+        + "Հայոց "
+        + "բառ " * 30
+        + "պատերազմ"
+    )
+    swapped = "պատերազմ Հայոց արքայ"
+    two = "արքայ Հայոց եղեւ"
+    got = run_js(
+        ["loose", "wordKey", "lineScore"],
+        "const g = ['արքայ', 'հայոց', 'պատերազմ']"
+        ".map((w) => new Set([loose(w)]));\n"
+        "const wt = [3, 2, 4];\n"
+        "console.log(JSON.stringify(d.map((t) =>"
+        " lineScore(t, g, wt))))",
+        [near, far, swapped, two, "ոչինչ"],
+    )
+    near, far, swapped, two, none = got
+    assert near["m"] == 3 and near["inorder"]
+    assert far["m"] == 3 and far["gap"] > 50
+    assert swapped["m"] == 3 and not swapped["inorder"]
+    assert two["m"] == 2 and two["gap"] == 0
+    assert none["m"] == 0 and none["score"] == 0
+    assert near["score"] > swapped["score"] > far["score"]
+    assert near["score"] > two["score"]
+
+
+@NODE
+def test_has_phrase_needs_the_words_in_a_row():
+    got = run_js(
+        ["loose", "wordKey", "hasPhrase"],
+        "const g = ['արքայ', 'հայոց']"
+        ".map((w) => new Set([loose(w)]));\n"
+        "console.log(JSON.stringify(d.map((t) =>"
+        " hasPhrase(t, g))))",
+        [
+            "Տրդատ արքայ Հայոց մեծաց",
+            "արքայ եւ Հայոց",
+            "Հայոց արքայ",
+            "արքայ",
+        ],
+    )
+    assert got == [True, False, False, False]

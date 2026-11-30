@@ -30,6 +30,8 @@ tests/test_web.py); Handler only moves bytes.
   GET  /api/search?w=          the lines of a word
                                (nxgir_search.py)
   GET  /api/search-lemmas      forms of one word
+  GET  /api/search-fuzzy?k=&n= keys by two letters
+                               (a word with a slip)
   GET  /api/search-parts       the parts searched,
                                their books and authors
   GET  /api/lines?name=&k=     100 lines of a book
@@ -1427,6 +1429,18 @@ def search(app, w):
     return {"key": key, "entry": index.entry(key)}
 
 
+def search_fuzzy(app, kind, n):
+    """A fuzzy shard of the index (nxgir_search.py): the
+    keys that start (p) or end (s) with two letters,
+    for a word typed with a slip."""
+    if kind not in ("p", "s") or not n.isdigit():
+        raise ApiError(400, "no such shard")
+    if int(n) >= srch.FUZZ:
+        raise ApiError(400, "no such shard")
+    index, _ = search_index(app)
+    return index.fuzzy(kind, int(n))
+
+
 def lines(app, name, k):
     """Lines k*100+1 to (k+1)*100 of a book, for the
     search results."""
@@ -1488,6 +1502,8 @@ def get(app, route, query):
         return search(app, arg("w"))
     if route == "/api/search-lemmas":
         return search_lemmas(app)
+    if route == "/api/search-fuzzy":
+        return search_fuzzy(app, arg("k"), arg("n"))
     if route == "/api/search-parts":
         return search_index(app)[1]
     if route == "/api/lines":

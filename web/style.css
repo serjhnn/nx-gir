@@ -4780,6 +4780,21 @@ body.home .search-wrap {
 .s-hits .where .chip {
   font-size: 0.64rem;
 }
+/* a ranked line: the words it has, and its book */
+.s-hits .where .chip.some {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.s-hits .where .book {
+  color: var(--text);
+  font-weight: 600;
+}
+.s-ranked > li + li {
+  border-top: 1px solid var(--rule);
+}
+.s-modes {
+  margin-top: 0.4rem;
+}
 .s-hits .snip {
   font-family: var(--book);
   font-size: 1.02rem;

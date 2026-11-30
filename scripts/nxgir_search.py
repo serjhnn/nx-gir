@@ -26,6 +26,21 @@ lines, 1-based, the first one as it is and the
 others as the step from the one before. A word in
 more than COMMON lines is {"*": lines}: too common
 to search alone (եւ, ի, որ ...).
+
+For a word typed with a slip (no entry), the keys one
+edit away are found in the fuzzy shards, fuzzy():
+
+    data/search/fuzzy/<p|s>/<n>.json
+        {two letters: [[key, lines], ...]}: the keys
+        that start (p) or end (s) with them, the
+        two-letter groups spread over FUZZ files by
+        fuzz_bucket()
+
+One edit (a letter changed, left out, added or two
+swapped) leaves the first two letters or the last two
+whole in a word of FUZZ_MIN letters or more, so the
+client asks the two groups of its key and keeps those
+one edit away (near1() in web/app.js).
 """
 
 import json
@@ -41,6 +56,11 @@ LEFT_OUT = ("bible",)
 COMMON = 5000
 # lines in one file of data/lines/
 CHUNK = 100
+# files the fuzzy groups are spread over, and the
+# shortest key that has a fuzzy search (as FUZZ and
+# FUZZ_MIN in web/app.js)
+FUZZ = 64
+FUZZ_MIN = 4
 # the first line of a part of a long book:
 # "title · 2/24" (as PART_RE in nxgir_web.py)
 PART_RE = re.compile(r"^(.+) · (\d+)/(\d+)$")
@@ -130,6 +150,16 @@ def lemmas(keys, pairs):
     return sorted(out)
 
 
+def fuzz_bucket(part):
+    """Which fuzzy file two letters are in: FNV-1a
+    over their code points; as fuzzBucket() in
+    web/app.js."""
+    x = 0x811C9DC5
+    for ch in part:
+        x = ((x ^ ord(ch)) * 0x01000193) & 0xFFFFFFFF
+    return x % FUZZ
+
+
 def searched(name):
     """True for a part that is searched: in one of
     TOPS, not by an author LEFT_OUT."""
@@ -158,6 +188,8 @@ class Index:
         # key -> spelling -> part -> [line, ...]
         self.words = {}
         self.cache = {}
+        # the fuzzy groups, made by fuzzy()
+        self.groups = None
 
     def add(self, name, text):
         p = len(self.parts)
@@ -192,6 +224,41 @@ class Index:
 
     def keys(self):
         return self.words.keys()
+
+    def count(self, key):
+        """About how many lines a key is in (a line
+        with two spellings of it is counted twice)."""
+        entry = self.entry(key)
+        if not entry:
+            return 0
+        if "*" in entry:
+            return entry["*"]
+        return sum(
+            len(r) - 1 for rs in entry.values() for r in rs
+        )
+
+    def fuzzy(self, kind, n):
+        """The fuzzy shard n of kind "p" (keys by their
+        first two letters) or "s" (by their last two):
+        {two letters: [[key, lines], ...]}, the most
+        common key first. Keys under FUZZ_MIN letters
+        are left out."""
+        if self.groups is None:
+            self.groups = {"p": {}, "s": {}}
+            for k in self.words:
+                if len(k) < FUZZ_MIN:
+                    continue
+                g = self.groups
+                g["p"].setdefault(k[:2], []).append(k)
+                g["s"].setdefault(k[-2:], []).append(k)
+        out = {}
+        for part, keys in self.groups[kind].items():
+            if fuzz_bucket(part) != n:
+                continue
+            rows = [[k, self.count(k)] for k in keys]
+            rows.sort(key=lambda r: (-r[1], r[0]))
+            out[part] = rows
+        return out
 
     def entry(self, key):
         """The entry of a loose key, as in the module

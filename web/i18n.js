@@ -436,7 +436,9 @@ const UI = {
     "s.allbooks": (n) => "Բոլոր " + n + " գրքերը →",
     "s.names": "Հեղինակներ և գրքեր",
     "s.hint": "Գրեք բառը գրաբար կամ աշխարհաբար"
-      + " ուղղագրությամբ․ թագավոր-ը կգտնի նաև թագաւոր-ը։",
+      + " ուղղագրությամբ․ թագավոր-ը կգտնի նաև թագաւոր-ը։"
+      + " 2-4 բառով՝ նման տողերը, ամենամոտը առաջինը։"
+      + " Չակերտներում՝ ճշգրիտ դարձվածք։",
     "s.wait": "Որոնվում է…",
     "s.common": "․ շատ հաճախ է, որոնվում են մյուս բառերը։",
     "s.common1": "․ շատ հաճախ է․ ավելացրեք ևս մի բառ։",
@@ -453,6 +455,15 @@ const UI = {
     "s.back": "Արդյունքներին",
     "s.q": "Որոնում՝ ",
     "s.nth": (r, n) => "արդյունք " + nf(r) + " / " + nf(n),
+    "s.msim": "Նման",
+    "s.mall": "Բոլոր բառերը",
+    "s.match": (m, n) => m + "/" + n + " բառ",
+    "s.near": "Այսպես չկա․ փնտրվում են մոտ գրելաձևերը՝",
+    "s.phrase": "Ճշգրիտ դարձվածք․ բառերը իրար կողքի,"
+      + " այս կարգով։",
+    "s.cut": (n) => "Լավագույն " + nf(200) + "-ը "
+      + nf(n) + " տողից․ ավելացրեք ևս մի բառ։",
+    "s.more": (n) => "Ցույց տալ ևս " + n,
     // the reader
     "close": "Փակել",
     "r.meanin": "Իմաստները՝",
@@ -969,7 +980,9 @@ const UI = {
     "s.allbooks": (n) => "All " + n + " books →",
     "s.names": "Authors and books",
     "s.hint": "Write the word in the classical or the"
-      + " reformed spelling: թագավոր finds թագաւոր too.",
+      + " reformed spelling: թագավոր finds թագաւոր too."
+      + " With 2-4 words you get the nearest lines, the"
+      + " best first. In quotes: an exact phrase.",
     "s.wait": "Searching…",
     "s.common": ": too common, the other words are"
       + " searched.",
@@ -987,6 +1000,16 @@ const UI = {
     "s.back": "To the results",
     "s.q": "Search: ",
     "s.nth": (r, n) => "result " + nf(r) + " of " + nf(n),
+    "s.msim": "Similar",
+    "s.mall": "All words",
+    "s.match": (m, n) => m + "/" + n + " words",
+    "s.near": "Not found as typed; close spellings are"
+      + " searched:",
+    "s.phrase": "Exact phrase: the words next to each"
+      + " other, in this order.",
+    "s.cut": (n) => "The best " + nf(200) + " of "
+      + nf(n) + " lines: add another word.",
+    "s.more": (n) => "Show " + n + " more",
     // the reader
     "close": "Close",
     "r.meanin": "Meanings in",
@@ -1510,7 +1533,8 @@ const UI = {
     "s.names": "Авторы и книги",
     "s.hint": "Пишите слово в классической или"
       + " реформированной орфографии: թագավոր найдёт и"
-      + " թագաւոր.",
+      + " թագաւոր. Из 2-4 слов: ближайшие строки,"
+      + " лучшие первыми. В кавычках: точная фраза.",
     "s.wait": "Поиск…",
     "s.common": ": слишком частое, ищутся другие слова.",
     "s.common1": ": слишком частое; добавьте ещё слово.",
@@ -1528,6 +1552,16 @@ const UI = {
     "s.q": "Поиск: ",
     "s.nth": (r, n) => "результат " + nf(r) + " из "
   + nf(n),
+    "s.msim": "Похожие",
+    "s.mall": "Все слова",
+    "s.match": (m, n) => m + "/" + n + " слов",
+    "s.near": "Как набрано, не найдено; ищутся близкие"
+      + " написания:",
+    "s.phrase": "Точная фраза: слова рядом, в этом"
+      + " порядке.",
+    "s.cut": (n) => "Лучшие " + nf(200) + " из " + nf(n)
+      + " строк: добавьте ещё слово.",
+    "s.more": (n) => "Показать ещё " + n,
     // the reader
     "close": "Закрыть",
     "r.meanin": "Значения на",
