@@ -437,7 +437,7 @@ const UI = {
     "s.names": "Հեղինակներ և գրքեր",
     "s.hint": "Գրեք բառը գրաբար կամ աշխարհաբար"
       + " ուղղագրությամբ․ թագավոր-ը կգտնի նաև թագաւոր-ը։"
-      + " 2-4 բառով՝ նման տողերը, ամենամոտը առաջինը։"
+      + " Մի քանի բառով՝ նման տողերը, ամենամոտը առաջինը։"
       + " Չակերտներում՝ ճշգրիտ դարձվածք։",
     "s.wait": "Որոնվում է…",
     "s.common": "․ շատ հաճախ է, որոնվում են մյուս բառերը։",
@@ -456,6 +456,9 @@ const UI = {
     "s.q": "Որոնում՝ ",
     "s.nth": (r, n) => "արդյունք " + nf(r) + " / " + nf(n),
     "s.msim": "Նման",
+    "s.first": (n) => "Որոնվում են միայն առաջին " + n
+      + " բառը։",
+    "s.missing": "Չեն գտնվել․",
     "s.mall": "Բոլոր բառերը",
     "s.match": (m, n) => m + "/" + n + " բառ",
     "s.near": "Այսպես չկա․ փնտրվում են մոտ գրելաձևերը՝",
@@ -981,7 +984,7 @@ const UI = {
     "s.names": "Authors and books",
     "s.hint": "Write the word in the classical or the"
       + " reformed spelling: թագավոր finds թագաւոր too."
-      + " With 2-4 words you get the nearest lines, the"
+      + " With several words you get the nearest lines, the"
       + " best first. In quotes: an exact phrase.",
     "s.wait": "Searching…",
     "s.common": ": too common, the other words are"
@@ -1001,6 +1004,9 @@ const UI = {
     "s.q": "Search: ",
     "s.nth": (r, n) => "result " + nf(r) + " of " + nf(n),
     "s.msim": "Similar",
+    "s.first": (n) => "Only the first " + n
+      + " words are searched.",
+    "s.missing": "Not found:",
     "s.mall": "All words",
     "s.match": (m, n) => m + "/" + n + " words",
     "s.near": "Not found as typed; close spellings are"
@@ -1533,7 +1539,7 @@ const UI = {
     "s.names": "Авторы и книги",
     "s.hint": "Пишите слово в классической или"
       + " реформированной орфографии: թագավոր найдёт и"
-      + " թագաւոր. Из 2-4 слов: ближайшие строки,"
+      + " թագաւոր. Из нескольких слов: ближайшие строки,"
       + " лучшие первыми. В кавычках: точная фраза.",
     "s.wait": "Поиск…",
     "s.common": ": слишком частое, ищутся другие слова.",
@@ -1553,6 +1559,9 @@ const UI = {
     "s.nth": (r, n) => "результат " + nf(r) + " из "
   + nf(n),
     "s.msim": "Похожие",
+    "s.first": (n) => "Ищутся только первые " + n
+      + " слов.",
+    "s.missing": "Не найдены:",
     "s.mall": "Все слова",
     "s.match": (m, n) => m + "/" + n + " слов",
     "s.near": "Как набрано, не найдено; ищутся близкие"

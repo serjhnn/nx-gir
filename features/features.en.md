@@ -28,7 +28,7 @@ Type a word in the search box at the top of any page; in the reader, tap a word 
 
 ## Similar lines
 
-Type two to four words and the search lists the lines nearest to them, the best first: lines with all the words close together and in your order come first, then those with all but one word (marked 3/4 words). Words typed with a slip are corrected: a word that no line has, or that only a line or two have, is also searched as the spellings one letter away (պատրազմ finds պատերազմ). All words shows only the lines that have every word, by author, as before. Put words in quotes for an exact phrase: "արքային Հայոց" finds the lines with the two words next to each other, in that order.
+Type two or more words, even a whole line, and the search lists the lines nearest to them, the best first: lines with all the words close together and in your order come first, then those with all but one word, or with three in five of a long line (marked 3/4 words); a word found nowhere is named and left out. Words typed with a slip are corrected: a word that no line has, or that only a line or two have, is also searched as the spellings one letter away (պատրազմ finds պատերազմ). All words shows only the lines that have every word, by author, as before. Put words in quotes for an exact phrase: "արքային Հայոց" finds the lines with the two words next to each other, in that order.
 
 ## The sentence of a word
 

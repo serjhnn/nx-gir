@@ -522,25 +522,49 @@ def test_parse_query_and_mode():
         "արքայ Հայոց",
         '"արքայ Հայոց" պատերազմ',
         "արքայ",
-        "ա բ գ դ ե",
-        "ա ա",
+        "ա բ գ դ ե ը է թ ժ ի",
+        "Արքայ արքայ",
+        "„արքայ Հայոց“ եւ",
+        "«արքայ Հայոց»",
+        '"արքայ Հայոց',
+        '"արքայ"',
     ]
     got = run_js(
-        ["parseQuery", "searchMode"],
-        "const SIM_MAX = 4;\n"
+        ["wordKey", "loose", "parseQuery", "searchMode"],
         "console.log(JSON.stringify(d.map((q) =>"
         " [parseQuery(q).words.length,"
         " parseQuery(q).phrase, searchMode(q, 'similar'),"
         " searchMode(q, 'all')])))",
         qs,
     )
+    phrase = ["արքայ", "Հայոց"]
     assert got == [
         [2, None, "similar", "all"],
-        [3, ["արքայ", "Հայոց"], "phrase", "phrase"],
+        [3, phrase, "phrase", "phrase"],
         [1, None, "all", "all"],
-        [5, None, "all", "all"],
+        # ten words are a similar search too (ե and է
+        # are one word)
+        [9, None, "similar", "all"],
+        # a word once, however it is written
+        [1, None, "all", "all"],
+        [3, phrase, "phrase", "phrase"],
+        [2, phrase, "phrase", "phrase"],
+        # an open quote is no phrase
+        [2, None, "similar", "all"],
+        # one word in quotes is a word
         [1, None, "all", "all"],
     ]
+
+
+@NODE
+def test_need_of_words():
+    got = run_js(
+        ["needOf"],
+        "console.log(JSON.stringify(d.map(needOf)))",
+        [0, 1, 2, 3, 4, 5, 6, 10, 16],
+    )
+    # one of two, all but one of 3 or 4, then 3 in 5
+    assert got == [1, 1, 1, 2, 3, 3, 4, 6, 10]
 
 
 @NODE

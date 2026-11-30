@@ -209,18 +209,22 @@ Run `check-limits.py --site --record` after it.
 
 4. (Built 2026-11-30.) Similar lines, phrases, slips:
    - **Similar** (`similarLines()`, `lineScore()` in
-     `app.js`): for 2 to 4 words (`SIM_MAX`) the
-     lines with all of them, then with all but one (of
-     two words, a lone one only if it has `RARE` lines
-     or fewer). The best `RANK_MAX` (200) by the weight
+     `app.js`): for 2 words or more (the first `SIM_MAX`
+     = 16) the lines with `needOf(n)` of them: one of
+     two (a lone one only if it has `RARE` lines or
+     fewer), all but one of 3 or 4, then 3 in 5; the
+     words too common to search count out of n. Over
+     `FORMS_MAX` (6) words the forms are not looked up
+     (a long line is searched as written; each form is
+     a file to fetch on the site). A word found nowhere
+     is named under the box. The best `RANK_MAX` (200) by the weight
      of their words (rare more) have their text read
      and are scored: the share of the weight, less when
      the words are far apart (`gap`, words between the
      nearest of them), a little more in the typed
      order. A flat list, 20 at a time; a line with
      some of the words says `3/4 words`. "All words"
-     (`&m=all`) is the old search by author. More than
-     4 words, or one, is that too.
+     (`&m=all`) is the old search by author. One word is that too.
    - **Phrase**: words in quotes (`parseQuery()`), the
      lines that have all of them (as written, no
      forms), then the order is checked in the line

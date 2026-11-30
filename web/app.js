@@ -8142,8 +8142,12 @@ const SEARCH_FIRST = 2;
 const SEARCH_CHUNK = 100;
 // the last results, for ‹ › in the reader (this tab)
 const FOUND = "nxgir-found";
-// 2 to this many words are a similar search
-const SIM_MAX = 4;
+// a similar search takes this many words at most (the
+// first ones), and looks for the forms of a word only
+// up to FORMS_MAX words: a long line is searched as
+// it is written
+const SIM_MAX = 16;
+const FORMS_MAX = 6;
 // a word of two with so few lines or fewer is rare
 // enough to be a result alone
 const RARE = 300;
@@ -8375,23 +8379,38 @@ function linesOf(entry) {
 // a search: its words, and the words in quotes (a
 // phrase: next to each other, in that order)
 function parseQuery(q) {
-  const m = q.match(/["«“„]([^"»”“]+)["»”]/);
+  const m = q.match(/["«“„]([^"«»“”„]+)["»”“]/);
   const phrase = m && m[1].match(SEARCH_WORD);
+  // a word once, however it is written (Արքայ, արքայ)
+  const seen = new Set();
+  const words = (q.match(SEARCH_WORD) || []).filter((w) => {
+    const k = loose(w);
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
   return {
-    words: [...new Set(q.match(SEARCH_WORD) || [])],
+    words,
     phrase: phrase && phrase.length > 1 ? phrase : null,
   };
 }
 
 // how a search is run: "phrase" (quotes), "similar"
-// (2 to SIM_MAX words: the lines nearest to them,
-// ranked) or "all" (the lines with every word)
+// (2 words or more: the lines nearest to them, ranked)
+// or "all" (the lines with every word)
 function searchMode(q, mode) {
   const { words, phrase } = parseQuery(q);
   if (phrase) return "phrase";
-  if (mode === "all" || words.length < 2
-    || words.length > SIM_MAX) return "all";
+  if (mode === "all" || words.length < 2) return "all";
   return "similar";
+}
+
+// how many of n words a line needs to be a result:
+// one of two, all but one of three or four, then
+// three in five
+function needOf(n) {
+  if (n <= 2) return 1;
+  return n <= 4 ? n - 1 : Math.ceil(n * 0.6);
 }
 
 // as fuzz_bucket() in nxgir_search.py
@@ -8584,7 +8603,7 @@ async function textsOf(ids, parts) {
 async function similarLines(alive, parts) {
   const wt = alive.map((x) =>
     Math.log10(2e6 / (x.got.size + 1)));
-  const need = alive.length > 2 ? alive.length - 1 : 1;
+  const need = needOf(alive.length);
   const by = new Map();
   alive.forEach((x, i) => {
     for (const id of x.got.keys()) {
@@ -8626,11 +8645,16 @@ async function similarLines(alive, parts) {
 // are others.
 async function findLines(q, forms = true,
   mode = "similar") {
-  const { words, phrase } = parseQuery(q);
+  const parsed = parseQuery(q);
+  const { phrase } = parsed;
   const kind = searchMode(q, mode);
-  // a phrase is the words as written, not their forms
+  const words = kind === "similar"
+    ? parsed.words.slice(0, SIM_MAX) : parsed.words;
+  // a phrase, and a long line, are the words as
+  // written, not their forms
+  const exact = kind === "phrase" || words.length > FORMS_MAX;
   const found = await Promise.all(words.map((w) =>
-    wordHits(w, forms && kind !== "phrase")));
+    wordHits(w, forms && !exact)));
   const common = [];
   const used = [];
   for (const x of found) {
@@ -8639,6 +8663,11 @@ async function findLines(q, forms = true,
   }
   const spelled = used.map((x) => [x.w, x.keys, x.got]);
   const out = { words, common, spelled, kind,
+    first: parsed.words.length > words.length
+      ? words.length : 0,
+    // words with no line, even one edit away
+    missing: used.filter((x) => !x.got.size)
+      .map((x) => x.w),
     near: used.filter((x) => x.near.length)
       .map((x) => [x.w, x.near]),
     keys: new Set(spelled.flatMap((x) => x[1])),
@@ -9180,7 +9209,7 @@ async function searchPage(query) {
   if (!similar) draw();
   // Similar or All words, for 2 to SIM_MAX words
   const modes = f.kind !== "phrase"
-    && f.words.length >= 2 && f.words.length <= SIM_MAX
+    && parseQuery(q).words.length >= 2
     ? h("div", { class: "filters s-modes" },
       ...["similar", "all"].map((m) =>
         h("a", { href: searchHref(q, where, null, forms,
@@ -9193,9 +9222,14 @@ async function searchPage(query) {
     ...f.near.map(([w, ks]) => h("span",
       { class: "chip" }, w + " → ",
       h("b", {}, ks.join(" · "))))) : null;
-  const note = f.kind === "phrase" ? h("p",
-    { class: "hint" }, t("s.phrase")) : (f.cut
-    ? h("p", { class: "hint" }, t("s.cut", f.cut)) : null);
+  const note = h("div", {},
+    ...[f.kind === "phrase" ? t("s.phrase") : "",
+      f.cut ? t("s.cut", f.cut) : "",
+      f.first ? t("s.first", f.first) : "",
+      f.missing.length ? t("s.missing") + " "
+        + f.missing.join(", ") : ""]
+      .filter(Boolean).map((x) => h("p",
+        { class: "hint" }, x)));
   show(...head, names,
     names ? h("h2", { class: "s-head2" },
       t("s.found")) : null,
