@@ -6256,7 +6256,10 @@ button.cta-main {
      the menu was when it is hidden */
   .wide .side-toggle {
     display: flex;
-    padding: 8px 10px;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 38px;
+    padding: 8px 0;
     color: var(--accent-ink);
     border-color: var(--accent);
     position: fixed;
@@ -6323,6 +6326,10 @@ button.cta-main {
 :root.side-rail .sidenav .side-group + .side-group {
   padding-top: 0.5rem;
   border-top: 1px solid var(--rule);
+}
+/* the ☰ button over the middle of the rail */
+:root.side-rail .side-toggle {
+  left: calc((var(--side-w) - 38px) / 2);
 }
 :root.side-rail .sidenav a.icon-btn {
   justify-content: center;
