@@ -8179,12 +8179,14 @@ const searchCache = new Map();
 const lineFiles = new Map();
 let searchParts = null;
 
-function searchHref(q, where, open, forms, mode, deep) {
+function searchHref(q, where, open, forms, mode, deep,
+  spell) {
   const p = new URLSearchParams({ q });
   if (where && where !== "grabar") p.set("in", where);
   if (forms === false) p.set("forms", "0");
   if (mode === "all") p.set("m", "all");
   if (deep) p.set("deep", "1");
+  if (spell) p.set("sp", spell);
   if (open && open.size) {
     p.set("open", [...open].join(","));
   }
@@ -8773,6 +8775,27 @@ function grouped(parts, ids, where) {
   return { hits, authors };
 }
 
+// only the lines that have this spelling of a word
+function withSpelling(g, f, sp, similar) {
+  const has = (id) => f.spelled.some(([, , got]) =>
+    (got.get(id) || []).includes(sp));
+  const hits = g.hits.filter((x) => x.ids.some(has));
+  if (similar) return { hits, authors: [] };
+  const keep = new Set(hits);
+  const authors = [];
+  for (const a of g.authors) {
+    const books = [];
+    for (const bk of a.books) {
+      const k = bk.hits.filter((x) => keep.has(x));
+      if (k.length) books.push({ b: bk.b, hits: k });
+    }
+    if (!books.length) continue;
+    authors.push({ a: a.a, books, lines: books
+      .reduce((n, bk) => n + bk.hits.length, 0) });
+  }
+  return { hits, authors };
+}
+
 // the lines of a similar search as they are ranked
 // (no grouping by author): the best first
 function flatHits(parts, ranked, where) {
@@ -9083,6 +9106,8 @@ async function searchPage(query) {
   const mode = p.get("m") === "all" ? "all" : "similar";
   // read more lines (RANK_DEEP, PHRASE_DEEP)
   const deep = p.get("deep") === "1";
+  // only the lines with this spelling of the word
+  const spell = p.get("sp") || "";
   const open = new Set((p.get("open") || "")
     .split(",").filter(Boolean));
   document.title = (q ? q + " · " : "")
@@ -9114,9 +9139,12 @@ async function searchPage(query) {
     authorsAbout()]);
   const similar = f.kind === "similar";
   // the lines in the order shown: ranked, or by author
-  const shape = (w) => similar
-    ? flatHits(parts, f.ranked, w)
-    : grouped(parts, f.lines, w);
+  const shape = (w, sp = spell) => {
+    const g = similar
+      ? flatHits(parts, f.ranked, w)
+      : grouped(parts, f.lines, w);
+    return sp ? withSpelling(g, f, sp, similar) : g;
+  };
   // gone to another page meanwhile
   if (hashNow() !== at) return;
   // how many parts each book has, for "մաս n"
@@ -9139,7 +9167,7 @@ async function searchPage(query) {
     try {
       sessionStorage.setItem(FOUND, JSON.stringify({
         q, back: searchHref(q, where, open, forms,
-          mode, deep),
+          mode, deep, spell),
         list: g.hits.map((x) => [x.name, x.line]) }));
     } catch (e) {}
   };
@@ -9162,22 +9190,23 @@ async function searchPage(query) {
   const filters = h("div", { class: "filters" },
     ...SEARCH_IN.map((w) =>
       h("a", { href: searchHref(q, w, null, forms, mode,
-        deep),
+        deep, spell),
         "aria-current": w === where ? "page" : null },
       searchInName(w) + " · " + nf(counts[w]))));
   // search the forms of the word too: a tick box
   const formBar = h("div", { class: "s-forms" },
     h("a", { href: searchHref(q, where, null, !forms,
-      mode, deep), role: "checkbox", "aria-checked": String(forms),
+      mode, deep, spell), role: "checkbox", "aria-checked": String(forms),
       class: "tickbox" },
     h("span", { class: "box" }, icon(ICONS.tick)),
     t("s.forms")));
   // each spelling found, and in how many lines; for
   // the words found in more than one
   const spells = new Map();
+  const g0 = spell ? shape(where, "") : g;
   for (const [, , got] of f.spelled) {
     const one = new Map();
-    for (const x of g.hits) {
+    for (const x of g0.hits) {
       const here = new Set(x.ids.flatMap((id) =>
         got.get(id) || []));
       for (const s of here) {
@@ -9192,7 +9221,11 @@ async function searchPage(query) {
     { class: "s-opts" },
     h("span", {}, t("s.spelled")),
     ...[...spells].sort((x, y) => y[1] - x[1])
-      .slice(0, SPELLS).map(([s, n]) => h("span", { class: "chip" },
+      .slice(0, SPELLS).map(([s, n]) => h("a",
+        { class: "chip", role: "button",
+          "aria-pressed": String(s === spell),
+          href: searchHref(q, where, null, forms, mode,
+            deep, s === spell ? "" : s) },
         h("b", {}, s), " " + nf(n)))) : null;
   const nb = similar
     ? new Set(g.hits.map((x) => x.b)).size
@@ -9216,7 +9249,7 @@ async function searchPage(query) {
   const draw = () => {
     history.replaceState(history.state, "",
       pathOf(searchHref(q, where, open, forms, mode,
-        deep)));
+        deep, spell)));
     remember();
     if (all) {
       all.textContent = open.size >= g.authors.length
@@ -9251,7 +9284,7 @@ async function searchPage(query) {
     ? h("div", { class: "filters s-modes" },
       ...["similar", "all"].map((m) =>
         h("a", { href: searchHref(q, where, null, forms,
-          m), "aria-current": m === mode ? "page"
+          m, false, spell), "aria-current": m === mode ? "page"
           : null }, t("s." + (m === "all" ? "mall"
           : "msim"))))) : null;
   // what was read instead of what was typed
@@ -9264,7 +9297,7 @@ async function searchPage(query) {
   const phrase = f.kind === "phrase";
   const deeper = f.cut && !deep && f.read
     ? h("a", { class: "s-deeper", href: searchHref(q,
-      where, open, forms, mode, true) },
+      where, open, forms, mode, true, spell) },
     t("s.deeper", phrase ? PHRASE_DEEP : RANK_DEEP))
     : null;
   const note = h("div", {},

@@ -4693,6 +4693,17 @@ body.home .search-wrap {
   color: var(--text);
   font-weight: 500;
 }
+.s-opts a.chip {
+  cursor: pointer;
+  text-decoration: none;
+}
+.s-opts a.chip[aria-pressed="true"] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.s-opts a.chip[aria-pressed="true"] b {
+  color: var(--bg);
+}
 .hint {
   margin: -0.8rem 0 1.4rem;
   color: var(--muted);
