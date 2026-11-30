@@ -6296,14 +6296,7 @@ button.cta-main {
     background: var(--hover);
   }
   .wide .sidenav a[aria-current="page"] {
-    background: var(--accent);
-    color: #fff;
-  }
-  .wide .sidenav a[aria-current="page"] svg {
-    color: #fff;
-  }
-  .wide .sidenav a[aria-current="page"] .brand-mark {
-    stroke: #fff;
+    border-color: var(--accent);
   }
   /* the page, to the right of it */
   .wide body:not(.reading) .menu-more {
