@@ -6241,15 +6241,19 @@ button.cta-main {
     align-items: center;
     justify-content: space-between;
     /* beside the ☰ button, which stands over it */
-    height: 38px;
-    padding: 2px 4px 0 56px;
+    height: 40px;
+    padding: 0 0 0 56px;
     color: var(--muted);
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
   }
   .wide .sidenav .side-x {
-    padding: 6px 8px;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    padding: 0;
     border-radius: 10px;
   }
   /* the ☰ button in the upper left corner of the
@@ -6259,8 +6263,9 @@ button.cta-main {
     display: flex;
     justify-content: center;
     box-sizing: border-box;
-    width: 38px;
-    padding: 8px 0;
+    width: 40px;
+    height: 40px;
+    padding: 0;
     border-radius: 10px;
     color: var(--accent-ink);
     border-color: var(--accent);
@@ -6283,9 +6288,12 @@ button.cta-main {
   }
   .wide .sidenav a.icon-btn {
     display: flex;
+    align-items: center;
+    box-sizing: border-box;
     gap: 0.7rem;
     width: auto;
-    padding: 0.5rem 0.7rem;
+    height: 40px;
+    padding: 0 0.7rem;
     border-color: transparent;
     border-radius: 10px;
     color: var(--text);
@@ -6319,7 +6327,7 @@ button.cta-main {
    weight as the rules above, and after them) */
 :root.side-rail .sidenav {
   gap: 0.5rem;
-  padding: 60px 8px 2rem;
+  padding: 64px 8px 2rem;
 }
 :root.side-rail .sidenav .side-head,
 :root.side-rail .sidenav .side-sec {
@@ -6331,13 +6339,13 @@ button.cta-main {
 }
 /* the ☰ button over the middle of the rail */
 :root.side-rail .side-toggle {
-  left: calc((var(--side-w) - 38px) / 2);
+  left: calc((var(--side-w) - 40px) / 2);
 }
 :root.side-rail .sidenav a.icon-btn {
   justify-content: center;
   /* the hidden name is still an item of the row */
   gap: 0;
-  padding: 0.6rem 0;
+  padding: 0;
   font-size: 0;
 }
 :root.side-rail .sidenav a.icon-btn svg {
