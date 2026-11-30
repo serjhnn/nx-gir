@@ -84,6 +84,15 @@ files, 52.1 MB of text; the site 275.0 MB (27%); git
 63.8 MB (6%); the build 57 s (9%). The closest limit
 is still the largest part (35%).
 
+On 2026-11-30 (commit 79a6982, after similar-lines
+search with slip tolerance): 281 book files, 52.1 MB of
+text; the site 311.9 MB (30%), 13.4 MB more than on
+2026-11-29, almost all of it the fuzzy shards
+(`data/search/fuzzy/`: 128 files, about 14 MB, the
+largest 515 KB; a search with a slip fetches two); the
+build 65 s (11%). Git 111.9 MB (11%). The closest limit
+is still the largest part (35%).
+
 Since 29dc9cf (2026-11-14): the site fell from 116 MB
 to 104 MB because the zip of the site is no longer
 built (it was 18 MB; `build-site.py --zip` makes it),
