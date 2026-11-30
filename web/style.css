@@ -958,20 +958,9 @@ body.home .bar {
 /* the bars that stay in view on scrolling: their
    background runs to the edges of the screen, a
    shadow of their color cut to their height. The
-   bars and what is in them stay where they are.
-   In the phone view only to the column's edge,
-   main's padding (--bleed). */
+   bars and what is in them stay where they are. */
 :root {
   --bleed: 100vmax;
-}
-
-.phone {
-  --bleed: 16px;
-}
-
-/* the top bar is the column's width already */
-.phone body.home .bar {
-  --bleed: 0px;
 }
 
 body.home .bar::before,
@@ -2699,12 +2688,6 @@ body.reading .bar {
   }
 }
 
-/* the same in the phone view (the view
-   button), on a wide screen */
-.phone .tools .long {
-  display: none;
-}
-
 .view .icon-btn {
   min-width: 2.5rem;
   justify-content: center;
@@ -3623,11 +3606,6 @@ body.reading.full .bar {
   display: inline-flex;
 }
 
-/* not on a phone: the bottom bar has Home */
-.phone .tools.stuck .home {
-  display: none;
-}
-
 @media (max-width: 480px) {
   .tools.stuck .home {
     display: none;
@@ -3913,47 +3891,9 @@ body.reading.full .bar {
   gap: 0.25rem;
 }
 
-/* -- the phone view --
-   On a wide screen the view button (top right)
-   shows the pages as on a phone: in a column a
-   phone wide, with the phone's layout. theme.js
-   puts .wide or .phone on <html>; the rules for
-   wide screens above need .wide, and those for
-   phones are also given for .phone. */
-
-.phone {
-  background: var(--surface);
-}
-
-.phone body {
-  max-width: 26rem;
-  min-height: 100vh;
-  margin: 0 auto;
-  border-inline: 1px solid var(--rule);
-  box-shadow: 0 0 24px var(--shadow);
-}
-
-/* the word panel: at the bottom of the column */
-.phone .panel {
-  max-width: 26rem;
-  margin: 0 auto;
-}
-
 .top-btns {
   display: flex;
   gap: 0.5rem;
-}
-
-/* only where there is a choice: a wide screen */
-@media (max-width: 30rem) {
-  #view {
-    display: none;
-  }
-}
-
-#view[aria-pressed="true"] {
-  color: var(--accent-ink);
-  border-color: var(--accent);
 }
 
 /* reporting an error */

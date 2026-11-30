@@ -1,9 +1,8 @@
-// Set the theme, the book font, the paper and the
-// phone view before the page is drawn, so they do
-// not flash: the theme picked with the button, or,
-// until one is picked, the system's; the font and
-// the paper from the text settings; the phone view
-// from its button (app.js).
+// Set the theme, the book font and the paper before
+// the page is drawn, so they do not flash: the theme
+// picked with the button, or, until one is picked,
+// the system's; the font and the paper from the text
+// settings.
 (function () {
   var t = null;
   try {
@@ -16,14 +15,12 @@
     t = dark ? "dark" : "light";
   }
   document.documentElement.dataset.theme = t;
-  // the phone view on a wide screen (the view
-  // button in app.js): .phone, else .wide
-  var phone = false;
+  // the pages are the wide ones; a phone view
+  // once kept by this browser is dropped
+  document.documentElement.classList.add("wide");
   try {
-    phone = localStorage.getItem("nxgir-phone") === "1";
+    localStorage.removeItem("nxgir-phone");
   } catch (e) {}
-  document.documentElement.classList.add(
-    phone ? "phone" : "wide");
   try {
     var v = JSON.parse(
       localStorage.getItem("nxgir-view") || "{}");

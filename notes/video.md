@@ -95,6 +95,6 @@ break with the UI; fix `record.js`, not the pages.
   language (`/hy/`, `/ru/`) and the captions in a
   table per language (the site's rule: no interface
   words in one language only).
-- A phone-sized version (390x760, the phone view).
+- A phone-sized version (390x760).
 - Not shown yet: Features, Timeline,
   Blog, Comics, interpretations (Edit text).

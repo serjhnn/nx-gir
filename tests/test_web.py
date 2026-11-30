@@ -799,10 +799,9 @@ def test_status_names_author_and_book(tmp_path):
     assert names == ["Հեղինակ • Կարճ"]
 
 
-def test_wide_rules_leave_the_phone_view():
-    # the phone view (.phone on <html>) must not get
-    # the rules for wide screens: every selector in
-    # a min-width block starts with .wide
+def test_wide_rules_start_with_wide():
+    # every selector in a min-width block starts
+    # with .wide (set on <html> by theme.js)
     css = (web.WEB_DIR / "style.css").read_text()
     blocks = re.findall(
         r"@media \(min-width[^{]*\{(.*?)\n\}",

@@ -195,9 +195,6 @@ const UI = {
     "theme.system": "Ինչպես համակարգում",
     "theme.themes": "Ոճ",
     "theme.menu": "Ոճ և թուղթ",
-    "phone": "Հեռախոսի տեսք",
-    "phone.on": "Հեռախոսի տեսք՝ միացված (սեղմեք՝"
-      + " լայն տեսքի համար)",
     // counts
     "n.book": (n) => n + " գիրք",
     "n.part": (n) => n + " մաս",
@@ -730,9 +727,6 @@ const UI = {
     "theme.system": "As the system",
     "theme.themes": "Theme",
     "theme.menu": "Theme and paper",
-    "phone": "Phone view",
-    "phone.on": "Phone view: on (click for the"
-      + " wide view)",
     "n.book": (n) => n + enN(n, " book", " books"),
     "n.part": (n) => n + enN(n, " part", " parts"),
     "n.file": (n) => n + enN(n, " file", " files"),
@@ -1264,9 +1258,6 @@ const UI = {
     "theme.system": "Как в системе",
     "theme.themes": "Тема",
     "theme.menu": "Тема и бумага",
-    "phone": "Вид телефона",
-    "phone.on": "Вид телефона: включён (нажмите для"
-      + " широкого вида)",
     "n.book": (n) => n + ruN(n, " книга", " книги",
       " книг"),
     "n.part": (n) => n + ruN(n, " часть", " части",
