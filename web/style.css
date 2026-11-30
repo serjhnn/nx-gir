@@ -6250,6 +6250,7 @@ button.cta-main {
   }
   .wide .sidenav .side-x {
     padding: 6px 8px;
+    border-radius: 10px;
   }
   /* the ☰ button in the upper left corner of the
      page, over the menu when it is open and where
@@ -6260,6 +6261,7 @@ button.cta-main {
     box-sizing: border-box;
     width: 38px;
     padding: 8px 0;
+    border-radius: 10px;
     color: var(--accent-ink);
     border-color: var(--accent);
     position: fixed;
