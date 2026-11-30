@@ -6198,8 +6198,8 @@ button.cta-main {
 
 /* -- the menu at the left of a wide screen
    (sideNav() in app.js): desktop mode, 60rem and
-   more, not in the reader. Open, a rail of icons
-   (.side-rail) or hidden (.side-off), on <html>.
+   more, not in the reader. Open, or a rail of
+   icons (.side-rail) on <html>.
    The page moves right to make room for it
    (--side-w) -- */
 
@@ -6237,9 +6237,11 @@ button.cta-main {
     border-right: 1px solid var(--rule);
   }
   .wide .sidenav .side-head {
+    /* never squeezed when the list is longer than
+       the screen */
+    flex: none;
     display: flex;
     align-items: center;
-    justify-content: space-between;
     /* beside the ☰ button, which stands over it */
     height: 40px;
     padding: 2px 0 0 68px;
@@ -6250,14 +6252,6 @@ button.cta-main {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-  }
-  .wide .sidenav .side-x {
-    justify-content: center;
-    box-sizing: border-box;
-    width: 40px;
-    height: 40px;
-    padding: 0;
-    border-radius: 10px;
   }
   /* the ☰ button in the upper left corner of the
      page, over the menu when it is open and where
@@ -6286,6 +6280,7 @@ button.cta-main {
     border-color: var(--accent);
   }
   .wide .sidenav .side-group {
+    flex: none;
     display: flex;
     flex-direction: column;
     gap: 1px;
@@ -6360,16 +6355,13 @@ button.cta-main {
   height: 22px;
 }
 
-/* hidden, or in the reader: no menu, the page back
-   in the middle */
-:root.side-off .sidenav,
+/* in the reader: no menu, the page back in the
+   middle */
 body.reading .sidenav,
 :root.wide body.reading .side-toggle {
   display: none;
 }
 
-:root.side-off body .bar,
-:root.side-off body main,
 :root.wide body.reading .bar,
 :root.wide body.reading main {
   margin-left: auto;

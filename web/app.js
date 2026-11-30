@@ -1614,30 +1614,26 @@ headerMenu();
 
 // the menu at the left of a wide screen (desktop
 // mode, 60rem and more, not in the reader): the
-// same pages as the ☰ list, in sections. Three
-// states, on <html> and kept as nxgir-side: open;
-// a rail of icons (.side-rail); hidden (.side-off).
-// The ☰ button in the upper left corner opens or
-// narrows it (and shows it again when hidden); the
-// arrow in its head hides it
+// same pages as the ☰ list, in sections. Two
+// states, on <html> and kept as nxgir-side: open,
+// or a rail of icons (.side-rail); it is never
+// hidden. The ☰ button in the upper left corner
+// switches between them
 const SIDE_HEADS = ["", "side.read", "side.news",
   "side.project"];
 function sideNav() {
   const html = document.documentElement;
   const state = () => html.classList.contains(
-    "side-off") ? "off" : html.classList.contains(
-      "side-rail") ? "rail" : "open";
+    "side-rail") ? "rail" : "open";
   try {
+    // "0" and "off" were the hidden state: a rail now
     const k = localStorage.getItem("nxgir-side");
-    if (k === "0" || k === "off") {
-      html.classList.add("side-off");
-    } else if (k === "rail") {
+    if (["rail", "0", "off"].includes(k)) {
       html.classList.add("side-rail");
     }
   } catch (e) {}
   const nav = h("nav", { class: "sidenav" });
   const set = (to) => {
-    html.classList.toggle("side-off", to === "off");
     html.classList.toggle("side-rail", to === "rail");
     try {
       localStorage.setItem("nxgir-side", to);
@@ -1676,14 +1672,9 @@ function sideNav() {
     nav.setAttribute("aria-label", t("nav.menu"));
     toggle.title = t("nav.menu");
     toggle.setAttribute("aria-label", t("nav.menu"));
-    const hide = h("button", { class: "icon-btn side-x",
-      type: "button", title: t("nav.hide"),
-      "aria-label": t("nav.hide") },
-    icon(ICONS.back));
-    hide.addEventListener("click", () => set("off"));
     nav.replaceChildren(
       h("div", { class: "side-head" },
-        h("span", {}, t("nav.menu")), hide),
+        h("span", {}, t("nav.menu"))),
       ...[[["#/", "logo", "nav.home"],
         ["#/library", "book", "nav.library"],
         ["#/search", "search", "nav.search"]],

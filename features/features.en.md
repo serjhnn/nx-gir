@@ -124,4 +124,4 @@ The About page, linked from the footer and from the author's name there, says wh
 
 ## A menu at the left on a computer
 
-On a wide screen in desktop mode, a menu with every page stands at the left, the current page marked. The pages are in sections (Read, News, Project). The ☰ button in the upper left corner narrows the menu to a rail of icons and opens it again, the arrow in its head hides it, and the site remembers your choice. It is not in the reader, where the text has the whole width; on a phone the tab bar is used instead.
+On a wide screen in desktop mode, a menu with every page stands at the left, the current page marked. The pages are in sections (Read, News, Project). The ☰ button in the upper left corner switches the menu between the full list and a narrow rail of icons, and the site remembers your choice. It is not in the reader, where the text has the whole width; on a phone the tab bar is used instead.
