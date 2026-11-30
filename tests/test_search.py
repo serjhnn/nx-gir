@@ -4,6 +4,7 @@ import json
 import shutil
 import subprocess
 import sys
+import threading
 from pathlib import Path
 
 import pytest
@@ -139,6 +140,8 @@ def test_parts_in_library_order():
 
 def js_function(js, name):
     start = js.index(f"function {name}(")
+    if js[:start].endswith("async "):
+        start -= len("async ")
     return js[start : js.index("\n}\n", start) + 3]
 
 
@@ -616,3 +619,207 @@ def test_has_phrase_needs_the_words_in_a_row():
         ],
     )
     assert got == [True, False, False, False]
+
+
+# -- the real search of app.js, on a small library --
+
+# one Grabar part; line numbers are the ids "0:n"
+LIB = [
+    "եւ արքայ Հայոց պատերազմ եղեւ ընդ Պարսից",
+    "արքայ եւ ի պատերազմ ընդ Հայոց",
+    "եւ արքայ նստաւ ի քաղաքին",
+    "պատերազմ եւ ի Վասակայ եւ եւ",
+    "Հայոց արքայ",
+    "զօրավարն Վասակ կոչէր եւ",
+    "եւ եւ եւ եւ",
+    "արքայ "
+    + "բառ " * 30
+    + "Հայոց "
+    + "բառ " * 30
+    + "պատերազմ",
+    "Պատերազմ Հայոց արքայ",
+    "ծառայ ծառայք ծառայից",
+    "զայնու ժամանակաւ ապստամբեաց յարքայէն Հայոց ի"
+    " ծառայից մեծ իշխանն",
+    "եւ ծառայք",
+    "եւ ծառայք եւ",
+    "եւ ծառայք",
+]
+
+
+@pytest.fixture
+def lib_url(tmp_path, monkeypatch):
+    import nxgir_web as web
+
+    # եւ is in more lines than this: too common
+    monkeypatch.setattr(srch, "COMMON", 6)
+    p = tmp_path / "books/grabar/smbat/b/01.txt"
+    p.parent.mkdir(parents=True)
+    text = "Տարեգիրք\n" + "\n".join(LIB) + "\n"
+    p.write_text(text, encoding="utf-8")
+    lib = tmp_path / "LIBRARY.tsv"
+    lib.write_text("smbat\tՍմբատ\nsmbat/b\tՏարեգիրք\n")
+    name = "grabar/smbat/b/01.txt"
+    app = web.App(
+        [(name, len(text), p)],
+        tmp_path / "s.json",
+        library=lib,
+    )
+    srv = web.server(app, port=0, web_dir=tmp_path)
+    t = threading.Thread(target=srv.serve_forever)
+    t.start()
+    yield f"http://127.0.0.1:{srv.server_address[1]}"
+    srv.shutdown()
+    srv.server_close()
+
+
+def find_lines(url, queries, mode="similar", forms=True):
+    """app.js's findLines() for each query, against the
+    server at url: the ids of its lines, in order, and
+    the rest of what it found."""
+    js = (ROOT / "web/app.js").read_text("utf-8")
+    a = js.index("const SEARCH_WORD")
+    b = js.index("let searchParts = null;")
+    names = [
+        "wordKey",
+        "loose",
+        "searchEntry",
+        "lemmaMap",
+        "formsEntry",
+        "partsOf",
+        "lineText",
+        "linesOf",
+        "fuzzyGroup",
+        "fuzzyKeys",
+        "near1",
+        "fuzzBucket",
+        "wordHits",
+        "byId",
+        "lineScore",
+        "hasPhrase",
+        "textsOf",
+        "similarLines",
+        "parseQuery",
+        "searchMode",
+        "needOf",
+        "findLines",
+    ]
+    src = (
+        js[a:b] + "let searchParts = null;\n"
+        "let searchLemmas = null;\n"
+        + "const base = process.argv[1];\n"
+        "async function api(path) {\n"
+        "  const r = await fetch(base + '/api/' + path);\n"
+        "  return r.json();\n}\n"
+        + "".join(js_function(js, n) for n in names)
+        + "(async () => {\n"
+        "const [qs, mode, forms] = JSON.parse(require('fs')"
+        ".readFileSync(0, 'utf8'));\n"
+        "const out = [];\n"
+        "for (const q of qs) {\n"
+        "  const f = await findLines(q, forms, mode);\n"
+        "  out.push({ lines: f.lines, kind: f.kind,\n"
+        "    cut: f.cut, first: f.first,\n"
+        "    missing: f.missing,\n"
+        "    near: f.near,\n"
+        "    ranked: (f.ranked || []).map((x) =>\n"
+        "      [x.id, x.m, x.of]) });\n"
+        "}\n"
+        "console.log(JSON.stringify(out));\n"
+        "})();\n"
+    )
+    got = subprocess.run(
+        ["node", "-e", src, url],
+        input=json.dumps([queries, mode, forms]),
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    return json.loads(got)
+
+
+def ids(*lines):
+    return [f"0:{n}" for n in lines]
+
+
+# Line numbers: the title is line 1, so LIB[i] is line
+# i + 2.
+
+
+@NODE
+def test_similar_ranks_adjacent_in_order_first(lib_url):
+    (r,) = find_lines(lib_url, ["արքայ Հայոց պատերազմ"])
+    assert r["kind"] == "similar"
+    got = r["lines"]
+    # in a row and in order, then in a row reversed,
+    # then near, then far apart
+    assert got[:2] == ids(2, 10)
+    assert got.index("0:3") < got.index("0:9")
+    # the lines with all three words
+    full = {x[0] for x in r["ranked"] if x[1] == x[2]}
+    assert full == set(ids(2, 3, 9, 10))
+    # two of three, near each other, are results too
+    assert "0:6" in got
+    # one word of three is not
+    assert "0:4" not in got and "0:5" not in got
+
+
+@NODE
+def test_similar_slip_in_a_word(lib_url):
+    (r,) = find_lines(lib_url, ["արքայ Հայոց պատրազմ"])
+    assert r["lines"][0] == "0:2"
+    assert r["near"] == [["պատրազմ", ["պատերազմ"]]]
+    assert r["missing"] == []
+
+
+@NODE
+def test_word_found_nowhere_is_named(lib_url):
+    (r,) = find_lines(lib_url, ["արքայ qqqqqqq"])
+    assert r["missing"] == ["qqqqqqq"]
+    # the other word is searched alone
+    assert "0:2" in r["lines"]
+
+
+@NODE
+def test_common_word_counts_in_the_ranking(lib_url):
+    """եւ is too common to pick lines, but եւ արքայ in a
+    row comes before արքայ եւ."""
+    (r,) = find_lines(lib_url, ["եւ արքայ"])
+    got = r["lines"]
+    assert got.index("0:2") < got.index("0:3")
+    assert got.index("0:4") < got.index("0:3")
+    # the tag counts the words that pick lines
+    assert all(x[2] == 1 for x in r["ranked"])
+
+
+@NODE
+def test_long_line_with_a_word_changed(lib_url):
+    """Ten words, one wrong: the line is still first."""
+    q = (
+        "զայնու ժամանակաւ ապստամբեցաւ յարքայէն Հայոց ի"
+        " ծառայից մեծ իշխանն գայլ"
+    )
+    (r,) = find_lines(lib_url, [q])
+    assert r["kind"] == "similar"
+    assert r["lines"][0] == "0:12"
+    # more words than SIM_MAX: the first ones
+    many = " ".join(f"ա{'բ' * i}" for i in range(1, 25))
+    (r,) = find_lines(lib_url, [many])
+    assert r["first"] == 16
+
+
+@NODE
+def test_phrase_and_all_words_are_exact(lib_url):
+    (ph,) = find_lines(lib_url, ['"արքայ Հայոց"'])
+    assert ph["kind"] == "phrase"
+    assert ph["lines"] == ids(2)
+    (ph,) = find_lines(lib_url, ["„Հայոց արքայ“"])
+    assert ph["lines"] == ids(6, 10)
+    (al,) = find_lines(
+        lib_url, ["արքայ Հայոց պատերազմ"], mode="all"
+    )
+    assert al["kind"] == "all"
+    assert al["lines"] == ids(2, 3, 9, 10)
+    # one word typed in two spellings is one word
+    (one,) = find_lines(lib_url, ["Արքայ արքայ"])
+    assert one["kind"] == "all"

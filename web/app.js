@@ -8605,7 +8605,8 @@ async function textsOf(ids, parts) {
 // counts when the lines are ranked: it is looked for in
 // their text, so that "եւ պատարագ ի" prefers the lines
 // with those words in a row. {ranked, cut}.
-async function similarLines(alive, parts, common = []) {
+async function similarLines(alive, parts, common = [],
+  words = []) {
   const wt = alive.map((x) =>
     Math.log10(2e6 / (x.got.size + 1)));
   const wtAll = wt.concat(common.map(([, n]) =>
@@ -8630,13 +8631,22 @@ async function similarLines(alive, parts, common = []) {
   const top = pool.slice(0, RANK_MAX);
   const texts = await textsOf(top.map((x) => x.id),
     parts);
-  const groups = alive.map((x) => new Set(x.keys))
-    .concat(common.map(([w]) => new Set([loose(w)])));
+  // the words in the order typed, for the order of a
+  // line; `pick`: the ones that pick lines
+  const all = alive.map((x, i) => ({ w: x.w, pick: true,
+    keys: new Set(x.keys), wt: wt[i] })).concat(
+    common.map(([w], i) => ({ w, pick: false,
+      keys: new Set([loose(w)]),
+      wt: wtAll[alive.length + i] })));
+  const at = (x) => words.indexOf(x.w);
+  all.sort((x, y) => at(x) - at(y));
+  const groups = all.map((x) => x.keys);
+  const weights = all.map((x) => x.wt);
   const ranked = top.map(({ id }) => {
     const t = texts.get(id);
-    const r = t ? lineScore(t, groups, wtAll) : null;
+    const r = t ? lineScore(t, groups, weights) : null;
     // the words that pick lines: how many of them
-    const m = r ? r.have.filter((i) => i < alive.length)
+    const m = r ? r.have.filter((i) => all[i].pick)
       .length : need;
     return { id, of: alive.length, m,
       score: r ? r.score : 0 };
@@ -8687,7 +8697,7 @@ async function findLines(q, forms = true,
   if (!used.length) return out;
   if (kind === "similar") {
     const r = await similarLines(alive, await partsOf(),
-      common);
+      common, words);
     out.ranked = r.ranked;
     out.cut = r.cut;
     out.lines = r.ranked.map((x) => x.id);
