@@ -6198,11 +6198,21 @@ button.cta-main {
 
 /* -- the menu at the left of a wide screen
    (sideNav() in app.js): desktop mode, 60rem and
-   more, not in the reader. The page moves right to
-   make room for it, and back when it is hidden
-   (.side-off on <html>) -- */
+   more, not in the reader. Open, a rail of icons
+   (.side-rail) or hidden (.side-off), on <html>.
+   The page moves right to make room for it
+   (--side-w) -- */
 
-.sidenav {
+:root {
+  --side-w: 15.5rem;
+}
+
+:root.side-rail {
+  --side-w: 4.4rem;
+}
+
+.sidenav,
+.side-toggle {
   display: none;
 }
 
@@ -6216,10 +6226,11 @@ button.cta-main {
     bottom: 0;
     left: 0;
     z-index: 30;
-    width: 14rem;
+    width: var(--side-w);
     padding: 12px 10px 2rem;
     overflow-y: auto;
-    background-color: var(--bg);
+    background-color: color-mix(
+      in srgb, var(--bg) 92%, #000);
     background-image: var(--paper-img);
     background-size: var(--paper-size);
     background-attachment: fixed;
@@ -6228,13 +6239,17 @@ button.cta-main {
   .wide .sidenav .side-head {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     /* beside the ☰ button, which stands over it */
     height: 38px;
-    padding: 2px 8px 0 56px;
+    padding: 2px 4px 0 56px;
     color: var(--muted);
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
+  }
+  .wide .sidenav .side-x {
+    padding: 6px 8px;
   }
   /* the ☰ button in the upper left corner of the
      page, over the menu when it is open and where
@@ -6252,13 +6267,14 @@ button.cta-main {
   .wide .sidenav .side-group {
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    padding-top: 0.6rem;
-    border-top: 1px solid var(--rule);
+    gap: 1px;
   }
-  .wide .sidenav .side-group:first-of-type {
-    padding-top: 0;
-    border-top: 0;
+  .wide .sidenav .side-sec {
+    padding: 0.2rem 0.8rem;
+    color: var(--muted);
+    font: 600 0.72rem var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
   }
   .wide .sidenav a.icon-btn {
     display: flex;
@@ -6280,8 +6296,14 @@ button.cta-main {
     background: var(--hover);
   }
   .wide .sidenav a[aria-current="page"] {
-    background: var(--hover);
-    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+  }
+  .wide .sidenav a[aria-current="page"] svg {
+    color: #fff;
+  }
+  .wide .sidenav a[aria-current="page"] .brand-mark {
+    stroke: #fff;
   }
   /* the page, to the right of it */
   .wide body:not(.reading) .menu-more {
@@ -6289,19 +6311,38 @@ button.cta-main {
   }
   .wide body .bar,
   .wide body main {
-    margin-left: max(14rem,
+    margin-left: max(var(--side-w),
       calc((100% - 44rem) / 2));
     margin-right: auto;
   }
 }
 
-.side-toggle {
+/* the rail: icons only, the names are tips (same
+   weight as the rules above, and after them) */
+:root.side-rail .sidenav {
+  gap: 0.5rem;
+  padding: 60px 8px 2rem;
+}
+:root.side-rail .sidenav .side-head,
+:root.side-rail .sidenav .side-sec {
   display: none;
+}
+:root.side-rail .sidenav .side-group + .side-group {
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rule);
+}
+:root.side-rail .sidenav a.icon-btn {
+  justify-content: center;
+  padding: 0.6rem 0;
+  font-size: 0;
+}
+:root.side-rail .sidenav a.icon-btn svg {
+  width: 22px;
+  height: 22px;
 }
 
 /* hidden, or in the reader: no menu, the page back
-   in the middle (same weight as the rules above,
-   and after them) */
+   in the middle */
 :root.side-off .sidenav,
 body.reading .sidenav,
 :root.wide body.reading .side-toggle {

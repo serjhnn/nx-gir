@@ -1614,47 +1614,57 @@ headerMenu();
 
 // the menu at the left of a wide screen (desktop
 // mode, 60rem and more, not in the reader): the
-// same pages as the ☰ list; a ☰ button in the
-// upper left corner hides it and shows it again
-// (.side-off on <html>, kept as nxgir-side)
+// same pages as the ☰ list, in sections. Three
+// states, on <html> and kept as nxgir-side: open;
+// a rail of icons (.side-rail); hidden (.side-off).
+// The ☰ button in the upper left corner opens or
+// narrows it (and shows it again when hidden); the
+// arrow in its head hides it
+const SIDE_HEADS = ["", "side.read", "side.news",
+  "side.project"];
 function sideNav() {
   const html = document.documentElement;
+  const state = () => html.classList.contains(
+    "side-off") ? "off" : html.classList.contains(
+      "side-rail") ? "rail" : "open";
   try {
-    if (localStorage.getItem("nxgir-side") === "0") {
+    const k = localStorage.getItem("nxgir-side");
+    if (k === "0" || k === "off") {
       html.classList.add("side-off");
+    } else if (k === "rail") {
+      html.classList.add("side-rail");
     }
   } catch (e) {}
   const nav = h("nav", { class: "sidenav" });
-  const set = (off) => {
-    html.classList.toggle("side-off", off);
+  const set = (to) => {
+    html.classList.toggle("side-off", to === "off");
+    html.classList.toggle("side-rail", to === "rail");
     try {
-      localStorage.setItem("nxgir-side",
-        off ? "0" : "1");
+      localStorage.setItem("nxgir-side", to);
     } catch (e) {}
-    toggle.setAttribute("aria-expanded", String(!off));
+    toggle.setAttribute("aria-expanded",
+      String(to === "open"));
   };
   const toggle = h("button", {
     class: "icon-btn side-toggle", type: "button",
-    "aria-expanded": String(
-      !html.classList.contains("side-off")) },
+    "aria-expanded": String(state() === "open") },
   icon(ICONS.menu));
   toggle.addEventListener("click", () => set(
-    !html.classList.contains("side-off")));
-  const label = () => {
-    toggle.title = t("nav.menu");
-    toggle.setAttribute("aria-label", t("nav.menu"));
-  };
+    state() === "open" ? "rail" : "open"));
   const link = ([href, ic, label]) => {
-    if (ic !== "logo") return menuLink(
-      [href, ic, label]);
-    return h("a", { class: "icon-btn", href },
-      logoMark(), t(label));
+    const a = ic !== "logo" ? menuLink(
+      [href, ic, label]) : h("a", { class: "icon-btn",
+      href }, logoMark(), t(label));
+    // the name stays as a tip in the rail
+    a.title = t(label);
+    a.dataset.page = href.split("/")[1];
+    return a;
   };
   const mark = () => {
     const top = hashNow().slice(1).split(/[/?]/)[1];
     const now = tabFor(hashNow().replace(/^#\/?/, ""));
     for (const a of nav.querySelectorAll("a")) {
-      const k = a.getAttribute("href").split("/")[1];
+      const k = a.dataset.page;
       const on = k === (top || "")
         || (k === "library" && now === "library");
       if (on) a.setAttribute("aria-current", "page");
@@ -1664,15 +1674,24 @@ function sideNav() {
   const draw = () => {
     nav.lang = LANG;
     nav.setAttribute("aria-label", t("nav.menu"));
+    toggle.title = t("nav.menu");
+    toggle.setAttribute("aria-label", t("nav.menu"));
+    const hide = h("button", { class: "icon-btn side-x",
+      type: "button", title: t("nav.hide"),
+      "aria-label": t("nav.hide") },
+    icon(ICONS.back));
+    hide.addEventListener("click", () => set("off"));
     nav.replaceChildren(
       h("div", { class: "side-head" },
-        h("span", {}, t("nav.menu"))),
+        h("span", {}, t("nav.menu")), hide),
       ...[[["#/", "logo", "nav.home"],
         ["#/library", "book", "nav.library"],
         ["#/search", "search", "nav.search"]],
-      ...MORE].map((g) => h("div",
-        { class: "side-group" }, g.map(link))));
-    label();
+      ...MORE].map((g, i) => h("div",
+        { class: "side-group" },
+        SIDE_HEADS[i] ? h("div", { class: "side-sec" },
+          t(SIDE_HEADS[i])) : null,
+        g.map(link))));
     mark();
   };
   draw();
