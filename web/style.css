@@ -6326,6 +6326,8 @@ button.cta-main {
 }
 :root.side-rail .sidenav a.icon-btn {
   justify-content: center;
+  /* the hidden name is still an item of the row */
+  gap: 0;
   padding: 0.6rem 0;
   font-size: 0;
 }
