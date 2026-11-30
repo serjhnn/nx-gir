@@ -3617,6 +3617,13 @@ body.reading.full .bar {
   height: 20px;
 }
 
+/* where the menu rail is at the left, it has Home */
+@media (min-width: 60rem) {
+  .wide .tools.stuck .home {
+    display: none;
+  }
+}
+
 /* bookmarks and notes: ★ n · ✎ n */
 .tools .saved-btn .sep {
   opacity: 0.5;
