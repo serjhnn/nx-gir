@@ -6242,11 +6242,14 @@ button.cta-main {
     justify-content: space-between;
     /* beside the ☰ button, which stands over it */
     height: 40px;
-    padding: 0 0 0 68px;
+    padding: 2px 0 0 68px;
     color: var(--muted);
-    font-size: 0.8rem;
+    /* the page's font, the size of the items below */
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
   }
   .wide .sidenav .side-x {
     justify-content: center;
