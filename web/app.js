@@ -2991,7 +2991,7 @@ async function timelinePage() {
 // nxgir_blog.py, with the page's own words
 const BLOG = {
   hy: { name: "Հայերեն", title: "Բլոգ",
-    sub: "Նորություններ և նշումներ Նախագրից",
+    sub: "Նախագրի նորություններն ու գրառումները",
     home: "← Գլխավոր", none: "Գրառումներ դեռ չկան։",
     read: "Կարդալ →", all: "Բոլորը" },
   en: { name: "English", title: "Blog",
@@ -3299,7 +3299,7 @@ async function blogPage(path) {
 // the words of the Comics page, by language
 const COMICS_UI = {
   hy: { title: "Կոմիքսներ",
-    sub: "Գրադարանի գրքերի տեսարանները նկարներով",
+    sub: "Գրադարանի գրքերի տեսարանները՝ պատկերներով",
     none: "Շարքեր դեռ չկան։" },
   en: { title: "Comics",
     sub: "Scenes from the books of the Library",
@@ -3410,7 +3410,7 @@ const MAP_UI = {
     all: "Բոլորը", blog: "Բլոգ", comics: "Կոմիքս",
     places: "Վայրեր",
     none: "Այս վայրի մասին գրառումներ դեռ չկան։",
-    zin: "Մոտեցնել", zout: "Հեռացնել",
+    zin: "Մեծացնել", zout: "Փոքրացնել",
     reset: "Ամբողջ քարտեզը", close: "Փակել",
     list: "Բոլոր վայրերը",
     map: "Հայկական լեռնաշխարհի քարտեզ",
@@ -4879,7 +4879,7 @@ const AUTHOR_UI = {
   hy: { about: "Հեղինակի մասին", close: "Փակել",
     book: "Գրքի մասին",
     source: "Աղբյուր՝ ",
-    machine: "Գրել է Claude-ը, դեռ չի ստուգվել" },
+    machine: "Նկարագրությունը պատրաստել է Claude-ը․ դեռ ստուգված չէ" },
   en: { about: "About the author", close: "Close",
     book: "About the book",
     source: "Source: ",
@@ -5062,7 +5062,7 @@ function infoCard(a) {
 const CARDS_UI = {
   hy: { title: "Տեղեկատու", home: "← Գլխավոր",
     count: (b, a) => b + " գիրք · " + a + " հեղինակ",
-    find: "Գտնել գիրք, հեղինակ կամ տեսակ…",
+    find: "Որոնել գիրք, հեղինակ կամ տեսակ…",
     read: "Կարդալ", more: "Ավելին",
     parts: (n) => n + " մաս", done: "թարգմանված",
     none: "Ոչինչ չգտնվեց։",
