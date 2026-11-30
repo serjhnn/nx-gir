@@ -599,21 +599,21 @@ LISTS = {
 # "title.top" in web/i18n.js) and what the site is
 HOME = {
     "hy": (
-        "Գրաբար գրքեր՝ բառ առ բառ",
+        "Գրաբար գրքեր՝ զուգահեռ թարգմանություններով",
         "Գրաբար գրքեր՝ ժամանակակից հայերեն"
         " թարգմանության հետ կողք կողքի, և ամեն բառի"
         " իմաստը՝ մեկ հպումով. Գրիգոր Տաթևացի, Ներսես"
         " Շնորհալի և շատ ուրիշներ։",
     ),
     "en": (
-        "Grabar books, word by word",
+        "Grabar books with parallel translations",
         "Grabar (Classical Armenian) books with Modern"
         " Armenian translations side by side, and the"
         " meaning of every word a tap away: Grigor"
         " Tatevatsi, Nerses Shnorhali and many others.",
     ),
     "ru": (
-        "Книги на грабаре, слово за словом",
+        "Книги на грабаре с параллельными переводами",
         "Книги на грабаре (классическом армянском) с"
         " переводами на современный армянский бок о"
         " бок и значением каждого слова в одно"
