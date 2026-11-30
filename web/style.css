@@ -6273,11 +6273,17 @@ button.cta-main {
     padding: 0;
     border-radius: 10px;
     color: var(--accent-ink);
-    border-color: var(--accent);
+    /* no frame until the pointer is over it */
+    background: transparent;
+    border-color: transparent;
     position: fixed;
     top: 12px;
     left: 8px;
     z-index: 31;
+  }
+  .wide .side-toggle:hover,
+  .wide .side-toggle:focus-visible {
+    border-color: var(--accent);
   }
   .wide .sidenav .side-group {
     display: flex;
