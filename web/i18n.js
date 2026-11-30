@@ -336,9 +336,9 @@ const UI = {
       + " արհեստական բանականությունն արագ է արտագրում և"
       + " երբեք մոմ չի խնդրում, բայց վանականը դեռ պետք է"
       + " ստուգի յուրաքանչյուր տող։",
-    "co.sub": "Նախագիրը բաց նախագիծ է՝ հին հայերեն գրքեր՝"
-      + " բառ առ բառ, և դրանց թարգմանությունները"
-      + " ժամանակակից հայերենով, ազատ՝ յուրաքանչյուրի"
+    "co.sub": "Նախագիրը բաց նախագիծ է՝ հին հայերեն գրքեր"
+      + " ժամանակակից հայերեն զուգահեռ"
+      + " թարգմանություններով, ազատ՝ յուրաքանչյուրի"
       + " համար։ Այն աճում է օգնողների շնորհիվ։",
     "co.ways": "Ինչպես մասնակցել",
     "co.ways.where": "Ինչով",
@@ -862,16 +862,17 @@ const UI = {
     "co.alt": "A reader under a tree with a laptop, a"
       + " monastery and a mountain behind",
     "co.mission": "Our mission: to open the old Armenian"
-      + " books to every reader, word by word, in the"
-      + " language we speak today.",
+      + " books to every reader, with parallel"
+      + " translations in the language we speak"
+      + " today.",
     "co.aside": "Think of it as a scriptorium with a new"
       + " apprentice: the AI copies fast and never asks"
       + " for candles, but a monk still has to check"
       + " every line.",
     "co.sub": "Նախագիր (nxGir) is an open project: old"
-      + " Armenian books, word by word, and their"
-      + " translations into modern Armenian, free for"
-      + " anyone to read. It grows with the people who"
+      + " Armenian books with parallel translations"
+      + " into modern Armenian, free for anyone to"
+      + " read. It grows with the people who"
       + " help.",
     "co.ways": "Ways to contribute",
     "co.ways.where": "Where",
@@ -1398,14 +1399,15 @@ const UI = {
     "co.alt": "Читатель под деревом с ноутбуком, позади"
       + " монастырь и гора",
     "co.mission": "Наша миссия — открыть старые армянские"
-      + " книги каждому читателю, слово за словом, на"
-      + " языке, на котором мы говорим сегодня.",
+      + " книги каждому читателю, с параллельными"
+      + " переводами, на языке, на котором мы"
+      + " говорим сегодня.",
     "co.aside": "Представьте скрипторий с новым учеником:"
       + " ИИ переписывает быстро и никогда не просит"
       + " свечей, но монах всё равно должен проверить"
       + " каждую строку.",
     "co.sub": "Նախագիր (nxGir) — открытый проект: старые"
-      + " армянские книги, слово за словом, и их переводы"
+      + " армянские книги с параллельными переводами"
       + " на современный армянский, свободные для всех."
       + " Он растёт вместе с теми, кто помогает.",
     "co.ways": "Как участвовать",

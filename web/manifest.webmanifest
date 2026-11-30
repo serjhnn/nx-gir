@@ -1,7 +1,7 @@
 {
   "name": "Նախագիր · nxGir",
   "short_name": "Նախագիր",
-  "description": "Grabar books, word by word",
+  "description": "Grabar books with parallel translations",
   "lang": "hy",
   "start_url": "./",
   "scope": "./",
