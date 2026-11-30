@@ -3593,6 +3593,29 @@ body.reading.full .bar {
   }
 }
 
+/* the home button: only in between a phone and a
+   computer, while the toolbar is stuck at the top
+   of the screen. A phone (40rem or less) has Home in
+   its tab bar, a computer (60rem and more) in the
+   menu rail at the left. */
+.tools .home {
+  display: none;
+  min-width: 2.5rem;
+  justify-content: center;
+  padding-inline: 8px;
+}
+
+.tools .home svg {
+  width: 18px;
+  height: 20px;
+}
+
+@media (min-width: 40.0625rem) and (max-width: 59.9375rem) {
+  .wide .tools.stuck .home {
+    display: inline-flex;
+  }
+}
+
 /* bookmarks and notes: ★ n · ✎ n */
 .tools .saved-btn .sep {
   opacity: 0.5;
