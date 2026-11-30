@@ -6227,7 +6227,7 @@ button.cta-main {
     left: 0;
     z-index: 30;
     width: var(--side-w);
-    padding: 12px 10px 2rem;
+    padding: 12px 8px 2rem;
     overflow-y: auto;
     background-color: color-mix(
       in srgb, var(--bg) 92%, #000);
@@ -6242,7 +6242,7 @@ button.cta-main {
     justify-content: space-between;
     /* beside the ☰ button, which stands over it */
     height: 40px;
-    padding: 0 0 0 56px;
+    padding: 0 0 0 68px;
     color: var(--muted);
     font-size: 0.8rem;
     text-transform: uppercase;
@@ -6263,7 +6263,9 @@ button.cta-main {
     display: flex;
     justify-content: center;
     box-sizing: border-box;
-    width: 40px;
+    /* as wide as an item of the rail (--side-w less
+       the padding and the border), in every state */
+    width: calc(4.4rem - 17px);
     height: 40px;
     padding: 0;
     border-radius: 10px;
@@ -6271,7 +6273,7 @@ button.cta-main {
     border-color: var(--accent);
     position: fixed;
     top: 12px;
-    left: 12px;
+    left: 8px;
     z-index: 31;
   }
   .wide .sidenav .side-group {
@@ -6336,10 +6338,6 @@ button.cta-main {
 :root.side-rail .sidenav .side-group + .side-group {
   padding-top: 0.5rem;
   border-top: 1px solid var(--rule);
-}
-/* the ☰ button over the middle of the rail */
-:root.side-rail .side-toggle {
-  left: calc((var(--side-w) - 40px) / 2);
 }
 :root.side-rail .sidenav a.icon-btn {
   justify-content: center;
