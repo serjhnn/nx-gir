@@ -987,6 +987,40 @@ body.home .bar::before,
   clip-path: inset(0 calc(-1 * var(--bleed)));
 }
 
+/* on a paper the bars show the page's own texture:
+   bare at rest, the paper drawn behind them once
+   the page is scrolled (.scrolled), so the text
+   does not show through */
+:root[data-paper] body.home .bar,
+:root[data-paper] .tools,
+:root[data-paper] .search-wrap,
+:root[data-paper] .lib-tabs {
+  background: none;
+}
+
+:root[data-paper] body.home .bar::before,
+:root[data-paper] .tools::before,
+:root[data-paper] .search-wrap::before,
+:root[data-paper] .lib-tabs::before {
+  left: calc(-1 * var(--bleed));
+  right: calc(-1 * var(--bleed));
+  box-shadow: none;
+  clip-path: none;
+  background-color: var(--bg);
+  background-image: var(--paper-img);
+  background-size: var(--paper-size);
+  background-attachment: fixed;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+:root[data-paper].scrolled body.home .bar::before,
+:root[data-paper].scrolled .tools::before,
+:root[data-paper].scrolled .search-wrap::before,
+:root[data-paper].scrolled .lib-tabs::before {
+  opacity: 1;
+}
+
 /* over their borders too */
 .tools::before {
   bottom: -1px;
