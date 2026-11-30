@@ -13,6 +13,59 @@ Both files were split into one sentence per line,
 retaining paragraph breaks. The wording of the Grabar
 files was not changed by the sentence split.
 
+## Part 1
+
+Translated in full on 2026-12-01 by GPT-6 into modern
+Eastern Armenian. The translation has the same 2,042
+reader lines and blank-line positions as the Grabar.
+All 63 section markers are copied exactly. The
+structural check reports: lines and blank lines match;
+no changed locked lines; no old spelling `եւ`; no Latin
+letters; no added quotation or square-bracket marks;
+and no missing sentence endings. It is recorded as
+`machine` in `books/TRANSLATIONS.tsv`; no human or
+Grabar specialist has reviewed it.
+
+### Coverage by reader-line range
+
+- 1–300: the nature of God and creation; matter and evil;
+  freedom of the will.
+- 301–600: the devil's rebellion; animals and nature;
+  death, pain, disease and exorcism.
+- 601–900: demons, angels and spirits; legendary beings;
+  the opening of the Zoroastrian account.
+- 901–1200: Zrvan, Ormizd and Ahrmn; Zoroastrian creation
+  stories and their internal contradictions.
+- 1201–1500: the sun and other lights; animals and
+  astrology; fate, foreknowledge and Pharaoh.
+- 1501–1801: free will; natural instincts and signs;
+  dreams; the movement of the heavenly bodies.
+- 1802–2042: creation and the elements; Greek
+  philosophical schools; pagan worship; the nature of
+  life and the weather.
+
+### Points for human review
+
+- The block under `[Գ]` repeats the preceding block under
+  `[Բ]` in the Grabar source. It has been translated and
+  retained rather than silently removed.
+- Reader line 1397 contains an unclear editorial note
+  about a capital-letter correction; the best reading
+  was translated, but it needs checking against the
+  printed source.
+- Check transliterations and theological terms,
+  especially Zrvan, Ormizd, Ahrmn, Mahme, Khorashet,
+  and the terms for the elements, spirits and
+  philosophical schools.
+- Review the accounts of Zoroastrian mythology,
+  astrology and the movement of the sun and moon
+  against a specialist edition.
+
+The source's page references and folio marks were
+omitted from the reader translation. Words split by
+page breaks were joined where their reading was clear.
+Doubtful OCR readings remain a matter for human review.
+
 ## Part 2
 
 Translated in full on 2026-12-01 by GPT-6 into modern
