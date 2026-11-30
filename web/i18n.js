@@ -464,8 +464,12 @@ const UI = {
     "s.near": "Այսպես չկա․ փնտրվում են մոտ գրելաձևերը՝",
     "s.phrase": "Ճշգրիտ դարձվածք․ բառերը իրար կողքի,"
       + " այս կարգով։",
-    "s.cut": (n) => "Լավագույն " + nf(200) + "-ը "
+    "s.cut": (k, n) => "Լավագույն " + nf(k) + "-ը "
       + nf(n) + " տողից․ ավելացրեք ևս մի բառ։",
+    "s.cutp": (k, n) => "Դարձվածքը ստուգվել է միայն"
+      + " առաջին " + nf(k) + " տողում " + nf(n) + "-ից։",
+    "s.deeper": (n) => "Որոնել ավելի խորը՝ մինչև "
+      + nf(n) + " տող",
     "s.more": (n) => "Ցույց տալ ևս " + n,
     // the reader
     "close": "Փակել",
@@ -1013,8 +1017,12 @@ const UI = {
       + " searched:",
     "s.phrase": "Exact phrase: the words next to each"
       + " other, in this order.",
-    "s.cut": (n) => "The best " + nf(200) + " of "
+    "s.cut": (k, n) => "The best " + nf(k) + " of "
       + nf(n) + " lines: add another word.",
+    "s.cutp": (k, n) => "The phrase was checked in the"
+      + " first " + nf(k) + " of " + nf(n) + " lines.",
+    "s.deeper": (n) => "Search deeper: up to "
+      + nf(n) + " lines",
     "s.more": (n) => "Show " + n + " more",
     // the reader
     "close": "Close",
@@ -1568,8 +1576,12 @@ const UI = {
       + " написания:",
     "s.phrase": "Точная фраза: слова рядом, в этом"
       + " порядке.",
-    "s.cut": (n) => "Лучшие " + nf(200) + " из " + nf(n)
+    "s.cut": (k, n) => "Лучшие " + nf(k) + " из " + nf(n)
       + " строк: добавьте ещё слово.",
+    "s.cutp": (k, n) => "Фраза проверена в первых "
+      + nf(k) + " из " + nf(n) + " строк.",
+    "s.deeper": (n) => "Искать глубже: до " + nf(n)
+      + " строк",
     "s.more": (n) => "Показать ещё " + n,
     // the reader
     "close": "Закрыть",

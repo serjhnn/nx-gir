@@ -1,6 +1,7 @@
 """Search across the library: nxgir_search.py."""
 
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -673,7 +674,14 @@ def lib_url(tmp_path, monkeypatch):
     srv.server_close()
 
 
-def find_lines(url, queries, mode="similar", forms=True):
+def find_lines(
+    url,
+    queries,
+    mode="similar",
+    forms=True,
+    deep=False,
+    consts=None,
+):
     """app.js's findLines() for each query, against the
     server at url: the ids of its lines, in order, and
     the rest of what it found."""
@@ -704,8 +712,15 @@ def find_lines(url, queries, mode="similar", forms=True):
         "needOf",
         "findLines",
     ]
+    head = js[a:b]
+    # smaller limits, to try them on a small library
+    for k, v in (consts or {}).items():
+        head, n = re.subn(
+            rf"const {k} = \d+;", f"const {k} = {v};", head
+        )
+        assert n == 1, k
     src = (
-        js[a:b] + "let searchParts = null;\n"
+        head + "let searchParts = null;\n"
         "let searchLemmas = null;\n"
         + "const base = process.argv[1];\n"
         "async function api(path) {\n"
@@ -713,13 +728,15 @@ def find_lines(url, queries, mode="similar", forms=True):
         "  return r.json();\n}\n"
         + "".join(js_function(js, n) for n in names)
         + "(async () => {\n"
-        "const [qs, mode, forms] = JSON.parse(require('fs')"
-        ".readFileSync(0, 'utf8'));\n"
+        "const [qs, mode, forms, deep] =\n"
+        "  JSON.parse(require('fs')\n"
+        "    .readFileSync(0, 'utf8'));\n"
         "const out = [];\n"
         "for (const q of qs) {\n"
-        "  const f = await findLines(q, forms, mode);\n"
+        "  const f =\n"
+        "    await findLines(q, forms, mode, deep);\n"
         "  out.push({ lines: f.lines, kind: f.kind,\n"
-        "    cut: f.cut, first: f.first,\n"
+        "    cut: f.cut, first: f.first, read: f.read,\n"
         "    missing: f.missing,\n"
         "    near: f.near,\n"
         "    ranked: (f.ranked || []).map((x) =>\n"
@@ -730,7 +747,7 @@ def find_lines(url, queries, mode="similar", forms=True):
     )
     got = subprocess.run(
         ["node", "-e", src, url],
-        input=json.dumps([queries, mode, forms]),
+        input=json.dumps([queries, mode, forms, deep]),
         capture_output=True,
         text=True,
         check=True,
@@ -823,3 +840,30 @@ def test_phrase_and_all_words_are_exact(lib_url):
     # one word typed in two spellings is one word
     (one,) = find_lines(lib_url, ["Արքայ արքայ"])
     assert one["kind"] == "all"
+
+
+@NODE
+def test_search_deeper_reads_more_lines(lib_url):
+    """With few lines read the rest is cut; deeper reads
+    them (the limits are made small to try it)."""
+    small = {
+        "RANK_MAX": 3,
+        "RANK_DEEP": 50,
+        "PHRASE_MAX": 1,
+        "PHRASE_DEEP": 50,
+    }
+    q = ["արքայ Հայոց"]
+    (a,) = find_lines(lib_url, q, consts=small)
+    (b,) = find_lines(lib_url, q, deep=True, consts=small)
+    assert a["read"] == 3 and len(a["lines"]) <= 3
+    assert a["cut"] > 3
+    assert b["read"] == 50 and b["cut"] == 0
+    assert len(b["lines"]) > len(a["lines"])
+    # what the first read had is in the deeper one
+    assert set(a["lines"]) <= set(b["lines"])
+    # a phrase: the lines checked
+    q = ['"Հայոց արքայ"']
+    (a,) = find_lines(lib_url, q, consts=small)
+    (b,) = find_lines(lib_url, q, deep=True, consts=small)
+    assert a["read"] == 1 and a["cut"] > 1
+    assert b["lines"] == ids(6, 10) and b["cut"] == 0

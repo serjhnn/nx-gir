@@ -241,6 +241,13 @@ Run `check-limits.py --site --record` after it.
      `/api/search-fuzzy`, `data/search/fuzzy/`.
      Nothing is kept in memory but the two shards a
      word needs; the line files kept are `LINE_FILES`.
+   - **Deeper** (`&deep=1`): when the pool is cut (the
+     best `RANK_MAX` = 200 lines read, or `PHRASE_MAX` =
+     400 checked), a button reads `RANK_DEEP` (800) or
+     `PHRASE_DEEP` (1600) instead; about 0.9 s on `nxgir
+     web`, more files on the site. Measured on 960
+     queries from real lines (2026-11-30): it brings 14
+     of the 32 misses into the first 20.
 
 ## Open questions
 

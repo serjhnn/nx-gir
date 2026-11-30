@@ -8154,11 +8154,14 @@ const RARE = 300;
 // lines read and ranked in a similar search; lines
 // checked for a phrase
 const RANK_MAX = 200;
+// the same when the reader asks to search deeper
+const RANK_DEEP = 800;
 // ranked lines shown at first, and with each "more"
 const SIM_PAGE = 20;
 // spellings shown (the most found)
 const SPELLS = 10;
 const PHRASE_MAX = 400;
+const PHRASE_DEEP = 1600;
 // the fuzzy files and shortest key; keys tried for a
 // word with no line (as FUZZ, FUZZ_MIN in
 // nxgir_search.py)
@@ -8176,11 +8179,12 @@ const searchCache = new Map();
 const lineFiles = new Map();
 let searchParts = null;
 
-function searchHref(q, where, open, forms, mode) {
+function searchHref(q, where, open, forms, mode, deep) {
   const p = new URLSearchParams({ q });
   if (where && where !== "grabar") p.set("in", where);
   if (forms === false) p.set("forms", "0");
   if (mode === "all") p.set("m", "all");
+  if (deep) p.set("deep", "1");
   if (open && open.size) {
     p.set("open", [...open].join(","));
   }
@@ -8600,13 +8604,14 @@ async function textsOf(ids, parts) {
 // The lines nearest to the words: those with all of
 // them, then those with all but one (a lone word of
 // two only if it is rare), the best RANK_MAX by their
-// weight read and ranked (lineScore). A word too common
+// weight read and ranked (lineScore; `max` of them,
+// RANK_MAX, or RANK_DEEP for a deeper search). A word too common
 // to search (`common`, [word, lines]) picks no line but
 // counts when the lines are ranked: it is looked for in
 // their text, so that "եւ պատարագ ի" prefers the lines
 // with those words in a row. {ranked, cut}.
 async function similarLines(alive, parts, common = [],
-  words = []) {
+  words = [], max = RANK_MAX) {
   const wt = alive.map((x) =>
     Math.log10(2e6 / (x.got.size + 1)));
   const wtAll = wt.concat(common.map(([, n]) =>
@@ -8628,7 +8633,7 @@ async function similarLines(alive, parts, common = [],
       s: a.reduce((s, i) => s + wt[i], 0) });
   }
   pool.sort((x, y) => y.s - x.s || byId(x.id, y.id));
-  const top = pool.slice(0, RANK_MAX);
+  const top = pool.slice(0, max);
   const texts = await textsOf(top.map((x) => x.id),
     parts);
   // the words in the order typed, for the order of a
@@ -8654,7 +8659,7 @@ async function similarLines(alive, parts, common = [],
   ranked.sort((x, y) => y.score - x.score
     || byId(x.id, y.id));
   return { ranked,
-    cut: pool.length > RANK_MAX ? pool.length : 0 };
+    cut: pool.length > max ? pool.length : 0 };
 }
 
 // The lines of a search, by its mode (searchMode()).
@@ -8665,7 +8670,7 @@ async function similarLines(alive, parts, common = [],
 // too common to search alone is left out when there
 // are others.
 async function findLines(q, forms = true,
-  mode = "similar") {
+  mode = "similar", deep = false) {
   const parsed = parseQuery(q);
   const { phrase } = parsed;
   const kind = searchMode(q, mode);
@@ -8696,8 +8701,9 @@ async function findLines(q, forms = true,
   const alive = used.filter((x) => x.got.size);
   if (!used.length) return out;
   if (kind === "similar") {
+    out.read = deep ? RANK_DEEP : RANK_MAX;
     const r = await similarLines(alive, await partsOf(),
-      common, words);
+      common, words, out.read);
     out.ranked = r.ranked;
     out.cut = r.cut;
     out.lines = r.ranked.map((x) => x.id);
@@ -8716,9 +8722,10 @@ async function findLines(q, forms = true,
       const x = used.find((y) => y.w === w);
       return x ? new Set(x.keys) : new Set([loose(w)]);
     });
-    if (lines.length > PHRASE_MAX) {
+    out.read = deep ? PHRASE_DEEP : PHRASE_MAX;
+    if (lines.length > out.read) {
       out.cut = lines.length;
-      lines = lines.slice(0, PHRASE_MAX);
+      lines = lines.slice(0, out.read);
     }
     const texts = await textsOf(lines, parts);
     lines = lines.filter((id) => texts.has(id)
@@ -9074,6 +9081,8 @@ async function searchPage(query) {
     ? p.get("in") : "grabar";
   const forms = p.get("forms") !== "0";
   const mode = p.get("m") === "all" ? "all" : "similar";
+  // read more lines (RANK_DEEP, PHRASE_DEEP)
+  const deep = p.get("deep") === "1";
   const open = new Set((p.get("open") || "")
     .split(",").filter(Boolean));
   document.title = (q ? q + " · " : "")
@@ -9095,7 +9104,7 @@ async function searchPage(query) {
   say(t("s.wait"));
   const at = hashNow();
   const [parts, f, about] = await Promise.all([
-    partsOf(), findLines(q, forms, mode),
+    partsOf(), findLines(q, forms, mode, deep),
     authorsAbout()]);
   const similar = f.kind === "similar";
   // the lines in the order shown: ranked, or by author
@@ -9124,7 +9133,7 @@ async function searchPage(query) {
     try {
       sessionStorage.setItem(FOUND, JSON.stringify({
         q, back: searchHref(q, where, open, forms,
-          mode),
+          mode, deep),
         list: g.hits.map((x) => [x.name, x.line]) }));
     } catch (e) {}
   };
@@ -9146,13 +9155,14 @@ async function searchPage(query) {
   }
   const filters = h("div", { class: "filters" },
     ...SEARCH_IN.map((w) =>
-      h("a", { href: searchHref(q, w, null, forms, mode),
+      h("a", { href: searchHref(q, w, null, forms, mode,
+        deep),
         "aria-current": w === where ? "page" : null },
       searchInName(w) + " · " + nf(counts[w]))));
   // search the forms of the word too: a tick box
   const formBar = h("div", { class: "s-forms" },
     h("a", { href: searchHref(q, where, null, !forms,
-      mode), role: "checkbox", "aria-checked": String(forms),
+      mode, deep), role: "checkbox", "aria-checked": String(forms),
       class: "tickbox" },
     h("span", { class: "box" }, icon(ICONS.tick)),
     t("s.forms")));
@@ -9199,7 +9209,8 @@ async function searchPage(query) {
   // that back from the reader finds it the same
   const draw = () => {
     history.replaceState(history.state, "",
-      pathOf(searchHref(q, where, open, forms, mode)));
+      pathOf(searchHref(q, where, open, forms, mode,
+        deep)));
     remember();
     if (all) {
       all.textContent = open.size >= g.authors.length
@@ -9243,14 +9254,22 @@ async function searchPage(query) {
     ...f.near.map(([w, ks]) => h("span",
       { class: "chip" }, w + " → ",
       h("b", {}, ks.join(" · "))))) : null;
+  // lines were left unread: read more, if not yet
+  const phrase = f.kind === "phrase";
+  const deeper = f.cut && !deep && f.read
+    ? h("a", { class: "s-deeper", href: searchHref(q,
+      where, open, forms, mode, true) },
+    t("s.deeper", phrase ? PHRASE_DEEP : RANK_DEEP))
+    : null;
   const note = h("div", {},
-    ...[f.kind === "phrase" ? t("s.phrase") : "",
-      f.cut ? t("s.cut", f.cut) : "",
+    ...[phrase ? t("s.phrase") : "",
+      f.cut ? t(phrase ? "s.cutp" : "s.cut", f.read,
+        f.cut) : "",
       f.first ? t("s.first", f.first) : "",
       f.missing.length ? t("s.missing") + " "
         + f.missing.join(", ") : ""]
       .filter(Boolean).map((x) => h("p",
-        { class: "hint" }, x)));
+        { class: "hint" }, x)), deeper);
   show(...head, names,
     names ? h("h2", { class: "s-head2" },
       t("s.found")) : null,
