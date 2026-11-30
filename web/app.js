@@ -6356,13 +6356,6 @@ function decorate() {
   R.tools.replaceChildren(...[
     R.who,
     R.prog,
-    // the site's mark, once the top bar has
-    // scrolled away (see stick())
-    h("a", { class: "icon-btn home", href: "#/",
-      "aria-label": t("nav.home"),
-      title: t("nav.home") },
-    document.querySelector(".brand-mark")
-      .cloneNode(true)),
     h("a", { class: "icon-btn back",
       href: folderHref(dir),
       "aria-label": t("r.back"),

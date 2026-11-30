@@ -3593,37 +3593,6 @@ body.reading.full .bar {
   }
 }
 
-/* the home button: only while the toolbar is at
-   the top of the screen */
-.tools .home {
-  display: none;
-  min-width: 2.5rem;
-  justify-content: center;
-  padding-inline: 8px;
-}
-
-.tools.stuck .home {
-  display: inline-flex;
-}
-
-@media (max-width: 480px) {
-  .tools.stuck .home {
-    display: none;
-  }
-}
-
-.tools .home svg {
-  width: 18px;
-  height: 20px;
-}
-
-/* where the menu rail is at the left, it has Home */
-@media (min-width: 60rem) {
-  .wide .tools.stuck .home {
-    display: none;
-  }
-}
-
 /* bookmarks and notes: ★ n · ✎ n */
 .tools .saved-btn .sep {
   opacity: 0.5;
