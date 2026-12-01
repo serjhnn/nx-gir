@@ -5725,6 +5725,46 @@ function historyTable(rows) {
         cell(r.git, size), cell(r.build, secs))))));
 }
 
+// the translation progress: a meter for the whole
+// and one for each author, the least done first
+function translationBlock(tr, names) {
+  const row = (label, done, all, note) => {
+    const pct = all ? 100 * done / all : 0;
+    const shown = pct > 0 && pct < 1 ? "<1%"
+      : Math.round(pct) + "%";
+    return h("li", { class: "limit",
+        "data-level": "ok" },
+      h("div", { class: "limit-head" },
+        h("b", { lang: label.lang }, label.text),
+        h("span", { class: "pct" }, shown)),
+      h("span", { class: "meter", role: "meter",
+          "aria-valuemin": "0", "aria-valuemax": "100",
+          "aria-valuenow": String(Math.round(pct)),
+          "aria-label": label.text },
+        h("span", { style: "width:" +
+          Math.max(pct, 0.8) + "%" })),
+      h("div", { class: "limit-foot" },
+        h("span", {}, note)));
+  };
+  const note = (a) => t("st.tr.parts", a.done, a.parts)
+    + " · " + t("st.tr.words",
+      a.done_words.toLocaleString("en"),
+      a.words.toLocaleString("en"));
+  const name = (id) => {
+    const n = names[id] || {};
+    const lang = n[LANG] ? LANG : n.hy ? "hy" : "en";
+    return { text: n[lang] || id, lang };
+  };
+  return h("section", {},
+    h("h2", { class: "tl-next" }, t("st.tr.title")),
+    h("p", { class: "sub" }, t("st.tr.sub")),
+    h("ul", { class: "limits" },
+      row({ text: t("st.tr.all"), lang: LANG },
+        tr.done_words, tr.words, note(tr)),
+      tr.authors.map((a) => row(name(a.id),
+        a.done_words, a.words, note(a)))));
+}
+
 async function statsPage() {
   const data = await api("stats");
   document.title = t("nav.stats") + " · " + NAME;
@@ -5750,6 +5790,8 @@ async function statsPage() {
   // once listed them
   const top = await api("shelf?folder=")
     .catch(() => null);
+  const who = data.translation
+    ? (await authorsAbout()).names || {} : {};
   show(
     ...head,
     h("p", { class: "sub" },
@@ -5762,6 +5804,8 @@ async function statsPage() {
         "en"), t("st.words"))
         : stat(size(f.ashkharhabar || 0),
           t("st.tr"))),
+    data.translation
+      ? translationBlock(data.translation, who) : null,
     near ? h("p", { class: "verdict",
         "data-level": near.level },
       t("st.closest"), h("b", { lang: "en" },

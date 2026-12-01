@@ -17,6 +17,20 @@ def test_books_empty(tmp_path):
     assert cl.books(tmp_path)[:2] == (0, 0)
 
 
+def test_translation(tmp_path):
+    for rel in ("a/1.txt", "a/2.txt", "bible/1.txt"):
+        f = tmp_path / "grabar" / rel
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text("one two three\n")
+    f = tmp_path / "ashkharhabar" / "a" / "1.txt"
+    f.parent.mkdir(parents=True)
+    f.write_text("x")
+    t = cl.translation(tmp_path)
+    assert (t["parts"], t["done"]) == (2, 1)
+    assert (t["words"], t["done_words"]) == (6, 3)
+    assert [a["id"] for a in t["authors"]] == ["a"]
+
+
 def test_human():
     assert cl.human(12) == "12 B"
     assert cl.human(1536) == "1.5 KB"

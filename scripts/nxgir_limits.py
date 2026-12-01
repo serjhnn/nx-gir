@@ -75,6 +75,49 @@ def by_folder(root=BOOKS):
     return out
 
 
+def translation(root=BOOKS):
+    """How much of books/grabar/ is translated: a part
+    is, when books/ashkharhabar/ has a file at the same
+    path. The Bible is left out (its translation is
+    not ours). Counts parts and words, in all and by
+    author, the least done first."""
+    rows = {}
+    for p in sorted((root / "grabar").rglob("*.txt")):
+        rel = p.relative_to(root / "grabar")
+        if rel.parts[0] == "bible":
+            continue
+        words = len(p.read_text("utf-8").split())
+        done = (root / "ashkharhabar" / rel).is_file()
+        r = rows.setdefault(rel.parts[0], [0, 0, 0, 0])
+        r[0] += 1
+        r[1] += done
+        r[2] += words
+        r[3] += words * done
+    authors = [
+        {
+            "id": k,
+            "parts": r[0],
+            "done": r[1],
+            "words": r[2],
+            "done_words": r[3],
+        }
+        for k, r in rows.items()
+    ]
+    authors.sort(
+        key=lambda a: (
+            a["done_words"] / max(a["words"], 1),
+            a["id"],
+        )
+    )
+    return {
+        "parts": sum(a["parts"] for a in authors),
+        "done": sum(a["done"] for a in authors),
+        "words": sum(a["words"] for a in authors),
+        "done_words": sum(a["done_words"] for a in authors),
+        "authors": authors,
+    }
+
+
 def git(*args, root=ROOT):
     return subprocess.run(
         ["git", *args],
@@ -140,6 +183,7 @@ def measure(root=ROOT):
         "site": "",
         "build": "",
         "folders": by_folder(root / "books"),
+        "translation": translation(root / "books"),
     }
 
 
@@ -306,6 +350,7 @@ def stats(m, past=(), words=None):
         "text": m["text"],
         "folders": m.get("folders", {}),
         "words": words,
+        "translation": m.get("translation"),
         "limits": limits,
         "closest": near["key"],
         "history": [

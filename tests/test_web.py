@@ -824,6 +824,7 @@ def test_stats(app):
     assert {"git", "file", "part"} <= set(keys)
     assert s["closest"] in keys
     assert s["words"] is None
+    assert "done_words" in s["translation"]
     for x in s["limits"]:
         assert x["level"] in ("ok", "watch", "near")
 
