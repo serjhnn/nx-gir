@@ -77,3 +77,54 @@ Chunks translated:
 - The long passages in sections [Դ], [Ե], [Է], [Ը],
   [ԺԱ] and [ԺԴ] also remain especially difficult and
   should receive careful human review.
+
+
+## Part 2 · completed
+
+Files:
+- Grabar: `books/grabar/grigor-magistros/1-tghter/02.txt`
+- Translation: `books/ashkharhabar/grigor-magistros/1-tghter/02.txt`
+
+The source has 283 physical lines and uses the ASCII colon
+`:` as its sentence-ending mark. It contains 455 colons and
+no colon immediately followed by a non-space character. The
+source was split after each colon, preserving paragraph
+breaks and keeping closing parentheses with their sentence.
+The result is 723 logical lines, including 496 non-empty lines.
+
+All 723 logical lines have been translated line by line.
+The translation covers sections [ԽԳ] through [ԿԹ]. The source
+was not changed during translation.
+
+Structural checks against the source:
+- 723 source lines and 723 translation lines;
+- all 496 non-empty source lines have a translation;
+- all blank lines match;
+- all 27 section markers match exactly;
+- no old spelling `եւ`, Latin letters, added guillemets,
+  or extra square brackets;
+- no source colon is immediately followed by a non-space
+  character.
+
+The translation is a machine draft and has not been reviewed
+by a person. It is listed as `machine` in
+`books/TRANSLATIONS.tsv`.
+
+## Part 2 · review cautions
+
+- The letter contains dense Greek and Roman mythological
+  references, biblical allusions, philosophical arguments,
+  medical terminology, and historical names.
+- The discussion of digestion and the body's relation to the
+  cosmos contains uncertain technical vocabulary; terms such
+  as `ախոնդեաց` need specialist review.
+- The letters about Tondrakian and Manichaean groups contain
+  polemical claims and unusual names. These are translated as
+  part of the historical source, not independently verified
+  historical conclusions.
+- The final sections include liturgical practice, ecclesial
+  discipline, biblical typology, and a long list of ritual
+  objects; these should be checked against a scholarly edition.
+- The alliterative and deliberately playful passages are
+  especially difficult to render without losing the original
+  wordplay. Human review is recommended throughout.
