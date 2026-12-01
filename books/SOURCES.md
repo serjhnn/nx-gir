@@ -777,11 +777,40 @@ paragraphs follow, one per line):
 | `giwt-arahezatsi/1-tught-vache` | Թուղթ Գիւտայ առ սուրբն Վաչէ | [1519](https://www.digilib.am/book/1519/) | 1 |
 | `mambre-vertsanogh/1-charq` | Մամբրէի վերծանողի ճառք | [1520](https://www.digilib.am/book/1520/) | 5 |
 
+### davit-anyaght/3-nerazutyun (translated)
+
+The Grabar file `01.txt` was cut at the numbers that
+Digilib puts in front of each unit of the text (`1 `,
+`2 `, ...), one unit on a line; only line breaks
+changed. It had 360 lines and has 1,112. The section
+lines (`ՊՐԱԿՔ Ա` and the rest) are kept as they are,
+and so are the two notes of the editor (`[1] Հայ. ...`).
+The page marks (`[17]`) stay in the Grabar and are left
+out of the translation, as in the other Digilib books.
+Section III is empty in the source. Choices and doubtful
+readings of the translation: `notes/davit-anyaght-isagoge.md`.
+
 Digilib marks 2600 to 2602 and 1519, 1520 as "mixed"
 (a modern foreword or notes with the Grabar): look
 before using them as a model of the language. Three
 sections are empty on Digilib (two in 2600, one in
 2602): headings with no text.
+
+### davit-anyaght/2-verlutsakan (translated)
+
+The Grabar file `01.txt` was cut at the numbers that
+Digilib puts in front of each unit of the text, one
+unit on a line; only line breaks changed. It had 758
+lines and has 1,080: 431 units, the section lines, and
+the 590 lines of the editor's notes at the ends of the
+sections (variant readings of the manuscripts A to F,
+`[3] AE չիք ասէ`). The page marks (`[17]`) stay in the
+Grabar and are left out of the translation. The
+translation of a note keeps the variant reading and
+turns the rest into modern Armenian: the letters A to
+F are written Ա to Զ (as in `notes/yeghishe.md`),
+`չիք` is `չկա`, `փխ` is `փոխարեն`. Choices:
+`notes/davit-anyaght-analytics.md`.
 
 ## grabar/vrtanes-kertogh/, grigoris-arsharuni/, anonymous-684/, hovhan-mamikonean/, sahak-vardapet-mrut/
 
