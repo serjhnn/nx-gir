@@ -1190,3 +1190,31 @@ def test_contents_of_critical_edition_translation():
     b = contents(["Գիրք · 1/1", ""] + out)
     assert [e["n"] for e in a] == [e["n"] for e in b]
     assert [e["line"] for e in a] == [e["line"] for e in b]
+
+
+def question_lines(head):
+    out = ["Հարցեր · 1/1", ""]
+    for n in "ԱԲԳԴԵ":
+        out += [head.format(n), "", f"Ք {n}", ""]
+    return out
+
+
+def numbers(lines):
+    es = contents(lines)
+    return [e["n"] for e in es if not e.get("start")]
+
+
+def test_contents_of_questions():
+    es = contents(question_lines("{} հարցումն ։"))
+    assert es[0].get("start")
+    assert es[1]["title"] == "Ք Ա"
+    assert numbers(question_lines("{} հարցումն ։")) == list(
+        "ԱԲԳԴԵ"
+    )
+    marked = question_lines("{} հարցումն ։")
+    marked[6] = "/187b/ " + marked[6]
+    assert len(numbers(marked)) == 5
+    tr = question_lines("Հարց {}։")
+    assert numbers(tr) == list("ԱԲԳԴԵ")
+    few = ["Հարց Ա։", "", "Ք", "", "Հարց Բ։", "Ք"]
+    assert contents(few) == []

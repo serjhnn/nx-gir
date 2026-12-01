@@ -540,6 +540,14 @@ NUMBERED_MIN = 5
 # a heading written twice (a short form, then the full
 # one, a few lines below) is one entry
 NUMBERED_NEAR = 3
+# a book of questions with their answers, each headed
+# "Ա հարցումն ։" (a page mark may come before it) or,
+# in a translation, "Հարց Ա։"
+QUESTION_RE = re.compile(
+    r"([Ա-Ֆ]{1,4})\s+հարցումն\s*։?"
+    r"|Հարց\s+([Ա-Ֆ]{1,4})\s*։?"
+)
+QUESTION_MIN = 5
 
 
 def is_capitals(text, n=3, share=0.9):
@@ -843,6 +851,30 @@ def one_entries(lines):
     return out if len(out) >= ONES_MIN else []
 
 
+def question_entries(lines):
+    """Entries for a book of numbered questions
+    (Անանիա Շիրակացի, Յաղագս հարցման եւ լուծման): the
+    lines "Ա հարցումն ։", the title the first line
+    below; [] if there are fewer than QUESTION_MIN."""
+    out = []
+    for i, line in enumerate(lines):
+        t = PAGE_RE.sub("", line.strip())
+        m = QUESTION_RE.fullmatch(t)
+        if not m:
+            continue
+        rest = (x.strip() for x in lines[i + 1 :])
+        title = next((x for x in rest if x), "")
+        out.append(
+            {
+                "line": i,
+                "n": m.group(1) or m.group(2),
+                "title": short(title),
+                "level": 2,
+            }
+        )
+    return out if len(out) >= QUESTION_MIN else []
+
+
 def contents(lines):
     """The parts of a book, in order: [{"line": the
     line to go to, "n": its number or "", "title":
@@ -971,6 +1003,8 @@ def contents(lines):
         out = ordinal_entries(lines)
     if not out:
         out = numbered_entries(lines)
+    if not out:
+        out = question_entries(lines)
     if not out:
         out = lone_numbers(lines)
     if not out:
