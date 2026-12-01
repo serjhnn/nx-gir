@@ -867,6 +867,14 @@ as Digilib has them (page numbers and `[ ]` stay):
 One section of 2051 and two of 1597 are empty on
 Digilib (their titles and prefaces).
 
+`sahak-vardapet-mrut/3-patasxani-ashotoy/01.txt` is the single section
+from Digilib 2204. Its original 14 lines contain eight prose paragraphs
+and 33 Armenian `։` sentence marks; they are split at those marks for
+parallel reading, making 39 lines including titles and blank lines. None
+of the marks was immediately followed by a non-space character. ASCII
+periods within the sentences are retained in the source and are not used
+as sentence boundaries.
+
 `hovhan-mamikonean/1-patmutiun-taronoy/01.txt` was cut
 into sentences on 2026-11-22, before its translation
 (a line after each `։`; a blank line where a Digilib
