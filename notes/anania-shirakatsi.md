@@ -44,6 +44,20 @@ A colophon of five lines, damaged in the source
 (հաշվարկ). `ի զեղջէ Անէնից`: "from the village of
 Anen" (Անենց գյուղից), a guess.
 
+## 6 · Վասն որպիսութեան կենաց իւրոց
+
+Anania's account of how he sought and learned
+arithmetic from Tychikos, followed by his complaint
+about the short-lived students who claimed to teach
+it. The Digilib transcription has page marks inside
+words (`պ/179b/ատմեաց`, `զմե/182a/րս`); these are
+joined in the translation, while the source marks
+remain. Its quotation marks are malformed in several
+places (`...ե`), and the first quoted passage has a
+truncated word (`զծնողնե`); the translation gives the
+best reading without adding guillemets. The title is
+rendered “Իր կյանքի ընթացքի մասին”.
+
 ## 8 · Մղոնաչափք եւ Օդաչափք
 
 Distances in `ասպարէզ` (stadion), `քայլ`, `ոտն`,
