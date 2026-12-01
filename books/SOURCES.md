@@ -783,6 +783,22 @@ before using them as a model of the language. Three
 sections are empty on Digilib (two in 2600, one in
 2602): headings with no text.
 
+### davit-anyaght/2-verlutsakan (translated)
+
+The Grabar file `01.txt` was cut at the numbers that
+Digilib puts in front of each unit of the text, one
+unit on a line; only line breaks changed. It had 758
+lines and has 1,080: 431 units, the section lines, and
+the 590 lines of the editor's notes at the ends of the
+sections (variant readings of the manuscripts A to F,
+`[3] AE չիք ասէ`). The page marks (`[17]`) stay in the
+Grabar and are left out of the translation. The
+translation of a note keeps the variant reading and
+turns the rest into modern Armenian: the letters A to
+F are written Ա to Զ (as in `notes/yeghishe.md`),
+`չիք` is `չկա`, `փխ` is `փոխարեն`. Choices:
+`notes/davit-anyaght-analytics.md`.
+
 ## grabar/vrtanes-kertogh/, grigoris-arsharuni/, anonymous-684/, hovhan-mamikonean/, sahak-vardapet-mrut/
 
 Eight works from Digilib (digilib.am), fetched with
