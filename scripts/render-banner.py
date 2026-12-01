@@ -32,6 +32,7 @@ BANNERS = [
     "contribute.jpg",
     "zenob-glak-face.jpg",
     "smbat-sparapet-face.jpg",
+    "new-translations-face.jpg",
 ]
 INK = np.array([52, 32, 16], float)
 PAPER = np.array([240, 222, 176], float)

@@ -4346,6 +4346,308 @@ const NEWS_UI = {
 };
 
 const NEWS = [{
+  id: "new-translations",
+  book: "#/read/grabar/eznik-koghbatsi/"
+    + "1-yeghts-aghandots/01.txt",
+  bookText: {
+    hy: "Կարդալ «Եղծ աղանդոցը» →",
+    en: "Read Eghts aghandots →",
+    ru: "Читать «Եղծ աղանդոց» →",
+  },
+  date: "2026-12-01",
+  img: "new-translations.jpg",
+  face: "new-translations-face.jpg",
+  alt: "A lettered plate on yellowed paper: New "
+    + "translations, the names of Eznik Koghbatsi, David "
+    + "the Invincible and Grigor Magistros, and the "
+    + "centuries 5th to 11th, with mountains faintly "
+    + "drawn at the right",
+  title: "New translations on the shelf",
+  lead: "Three authors and their books are now in modern "
+    + "Armenian, line by line beside the Grabar: Eznik "
+    + "Koghbatsi's Eghts aghandots (Եղծ աղանդոց), David "
+    + "the Invincible's three commentaries on logic, and "
+    + "the first two parts of Grigor Magistros' Letters "
+    + "(Թղթեր). They are first drafts, made with AI, and "
+    + "wait for readers who know Grabar to check them.",
+  banner: [
+    "Նոր թարգմանություններ",
+    "Եզնիկ, Դավիթ Անհաղթ և Գրիգոր Մագիստրոս. գրքերը "
+    + "գրադարանում են",
+  ],
+  banner_en: [
+    "New translations",
+    "Eznik, David the Invincible and Grigor Magistros: in "
+    + "the Library",
+  ],
+  banner_ru: [
+    "Новые переводы",
+    "Езник, Давид Непобедимый и Григор Магистрос: книги в "
+    + "библиотеке",
+  ],
+  sections: [
+      ["Eznik Koghbatsi: Refutation of the Sects",
+        "Eznik (c. 380–450) was born in the village of "
+        + "Kolb in Ayrarat. A pupil of Sahak Partev and "
+        + "Mesrop Mashtots, he was sent to Edessa and "
+        + "Constantinople to bring back Greek and Syriac "
+        + "manuscripts, and he took part in translating "
+        + "the Bible. He is probably the bishop of "
+        + "Bagrevand who came to the Synod of Artashat in "
+        + "449.",
+        "His one surviving work, Eghts aghandots (Եղծ "
+        + "աղանդոց, 441–449), has four books: against the "
+        + "pagans, against the religion of the Persians "
+        + "(Zurvanism), against the Greek philosophers "
+        + "and against Marcion. It is one of the finest "
+        + "examples of the Grabar of the Golden Age. Both "
+        + "parts are translated, 2,042 and 904 lines."],
+      ["David the Invincible: three commentaries",
+        "David (6th century) was a Neoplatonic "
+        + "philosopher who studied under Olympiodorus in "
+        + "Alexandria. Armenian tradition makes him a "
+        + "native of Taron and explains his name by his "
+        + "skill in argument. His works were written in "
+        + "Greek and survive in Armenian: handbooks by "
+        + "which Armenian schools learned logic for "
+        + "centuries.",
+        "Three commentaries are translated: on "
+        + "Aristotle's Analytics, the book on the "
+        + "syllogism, in fourteen lectures (its Greek "
+        + "original is lost); on Porphyry's Isagoge, "
+        + "which explains genus, species, difference, "
+        + "property and accident, in twenty-nine "
+        + "lectures; and on Aristotle's Categories, the "
+        + "ten kinds of things that can be said of a "
+        + "subject, in two parts (it is ascribed to "
+        + "David, and scholars also link it with Elias). "
+        + "Digilib numbers the units of these texts, and "
+        + "each unit has its translation on a line of its "
+        + "own."],
+      ["Grigor Magistros: Letters",
+        "Grigor Magistros (c. 990–1058) was a prince of "
+        + "the Pahlavuni family, educated in Ani. He "
+        + "stood by King Gagik II; after Byzantium "
+        + "annexed the Bagratid kingdom he served the "
+        + "empire as duke of Mesopotamia. He knew Greek "
+        + "and Syriac, gathered manuscripts, among them "
+        + "the works of Anania Shirakatsi, and translated "
+        + "Plato's Timaeus and Phaedo, which are lost.",
+        "His Letters, to Catholicos Petros, to bishops, "
+        + "to the brethren of monasteries and to a Greek "
+        + "scribe, are written in a learned, ornate style "
+        + "and are an important source on Armenia in the "
+        + "years when Byzantium annexed the kingdom. The "
+        + "first two parts are translated (960 and 722 "
+        + "lines, 69 of the 88 sections); the third "
+        + "waits."],
+      ["Read them",
+        "Every Grabar line has its modern Armenian "
+        + "translation beside it, and every word is open "
+        + "to look up. Each book has a card, opened by "
+        + "the scroll button beside its name in the "
+        + "Library, with a short note on the work. The "
+        + "translations are first drafts, made with AI: "
+        + "they wait for readers who know Grabar to check "
+        + "them."],
+  ],
+  links: [
+    ["Read Eghts aghandots",
+      "#/b/grabar/eznik-koghbatsi/1-yeghts-aghandots"],
+    ["David: Analytics",
+      "#/b/grabar/davit-anyaght/2-verlutsakan"],
+    ["David: Isagoge",
+      "#/b/grabar/davit-anyaght/3-nerazutyun"],
+    ["David: Categories",
+      "#/b/grabar/davit-anyaght/4-storogutyun"],
+    ["Read the Letters",
+      "#/b/grabar/grigor-magistros/1-tghter"],
+    ["Help review the translations",
+      "#/contribute"],
+  ],
+  ask: "Which book of the Grabar would you like to see "
+    + "translated next?",
+  hy: {
+    alt: "Դեղնած թղթի վրա գրված ցուցանակ․ «Նոր "
+      + "թարգմանություններ», Եզնիկ Կողբացու, Դավիթ "
+      + "Անհաղթի և Գրիգոր Մագիստրոսի անունները, V–XI "
+      + "դարեր, աջից՝ թեթև գծված լեռներ",
+    title: "Նոր թարգմանություններ գրադարանում",
+    lead: "Երեք հեղինակի գրքեր այժմ կան աշխարհաբար՝ "
+      + "գրաբարի տողերի կողքին․ Եզնիկ Կողբացու «Եղծ "
+      + "աղանդոց»-ը, Դավիթ Անհաղթի տրամաբանական երեք "
+      + "մեկնությունները և Գրիգոր Մագիստրոսի «Թղթերի» "
+      + "առաջին երկու մասը։ Դրանք նախնական տարբերակներ "
+      + "են՝ պատրաստված արհեստական բանականությամբ, և "
+      + "սպասում են գրաբար իմացող ընթերցողների ստուգմանը։",
+    sections: [
+        ["Եզնիկ Կողբացի․ «Եղծ աղանդոց»",
+          "Եզնիկը (մոտ 380–450) ծնվել է Այրարատի Կողբ "
+          + "գյուղում։ Սահակ Պարթևի և Մեսրոպ Մաշտոցի "
+          + "աշակերտ էր. նրան ուղարկեցին Եդեսիա և "
+          + "Կոստանդնուպոլիս՝ հունարեն ու ասորերեն "
+          + "ձեռագրեր բերելու, և նա մասնակցեց Աստվածաշնչի "
+          + "թարգմանությանը։ Հավանաբար նա է Բագրևանդի "
+          + "եպիսկոպոսը, որ 449 թվականին մասնակցեց "
+          + "Արտաշատի ժողովին։",
+          "Նրա միակ պահպանված երկը՝ «Եղծ աղանդոցը» "
+          + "(441–449), չորս գիրք է․ ընդդեմ հեթանոսների, "
+          + "ընդդեմ պարսիկների կրոնի (զրվանականություն), "
+          + "ընդդեմ հույն փիլիսոփաների և ընդդեմ Մարկիոնի։ "
+          + "Այն Ոսկե դարի գրաբարի լավագույն նմուշներից "
+          + "է։ Երկու մասն էլ թարգմանված է՝ 2042 և 904 "
+          + "տող։"],
+        ["Դավիթ Անհաղթ․ երեք մեկնություն",
+          "Դավիթը (VI դար) նոր պլատոնական փիլիսոփա էր և "
+          + "սովորել է Ալեքսանդրիայում՝ Օլիմպիոդորոսի "
+          + "մոտ։ Հայկական ավանդությունը նրան համարում է "
+          + "տարոնցի և «Անհաղթ» մականունը բացատրում է "
+          + "վիճաբանության մեջ նրա հմտությամբ։ Նրա երկերը "
+          + "գրվել են հունարեն և պահպանվել են հայերենով․ "
+          + "դրանք ձեռնարկներ են, որոնցով հայ դպրոցները "
+          + "դարեր շարունակ սովորում էին տրամաբանություն։",
+          "Թարգմանված են երեք մեկնություն․ Արիստոտելի "
+          + "«Վերլուծականների» (սիլոգիզմի մասին գիրքը, "
+          + "տասնչորս դասախոսություն, հունարեն բնագիրը "
+          + "կորել է)․ Պորփյուրի «Ներածության» (սեռ, "
+          + "տեսակ, տարբերություն, հատուկ և պատահական "
+          + "հատկանիշ, քսանինը դասախոսություն)․ և "
+          + "Արիստոտելի «Ստորոգությունների» (ստորոգվող "
+          + "բաների տասը տեսակը, երկու մաս. այն "
+          + "վերագրվում է Դավթին, գիտնականները կապում են "
+          + "նաև Եղիայի հետ)։ Դիգիլիբը համարակալում է այս "
+          + "տեքստերի միավորները, և յուրաքանչյուր միավորի "
+          + "թարգմանությունն առանձին տողում է։"],
+        ["Գրիգոր Մագիստրոս․ «Թղթեր»",
+          "Գրիգոր Մագիստրոսը (մոտ 990–1058) Պահլավունի "
+          + "իշխանական տան զավակ էր, կրթվել է Անիում։ Նա "
+          + "կանգնած էր Գագիկ Բ թագավորի կողքին․ երբ "
+          + "Բյուզանդիան միացրեց Բագրատունյաց "
+          + "թագավորությունը, ծառայեց կայսրությանը որպես "
+          + "Միջագետքի դուքս։ Գիտեր հունարեն և ասորերեն, "
+          + "հավաքում էր ձեռագրեր (այդ թվում՝ Անանիա "
+          + "Շիրակացու երկերը) և թարգմանել է Պլատոնի "
+          + "«Տիմեոսը» և «Փեդոնը», որոնք կորել են։",
+          "Նրա «Թղթերը»՝ Պետրոս կաթողիկոսին, "
+          + "եպիսկոպոսներին, վանքերի եղբայրներին, հույն "
+          + "դպրին, գրված են գիտնական, զարդարուն ոճով և "
+          + "կարևոր աղբյուր են Հայաստանի մասին այն "
+          + "տարիներին, երբ Բյուզանդիան միացրեց "
+          + "թագավորությունը։ Թարգմանված են առաջին երկու "
+          + "մասը (960 և 722 տող, 88 հատվածից 69-ը)․ "
+          + "երրորդը սպասում է։"],
+        ["Կարդացե՛ք",
+          "Գրաբարի յուրաքանչյուր տողի կողքին՝ աշխարհաբար "
+          + "թարգմանությունը, և յուրաքանչյուր բառ կարելի "
+          + "է որոնել։ Ամեն գիրք քարտ ունի՝ Գրադարանում "
+          + "անվան կողքի մագաղաթի կոճակով, կարճ "
+          + "նկարագրությամբ։ Թարգմանությունները նախնական "
+          + "տարբերակներ են՝ պատրաստված արհեստական "
+          + "բանականությամբ, և սպասում են գրաբար իմացող "
+          + "ընթերցողների ստուգմանը։"],
+    ],
+    links: [
+      "Կարդալ «Եղծ աղանդոցը»",
+      "Դավիթ․ «Վերլուծականներ»",
+      "Դավիթ․ «Ներածություն»",
+      "Դավիթ․ «Ստորոգություններ»",
+      "Կարդալ «Թղթերը»",
+      "Օգնել թարգմանությունների ստուգմանը",
+    ],
+    ask: "Գրաբարի ո՞ր գրքի թարգմանությունը կուզեիք տեսնել "
+      + "հաջորդը։",
+  },
+  ru: {
+    alt: "Надпись на пожелтевшей бумаге: «Новые "
+      + "переводы», имена Езника Кохбаци, Давида "
+      + "Непобедимого и Григора Магистроса, V–XI века, "
+      + "справа слабо прорисованы горы",
+    title: "Новые переводы в библиотеке",
+    lead: "Книги трёх авторов теперь есть на современном "
+      + "армянском, строка в строку рядом с грабаром: "
+      + "«Опровержение ересей» (Եղծ աղանդոց) Езника "
+      + "Кохбаци, три логических комментария Давида "
+      + "Непобедимого и первые две части «Писем» (Թղթեր) "
+      + "Григора Магистроса. Это первые черновики, "
+      + "сделанные с помощью ИИ: они ждут читателей, "
+      + "знающих грабар, чтобы те их проверили.",
+    sections: [
+        ["Езник Кохбаци: «Опровержение ересей»",
+          "Езник (ок. 380–450) родился в селе Колб в "
+          + "Айрарате. Ученик Саака Партева и Месропа "
+          + "Маштоца, он был послан в Эдессу и "
+          + "Константинополь за греческими и сирийскими "
+          + "рукописями и участвовал в переводе Библии. "
+          + "Вероятно, это тот епископ Багревандский, "
+          + "который присутствовал на Арташатском соборе "
+          + "в 449 году.",
+          "Его единственное сохранившееся сочинение, Եղծ "
+          + "աղանդոց (441–449), состоит из четырёх книг: "
+          + "против язычников, против религии персов "
+          + "(зурванизм), против греческих философов и "
+          + "против Маркиона. Это один из лучших образцов "
+          + "грабара золотого века. Обе части переведены: "
+          + "2042 и 904 строки."],
+        ["Давид Непобедимый: три комментария",
+          "Давид (VI век) был неоплатоническим философом "
+          + "и учился в Александрии у Олимпиодора. По "
+          + "армянскому преданию, он уроженец Тарона, а "
+          + "прозвище объясняют его мастерством в споре. "
+          + "Его труды написаны по-гречески и сохранились "
+          + "по-армянски: это пособия, по которым "
+          + "армянские школы веками учили логику.",
+          "Переведены три комментария: к «Аналитикам» "
+          + "Аристотеля, книге о силлогизме, в "
+          + "четырнадцати лекциях (греческий оригинал "
+          + "утрачен); к «Введению» Порфирия, "
+          + "объясняющему род, вид, отличие, собственное "
+          + "и привходящее, в двадцати девяти лекциях; и "
+          + "к «Категориям» Аристотеля, десяти видам "
+          + "того, что можно сказать о предмете, в двух "
+          + "частях (он приписывается Давиду, а учёные "
+          + "связывают его и с Элией). Дигилиб нумерует "
+          + "единицы этих текстов, и перевод каждой "
+          + "единицы стоит на отдельной строке."],
+        ["Григор Магистрос: «Письма»",
+          "Григор Магистрос (ок. 990–1058) был князем из "
+          + "рода Пахлавуни и получил образование в Ани. "
+          + "Он стоял на стороне царя Гагика II; когда "
+          + "Византия присоединила царство Багратидов, он "
+          + "служил империи дукой Месопотамии. Он знал "
+          + "греческий и сирийский, собирал рукописи, "
+          + "среди них труды Анании Ширакаци, и перевёл "
+          + "«Тимея» и «Федона» Платона, которые "
+          + "утрачены.",
+          "Его «Письма» к католикосу Петросу, епископам, "
+          + "братиям монастырей и греческому писцу "
+          + "написаны учёным, изысканным слогом и служат "
+          + "важным источником об Армении в годы, когда "
+          + "Византия присоединила царство. Переведены "
+          + "первые две части (960 и 722 строки, 69 из 88 "
+          + "разделов); третья ждёт."],
+        ["Читайте",
+          "Рядом с каждой строкой на грабаре её перевод "
+          + "на современный армянский, и каждое слово "
+          + "можно посмотреть в словаре. У каждой книги "
+          + "есть карточка: она открывается "
+          + "кнопкой-свитком рядом с названием в "
+          + "библиотеке и коротко рассказывает о книге. "
+          + "Переводы — первые черновики, сделанные с "
+          + "помощью ИИ: они ждут читателей, знающих "
+          + "грабар, чтобы те их проверили."],
+    ],
+    links: [
+      "Читать «Եղծ աղանդոց»",
+      "Давид: Аналитики",
+      "Давид: Введение",
+      "Давид: Категории",
+      "Читать «Письма»",
+      "Помочь проверить переводы",
+    ],
+    ask: "Перевода какой книги на грабаре вы хотели бы "
+      + "дальше?",
+  },
+}, {
   id: "zenob-glak",
   book: "#/read/grabar/hovhan-mamikonean/"
     + "1-patmutiun-taronoy/01.txt",
