@@ -871,6 +871,12 @@ as Digilib has them (page numbers and `[ ]` stay):
 | `vardan-areveltsi/2-ashkharhatsuyts` | Աշխարհացոյց | [354](https://www.digilib.am/book/354/) | 8 |
 | `vardan-areveltsi/3-meknutiun-kerakani` | Մեկնութիւն քերականի | [355](https://www.digilib.am/book/355/) | 21 |
 
+The Grigor Magistros `1-tghter/01.txt` transcription
+uses the ASCII colon `:` as its sentence-ending mark
+instead of Armenian `։`. It was split after each colon
+into 960 sentence lines; no colon is immediately
+followed by a non-space character.
+
 The Patmutiun starts with the editor's preface of the
 printed edition (`[յԱռաջաբան]`, about 20,000 letters,
 in Grabar, with notes on the author's life), kept as
