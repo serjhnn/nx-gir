@@ -25,3 +25,18 @@ The Grabar and translation each have 21 lines, including the title lines and bla
 ## Next part
 
 This work has one part (1/1). No further part is listed in `books/LIBRARY.tsv`.
+
+## Կանոն · part 1
+
+The 27 numbered items contain 28 sentences: item 11 has two sentences.
+The Grabar was split after each `։`; the source and machine translation
+have 34 lines including title and blank lines. No Armenian full stop was
+immediately followed by a non-space character in the original text.
+
+### Translation choices and review notes
+
+- The title is rendered as “Ամուսնության և ազգականների ամուսնության դատական կանոնների մասին.”
+- In item 12, `երկիր եւ երիր ազգ` appears corrupt; the translation reads it as “first, second, and third degrees.”
+- Items 17–18 have split OCR words (`ստու թիւն`, `երկ րի`, `ամուսնու թիւն`); these are rendered contextually, with the Grabar source left intact.
+- The kinship terms and degree calculations in items 10–14 and 21–27 need review, especially `առականս`, `համհաւրեայ`, `նուոյ`, and the fifth-degree statements.
+- The meaning of the gloss `սկիզբն ի հինգերորդէն յառաջ` in item 21 is uncertain.
