@@ -68,7 +68,8 @@ registered as `machine`.
 - Every numbered translated sentence ends with `։`.
 - No Armenian full stop in the source is immediately followed by a
   non-space character.
-- The source's sentence-186 asterisk marker is retained.
+- The source's sentence-186 asterisk marker is documented; the
+  trailing marker is omitted from the translation.
 - The Grabar wording was preserved; only line breaks changed.
 
 ## Next part
