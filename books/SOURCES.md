@@ -876,6 +876,9 @@ uses the ASCII colon `:` as its sentence-ending mark
 instead of Armenian `։`. It was split after each colon
 into 960 sentence lines; no colon is immediately
 followed by a non-space character.
+The `02.txt` part was split the same way, into 722
+lines (455 colons, none followed by a non-space
+character).
 
 The Patmutiun starts with the editor's preface of the
 printed edition (`[յԱռաջաբան]`, about 20,000 letters,

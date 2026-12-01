@@ -85,19 +85,22 @@ Files:
 - Grabar: `books/grabar/grigor-magistros/1-tghter/02.txt`
 - Translation: `books/ashkharhabar/grigor-magistros/1-tghter/02.txt`
 
-The source has 283 physical lines and uses the ASCII colon
+The source had 282 physical lines and uses the ASCII colon
 `:` as its sentence-ending mark. It contains 455 colons and
 no colon immediately followed by a non-space character. The
 source was split after each colon, preserving paragraph
 breaks and keeping closing parentheses with their sentence.
-The result is 723 logical lines, including 496 non-empty lines.
+The result is 722 lines, including 496 non-empty lines.
+The Grabar file itself is cut this way (only line breaks
+changed).
 
-All 723 logical lines have been translated line by line.
-The translation covers sections [ԽԳ] through [ԿԹ]. The source
-was not changed during translation.
+All 722 lines have been translated line by line.
+The translation covers sections [ԽԳ] through [ԿԹ]. The Grabar
+wording was not changed.
 
 Structural checks against the source:
-- 723 source lines and 723 translation lines;
+- 722 Grabar lines and 722 translation lines (the check
+  of `TRANSLATION_GUIDE.md` section 6 passes);
 - all 496 non-empty source lines have a translation;
 - all blank lines match;
 - all 27 section markers match exactly;
