@@ -28,7 +28,6 @@ def test_translation(tmp_path):
     t = cl.translation(tmp_path)
     assert (t["parts"], t["done"]) == (2, 1)
     assert (t["words"], t["done_words"]) == (6, 3)
-    assert [a["id"] for a in t["authors"]] == ["a"]
 
 
 def test_human():

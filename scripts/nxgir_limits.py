@@ -79,43 +79,19 @@ def translation(root=BOOKS):
     """How much of books/grabar/ is translated: a part
     is, when books/ashkharhabar/ has a file at the same
     path. The Bible is left out (its translation is
-    not ours). Counts parts and words, in all and by
-    author, the least done first."""
-    rows = {}
+    not ours). Counts parts and words."""
+    out = dict(parts=0, done=0, words=0, done_words=0)
     for p in sorted((root / "grabar").rglob("*.txt")):
         rel = p.relative_to(root / "grabar")
         if rel.parts[0] == "bible":
             continue
         words = len(p.read_text("utf-8").split())
         done = (root / "ashkharhabar" / rel).is_file()
-        r = rows.setdefault(rel.parts[0], [0, 0, 0, 0])
-        r[0] += 1
-        r[1] += done
-        r[2] += words
-        r[3] += words * done
-    authors = [
-        {
-            "id": k,
-            "parts": r[0],
-            "done": r[1],
-            "words": r[2],
-            "done_words": r[3],
-        }
-        for k, r in rows.items()
-    ]
-    authors.sort(
-        key=lambda a: (
-            a["done_words"] / max(a["words"], 1),
-            a["id"],
-        )
-    )
-    return {
-        "parts": sum(a["parts"] for a in authors),
-        "done": sum(a["done"] for a in authors),
-        "words": sum(a["words"] for a in authors),
-        "done_words": sum(a["done_words"] for a in authors),
-        "authors": authors,
-    }
+        out["parts"] += 1
+        out["done"] += done
+        out["words"] += words
+        out["done_words"] += words * done
+    return out
 
 
 def git(*args, root=ROOT):
