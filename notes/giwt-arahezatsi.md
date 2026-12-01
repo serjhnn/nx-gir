@@ -80,3 +80,13 @@ edition. It is registered as `machine`.
 
 This work has one part (1/1). No further part is listed in
 `books/LIBRARY.tsv`.
+
+## Test execution
+
+The structural checks above were reproduced against the source
+and translation files. The repository commands
+`ruff format scripts/ tests/`, `ruff check scripts/ tests/`,
+`python3 -m pytest`, and
+`scripts/check-limits.py --site --record` were not run:
+the execution environment could not clone GitHub, and
+`ruff` is not installed. No test result is claimed.
