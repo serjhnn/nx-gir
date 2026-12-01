@@ -74,19 +74,26 @@ line, without verse numbers or chapter heading.
 
 ## ashkharhabar/anania-shirakatsi/
 
-Eight works of `grabar/anania-shirakatsi/`
+Nine works of `grabar/anania-shirakatsi/`
 translated into modern Eastern Armenian, one part
-each, line for line with the Grabar (`01.txt`): `4-`,
-`7-`, `8-`, `13-`, `14-`, `15-` (the Աշխարհացոյց, 471
-lines), `16-` and `18-`. Made by Claude (Sonnet
-5.5) on 2026-11-13 at the user's request, from the
-Grabar only. Machine translation, not human-reviewed.
+each, line for line with the Grabar (`01.txt`):
+`2-ampoc-nshanac/`, `4-`, `7-`, `8-`, `13-`,
+`14-`, `15-` (the Աշխարհացոյց, 471 lines), `16-`
+and `18-`. The eight earlier translations were made
+by Claude (Sonnet 5.5) on 2026-11-13; `2-ampoc-nshanac`
+was translated by ChatGPT (GPT-6) on 2026-12-01,
+from the Grabar only. All are machine translations,
+not human-reviewed.
 
-The Grabar files of these eight were cut into
+The Grabar files of these nine were cut into
 sentences first (a line after each `։`; a blank line
 where a Digilib paragraph ended); only line breaks
-changed. No `։` had a missing space after it.
-Choices and doubts: `notes/anania-shirakatsi.md`.
+changed. For `2-ampoc-nshanac/01.txt`, the split file
+has 164 lines, including the title, section heading
+and blank lines, with 83 text sentences. None of its
+Armenian full stops lacked a following space. Page
+marks remain in the Grabar and are omitted from the
+translation. Choices and doubts: `notes/anania-shirakatsi.md`.
 
 ## ashkharhabar/bible/old-testament/
 
