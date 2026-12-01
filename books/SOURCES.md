@@ -812,6 +812,22 @@ F are written Ա to Զ (as in `notes/yeghishe.md`),
 `չիք` is `չկա`, `փխ` is `փոխարեն`. Choices:
 `notes/davit-anyaght-analytics.md`.
 
+### davit-anyaght/4-storogutyun (translated)
+
+The two Grabar files `01.txt` and `02.txt` were cut at
+the numbers that Digilib puts in front of each unit of
+the text, one unit on a line; where the numbers skip
+(`3 ... 12 ... 17`) and the translation has a line for
+each sentence, the unit is cut after each `։` too. Only
+line breaks changed. Part 1 had 388 lines and has 1,014;
+part 2 had 84 and has 249. Section lines (`ՊՐԱԿՔ Ա`,
+`ՊՐԱԿՔՍ ԻԱ`) and the editor's notes (`[1] Բանական,
+յուն.`) are kept as lines; the page marks (`[17]`) stay
+in the Grabar and are left out of the translation. In
+the notes `յուն.` is `հունարեն։`; a note that only
+gives a variant reading is kept as printed. Choices:
+`notes/davit-anyaght-categories.md`.
+
 ## grabar/vrtanes-kertogh/, grigoris-arsharuni/, anonymous-684/, hovhan-mamikonean/, sahak-vardapet-mrut/
 
 Eight works from Digilib (digilib.am), fetched with
