@@ -1,10 +1,9 @@
 # Anania Shirakatsi: notes
 
 Works in `books/grabar/anania-shirakatsi/`, from
-Digilib (ids in `books/SOURCES.md`). Translated so
-far (machine, 2026-11-13): `4`, `8`, `13`, `14`,
-`16`. Not yet: the others (the Easter sermon, the
-History, the Geography ...).
+Digilib (ids in `books/SOURCES.md`). Translated parts
+include `4`, `6`, `7`, `8`, `13`, `14`, `15`, `16`,
+and `18`; the others remain to be done.
 
 Choices for every part:
 
@@ -25,6 +24,20 @@ A colophon of five lines, damaged in the source
 (`...`, kept). `քանիաւնութիւն`: read as "reckoning"
 (հաշվարկ). `ի զեղջէ Անէնից`: "from the village of
 Anen" (Անենց գյուղից), a guess.
+
+## 6 · Վասն որպիսութեան կենաց իւրոց
+
+Anania's account of how he sought and learned
+arithmetic from Tychikos, followed by his complaint
+about the short-lived students who claimed to teach
+it. The Digilib transcription has page marks inside
+words (`պ/179b/ատմեաց`, `զմե/182a/րս`); these are
+joined in the translation, while the source marks
+remain. Its quotation marks are malformed in several
+places (`...ե`), and the first quoted passage has a
+truncated word (`զծնողնե`); the translation gives the
+best reading without adding guillemets. The title is
+rendered “Իր կյանքի ընթացքի մասին”.
 
 ## 8 · Մղոնաչափք եւ Օդաչափք
 
