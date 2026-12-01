@@ -655,6 +655,11 @@ letter-numerals), 73 and 78 (no typed text).
 following space in the Digilib text. Its page marks
 interrupt words in several places.
 
+`12-tomarakan-patarik/01.txt` is split into 48 lines
+(37 sentences); none of its 37 `։` marks lacked a
+following space in the Digilib text. Page marks occur
+at `/3b/`, `/4a/`, `/5a/` and `/5b/`.
+
 ## grabar/agathangelos/1-patmutiun-hayots/
 
 *Պատմութիւն Հայոց* by Agathangelos, from Digilib,
