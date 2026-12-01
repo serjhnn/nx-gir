@@ -620,6 +620,9 @@
 
 ## Git
 
-- One developer, no pull requests. Commit and push
-  to the session's own branch first, then ask before
-  pushing the work to `main`.
+- Translation work: use a fresh branch, commit and
+  publish it, then open a pull request for review.
+  The user has authorized this workflow for future
+  translation batches; do not ask again before opening
+  the PR. Never push directly to `main` or merge a PR
+  without a separate request.
