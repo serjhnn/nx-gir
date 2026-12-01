@@ -28,6 +28,13 @@ The Grabar source is unchanged except for sentence
 line breaks. The translation is a machine draft and has
 not been reviewed by a person.
 
+The first-half structure check passed: 480 translation
+lines match the first 480 source lines; blank lines and
+all section markers match; no `եւ`, Latin letters or
+extra quotation/bracket marks were found. The part is
+not yet complete, so it has not been added to
+`books/TRANSLATIONS.tsv`.
+
 ## How to continue
 
 Continue at source line 481, preserving the exact
