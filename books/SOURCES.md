@@ -932,6 +932,13 @@ From Digilib, as it has them:
 | `grigor-aknertsi/1-patmutiun-tatarats` | Պատմութիւն թաթարաց | [1534](https://www.digilib.am/book/1534/) | 17 |
 | `sargis-pitsak/1-zhamanakagrutyun` | Ժամանակագրութիւն | [317](https://www.digilib.am/book/317/) | 1 |
 
+Sargis Pitsak's part has 38 lines: its title, blank
+lines, a section marker, 30 yearly entries and three
+bibliographic lines. The source uses 39 ASCII colons
+as sentence marks, no Armenian `։`, and no `։` without
+a following space. The entries cover 1187–1310; the
+last three lines give manuscript and edition details.
+
 Aknertsi (13th c.) wrote the history of the
 Mongols; chapters `ԳԼՈՒԽ Ա.`, 17 sections in one
 part. Sargis Pitsak's chronicle is a short list of

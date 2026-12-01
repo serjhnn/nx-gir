@@ -102,6 +102,12 @@ MB (30%), 8.8 MB more; the build 75 s (12%). Git 117.0
 MB (11%). The closest limit is still the largest part
 (35%, Komitas Aghtsetsi's Knik havatoy 02).
 
+On 2026-12-01, measured on working tree c7059cb after
+the latest main-branch additions and the Sargis Pitsak
+translation: 292 book files, 54.1 MB of text; the site
+321.9 MB (31%); git 86.0 MB (8%); the build 65 s
+(11%). The largest part is unchanged (35%).
+
 Since 29dc9cf (2026-11-14): the site fell from 116 MB
 to 104 MB because the zip of the site is no longer
 built (it was 18 MB; `build-site.py --zip` makes it),
@@ -193,9 +199,9 @@ out: a translated part adds about 250 KB.
   (cache `nxgir_grabar.load()`, index the table):
   done 2026-11-07, the site build from 65 s to
   about 15 s.
-- [ ] Run `check-limits.py --site --record` after
+- [x] Run `check-limits.py --site --record` after
   each new book or every few translated parts, and
-  compare with the line above.
+  compare with the line above (last run 2026-12-01).
 - [ ] When the site passes 50% (500 MB): look at
   the word lookups first (only the words of the
   books, fewer or smaller buckets), then at the book
