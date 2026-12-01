@@ -777,6 +777,16 @@ paragraphs follow, one per line):
 | `giwt-arahezatsi/1-tught-vache` | Թուղթ Գիւտայ առ սուրբն Վաչէ | [1519](https://www.digilib.am/book/1519/) | 1 |
 | `mambre-vertsanogh/1-charq` | Մամբրէի վերծանողի ճառք | [1520](https://www.digilib.am/book/1520/) | 5 |
 
+The Mambre Vertsanogh text was split into 647 numbered sentences
+across five sermons, in 670 lines including titles and paragraph
+breaks. Sentence counts are 203, 258, 90, 31 and 65; the first
+sermon skips number 202 in the source. Twelve blank lines are
+preserved, and no Armenian full stop is immediately followed by a
+non-space character. The source has a trailing `*` after sentence
+186 of the second sermon and `Ç`/`È` encoding artifacts in the
+fifth sermon; see `notes/mambre-vertsanogh.md`. Only line breaks
+were changed in the Grabar file.
+
 Giwt Arahezatsi's letter to Vache (book 1519) was split
 into 85 numbered sentences in 24 paragraphs. The source
 part and translation each have 114 lines. Four sentence
