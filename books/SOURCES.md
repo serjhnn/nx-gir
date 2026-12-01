@@ -777,6 +777,15 @@ paragraphs follow, one per line):
 | `giwt-arahezatsi/1-tught-vache` | Թուղթ Գիւտայ առ սուրբն Վաչէ | [1519](https://www.digilib.am/book/1519/) | 1 |
 | `mambre-vertsanogh/1-charq` | Մամբրէի վերծանողի ճառք | [1520](https://www.digilib.am/book/1520/) | 5 |
 
+Giwt Arahezatsi's letter to Vache (book 1519) was split
+into 85 numbered sentences in 24 paragraphs. The source
+part and translation each have 114 lines. Four sentence
+endings use ASCII `:` instead of `։` (sentences 38, 57,
+72 and 74); none of the Armenian full stops is followed
+immediately by a non-space character. Sentence 61 has no
+space after its number in the Digilib text. Only line
+breaks were changed in the Grabar file.
+
 ### davit-anyaght/3-nerazutyun (translated)
 
 The Grabar file `01.txt` was cut at the numbers that
