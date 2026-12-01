@@ -31,6 +31,13 @@ NO_CONTENTS = {
     "grabar/sahak-vardapet-mrut/1-bacayaytutiun/01.txt": (
         "one treatise in running paragraphs, no headings"
     ),
+    "grabar/anania-shirakatsi/2-ampoc-nshanac/01.txt": (
+        "one treatise in running paragraphs, marked [1]"
+    ),
+    (
+        "ashkharhabar/anania-shirakatsi/"
+        "2-ampoc-nshanac/01.txt"
+    ): ("one treatise in running paragraphs, marked [1]"),
 }
 # chronicles in sections marked [1], [2], ... with no
 # headings of their own (Digilib's numbers only)
