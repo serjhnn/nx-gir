@@ -37,6 +37,21 @@ unclear wording about the Savior. In line 18,
 eye". `Եեկին` in line 45 remains unclear. The source's
 `նհանջ` is rendered as "leap day".
 
+## 19 · Որչափութիւն շեկի
+
+An astronomical calendar text with lunar phases,
+the solar year, a sundial method, and ways to find
+the weekdays and full moons used by several peoples.
+Digilib page marks are omitted from the translation;
+letter numerals and the source's ellipses are kept.
+
+The title term `Շեկի` is unclear, as are calendar terms
+`Կնից`, `Ժերրեակ` and `Ժերեկի`. The lunar calculations
+and sundial instructions are difficult to follow; some
+month names, ordinal forms and ethnonyms may be corrupt.
+These readings are rendered as closely as possible and
+need review.
+
 ## 4 · Յիշատակարան
 
 A colophon of five lines, damaged in the source
