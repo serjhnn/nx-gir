@@ -933,6 +933,16 @@ The transcription originally put sentences 1–2, 12–13, and 14–15 on
 shared lines; it is now split after each sentence for parallel reading.
 The name `Ծիհնա` and the wording `երկու առաջնաւորութիւնս` need review.
 
+## Kirakos Rshtuntsi, Ժամանակագրութիւն (2026-12-01)
+
+`kirakos-rshtuntsi/1-zhamanakagrutyun/01.txt` is the existing
+repository transcription; its edition is not recorded here. It has 50
+sentences with Armenian `։` marks and no mark immediately followed by
+a non-space character. Eight sentence boundaries were inside longer
+lines; those were split for parallel reading. The account first runs
+from 1249 to 1443, then returns to 1187 and continues to 1311. The
+unclear readings `Դմշ[խ]`, `Խեցգետին`, and `ղաբալով` are noted for review.
+
 ## Grigor Aknertsi and Sargis Pitsak (2026-11-21)
 
 From Digilib, as it has them:
