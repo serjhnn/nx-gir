@@ -923,6 +923,16 @@ Grabar throughout. The first section of 280 (`- ԳԼՈՒԽ`,
 a title) is empty; its last section, ՆՈՒՍԽԱՅՔ, is a
 list of remedies.
 
+## Abraham Aghbatanetsi, Խոստովանութիւն (2026-12-01)
+
+`abraham-aghbatanetsi/2-khostovanutiun/01.txt` is the existing
+repository transcription. Its source edition is not recorded here.
+The part has 15 numbered sentences and uses Armenian `։` throughout;
+none of the 15 marks is followed immediately by a non-space character.
+The transcription originally put sentences 1–2, 12–13, and 14–15 on
+shared lines; it is now split after each sentence for parallel reading.
+The name `Ծիհնա` and the wording `երկու առաջնաւորութիւնս` need review.
+
 ## Grigor Aknertsi and Sargis Pitsak (2026-11-21)
 
 From Digilib, as it has them:
