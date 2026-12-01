@@ -1041,3 +1041,8 @@ foreword), 336 (Orbelian, modern text).
 Translation doubts and choices: `notes/hovhan-mandakuni.md`,
 `notes/grigor-lusavorich-kanonk.md`, and
 `notes/nerses-shnorhali-hanelukner.md`.
+
+
+## Vrtanes Kertogh, Յաղագս պատկերամարտից (2026-12-01)
+
+`vrtanes-kertogh/1-patkeramartits/01.txt` is the single section from Digilib 1153 (<https://www.digilib.am/book/1153/>). It was split from its original paragraphs into 70 numbered sentences, making 77 lines including the title, headings, blank lines and final newline. The source wording is unchanged; only line breaks were changed. It contains 64 Armenian `։` marks, none immediately followed by a non-space character. The unusual initial `բ’` before the two cherubim, the reading of `նարաւտով`, several pigment names, and some historical names and attributions need review. Translation choices: `notes/vrtanes-kertogh.md`.
