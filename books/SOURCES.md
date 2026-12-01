@@ -933,6 +933,18 @@ The transcription originally put sentences 1–2, 12–13, and 14–15 on
 shared lines; it is now split after each sentence for parallel reading.
 The name `Ծիհնա` and the wording `երկու առաջնաւորութիւնս` need review.
 
+## Abraham Aghbatanetsi, Կանոն (2026-12-01)
+
+`abraham-aghbatanetsi/1-kanon/01.txt` is the existing repository
+transcription; its source edition is not recorded here. The original
+11-line text has 27 numbered items and 28 Armenian `։` marks; item 11
+contains two sentences. It is split after each mark for parallel reading,
+making 34 lines including the title and blank lines. No mark was followed
+immediately by a non-space character. The wording and kinship degrees in
+items 10–14 and 21–27 need review; item 12's `երկիր եւ երիր ազգ` appears
+corrupt. Items 17–18 also contain split words (`ստու թիւն`, `երկ րի`,
+`ամուսնու թիւն`), translated by context without altering the source.
+
 ## Kirakos Rshtuntsi, Ժամանակագրութիւն (2026-12-01)
 
 `kirakos-rshtuntsi/1-zhamanakagrutyun/01.txt` is the existing
