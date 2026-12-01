@@ -93,6 +93,15 @@ largest 515 KB; a search with a slip fetches two); the
 build 65 s (11%). Git 111.9 MB (11%). The closest limit
 is still the largest part (35%).
 
+On 2026-12-01 (commit d15c59f, after the translations of
+Eznik's Eghts aghandots, David the Invincible's four
+commentaries and Grigor Magistros' letters, and the
+Grabar of those parts cut into lines): 289 book files
+(8 more), 53.9 MB of text (1.7 MB more); the site 320.7
+MB (30%), 8.8 MB more; the build 75 s (12%). Git 117.0
+MB (11%). The closest limit is still the largest part
+(35%, Komitas Aghtsetsi's Knik havatoy 02).
+
 Since 29dc9cf (2026-11-14): the site fell from 116 MB
 to 104 MB because the zip of the site is no longer
 built (it was 18 MB; `build-site.py --zip` makes it),
