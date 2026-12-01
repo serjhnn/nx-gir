@@ -1298,7 +1298,7 @@ async function shelf(folder) {
     folder ? null : topBanner(),
     folder ? null : menuBar(...MENU.map(menuLink)),
     folder ? null : libraryTip(),
-    ...(folder ? [] : NEWS.slice(0, 2).map(
+    ...(folder ? [] : NEWS.slice(0, 3).map(
       (a) => newsBanner(a))),
     folder ? null : joinBanner(),
     folder ? null : mapBanner(),
