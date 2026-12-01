@@ -5680,6 +5680,14 @@ function amount(x, n) {
   return x.unit === "s" ? secs(n) : size(n);
 }
 
+// the filled part of a meter (the CSP forbids a
+// style attribute: the width is set on the element)
+function fillOf(pct) {
+  const el = h("span");
+  el.style.width = Math.max(pct, 0.8) + "%";
+  return el;
+}
+
 function limitRow(x, closest) {
   const pct = Math.min(x.share, 100);
   const shown = x.share < 1 ? "<1%"
@@ -5689,8 +5697,7 @@ function limitRow(x, closest) {
       "aria-valuemax": "100",
       "aria-valuenow": String(Math.round(pct)),
       "aria-label": x.label },
-    h("span", { style: "width:" +
-      Math.max(pct, 0.8) + "%" }));
+    fillOf(pct));
   const notes = [x.by];
   if (x.where) notes.push(x.where);
   if (x.since) notes.push(t("st.measured") + day(x.since));
@@ -5741,8 +5748,7 @@ function translationBlock(tr, names) {
           "aria-valuemin": "0", "aria-valuemax": "100",
           "aria-valuenow": String(Math.round(pct)),
           "aria-label": label.text },
-        h("span", { style: "width:" +
-          Math.max(pct, 0.8) + "%" })),
+        fillOf(pct)),
       h("div", { class: "limit-foot" },
         h("span", {}, note)));
   };
