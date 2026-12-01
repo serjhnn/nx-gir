@@ -35,8 +35,9 @@ registered as `machine`.
   sentence number 202 in the first sermon. It is not silently
   renumbered.
 - The source has a trailing `*` after sentence 186 in the second
-  sermon. The marker is retained after the corresponding translated
-  sentence.
+  sermon. The trailing marker is documented but omitted from the
+  translation; the guide retains leading asterisks, and each
+  translated sentence must end with `։`.
 - The fifth sermon contains several `Ç` and `È` characters from
   a damaged character encoding, apparently standing in for
   quotation delimiters. The words were translated without copying
