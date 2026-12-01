@@ -463,6 +463,16 @@ Notes:
   `հանց`, verbs such as `դառնա`, `կարդա`). They are
   kept here with the other works under his name.
 
+`2-voghb-edesioy/01.txt` is the 14-section poem
+Ողբ Եդեսիոյ, copied from Digilib 301 with its verse
+lines and section markers intact (1091 lines including
+titles and blank lines). The source file was not
+modified for this translation. The modern Armenian
+draft is a deliberately non-graphic adaptation in the
+siege and later polemical passages; it is not a strict
+line-faithful rendering of every violent image and
+requires human review before scholarly use.
+
 ## grabar/mkhitar-gosh/
 
 The law book of Mkhitar Gosh (Մխիթար Գոշ, about
