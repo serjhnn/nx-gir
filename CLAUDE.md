@@ -425,6 +425,11 @@
   Narekatsi's Գանձեր եւ Տաղեր) takes those lines
   (`numbered_entries()`, at least 5; a heading
   written twice a few lines apart is one entry).
+  A book of questions headed `Ա հարցումն ։` (a page
+  mark may come before it; Անանիա Շիրակացի, Յաղագս
+  հարցման եւ լուծման), or `Հարց Ա։` in its
+  translation, takes those lines, titled by the line
+  below (`question_entries()`, at least 5).
 - **Every new book: fix its Contents.** After adding
   a book or a new work, check the ☰ list of its
   parts in the web reader, and run

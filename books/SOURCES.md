@@ -650,10 +650,21 @@ and judged them Grabar (many are lists of numbers
 and measures). Not taken: 58 and 65 (tables of
 letter-numerals), 73 and 78 (no typed text).
 
+`5-harcman-lucman/01.txt` had 111 lines before
+sentence splitting and has 279 lines after it. None of
+the 170 `։` marks lacked a following space in the
+Digilib text. Nineteen page marks are kept in the
+Grabar and omitted from the translation.
+
 `6-kenac-iuroc/01.txt` is split into 54 lines
 (49 sentences); none of its 49 `։` marks lacked a
 following space in the Digilib text. Its page marks
 interrupt words in several places.
+
+`11-shrjagayutyan-erknic/01.txt` had 33 lines before
+sentence splitting and has 97 lines after it (54
+sentences). None of the 54 `։` marks lacked a following
+space in the Digilib text. There are no page marks.
 
 `12-tomarakan-patarik/01.txt` is split into 48 lines
 (37 sentences); none of its 37 `։` marks lacked a

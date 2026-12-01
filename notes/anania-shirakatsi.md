@@ -19,6 +19,32 @@ Choices for every part:
 - Numerals with a bar (`Ա¯ՏՆ`, thousands) are copied
   as they are.
 
+## 5 · Յաղագս հարցման եւ լուծման
+
+Twenty-four arithmetic questions with their solutions,
+covering army counts, trade, measures, labor, and
+fractions. The nineteen Digilib page marks are omitted
+from the translation; number forms are retained.
+
+Unclear terms include `հռոգ`, `գաղատոս`, `ապաղարե` and
+`կայթ`; some names and fraction notations are difficult
+to identify. The source uses Latin `c` in the number-list
+following the solution to question ԻԲ; the translation
+renders it as Armenian `Ճ`, while retaining the source
+form in the Grabar. This reading needs review.
+
+## 11 · Յաղագս շրջագայութեան երկնից
+
+A short treatise on the heavens, weather, winds, natural
+phenomena and Aristotle's account of motion. It describes
+the celestial sphere, rain, snow, hail, named winds,
+storm winds, signs in the sky and natural springs.
+
+The cosmology and meteorology are difficult in places,
+especially the comparison of mist and seawater. The wind
+term `սիք` and a description of a long streak in the sky
+are uncertain; these readings need review.
+
 ## 12 · Տոմարական պատառիկ
 
 An incomplete calendar fragment on lunar and solar
