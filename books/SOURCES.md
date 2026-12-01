@@ -952,6 +952,8 @@ as Digilib has them (page numbers and `[ ]` stay):
 | `vardan-areveltsi/2-ashkharhatsuyts` | Աշխարհացոյց | [354](https://www.digilib.am/book/354/) | 8 |
 | `vardan-areveltsi/3-meknutiun-kerakani` | Մեկնութիւն քերականի | [355](https://www.digilib.am/book/355/) | 21 |
 
+The Grabar file `vardan-areveltsi/3-meknutiun-kerakani/01.txt` was split into 1,819 sentence lines from 1,261 original lines. The Digilib transcription uses 994 ASCII colons and 335 periods (and two Armenian full stops) as sentence-ending marks; it was split after `:` or `.` followed by whitespace. No colon, period or Armenian full stop is immediately followed by a non-space character. Only line breaks changed; the text itself is preserved. Translation choices and uncertain readings are in `notes/vardan-areveltsi.md`.
+
 The Grigor Magistros `1-tghter/01.txt` transcription
 uses the ASCII colon `:` as its sentence-ending mark
 instead of Armenian `։`. It was split after each colon
