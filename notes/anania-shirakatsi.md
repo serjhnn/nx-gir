@@ -1,10 +1,9 @@
 # Anania Shirakatsi: notes
 
 Works in `books/grabar/anania-shirakatsi/`, from
-Digilib (ids in `books/SOURCES.md`). Translated so
-far (machine, 2026-11-13): `4`, `8`, `13`, `14`,
-`16`. Not yet: the others (the Easter sermon, the
-History, the Geography ...).
+Digilib (ids in `books/SOURCES.md`). See
+`books/TRANSLATIONS.tsv` for each part's status. These
+notes record translation choices and uncertainties.
 
 Choices for every part:
 
@@ -18,6 +17,21 @@ Choices for every part:
   copied. The Grabar's one `«` (in `7`) is dropped.
 - Numerals with a bar (`Ա¯ՏՆ`, thousands) are copied
   as they are.
+
+## 19 · Որչափութիւն շեկի
+
+An astronomical calendar text with lunar phases,
+the solar year, a sundial method, and ways to find
+the weekdays and full moons used by several peoples.
+Digilib page marks are omitted from the translation;
+letter numerals and the source's ellipses are kept.
+
+The title term `Շեկի` is unclear, as are calendar terms
+`Կնից`, `Ժերրեակ` and `Ժերեկի`. The lunar calculations
+and sundial instructions are difficult to follow; some
+month names, ordinal forms and ethnonyms may be corrupt.
+These readings are rendered as closely as possible and
+need review.
 
 ## 4 · Յիշատակարան
 

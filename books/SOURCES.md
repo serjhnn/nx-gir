@@ -650,6 +650,12 @@ and judged them Grabar (many are lists of numbers
 and measures). Not taken: 58 and 65 (tables of
 letter-numerals), 73 and 78 (no typed text).
 
+`19-orchaputyun-sheki/01.txt` had 16 lines before
+sentence splitting and has 90 lines after it (76
+sentences). None of the 76 `։` marks lacked a following
+space in the Digilib text. Nine page marks are kept in
+the Grabar and omitted from the translation.
+
 ## grabar/agathangelos/1-patmutiun-hayots/
 
 *Պատմութիւն Հայոց* by Agathangelos, from Digilib,
@@ -681,6 +687,16 @@ Part 1 had 847 lines before sentence splitting and has
 between the source paragraphs. Only line breaks and
 paragraph spacing were changed; the Grabar wording is
 unchanged.
+
+## grabar/yeghishe/4-kanonk/
+
+*Կանոնք* attributed to Yeghishe, from Digilib
+(<https://www.digilib.am/book/1396/>; book 1396),
+one part of 36 numbered canons. The source had 7 lines
+before sentence splitting and has 42 lines after it.
+None of its 36 `։` marks lacked a following space in
+the Digilib text. Only line breaks and paragraph
+spacing were changed; the Grabar wording is unchanged.
 
 ## grabar/smbat-sparapet/1-datastanagirk/
 
