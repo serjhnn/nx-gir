@@ -210,3 +210,33 @@ Scythia, India, Taprobane, China and the Sinaeans.
 - The last line announces a shorter version of the
   book (`համառաւտել ... ոտնաչափութեամբ`), which
   Digilib does not give.
+
+
+## 2 · Յաղագս ամպոց եւ նշանաց
+
+A short work on weather signs observed in the moon, sun,
+stars, clouds, wind, animals and other natural phenomena.
+It describes the appearance of the lunar horns and halos,
+sunrise and sunset colours, cloud formations, the Beehive
+cluster and its two nearby stars (the Aselli), bird and
+animal behaviour, and signs of rain, wind, snow and hail.
+
+Part 1 was split into 164 lines, including the title,
+section heading and blank lines; 83 text sentences follow
+[1]. No Armenian full stop in the Digilib text lacked a
+following space. Digilib page marks /8b/, /9a/, /9b/, /10a/,
+ /10b/, /11a/, /11b/, /12a/ and /12b/ remain in the Grabar
+and are omitted from the translation. The unfinished
+final clause (զայն աւուրս ...) is preserved.
+
+Uncertain terms and readings include ջոլրեալ (the
+water-like sign around the sun), յարդգող (the named
+stellar path), պատիղովն (a cloud or halo-like formation),
+փիւկոս, մրտմունք, պապիւք, յորոշտուեդ, գիւռնիովքն,
+աղաղանչք, կասկարայք, պուտունք, մռայղ and the upper-air
+term եթերին. Some bird names and cloud formations are
+retained or rendered phonetically because their
+identification is uncertain. The source's claims are
+translated as historical observations, not presented as
+reliable modern weather forecasts. This is a GPT-6
+machine draft and has not been human-reviewed.
