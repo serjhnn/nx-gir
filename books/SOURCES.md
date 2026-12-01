@@ -967,3 +967,20 @@ twice (in digits, then in letters), one line each.
 Not taken: 202 (Hetum II's annals, a long modern
 foreword), 336 (Orbelian, modern text).
 
+
+
+## Three short translations (2026-12-01)
+
+- Hovhan Mandakuni, `1-kanonk/01.txt`: nine canons and 46 textual
+  notes translated; manuscript sigla are retained in the Grabar and
+  omitted from the Armenian translation.
+- Grigor Lusavorich, `3-kanonk-aratelov/01.txt`: 30 canon headings and
+  31 canons; the source line containing canons 14 and 15 is split at
+  the sentence boundary.
+- Nerses Shnorhali, `7-hanelukner/01.txt`: 37 Middle Armenian riddles
+  translated verse line by verse line; the source's 37 colons are
+  rendered as Armenian sentence marks.
+
+Translation doubts and choices: `notes/hovhan-mandakuni.md`,
+`notes/grigor-lusavorich-kanonk.md`, and
+`notes/nerses-shnorhali-hanelukner.md`.
