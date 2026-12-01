@@ -41,7 +41,7 @@ edition. It is registered as `machine`.
   passage's comparison of Vache with the morning star, moon
   and sun is rhetorical and cosmological; specialist review
   may refine the terminology.
-- **Ապողովն** is understood as Apollo and rendered Ապողոն.
+- **Ապողովն** is understood as Apollo and rendered Ապոլոն.
 - **յաստրան** is understood as astronomy and rendered
   աստղագիտություն.
 - **զրեահք** is read as զրահք (armour) and rendered զրահ.
