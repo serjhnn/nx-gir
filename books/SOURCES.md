@@ -470,6 +470,16 @@ Notes:
   `հանց`, verbs such as `դառնա`, `կարդա`). They are
   kept here with the other works under his name.
 
+`2-voghb-edesioy/01.txt` is the 14-section poem
+Ողբ Եդեսիոյ, copied from Digilib 301 with its verse
+lines and section markers intact (1091 lines including
+titles and blank lines). The source file was not
+modified for this translation. The modern Armenian
+draft is a deliberately non-graphic adaptation in the
+siege and later polemical passages; it is not a strict
+line-faithful rendering of every violent image and
+requires human review before scholarly use.
+
 ## grabar/mkhitar-gosh/
 
 The law book of Mkhitar Gosh (Մխիթար Գոշ, about
@@ -1048,3 +1058,8 @@ foreword), 336 (Orbelian, modern text).
 Translation doubts and choices: `notes/hovhan-mandakuni.md`,
 `notes/grigor-lusavorich-kanonk.md`, and
 `notes/nerses-shnorhali-hanelukner.md`.
+
+
+## Vrtanes Kertogh, Յաղագս պատկերամարտից (2026-12-01)
+
+`vrtanes-kertogh/1-patkeramartits/01.txt` is the single section from Digilib 1153 (<https://www.digilib.am/book/1153/>). It was split from its original paragraphs into 70 numbered sentences, making 77 lines including the title, headings, blank lines and final newline. The source wording is unchanged; only line breaks were changed. It contains 64 Armenian `։` marks, none immediately followed by a non-space character. The unusual initial `բ’` before the two cherubim, the reading of `նարաւտով`, several pigment names, and some historical names and attributions need review. Translation choices: `notes/vrtanes-kertogh.md`.
