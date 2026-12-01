@@ -7,7 +7,7 @@ Files:
 - Grabar: `books/grabar/grigor-magistros/1-tghter/01.txt`
 - Translation: `books/ashkharhabar/grigor-magistros/1-tghter/01.txt`
 
-## Part 1 · progress
+## Part 1 · completed
 
 Digilib's source text has 402 physical lines. Unlike the
 usual Grabar files, this transcription uses the ASCII
@@ -18,42 +18,62 @@ and preserving paragraph breaks. The result is 960 lines.
 There are no colons immediately followed by a non-space
 character.
 
-The first 480 lines (50%) are translated line by line.
-The translation ends at the final sentence of section
-[ԺԸ], about following Christ and taking up the cross.
-Sections [Ա] through [ԺԸ] are included, with [ԺԸ]
-continuing beyond the 50% point.
+All 960 lines have been translated line by line. The
+translation covers sections [Ա] through [ԽԲ], including
+the malformed source heading `[ԺԸ`, which is copied
+exactly. The source was not changed during translation.
 
-The Grabar source is unchanged except for sentence
-line breaks. The translation is a machine draft and has
-not been reviewed by a person.
+The translation was checked against the source:
+- 960 source lines and 960 translation lines;
+- all blank lines match;
+- all section markers match exactly;
+- no `եւ`, Latin letters, added quotation marks, or
+  extra square brackets;
+- every source line has a corresponding translation.
 
-The first-half structure check passed: 480 translation
-lines match the first 480 source lines; blank lines and
-all section markers match; no `եւ`, Latin letters or
-extra quotation/bracket marks were found. The part is
-not yet complete, so it has not been added to
+The translation is a machine draft and has not been
+reviewed by a person. It is now listed as `machine` in
 `books/TRANSLATIONS.tsv`.
 
-## How to continue
-
-Continue at source line 481, preserving the exact
-one-line-to-one-line structure and blank lines. Translate
-in chunks of 75–150 lines. Keep bracketed section lines
-exactly as in the source, including the malformed
-`[ԺԸ` heading. Use modern Eastern Armenian spelling
-(`և`, never `եւ`), add no quotation marks, and do not
-leave Grabar words in the translation.
+Chunks translated:
+- lines 1–480
+- lines 481–555
+- lines 556–630
+- lines 631–705
+- lines 706–780
+- lines 781–855
+- lines 856–930
+- lines 931–960
 
 ## Translation choices and cautions
 
+- Use modern Eastern Armenian and reformed spelling:
+  `և`, never `եւ`.
 - Keep names and historical references as close to the
   source as modern Armenian permits.
+- Preserve the source's comparisons, examples, section
+  markers, paragraph breaks, and line structure.
 - The source has unusual and sometimes garbled names,
-  Greek-derived terms, and dense classical allusions.
-  Best readings have been used in the draft; uncertain
-  readings should be checked against Digilib and the
-  printed edition during human review.
+  Greek-derived terms, dense classical allusions, and
+  philosophical and medical vocabulary. Best readings
+  were used, but uncertain readings should be checked
+  against Digilib and the printed edition during human
+  review.
+- Lines 481–555 contain a long list of ancestral names
+  and dense biblical and classical references.
+- Lines 556–630 and 631–705 contain medical, logical,
+  and philosophical terminology; the physiological
+  discussion around lines 609–612 especially needs
+  specialist review.
+- Lines 706–780 contain Pythagorean number theory,
+  classical mythology, and plant/medical terminology.
+- Lines 781–855 contain dense mythological allegory and
+  references to fortifications, weather, and history.
+- Lines 856–930 contain further mythological names,
+  biblical references, numerical theory, and a botanical
+  and medical passage around lines 902–912.
+- Lines 931–960 contain liturgical/calendar references
+  and the notice of Samuel's death.
 - The long passages in sections [Դ], [Ե], [Է], [Ը],
-  [ԺԱ] and [ԺԴ] contain especially difficult allusions
-  and should receive careful review.
+  [ԺԱ] and [ԺԴ] also remain especially difficult and
+  should receive careful human review.
