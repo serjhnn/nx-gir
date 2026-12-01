@@ -650,6 +650,11 @@ and judged them Grabar (many are lists of numbers
 and measures). Not taken: 58 and 65 (tables of
 letter-numerals), 73 and 78 (no typed text).
 
+`12-tomarakan-patarik/01.txt` is split into 48 lines
+(37 sentences); none of its 37 `։` marks lacked a
+following space in the Digilib text. Page marks occur
+at `/3b/`, `/4a/`, `/5a/` and `/5b/`.
+
 ## grabar/agathangelos/1-patmutiun-hayots/
 
 *Պատմութիւն Հայոց* by Agathangelos, from Digilib,

@@ -1,10 +1,10 @@
 # Anania Shirakatsi: notes
 
 Works in `books/grabar/anania-shirakatsi/`, from
-Digilib (ids in `books/SOURCES.md`). Translated so
-far (machine, 2026-11-13): `4`, `8`, `13`, `14`,
-`16`. Not yet: the others (the Easter sermon, the
-History, the Geography ...).
+Digilib (ids in `books/SOURCES.md`). See
+`books/TRANSLATIONS.tsv` for each part's current
+translation status. These notes record choices and
+uncertainties by part.
 
 Choices for every part:
 
@@ -18,6 +18,24 @@ Choices for every part:
   copied. The Grabar's one `«` (in `7`) is dropped.
 - Numerals with a bar (`Ա¯ՏՆ`, thousands) are copied
   as they are.
+
+## 12 · Տոմարական պատառիկ
+
+An incomplete calendar fragment on lunar and solar
+cycles, the weekdays of creation and the phases of the
+moon. Letter numerals are kept as written. Digilib's
+page marks `/3b/`, `/4a/`, `/5a/` and `/5b/` are left
+out of the translation. The supplied bracketed
+readings are used without adding brackets.
+
+The arithmetic is badly damaged in lines 13, 21–22,
+33, 39 and 45–46; the ellipses in the source are kept,
+and uncertain calculations are translated only where
+their sense is recoverable. Lines 17 and 32 have
+unclear wording about the Savior. In line 18,
+`Շաւեղն` is read as "path" and `ակն անգեղ` as "vulture's
+eye". `Եեկին` in line 45 remains unclear. The source's
+`նհանջ` is rendered as "leap day".
 
 ## 4 · Յիշատակարան
 
