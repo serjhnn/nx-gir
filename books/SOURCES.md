@@ -1078,3 +1078,29 @@ Translation doubts and choices: `notes/hovhan-mandakuni.md`,
 ## Vrtanes Kertogh, Յաղագս պատկերամարտից (2026-12-01)
 
 `vrtanes-kertogh/1-patkeramartits/01.txt` is the single section from Digilib 1153 (<https://www.digilib.am/book/1153/>). It was split from its original paragraphs into 70 numbered sentences, making 77 lines including the title, headings, blank lines and final newline. The source wording is unchanged; only line breaks were changed. It contains 64 Armenian `։` marks, none immediately followed by a non-space character. The unusual initial `բ’` before the two cherubim, the reading of `նարաւտով`, several pigment names, and some historical names and attributions need review. Translation choices: `notes/vrtanes-kertogh.md`.
+
+
+## Matthew of Edessa, Պատմութիւն (2026-12-02)
+
+`matthew-urhayetsi/1-patmutiun/` is Digilib 1480
+(<https://www.digilib.am/book/1480/>), in four parts,
+fetched with `scripts/fetch-digilib.py` on 2026-11-19.
+On 2026-12-02 its paragraphs (98, 139, 110 and 53 lines)
+were cut one sentence a line, split after `։` and a
+space, with a blank line between the source's paragraphs
+(635, 847, 493 and 233 lines). Where one translated
+sentence spans two Grabar sentences, they stay on one
+line (5, 7, 4 and 7 lines). The wording is unchanged;
+only line breaks changed. Every `։` is followed by a
+space. The `.` inside sentences is the edition's middle
+stop, not a sentence end.
+
+Kept as printed: `ևՇԾԴ` and `ևՇԿԱ` (part 3), with `և`
+where the other years have the hyphen, and `Շի` (part
+2) in small letters; the Contents do not read these
+three as years. `-Ճմճմ $138` (part 2) is a stray mark
+of the typed copy.
+
+The translation (`ashkharhabar/`, a machine draft) is
+cut to the same lines; how, and what was mended in it:
+`notes/matthew-urhayetsi.md`.

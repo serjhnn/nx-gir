@@ -758,27 +758,78 @@ def year_entries(lines):
 # a chronicle that dates its paragraphs inside the line
 # with the year in Armenian letters after a hyphen, the
 # thousand left out: "ի -ՆԱ թուականին Հայոց" (401),
-# "յամին -ՆԻԱ" (Մատթէոս Ուռհայեցի)
+# "յամին -ՆԻԱ" (Մատթէոս Ուռհայեցի). A year starts with
+# a hundred (Ճ to Ջ) and stands by a word of dating
+# (YEAR_WORDS_RE), so "ջորիս -Յ" (300 mules), "վանք
+# -ՃժԵ" and "ամսոյ -ԻԴ" (a day) are no years. Without
+# the hyphen it is in capitals, after a word of the
+# era or before the year's word (BARE_YEAR_RE):
+# "թուականութեանս Հայոց ՇԻ", "Հայոց թուականն էր ՈԳ",
+# "ի Ո թուականիս", and so
+# in the translation, "թվագրության ՆԱ թվականին",
+# "թվագրությունը փոխվել էր ՇԽ-ի"
 DASH_YEAR_RE = re.compile(
-    r"(?<![\w-])-([ՌՃՄՅՆՇՈՉՊՋԺԻԼԽԾԿՀՁՂԱԲԳԴԵԶԷԸԹ]{1,4})"
-    r"(?![\w])",
+    r"(?<![\w-])(-?)([ՃՄՅՆՇՈՉՊՋ]"
+    r"[ՌՃՄՅՆՇՈՉՊՋԺԻԼԽԾԿՀՁՂԱԲԳԴԵԶԷԸԹ]{0,3})"
+    r"(?:-ի)?(?![\w])",
     re.IGNORECASE,
 )
+YEAR_WORDS_RE = re.compile(
+    r"թուական|թվական|թվագր|Հայոց|տարում"
+    r"|(?<!\w)յ?ամ(?:ի|ին|ս|ն)?(?!\w)"
+)
+# a year of one letter: "ի Ո թուականիս"
+ONE_YEAR_RE = re.compile(r"\s+թ(?:ու|վ)ական")
+# a word of dating right before a year of one
+# letter: "ի յամս -Շ"
+YEAR_BEFORE_RE = re.compile(
+    r"(?<!\w)(?:յ?ամ(?:ի|ին|ս|ն)?|թուական\w*)\s+$"
+)
+# where a year stands without its hyphen
+BARE_YEAR_RE = re.compile(r"թուականութ|թուականն|թվագր")
+
+
+def dash_year(line):
+    """The first year in line (DASH_YEAR_RE), as
+    printed, or None."""
+    for m in DASH_YEAR_RE.finditer(line):
+        y = m.group(2)
+        after = line[m.end() : m.end() + 15]
+        near = line[max(0, m.start() - 40) : m.start()]
+        if not m.group(1) and not (
+            y.isupper()
+            and (
+                BARE_YEAR_RE.search(near)
+                or ONE_YEAR_RE.match(after)
+            )
+        ):
+            continue
+        if (
+            len(y) == 1
+            and not ONE_YEAR_RE.match(after)
+            and not (
+                m.group(1) and YEAR_BEFORE_RE.search(near)
+            )
+        ):
+            continue
+        if YEAR_WORDS_RE.search(near + " " + after):
+            return y
+    return None
 
 
 def dash_year_entries(lines):
-    """Entries for a chronicle whose paragraphs name
-    their year as -ՆԱ (DASH_YEAR_RE), at least
-    YEARS_MIN of them; "n" the year as printed, the
-    title the start of the paragraph."""
+    """Entries for a chronicle whose lines name their
+    year as -ՆԱ (dash_year()), at least YEARS_MIN of
+    them; "n" the year in capitals, the title the start
+    of the line."""
     out = []
     for i, line in enumerate(lines):
-        m = DASH_YEAR_RE.search(line)
-        if m:
+        y = dash_year(line)
+        if y:
             out.append(
                 {
                     "line": i,
-                    "n": m.group(1).upper(),
+                    "n": y.upper(),
                     "title": short(line.strip()),
                     "level": 2,
                 }

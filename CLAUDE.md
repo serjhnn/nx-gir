@@ -406,7 +406,13 @@
   (`ի -ՆԱ թուականին Հայոց`, 401; Մատթէոս
   Ուռհայեցի), has an entry for each such line, "n"
   the letters as printed (`dash_year_entries()`, at
-  least 10).
+  least 10). A year starts with a hundred (Ճ to Ջ)
+  and stands by a word of dating, so counts (`ջորիս
+  -Յ`) and days (`ամսոյ -ԻԴ`) are none; without the
+  hyphen only after `թուականութեան`, `թուականն` or
+  before `թուական` (`dash_year()`). Its translation
+  writes `Հայոց թվագրության ՆԱ թվականին` (or `ՇԽ-ի`
+  after `թվագրությունը`), read the same way.
   Homilies headed `ՃԱՌ ՀԻՆԳԵՐՈՐԴ` (three or
   more in a part; Սեբերիանոս Եմեսացի) are entries,
   titled with the subject line below

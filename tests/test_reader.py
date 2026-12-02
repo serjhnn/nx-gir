@@ -1144,6 +1144,58 @@ def test_contents_of_dash_years():
     assert contents(["Ա -բան", "Բ-ՆԱ ձեռք"] * 8) == []
 
 
+def test_dash_year():
+    from nxgir_reader import dash_year
+
+    # years: by a word of dating, a hundred first
+    assert dash_year("Իսկ ի -ՆԱ թուականին եղեւ") == "ՆԱ"
+    assert dash_year("Դարձեալ յամի -ՆժԲ եղեւ") == "ՆժԲ"
+    assert dash_year("թուականութեանս Հայոց ՇԻ եւ") == "ՇԻ"
+    assert dash_year("Հայոց թուականն էր ՈԳ։") == "ՈԳ"
+    assert dash_year("Իսկ ի Ո թուականիս Հայոց") == "Ո"
+    assert dash_year("ազգիս ի յամս -Շ, մատեան") == "Շ"
+    # counts and days are no years
+    assert (
+        dash_year("եւ բեռնակիր ջորիս -Յ, բարձեալ") is None
+    )
+    assert dash_year("աղօթարարս. -ՃժԵ վանք եւ") is None
+    assert dash_year("ի Սահմի ամսոյ -ԻԴ յաւուր") is None
+    assert dash_year("թեմաբերդս -ՀԲ եւ գեւղս") is None
+    # no hyphen, no era word: Smbat's "ի թուին Հայոց
+    # ՆԻԴ" has its own rule
+    assert dash_year("Իսկ ի թուին Հայոց ՆԻԴ եղեւ") is None
+    assert dash_year("եւ եկեաց ամս ՉԺԵ եւ մեռաւ") is None
+    # the translation
+    assert (
+        dash_year("Հայոց թվագրության ՆԱ թվականին սով")
+        == "ՆԱ"
+    )
+    assert (
+        dash_year("Հայոց թվագրությունը փոխվել էր ՇԽ-ի։")
+        == "ՇԽ"
+    )
+    assert dash_year("Այդ թվականին սով եղավ") is None
+
+
+def test_contents_of_dash_years_translated():
+    # the translation of Մատթէոս Ուռհայեցի, one
+    # sentence a line: the same lines as the Grabar
+    g = ["Պատմութիւն · 1/4", "", "[Մասն առաջին]", ""]
+    t = ["Պատմություն · 1/4", "", "[Մասն առաջին]", ""]
+    for y in ["ՆԱ", "ՆԷ", "ՆԸ", "ՆԺ", "ՆԺԸ"] * 2:
+        g += [f"Եւ ի -{y} թուականին եղեւ սով։", "Եւ գնաց։"]
+        t += [
+            f"Հայոց թվագրության {y} թվականին սով եղավ։",
+            "Նա գնաց։",
+        ]
+
+    def keys(x):
+        return [(e["line"], e.get("n")) for e in x]
+
+    assert keys(contents(t)) == keys(contents(g))
+    assert len(contents(t)) == 11
+
+
 def test_contents_of_years():
     # Սմբատ Սպարապետ's chronicle: a paragraph per year,
     # "Ի թուին 413", "Իսկ ի թուականին Հայոց 410"
