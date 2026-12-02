@@ -154,7 +154,7 @@ def terrain(rec, R, p0):
 
 def cams(rec, R, p0, names, out):
     _, Rz = to_model(np.zeros((1, 3)), R, p0)
-    frames = {}
+    frames, intr = {}, {}
     for im in rec.images.values():
         nm = im.name.split(".")[0]
         if nm not in names:
@@ -168,10 +168,12 @@ def cams(rec, R, p0, names, out):
         M[:3, 3] = pos[0]
         frames[nm] = M.tolist()
         cam = rec.cameras[im.camera_id]
+        intr[nm] = [cam.width, cam.height, cam.params[0]]
     data = {
         "size": [cam.width, cam.height],
         "fx": cam.params[0],
         "frames": frames,
+        "intr": intr,
     }
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "cams.json"), "w") as f:

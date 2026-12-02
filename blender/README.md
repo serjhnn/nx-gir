@@ -35,6 +35,11 @@ model of `web/models/glakavank.js`.
   camera poses, to lay the model over the frames and
   correct it part by part; `--krot`, `--kx`, `--ky` turn
   and move the older church.
+- Photos: the 20 photographs register into the video model
+  with it (all 144 images, 82k points, 0.73 px; the lens
+  is the same, about 0.34 x the image width in focal
+  length): feed the frames and `p00..p19` to COLMAP
+  together, then `noravank_fit.py MODEL --cams=p08,...`.
 - `noravank_fit.py`: makes `cams.json` and the terrain from
   a COLMAP sparse model of the video (pycolmap, scipy; the
   frames at 6 per second, OPENCV camera, sequential

@@ -353,6 +353,23 @@ def ngon_pts(r, n=16):
     ]  # u, v of a disc
 
 
+def stepped(hw, h):
+    """A stepped (stair-edged) gable outline, base on 0."""
+    st = [
+        (1.0, 0.35),
+        (0.72, 0.6),
+        (0.45, 0.85),
+        (0.2, 1.0),
+    ]
+    right = [(hw, 0.0)]
+    for k, (fx, fh) in enumerate(st):
+        right += [(hw * fx, h * fh)]
+        if k + 1 < len(st):
+            right += [(hw * st[k + 1][0], h * fh)]
+    left = [(-u, v) for u, v in reversed(right)]
+    return [(-hw, 0.0)] + right + left[:-1]
+
+
 def rect_pts(u0, v0, u1, v1):
     return [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
 
@@ -768,10 +785,19 @@ def two_storey(x, y):
         0.2,
         "stone2",
     )
-    box("t_up", x, y, zu, L - 0.8, W - 0.8, UP, "stone")
+    box(
+        "t_up",
+        x - 0.4,
+        y,
+        zu,
+        L - 0.8,
+        W - 0.8,
+        UP,
+        "stone",
+    )
     roofed(
         "t_roof1",
-        x,
+        x - 0.4,
         y,
         zt,
         W - 0.8,
@@ -800,20 +826,21 @@ def two_storey(x, y):
         "t_bell", x, y, zt + 4.1, 2.3, 2.2, 12, 3.3
     )
     # west facade (lower wall plane x - 4.5, upper x - 4.1)
-    xl, xu = x - L / 2, x - L / 2 + 0.4
+    xl = xu = x - L / 2
     opening("t_door", xl, y, PL, WEST, 1.1, 2.2)
     blind("t_wl", xl, y + 2.2, PL + 0.4, WEST, 0.9, 2.3)
     blind("t_wr", xl, y - 2.2, PL + 0.4, WEST, 0.9, 2.3)
     opening("t_w1", xl, y, 2.9, WEST, 0.36, 0.8, False)
-    # the carved gable: stepped frames, cross, medallion
-    z0 = zu + 0.15
+    # the carved gable (photo p08): a stepped relief, a
+    # figure niche, a cross on a stepped base, a cut-corner
+    # medallion with a rosette, tall blind arches beside it
     face(
         "t_f1",
         xu,
         y,
-        z0,
+        3.9,
         WEST,
-        arch_pts(3.4, 4.1, True),
+        stepped(2.9, 4.7),
         0.08,
         "stone2",
     )
@@ -821,9 +848,9 @@ def two_storey(x, y):
         "t_f2",
         xu,
         y,
-        z0 + 0.15,
+        4.0,
         WEST,
-        arch_pts(2.9, 3.7, True),
+        stepped(2.6, 4.4),
         0.14,
         "stone",
     )
@@ -831,51 +858,73 @@ def two_storey(x, y):
         "t_f3",
         xu,
         y,
-        z0 + 0.4,
+        4.15,
         WEST,
-        arch_pts(2.3, 3.1, True),
+        stepped(2.2, 4.0),
         0.2,
         "stone2",
+    )
+    blind("t_nc", xu + 0.2, y, 7.7, WEST, 0.5, 0.8, True)
+    face(
+        "t_cb",
+        xu,
+        y,
+        5.9,
+        WEST,
+        stepped(0.5, 0.45),
+        0.3,
+        "stone",
     )
     face(
         "t_cv",
         xu,
         y,
-        z0 + 1.2,
+        6.3,
         WEST,
-        rect_pts(-0.12, 0, 0.12, 2.1),
-        0.3,
+        rect_pts(-0.1, 0, 0.1, 1.2),
+        0.32,
         "stone",
     )
     face(
         "t_ch",
         xu,
         y,
-        z0 + 2.0,
+        7.0,
         WEST,
-        rect_pts(-0.7, 0, 0.7, 0.24),
+        rect_pts(-0.5, 0, 0.5, 0.2),
         0.32,
         "stone",
     )
+    oct_ = [
+        (
+            u * math.cos(math.pi / 8)
+            - v * math.sin(math.pi / 8),
+            u * math.sin(math.pi / 8)
+            + v * math.cos(math.pi / 8)
+            + 0.95,
+        )
+        for u, v in ngon_pts(0.95, 8)
+    ]
+    face("t_md", xu, y, 4.2, WEST, oct_, 0.3, "stone2")
     face(
-        "t_md",
+        "t_ro",
         xu,
         y,
-        z0 + 0.9,
+        4.75,
         WEST,
-        [(u, v + 0.0) for u, v in ngon_pts(0.5)],
-        0.26,
-        "stone2",
+        [(u, v + 0.4) for u, v in ngon_pts(0.3, 12)],
+        0.36,
+        "stone",
     )
     for sg in (-1, 1):
         blind(
             f"t_ba{sg}",
             xu,
-            y + sg * 2.4,
-            z0 + 0.1,
+            y + sg * 3.05,
+            1.0,
             WEST,
-            0.55,
-            2.0,
+            0.6,
+            3.3,
         )
     # the long walls: slit windows and a blind arcade
     for sy, a in ((-W / 2, SOUTH), (W / 2, NORTH)):
@@ -1217,7 +1266,7 @@ VIEWS = {
     "west": ((-30, 3, 8), (0, 0, 7), 28),
     "gorge": ((36, 24, 15), (0, -8, 5), 30),
     "top": ((0, -10, 90), (0, -10, 0), 36),
-    "facade": ((-16, 3, 5), (-4.5, 0, 6.5), 30),
+    "facade": ((-9.5, 14.5, 9.0), (-0.8, 4.3, 5.8), 26),
     "belfry": ((-8, -8, 16), (0, 0, 13), 22),
     "older": ((-14, -34, 8), (2, -21, 5), 30),
     "stair": ((8, -16, 6), (0, -3.5, 3), 28),
@@ -1301,6 +1350,14 @@ def render_cams(path, size):
         if only and name not in only.split(","):
             continue
         cam.matrix_world = Matrix(mw)
+        iw, ih, ifx = data.get("intr", {}).get(
+            name, (w, h, data["fx"])
+        )
+        sc.render.resolution_x, sc.render.resolution_y = (
+            iw,
+            ih,
+        )
+        cam.data.lens = ifx / iw * 36
         sc.render.filepath = os.path.join(
             OUT, f"ov_{name}.png"
         )
