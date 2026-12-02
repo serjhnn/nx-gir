@@ -66,6 +66,19 @@ Decided (2026-11-21):
    Wiktionary lacks (դատաստանաց), the ց prefix and
    spellings it lacks (հոգեւոր). A word with no
    forms (թե, իսկ, ապա) needs no group.
+   Modern Armenian cases (added 2026-12-02): the
+   table is Grabar's, so a word of the translations,
+   above all a name, was found only as written
+   (Օսրոյենե missed Օսրոյենեում). Now the word with
+   the modern endings (`MODERN_ENDINGS` in `app.js`:
+   ‑ը ‑ն ‑ի ‑ին ‑ից ‑ով ‑ում ‑ու, ‑եր/‑ներ and their
+   cases, ‑յի ‑յում … after a vowel) joins it too, and
+   a word searched with one of them also its stem's
+   (`modernKeys()`, stems of 4 letters or more). The
+   keys come from the fuzzy file of the first two
+   letters (`modernForms()`), so nothing new is built
+   or kept; a word found nowhere as typed is found by
+   its forms. Tested in `tests/test_search.py`.
    Planned as: the forms
    of the word in `grabar/forms.tsv`, the same
    table the word lookup uses. `թագավոր`: 1,074

@@ -8547,6 +8547,19 @@ const FUZZ_KEYS = 5;
 // many
 const FUZZ_FEW = 2;
 const FUZZ_MORE = 10;
+// The cases of modern Armenian (the translations),
+// which the lemma table (Grabar) does not know: a
+// word is found with these endings too (Օսրոյենե
+// also as Օսրոյենեում, քաղաք as քաղաքներից), and a
+// word searched with one of them from its stem too.
+// The longest first.
+const MODERN_ENDINGS = ["ներում", "ներից", "ներով",
+  "ներին", "ների", "ները", "ներն", "երում", "երից",
+  "երով", "երին", "երի", "երը", "երն", "ներ", "եր",
+  "յում", "յից", "յով", "յին", "յի", "ում", "ից",
+  "ով", "ին", "ու", "յը", "ի", "ը", "ն"];
+// the shortest stem an ending is taken from
+const STEM_MIN = 4;
 // line files kept (about 40 KB each)
 const LINE_FILES = 60;
 const searchCache = new Map();
@@ -8691,22 +8704,59 @@ async function lemmaMap() {
 async function formsEntry(w) {
   const f = await searchEntry(w);
   f.keys = [f.key];
-  if (!f.entry || f.entry["*"]) return f;
+  if (f.entry && f.entry["*"]) return f;
   const by = await lemmaMap();
   const others = new Set();
   for (const g of by.get(f.key) || []) {
     for (const k of g) if (k !== f.key) others.add(k);
   }
+  for (const k of await modernForms(f.key)) {
+    others.add(k);
+  }
   if (!others.size) return f;
   const more = await Promise.all(
     [...others].map(searchEntry));
   const entry = { ...f.entry };
+  let found = !!f.entry;
   for (const m of more) {
     if (m.entry && !m.entry["*"]) {
       Object.assign(entry, m.entry);
+      found = true;
     }
   }
-  return { key: f.key, entry, keys: [f.key, ...others] };
+  return { key: f.key, entry: found ? entry : null,
+    keys: [f.key, ...others] };
+}
+
+// the keys (of `keys`, the index keys that start
+// with the same two letters) that are the key, or its
+// stem, with a modern ending; not the key itself
+function modernKeys(key, keys) {
+  const stems = [key];
+  const e = MODERN_ENDINGS.find((x) => key.endsWith(x)
+    && key.length - x.length >= STEM_MIN);
+  if (e) stems.push(key.slice(0, -e.length));
+  const want = new Set();
+  for (const s of stems) {
+    if (s.length < STEM_MIN) continue;
+    want.add(s);
+    for (const x of MODERN_ENDINGS) want.add(s + x);
+  }
+  want.delete(key);
+  return keys.filter((k) => want.has(k));
+}
+
+// modernKeys() of a key, from the fuzzy file of its
+// first two letters (all the keys that start so)
+async function modernForms(key) {
+  if (key.length < STEM_MIN) return [];
+  try {
+    const group = await fuzzyGroup("p",
+      key.slice(0, 2));
+    return modernKeys(key, group.map((r) => r[0]));
+  } catch (e) {
+    return [];
+  }
 }
 
 async function partsOf() {

@@ -190,6 +190,66 @@ def test_loose_matches_app_js():
 @pytest.mark.skipif(
     not shutil.which("node"), reason="needs Node.js"
 )
+def test_modern_keys_in_app_js():
+    """A word is found in the modern cases too: the
+    key with a modern ending, and from a key with one
+    its stem with the others."""
+    js = (ROOT / "web/app.js").read_text("utf-8")
+    start = js.index("const MODERN_ENDINGS")
+    stop = js.index("const STEM_MIN")
+    consts = js[start : js.index("\n", stop) + 1]
+    keys = [
+        "ոսրոյենեում",
+        "ոսրոյենություն",
+        "ուռհա",
+        "ուռհայի",
+        "ուռհայում",
+        "քաղաք",
+        "քաղաքի",
+        "քաղաքներից",
+        "քաղաքական",
+        "մարկիոն",
+        "մարկիոնը",
+    ]
+    queries = [
+        "ոսրոյենե",
+        "ուռհայում",
+        "քաղաք",
+        "մարկիոն",
+        "քաղաքական",
+        "ուռ",
+    ]
+    src = (
+        consts
+        + js_function(js, "modernKeys")
+        + "const [qs, keys] = JSON.parse(require('fs')"
+        ".readFileSync(0, 'utf8'));\n"
+        "console.log(JSON.stringify(qs.map((q) =>"
+        " modernKeys(q, keys))))"
+    )
+    got = subprocess.run(
+        ["node", "-e", src],
+        input=json.dumps([queries, keys]),
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert json.loads(got) == [
+        ["ոսրոյենեում"],
+        ["ուռհա", "ուռհայի"],
+        ["քաղաքի", "քաղաքներից"],
+        # a name ending in ն keeps its own forms
+        ["մարկիոնը"],
+        # no ending: another word is not a form
+        [],
+        # too short a stem
+        [],
+    ]
+
+
+@pytest.mark.skipif(
+    not shutil.which("node"), reason="needs Node.js"
+)
 def test_name_hits_in_app_js():
     """The search finds authors and books by name:
     each word starts a word of the name, in either
@@ -699,6 +759,8 @@ def find_lines(
         "linesOf",
         "fuzzyGroup",
         "fuzzyKeys",
+        "modernKeys",
+        "modernForms",
         "near1",
         "fuzzBucket",
         "wordHits",
