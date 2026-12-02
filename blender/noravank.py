@@ -2192,6 +2192,40 @@ def add_refs(img_dir, cam_json, plane_img):
     ob.data.materials.append(m)
 
 
+def turntable(n, size):
+    """n frames of a camera circling the two-storey church
+    (out/turn/NNN.png); join them with ffmpeg."""
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    sc.view_settings.view_transform = "Filmic"
+    sc.view_settings.exposure = -0.6
+    sc.cycles.samples = int(arg("samples", 20))
+    sc.cycles.use_denoising = True
+    sc.render.resolution_x = size
+    sc.render.resolution_y = int(size * 0.875)
+    cam = bpy.data.objects.new(
+        "cam", bpy.data.cameras.new("cam")
+    )
+    bpy.context.collection.objects.link(cam)
+    sc.camera = cam
+    cam.data.angle = math.radians(52)
+    cx, cy = 0.2, -0.14
+    r, h = float(arg("r", 27)), float(arg("h", 9.5))
+    os.makedirs(os.path.join(OUT, "turn"), exist_ok=True)
+    for i in range(n):
+        t = 2 * math.pi * i / n + math.radians(100)
+        cam.location = (
+            cx + r * math.cos(t),
+            cy + r * math.sin(t),
+            h,
+        )
+        look(cam, (cx, cy, 8.2))
+        sc.render.filepath = os.path.join(
+            OUT, "turn", f"{i:03d}.png"
+        )
+        bpy.ops.render.render(write_still=True)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -2222,7 +2256,9 @@ def main():
             export_format="GLB",
             export_apply=True,
         )
-    if arg("cams"):
+    if arg("turn"):
+        turntable(int(arg("turn")), int(arg("size", 640)))
+    elif arg("cams"):
         render_cams(arg("cams"), 0)
     elif "--no-render" not in ARGS:
         views = arg("views", ",".join(VIEWS)).split(",")
