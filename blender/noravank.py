@@ -219,6 +219,67 @@ def photo_mat(name, repeat=False):
     return m
 
 
+def carved_mat():
+    """Stone with carved ornament: a lattice of small raised
+    diamonds (sines turned 45 degrees across the wall plane,
+    metres), as bump and as tone. For walls facing east."""
+    m = bpy.data.materials.new("carved")
+    m.use_nodes = True
+    nt = m.node_tree
+    N = nt.nodes
+    bsdf = N["Principled BSDF"]
+    bsdf.inputs["Roughness"].default_value = 0.9
+    bsdf.inputs["Specular IOR Level"].default_value = 0.05
+    tc = N.new("ShaderNodeTexCoord")
+    sp = N.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Object"], sp.inputs[0])
+
+    def op(kind, a, b=None, val=None):
+        n = N.new("ShaderNodeMath")
+        n.operation = kind
+        nt.links.new(a, n.inputs[0])
+        if b is not None:
+            nt.links.new(b, n.inputs[1])
+        elif val is not None:
+            n.inputs[1].default_value = val
+        return n.outputs[0]
+
+    # along the east wall: the wall runs 31 degrees off the
+    # y axis (the church is turned 59 degrees)
+    lat = op(
+        "ADD",
+        op("MULTIPLY", sp.outputs["X"], val=0.857),
+        op("MULTIPLY", sp.outputs["Y"], val=0.515),
+    )
+    zz = sp.outputs["Z"]
+    k = 2 * math.pi / 0.31
+    u = op("MULTIPLY", op("ADD", lat, zz), val=k)
+    v = op("MULTIPLY", op("SUBTRACT", lat, zz), val=k)
+    hgt = op("MULTIPLY", op("SINE", u), op("SINE", v))
+    hgt = op("ADD", op("MULTIPLY", hgt, val=0.5), val=0.5)
+    bp = N.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 1.0
+    bp.inputs["Distance"].default_value = 0.03
+    nt.links.new(hgt, bp.inputs["Height"])
+    nt.links.new(bp.outputs[0], bsdf.inputs["Normal"])
+    mx = N.new("ShaderNodeMixRGB")
+    mx.inputs["Color1"].default_value = (
+        0.30,
+        0.16,
+        0.08,
+        1,
+    )
+    mx.inputs["Color2"].default_value = (
+        0.50,
+        0.28,
+        0.14,
+        1,
+    )
+    nt.links.new(hgt, mx.inputs["Fac"])
+    nt.links.new(mx.outputs[0], bsdf.inputs["Base Color"])
+    return m
+
+
 MATS = {}
 
 
@@ -252,6 +313,7 @@ def make_mats():
     MATS["terr"] = terr_mat()
     MATS["facade"] = photo_mat("facade-west.jpg")
     MATS["belfry"] = photo_mat("belfry.jpg", True)
+    MATS["carved"] = carved_mat()
     MATS["dark"] = mat("dark", (0.02, 0.015, 0.012), 1.0)
 
 
@@ -503,6 +565,34 @@ def opening(name, x, y, z, a, w, h, pointed=True, d=0.1):
         d + 0.05,
         "dark",
     )
+
+
+def door(name, x, y, z, a, w, h, pointed=False, d=0.1):
+    """A door: a stone frame and a dark panel in front of it
+    (the opening sits in front of any arch behind it)."""
+    face(
+        name + "f", x, y, z, a,
+        arch_pts(w + 0.2, h + 0.1, pointed), d, "stone2",
+    )  # fmt: skip
+    face(
+        name + "h", x, y, z, a,
+        arch_pts(w, h, pointed), d + 0.015, "dark",
+    )  # fmt: skip
+
+
+def figure(name, x, y, z, a, r):
+    """A small figure in low relief: body, head."""
+    face(
+        name + "b", x, y, z, a,
+        rect_pts(-r * 0.8, 0, r * 0.8, r * 3.2),
+        0.04,
+        "stone2",
+    )  # fmt: skip
+    face(
+        name + "h", x, y, z + r * 3.3, a,
+        [(u, v + r * 0.65) for u, v in ngon_pts(r * 0.6)],
+        0.05, "stone2",
+    )  # fmt: skip
 
 
 def blind(name, x, y, z, a, w, h, pointed=False):
@@ -1098,125 +1188,175 @@ def two_storey(x, y):
             f"t_g{a:.0f}", x + BX, y + sy, zu + 0.35, a,
             0.26, 1.15, False,
         )  # fmt: skip
-    # the east end is flat: a pointed door, and two stone
-    # flights climbing from the corners to a landing at the
-    # upper door (photos p03, p04)
+    # --- the east end: the drawing and the ground photo
+    # (positions in metres, measured on the straightened
+    # photographs; the axis of the doors is the church's)
     xe = x + L / 2
-    # lower door: a round arch with two little columns
-    opening("t_ed", xe, y, PL, EAST, 0.95, 1.7, False)
+    xu = x + L2 / 2
+    # lower door: a round arch, a carved arched frame, and
+    # three small figures in the arch
     face(
-        "t_edf",
-        xe,
-        y,
-        PL,
-        EAST,
-        arch_pts(1.45, 1.95),
-        0.1,
-        "stone2",
-    )
+        "t_edf", xe, y, PL, EAST,
+        arch_pts(1.3, 1.5), 0.07, "carved",
+    )  # fmt: skip
+    door("t_ed", xe, y, PL, EAST, 0.8, 1.15, False, 0.1)
+    for k, dy in enumerate((-0.2, 0.0, 0.2)):
+        figure(
+            f"t_edg{k}",
+            xe + 0.07,
+            y + dy,
+            PL + 1.2,
+            EAST,
+            0.07,
+        )
     for sg in (-1, 1):
         cyl(
-            f"t_edc{sg}",
-            xe + 0.06,
-            y + sg * 0.66,
-            PL,
-            0.07,
-            1.2,
-            "stone",
-            8,
-        )
-    n, run = 12, 2.4 / 12
-    rise = (zc - 0.25 - PL) / 12
+            f"t_edc{sg}", xe + 0.08, y + sg * 0.64,
+            PL, 0.06, 1.2, "stone", 8,
+        )  # fmt: skip
+    # two flights from the corners to a landing (feet 2.3 m
+    # from the middle, landing 0.8 m wide, 52 degrees)
+    n, run = 12, 1.9 / 12
+    top = zc - 0.2
+    rise = (top - PL) / n
     for sg in (-1, 1):
         for i in range(n):
+            hz = PL + rise * (i + 1)
+            z0 = max(PL, hz - 0.45)
             box(
                 f"t_es{sg}{i}", xe + 0.45,
-                y + sg * (2.9 - run * (i + 0.5)),
-                PL, 0.9, run, rise * (i + 1), "stone2",
+                y + sg * (2.3 - run * (i + 0.5)),
+                z0, 0.9, run, hz - z0, "stone2",
             )  # fmt: skip
     box(
         "t_el",
         xe + 0.45,
         y,
-        zc - 0.25,
+        top - 0.25,
         0.9,
-        1.0,
+        0.8,
         0.25,
         "stone2",
     )
-    # upper door (the drawing): three stepped rectangular
-    # frames round an arched one, a blind arch each side
-    # side and a cross in the gable
-    xu = x + L2 / 2
-    zd = zc - 0.2
-    for k, (hw, hh, dd, mm) in enumerate(
+    # upper door: stepped frames round a round-arched one;
+    # the carved field fills the frames and the arch, the
+    # door is a dark opening in front, three figures above
+    zd = top
+    for k, (hw, h1, tw, h2, dd, mm) in enumerate(
         (
-            (0.85, 2.7, 0.06, "stone2"),
-            (0.72, 2.55, 0.11, "stone"),
-            (0.6, 2.4, 0.16, "stone2"),
+            (1.1, 1.7, 0.55, 2.5, 0.05, "carved"),
+            (0.95, 1.55, 0.42, 2.3, 0.09, "stone"),
+            (0.75, 1.9, 0.0, 1.9, 0.13, "carved"),
         )
     ):
-        face(
-            f"t_ef{k}",
-            xu,
-            y,
-            zd,
-            EAST,
-            rect_pts(-hw, 0, hw, hh),
-            dd,
-            mm,
-        )
+        pts = [(-hw, 0.0), (hw, 0.0), (hw, h1)]
+        if tw:
+            pts += [
+                (tw, h1),
+                (tw, h2),
+                (-tw, h2),
+                (-tw, h1),
+            ]
+        else:
+            pts += [(0.0, h2)]
+        pts += [(-hw, h1)]
+        face(f"t_ef{k}", xu, y, zd, EAST, pts, dd, mm)
     face(
-        "t_ea",
-        xu,
-        y,
-        zd + 0.1,
-        EAST,
-        arch_pts(1.0, 2.0),
-        0.22,
-        "stone",
-    )
-    opening("t_eu", xu, y, zu, EAST, 0.7, 1.35, False)
+        "t_ea", xu, y, zd + 0.1, EAST,
+        arch_pts(1.24, 1.8), 0.17, "carved",
+    )  # fmt: skip
+    door("t_eu", xu, y, zc, EAST, 0.76, 1.15, False, 0.2)
+    for k, dy in enumerate((-0.22, 0.0, 0.22)):
+        figure(
+            f"t_eug{k}",
+            xu + 0.17,
+            y + dy,
+            zc + 1.3,
+            EAST,
+            0.07,
+        )
     for sg in (-1, 1):
         blind(
             f"t_eb{sg}",
             xu,
-            y + sg * 1.55,
+            y + sg * 1.6,
             zu,
             EAST,
             0.7,
             2.1,
         )
-        cyl(
-            f"t_ec{sg}",
-            xu + 0.05,
-            y + sg * 1.1,
-            zu,
-            0.07,
-            1.8,
-            "stone",
-            8,
-        )
+        for oy in (1.3, 1.9):
+            cyl(
+                f"t_ec{sg}{oy}", xu + 0.05, y + sg * oy, zu,
+                0.06, 2.0, "stone", 8,
+            )  # fmt: skip
+    # the cross in the gable: a stepped base, flared ends
     face(
-        "t_xv",
-        xu,
-        y,
-        zt + 0.55,
-        EAST,
-        rect_pts(-0.1, 0, 0.1, 1.5),
-        0.08,
+        "t_xb", xu, y, 5.45, EAST,
+        rect_pts(-0.3, 0, 0.3, 0.12), 0.07, "stone2",
+    )  # fmt: skip
+    face(
+        "t_xb2", xu, y, 5.57, EAST,
+        rect_pts(-0.18, 0, 0.18, 0.1), 0.08, "stone2",
+    )  # fmt: skip
+    face(
+        "t_xv", xu, y, 5.67, EAST,
+        rect_pts(-0.09, 0, 0.09, 1.08), 0.08, "stone2",
+    )  # fmt: skip
+    face(
+        "t_xh", xu, y, 6.2, EAST,
+        rect_pts(-0.5, 0, 0.5, 0.17), 0.08, "stone2",
+    )  # fmt: skip
+    for oy, oz in ((-0.5, 6.17), (0.5, 6.17), (0.0, 6.72)):
+        face(
+            f"t_xe{oy}{oz}", xu, y + oy, oz, EAST,
+            rect_pts(-0.12, 0, 0.12, 0.23), 0.08, "stone2",
+        )  # fmt: skip
+    # a carved panel on the lower wall by the north
+    # flight, and little incised crosses left of the stairs
+    face(
+        "t_pn", xe, y + 2.5, 0.5, EAST,
+        arch_pts(0.36, 1.0), 0.05, "carved",
+    )  # fmt: skip
+    for k, (cy, cz) in enumerate(
+        ((-2.77, 1.78), (-2.2, 1.7))
+    ):
+        for dy, dz, w, h in (
+            (0, 0, 0.03, 0.2),
+            (0, 0.1, 0.16, 0.03),
+        ):
+            face(
+                f"t_ix{k}{dz}", xe, y + cy + dy,
+                cz + dz, EAST,
+                rect_pts(-w / 2, 0, w / 2, h),
+                0.02, "stone2",
+            )  # fmt: skip
+    # a carved stele on a block against the south wall
+    box(
+        "t_sb",
+        xe - 1.5,
+        y - W / 2 - 0.45,
+        0.0,
+        1.0,
+        0.9,
+        0.6,
         "stone2",
     )
-    face(
-        "t_xh",
-        xu,
-        y,
-        zt + 1.3,
-        EAST,
-        rect_pts(-0.5, 0, 0.5, 0.2),
-        0.08,
-        "stone2",
+    box(
+        "t_ss",
+        xe - 1.5,
+        y - W / 2 - 0.45,
+        0.6,
+        0.18,
+        0.5,
+        1.15,
+        "stone",
     )
+    face(
+        "t_sc", xe - 1.41, y - W / 2 - 0.45,
+        0.85, EAST,
+        arch_pts(0.38, 0.85), 0.03, "carved",
+    )  # fmt: skip
     for f in MAIN_FACES:  # (only those made and checked)
         if baked(f[0]):
             baked_face(f)
@@ -1503,6 +1643,7 @@ def build():
 # --- render
 
 VIEWS = {
+    "eastdoor": ((6.4, -10.4, 3.4), (2.52, -4.0, 3.5), 13),
     "east_el": (
         (72.4, -120.1, 8.3),
         (0.2, -0.14, 8.3),

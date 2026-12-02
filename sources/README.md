@@ -259,3 +259,17 @@ north and south arms a third as long, the gable's eaves at about
 2 m high), a cone of about 4 m on a cornice at 11.3 m, and the
 two flights of steps meeting at a landing about 1 m wide. The
 scale is the 6 m width of the lower box.
+
+A ground-level photograph of the same east end (seen on
+Instagram, `hayastanov`, January 2025; not kept here, the terms
+are unknown) was used to measure, on the plane of the east wall
+(four corners known, straightened by a homography, 15% scale
+uncertainty as everywhere): the cross in the gable (centred, 5.5 to
+6.8 m, arms 1.0 m wide), the carved stepped frame round the upper
+door (2.2 m wide, to 4.5 m, a tab to 5.3 m), the arched frame
+(1.25 m wide, to 4.6 m), the upper door (0.76 m wide, sill on the
+landing at about 3.0 m), the tall blind arches at 1.3 to 1.9 m
+each side, the lower door (0.8 m wide, 1.2 m high, the arched
+frame to 1.9 m, relief figures in the arch), the flights (feet 2.3 m
+from the middle, landing 0.8 m wide), the carved stele on a block
+by the south wall and a carved panel by the north flight.
