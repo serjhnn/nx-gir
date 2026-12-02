@@ -18,6 +18,15 @@ model of `web/models/glakavank.js`.
   above Mush, as it stood in 1893. The same sources
   and sizes as `web/models/glakavank.js` (copies in
   `sources/glakavank/`).
+- `noravank.py`: Noravank, from 20 drone photographs
+  (sizes estimated, no measured source found: about
+  10-15%). Arched openings, carved gable, a belfry of
+  12 arches, ribbed cones, standing-seam roofs, stone
+  courses on every wall (three brick projections mixed
+  by the normal), the outside stair, the court, ruins
+  and the rock face. Views: `aerial front gorge top
+  facade belfry older stair`. The `.glb` is for a look
+  in a viewer; the web page needs `.gltf` (see below).
 - `renders/`: renders kept to compare with the old
   photographs; `renders/fixes/` the photographs and
   the model side by side, one picture per part

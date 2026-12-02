@@ -52,7 +52,10 @@ def mat(
     bsdf.inputs["Specular IOR Level"].default_value = 0.1
     tc = nt.nodes.new("ShaderNodeTexCoord")
     mp = nt.nodes.new("ShaderNodeMapping")
-    mp.inputs["Scale"].default_value = (scale,) * 3
+    sc3 = (
+        scale if isinstance(scale, tuple) else (scale,) * 3
+    )
+    mp.inputs["Scale"].default_value = sc3
     nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
     nz = nt.nodes.new("ShaderNodeTexNoise")
     nz.inputs["Scale"].default_value = 3.0
@@ -65,16 +68,42 @@ def mat(
     nt.links.new(nz.outputs["Fac"], ramp.inputs["Color2"])
     last = ramp.outputs[0]
     if brick:
-        br = nt.nodes.new("ShaderNodeTexBrick")
-        br.inputs["Scale"].default_value = brick
+        last = brick3(nt, mp, last, brick)
+    nt.links.new(last, bsdf.inputs["Base Color"])
+    if bump:
+        bp = nt.nodes.new("ShaderNodeBump")
+        bp.inputs["Strength"].default_value = bump
+        nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
+        nt.links.new(bp.outputs[0], bsdf.inputs["Normal"])
+    return m
+
+
+def brick3(nt, mp, base, scale):
+    """Blocks on every wall: three brick projections, mixed
+    by the surface normal (a brick node is flat)."""
+    N = nt.nodes
+    sep = N.new("ShaderNodeSeparateXYZ")
+    nt.links.new(mp.outputs[0], sep.inputs[0])
+
+    def proj(a, b):
+        c = N.new("ShaderNodeCombineXYZ")
+        nt.links.new(sep.outputs[a], c.inputs[0])
+        nt.links.new(sep.outputs[b], c.inputs[1])
+        br = N.new("ShaderNodeTexBrick")
+        br.inputs["Scale"].default_value = scale
         br.inputs["Mortar Size"].default_value = 0.012
         br.inputs["Brick Width"].default_value = 1.6
         br.inputs["Row Height"].default_value = 0.35
-        br.inputs["Color1"].default_value = (1, 1, 1, 1)
+        br.inputs["Color1"].default_value = (
+            1,
+            0.95,
+            0.9,
+            1,
+        )
         br.inputs["Color2"].default_value = (
             0.8,
-            0.8,
-            0.8,
+            0.7,
+            0.64,
             1,
         )
         br.inputs["Mortar"].default_value = (
@@ -83,22 +112,55 @@ def mat(
             0.5,
             1,
         )
-        nt.links.new(mp.outputs[0], br.inputs["Vector"])
-        mx = nt.nodes.new("ShaderNodeMixRGB")
-        mx.blend_type = "MULTIPLY"
-        mx.inputs["Fac"].default_value = 1.0
-        nt.links.new(last, mx.inputs["Color1"])
-        nt.links.new(
-            br.outputs["Color"], mx.inputs["Color2"]
-        )
-        last = mx.outputs[0]
-    nt.links.new(last, bsdf.inputs["Base Color"])
-    if bump:
-        bp = nt.nodes.new("ShaderNodeBump")
-        bp.inputs["Strength"].default_value = bump
-        nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
-        nt.links.new(bp.outputs[0], bsdf.inputs["Normal"])
-    return m
+        nt.links.new(c.outputs[0], br.inputs["Vector"])
+        return br.outputs["Color"]
+
+    top, sidex, sidey = proj(0, 1), proj(1, 2), proj(0, 2)
+    tc = N.new("ShaderNodeNewGeometry")
+    ns = N.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Normal"], ns.inputs[0])
+    w = []
+    for k in range(3):
+        ab = N.new("ShaderNodeMath")
+        ab.operation = "ABSOLUTE"
+        nt.links.new(ns.outputs[k], ab.inputs[0])
+        pw = N.new("ShaderNodeMath")
+        pw.operation = "POWER"
+        pw.inputs[1].default_value = 6.0
+        nt.links.new(ab.outputs[0], pw.inputs[0])
+        w.append(pw.outputs[0])
+
+    def ratio(a, b):
+        s_ = N.new("ShaderNodeMath")
+        nt.links.new(a, s_.inputs[0])
+        nt.links.new(b, s_.inputs[1])
+        d = N.new("ShaderNodeMath")
+        d.operation = "ADD"
+        d.inputs[1].default_value = 1e-4
+        nt.links.new(s_.outputs[0], d.inputs[0])
+        r = N.new("ShaderNodeMath")
+        r.operation = "DIVIDE"
+        nt.links.new(a, r.inputs[0])
+        nt.links.new(d.outputs[0], r.inputs[1])
+        return r.outputs[0], s_.outputs[0]
+
+    # x-facing vs z-facing, then y-facing
+    f1, sxz = ratio(w[0], w[2])
+    m1 = N.new("ShaderNodeMixRGB")
+    nt.links.new(f1, m1.inputs["Fac"])
+    nt.links.new(top, m1.inputs["Color1"])
+    nt.links.new(sidex, m1.inputs["Color2"])
+    f2, _ = ratio(w[1], sxz)
+    m2 = N.new("ShaderNodeMixRGB")
+    nt.links.new(f2, m2.inputs["Fac"])
+    nt.links.new(m1.outputs[0], m2.inputs["Color1"])
+    nt.links.new(sidey, m2.inputs["Color2"])
+    mx = N.new("ShaderNodeMixRGB")
+    mx.blend_type = "MULTIPLY"
+    mx.inputs["Fac"].default_value = 1.0
+    nt.links.new(base, mx.inputs["Color1"])
+    nt.links.new(m2.outputs[0], mx.inputs["Color2"])
+    return mx.outputs[0]
 
 
 MATS = {}
@@ -121,12 +183,17 @@ def make_mats():
         "grass", (0.42, 0.34, 0.17), 1.0, 0.25, 0.9
     )
     MATS["cliff"] = mat(
-        "cliff", (0.52, 0.24, 0.14), 1.0, 0.5, 0.35
+        "cliff",
+        (0.55, 0.26, 0.15),
+        1.0,
+        0.5,
+        (0.3, 0.3, 0.9),
     )
     MATS["paving"] = mat(
         "paving", (0.55, 0.50, 0.45), 0.9, 0.3, 1.0, 1.2
     )
     MATS["iron"] = mat("iron", (0.10, 0.10, 0.10), 0.4)
+    MATS["dark"] = mat("dark", (0.02, 0.015, 0.012), 1.0)
 
 
 # --- shapes
@@ -186,9 +253,12 @@ def box(name, x, y, z, w, d, h, m, a=0.0):
     return from_data(name, place(vs, x, y, z, a), fs, m)
 
 
-def gable(name, x, y, z, w, d, h, m, a=0.0, over=0.0):
+def gable(
+    name, x, y, z, w, d, h, m, a=0.0, over=0.0, over_l=None
+):
     """Roof prism, ridge along the local y axis."""
-    hw, hd = w / 2 + over, d / 2 + over
+    ol = over if over_l is None else over_l
+    hw, hd = w / 2 + over, d / 2 + ol
     vs = [
         (-hw, -hd, 0),
         (hw, -hd, 0),
@@ -242,30 +312,300 @@ def cross(name, x, y, z, s=1.0):
     )
 
 
+def ngon_pts(r, n=16):
+    return [
+        (
+            r * math.cos(2 * math.pi * i / n),
+            r * math.sin(2 * math.pi * i / n),
+        )
+        for i in range(n)
+    ]  # u, v of a disc
+
+
+def rect_pts(u0, v0, u1, v1):
+    return [(u0, v0), (u1, v0), (u1, v1), (u0, v1)]
+
+
+def arch_pts(w, h, pointed=False, n=8):
+    """Outline of an arched opening, base centred at 0."""
+    rise = 0.866 * w if pointed else w / 2
+    s = max(h - rise, 0.0)
+    pts = [(-w / 2, 0.0), (w / 2, 0.0)]
+    if pointed:
+        for k in range(n + 1):
+            t = math.radians(60 * k / n)
+            pts.append(
+                (
+                    -w / 2 + w * math.cos(t),
+                    s + w * math.sin(t),
+                )
+            )
+        for k in range(1, n):
+            t = math.radians(120 + 60 * k / n)
+            pts.append(
+                (
+                    w / 2 + w * math.cos(t),
+                    s + w * math.sin(t),
+                )
+            )
+    else:
+        for k in range(1, n):
+            t = math.pi * k / n
+            pts.append(
+                (
+                    w / 2 * math.cos(t),
+                    s + w / 2 * math.sin(t),
+                )
+            )
+    pts.append((-w / 2, s))
+    return pts
+
+
+def face(name, x, y, z, a, pts, d, m):
+    """Outline pts (u, v) in a wall plane, d thick; the
+    wall's outward normal is local -y (a turns it)."""
+    n = len(pts)
+    vs = [(u, 0.0, v) for u, v in pts]
+    vs += [(u, -d, v) for u, v in pts]
+    fs = [
+        tuple(range(n - 1, -1, -1)),
+        tuple(range(n, 2 * n)),
+    ]
+    for i in range(n):
+        j = (i + 1) % n
+        fs.append((i, j, n + j, n + i))
+    return from_data(name, place(vs, x, y, z, a), fs, m)
+
+
+WEST, SOUTH, EAST, NORTH = (
+    -math.pi / 2,
+    0.0,
+    math.pi / 2,
+    math.pi,
+)
+
+
+def opening(name, x, y, z, a, w, h, pointed=True, d=0.1):
+    """An arched opening: frame round a dark hole."""
+    fw = 0.14
+    face(
+        name + "f",
+        x,
+        y,
+        z,
+        a,
+        arch_pts(w + 2 * fw, h + fw, pointed),
+        d,
+        "stone2",
+    )
+    face(
+        name + "h",
+        x,
+        y,
+        z,
+        a,
+        arch_pts(w, h, pointed),
+        d + 0.05,
+        "dark",
+    )
+
+
+def blind(name, x, y, z, a, w, h, pointed=False):
+    """A blind arch: a shallow carved recess."""
+    face(
+        name,
+        x,
+        y,
+        z,
+        a,
+        arch_pts(w, h, pointed),
+        0.06,
+        "stone2",
+    )
+    face(
+        name + "i",
+        x,
+        y,
+        z,
+        a,
+        arch_pts(w - 0.2, h - 0.15, pointed),
+        0.1,
+        "stone",
+    )
+
+
+def arch_ring(name, x, y, z, a, w, h, t, d, m):
+    """An arch band of width t (a round arch, open)."""
+    po = arch_pts(w, h)[1:] + [arch_pts(w, h)[0]]
+    pi = arch_pts(w - 2 * t, h - t)
+    pi = pi[1:] + [pi[0]]
+    n = len(po)
+    vs = []
+    for off in (0.0, -d):
+        vs += [(u, off, v) for u, v in po]
+        vs += [(u, off, v) for u, v in pi]
+    fs = []
+    for k in range(n - 1):
+        a0, a1, b0, b1 = k, k + 1, n + k, n + k + 1
+        fs.append((a0, a1, b1, b0))  # back
+        fs.append(
+            (2 * n + a0, 2 * n + b0, 2 * n + b1, 2 * n + a1)
+        )  # front
+        fs.append((a0, 2 * n + a0, 2 * n + a1, a1))  # outer
+        fs.append((b0, b1, 2 * n + b1, 2 * n + b0))  # inner
+    return from_data(name, place(vs, x, y, z, a), fs, m)
+
+
+def rib_cone(name, x, y, z, r1, r2, h, m, n=24, rib=0.035):
+    """A cone with a fluted (ribbed) surface."""
+    vs, fs = [], []
+    for k, r in enumerate((r1, r2)):
+        for i in range(2 * n):
+            t = math.pi * i / n
+            f = 1 - rib * (i % 2)
+            vs.append(
+                (
+                    r * f * math.cos(t),
+                    r * f * math.sin(t),
+                    k * h,
+                )
+            )
+    for i in range(2 * n):
+        j = (i + 1) % (2 * n)
+        fs.append((i, j, 2 * n + j, 2 * n + i))
+    fs.append(tuple(range(2 * n - 1, -1, -1)))
+    fs.append(tuple(range(2 * n, 4 * n)))
+    return from_data(name, place(vs, x, y, z), fs, m)
+
+
+def seams(
+    name,
+    x,
+    y,
+    z,
+    w,
+    d,
+    h,
+    a=0.0,
+    over=0.0,
+    ol=None,
+    gap=0.6,
+):
+    """Standing seams of a metal roof (ridge along y)."""
+    ol = over if ol is None else ol
+    hw, hd = w / 2 + over, d / 2 + ol
+    sl = math.hypot(hw, h)
+    vs, fs = [], []
+    steps = int(2 * hd / gap)
+    for k in range(steps + 1):
+        yy = -hd + 0.15 + k * (2 * hd - 0.3) / steps
+        for sg in (-1, 1):
+            nx, nz = sg * h / sl * 0.04, hw / sl * 0.04
+            b = len(vs)
+            for dy in (-0.03, 0.03):
+                vs.append((sg * hw, yy + dy, 0.0))
+                vs.append((0.0, yy + dy, h))
+            for dy in (-0.03, 0.03):
+                vs.append((sg * hw + nx, yy + dy, nz))
+                vs.append((nx, yy + dy, h + nz))
+            fs.append((b + 4, b + 5, b + 7, b + 6))
+            fs.append((b, b + 1, b + 5, b + 4))
+            fs.append((b + 2, b + 6, b + 7, b + 3))
+    return from_data(
+        name, place(vs, x, y, z, a), fs, "roof"
+    )
+
+
 def rotunda(name, x, y, z, r, h, cols, roof_h):
-    """Drum with a ring of columns and a ribbed cone."""
-    cyl(name + "base", x, y, z, r, 0.45, "stone")
+    """Drum with columns, arches and a ribbed cone."""
+    cyl(name + "base", x, y, z, r, 0.45, "stone", 32)
+    cyl(
+        name + "bandb",
+        x,
+        y,
+        z + 0.45,
+        r + 0.08,
+        0.12,
+        "stone2",
+        32,
+    )
+    rc = r - 0.22
     for i in range(cols):
         t = 2 * math.pi * (i + 0.5) / cols
+        cx, cy = x + rc * math.cos(t), y + rc * math.sin(t)
         cyl(
             f"{name}col{i}",
-            x + (r - 0.22) * math.cos(t),
-            y + (r - 0.22) * math.sin(t),
-            z + 0.45,
-            0.13,
-            h,
+            cx,
+            cy,
+            z + 0.57,
+            0.1,
+            h - 0.12,
             "stone",
             8,
         )
-    cyl(name + "ring", x, y, z + 0.45 + h, r, 0.4, "stone")
-    top = z + 0.85 + h
-    cone(
+        cyl(
+            f"{name}cap{i}",
+            cx,
+            cy,
+            z + 0.45 + h - 0.2,
+            0.17,
+            0.2,
+            "stone2",
+            8,
+        )
+        cyl(
+            f"{name}bs{i}",
+            cx,
+            cy,
+            z + 0.45,
+            0.16,
+            0.12,
+            "stone2",
+            8,
+        )
+        # the arch to the next column (round, thin slab)
+        tm = 2 * math.pi * (i + 1) / cols
+        chord = 2 * rc * math.sin(math.pi / cols)
+        arch_ring(
+            f"{name}arch{i}",
+            x + (rc + 0.04) * math.cos(tm),
+            y + (rc + 0.04) * math.sin(tm),
+            z + 0.45 + h - 0.62,
+            tm + math.pi / 2,
+            chord - 0.1,
+            0.6,
+            0.1,
+            0.16,
+            "stone",
+        )
+    cyl(
+        name + "ring",
+        x,
+        y,
+        z + 0.45 + h,
+        r,
+        0.4,
+        "stone",
+        32,
+    )
+    cyl(
+        name + "ringt",
+        x,
+        y,
+        z + 0.85 + h,
+        r + 0.12,
+        0.1,
+        "stone2",
+        32,
+    )
+    top = z + 0.95 + h
+    rib_cone(
         name + "roof",
         x,
         y,
         top,
-        r + 0.15,
-        0.12,
+        r + 0.18,
+        0.1,
         roof_h,
         "roof",
         24,
@@ -275,6 +615,14 @@ def rotunda(name, x, y, z, r, h, cols, roof_h):
 
 
 # --- terrain
+
+
+def hnoise(x, y):
+    return (
+        math.sin(x * 0.9 + y * 0.3) * math.cos(y * 0.7)
+        + 0.5 * math.sin(x * 2.1 - y * 1.7)
+        + 0.25 * math.sin(x * 4.3 + y * 3.9)
+    )
 
 
 def ground(x, y):
@@ -289,68 +637,72 @@ def ground(x, y):
         z -= 0.25 * (-12 - y) ** 1.3
     if x < -22:
         z += 0.9 * (-22 - x) ** 1.15
-    if y > 6 and x < -2:
-        z += 0.12 * (y - 6) * max(0.0, (-2 - x)) * 0.12
     return z
 
 
-def terrain():
-    n, size = 110, 130.0
+def grid(name, n, m, f, mat_name):
+    """A mesh over an n x m grid; f(i, j) gives a point."""
     bm = bmesh.new()
-    vs = []
-    for j in range(n + 1):
-        for i in range(n + 1):
-            x = -size / 2 + size * i / n - 8
-            y = -size / 2 + size * j / n + 4
-            z = ground(x, y)
-            z += (
-                0.25 * math.sin(x * 0.9) * math.cos(y * 0.7)
-            )
-            vs.append(bm.verts.new((x, y, z)))
-    for j in range(n):
+    vs = [
+        [bm.verts.new(f(i, j)) for i in range(n + 1)]
+        for j in range(m + 1)
+    ]
+    for j in range(m):
         for i in range(n):
-            a = vs[j * (n + 1) + i]
-            b = vs[j * (n + 1) + i + 1]
-            c = vs[(j + 1) * (n + 1) + i + 1]
-            d = vs[(j + 1) * (n + 1) + i]
-            bm.faces.new((a, b, c, d))
-    me = bpy.data.meshes.new("terrain")
+            bm.faces.new(
+                (
+                    vs[j][i],
+                    vs[j][i + 1],
+                    vs[j + 1][i + 1],
+                    vs[j + 1][i],
+                )
+            )
+    me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
     bm.free()
-    ob = bpy.data.objects.new("terrain", me)
-    link(ob, "earth")
+    ob = bpy.data.objects.new(name, me)
+    link(ob, mat_name)
     return ob
+
+
+def terrain():
+    n, size = 130, 130.0
+
+    def f(i, j):
+        x = -size / 2 + size * i / n - 8
+        y = -size / 2 + size * j / n + 4
+        dx = max(-27.0 - x, 0.0, x - 13.0)
+        dy = max(-11.0 - y, 0.0, y - 15.0)
+        amp = min(1.0, math.hypot(dx, dy) / 8.0)
+        z = ground(x, y) + 0.3 * amp * hnoise(x, y)
+        return (x, y, z)
+
+    return grid("terrain", n, n, f, "earth")
+
+
+def cliff_x(y, z):
+    """Rock face: leaning back, with ledges and gullies."""
+    ledge = max(0.0, math.sin(z * 0.8 + y * 0.05)) ** 3
+    return (
+        -27.0
+        - 0.22 * z
+        - 1.6 * ledge
+        + 1.4 * math.sin(y * 0.45 + z * 0.12)
+        + 0.9 * math.sin(y * 0.19 - z * 0.27)
+        + 0.5 * math.sin(y * 1.3 + z * 0.6)
+    )
 
 
 def cliff():
     """The red rock wall behind the monastery."""
-    vs, fs = [], []
-    n = 14
-    for i in range(n + 1):
-        y = -30 + 70 * i / n
-        w = math.sin(i * 1.7) * 2.5 + math.cos(i * 0.6) * 3
-        for k, (dx, z) in enumerate(
-            [
-                (0, -4),
-                (-1, 8),
-                (-5, 22),
-                (-9, 40),
-                (-14, 60),
-            ]
-        ):
-            vs.append(
-                (
-                    -30 + dx + w * (k > 0),
-                    y,
-                    z + 3.0 * (k > 0),
-                )
-            )
-    m = 5
-    for i in range(n):
-        for k in range(m - 1):
-            a = i * m + k
-            fs.append((a, a + m, a + m + 1, a + 1))
-    return from_data("cliff", vs, fs, "cliff")
+    ny, nz = 90, 40
+
+    def f(i, j):
+        y = -34 + 80 * i / ny
+        z = -3 + 66 * j / nz
+        return (cliff_x(y, z), y, z)
+
+    return grid("cliff", ny, nz, f, "cliff")
 
 
 # --- buildings
@@ -371,114 +723,204 @@ def walls_gabled(name, x, y, z, w, d, wall_h, rh, a=0.0):
         a + math.pi / 2,
         over=0.18,
     )
+    seams(
+        name + "s",
+        x,
+        y,
+        z + wall_h,
+        d,
+        w,
+        rh,
+        a + math.pi / 2,
+        0.18,
+    )
 
 
-def window(name, x, y, z, a, w=0.35, h=0.9):
-    c = rot((0, 0.02, 0), a)
-    box(name, x + c[0], y + c[1], z, w, 0.2, h, "stone2", a)
+def roofed(
+    name, x, y, z, w, d, h, a=0.0, over=0.25, ol=0.0
+):
+    """A gable roof with standing seams; the gable ends
+    stay flush with the wall."""
+    gable(name, x, y, z, w, d, h, "roof", a, over, ol)
+    seams(name + "s", x, y, z, w, d, h, a, over, ol)
 
 
 def two_storey(x, y):
     """The two-storey church with the belfry (1339)."""
     L, W = 9.0, 7.0
-    # plinth and steps
     box(
         "t_plinth", x, y, 0, L + 1.2, W + 1.2, 0.5, "stone2"
     )
-    z = 0.5
-    box("t_low", x, y, z, L, W, 4.4, "stone")
-    z += 4.4
+    box("t_low", x, y, 0.5, L, W, 4.4, "stone")
     box(
         "t_cornice",
         x,
         y,
-        z,
+        4.9,
         L + 0.3,
         W + 0.3,
         0.2,
         "stone2",
     )
-    z += 0.2
-    box("t_up", x, y, z, L - 0.8, W - 0.8, 3.8, "stone")
-    zt = z + 3.8
-    # roofs: main gable E-W, cross gable N-S
-    gable(
+    box("t_up", x, y, 5.1, L - 0.8, W - 0.8, 3.8, "stone")
+    zt = 8.9
+    roofed(
         "t_roof1",
         x,
         y,
         zt,
         W - 0.8,
         L - 0.8,
-        2.3,
-        "roof",
+        3.0,
         math.pi / 2,
-        0.25,
     )
-    gable(
-        "t_roof2",
-        x,
-        y,
-        zt,
-        L - 3.2,
-        W - 0.8,
-        2.3,
-        "roof",
-        0.0,
-        0.25,
-    )
-    # apse bump on the east
-    cyl(
-        "t_apse",
-        x + L / 2 - 0.2,
-        y,
-        0.5,
-        1.9,
-        6.5,
-        "stone",
-        16,
-    )
-    cone(
-        "t_apser",
-        x + L / 2 - 0.2,
-        y,
-        7.0,
-        2.0,
-        0.1,
-        1.6,
-        "roof",
-        16,
+    roofed("t_roof2", x, y, zt, L - 3.2, W - 0.8, 3.0)
+    # apse
+    ax = x + L / 2 - 0.2
+    cyl("t_apse", ax, y, 0.5, 1.9, 6.5, "stone", 16)
+    rib_cone(
+        "t_apser", ax, y, 7.0, 2.0, 0.1, 1.6, "roof", 16
     )
     # drum and belfry
-    cyl("t_drum", x, y, zt + 0.5, 2.0, 2.3, "stone", 24)
+    cyl("t_drum", x, y, zt + 0.5, 2.0, 2.3, "stone", 32)
     top = rotunda(
         "t_bell", x, y, zt + 2.8, 2.0, 1.45, 12, 3.3
     )
-    # west facade: relief panel, door, windows
-    fx = x - L / 2 - 0.05
-    box(
-        "t_panel",
-        fx - 0.05,
+    # west facade (lower wall plane x - 4.5, upper x - 4.1)
+    xl, xu = x - L / 2, x - L / 2 + 0.4
+    opening("t_door", xl, y, 0.5, WEST, 1.1, 2.3)
+    blind("t_wl", xl, y + 2.2, 0.9, WEST, 0.9, 2.6)
+    blind("t_wr", xl, y - 2.2, 0.9, WEST, 0.9, 2.6)
+    opening("t_w1", xl, y, 3.2, WEST, 0.36, 0.9, False)
+    # the carved gable: stepped frames, cross, medallion
+    face(
+        "t_f1",
+        xu,
         y,
-        0.5,
-        0.15,
-        3.6,
-        7.2,
+        5.3,
+        WEST,
+        arch_pts(3.6, 6.3, True),
+        0.08,
         "stone2",
     )
-    box("t_door", fx - 0.15, y, 0.5, 0.2, 1.0, 2.0, "iron")
-    box("t_win1", fx - 0.15, y, 5.2, 0.2, 0.7, 1.4, "iron")
-    # outside stair to the upper floor (west side, north)
-    for i in range(9):
+    face(
+        "t_f2",
+        xu,
+        y,
+        5.5,
+        WEST,
+        arch_pts(3.0, 5.7, True),
+        0.14,
+        "stone",
+    )
+    face(
+        "t_f3",
+        xu,
+        y,
+        5.8,
+        WEST,
+        arch_pts(2.3, 4.9, True),
+        0.2,
+        "stone2",
+    )
+    face(
+        "t_cv",
+        xu,
+        y,
+        7.4,
+        WEST,
+        rect_pts(-0.14, 0, 0.14, 3.0),
+        0.3,
+        "stone",
+    )
+    face(
+        "t_ch",
+        xu,
+        y,
+        8.4,
+        WEST,
+        rect_pts(-0.8, 0, 0.8, 0.28),
+        0.3,
+        "stone",
+    )
+    face(
+        "t_md",
+        xu,
+        y,
+        6.35,
+        WEST,
+        [(u, v + 0.0) for u, v in ngon_pts(0.55)],
+        0.26,
+        "stone2",
+    )
+    opening("t_w2", xu, y, 9.7, WEST, 0.34, 0.8, False)
+    for sg in (-1, 1):
+        blind(
+            f"t_ba{sg}",
+            xu,
+            y + sg * 2.45,
+            5.5,
+            WEST,
+            0.6,
+            2.7,
+        )
+    # the long walls: slit windows and a blind arcade
+    for sy, a in ((-W / 2, SOUTH), (W / 2, NORTH)):
+        for k, ox in enumerate((-2.6, 0.0, 2.6)):
+            opening(
+                f"t_s{a:.0f}{k}",
+                x + ox,
+                y + sy,
+                1.6,
+                a,
+                0.3,
+                1.0,
+                False,
+            )
+        yu = sy * (W - 0.8) / W
+        for k, ox in enumerate((-2.2, 0.8, 2.6)):
+            opening(
+                f"t_u{a:.0f}{k}",
+                x + ox,
+                y + yu,
+                6.4,
+                a,
+                0.32,
+                1.5,
+                True,
+            )
+    # the stair along the south wall to the upper door
+    n, rise, run = 15, 4.9 / 15, 0.38
+    for i in range(n):
         box(
             f"t_st{i}",
-            fx - 0.8 - 0.35 * (8 - i) + 2.0 - 2.0,
-            y + W / 2 + 0.7 + 0.5,
-            0.5 + 0.3 * i,
-            0.4,
+            x + 1.9 - run * i,
+            y - W / 2 - 0.6,
+            0.0,
+            run,
             1.1,
-            0.3,
+            rise * (i + 1),
             "stone2",
         )
+    box(
+        "t_para",
+        x - 1.9,
+        y - W / 2 - 1.2,
+        0.0,
+        6.0,
+        0.18,
+        1.0,
+        "stone2",
+    )
+    opening(
+        "t_ud",
+        x - 3.8,
+        y - (W - 0.8) / 2,
+        4.9,
+        SOUTH,
+        1.0,
+        2.1,
+    )
     return top
 
 
@@ -489,54 +931,22 @@ def cruciform(x, y):
         "c_plinth", x, y, 0, L + 0.8, W + 0.8, 0.4, "stone2"
     )
     box("c_walls", x, y, 0.4, L, W, 5.9, "stone")
+    box(
+        "c_band", x, y, 5.9, L + 0.3, W + 0.3, 0.2, "stone2"
+    )
     zt = 6.3
-    gable(
-        "c_roof1",
-        x,
-        y,
-        zt,
-        W,
-        L,
-        2.3,
-        "roof",
-        math.pi / 2,
-        0.22,
+    roofed(
+        "c_roof1", x, y, zt, W, L, 2.3, math.pi / 2, 0.22
     )
-    gable(
-        "c_roof2",
-        x,
-        y,
-        zt,
-        L - 3.0,
-        W,
-        2.3,
-        "roof",
-        0.0,
-        0.22,
+    roofed("c_roof2", x, y, zt, L - 3.0, W, 2.3, 0.0, 0.22)
+    ax = x + L / 2 - 0.2
+    cyl("c_apse", ax, y, 0.4, 1.7, 5.4, "stone", 16)
+    rib_cone(
+        "c_apser", ax, y, 5.8, 1.8, 0.1, 1.5, "roof", 16
     )
-    cyl(
-        "c_apse",
-        x + L / 2 - 0.2,
-        y,
-        0.4,
-        1.7,
-        5.4,
-        "stone",
-        16,
-    )
-    cone(
-        "c_apser",
-        x + L / 2 - 0.2,
-        y,
-        5.8,
-        1.8,
-        0.1,
-        1.5,
-        "roof",
-        16,
-    )
-    cyl("c_drum", x, y, zt + 0.3, 2.0, 2.6, "stone", 24)
-    cone(
+    cyl("c_drum", x, y, zt + 0.3, 2.0, 2.6, "stone", 32)
+    cyl("c_drumb", x, y, zt + 2.7, 2.1, 0.2, "stone2", 32)
+    rib_cone(
         "c_cone",
         x,
         y,
@@ -548,6 +958,30 @@ def cruciform(x, y):
         24,
     )
     cross("c_x", x, y, zt + 6.45)
+    for k in range(4):
+        t = math.pi / 2 * k + math.pi / 4
+        opening(
+            f"c_dw{k}",
+            x + 2.0 * math.cos(t),
+            y + 2.0 * math.sin(t),
+            zt + 1.0,
+            t + math.pi / 2,
+            0.3,
+            1.0,
+            False,
+        )
+    for sy, a in ((-W / 2, SOUTH), (W / 2, NORTH)):
+        for k, ox in enumerate((-2.4, 0.0, 2.4)):
+            opening(
+                f"c_w{a:.0f}{k}",
+                x + ox,
+                y + sy,
+                1.8,
+                a,
+                0.4,
+                2.2,
+                True,
+            )
     # the lower hall on the west
     hx = x - L / 2 - 3.2
     walls_gabled(
@@ -561,21 +995,43 @@ def cruciform(x, y):
         1.9,
         math.pi / 2,
     )
-    box(
+    opening(
         "c_door",
         x - L / 2 - 6.4,
         y,
         0.0,
-        0.2,
+        WEST,
         1.1,
-        2.1,
-        "iron",
+        2.3,
+        False,
     )
+    for sy, a in ((-3.5, SOUTH), (3.5, NORTH)):
+        opening(
+            f"c_hw{a:.0f}",
+            hx,
+            y + sy,
+            2.0,
+            a,
+            0.3,
+            0.9,
+            False,
+        )
     return zt + 7.5
 
 
 def small_house(name, x, y, a=0.0, w=3.2, d=4.6):
     walls_gabled(name, x, y, 0.0, d, w, 2.0, 1.1, a)
+    c = rot((0, -w / 2, 0), a)
+    opening(
+        name + "d",
+        x + c[0],
+        y + c[1],
+        0.0,
+        a,
+        0.7,
+        1.5,
+        False,
+    )
 
 
 def wall_run(name, pts, h=1.3, t=0.7):
@@ -584,23 +1040,115 @@ def wall_run(name, pts, h=1.3, t=0.7):
         L = math.hypot(x1 - x0, y1 - y0)
         a = math.atan2(y1 - y0, x1 - x0)
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        z0 = ground(cx, cy) - 0.3
         box(
             f"{name}{i}",
             cx,
             cy,
-            ground(cx, cy) - 0.3,
+            z0,
             L,
             t,
             h + 0.3,
             "stone2",
             a,
         )
+        box(
+            f"{name}c{i}",
+            cx,
+            cy,
+            z0 + h + 0.3,
+            L,
+            t + 0.1,
+            0.12,
+            "stone",
+            a,
+        )
 
 
 def paving():
-    pts = [(-26, -9), (11, -9), (11, 9), (-26, 12)]
-    vs = [(x, y, 0.02) for x, y in pts]
-    from_data("paving", vs, [(0, 1, 2, 3)], "paving")
+    """Plaza round the churches and the paths."""
+
+    lift = [0.0]
+
+    def slab(n, x, y, w, d, a=0.0):
+        # each slab a little higher: no coplanar overlaps
+        lift[0] += 0.012
+        box(
+            n,
+            x,
+            y,
+            -0.02,
+            w,
+            d,
+            0.06 + lift[0],
+            "paving",
+            a,
+        )
+
+    slab("p_a", 0.0, 0.0, 15.0, 12.0)
+    slab("p_b", -17.0, 3.0, 16.0, 11.5)
+    slab("p_c", -8.5, 1.5, 6.0, 6.0)
+    slab("p_d", 6.0, -6.0, 9.0, 2.4, 0.5)
+    slab("p_e", -4.0, -8.0, 18.0, 2.0, 0.05)
+
+
+def ruins():
+    """Low wall footprints, a well and grave slabs."""
+    rooms = [
+        (-6.0, 8.0, 3.2, 2.4),
+        (-2.8, 8.4, 2.6, 3.0),
+        (-5.6, 11.0, 3.6, 2.0),
+        (-1.0, 11.6, 2.2, 2.4),
+    ]
+    for k, (x, y, w, d) in enumerate(rooms):
+        for sx in (-1, 1):
+            box(
+                f"r{k}x{sx}",
+                x + sx * w / 2,
+                y,
+                0.0,
+                0.5,
+                d,
+                0.9,
+                "stone2",
+            )
+        for sy in (-1, 1):
+            box(
+                f"r{k}y{sy}",
+                x,
+                y + sy * d / 2,
+                0.0,
+                w,
+                0.5,
+                0.7,
+                "stone2",
+            )
+    cyl("well", -3.5, 5.2, 0.0, 0.7, 0.8, "stone2", 12)
+    cyl("wellh", -3.5, 5.2, 0.79, 0.45, 0.02, "dark", 12)
+    for r in range(3):
+        for c in range(5):
+            box(
+                f"slab{r}{c}",
+                -9.2 + c * 1.0,
+                -6.6 - r * 1.1,
+                0.0,
+                0.6,
+                1.5,
+                0.1,
+                "stone2",
+                0.05,
+            )
+    for c in range(9):
+        box(
+            f"kh{c}",
+            -14.0 + c * 1.5,
+            -6.9,
+            0.0,
+            0.5,
+            0.18,
+            0.9 + 0.1 * (c % 3),
+            "stone",
+        )
 
 
 def build():
@@ -611,6 +1159,7 @@ def build():
     paving()
     two_storey(0.0, 0.0)
     cruciform(-17.0, 3.0)
+    ruins()
     small_house("h1", -9.0, 15.0, 0.1)
     small_house("h2", -17.0, 12.5, -0.2)
     wall_run("wallE", [(12, -10), (13, 4), (11, 14)], 1.4)
@@ -632,6 +1181,10 @@ VIEWS = {
     "front": ((-6, -34, 8), (-6, 2, 6), 35),
     "gorge": ((30, 26, 16), (-6, 2, 5), 30),
     "top": ((-8, 3, 70), (-8, 3, 0), 40),
+    "facade": ((-15, -5, 4), (-4.5, 0, 6.5), 30),
+    "belfry": ((-9, -9, 14), (0, 0, 13), 22),
+    "older": ((-9, -17, 7), (-17, 3, 5), 30),
+    "stair": ((8, -16, 6), (0, -3.5, 3), 28),
 }
 
 
@@ -692,6 +1245,7 @@ def main():
         bpy.ops.export_scene.gltf(
             filepath=os.path.join(OUT, "noravank.glb"),
             export_format="GLB",
+            export_apply=True,
         )
     if "--no-render" not in ARGS:
         views = arg("views", ",".join(VIEWS)).split(",")
