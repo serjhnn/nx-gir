@@ -305,19 +305,19 @@ def unroll(cams_path, img_dir, out):
 
 
 def hits_box(o, d, box, dist):
-    """True when the ray o + t d, 0 < t < dist, crosses the
-    box (c, half sizes, turned rot degrees about z)."""
+    """Which rays o + t d, 0 < t < dist, cross the box (c,
+    half sizes, turned rot degrees about z)."""
     th = np.radians(box["rot"])
     c, s_ = np.cos(th), np.sin(th)
     R = np.array([[c, s_, 0], [-s_, c, 0], [0, 0, 1.0]])
-    oc = R @ (o - np.array(box["c"]))
-    dc = R @ d
+    oc = (o - np.array(box["c"])) @ R.T
+    dc = d @ R.T
     h = np.array(box["half"])
     with np.errstate(divide="ignore", invalid="ignore"):
         t1, t2 = (-h - oc) / dc, (h - oc) / dc
-    tn = np.nanmax(np.minimum(t1, t2))
-    tf = np.nanmin(np.maximum(t1, t2))
-    return tn < tf and tf > 0 and tn < dist
+        tn = np.nanmax(np.minimum(t1, t2), axis=1)
+        tf = np.nanmin(np.maximum(t1, t2), axis=1)
+    return (tn < tf) & (tf > 0) & (tn < dist)
 
 
 def bake(
@@ -351,7 +351,6 @@ def bake(
         ).reshape(-1, 3)
         best = np.full(len(P), -1.0)
         out = np.zeros((len(P), 3), np.float32)
-        order = []
         for name, M in d["frames"].items():
             if name not in imgs:
                 continue
@@ -373,43 +372,23 @@ def bake(
                 & (vv > 3) & (vv < ih - 4)
             )  # fmt: skip
             score = np.where(ok, cosv**2 * fx / dist, -1.0)
-            # drop what the church itself hides
-            idx = np.where(score > best)[0]
+            m = score > best
+            idx = np.where(m)[0]
             if len(idx) == 0:
                 continue
-            sel = idx[:: max(1, len(idx) // 3000)]
-            dirs = V[sel] / dist[sel, None]
-            hid = np.zeros(len(sel), bool)
-            for k, q in enumerate(sel):
-                for bx in data["boxes"]:
-                    if hits_box(
-                        P[q] + n * 0.05,
-                        dirs[k],
-                        bx,
-                        dist[q],
-                    ):
-                        hid[k] = True
-                        break
-            order.append(
-                (name, score, uu, vv, idx, sel, hid)
-            )
-            hidden_frac = hid.mean() if len(hid) else 0
-            if hidden_frac > 0.9:
-                continue
-            m = score > best
+            dirs = V[idx] / dist[idx, None]
+            hid = np.zeros(len(idx), bool)
+            for bx in data["boxes"]:
+                hid |= hits_box(
+                    P[idx] + n * 0.05, dirs, bx, dist[idx]
+                )
+            m[idx[hid]] = False
             smp = cv2.remap(
                 imgs[name].astype(np.float32),
                 uu.reshape(nv, nu).astype(np.float32),
                 vv.reshape(nv, nu).astype(np.float32),
                 cv2.INTER_LINEAR,
             ).reshape(-1, 3)
-            if hidden_frac > 0.0:
-                vis = np.ones(len(P), bool)
-                full = np.arange(len(P))
-                near = np.searchsorted(sel, full)
-                near = np.clip(near, 0, len(sel) - 1)
-                vis = ~hid[near]
-                m &= vis
             out[m] = smp[m]
             best[m] = score[m]
         missing = best < 0
