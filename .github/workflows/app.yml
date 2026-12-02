@@ -1,0 +1,83 @@
+# Build the Android app (app/README.md) on GitHub.
+#   a tag app-v1.2: a signed release, version 1.2, on
+#     the Releases page
+#   the "Run workflow" button (Actions, app): a test
+#     build, its APK kept with the run (Artifacts)
+# The release key is in the repository's secrets
+# (app/README.md); without it a button build is a
+# test (debug) build and a tag build fails.
+name: app
+
+on:
+  push:
+    tags: ["app-v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: app-${{ github.ref }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+      - name: Version and key
+        env:
+          KEY: ${{ secrets.NXGIR_KEYSTORE_BASE64 }}
+        run: |
+          if [ "$GITHUB_REF_TYPE" = tag ]; then
+            v=${GITHUB_REF_NAME#app-v}
+          else
+            v=test-$GITHUB_RUN_NUMBER
+          fi
+          n=$GITHUB_RUN_NUMBER
+          echo "NXGIR_VERSION=$v" >> "$GITHUB_ENV"
+          echo "NXGIR_BUILD_NUMBER=$n" >> "$GITHUB_ENV"
+          if [ -n "$KEY" ]; then
+            ks=$RUNNER_TEMP/nxgir.jks
+            echo "$KEY" | base64 -d > "$ks"
+            echo "NXGIR_KEYSTORE=$ks" >> "$GITHUB_ENV"
+          elif [ "$GITHUB_REF_TYPE" = tag ]; then
+            echo "::error::no release key (app/README.md)"
+            exit 1
+          fi
+      - name: Build
+        env:
+          NXGIR_KEYSTORE_PASSWORD:
+            ${{ secrets.NXGIR_KEYSTORE_PASSWORD }}
+          NXGIR_KEY_ALIAS: ${{ secrets.NXGIR_KEY_ALIAS }}
+          NXGIR_KEY_PASSWORD:
+            ${{ secrets.NXGIR_KEY_PASSWORD }}
+        run: |
+          app/build.sh
+          mv app/nxgir.apk "app/nxgir-$NXGIR_VERSION.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nxgir-${{ env.NXGIR_VERSION }}
+          path: app/nxgir-*.apk
+          retention-days: 30
+      - name: Release
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" \
+            "app/nxgir-$NXGIR_VERSION.apk" \
+            --title "nxGir app $NXGIR_VERSION" \
+            --notes "The Android app of nxGir."

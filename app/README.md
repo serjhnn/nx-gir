@@ -4,8 +4,8 @@ The published site (`scripts/build-site.py`) in an
 Android app, made with [Capacitor](https://capacitorjs.com)
 7: a WebView that shows the files of `www/` as the
 site. All books come with the app, so it reads with
-no network. It is a test build for now (debug, not
-signed for the Play Store).
+no network. GitHub builds it
+(`.github/workflows/app.yml`, below).
 
 ## What is here
 
@@ -66,6 +66,66 @@ Many Requests", then run it again.
 To install it, copy the file to the phone and open
 it (allow installing apps from that source).
 
+With `NXGIR_KEYSTORE` and its passwords (see the
+head of `build.sh`) it is a release signed with that
+key; `NXGIR_VERSION` and `NXGIR_BUILD_NUMBER` give
+its version.
+
+## Built on GitHub
+
+`.github/workflows/app.yml` runs `build.sh`:
+
+- **A version**: push a tag `app-v<version>`
+
+  ```sh
+  git tag app-v1.0 && git push origin app-v1.0
+  ```
+
+  GitHub builds the app signed with the release key
+  and puts it on the Releases page as
+  `nxgir-1.0.apk`. Without the key it fails.
+- **A test build**: Actions, app, Run workflow. The
+  APK is kept with the run for 30 days (Artifacts,
+  a zip). Signed with the release key when there is
+  one, else a debug build.
+
+The build number (Android's `versionCode`) is the
+run's number, so each build is newer than the one
+before.
+
+### The release key
+
+Android installs a new version over the old one
+(keeping the notes) only when both are signed with
+the same key. So the key is made once and kept: if
+it is lost, users must remove the app, and its
+notes, to install the next one. Keep a copy out of
+GitHub too. Never put it in git.
+
+Make it once (Java's `keytool`; on Termux
+`pkg install openjdk-21`):
+
+```sh
+keytool -genkeypair -keystore nxgir.jks \
+  -alias nxgir -keyalg RSA -keysize 4096 \
+  -validity 20000 -dname "CN=nxGir"
+base64 -w0 nxgir.jks > nxgir.jks.txt
+```
+
+Then on GitHub, Settings, Secrets and variables,
+Actions, New repository secret, add four:
+
+| secret                    | value                  |
+|---------------------------|------------------------|
+| `NXGIR_KEYSTORE_BASE64`   | all of `nxgir.jks.txt` |
+| `NXGIR_KEYSTORE_PASSWORD` | the password asked     |
+| `NXGIR_KEY_ALIAS`         | `nxgir`                |
+| `NXGIR_KEY_PASSWORD`      | the same password      |
+
+An app signed with another key (a test build from
+a computer, or a debug build) does not install over
+a signed one: remove it first.
+
 ## Test the backup
 
 On a phone with the app (USB debugging on):
@@ -78,10 +138,9 @@ adb install app/nxgir.apk  # notes come back
 
 ## Not done yet
 
-- a release build for the Play Store: a signing
-  key (kept by the owner, never in git), the
-  version in `android/app/build.gradle`, the store
-  listing and a privacy page
+- the Play Store: the store listing and a privacy
+  page (an `.aab`, `bundleRelease`, in place of the
+  APK)
 - smaller: the app has every book; it could
   download them from nxgir.am instead. The plan
   and the to-do list: `notes/app.md`

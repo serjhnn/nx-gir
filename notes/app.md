@@ -59,8 +59,5 @@ shown.
 
 ## Other
 
-- Release builds on GitHub (Actions): on a tag
-  `app-v*`, a signed APK on the Releases page; a
-  button (`workflow_dispatch`) for a test build
 - Play Store: signing key (owner only, never in
   git), privacy page, store listing

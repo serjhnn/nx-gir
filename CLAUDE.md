@@ -633,7 +633,10 @@
   first): the published site in a WebView
   (Capacitor), every book inside. `app/build.sh`
   builds `app/nxgir.apk` (Android SDK needed; not
-  in git); its web folder `app/www/` is written by
+  in git), and so does GitHub
+  (`.github/workflows/app.yml`: a tag `app-v1.2`
+  puts a signed release on the Releases page, the
+  Run workflow button makes a test build); its web folder `app/www/` is written by
   `build-site.py --app` (`app_copy()`, tested in
   `tests/test_site.py`). Changed by hand in
   `app/android/`: the Back button
