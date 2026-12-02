@@ -43,9 +43,13 @@ public class MainActivity extends BridgeActivity {
 
   @Override
   public void onCreate(Bundle state) {
-    // under the bars on every Android, not only 15
-    EdgeToEdge.enable(this);
     super.onCreate(state);
+    // under the bars on every Android, not only 15;
+    // after super.onCreate(), which sets the theme
+    // without a title bar: called before, the window
+    // is made with the start screen's theme and
+    // keeps its title bar
+    EdgeToEdge.enable(this);
     WebView web = getBridge().getWebView();
     backButton(web);
     web.addJavascriptInterface(this, "nxgirApp");
