@@ -402,8 +402,9 @@ a {
   color: inherit;
 }
 
-/* the page's color behind the status bar, over the
-   text scrolled under it */
+/* behind the status bar: the page's color, a little
+   see-through and blurred, over the text scrolled
+   under it */
 body::before {
   content: "";
   position: fixed;
@@ -412,7 +413,10 @@ body::before {
   right: 0;
   z-index: 40;
   height: var(--safe-top);
-  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 70%,
+    transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
   pointer-events: none;
 }
 
