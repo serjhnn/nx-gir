@@ -640,7 +640,11 @@
   `build-site.py --app` (`app_copy()`, tested in
   `tests/test_site.py`). Changed by hand in
   `app/android/`: the Back button
-  (`MainActivity.java`) and Auto Backup of the
+  and the screen's edges under the status bar
+  (`MainActivity.java`; a new sticky or fixed bar
+  at the top takes `var(--safe-top)` in its `top`,
+  one at the bottom `var(--safe-bottom)`) and Auto
+  Backup of the
   pages' storage to the user's Google Drive
   (`res/xml/`); icons by `app/icons.py`. The plan
   for a lighter app (books downloaded as needed)

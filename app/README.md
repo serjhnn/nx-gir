@@ -30,6 +30,23 @@ no network. GitHub builds it
 
 ## Changed by hand in `android/`
 
+- `MainActivity.java`, the screen's edges: the app
+  draws under the status bar and the gesture bar
+  (edge to edge, on every Android), so the paper
+  runs to the top of the screen. It gives the page
+  their heights as `--app-top` and `--app-bottom`
+  (CSS pixels), which `style.css` takes as
+  `--safe-top` and `--safe-bottom` (on a browser,
+  `env(safe-area-inset-*)`, e.g. an iPhone's notch):
+  the page starts below the status bar, the bars
+  that stay in view stick below it, and a strip of
+  the page's color (`body::before`) covers the text
+  scrolled under it. A script it runs in the page
+  tells it the page's color when the theme or paper
+  changes (`page()`): the status bar's icons are
+  dark on a light page, light on a dark one. The
+  keyboard and a camera cutout at a side shrink the
+  page instead
 - `MainActivity.java`: the Back button goes to the
   page before, as in a browser (the pages use
   `pushState`); on the first page it leaves the
