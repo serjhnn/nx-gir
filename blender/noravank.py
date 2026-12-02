@@ -872,7 +872,7 @@ def walls_gabled(name, x, y, z, w, d, wall_h, rh, a=0.0):
 
 
 def roofed(
-    name, x, y, z, w, d, h, a=0.0, over=0.25, ol=0.0
+    name, x, y, z, w, d, h, a=0.0, over=0.05, ol=0.0
 ):
     """A gable roof with standing seams; the gable ends
     stay flush with the wall."""
@@ -1042,20 +1042,6 @@ def two_storey(x, y):
     # the cross arm: equal gables north and south
     box("t_tr", x + BX, y, zu, W2, W, UP, "stone")
     roofed("t_roof2", x + BX, y, zt, W2, W, RH)
-    # apse
-    ax = x + L / 2 - 0.2
-    cyl("t_apse", ax, y, PL, 1.9, 5.3, "stone", 16)
-    rib_cone(
-        "t_apser",
-        ax,
-        y,
-        PL + 5.3,
-        2.0,
-        0.1,
-        1.6,
-        "roof",
-        16,
-    )
     # drum and belfry (the base ring at 9.2 m)
     cyl(
         "t_drum",
@@ -1083,63 +1069,43 @@ def two_storey(x, y):
         (0.0, zt + RH), (-W2 / 2, zt),
     ]  # fmt: skip
     photo_face("t_fu", xu - 0.01, y, WEST, gab)
-    # the long walls: slit windows and a blind arcade
-    for sy, a in (
-        ()
-        if baked("lowS")
-        else ((-W / 2, SOUTH), (W / 2, NORTH))
-    ):
-        for k, ox in enumerate((-2.6, 0.0, 2.6)):
-            opening(
-                f"t_s{a:.0f}{k}",
-                x + ox,
-                y + sy,
-                1.3,
-                a,
-                0.3,
-                1.0,
-                False,
-            )
-        yu = sy * W2 / W
-        for k, ox in enumerate((-3.0, 4.3)):
-            opening(
-                f"t_u{a:.0f}{k}",
-                x + ox,
-                y + yu,
-                zu + 0.5,
-                a,
-                0.32,
-                1.3,
-                True,
-            )
+    # the long walls are plain (photos p06, p07, p17,
+    # p18): a tiny slit low down, and a narrow one in
+    # each cross-arm gable
+    for sy, a in ((-W / 2, SOUTH), (W / 2, NORTH)):
         opening(
-            f"t_g{a:.0f}",
-            x + BX,
-            y + sy,
-            zu + 0.6,
-            a,
-            0.36,
-            1.4,
-            True,
-        )
-    # the stair along the south wall to the upper door
-    n, rise, run = 10, zu / 10, 0.38
-    for i in range(n):
-        box(
-            f"t_st{i}",
-            x + 1.0 - run * i,
-            y - W / 2 - 0.6,
-            0.0,
-            run,
-            1.1,
-            rise * (i + 1),
-            "stone2",
-        )
-    box("t_para", x - 0.9, y - W / 2 - 1.2, 0.0, 3.8, 0.18,
-        1.0, "stone2")  # fmt: skip
-    opening(
-        "t_ud", x - 2.6, y - W2 / 2, zu, SOUTH, 1.0, 1.9
+            f"t_s{a:.0f}", x - 1.2, y + sy, 1.6, a,
+            0.16, 0.45, False,
+        )  # fmt: skip
+        opening(
+            f"t_g{a:.0f}", x + BX, y + sy, zu + 0.35, a,
+            0.26, 1.15, False,
+        )  # fmt: skip
+    # the east end is flat: a pointed door, and two stone
+    # flights climbing from the corners to a landing at the
+    # upper door (photos p03, p04)
+    xe = x + L / 2
+    opening("t_ed", xe, y, PL, EAST, 1.2, 2.25)
+    n, run = 12, 2.0 / 12
+    rise = (zc - PL) / 12
+    for sg in (-1, 1):
+        for i in range(n):
+            box(
+                f"t_es{sg}{i}", xe + 0.45,
+                y + sg * (2.85 - run * (i + 0.5)),
+                PL, 0.9, run, rise * (i + 1), "stone2",
+            )  # fmt: skip
+    box(
+        "t_el",
+        xe + 0.45,
+        y,
+        zc - 0.25,
+        0.9,
+        1.9,
+        0.25,
+        "stone2",
     )
+    opening("t_eu", x + L2 / 2, y, zu, EAST, 0.9, 1.7, True)
     for f in MAIN_FACES:  # (only those made and checked)
         if baked(f[0]):
             baked_face(f)
@@ -1432,6 +1398,7 @@ VIEWS = {
     "top": ((0, -10, 90), (0, -10, 0), 36),
     "facade": ((-8.8, 21.5, 7.0), (0.5, 6.1, 5.0), 24),
     "south": ((-12, -16, 6.0), (-0.1, 0.3, 4.0), 26),
+    "east": ((9.5, -18.0, 6.5), (3.5, -5.0, 3.0), 28),
     "north": ((9, 16, 7.0), (-0.1, 0.3, 4.0), 26),
     "belfry": ((-4.5, 5.5, 13.5), (0.2, -0.1, 11.5), 22),
     "older": ((-22, -40, 9), (-7.4, -26.1, 5), 28),
