@@ -115,6 +115,12 @@ more), 52.2 MB of text; the site 310.3 MB (30%); git
 94.9 MB (9%); the build 73 s (12%). 69 of the 235
 Grabar parts (the Bible left out) are translated, 23%
 of the words. The largest part is unchanged (35%).
+Later that day (commit db1a087, after Matthew of
+Edessa's Patmutiun: its Grabar cut into sentence lines
+and its four parts translated): 314 book files, 53.1 MB
+of text; the site 313.9 MB (31%); git 95.9 MB (9%); the
+build 67 s (11%). 73 of 235 parts translated, 25% of the
+words.
 
 Since 2026-12-02 `limits.tsv` also records the
 translation: `tr_parts` and `tr_words`, the parts and
