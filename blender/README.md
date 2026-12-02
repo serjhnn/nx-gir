@@ -27,6 +27,10 @@ model of `web/models/glakavank.js`.
   not measured: about 7.5 m per model unit, good to 15%
   (parked cars, the footprint and the roof heights agree).
   Views: `west aerial gorge top facade belfry older stair`.
+  `--score=pts.npy [--what=older] [--rot=D]` fits a church
+  to cloud points (turn, shift, scale; median distance);
+  the belfry church fits at 0.25-0.27 m, turned about
+  45 degrees from the older one.
   `--cams=cams.json [--full]` renders from the video's own
   camera poses, to lay the model over the frames and
   correct it part by part; `--krot`, `--kx`, `--ky` turn

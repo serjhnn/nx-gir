@@ -751,8 +751,8 @@ def two_storey(x, y):
     arcade to 12.7, cone tip 16.0. Proportions from the
     video reconstruction (walls about half the height, a
     tall drum and arcade)."""
-    L, W = 9.0, 7.0
-    PL, LOW, UP, RH = 0.5, 3.4, 2.4, 2.0
+    L, W = 9.45, 7.35
+    PL, LOW, UP, RH = 0.5, 3.5, 2.6, 2.4
     zc = PL + LOW  # cornice
     zu = zc + 0.2  # upper wall starts
     zt = zu + UP  # wall top, roof starts
@@ -782,7 +782,7 @@ def two_storey(x, y):
     roofed("t_roof2", x, y, zt, L - 3.2, W - 0.8, RH)
     # apse
     ax = x + L / 2 - 0.2
-    cyl("t_apse", ax, y, PL, 1.9, 5.5, "stone", 16)
+    cyl("t_apse", ax, y, PL, 1.9, 5.9, "stone", 16)
     rib_cone(
         "t_apser",
         ax,
@@ -795,9 +795,9 @@ def two_storey(x, y):
         16,
     )
     # drum and belfry
-    cyl("t_drum", x, y, zt + 0.5, 2.0, 3.0, "stone", 32)
+    cyl("t_drum", x, y, zt + 0.5, 2.3, 3.6, "stone", 32)
     top = rotunda(
-        "t_bell", x, y, zt + 3.5, 2.0, 1.7, 12, 3.3
+        "t_bell", x, y, zt + 4.1, 2.3, 2.2, 12, 3.3
     )
     # west facade (lower wall plane x - 4.5, upper x - 4.1)
     xl, xu = x - L / 2, x - L / 2 + 0.4
@@ -1188,7 +1188,14 @@ def build():
     terrain()
     box("deep", -8, 4, -80, 1500, 1500, 20, "earth")
     paving()
-    two_storey(0.0, 0.0)
+    # the belfry church is turned 45 degrees against the
+    # frame of the older church (walls fitted to the cloud)
+    group(
+        lambda: two_storey(0.0, 0.0),
+        float(arg("bx", 2.5)),
+        float(arg("by", 1.0)),
+        float(arg("brot", -45.0)),
+    )
     group(
         older_church,
         float(arg("kx", 2.0)),
@@ -1300,9 +1307,106 @@ def render_cams(path, size):
         bpy.ops.render.render(write_still=True)
 
 
+def score_church(path):
+    """Fit the belfry church to cloud points (an .npy of x,
+    y, z in model metres): the median distance from the
+    points to the model's surface, over turn, shift and
+    scale. Prints the best few."""
+    import numpy as np
+    from mathutils import Vector
+    from mathutils.bvhtree import BVHTree
+
+    make_mats()
+    before = set(bpy.data.objects.keys())
+    (cruciform if arg("what") == "older" else two_storey)(
+        0.0, 0.0
+    )
+    verts, tris = [], []
+    for ob in bpy.data.objects:
+        if ob.name in before:
+            continue
+        me = ob.data
+        base = len(verts)
+        verts += [tuple(v.co) for v in me.vertices]
+        for poly in me.polygons:
+            vi = [base + i for i in poly.vertices]
+            for k in range(1, len(vi) - 1):
+                tris.append((vi[0], vi[k], vi[k + 1]))
+    bvh = BVHTree.FromPolygons(verts, tris)
+    P = np.load(path)
+    res = []
+
+    def cost(rot, tx, ty, f, fz):
+        a = math.radians(rot)
+        c, s_ = math.cos(a), math.sin(a)
+        d = []
+        for x, y, z in P:
+            x, y = x - tx, y - ty
+            q = Vector(
+                (
+                    (c * x + s_ * y) / f,
+                    (-s_ * x + c * y) / f,
+                    z / fz,
+                )
+            )
+            loc = bvh.find_nearest(q)[0]
+            d.append(
+                min((q - loc).length * f, 1.5)
+                if loc
+                else 1.5
+            )
+        return float(np.median(d)), float(np.mean(d))
+
+    if arg("profile"):
+        out = []
+        for rot in range(-180, 180, 6):
+            c = cost(rot, 2.5, 1.0, 1.05, 1.12)
+            out.append(
+                (rot, round(c[0], 3), round(c[1], 3))
+            )
+        print("profile", out)
+        return
+    res = []
+    fixed = [float(arg("rot"))] if arg("rot") else None
+    for rot in fixed or range(-65, -25, 4):
+        for f in (1.0, 1.1, 1.2):
+            for fz in (0.9, 1.0, 1.1):
+                for tx in (0, 2, 4):
+                    for ty in (-1, 1, 3):
+                        c = cost(rot, tx, ty, f, fz)
+                        res.append((*c, rot, tx, ty, f, fz))
+    res.sort()
+    print(
+        "coarse",
+        [[round(v, 2) for v in r] for r in res[:3]],
+    )
+    r0 = res[0]
+    res = []
+    for rot in fixed or np.arange(
+        r0[2] - 4, r0[2] + 4.1, 2.0
+    ):
+        for f in np.arange(r0[5] - 0.1, r0[5] + 0.11, 0.05):
+            for fz in np.arange(
+                r0[6] - 0.1, r0[6] + 0.11, 0.05
+            ):
+                for tx in np.arange(
+                    r0[3] - 1, r0[3] + 1.1, 0.5
+                ):
+                    for ty in np.arange(
+                        r0[4] - 1, r0[4] + 1.1, 0.5
+                    ):
+                        c = cost(rot, tx, ty, f, fz)
+                        res.append((*c, rot, tx, ty, f, fz))
+    res.sort()
+    for r in res[:5]:
+        print("fine", [round(v, 3) for v in r])
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    if arg("score"):
+        return score_church(arg("score"))
     build()
     setup_world()
     bpy.ops.wm.save_as_mainfile(
