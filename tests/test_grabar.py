@@ -240,10 +240,15 @@ def test_vocabulary_ai_is_well_formed():
 
 
 def test_vocabulary_ai_only_fills_gaps():
-    # a form Wiktionary has is never glossed again
-    wikt = grabar.vocabulary()
+    # a form both Wiktionaries have is never glossed
+    # again (one may lack it: երկոտասան, no hy)
+    en = grabar.vocabulary()
+    hy = grabar.vocabulary_hy()
     for row in grabar.tsv(grabar.VOCABULARY_AI):
-        assert not grabar.lookup(row[0], wikt), row[0]
+        has = [
+            bool(grabar.lookup(row[0], v)) for v in (en, hy)
+        ]
+        assert not all(has), row[0]
 
 
 def test_define_ai(tmp_path):

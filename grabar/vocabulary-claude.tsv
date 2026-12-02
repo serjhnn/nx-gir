@@ -1,7 +1,8 @@
 # Meanings of Grabar words written by Claude
 # (Anthropic's AI model) at the user's request, for
 # the words of books/grabar/ that the Wiktionary lists
-# (vocabulary.tsv, vocabulary-hy.tsv) do not have; the
+# (vocabulary.tsv, vocabulary-hy.tsv, or one of them)
+# do not have; the
 # most frequent first. NOT from a published dictionary
 # and not checked by a scholar: the readers show them
 # with "Source: Claude (AI), not a dictionary; may be
@@ -904,3 +905,4 @@
 առաքինութիւնքն	առաքինութիւն	noun	the virtues	առաքինությունները
 ապականեցաւ	ապականիմ	verb	was corrupted	ապականվեց
 յէութենէ	էութիւն	noun	from the essence, from being	էությունից
+երկոտասան	երկոտասան	num	twelve	տասներկու
