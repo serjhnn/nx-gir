@@ -1261,15 +1261,17 @@ def ruins():
         )
 
 
-def group(fn, tx, ty, deg):
+def group(fn, tx, ty, deg, sxy=1.0, sz=1.0):
     """Build with fn() at the origin, then turn the new
     objects by deg about z and move them to tx, ty."""
     from mathutils import Matrix
 
     before = set(bpy.data.objects.keys())
     fn()
-    m = Matrix.Translation((tx, ty, 0)) @ Matrix.Rotation(
-        math.radians(deg), 4, "Z"
+    m = (
+        Matrix.Translation((tx, ty, 0))
+        @ Matrix.Rotation(math.radians(deg), 4, "Z")
+        @ Matrix.Diagonal((sxy, sxy, sz, 1.0))
     )
     for ob in bpy.data.objects:
         if ob.name not in before:
@@ -1296,9 +1298,11 @@ def build():
     )
     group(
         older_church,
-        float(arg("kx", 2.0)),
-        float(arg("ky", -21.0)),
-        float(arg("krot", 0.0)),
+        float(arg("kx", -7.4)),
+        float(arg("ky", -26.1)),
+        float(arg("krot", -65.0)),
+        float(arg("ksxy", 1.2)),
+        float(arg("ksz", 0.64)),
     )
     ruins()
     small_house("h1", -9.0, 15.0, 0.1)
@@ -1311,13 +1315,13 @@ def build():
 # --- render
 
 VIEWS = {
-    "aerial": ((28, -34, 20), (0, -10, 5), 30),
+    "aerial": ((22, -36, 22), (-4, -12, 5), 30),
     "west": ((-30, 3, 8), (0, 0, 7), 28),
     "gorge": ((36, 24, 15), (0, -8, 5), 30),
     "top": ((0, -10, 90), (0, -10, 0), 36),
     "facade": ((-8.8, 21.5, 7.0), (0.5, 6.1, 5.0), 24),
     "belfry": ((-4.5, 5.5, 13.5), (0.2, -0.1, 11.5), 22),
-    "older": ((-14, -34, 8), (2, -21, 5), 30),
+    "older": ((-22, -40, 9), (-7.4, -26.1, 5), 28),
     "stair": ((8, -16, 6), (0, -3.5, 3), 28),
 }
 
@@ -1463,6 +1467,24 @@ def score_church(path):
             )
         return float(np.median(d)), float(np.mean(d))
 
+    if arg("wide"):
+        out = []
+        for rot in range(-180, 180, 8):
+            for f in (1.0, 1.2):
+                for tx, ty in (
+                    (0, 0),
+                    (-2, 0),
+                    (2, 0),
+                    (0, -2),
+                    (0, 2),
+                ):
+                    c = cost(rot, tx, ty, f, 1.0)
+                    out.append(
+                        (round(c[0], 3), rot, tx, ty, f)
+                    )
+        out.sort()
+        print("wide", out[:6])
+        return
     if arg("profile"):
         out = []
         for rot in range(-180, 180, 6):

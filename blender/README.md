@@ -33,8 +33,10 @@ model of `web/models/glakavank.js`.
   45 degrees from the older one.
   `--cams=cams.json [--full]` renders from the video's own
   camera poses, to lay the model over the frames and
-  correct it part by part; `--krot`, `--kx`, `--ky` turn
-  and move the older church.
+  correct it part by part; `--krot`, `--kx`, `--ky`,
+  `--ksxy`, `--ksz` turn, move and scale the older church
+  (fitted from triangulated points in the video: drum
+  axis (-7.4, -26.1), eave 5.8 m, 1.2 x longer, lower).
 - Photos: the 20 photographs register into the video model
   with it (all 144 images, 82k points, 0.73 px; the lens
   is the same, about 0.34 x the image width in focal
