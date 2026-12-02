@@ -329,12 +329,16 @@ POS_HY = {
 
 
 @functools.cache
-def vocabulary_ai(lang="en", words=VOCABULARY_AI):
+def vocabulary_ai(
+    lang="en", words=VOCABULARY_AI, forms=FORMS
+):
     """Like vocabulary(), from the meanings Claude
     wrote (in English, or with lang "hy" in
     Armenian). Each line gives the meaning of one
     form (յարութեան: of the resurrection), so it is
-    found by the form, shown under its headword."""
+    found by the form, shown under its headword. A
+    headword's own line (form = headword) also
+    serves its forms in forms.tsv (հազարաց: հազար)."""
     heads = {}
     if not Path(words).exists():
         return heads, {}
@@ -345,7 +349,7 @@ def vocabulary_ai(lang="en", words=VOCABULARY_AI):
             pos = POS_HY.get(pos, pos)
         w = Word(head, pos, ms)
         heads.setdefault(key(form), []).append(w)
-    return heads, {}
+    return heads, vocabulary(VOCABULARY, forms)[1]
 
 
 def head_line(w):
@@ -384,9 +388,12 @@ def lookup(word, vocab=None):
     heads, inflected = vocab or vocabulary()
     for k, notes in readings(key(word)):
         found = list(heads.get(k, []))
+        # a form glossed on its own line is not
+        # glossed again by its headword's line
+        seen = {w.word for w in found}
         for head in inflected.get(k, []):
             for w in heads.get(key(head), []):
-                if w not in found:
+                if w not in found and w.word not in seen:
                     found.append(w)
         if found:
             return [(w, notes) for w in found]

@@ -270,6 +270,18 @@ def test_define_ai(tmp_path):
     assert out[:2] == ["յարութիւն · գոյական", "  հարության"]
 
 
+def test_ai_headword_serves_its_forms():
+    # հազարաց is a form of հազար in forms.tsv; the
+    # Armenian Wiktionary has neither
+    out = grabar.define("հազարաց", lang="hy")
+    assert out[:2] == ["հազար · թվական", "  հազար"]
+    assert out[-1] == grabar.SOURCE_AI
+    # a form with a line of its own shows only that
+    out = grabar.define("երկոտասանից", lang="hy")
+    assert out.count("երկոտասան · թվական") == 1
+    assert "  տասներկուսից" in out
+
+
 def test_define_falls_back_to_ai():
     # not in Wiktionary: Claude's meaning, marked
     out = grabar.define("սակայն")

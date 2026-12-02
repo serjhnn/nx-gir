@@ -12,6 +12,9 @@
 # sentence, so a form with more than one reading gets
 # the likeliest ones. Letter numbers (ա = 1, ժ = 10,
 # …) are glossed as numbers.
+# A headword's own line (form = headword) also
+# serves the forms forms.tsv gives for it (հազարաց:
+# հազար); a form glossed on its line is shown alone.
 #
 # Columns: form, headword, pos (noun, verb, adj, adv,
 # pron, num, conj, prep, part, intj, name), English
@@ -913,3 +916,222 @@
 երկոտասանիւ	երկոտասան	num	with twelve, by twelve	տասներկուսով
 երկոտասանիւք	երկոտասան	num	with the twelve, by the twelve	տասներկուսով
 երկոտասանէ	երկոտասան	num	from twelve	տասներկուսից
+մի	մի	num	one; a, an; (before a verb) do not	մեկ, մի | մի՛ (արգելք, բայից առաջ)
+հազար	հազար	num	thousand	հազար
+քսան	քսան	num	twenty	քսան
+եւթն	եւթն	num	seven	յոթ
+եաւթն	եաւթն	num	seven	յոթ
+վաթսուն	վաթսուն	num	sixty	վաթսուն
+հնգետասան	հնգետասան	num	fifteen; fifteenth	տասնհինգ | տասնհինգերորդ
+մետասաներորդ	մետասաներորդ	num	eleventh	տասնմեկերորդ
+երեքին	երեքին	num	all three	երեքը, երեքն էլ
+երեքեան	երեքեան	num	all three	երեքը, երեքն էլ
+երկոտասաներորդ	երկոտասաներորդ	num	twelfth	տասներկուերորդ
+երկերիւր	երկերիւր	num	two hundred	երկու հարյուր
+չորեքին	չորեքին	num	all four	չորսը, չորսն էլ
+չորեքեան	չորեքեան	num	all four	չորսը, չորսն էլ
+եւթներորդ	եւթներորդ	num	seventh	յոթերորդ
+եաւթներորդ	եաւթներորդ	num	seventh	յոթերորդ
+եւթանասուն	եւթանասուն	num	seventy	յոթանասուն
+եաւթանասուն	եաւթանասուն	num	seventy	յոթանասուն
+քսաներորդ	քսաներորդ	num	twentieth	քսաներորդ
+երեքտասաներորդ	երեքտասաներորդ	num	thirteenth	տասներեքերորդ
+չորեքտասաներորդ	չորեքտասաներորդ	num	fourteenth	տասնչորսերորդ
+քառասներորդ	քառասներորդ	num	fortieth	քառասուներորդ
+քառ	քառ	num	four	չորս
+վեցհարիւր	վեցհարիւր	num	six hundred	վեց հարյուր
+հարեւր	հարեւր	num	hundred	հարյուր
+չորեքհարիւր	չորեքհարիւր	num	four hundred	չորս հարյուր
+երիր	երիր	num	third	երրորդ
+վեշտասաներորդ	վեշտասաներորդ	num	sixteenth	տասնվեցերորդ
+հնգետասաներորդ	հնգետասաներորդ	num	fifteenth	տասնհինգերորդ
+հինգհարիւր	հինգհարիւր	num	five hundred	հինգ հարյուր
+երեքհարիւր	երեքհարիւր	num	three hundred	երեք հարյուր
+իննեւտասներորդ	իննեւտասներորդ	num	nineteenth	տասնիններորդ
+իննեւտասն	իննեւտասն	num	nineteen	տասնինը
+ութուտասն	ութուտասն	num	eighteen	տասնութ
+ութեւտասն	ութեւտասն	num	eighteen	տասնութ
+եօթնեւտասն	եօթնեւտասն	num	seventeen	տասնյոթ
+եւթնեւտասն	եւթնեւտասն	num	seventeen	տասնյոթ
+վեցեքին	վեցեքին	num	all six	վեցը, վեցն էլ
+վեցեքեան	վեցեքեան	num	all six	վեցը, վեցն էլ
+եօթանեքին	եօթանեքին	num	all seven	յոթը, յոթն էլ
+եօթանեքեան	եօթանեքեան	num	all seven	յոթը, յոթն էլ
+եւթանեքին	եւթանեքին	num	all seven	յոթը, յոթն էլ
+եւթանեքեան	եւթանեքեան	num	all seven	յոթը, յոթն էլ
+եաւթանեքին	եաւթանեքին	num	all seven	յոթը, յոթն էլ
+ութսներորդ	ութսներորդ	num	eightieth	ութսուներորդ
+վաթսներորդ	վաթսներորդ	num	sixtieth	վաթսուներորդ
+իննհարիւր	իննհարիւր	num	nine hundred	ինը հարյուր
+ութհարիւր	ութհարիւր	num	eight hundred	ութ հարյուր
+եօթնհարիւր	եօթնհարիւր	num	seven hundred	յոթ հարյուր
+ութուտասներորդ	ութուտասներորդ	num	eighteenth	տասնութերորդ
+չորիր	չորիր	num	fourth	չորրորդ
+հնգեքին	հնգեքին	num	all five	հինգը, հինգն էլ
+հնգեքեան	հնգեքեան	num	all five	հինգը, հինգն էլ
+չորեքտասանեքին	չորեքտասանեքին	num	all fourteen	տասնչորսը, տասնչորսն էլ
+չորեքտասանեքեան	չորեքտասանեքեան	num	all fourteen	տասնչորսը, տասնչորսն էլ
+երկոտասանեքին	երկոտասանեքին	num	all twelve	տասներկուսը, տասներկուսն էլ
+երկոտասանեքեան	երկոտասանեքեան	num	all twelve	տասներկուսը, տասներկուսն էլ
+տասնեքին	տասնեքին	num	all ten	տասը, տասն էլ
+ութեքին	ութեքին	num	all eight	ութը, ութն էլ
+ութեքեան	ութեքեան	num	all eight	ութը, ութն էլ
+եւթանասներորդ	եւթանասներորդ	num	seventieth	յոթանասուներորդ
+վեցերիր	վեցերիր	num	sixth	վեցերորդ
+եօթանց	եօթն	num	of the seven, to the seven	յոթի, յոթին
+եօթամբ	եօթն	num	with seven, by seven	յոթով
+եօթան	եօթն	num	the seven	յոթը
+եօթնս	եօթն	num	the seven (object)	յոթին
+քառասնորդաց	քառասնորդք	noun	of Lent, of the forty days' fast	Մեծ պահքի, քառասնօրյա պահքի
+քսանեւ	քսան	num	twenty and (twenty-…)	քսան և (քսան…)
+երեսնաւոր	երեսնաւոր	adj	thirtyfold	երեսնապատիկ
+եռամասնեայ	եռամասնեայ	adj	of three parts, threefold	եռամաս, երեք մասից բաղկացած
+քառաթեւ	քառաթեւ	adj	four-winged	քառաթև, չորս թև ունեցող
+հազարաւուխտ	հազարաւուխտ	noun	hazarawukht, the Persian king's chiliarch (chief minister)	հազարավուխտ, պարսից արքունիքի հազարապետ
+երեսունեւ	երեսուն	num	thirty and (thirty-…)	երեսուն և (երեսուն…)
+ութեւտասներորդ	ութեւտասներորդ	num	eighteenth	տասնութերորդ
+եօթնեւտասներորդ	եօթնեւտասներորդ	num	seventeenth	տասնյոթերորդ
+բիւրոց	բիւր	num	of myriads, of tens of thousands	բյուրավորների, տասնյակ հազարների
+քառանկիւնի	քառանկիւնի	adj	four-cornered, square	քառանկյունի, քառակուսի
+տասանորդս	տասանորդ	noun	tithes (object)	տասանորդները
+վաթսնաւոր	վաթսնաւոր	adj	sixtyfold	վաթսնապատիկ
+երեսուներորդ	երեսուներորդ	num	thirtieth	երեսուներորդ
+մետասանօրեայ	մետասանօրեայ	adj	of eleven days	տասնմեկօրյա
+քառակի	քառակի	adv	fourfold	քառակի, չորս անգամ
+եռայարկեան	եռայարկ	adj	three-storied	եռահարկ
+քսանեւհինգ	քսանեւհինգ	num	twenty-five	քսանհինգ
+քսանեւինն	քսանեւինն	num	twenty-nine	քսանինը
+քառասունեւ	քառասուն	num	forty and (forty-…)	քառասուն և (քառասուն…)
+հազարապատիկ	հազարապատիկ	adj	thousandfold	հազարապատիկ
+երկոտասանամեայ	երկոտասանամեայ	adj	twelve years old; of twelve years	տասներկուամյա, տասներկու տարեկան
+եռանգիւնի	եռանկիւնի	adj	three-cornered, triangular	եռանկյունի
+վաթսունաւոր	վաթսնաւոր	adj	sixtyfold	վաթսնապատիկ
+քսանեւվեց	քսանեւվեց	num	twenty-six	քսանվեց
+քսանեւչորս	քսանեւչորս	num	twenty-four	քսանչորս
+քսանեւութ	քսանեւութ	num	twenty-eight	քսանութ
+քառակերպեան	քառակերպ	adj	four-formed, of four forms	քառաձև, չորս կերպարանք ունեցող
+տասանորդ	տասանորդ	noun	tithe, a tenth	տասանորդ
+հազարօք	հազար	num	with thousands, by thousands	հազարներով
+եօթնարփեան	եօթնարփեան	adj	sevenfold (bright)	յոթնապատիկ (պայծառ)
+բիւրապատիկք	բիւրապատիկ	adj	ten-thousandfold	բյուրապատիկ, անթիվ անգամ
+քսանեւերկու	քսանեւերկու	num	twenty-two	քսաներկու
+քառասնօրեա	քառասնօրեայ	adj	of forty days	քառասնօրյա
+քառասնաւրեայ	քառասնօրեայ	adj	of forty days	քառասնօրյա
+չորեքաւրեայ	չորեքօրեայ	adj	of four days, four days dead	չորսօրյա
+հազարաւք	հազար	num	with thousands, by thousands	հազարներով
+հազարաւուխտոյ	հազարաւուխտ	noun	of the hazarawukht (the Persian chiliarch)	հազարավուխտի, պարսից հազարապետի
+իննամսեայ	իննամսեայ	adj	of nine months	ինամսյա
+երկոտասն	երկոտասան	num	twelve	տասներկու
+բիւրօք	բիւր	num	with myriads, by tens of thousands	բյուրավորներով
+բիւրովք	բիւր	num	with myriads, by tens of thousands	բյուրավորներով
+քսանեւմէկ	քսանեւմէկ	num	twenty-one	քսանմեկ
+քսանեւերեք	քսանեւերեք	num	twenty-three	քսաներեք
+քառասուներորդ	քառասուներորդ	num	fortieth	քառասուներորդ
+տասնիններեկի	տասնիններեակ	noun	of the nineteen-year cycle (of the moon)	տասնինամյա (լուսնային) շրջանի
+տասանորդել	տասանորդել	verb	to tithe, to take or give a tenth	տասանորդ տալ կամ վերցնել
+ութաւրեայ	ութօրեայ	adj	of eight days, eight days old	ութօրյա
+եռամեծ	եռամեծ	adj	thrice great	եռամեծ
+տասնիններեակ	տասնիններեակ	noun	the nineteen-year cycle (of the moon)	տասնինամյա (լուսնային) շրջան
+տասնաղի	տասնաղի	adj	ten-stringed	տասնալար
+տասանորդաց	տասանորդ	noun	of the tithes	տասանորդների
+տասաներորդ	տասաներորդ	num	tenth	տասներորդ
+հարիւրից	հարիւր	num	of hundreds, from a hundred	հարյուրների, հարյուրից
+եօթնագլխի	եօթնագլուխ	adj	seven-headed	յոթգլխանի
+եւթնապատիկ	եւթնապատիկ	adj	sevenfold	յոթնապատիկ
+երեսունեւչորս	երեսունեւչորս	num	thirty-four	երեսունչորս
+եռանձնեայ	եռանձնեայ	adj	of three persons	եռանձնյա
+եռամեծի	եռամեծ	adj	of the thrice great	եռամեծի
+քսանեօթ	քսանեօթ	num	twenty-seven	քսանյոթ
+քսաներկու	քսաներկու	num	twenty-two	քսաներկու
+քառանկիւն	քառանկիւն	adj	four-cornered, square	քառանկյուն, քառակուսի
+տասնեւչորս	տասնեւչորս	num	fourteen	տասնչորս
+տասնեւհինգ	տասնեւհինգ	num	fifteen	տասնհինգ
+տասներրորդ	տասներորդ	num	tenth	տասներորդ
+տասնապատիկ	տասնապատիկ	adj	tenfold	տասնապատիկ
+տասան	տասն	num	ten	տաս
+վեցաւրեայ	վեցօրեայ	adj	of six days	վեցօրյա
+հարիւրաւորաց	հարիւրաւոր	noun	of the centurions	հարյուրապետների
+երկոտանի	երկոտանի	adj	two-footed	երկոտանի
+երեսունեւհինգ	երեսունեւհինգ	num	thirty-five	երեսունհինգ
+եռանձնեան	եռանձնեայ	adj	of three persons	եռանձնյա
+եռայարկ	եռայարկ	adj	three-storied	եռահարկ
+բիւրաւորք	բիւրաւոր	num	myriads, tens of thousands	բյուրավորներ, տասնյակ հազարներ
+բիւրաւորացն	բիւրաւոր	num	of the myriads	բյուրավորների
+բիւրական	բիւրական	adj	of a myriad, countless	բյուրավոր, անթիվ
+քսանեւհնգին	քսանեւհինգ	num	the twenty-five	քսանհինգը
+քսաներեք	քսաներեք	num	twenty-three	քսաներեք
+քսանամենից	քսանամեայ	adj	from twenty years old	քսան տարեկանից
+քառավտակ	քառավտակ	adj	four-streamed	չորս վտակ ունեցող
+քառասունեւհինգ	քառասունեւհինգ	num	forty-five	քառասունհինգ
+քառակերպ	քառակերպ	adj	four-formed, of four forms	քառաձև, չորս կերպարանք ունեցող
+քառադէմ	քառադէմ	adj	four-faced	քառադեմ, չորս դեմք ունեցող
+տասնից	տասն	num	of ten, from ten	տասի, տասից
+տասնեւութերորդ	տասնեւութերորդ	num	eighteenth	տասնութերորդ
+տասնեւութ	տասնեւութ	num	eighteen	տասնութ
+տասնամսեայ	տասնամսեայ	adj	of ten months	տասնամսյա
+տասնամենից	տասնամեայ	adj	from ten years old	տասը տարեկանից
+տասնական	տասնական	num	ten each, by tens	տասական
+վեցանկիւնի	վեցանկիւնի	adj	six-cornered, hexagonal	վեցանկյունի
+վեցակողմն	վեցակողմն	adj	six-sided	վեցակողմ
+վաթսունեւ	վաթսուն	num	sixty and (sixty-…)	վաթսուն և (վաթսուն…)
+վաթսուներորդ	վաթսուներորդ	num	sixtieth	վաթսուներորդ
+հնգապատիկ	հնգապատիկ	adj	fivefold	հնգապատիկ
+հազարապետութեան	հազարապետութիւն	noun	of the office of hazarapet (chiliarch)	հազարապետության
+հազարապետութեամբն	հազարապետութիւն	noun	with the office of hazarapet (chiliarch)	հազարապետությամբ
+իննեւտասներրեկին	իննեւտասներեակ	noun	of the nineteen-year cycle (of the moon)	տասնինամյա (լուսնային) շրջանի
+իննեւտասներրեակ	իննեւտասներեակ	noun	the nineteen-year cycle (of the moon)	տասնինամյա (լուսնային) շրջան
+հարիւրորդ	հարիւրորդ	num	hundredth	հարյուրերորդ
+եօթանասուներորդ	եօթանասուներորդ	num	seventieth	յոթանասուներորդ
+երեքտասանաւրեայ	երեքտասանօրեայ	adj	of thirteen days	տասներեքօրյա
+երեսնեակ	երեսնեակ	noun	a group of thirty	երեսնյակ, երեսունի խումբ
+երեսունեւվեց	երեսունեւվեց	num	thirty-six	երեսունվեց
+երեսունեւմէկ	երեսունեւմէկ	num	thirty-one	երեսունմեկ
+երեսունեւինն	երեսունեւինն	num	thirty-nine	երեսունինը
+երեսունեւերկու	երեսունեւերկու	num	thirty-two	երեսուներկու
+երեսունեւերեք	երեսունեւերեք	num	thirty-three	երեսուներեք
+եռաւրեա	եռօրեայ	adj	of three days	եռօրյա
+եռաւրեայ	եռօրեայ	adj	of three days	եռօրյա
+եռապատիկ	եռապատիկ	adj	threefold	եռապատիկ
+եռանկիւնոյ	եռանկիւնի	adj	of a triangle, triangular	եռանկյան, եռանկյունի
+եռահիւսակ	եռահիւսակ	adj	three-braided, threefold (cord)	եռահյուս, երեք թելից հյուսված
+բիւրին	բիւր	num	the myriad, ten thousand	բյուրը, տասը հազարը
+բիւրով	բիւր	num	with a myriad, by ten thousand	բյուրով, տասը հազարով
+քսանհինգ	քսանհինգ	num	twenty-five	քսանհինգ
+քսանեւմի	քսանեւմի	num	twenty-one	քսանմեկ
+քսանեւիններորդ	քսանեւիններորդ	num	twenty-ninth	քսանիններորդ
+քսանեւեօթ	քսանեւեօթ	num	twenty-seven	քսանյոթ
+քառասունեւվեց	քառասունեւվեց	num	forty-six	քառասունվեց
+քառասունեւչորս	քառասունեւչորս	num	forty-four	քառասունչորս
+քառասունեւութ	քառասունեւութ	num	forty-eight	քառասունութ
+քառասունեւինն	քառասունեւինն	num	forty-nine	քառասունինը
+քառասունեւերեք	քառասունեւերեք	num	forty-three	քառասուներեք
+քառասնորդ	քառասնորդք	noun	Lent, the forty days' fast	Մեծ պահք, քառասնօրյա պահք
+քառասնաթիւ	քառասնաթիւ	adj	forty in number	քառասուն թվով
+քառակողմանի	քառակողմն	adj	four-sided	քառակողմ
+քառակողմ	քառակողմն	adj	four-sided	քառակողմ
+տասնհազար	տասնհազար	num	ten thousand	տասը հազար
+տասնինն	տասնինն	num	nineteen	տասնինը
+տասնեւեօթներորդ	տասնեւեօթներորդ	num	seventeenth	տասնյոթերորդ
+տասնեւեօթն	տասնեւեօթն	num	seventeen	տասնյոթ
+տասնեւերկու	տասնեւերկու	num	twelve	տասներկու
+տասնամսեան	տասնամսեայ	adj	of ten months	տասնամսյա
+չորեքտասանաւրեայ	չորեքտասանօրեայ	adj	of fourteen days	տասնչորսօրյա
+չորեքտասանամեայ	չորեքտասանամեայ	adj	fourteen years old	տասնչորսամյա, տասնչորս տարեկան
+չորեքանկիւնի	չորեքանկիւնի	adj	four-cornered, square	քառանկյունի, քառակուսի
+ութաւրեա	ութօրեայ	adj	of eight days, eight days old	ութօրյա
+մետասաներրորդ	մետասաներորդ	num	eleventh	տասնմեկերորդ
+հնգետասանամենից	հնգետասանամեայ	adj	from fifteen years old	տասնհինգ տարեկանից
+հնգետասանամեայ	հնգետասանամեայ	adj	fifteen years old	տասնհինգամյա, տասնհինգ տարեկան
+հնգամենից	հնգամեայ	adj	from five years old	հինգ տարեկանից
+հարիւրի	հարիւր	num	of a hundred, to a hundred	հարյուրի
+հարիւրամենի	հարիւրամեայ	adj	of a hundred years old	հարյուրամյա, հարյուր տարեկան
+հազարաւորաց	հազարաւոր	noun	of the chiliarchs, of the commanders of thousands	հազարապետների
+իննամսեա	իննամսեայ	adj	of nine months	ինամսյա
+քառասնամեայ	քառասնամեայ	adj	forty years old; of forty years	քառասնամյա, քառասուն տարեկան
+երեքտասանամեայ	երեքտասանամեայ	adj	thirteen years old	տասներեքամյա, տասներեք տարեկան
+եօթնասուն	եօթանասուն	num	seventy	յոթանասուն
+երեսունեւութ	երեսունեւութ	num	thirty-eight	երեսունութ
+երեսունեւեօթ	երեսունեւեօթ	num	thirty-seven	երեսունյոթ
+երեսուներկու	երեսուներկու	num	thirty-two	երեսուներկու
+բիւրից	բիւր	num	of myriads, from ten thousand	բյուրավորների, տասը հազարից
+բիւրաւորաց	բիւրաւոր	num	of the myriads	բյուրավորների
