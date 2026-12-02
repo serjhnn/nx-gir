@@ -27,6 +27,8 @@ from nxgir_reader import (
     short,
     snippet,
     split,
+    syriac_number,
+    syriac_year,
     text_width,
     vertical,
     visible_rows,
@@ -1230,6 +1232,60 @@ def test_contents_of_years():
     assert contents(["[1]", ""] + lines) == contents(
         ["[1]"]
     )
+
+
+def test_syriac_number():
+    # units, tens, teens (the ܥ of ܫܒܥ starts ܥܣܪ
+    # too), hundreds; marks and stops left out
+    cases = {
+        "ܚܕܐܼ.": 1,
+        "ܥܣܪ̈ܝܢ": 20,
+        "ܬܠܬܥܣܪ̈ܐ": 13,
+        "ܫܒܥܣܪ̈ܐܼ.": 17,
+        "ܐܪ̈ܒܥܣܪܐ": 14,
+        "ܬܡܢܬܥܣܪ̈": 18,
+        "ܡܐܬܝܢ": 200,
+        "ܬܡܢܐܡܐܐ": 800,
+        "ܐܪ̈ܒܥܡܐܐܼ.": 400,
+        "ܒܐܝܪܚ": None,
+        "ܬܡܢܐܝܬ": None,
+    }
+    for w, n in cases.items():
+        assert syriac_number(w) == n, w
+
+
+def test_syriac_year():
+    assert syriac_year("ܒܫܢܬ ܡܐܐ ܘܬܡܢܝܢ ܫܪܝܘ ܡ̈ܠܟܐ") == 180
+    assert (
+        syriac_year("ܘܒܫܢܬ ܚܡܫܡܐܐ ܘܫܒܥܣܪ̈ܐܼ. ܒܢܐ ܐܒܓܪ") == 517
+    )
+    # the next word after ܘ: the month, no number
+    assert (
+        syriac_year("ܘܒܫܢܬ ܬܡܢܐܡܐܐ ܘܬܠܬܝܢ ܘܫܒܥ ܘܐܝܪܚ ܐܝܪ")
+        == 837
+    )
+    # a misspelt number gives no year, not 600
+    assert syriac_year("ܒܫܢܬ ܫܬܡܐܐ ܘܬܡܢܐܝܬ ܘܐܪ̈ܒܥ") is None
+    # no year word, or a year under 100
+    assert syriac_year("ܘܒܗܿ ܒܫܢܬܐܼ. ܢܦܼܩ") is None
+    assert syriac_year("ܒܫܢܬ ܚܡܫ ܕܡܠܟܘܬܗ") is None
+
+
+def test_contents_of_syriac_years():
+    # the Chronicle of Edessa: a paragraph per year,
+    # the year in words
+    words = ["ܚܕܐ", "ܬܪ̈ܬܝܢ", "ܬܠܬ", "ܐܪ̈ܒܥ", "ܚܡܫ"]
+    words += ["ܫܬ", "ܫܒܥ", "ܬܡܢܐ", "ܬܫܥ", "ܥܣܪ"]
+    lines = ["ܬܫ̈ܥܝܬܐ · 1/1", ""]
+    for w in words:
+        lines += [f"ܒܫܢܬ ܫܬܡܐܐ ܘ{w}. ܗܘܐ.", "ܘܡܝܬ.", ""]
+    got = contents(lines)
+    assert got[0]["start"]
+    assert [e["n"] for e in got[1:]] == [
+        str(y) for y in range(601, 611)
+    ]
+    # fewer than ten: none
+    assert contents(lines[:-3]) == []
 
 
 def test_contents_of_critical_edition_translation():

@@ -19,6 +19,7 @@ text of the books only.
 | `bolorgir-*` | nxGir Bolorgir, our own, made from Noto Serif Armenian and Noto Serif | SIL OFL 1.1, `OFL-bolorgir.txt` |
 | `dzeragir-*` | nxGir Dzeragir, our own: the letters of a scribe (Walters Ms. W.541, CC0 images) | SIL OFL 1.1, `OFL-dzeragir.txt` |
 | `dzeragirthin-*` | nxGir Dzeragir Thin: the same letters, the strokes thinner | the same, `OFL-dzeragir.txt` |
+| `noto-syriac-*` | Noto Sans Syriac (Estrangela), the Syriac letters only (`@fontsource/noto-sans-syriac` 5.3.0): for the Syriac book's lines, not in the font list | SIL OFL 1.1, `OFL-noto-sans-syriac.txt` |
 
 The Arian fonts are the .ttf files of
 `arian-grqi.zip` and `arian-amu-serif.zip` from

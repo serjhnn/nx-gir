@@ -2879,6 +2879,14 @@ body.reading .bar {
   overflow-wrap: break-word;
 }
 
+/* a line in Syriac (the Chronicle of Edessa):
+   right to left (dir, set by app.js) in a Syriac
+   font, whatever font the reader picked */
+[lang="syr"][dir="rtl"] {
+  font-family: "nx Noto Sans Syriac", var(--book);
+  font-size: 1.1em;
+}
+
 /* Sentences (¶): each sentence from a new line,
    with a little space above it */
 .text .cut {
@@ -3442,8 +3450,9 @@ body.panel-open main {
 
 .text.parallel .par:not(.par-head) {
   margin-bottom: 0.6em;
-  padding-left: 0.75em;
-  border-left: 2px solid var(--rule);
+  /* inline-start: on the right of a Syriac line */
+  padding-inline-start: 0.75em;
+  border-inline-start: 2px solid var(--rule);
   color: var(--muted);
   font-size: 0.9em;
 }

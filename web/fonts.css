@@ -454,3 +454,17 @@
   src: url("fonts/dzeragirthin-400-normal.woff2")
     format("woff2");
 }
+
+/* Noto Sans Syriac (Estrangela): only for lines in
+   Syriac (lang syr, the Chronicle of Edessa), set
+   in style.css; not in the font list */
+@font-face {
+  font-family: "nx Noto Sans Syriac";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/noto-syriac-400-normal.woff2")
+    format("woff2");
+  unicode-range: U+0307-0308, U+060C, U+0640,
+    U+0700-074F, U+200C-200F, U+25CC;
+}

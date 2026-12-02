@@ -6534,7 +6534,7 @@ function reportError() {
     choose(at);
   });
   openPanel(t("r.report"), LANG,
-    h("p", { class: "item-quote", lang: "hy" },
+    quoteEl("p",
       "«" + (quote.length > 120
         ? quote.slice(0, 119) + "…" : quote) + "»"),
     h("label", { class: "rep-label" },
@@ -7359,7 +7359,7 @@ function showContents() {
       class: "item-main" },
     h("span", { class: "item-meta" },
       meta + t("r.line", c.line + 1)),
-    h("span", { class: "item-quote", lang: "hy" },
+    quoteEl("span",
       c.title || (c.kind || "Գլուխ") + " " + c.n));
     link.addEventListener("click", () =>
       go(wordOfLine(c.line)));
@@ -7444,7 +7444,7 @@ function showMarks() {
     const link = h("button", { type: "button",
       class: "item-main" },
     h("span", { class: "item-meta" }, lineOf(m.at)),
-    h("span", { class: "item-quote", lang: "hy" },
+    quoteEl("span",
       snippet(m.at)));
     link.addEventListener("click", () => go(m.at));
     const del = btn(t("remove"), async () => {
@@ -7475,7 +7475,7 @@ function showNotes() {
       class: "item-main" },
     h("span", { class: "item-meta" },
       lineOf(n.at) + (n.date ? " · " + n.date : "")),
-    h("span", { class: "item-quote", lang: "hy" },
+    quoteEl("span",
       "«" + n.quote + "»"),
     h("span", { class: "item-text" }, n.text));
     link.addEventListener("click", () => go(n.at));
@@ -7531,7 +7531,7 @@ function editNote(i) {
   });
   openPanel(old ? t("r.editnote") : t("r.newnote"),
     LANG,
-    h("p", { class: "item-quote", lang: "hy" },
+    quoteEl("p",
       "«" + (words.length > 120
         ? words.slice(0, 119) + "…" : words) + "»"),
     box, h("div", { class: "actions" }, save, cancel));
@@ -7890,6 +7890,7 @@ function showPage(k, fresh) {
     const f = R.format[line];
     if (f && f.h) p.className = "md-h md-h" + f.h;
     if (f && f.q) p.classList.add("md-q");
+    markSyriac(p, parts.join(""));
     p.dataset.l = line;
     p.style.setProperty("--rows",
       rows(parts.join("").length));
@@ -8019,9 +8020,30 @@ function rows(n) {
   return String(Math.max(1, Math.ceil(n / ROW)));
 }
 
+// A line in Syriac (the Chronicle of Edessa) is
+// read right to left, in the Syriac font
+// (.text [lang="syr"] in style.css)
+const SYRIAC_RE = /[܀-ݏ]/;
+
+function markSyriac(p, text) {
+  if (!SYRIAC_RE.test(text)) return;
+  p.dir = "rtl";
+  p.lang = "syr";
+}
+
+// a line of a book quoted in a list (Contents,
+// bookmarks, notes): Armenian, or Syriac
+function quoteEl(tag, ...kids) {
+  const el = h(tag, { class: "item-quote",
+    lang: "hy" }, ...kids);
+  markSyriac(el, el.textContent);
+  return el;
+}
+
 function parLine(line) {
   const parts = R.par.lines[line] || [""];
   const p = h("p", { class: "par" });
+  markSyriac(p, parts.join(""));
   p.style.setProperty("--rows",
     rows(parts.join("").length));
   let i = R.par.first[line] || 0;

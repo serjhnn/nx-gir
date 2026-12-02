@@ -1104,3 +1104,41 @@ of the typed copy.
 The translation (`ashkharhabar/`, a machine draft) is
 cut to the same lines; how, and what was mended in it:
 `notes/matthew-urhayetsi.md`.
+
+
+## The Chronicle of Edessa, in Syriac (2026-12-02)
+
+`anonymous-edessa/1-zhamanakagrutiun/01.txt` is the
+anonymous Syriac Chronicle of Edessa (mid-6th
+century), the one book in the library that is not
+Armenian. It sits under `grabar/` because that is
+the shelf of the originals: the Library, the book
+page and the side-by-side reader all read it from
+there. The text is the Digital Syriac Corpus edition
+of Guidi's text (`sources/chronicle-of-edessa/`,
+CC BY 4.0, James E. Walters; the Syriac text public
+domain), in the order of the manuscript (Vat. sir.
+163), not Assemani's order by date.
+
+Made by a script, nothing typed by hand: the TEI's
+title (an editor's) is left out, the manuscript's
+own heading (`ܬܘܒ ܬܫ̈ܥܝܬܐ ܕܣܘܥܪ̈ܢܐ ...`) is the
+first line, each of the 106 sections is a paragraph,
+and a section longer than 150 letters is cut after a
+`.` or `܀` once its line has 150 letters (137 lines
+of text). Guidi's page marks and section numbers are
+left out. The wording, the vowel signs and the stops
+are as in the TEI file.
+
+Kept as given, to check against Guidi's scan: four
+misspelt years (`ܒܬܡܐܐ`, section 19; `ܬܡܢܐܝܬ`, 30;
+`ܐܡܢܐܡܐܐ`, 79; `ܒܫܬܢ` for `ܒܫܢܬ`, 104), which the
+Contents do not read; a repeated phrase in section
+101 (`ܗܼܘܐ ܡܪܝ ܝܘܣܛܝܢܝܢܐ ܩܣܪ. ܘܒܥܣܪ̈ܐ ܒܐܝܪܚ ܢܝܣܢ`)
+and in section 105 (`ܒܐܝܪܚ ܬܡܢܐܡܐܐ ...`); `ܫܝܢܐ`
+twice in section 104; and a gap in section 106
+after `ܟܕ ܐܝܬܘܗܝ ܗܘܐ ܡܝܪ` (Cowper: "when Mar
+Rabula had become bishop in Edessa. And the fourth
+time"). The translation renders them as they stand
+and fills the gap in parentheses
+(`notes/chronicle-of-edessa.md`).

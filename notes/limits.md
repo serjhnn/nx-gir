@@ -121,6 +121,12 @@ and its four parts translated): 314 book files, 53.1 MB
 of text; the site 313.9 MB (31%); git 95.9 MB (9%); the
 build 67 s (11%). 73 of 235 parts translated, 25% of the
 words.
+Then (working tree on aa14084, after the Syriac
+Chronicle of Edessa and its translation, and the
+Syriac font, 17 KB): 316 book files, 53.1 MB of text;
+the site 314.5 MB (31%); git 96.0 MB (9%); the build
+78 s (13%). 74 of 236 parts translated, 25% of the
+words. The largest part is unchanged (35%).
 
 Since 2026-12-02 `limits.tsv` also records the
 translation: `tr_parts` and `tr_words`, the parts and

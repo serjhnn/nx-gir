@@ -755,6 +755,161 @@ def year_entries(lines):
     return out if len(out) >= YEARS_MIN else []
 
 
+# a Syriac chronicle (the Chronicle of Edessa):
+# paragraphs that start with the year in words,
+# "ܒܫܢܬ ܚܡܫܡܐܐ ܘܬܠܬܥܣܪ̈ܐ" (in the year 513),
+# the later words joined by ܘ (and). The vowel and
+# seyame marks are left out before reading.
+SYR_MARKS_RE = re.compile(r"[̀-ͯܰ-݊]")
+SYR_YEAR_WORDS = ("ܒܫܢܬ", "ܘܒܫܢܬ", "ܫܢܬ", "ܘܫܢܬ")
+SYR_STOPS = ".:܀܆܇"
+# the first two letters of the number words, to tell
+# a misspelt number (ܘܬܡܢܐܝܬ) from the next word
+# (ܘܐܝܪܚ, and the month)
+SYR_NUMBER_FIRST = {
+    "ܚܕ",
+    "ܬܪ",
+    "ܬܠ",
+    "ܐܪ",
+    "ܚܡ",
+    "ܫܬ",
+    "ܫܒ",
+    "ܬܡ",
+    "ܬܫ",
+    "ܥܣ",
+    "ܡܐ",
+}
+SYR_UNITS = {
+    "ܚܕ": 1,
+    "ܚܕܐ": 1,
+    "ܬܪܝܢ": 2,
+    "ܬܪܬܝܢ": 2,
+    "ܬܠܬ": 3,
+    "ܬܠܬܐ": 3,
+    "ܐܪܒܥ": 4,
+    "ܐܪܒܥܐ": 4,
+    "ܚܡܫ": 5,
+    "ܚܡܫܐ": 5,
+    "ܫܬ": 6,
+    "ܫܬܐ": 6,
+    "ܫܒܥ": 7,
+    "ܫܒܥܐ": 7,
+    "ܬܡܢܐ": 8,
+    "ܬܡܢܝܐ": 8,
+    "ܬܫܥ": 9,
+    "ܬܫܥܐ": 9,
+}
+SYR_TENS = {
+    "ܥܣܪ": 10,
+    "ܥܣܪܐ": 10,
+    "ܥܣܪܝܢ": 20,
+    "ܥܣܪܗܝܢ": 20,
+    "ܬܠܬܝܢ": 30,
+    "ܐܪܒܥܝܢ": 40,
+    "ܚܡܫܝܢ": 50,
+    "ܫܬܝܢ": 60,
+    "ܫܒܥܝܢ": 70,
+    "ܬܡܢܝܢ": 80,
+    "ܬܡܢܐܝܢ": 80,
+    "ܬܫܥܝܢ": 90,
+}
+# the first part of 300 to 900 (ܬܠܬܡܐܐ) and of the
+# teens (ܬܠܬܥܣܪ, ܬܡܢܬܥܣܪ)
+SYR_STEMS = {
+    "ܚܕ": 1,
+    "ܬܪܬ": 2,
+    "ܬܠܬ": 3,
+    "ܐܪܒܥ": 4,
+    "ܚܡܫ": 5,
+    "ܫܬ": 6,
+    "ܫܒܥ": 7,
+    "ܬܡܢ": 8,
+    "ܬܡܢܐ": 8,
+    "ܬܡܢܬ": 8,
+    "ܬܫܥ": 9,
+}
+
+
+def syriac_number(word):
+    """The number a Syriac number word stands for, or
+    None: ܚܡܫ 5, ܥܣܪܝܢ 20, ܬܠܬܥܣܪܐ 13, ܡܐܬܝܢ 200,
+    ܫܬܡܐܐ 600 (marks and stops left out)."""
+    w = SYR_MARKS_RE.sub("", word).strip(SYR_STOPS)
+    if w in SYR_UNITS:
+        return SYR_UNITS[w]
+    if w in SYR_TENS:
+        return SYR_TENS[w]
+    if w == "ܡܐܐ":
+        return 100
+    if w == "ܡܐܬܝܢ":
+        return 200
+    # a ܥ that ends the unit starts the ten too:
+    # ܫܒܥܣܪܐ 17, ܐܪܒܥܣܪܐ 14
+    for end, base, add in (
+        ("ܡܐܐ", 100, 0),
+        ("ܥܣܪܐ", 1, 10),
+        ("ܥܣܪ", 1, 10),
+        ("ܣܪܐ", 1, 10),
+        ("ܣܪ", 1, 10),
+    ):
+        stem = w[: -len(end)]
+        if not w.endswith(end) or stem not in SYR_STEMS:
+            continue
+        if end[0] == "ܣ" and not stem.endswith("ܥ"):
+            continue
+        return SYR_STEMS[stem] * base + add
+    return None
+
+
+def syriac_year(line):
+    """The year a line starts with, written in words
+    after ܒܫܢܬ (in the year), or None; a word joined
+    by ܘ that is no number right after the year makes
+    it None (a misspelt number, ܫܬܡܐܐ ܘܬܡܢܐܝܬ)."""
+    words = line.split()
+    if len(words) < 2 or words[0] not in SYR_YEAR_WORDS:
+        return None
+    total = 0
+    for k, w in enumerate(words[1:]):
+        bare = SYR_MARKS_RE.sub("", w)
+        if k:
+            if not bare.startswith("ܘ"):
+                break
+            bare = bare[1:]
+        n = syriac_number(bare)
+        if n is None:
+            # ܘ and a word that starts like a number
+            # but is none: a misspelt year
+            if k and bare[:2] in SYR_NUMBER_FIRST:
+                return None
+            break
+        total += n
+        if w[-1] in SYR_STOPS:
+            break
+    return total if total >= 100 else None
+
+
+def syriac_year_entries(lines):
+    """Entries for a Syriac chronicle whose paragraphs
+    start with the year in words (syriac_year()), at
+    least YEARS_MIN of them, "n" the year."""
+    out = []
+    for i, line in enumerate(lines):
+        if i and lines[i - 1].strip():
+            continue
+        y = syriac_year(line.strip())
+        if y:
+            out.append(
+                {
+                    "line": i,
+                    "n": str(y),
+                    "title": short(line.strip()),
+                    "level": 2,
+                }
+            )
+    return out if len(out) >= YEARS_MIN else []
+
+
 # a chronicle that dates its paragraphs inside the line
 # with the year in Armenian letters after a hyphen, the
 # thousand left out: "ի -ՆԱ թուականին Հայոց" (401),
@@ -1062,6 +1217,8 @@ def contents(lines):
         out = titled_numbers(lines)
     if not out:
         out = year_entries(lines)
+    if not out:
+        out = syriac_year_entries(lines)
     if not out:
         out = dash_year_entries(lines)
     if not out:

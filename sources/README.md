@@ -214,3 +214,29 @@ were found.
 | File | What it is |
 |------|------------|
 | `capitals/<hex>.png` | Ռ and Ց, one copy each, the red ink of the page |
+
+## chronicle-of-edessa/
+
+The Syriac text behind
+`books/grabar/anonymous-edessa/1-zhamanakagrutiun/`:
+the Chronicle of Edessa, as typed by the Digital
+Syriac Corpus from I. Guidi, *Chronica minora* I
+(CSCO, Scriptores Syri III.4, Paris 1903), which was
+edited from the one manuscript, Vatican Library,
+Vat. sir. 163, ff. 1r-6v (about 540).
+
+| File | What it is |
+|------|------------|
+| `chronicle-of-edessa.tei.xml` | the TEI edition of the Digital Syriac Corpus (James E. Walters; CC BY 4.0, the Syriac text public domain), from <https://gist.github.com/davidamichelson/cb639232c3b286fd6824efd73880c882>, as it came |
+
+The manuscript's pictures are at
+<https://digi.vatlib.it/view/MSS_Vat.sir.163>
+(canvases 15-26 hold the text; the other two sets of
+photographs show blank leaves). They are marked "all
+rights reserved", so they are not kept here. Guidi's
+edition is scanned at
+<https://archive.org/details/chronicaminorapa00guid>,
+Hallier's (Leipzig 1892, with a German translation)
+at <https://archive.org/details/TexteUndUntersuchungenZurGeschichte>,
+and B. H. Cowper's English (1864) is at
+<http://www.tertullian.org/fathers/chronicle_of_edessa.htm>.

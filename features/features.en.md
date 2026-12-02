@@ -6,6 +6,10 @@ What Նախագիր can do today. Everything works in the browser, on a phone or
 
 Open a translated part and press ⇆ Parallel: the Grabar original and its modern Armenian translation are shown line by line, each line next to its pair. On a wide screen the two can stand in columns or each line under its pair.
 
+## A Syriac book, right to left
+
+The Library has one book that is not Armenian: the Syriac Chronicle of Edessa (6th century). Its lines read right to left, in an Estrangela font of the site's own, beside a modern Armenian translation line by line, and its Contents list the chronicle's years.
+
 ## Free translations, reviewed by people
 
 Our modern Armenian translations are under the CC BY-SA 4.0 license: copy, share and change them, naming Նախագիր (nxgir.am) and keeping the same license. They were first made by machine (Claude); above each one the reader shows whether it is still a draft, being reviewed or reviewed, and by whom. Anyone can help review them.
