@@ -643,10 +643,40 @@ def rotunda(name, x, y, z, r, cols):
             f"{name}k{i}",
             cx,
             cy,
-            zc + colh - 0.2,
+            zc + colh - 0.3,
             0.2,
             0.2,
             "stone2",
+            10,
+        )
+        cyl(
+            f"{name}n{i}",
+            cx,
+            cy,
+            zc + colh - 0.12,
+            0.24,
+            0.07,
+            "stone",
+            10,
+        )
+        cyl(
+            f"{name}q{i}",
+            cx,
+            cy,
+            zc + colh - 0.05,
+            0.27,
+            0.1,
+            "stone2",
+            10,
+        )
+        cyl(
+            f"{name}t{i}",
+            cx,
+            cy,
+            zc + 0.12,
+            0.17,
+            0.08,
+            "stone",
             10,
         )
         cyl(
@@ -672,6 +702,28 @@ def rotunda(name, x, y, z, r, cols):
             0.18,
             "stone",
         )
+        arch_ring(
+            f"{name}m{i}",
+            x + (rc + 0.12) * math.cos(tm),
+            y + (rc + 0.12) * math.sin(tm),
+            zc + colh - 0.05,
+            tm + math.pi / 2,
+            chord + 0.2,
+            rise + 0.12,
+            0.07,
+            0.07,
+            "stone2",
+        )
+    cyl(
+        name + "sc",
+        x,
+        y,
+        zc - 0.02,
+        r + 0.02,
+        0.06,
+        "stone2",
+        32,
+    )
     zb = zc + colh + rise
     cyl(name + "band", x, y, zb, r, 1.0, "stone", 32)
     cyl(
@@ -1238,8 +1290,8 @@ def build():
     # frame of the older church (walls fitted to the cloud)
     group(
         lambda: two_storey(0.0, 0.0),
-        float(arg("bx", 3.36)),
-        float(arg("by", 1.34)),
+        float(arg("bx", -0.06)),
+        float(arg("by", 0.29)),
         float(arg("brot", -59.0)),
     )
     group(
@@ -1264,7 +1316,7 @@ VIEWS = {
     "gorge": ((36, 24, 15), (0, -8, 5), 30),
     "top": ((0, -10, 90), (0, -10, 0), 36),
     "facade": ((-8.8, 21.5, 7.0), (0.5, 6.1, 5.0), 24),
-    "belfry": ((-3.0, 9.0, 15.5), (3.9, 1.3, 14.5), 22),
+    "belfry": ((-4.5, 5.5, 13.5), (0.2, -0.1, 11.5), 22),
     "older": ((-14, -34, 8), (2, -21, 5), 30),
     "stair": ((8, -16, 6), (0, -3.5, 3), 28),
 }
