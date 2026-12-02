@@ -356,17 +356,31 @@ def cyl(name, x, y, z, r, h, m, n=24):
 
 
 def cross(name, x, y, z, s=1.0):
-    cyl(name + "a", x, y, z, 0.05 * s, 1.5 * s, "iron", 6)
+    """A cross about 1.4 m tall, the arms 0.8 m wide."""
+    cyl(name + "a", x, y, z, 0.045 * s, 1.4 * s, "iron", 6)
     box(
         name + "b",
         x,
         y,
         z + 0.9 * s,
-        0.9 * s,
-        0.1 * s,
-        0.1 * s,
+        0.8 * s,
+        0.08 * s,
+        0.08 * s,
         "iron",
     )
+    for k, (dx, dz) in enumerate(
+        ((0, 1.4), (-0.4, 0.94), (0.4, 0.94))
+    ):
+        cyl(
+            f"{name}r{k}",
+            x + dx * s,
+            y,
+            z + dz * s - 0.04,
+            0.07 * s,
+            0.1 * s,
+            "iron",
+            8,
+        )
 
 
 def ngon_pts(r, n=16):
@@ -590,102 +604,110 @@ def seams(
     )
 
 
-def rotunda(name, x, y, z, r, h, cols, roof_h):
-    """Drum with columns, arches and a ribbed cone."""
-    cyl(name + "base", x, y, z, r, 0.45, "stone", 32)
+def rotunda(name, x, y, z, r, cols):
+    """The belfry, from photos p06, p07 and p08: a moulded
+    base ring, columns under round arches, a plain band, a
+    cornice, a steep fluted cone (2.9 m on a 3.6 m drum),
+    a ball and a cross. Returns the top."""
+    cyl(name + "rb", x, y, z, r + 0.1, 0.3, "stone2", 32)
     cyl(
-        name + "bandb",
+        name + "rc",
         x,
         y,
-        z + 0.45,
-        r + 0.08,
-        0.12,
-        "stone2",
+        z + 0.3,
+        r + 0.04,
+        0.25,
+        "stone",
         32,
     )
-    rc = r - 0.22
+    zc = z + 0.55
+    colh, rise = 1.5, 0.65
+    rc = r - 0.2
+    chord = 2 * rc * math.sin(math.pi / cols)
     for i in range(cols):
         t = 2 * math.pi * (i + 0.5) / cols
         cx, cy = x + rc * math.cos(t), y + rc * math.sin(t)
         cyl(
-            f"{name}col{i}",
+            f"{name}c{i}",
             cx,
             cy,
-            z + 0.57,
-            0.1,
-            h - 0.12,
+            zc,
+            0.14,
+            colh,
             "stone",
-            8,
+            10,
         )
         cyl(
-            f"{name}cap{i}",
+            f"{name}k{i}",
             cx,
             cy,
-            z + 0.45 + h - 0.2,
-            0.17,
+            zc + colh - 0.2,
+            0.2,
             0.2,
             "stone2",
-            8,
+            10,
         )
         cyl(
-            f"{name}bs{i}",
+            f"{name}s{i}",
             cx,
             cy,
-            z + 0.45,
-            0.16,
+            zc,
+            0.19,
             0.12,
             "stone2",
-            8,
+            10,
         )
-        # the arch to the next column (round, thin slab)
         tm = 2 * math.pi * (i + 1) / cols
-        chord = 2 * rc * math.sin(math.pi / cols)
         arch_ring(
-            f"{name}arch{i}",
+            f"{name}a{i}",
             x + (rc + 0.04) * math.cos(tm),
             y + (rc + 0.04) * math.sin(tm),
-            z + 0.45 + h - 0.62,
+            zc + colh - 0.05,
             tm + math.pi / 2,
             chord - 0.1,
-            0.6,
+            rise,
             0.1,
-            0.16,
+            0.18,
             "stone",
         )
+    zb = zc + colh + rise
+    cyl(name + "band", x, y, zb, r, 0.75, "stone", 32)
     cyl(
-        name + "ring",
+        name + "cor",
         x,
         y,
-        z + 0.45 + h,
-        r,
-        0.4,
-        "stone",
-        32,
-    )
-    cyl(
-        name + "ringt",
-        x,
-        y,
-        z + 0.85 + h,
+        zb + 0.75,
         r + 0.12,
-        0.1,
+        0.15,
         "stone2",
         32,
     )
-    top = z + 0.95 + h
+    top = zb + 0.9
     rib_cone(
         name + "roof",
         x,
         y,
         top,
-        r + 0.18,
+        r + 0.15,
         0.1,
-        roof_h,
+        2.9,
         "roof",
         24,
+        0.05,
     )
-    cross(name + "x", x, y, top + roof_h - 0.05)
-    return top + roof_h
+    tip = top + 2.9
+    cyl(
+        name + "ball",
+        x,
+        y,
+        tip - 0.05,
+        0.14,
+        0.28,
+        "iron",
+        8,
+    )
+    cross(name + "x", x, y, tip + 0.2, 1.0)
+    return tip + 1.6
 
 
 # --- terrain
@@ -857,7 +879,7 @@ def two_storey(x, y):
         "roof",
         16,
     )
-    # drum and belfry (arcade from 10.9 m)
+    # drum and belfry (the base ring at 9.2 m)
     cyl(
         "t_drum",
         x,
@@ -868,7 +890,7 @@ def two_storey(x, y):
         "stone",
         32,
     )
-    top = rotunda("t_bell", x, y, 10.9, 2.3, 2.2, 12, 3.3)
+    top = rotunda("t_bell", x, y, 9.2, 1.8, 12)
     # west facade: the photo on the wall and the gable
     xl = x - L / 2
     xu = x - 0.45 - L2 / 2
@@ -1211,7 +1233,7 @@ VIEWS = {
     "gorge": ((36, 24, 15), (0, -8, 5), 30),
     "top": ((0, -10, 90), (0, -10, 0), 36),
     "facade": ((-8.8, 21.5, 7.0), (0.5, 6.1, 5.0), 24),
-    "belfry": ((-8, -8, 16), (0, 0, 13), 22),
+    "belfry": ((-6.0, 9.0, 14.0), (2.9, 2.1, 12.5), 22),
     "older": ((-14, -34, 8), (2, -21, 5), 30),
     "stair": ((8, -16, 6), (0, -3.5, 3), 28),
 }
