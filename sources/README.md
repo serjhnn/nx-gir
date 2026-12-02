@@ -247,3 +247,15 @@ cameras paint ground and cars onto the walls. The images are
 not in the repository; the tool and `MAIN_FACES` in
 `blender/noravank.py` stay, and `baked()` is false without
 them, so the model uses its plain walls.
+
+The proportions of the two-storey church at Noravank (blender/
+noravank.py, `two_storey()`) were also checked against a hand-drawn
+elevation of its east end with a floor-plan inset, seen on
+Pinterest ("Norawank, drawing"; the maker and the terms are
+unknown, so the picture is not kept here). From it: a plan about
+1.5 times longer than wide, east and west arms equal and the
+north and south arms a third as long, the gable's eaves at about
+6.1 m and apex at 8.5 m, the arcade just above the ridge (about
+2 m high), a cone of about 4 m on a cornice at 11.3 m, and the
+two flights of steps meeting at a landing about 1 m wide. The
+scale is the 6 m width of the lower box.
