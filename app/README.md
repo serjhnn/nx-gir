@@ -83,4 +83,5 @@ adb install app/nxgir.apk  # notes come back
   version in `android/app/build.gradle`, the store
   listing and a privacy page
 - smaller: the app has every book; it could
-  download them from nxgir.am instead
+  download them from nxgir.am instead. The plan
+  and the to-do list: `notes/app.md`

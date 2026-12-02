@@ -639,7 +639,9 @@
   `app/android/`: the Back button
   (`MainActivity.java`) and Auto Backup of the
   pages' storage to the user's Google Drive
-  (`res/xml/`); icons by `app/icons.py`
+  (`res/xml/`); icons by `app/icons.py`. The plan
+  for a lighter app (books downloaded as needed)
+  and its to-do list: `notes/app.md`
 - Linux and Termux only, no Windows support for now.
 
 ## Git
