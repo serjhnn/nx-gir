@@ -410,7 +410,74 @@ def bake(
         )
 
 
+# the church's place (noravank.py: bx, by, brot)
+CHURCH = dict(x=0.2, y=-0.14, rot=-59.0)
+# the walls that can be straightened: a point on the wall,
+# the outward normal and "right" for a viewer outside, in
+# the church's frame (x east, y north, z up)
+WALLS = {
+    "N": dict(p=(0, 3.0, 0), n=(0, 1, 0), r=(-1, 0, 0)),
+    "S": dict(p=(0, -3.0, 0), n=(0, -1, 0), r=(1, 0, 0)),
+}
+
+
+def rectify(wall, cams_path, img_dir, name, out, ppm=100.0):
+    """Straighten one photograph onto a wall plane of the
+    church (10 x 10 m around the wall's middle, ppm pixels a
+    metre): what lies on the plane is true to scale and in
+    place; what stands off it (roofs, belfry) is smeared.
+    A reference to check the model, not a texture."""
+    import cv2
+
+    w = WALLS[wall]
+    th = np.radians(CHURCH["rot"])
+    c, s_ = np.cos(th), np.sin(th)
+    R = np.array([[c, -s_, 0], [s_, c, 0], [0, 0, 1.0]])
+    t = np.array([CHURCH["x"], CHURCH["y"], 0.0])
+    p0, n, r = (
+        np.array(w[k], float) for k in ("p", "n", "r")
+    )
+    d = json.load(open(cams_path))
+    M = np.array(d["frames"][name])
+    iw, ih, fx = d["intr"][name]
+    img = cv2.imread(os.path.join(img_dir, name + ".jpg"))
+    nu = nv = int(10 * ppm)
+    a = (np.arange(nu) + 0.5) / ppm - 5.0  # along "right"
+    z = 10.0 - (np.arange(nv) + 0.5) / ppm
+    P = (
+        p0[None, None, :]
+        + a[None, :, None] * r[None, None, :]
+        + z[:, None, None] * np.array([0, 0, 1.0])
+    )
+    P[..., 2] = z[:, None]
+    W = (R @ P.reshape(-1, 3).T).T + t
+    cc = (np.linalg.inv(M) @ np.c_[W, np.ones(len(W))].T).T
+    u = fx * cc[:, 0] / -cc[:, 2] + iw / 2
+    v = -fx * cc[:, 1] / -cc[:, 2] + ih / 2
+    out_img = cv2.remap(
+        img,
+        u.reshape(nv, nu).astype(np.float32),
+        v.reshape(nv, nu).astype(np.float32),
+        cv2.INTER_LANCZOS4,
+        borderMode=cv2.BORDER_CONSTANT,
+    )
+    os.makedirs(out, exist_ok=True)
+    path = os.path.join(out, f"ref-{wall}-{name}.jpg")
+    cv2.imwrite(
+        path, out_img, [cv2.IMWRITE_JPEG_QUALITY, 88]
+    )
+    print("saved", path, out_img.shape)
+
+
 def main():
+    if arg("rectify"):
+        return rectify(
+            arg("rectify"),
+            arg("cams"),
+            arg("imgs"),
+            arg("photo"),
+            arg("out"),
+        )
     if arg("bake"):
         return bake(
             arg("bake"),

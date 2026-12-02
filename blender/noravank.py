@@ -629,32 +629,32 @@ def arm_gable(name, x, y, a, zu, zt, rh):
     # the frame of the window: three steps and a band below
     for k, (hw, z0, z1, dd, mm) in enumerate(
         (
-            (0.65, 3.6, 5.6, 0.05, "stone2"),
-            (0.5, 3.75, 5.45, 0.09, "stone"),
-            (0.2, zu, 3.65, 0.06, "stone2"),
+            (0.55, 3.7, 5.4, 0.05, "stone2"),
+            (0.42, 3.8, 5.3, 0.09, "stone"),
+            (0.18, zu, 3.75, 0.06, "stone2"),
         )
     ):
         face(
             name + f"f{k}", x, y, z0, a,
             rect_pts(-hw, 0, hw, z1 - z0), dd, mm,
         )  # fmt: skip
-    door(name + "w", x, y, 4.05, a, 0.6, 1.25, "rect", 0.13)
+    door(name + "w", x, y, 4.0, a, 0.45, 1.0, "rect", 0.13)
     # the round blind arch and the cross inside it
-    blind(name + "ba", x, y, 5.2, a, 2.9, 2.9)
+    blind(name + "ba", x, y, 5.05, a, 1.9, 2.55)
     face(
-        name + "x0", x, y, 5.4, a,
+        name + "x0", x, y, 5.0, a,
         rect_pts(-0.35, 0, 0.35, 0.1), 0.16, "stone2",
     )  # fmt: skip
     face(
-        name + "xv", x, y, 5.5, a,
-        rect_pts(-0.1, 0, 0.1, 1.6), 0.17, "stone2",
+        name + "xv", x, y, 5.1, a,
+        rect_pts(-0.09, 0, 0.09, 2.05), 0.17, "stone2",
     )  # fmt: skip
     face(
-        name + "xh", x, y, 6.2, a,
+        name + "xh", x, y, 6.4, a,
         rect_pts(-0.55, 0, 0.55, 0.2), 0.17, "stone2",
     )  # fmt: skip
     for k, (u, z) in enumerate(
-        ((-0.55, 6.18), (0.55, 6.18), (0.0, 6.95))
+        ((-0.55, 6.38), (0.55, 6.38), (0.0, 7.0))
     ):
         ex, ey = at(u)
         face(
@@ -1238,8 +1238,28 @@ def two_storey(x, y):
         for sy in (-1, 1):
             fillet(
                 f"t_fb{sx}{sy}", x + BX + sx * W2 / 2,
-                y + sy * W2 / 2, sx, sy, 0.75, zu, zu + 2.2,
+                y + sy * W2 / 2, sx, sy, 1.0, zu, zu + 2.2,
             )  # fmt: skip
+    # a little slab roof on each rounded bay, the tiny slit
+    # in the north-west one (photo p06)
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            gable(
+                f"t_fr{sx}{sy}",
+                x + BX + sx * (W2 / 2 + 0.55),
+                y + sy * (W2 / 2 + 0.55),
+                zu + 2.15, 1.3, 1.1, 0.5, "roof", 0.0,
+            )  # fmt: skip
+    opening(
+        "t_sl",
+        x + BX - 2.7,
+        y + 3.0,
+        4.2,
+        NORTH,
+        0.1,
+        0.3,
+        False,
+    )
     # the four small gables in the valleys beside the drum
     # (the drawing's small triangles), ridge in the valley
     for sx in (-1, 1):
@@ -1285,8 +1305,8 @@ def two_storey(x, y):
     # each cross-arm gable
     for sy, a in ((-W / 2, SOUTH), (W / 2, NORTH)):
         opening(
-            f"t_s{a:.0f}", x - 1.2, y + sy, 1.6, a,
-            0.16, 0.45, False,
+            f"t_s{a:.0f}", x, y + sy, 1.0, a,
+            0.13, 0.35, False,
         )  # fmt: skip
         arm_gable(
             f"t_a{a:.0f}", x + BX, y + sy, a, zu, zt, RH
@@ -1746,6 +1766,18 @@ def build():
 # --- render
 
 VIEWS = {
+    "ortho_N": (
+        (17.34, 10.16, 5.0),
+        (2.77, 1.405, 5.0),
+        10,
+        10,
+    ),
+    "ortho_S": (
+        (-16.94, -10.44, 5.0),
+        (-2.37, -1.69, 5.0),
+        10,
+        10,
+    ),
     "southgable": (
         (-5.8, -15.3, 2.5),
         (-2.37, -1.69, 5.0),
@@ -1814,8 +1846,17 @@ def render(views, size):
     bpy.context.collection.objects.link(cam)
     sc.camera = cam
     for v in views:
-        loc, tgt, fov = VIEWS[v]
+        loc, tgt, fov, *extra = VIEWS[v]
         cam.location = loc
+        if (
+            extra
+        ):  # a straight-on view: orthographic, square
+            cam.data.type = "ORTHO"
+            cam.data.ortho_scale = extra[0]
+            sc.render.resolution_y = size
+        else:
+            cam.data.type = "PERSP"
+            sc.render.resolution_y = int(size * 0.875)
         cam.data.angle = math.radians(fov * 2)
         look(cam, tgt)
         sc.render.filepath = os.path.join(OUT, v + ".png")
@@ -1988,6 +2029,93 @@ def score_church(path):
         print("fine", [round(v, 3) for v in r])
 
 
+def add_refs(img_dir, cam_json, plane_img):
+    """The photographs laid on the model, to check it in
+    Blender: a camera at the position solved for photo p06
+    with the photo as its background (look through it, turn
+    the background's opacity), and a plane on the north wall
+    carrying the photo straightened onto that wall (hidden
+    in renders). Not part of the model."""
+    d = json.load(open(cam_json))
+    iw, ih, fx = d["intr"]["p06"]
+    mw = d["frames"]["p06"]
+    from mathutils import Matrix
+
+    cam = bpy.data.objects.new(
+        "ref_cam_p06", bpy.data.cameras.new("ref_cam_p06")
+    )
+    bpy.context.collection.objects.link(cam)
+    cam.matrix_world = Matrix(mw)
+    cam.data.sensor_width = 36
+    cam.data.lens = fx / iw * 36
+    cam.data.clip_end = 400
+    path = os.path.join(img_dir, "p06.jpg")
+    if os.path.exists(path):
+        img = bpy.data.images.load(path)
+        img.pack()
+        cam.data.show_background_images = True
+        bg = cam.data.background_images.new()
+        bg.image = img
+        bg.alpha = 0.6
+        bg.display_depth = "FRONT"
+        bg.frame_method = "FIT"
+    sc = bpy.context.scene
+    sc.render.resolution_x, sc.render.resolution_y = iw, ih
+    sc.render.resolution_percentage = 50
+    sc.camera = cam
+    # the plane on the north wall (local x east, y north)
+    th = math.radians(float(arg("brot", -59.0)))
+    c, s_ = math.cos(th), math.sin(th)
+    t = (float(arg("bx", 0.2)), float(arg("by", -0.14)))
+
+    def w(px, py, pz):
+        return (
+            c * px - s_ * py + t[0],
+            s_ * px + c * py + t[1],
+            pz,
+        )
+
+    yy = 3.0 + 0.04
+    quad = [
+        w(5, yy, 0),
+        w(-5, yy, 0),
+        w(-5, yy, 10),
+        w(5, yy, 10),
+    ]
+    me = bpy.data.meshes.new("ref_N")
+    me.from_pydata(quad, [], [(0, 1, 2, 3)])
+    uv = me.uv_layers.new(name="UV")
+    for i, (u, v) in enumerate(
+        ((0, 0), (1, 0), (1, 1), (0, 1))
+    ):
+        uv.data[i].uv = (u, v)
+    ob = bpy.data.objects.new("ref_N_wall", me)
+    bpy.context.collection.objects.link(ob)
+    ob.hide_render = True
+    m = bpy.data.materials.new("ref_N")
+    m.use_nodes = True
+    nt = m.node_tree
+    for n in list(nt.nodes):
+        nt.nodes.remove(n)
+    tx = nt.nodes.new("ShaderNodeTexImage")
+    tx.image = bpy.data.images.load(plane_img)
+    tx.image.pack()
+    em = nt.nodes.new("ShaderNodeEmission")
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    mix.inputs["Fac"].default_value = 0.6
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    nt.links.new(tx.outputs["Color"], em.inputs["Color"])
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(em.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    try:
+        m.surface_render_method = "BLENDED"
+    except (AttributeError, TypeError):
+        m.blend_method = "BLEND"
+    ob.data.materials.append(m)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -1997,6 +2125,18 @@ def main():
         return score_church(arg("score"))
     build()
     setup_world()
+    if arg("refs"):
+        add_refs(
+            arg("refs"),
+            os.path.join(HERE, "noravank_cam_p06.json"),
+            os.path.join(
+                HERE,
+                "..",
+                "sources",
+                "noravank",
+                "ref-N-p06.jpg",
+            ),
+        )
     bpy.ops.wm.save_as_mainfile(
         filepath=os.path.join(OUT, "noravank.blend")
     )

@@ -286,3 +286,14 @@ south gable (see above) seemed to put its window 1.5 m east of the
 middle, which came from straightening it with corners that did not
 all lie on the gable plane, so it was set aside. A rounded bay fills
 each inside corner of the crossing.
+
+`ref-N-p06.jpg`: our drone photograph p06 straightened onto the
+north wall of the two-storey church (10 x 10 m around the
+wall, 100 px per metre; `noravank_fit.py --rectify`). Only what
+lies on the wall is true to scale; the roofs and the belfry are
+smeared. The photo's camera was re-solved from five known points
+of the north gable (`blender/noravank_cam_p06.json`, error 2 to 11 px),
+because the pose from the combined reconstruction was 20 to 60 px
+off there. `noravank.py --refs=DIR` puts the camera with the photo
+as background, and this image on a plane at the north wall, in the
+.blend (hidden in renders).
