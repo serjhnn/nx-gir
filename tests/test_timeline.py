@@ -112,6 +112,29 @@ def test_web_timeline(app):
     assert web.get(app, "/api/timeline", {}) == t
 
 
+def test_web_timeline_translation(tmp_path):
+    # the meter of the Statistics page: parts and
+    # words of grabar/, the Bible left out
+    def put(name, text):
+        p = tmp_path / name.replace("/", "_")
+        p.write_text(text, encoding="utf-8")
+        return (name, len(text), p)
+
+    files = [
+        put("grabar/a/01.txt", "մի երկու երեք"),
+        put("grabar/a/02.txt", "չորս հինգ"),
+        put("ashkharhabar/a/01.txt", "մեկ երկու երեք"),
+        put("grabar/bible/x.txt", "բառ բառ բառ բառ"),
+    ]
+    a = App(files, tmp_path / "s.json", timeline=None)
+    assert web.timeline(a)["translation"] == {
+        "parts": 2,
+        "done": 1,
+        "words": 5,
+        "done_words": 3,
+    }
+
+
 def test_no_timeline(tmp_path):
     a = App([], tmp_path / "s.json", timeline=None)
     t = web.timeline(a)

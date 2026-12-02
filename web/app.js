@@ -2974,6 +2974,9 @@ async function timelinePage() {
       stat(data.books, t("tl.books")),
       stat(data.parts, t("tl.parts")))
       : null,
+    // the same meter as on the Statistics page
+    data.translation && data.translation.parts
+      ? translationBlock(data.translation) : null,
     kinds.length > 1 ? filters : null,
     list,
     data.next.length ? h("section", {},

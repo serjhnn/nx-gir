@@ -380,19 +380,57 @@ def link_to(app, link):
 def timeline(app):
     """The Timeline page: the events, newest first,
     the plans apart, and counts for its top: the
-    Grabar books and the parts translated."""
+    Grabar books and the parts translated, and the
+    translation meter of the Statistics page."""
     events = app.events()
     done = tl.done(events)
     books = 0
     if folder_exists(app.files, PARALLEL[0]):
         books = folder_count(app.files, PARALLEL[0])[0]
+    # parts the same as the meter below them
+    done_tr = translation(app)
     return {
         "start": done[0]["date"] if done else "",
         "books": books,
-        "parts": sum(b["done"] for b in status(app)),
+        "parts": done_tr["done"],
+        "translation": done_tr,
         "events": done[::-1],
         "next": events[len(done) :],
     }
+
+
+# words of a file, by (path, mtime): the Timeline
+# counts them again only for a changed file
+WORDS = {}
+
+
+def words_in(path):
+    key = (str(path), os.stat(path).st_mtime_ns)
+    if key not in WORDS:
+        with open(path, encoding="utf-8") as f:
+            WORDS[key] = len(f.read().split())
+    return WORDS[key]
+
+
+def translation(app):
+    """How much of grabar/ on the shelf is
+    translated, as translation() in nxgir_limits.py
+    counts it (the Statistics page): parts and words,
+    the Bible left out."""
+    out = dict(parts=0, done=0, words=0, done_words=0)
+    top = PARALLEL[0] + "/"
+    for name, _, path in app.files:
+        if not name.startswith(top) or name.startswith(
+            top + "bible/"
+        ):
+            continue
+        words = words_in(path)
+        done = bool(app.parallel(name))
+        out["parts"] += 1
+        out["done"] += done
+        out["words"] += words
+        out["done_words"] += words * done
+    return out
 
 
 def blog(app):
