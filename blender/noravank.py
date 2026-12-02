@@ -580,6 +580,100 @@ def door(name, x, y, z, a, w, h, pointed=False, d=0.1):
     )  # fmt: skip
 
 
+def fillet(name, x, y, sx, sy, r, z0, z1, m="stone"):
+    """A quarter-round filling the inside corner at (x, y)
+    where an arm meets the main wall (sx, sy point away from
+    the building): the rounded bays of the photographs."""
+    cx, cy = x + sx * r, y + sy * r
+    arc = []
+    for k in range(9):
+        t = math.pi / 2 * k / 8
+        arc.append(
+            (
+                cx - sx * r * math.cos(t),
+                cy - sy * r * math.sin(t),
+            )
+        )
+    ring = [(x, y)] + arc
+    n = len(ring)
+    vs = [(u, v, z0) for u, v in ring] + [
+        (u, v, z1) for u, v in ring
+    ]
+    fs = [
+        tuple(range(n - 1, -1, -1)),
+        tuple(range(n, 2 * n)),
+    ]
+    for i in range(n):
+        j = (i + 1) % n
+        fs.append((i, j, n + j, n + i))
+    return from_data(name, vs, fs, m, smooth=False)
+
+
+def arm_gable(name, x, y, a, zu, zt, rh):
+    """A cross-arm gable, from the ground photo of the
+    south one (its straightened face; the north one is the
+    same turned half way round): the narrow window sits
+    1.5 m off the middle with a stepped frame and a row of
+    small blind arches above, a tall blind arch with
+    colonnettes on the other side, a niche in the gable and
+    a pilaster at each edge. u is along the face, to the
+    right of the viewer in front of it."""
+
+    def at(u):
+        c = rot((u, 0, 0), a)
+        return x + c[0], y + c[1]
+
+    wx, wy = at(1.5)
+    face(
+        name + "w1", wx, wy, zu - 0.1, a,
+        rect_pts(-0.4, 0, 0.4, 1.5), 0.05, "stone2",
+    )  # fmt: skip
+    face(
+        name + "w2", wx, wy, zu, a,
+        rect_pts(-0.3, 0, 0.3, 1.35), 0.09, "stone",
+    )  # fmt: skip
+    door(
+        name + "w",
+        wx,
+        wy,
+        zu + 0.15,
+        a,
+        0.3,
+        1.0,
+        False,
+        0.12,
+    )
+    for k, u in enumerate((1.15, 1.5, 1.85)):
+        ux, uy = at(u)
+        blind(
+            name + f"a{k}", ux, uy, zu + 1.65, a, 0.3, 0.55
+        )
+    tx, ty = at(-1.25)
+    blind(name + "t", tx, ty, zu, a, 0.8, 2.2)
+    for k, u in enumerate((-1.75, -0.75)):
+        cx, cy = at(u)
+        cyl(
+            name + f"c{k}",
+            cx,
+            cy,
+            zu,
+            0.06,
+            1.9,
+            "stone",
+            8,
+        )
+    nx, ny = at(0.35)
+    blind(name + "n", nx, ny, zt + 0.4, a, 0.4, 0.75)
+    for k, u in enumerate((-2.16, 2.16)):
+        px, py = at(u)
+        face(
+            name + f"p{k}", px, py, zu, a,
+            rect_pts(-0.09, 0, 0.09, zt - zu),
+            0.08,
+            "stone2",
+        )  # fmt: skip
+
+
 def figure(name, x, y, z, a, r):
     """A small figure in low relief: body, head."""
     face(
@@ -1136,6 +1230,13 @@ def two_storey(x, y):
     # the cross arm: equal gables north and south
     box("t_tr", x + BX, y, zu, W2, W, UP, "stone")
     roofed("t_roof2", x + BX, y, zt, W2, W, RH)
+    # rounded bays in the crossing's four inside corners
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            fillet(
+                f"t_fb{sx}{sy}", x + BX + sx * W2 / 2,
+                y + sy * W2 / 2, sx, sy, 0.75, zu, zu + 2.2,
+            )  # fmt: skip
     # the four small gables in the valleys beside the drum
     # (the drawing's small triangles), ridge in the valley
     for sx in (-1, 1):
@@ -1184,10 +1285,9 @@ def two_storey(x, y):
             f"t_s{a:.0f}", x - 1.2, y + sy, 1.6, a,
             0.16, 0.45, False,
         )  # fmt: skip
-        opening(
-            f"t_g{a:.0f}", x + BX, y + sy, zu + 0.35, a,
-            0.26, 1.15, False,
-        )  # fmt: skip
+        arm_gable(
+            f"t_a{a:.0f}", x + BX, y + sy, a, zu, zt, RH
+        )
     # --- the east end: the drawing and the ground photo
     # (positions in metres, measured on the straightened
     # photographs; the axis of the doors is the church's)
@@ -1643,6 +1743,12 @@ def build():
 # --- render
 
 VIEWS = {
+    "southgable": (
+        (-5.8, -15.3, 2.5),
+        (-2.37, -1.69, 5.0),
+        16,
+    ),
+    "northgable": ((6.2, 15.0, 2.5), (2.77, 1.4, 5.0), 16),
     "eastdoor": ((6.4, -10.4, 3.4), (2.52, -4.0, 3.5), 13),
     "east_el": (
         (72.4, -120.1, 8.3),

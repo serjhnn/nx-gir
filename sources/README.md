@@ -273,3 +273,13 @@ each side, the lower door (0.8 m wide, 1.2 m high, the arched
 frame to 1.9 m, relief figures in the arch), the flights (feet 2.3 m
 from the middle, landing 0.8 m wide), the carved stele on a block
 by the south wall and a carved panel by the north flight.
+
+From the same ground photo, the south cross-arm gable (its straightened
+face, the five known corners agreeing within 0.15 m): the narrow
+window 1.5 m east of the middle (0.3 m wide, 1.0 m high, a stepped
+frame 0.8 m wide), a row of three small blind arches above it, a
+tall blind arch with colonnettes on the west side, a small niche
+high in the gable, a pilaster at each edge, and a rounded bay
+filling the inside corner against the east arm. The north gable is
+the same turned half way round, which the photographs do not
+show; it is an assumption.
