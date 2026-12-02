@@ -6,7 +6,7 @@ parts (`books/ashkharhabar/matthew-urhayetsi/
 request 44 (2026-12-02), with the Grabar still in long
 paragraphs and the translation in shorter lines, so the
 two could not be read side by side. The model that made
-it is not recorded.
+it was GPT-6.
 
 ## How the lines were matched
 
@@ -36,7 +36,7 @@ it is not recorded.
   same words (the call to Mamtut, the siege of Urha and
   Beirut, ՇԾԹ), which it then gave a second time in its
   place. The early copy is removed, and the skipped
-  Grabar is translated: the call to Jawali (`Ջօլե`), the
+  Grabar is translated (by Claude, not GPT-6): the call to Jawali (`Ջօլե`), the
   battle at Թլպաշար, Tancred's victory, Baldwin's flight
   to Արևընդան, the mourning in Urha and the talk with
   the Frankish `պապիոս`. To review: `քաղաքացիքն Ահսկոյ`
