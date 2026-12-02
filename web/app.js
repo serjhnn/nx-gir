@@ -5732,7 +5732,17 @@ function historyTable(rows) {
         h("td", {}, day(r.date, true)),
         h("td", {}, h("code", {}, r.commit)),
         cell(r.text, size), cell(r.site, size),
-        cell(r.git, size), cell(r.build, secs))))));
+        cell(r.git, size), cell(r.build, secs),
+        h("td", {}, r.grabar_words
+          ? trShare(r) : "–"))))));
+}
+
+// a row's translated words, and their share
+function trShare(r) {
+  const pct = 100 * r.tr_words / r.grabar_words;
+  return r.tr_words.toLocaleString("en") + " · " +
+    (pct > 0 && pct < 1 ? "<1" : Math.round(pct)) +
+    "%";
 }
 
 // the translation progress: one meter for all books

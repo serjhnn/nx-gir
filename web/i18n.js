@@ -366,7 +366,8 @@ const UI = {
     "lv.watch": "Ուշադրություն",
     "lv.near": "Սահմանին մոտ",
     "st.cols": ["Ամսաթիվ", "Commit", "Տեքստ", "Կայք",
-  "Git", "Կառուցում"],
+  "Git", "Կառուցում",
+  "Թարգմանված բառեր"],
     "st.none": "Վիճակագրություն այստեղ չկա՝ ",
     "st.sub": (d) => "Որքան է պարունակում գրադարանը, և"
   + " որքան է այն մոտ GitHub-ի ու հեռախոսի"
@@ -927,7 +928,8 @@ const UI = {
     "lv.watch": "Watch",
     "lv.near": "Near the limit",
     "st.cols": ["Date", "Commit", "Text", "Site", "Git",
-  "Build"],
+  "Build",
+  "Translated words"],
     "st.none": "No statistics here: ",
     "st.sub": (d) => "How much the library holds, and how"
   + " close it is to the limits of GitHub and of"
@@ -1491,7 +1493,8 @@ const UI = {
     "lv.watch": "Внимание",
     "lv.near": "Близко к пределу",
     "st.cols": ["Дата", "Коммит", "Текст", "Сайт", "Git",
-  "Сборка"],
+  "Сборка",
+  "Переведено слов"],
     "st.none": "Здесь нет статистики: ",
     "st.sub": 
       (d) => "Сколько вмещает библиотека и насколько"

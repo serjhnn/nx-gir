@@ -9,6 +9,10 @@ a phone: a few numbers and the share of each limit.
         and add a line to notes/limits.tsv, to
         compare with later
 
+It also counts how much of books/grabar/ is
+translated (parts and words, the Bible left out),
+and records that too.
+
 The measures are in nxgir_limits.py; the limits and
 what they mean are explained in notes/limits.md. The
 same numbers are on the Statistics page of the web

@@ -116,6 +116,22 @@ more), 52.2 MB of text; the site 310.3 MB (30%); git
 Grabar parts (the Bible left out) are translated, 23%
 of the words. The largest part is unchanged (35%).
 
+Since 2026-12-02 `limits.tsv` also records the
+translation: `tr_parts` and `tr_words`, the parts and
+words of `books/grabar/` with a translation at the same
+path in `books/ashkharhabar/`, and `grabar_words`, all
+its words (the Bible left out in both, as on the
+Statistics page's meter). `check-limits.py` prints them
+as the `words` row, and the History table on the
+Statistics page shows the words and their share. The
+older rows were filled in from each row's commit, counted
+the same way; 2026-11-13 (`3859010`, no longer in the
+history) stays empty. The share falls when Grabar books
+come in faster than translations (from 32% on 11-14 to
+17% on 11-19, while the Grabar text doubled), and
+rises again with the translations of 12-01 and 12-02
+(23%).
+
 Since 29dc9cf (2026-11-14): the site fell from 116 MB
 to 104 MB because the zip of the site is no longer
 built (it was 18 MB; `build-site.py --zip` makes it),

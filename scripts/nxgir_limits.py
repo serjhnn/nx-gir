@@ -44,11 +44,21 @@ FIELDS = (
     "git",
     "site",
     "build",
+    "tr_parts",
+    "tr_words",
+    "grabar_words",
 )
+# the fields of the translation (translation()):
+# parts and words translated, and the words of
+# books/grabar/, the Bible left out
+TR_FIELDS = FIELDS[-3:]
 HEAD = (
     "# Measured by scripts/check-limits.py --record:\n"
     "# sizes in bytes, build in seconds, empty when\n"
-    "# not measured. See notes/limits.md.\n"
+    "# not measured; tr_parts, tr_words: the parts\n"
+    "# and words of books/grabar/ translated,\n"
+    "# grabar_words all its words (the Bible left\n"
+    "# out). See notes/limits.md.\n"
     + "\t".join(FIELDS)
     + "\n"
 )
@@ -144,6 +154,7 @@ def measure(root=ROOT):
     largest files and the text by folder."""
     n, text, part = books(root / "books")
     file = largest_tracked(root)
+    tr = translation(root / "books")
     return {
         "date": datetime.date.today().isoformat(),
         "commit": git(
@@ -158,8 +169,11 @@ def measure(root=ROOT):
         "git": history_size(root),
         "site": "",
         "build": "",
+        "tr_parts": tr["done"],
+        "tr_words": tr["done_words"],
+        "grabar_words": tr["words"],
         "folders": by_folder(root / "books"),
-        "translation": translation(root / "books"),
+        "translation": tr,
     }
 
 
@@ -211,6 +225,20 @@ def closest(m):
     )
 
 
+def translated(m):
+    """The row of the translation: words and parts
+    of books/grabar/ translated, and their share."""
+    tr, all_ = m["tr_words"], m["grabar_words"]
+    t = m.get("translation") or {}
+    parts = f"{m['tr_parts']}"
+    if t.get("parts"):
+        parts += f" / {t['parts']}"
+    return (
+        f"words    {tr:,} / {all_:,} translated"
+        f" {100 * tr / all_:4.0f}%  {parts} parts"
+    )
+
+
 def report(m):
     """The rows for measures m (a dict of FIELDS)."""
     rows = [
@@ -226,6 +254,8 @@ def report(m):
     ]
     if m["build"] != "":
         rows.append(line("build", m["build"], "build"))
+    if m.get("grabar_words"):
+        rows.append(translated(m))
     pct, key = closest(m)
     rows.append(
         f"closest: {key} at {pct:.0f}% ({LIMITS[key][2]})"
@@ -242,14 +272,15 @@ def record(m, path=HISTORY):
         path.write_text(HEAD, encoding="utf-8")
     vals = []
     for f in FIELDS:
-        v = m[f]
+        v = m.get(f, "")
         if f == "build" and v != "":
             v = f"{v:.0f}"
         vals.append(str(v))
     lines = path.read_text("utf-8").splitlines()
     for i, row in enumerate(lines):
         old = row.split("\t")
-        if old[0] == vals[0] and len(old) == len(vals):
+        if old[0] == vals[0] and len(old) <= len(vals):
+            old += [""] * (len(vals) - len(old))
             vals = [v or o for v, o in zip(vals, old)]
             lines[i] = "\t".join(vals)
             break

@@ -59,6 +59,9 @@ def measures(**kw):
         "git": 5000,
         "site": "",
         "build": "",
+        "tr_parts": "",
+        "tr_words": "",
+        "grabar_words": "",
     }
     m.update(kw)
     return m
@@ -84,9 +87,40 @@ def test_record(tmp_path):
     lines = tsv.read_text().splitlines()
     head = [x for x in lines if x.startswith("date")]
     assert head == ["\t".join(cl.FIELDS)]
-    rows = [x.split("\t") for x in lines[-2:]]
-    assert rows[0][-2:] == ["", ""]
-    assert rows[1][-2:] == ["10", "61"]
+    rows = [
+        dict(zip(cl.FIELDS, x.split("\t")))
+        for x in lines[-2:]
+    ]
+    assert (rows[0]["site"], rows[0]["build"]) == ("", "")
+    assert (rows[1]["site"], rows[1]["build"]) == (
+        "10",
+        "61",
+    )
+    # no translation measured: empty fields
+    assert rows[0]["tr_words"] == ""
+
+
+def test_record_translation(tmp_path):
+    tsv = tmp_path / "limits.tsv"
+    # a line of before the translation fields
+    tsv.write_text(
+        cl.HEAD + "2026-11-07\tabc\t1\t2\t3\t4\t5\t6\t7\n"
+    )
+    tr = dict(tr_parts=2, tr_words=30, grabar_words=120)
+    cl.record(measures(**tr), tsv)
+    rows = cl.history(tsv)
+    assert len(rows) == 1
+    assert {k: rows[0][k] for k in tr} == tr
+    # what it did not measure stays
+    assert rows[0]["site"] == 6
+
+
+def test_report_translation():
+    m = measures(tr_parts=2, tr_words=30, grabar_words=120)
+    m["translation"] = {"parts": 5}
+    row = cl.report(m)[-2]
+    assert row.startswith("words    30 / 120 translated")
+    assert row.endswith("25%  2 / 5 parts")
 
 
 def test_record_keeps_one_line_for_a_date(tmp_path):
