@@ -108,6 +108,14 @@ translation: 292 book files, 54.1 MB of text; the site
 321.9 MB (31%); git 86.0 MB (8%); the build 65 s
 (11%). The largest part is unchanged (35%).
 
+On 2026-12-02 (commit d4034fb, after the translations
+of Narekatsi's Gandzer ev Tagher and the other parts
+merged on 2026-12-01 and 12-02): 310 book files (18
+more), 52.2 MB of text; the site 310.3 MB (30%); git
+94.9 MB (9%); the build 73 s (12%). 69 of the 235
+Grabar parts (the Bible left out) are translated, 23%
+of the words. The largest part is unchanged (35%).
+
 Since 29dc9cf (2026-11-14): the site fell from 116 MB
 to 104 MB because the zip of the site is no longer
 built (it was 18 MB; `build-site.py --zip` makes it),
@@ -201,7 +209,7 @@ out: a translated part adds about 250 KB.
   about 15 s.
 - [x] Run `check-limits.py --site --record` after
   each new book or every few translated parts, and
-  compare with the line above (last run 2026-12-01).
+  compare with the line above (last run 2026-12-02).
 - [ ] When the site passes 50% (500 MB): look at
   the word lookups first (only the words of the
   books, fewer or smaller buckets), then at the book
