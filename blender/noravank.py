@@ -1465,9 +1465,15 @@ def render_cams(path, size):
     sc.view_settings.view_transform = "Standard"
     sc.view_settings.exposure = -1.0 if full else 0.0
     sc.render.film_transparent = not full
+    only = arg("only")
     for ob in bpy.data.objects:
         if not full and ob.name in ("terrain", "deep"):
             ob.hide_render = True
+        if only and not ob.name.startswith(
+            tuple(only.split(","))
+        ):
+            if ob.name != "cam":
+                ob.hide_render = True
     cam = bpy.data.objects.new(
         "cam", bpy.data.cameras.new("cam")
     )
@@ -1478,9 +1484,10 @@ def render_cams(path, size):
     sc.render.resolution_percentage = 100
     cam.data.sensor_width = 36
     cam.data.lens = data["fx"] / w * 36
-    only = arg("frames", "")
+    pick = arg("frames", "")
+    tag = arg("tag", "")
     for name, mw in data["frames"].items():
-        if only and name not in only.split(","):
+        if pick and name not in pick.split(","):
             continue
         cam.matrix_world = Matrix(mw)
         iw, ih, ifx = data.get("intr", {}).get(
@@ -1492,7 +1499,7 @@ def render_cams(path, size):
         )
         cam.data.lens = ifx / iw * 36
         sc.render.filepath = os.path.join(
-            OUT, f"ov_{name}.png"
+            OUT, f"ov{tag}_{name}.png"
         )
         bpy.ops.render.render(write_still=True)
 
