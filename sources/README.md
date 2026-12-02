@@ -214,3 +214,16 @@ were found.
 | File | What it is |
 |------|------------|
 | `capitals/<hex>.png` | Ռ and Ց, one copy each, the red ink of the page |
+
+## noravank/
+
+`facade-west.jpg`: the west facade of the two-storey church at
+Noravank (Surb Astvatsatsin, 1339), straightened from one of
+our own drone photographs (`p08`, 2025) for the Blender model
+(`blender/noravank.py`). The photo was placed in a flight-video
+reconstruction (COLMAP), its camera taken from there, and the
+wall seen straight on by projecting it onto a vertical plane
+through the foot of the wall; the slight shear this leaves was
+removed using the facade's axis of symmetry. 140 pixels per
+metre (scale of the model: about 7.5 m per unit, 15%); the
+axis is at column 500 and the ground at row 1470.

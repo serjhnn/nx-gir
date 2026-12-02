@@ -193,6 +193,31 @@ def terr_mat():
     return m
 
 
+def photo_mat(name):
+    """A material of a photo from sources/noravank."""
+    m = bpy.data.materials.new("photo_" + name)
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = nt.nodes["Principled BSDF"]
+    bsdf.inputs["Roughness"].default_value = 0.95
+    bsdf.inputs["Specular IOR Level"].default_value = 0.05
+    tx = nt.nodes.new("ShaderNodeTexImage")
+    tx.image = bpy.data.images.load(
+        os.path.join(
+            HERE, "..", "sources", "noravank", name
+        )
+    )
+    tx.extension = "EXTEND"
+    tx.image.pack()
+    mx = nt.nodes.new("ShaderNodeMixRGB")
+    mx.blend_type = "MULTIPLY"
+    mx.inputs["Fac"].default_value = 1.0
+    mx.inputs["Color2"].default_value = (0.8, 0.8, 0.8, 1)
+    nt.links.new(tx.outputs["Color"], mx.inputs["Color1"])
+    nt.links.new(mx.outputs[0], bsdf.inputs["Base Color"])
+    return m
+
+
 MATS = {}
 
 
@@ -224,6 +249,7 @@ def make_mats():
     )
     MATS["iron"] = mat("iron", (0.10, 0.10, 0.10), 0.4)
     MATS["terr"] = terr_mat()
+    MATS["facade"] = photo_mat("facade-west.jpg")
     MATS["dark"] = mat("dark", (0.02, 0.015, 0.012), 1.0)
 
 
@@ -760,20 +786,47 @@ def roofed(
     seams(name + "s", x, y, z, w, d, h, a, over, ol)
 
 
+FACADE_PX = 140.0  # photo pixels per metre
+FACADE_ROW0 = 1470.0  # image row of the ground (v = 0)
+
+
+def photo_face(name, x, y, a, pts):
+    """A flat face in the wall plane, textured with the
+    straightened photo of the west facade
+    (sources/noravank/facade-west.jpg: 140 px per metre,
+    the axis at column 500, the ground at row 1470).
+    pts are (u, v) in the wall's frame; u grows to the
+    viewer's left."""
+    vs = [(u, 0.0, v) for u, v in pts]
+    ob = from_data(
+        name,
+        place(vs, x, y, 0.0, a),
+        [tuple(range(len(pts)))],
+        "facade",
+    )
+    uv = ob.data.uv_layers.new(name="UV")
+    for i, (u, v) in enumerate(pts):
+        col = (500.0 - u * FACADE_PX) / 1000.0
+        row = (FACADE_ROW0 - v * FACADE_PX) / 1512.0
+        uv.data[i].uv = (col, 1.0 - row)
+    return ob
+
+
 def two_storey(x, y):
     """The two-storey church with the belfry (1339).
 
-    Levels (m): plinth 0.5, lower wall to 3.9, cornice to
-    4.1, upper wall to 6.5, ridge 8.5, drum to 10.0, belfry
-    arcade to 12.7, cone tip 16.0. Proportions from the
-    video reconstruction (walls about half the height, a
-    tall drum and arcade)."""
-    L, W = 9.45, 7.35
-    PL, LOW, UP, RH = 0.5, 3.5, 2.6, 2.4
-    zc = PL + LOW  # cornice
-    zu = zc + 0.2  # upper wall starts
-    zt = zu + UP  # wall top, roof starts
-    box("t_plinth", x, y, 0, L + 1.2, W + 1.2, PL, "stone2")
+    Sizes from the straightened photo of the west facade
+    (about 7.5 m per model unit, 15%): the lower wall 6.0
+    wide to a ledge at 3.0 m; the upper wall 4.5 wide, set
+    back, to eaves at 5.7 m; a steep gable to 8.5 m; the
+    drum as wide as the upper wall."""
+    L, W = 9.45, 6.0
+    PL, LOW, UP, RH = 0.4, 2.6, 2.58, 2.8
+    W2, L2 = 4.5, L - 0.9
+    zc = PL + LOW  # the ledge
+    zu = zc + 0.12
+    zt = zu + UP  # eaves
+    box("t_plinth", x, y, 0, L + 0.4, W + 0.4, PL, "stone2")
     box("t_low", x, y, PL, L, W, LOW, "stone")
     box(
         "t_cornice",
@@ -782,150 +835,55 @@ def two_storey(x, y):
         zc,
         L + 0.3,
         W + 0.3,
-        0.2,
+        0.12,
         "stone2",
     )
-    box(
-        "t_up",
-        x - 0.4,
-        y,
-        zu,
-        L - 0.8,
-        W - 0.8,
-        UP,
-        "stone",
-    )
+    box("t_up", x - 0.45, y, zu, L2, W2, UP, "stone")
     roofed(
-        "t_roof1",
-        x - 0.4,
-        y,
-        zt,
-        W - 0.8,
-        L - 0.8,
-        RH,
-        math.pi / 2,
+        "t_roof1", x - 0.45, y, zt, W2, L2, RH, math.pi / 2
     )
-    roofed("t_roof2", x, y, zt, L - 3.2, W - 0.8, RH)
+    roofed("t_roof2", x, y, zt, L - 3.2, W2, RH - 0.8)
     # apse
     ax = x + L / 2 - 0.2
-    cyl("t_apse", ax, y, PL, 1.9, 5.9, "stone", 16)
+    cyl("t_apse", ax, y, PL, 1.9, 5.3, "stone", 16)
     rib_cone(
         "t_apser",
         ax,
         y,
-        PL + 5.5,
+        PL + 5.3,
         2.0,
         0.1,
         1.6,
         "roof",
         16,
     )
-    # drum and belfry
-    cyl("t_drum", x, y, zt + 0.5, 2.3, 3.6, "stone", 32)
-    top = rotunda(
-        "t_bell", x, y, zt + 4.1, 2.3, 2.2, 12, 3.3
-    )
-    # west facade (lower wall plane x - 4.5, upper x - 4.1)
-    xl = xu = x - L / 2
-    opening("t_door", xl, y, PL, WEST, 1.1, 2.2)
-    blind("t_wl", xl, y + 2.2, PL + 0.4, WEST, 0.9, 2.3)
-    blind("t_wr", xl, y - 2.2, PL + 0.4, WEST, 0.9, 2.3)
-    opening("t_w1", xl, y, 2.9, WEST, 0.36, 0.8, False)
-    # the carved gable (photo p08): a stepped relief, a
-    # figure niche, a cross on a stepped base, a cut-corner
-    # medallion with a rosette, tall blind arches beside it
-    face(
-        "t_f1",
-        xu,
+    # drum and belfry (arcade from 10.9 m)
+    cyl(
+        "t_drum",
+        x,
         y,
-        3.9,
-        WEST,
-        stepped(2.9, 4.7),
-        0.08,
-        "stone2",
-    )
-    face(
-        "t_f2",
-        xu,
-        y,
-        4.0,
-        WEST,
-        stepped(2.6, 4.4),
-        0.14,
+        zt + 0.5,
+        2.3,
+        10.9 - zt - 0.5,
         "stone",
+        32,
     )
-    face(
-        "t_f3",
-        xu,
+    top = rotunda("t_bell", x, y, 10.9, 2.3, 2.2, 12, 3.3)
+    # west facade: the photo on the wall and the gable
+    xl = x - L / 2
+    xu = x - 0.45 - L2 / 2
+    photo_face(
+        "t_fl",
+        xl - 0.01,
         y,
-        4.15,
         WEST,
-        stepped(2.2, 4.0),
-        0.2,
-        "stone2",
+        rect_pts(-W / 2, PL, W / 2, zc),
     )
-    blind("t_nc", xu + 0.2, y, 7.7, WEST, 0.5, 0.8, True)
-    face(
-        "t_cb",
-        xu,
-        y,
-        5.9,
-        WEST,
-        stepped(0.5, 0.45),
-        0.3,
-        "stone",
-    )
-    face(
-        "t_cv",
-        xu,
-        y,
-        6.3,
-        WEST,
-        rect_pts(-0.1, 0, 0.1, 1.2),
-        0.32,
-        "stone",
-    )
-    face(
-        "t_ch",
-        xu,
-        y,
-        7.0,
-        WEST,
-        rect_pts(-0.5, 0, 0.5, 0.2),
-        0.32,
-        "stone",
-    )
-    oct_ = [
-        (
-            u * math.cos(math.pi / 8)
-            - v * math.sin(math.pi / 8),
-            u * math.sin(math.pi / 8)
-            + v * math.cos(math.pi / 8)
-            + 0.95,
-        )
-        for u, v in ngon_pts(0.95, 8)
-    ]
-    face("t_md", xu, y, 4.2, WEST, oct_, 0.3, "stone2")
-    face(
-        "t_ro",
-        xu,
-        y,
-        4.75,
-        WEST,
-        [(u, v + 0.4) for u, v in ngon_pts(0.3, 12)],
-        0.36,
-        "stone",
-    )
-    for sg in (-1, 1):
-        blind(
-            f"t_ba{sg}",
-            xu,
-            y + sg * 3.05,
-            1.0,
-            WEST,
-            0.6,
-            3.3,
-        )
+    gab = [
+        (-W2 / 2, zu), (W2 / 2, zu), (W2 / 2, zt),
+        (0.0, zt + RH), (-W2 / 2, zt),
+    ]  # fmt: skip
+    photo_face("t_fu", xu - 0.01, y, WEST, gab)
     # the long walls: slit windows and a blind arcade
     for sy, a in ((-W / 2, SOUTH), (W / 2, NORTH)):
         for k, ox in enumerate((-2.6, 0.0, 2.6)):
@@ -933,30 +891,30 @@ def two_storey(x, y):
                 f"t_s{a:.0f}{k}",
                 x + ox,
                 y + sy,
-                1.5,
+                1.3,
                 a,
                 0.3,
                 1.0,
                 False,
             )
-        yu = sy * (W - 0.8) / W
+        yu = sy * W2 / W
         for k, ox in enumerate((-2.2, 0.8, 2.6)):
             opening(
                 f"t_u{a:.0f}{k}",
-                x + ox,
+                x + ox - 0.45,
                 y + yu,
-                zu + 0.4,
+                zu + 0.5,
                 a,
                 0.32,
-                1.4,
+                1.3,
                 True,
             )
     # the stair along the south wall to the upper door
-    n, rise, run = 13, zu / 13, 0.38
+    n, rise, run = 10, zu / 10, 0.38
     for i in range(n):
         box(
             f"t_st{i}",
-            x + 1.9 - run * i,
+            x + 1.0 - run * i,
             y - W / 2 - 0.6,
             0.0,
             run,
@@ -964,24 +922,10 @@ def two_storey(x, y):
             rise * (i + 1),
             "stone2",
         )
-    box(
-        "t_para",
-        x - 1.9,
-        y - W / 2 - 1.2,
-        0.0,
-        5.0,
-        0.18,
-        1.0,
-        "stone2",
-    )
+    box("t_para", x - 0.9, y - W / 2 - 1.2, 0.0, 3.8, 0.18,
+        1.0, "stone2")  # fmt: skip
     opening(
-        "t_ud",
-        x - 3.0,
-        y - (W - 0.8) / 2,
-        zu,
-        SOUTH,
-        1.0,
-        1.9,
+        "t_ud", x - 2.6, y - W2 / 2, zu, SOUTH, 1.0, 1.9
     )
     return top
 
@@ -1237,13 +1181,13 @@ def build():
     terrain()
     box("deep", -8, 4, -80, 1500, 1500, 20, "earth")
     paving()
-    # the belfry church is turned 45 degrees against the
+    # the belfry church is turned 59 degrees against the
     # frame of the older church (walls fitted to the cloud)
     group(
         lambda: two_storey(0.0, 0.0),
-        float(arg("bx", 2.5)),
-        float(arg("by", 1.0)),
-        float(arg("brot", -45.0)),
+        float(arg("bx", 2.9)),
+        float(arg("by", 2.1)),
+        float(arg("brot", -59.0)),
     )
     group(
         older_church,
@@ -1266,7 +1210,7 @@ VIEWS = {
     "west": ((-30, 3, 8), (0, 0, 7), 28),
     "gorge": ((36, 24, 15), (0, -8, 5), 30),
     "top": ((0, -10, 90), (0, -10, 0), 36),
-    "facade": ((-9.5, 14.5, 9.0), (-0.8, 4.3, 5.8), 26),
+    "facade": ((-8.8, 21.5, 7.0), (0.5, 6.1, 5.0), 24),
     "belfry": ((-8, -8, 16), (0, 0, 13), 22),
     "older": ((-14, -34, 8), (2, -21, 5), 30),
     "stair": ((8, -16, 6), (0, -3.5, 3), 28),
