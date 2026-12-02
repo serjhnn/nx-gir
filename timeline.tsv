@@ -166,5 +166,6 @@
 2026-12-02	Translation	*	Grigor Narekatsi, Odes and Songs	The 2,327-line collection of hymns and homilies is translated into modern Eastern Armenian, aligned line by line with the Grabar; the machine draft is open for human review.	grabar/grigor-narekatsi/2-gandzer-tagher/01.txt
 2026-12-02	Translation	*	Matthew of Edessa, History	The four parts of the chronicle (952-1136) are in modern Eastern Armenian, the Grabar cut one sentence a line and the translation matched to it; a skipped passage was translated anew, and the machine draft is open for human review.	grabar/matthew-urhayetsi/1-patmutiun/01.txt
 2026-12-02	Books	*	The Chronicle of Edessa, in Syriac	The first book in another language than Armenian: the Syriac Chronicle of Edessa (mid-6th century, Vat. sir. 163), read right to left beside a modern Armenian translation of all 106 sections.	grabar/anonymous-edessa/1-zhamanakagrutiun/01.txt
+2026-12-02	Reader		A test Android app	The site, all books included, packed in an Android app that reads with no network; notes are backed up to the reader's Google Drive by Android.	
 next	Translation		All of Amaran hator in modern Armenian	Then the other works of Grigor Tatevatsi.	
 next	Site		A contents page for each book	What each part of a book is about.	

@@ -904,3 +904,33 @@ def test_place_desc():
         "Բջնի: Բանն էր։"
     )
     assert bs.place_desc("Բջնի", []) == "Բջնի"
+
+
+def test_app_copy(tmp_path, files):
+    # the web folder of the Android app: what the
+    # zip holds, as files
+    out = tmp_path / "site"
+    tsv = tmp_path / "timeline.tsv"
+    tsv.write_text(
+        "2026-10-18\tBooks\t*\tJohn\t\tgrabar/john.txt\n",
+        encoding="utf-8",
+    )
+    bs.build(out, files, tsv)
+    app = tmp_path / "www"
+    (app / "old").mkdir(parents=True)
+    bs.app_copy(out, app)
+    assert not (app / "old").exists()
+    for n in ("index.html", "app.js"):
+        assert (app / n).is_file()
+    assert (
+        app / "data/book/grabar/john.txt.json"
+    ).is_file()
+    for n in ("sw.js", "offline.json", "sitemap.xml"):
+        assert not (app / n).exists()
+    for x in bs.LANGS:
+        assert not (app / x).exists()
+    js = (app / "static.js").read_text("utf-8")
+    assert "NXGIR_STATIC = true" in js
+    assert "NXGIR_BUILD" in js
+    for x in ("NXGIR_COUNT", "NXGIR_SW"):
+        assert x not in js

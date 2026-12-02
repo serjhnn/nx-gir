@@ -629,6 +629,17 @@
   and others), from the user's poster
   `docs/og-poster.png` (art: kept as given),
   scaled and cut to 1200x630
+- `app/`: the Android app (read `app/README.md`
+  first): the published site in a WebView
+  (Capacitor), every book inside. `app/build.sh`
+  builds `app/nxgir.apk` (Android SDK needed; not
+  in git); its web folder `app/www/` is written by
+  `build-site.py --app` (`app_copy()`, tested in
+  `tests/test_site.py`). Changed by hand in
+  `app/android/`: the Back button
+  (`MainActivity.java`) and Auto Backup of the
+  pages' storage to the user's Google Drive
+  (`res/xml/`); icons by `app/icons.py`
 - Linux and Termux only, no Windows support for now.
 
 ## Git

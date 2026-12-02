@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and older: what Auto Backup copies
+     to the user's Google Drive. Only what the
+     pages keep (bookmarks, notes, where you
+     stopped, settings), not the books: those come
+     with the app. As data_extraction_rules.xml. -->
+<full-backup-content>
+  <include domain="root"
+      path="app_webview/Default/Local Storage/" />
+  <include domain="root"
+      path="app_webview/Default/IndexedDB/" />
+</full-backup-content>

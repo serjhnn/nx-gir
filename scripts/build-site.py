@@ -2,7 +2,8 @@
 """Build the published, read-only copy of the web
 reader: plain files for GitHub Pages, no server.
 
-    scripts/build-site.py [--zip] [OUT]   (default: site/)
+    scripts/build-site.py [--zip] [--app DIR] [OUT]
+        (OUT: site/ by default)
 
 It holds the pages of web/ and, under data/, the
 answers `nxgir web` would give, worked out once with
@@ -80,6 +81,10 @@ the whole site as one file to read with no network
         (README.txt, serve.py); linked on the Offline
         page
     download.json    its name and size, not in it
+
+With --app DIR, the same files go into DIR, the web
+folder of the Android app (app_copy(),
+app/README.md).
 
 The test texts of data/ and the user's own texts in
 interpretations/ are left out.
@@ -452,43 +457,49 @@ def offline_list(out):
     )
 
 
+def offline_files(out):
+    """The files of the site that read with no
+    network, as (published path, file): the pages
+    and data, not the pages for search engines, the
+    zip, the worker or static.js (offline_static())."""
+    for p in sorted(out.rglob("*")):
+        rel = p.relative_to(out).as_posix()
+        if (
+            not p.is_file()
+            or rel in (ZIP, MARK, "static.js")
+            or rel == "download.json"
+            or rel.startswith(NOT_OFFLINE)
+        ):
+            continue
+        yield rel, p
+
+
+def offline_static(out):
+    """static.js of a copy read with no network: no
+    visit counter, worker or link to the zip."""
+    static = (out / "static.js").read_text("utf-8")
+    return "".join(
+        x
+        for x in static.splitlines(keepends=True)
+        if x.startswith(("//", "window.NXGIR_STATIC"))
+        or "NXGIR_BUILD" in x
+    )
+
+
 def offline_zip(out):
     """The site as one file, ZIP, to read with no
-    network: the pages and data (not the pages for
-    search engines), a static.js with no visit
-    counter and no link to this file, and
-    scripts/offline/ (README.txt, serve.py: file://
-    cannot read the data files). The address and
-    size of the file go to download.json, which is
-    not in it."""
+    network (offline_files()), with scripts/offline/
+    (README.txt, serve.py: file:// cannot read the
+    data files). The address and size of the file go
+    to download.json, which is not in it."""
     base = "nxgir-site/"
     path = out / ZIP
     with zipfile.ZipFile(
         path, "w", zipfile.ZIP_DEFLATED, compresslevel=9
     ) as z:
-        for p in sorted(out.rglob("*")):
-            rel = p.relative_to(out).as_posix()
-            if (
-                not p.is_file()
-                or p == path
-                or rel == MARK
-                or rel == "static.js"
-                or rel.startswith(NOT_OFFLINE)
-            ):
-                continue
+        for rel, p in list(offline_files(out)):
             z.write(p, base + rel)
-        static = (out / "static.js").read_text("utf-8")
-        z.writestr(
-            base + "static.js",
-            "".join(
-                x
-                for x in static.splitlines(keepends=True)
-                if x.startswith(
-                    ("//", "window.NXGIR_STATIC")
-                )
-                or "NXGIR_BUILD" in x
-            ),
-        )
+        z.writestr(base + "static.js", offline_static(out))
         for p in sorted(
             (ROOT / "scripts/offline").iterdir()
         ):
@@ -496,6 +507,21 @@ def offline_zip(out):
     write_json(
         out / "download.json",
         {"file": ZIP, "bytes": path.stat().st_size},
+    )
+
+
+def app_copy(out, dest):
+    """The site for the Android app (app/README.md)
+    in dest, its web folder: what offline_zip() packs,
+    as files. dest is emptied first."""
+    if dest.exists():
+        shutil.rmtree(dest)
+    for rel, p in offline_files(out):
+        to = dest / rel
+        to.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(p, to)
+    (dest / "static.js").write_text(
+        offline_static(out), "utf-8"
     )
 
 
@@ -2023,6 +2049,11 @@ def size(path):
 def main(argv):
     zip_site = "--zip" in argv
     argv = [a for a in argv if a != "--zip"]
+    app = None
+    if "--app" in argv:
+        i = argv.index("--app")
+        app = Path(argv[i + 1])
+        del argv[i : i + 2]
     out = Path(argv[0]) if argv else ROOT / "site"
     books, dirs, words = build(
         out, shelf_files(), zip_site=zip_site
@@ -2031,6 +2062,9 @@ def main(argv):
         f"{out}: {books} books, {dirs} folders,"
         f" {words} words, {size(out)}"
     )
+    if app:
+        app_copy(out, app)
+        print(f"{app}: {size(app)}")
     return 0
 
 
