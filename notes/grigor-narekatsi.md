@@ -131,3 +131,77 @@ care that a fragment line is not joined with the line
 after it: most slips in part 2 were two Grabar lines
 written as one. Keep the status `machine` until a
 person has reviewed it.
+
+
+## Գանձեր և տաղեր (Գրիգոր Նարեկացի)
+
+Source: Digilib book 3052, `Գանձեր եւ Տաղեր`, one Grabar part:
+`books/grabar/grigor-narekatsi/2-gandzer-tagher/01.txt`.
+The collection is attributed to Grigor Narekatsi by Digilib;
+this is the catalogue's attribution, not an independent
+authentication of every poem.
+
+### Part 1
+
+Translated in full on 2026-12-02 by GPT-6 into modern
+Eastern Armenian. The Grabar and translation each have
+2,327 reader lines; blank-line positions match. The
+reader's Contents extraction gives 36 entries in both
+files at the same line positions. The translation is
+recorded as `machine` in `books/TRANSLATIONS.tsv`.
+It has not been reviewed by a human or a Grabar specialist.
+
+The collection contains 31 principal numbered headings
+from Ա to ԼԱ, alongside subheadings (including Էա, Էբ,
+and ԺԹա) and a separate `Գանձեր` heading. It includes
+hymns and songs on the Resurrection, Nativity, the
+Presentation, Lazarus, Ascension, the Holy Spirit,
+the Church, the Holy Cross, Vardavar and the Dormition,
+as well as homilies on the Nativity, John the Baptist,
+the Holy Spirit, the Church, the Transfiguration,
+and the apostles.
+
+The translation keeps the source's repeated title lines,
+poetic repetitions, and line breaks. One Grabar line has
+unusual punctuation: line 783 ends in `։,` (a full stop
+followed by a comma). The source also has apparent
+transcription or typing irregularities in headings,
+including `ԵԿԵՂԵՑԻՈ8` at line 746 and unusual spellings
+in some headings; these have not been silently changed
+in the Grabar file.
+
+### Terms and readings for human review
+
+- Poetic and rare vocabulary in the opening hymns:
+  `խոլրձան`, `կորնկան`, `սամիք`, `ապրիշիմ`,
+  and `սամոտիք`.
+- Difficult or possibly corrupted forms in later songs:
+  `քաոադեան`, `նշդարենի`, `ստղի-հտղի`,
+  `կարկեհան`, and `հազրէվարդին`.
+- Biblical and place names in the songs and homilies,
+  including Saba, Edom, Bethany, Bethel, Gethsemane,
+  Hermon, Tabor, and Carmel, should be checked against
+  a reliable edition.
+- The long theological passages on the Trinity,
+  Incarnation, Eucharist, and the nature of the Church
+  need specialist review. Some poetic metaphors and
+  compressed constructions have more than one possible
+  reading; the draft gives a best-effort rendering rather
+  than a critical-edition interpretation.
+
+### Points for human review
+
+- Compare the complete collection against a scholarly
+  edition, especially where the Grabar appears garbled
+  or contains unusual compounds and phonetic wordplay.
+- Review the repeated and parallel refrain lines: keep
+  their repetitions and confirm that each fragment is
+  interpreted in context.
+- Check the many biblical allusions and names in the
+  Nativity, Lazarus, Ascension, Transfiguration and
+  Dormition sections.
+- Check the headings with unusual source spellings and
+  verify that the modern Armenian titles accurately
+  describe the corresponding songs and homilies.
+- The translation is a machine draft, not a reviewed
+  scholarly translation.
