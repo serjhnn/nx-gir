@@ -1041,7 +1041,7 @@ def two_storey(x, y):
     roofed("t_roof1", x, y, zt, W2, L2, RH, math.pi / 2)
     # the cross arm: equal gables north and south
     box("t_tr", x + BX, y, zu, W2, W, UP, "stone")
-    roofed("t_roof2", x + BX, y, zt, W2, W, RH)
+    roofed("t_roof2", x + BX, y, zt, W2, W, RH - 0.4)
     # drum and belfry (the base ring at 9.2 m)
     cyl(
         "t_drum",
