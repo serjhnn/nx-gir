@@ -198,13 +198,13 @@ MATS = {}
 
 def make_mats():
     MATS["stone"] = mat(
-        "stone", (0.80, 0.52, 0.36), 0.9, 0.12, 1.0, 2.2
+        "stone", (0.55, 0.29, 0.15), 0.9, 0.12, 1.0, 2.2
     )
     MATS["stone2"] = mat(
-        "stone2", (0.62, 0.40, 0.28), 0.95, 0.15, 1.3, 1.6
+        "stone2", (0.44, 0.24, 0.12), 0.95, 0.15, 1.3, 1.6
     )
     MATS["roof"] = mat(
-        "roof", (0.16, 0.15, 0.13), 0.8, 0.1, 2.0
+        "roof", (0.10, 0.075, 0.06), 0.8, 0.1, 2.0
     )
     MATS["earth"] = mat(
         "earth", (0.50, 0.30, 0.18), 1.0, 0.25, 0.7
@@ -220,7 +220,7 @@ def make_mats():
         (0.3, 0.3, 0.9),
     )
     MATS["paving"] = mat(
-        "paving", (0.55, 0.50, 0.45), 0.9, 0.3, 1.0, 1.2
+        "paving", (0.20, 0.18, 0.16), 0.9, 0.3, 1.0, 1.2
     )
     MATS["iron"] = mat("iron", (0.10, 0.10, 0.10), 0.4)
     MATS["terr"] = terr_mat()
@@ -698,7 +698,7 @@ def terrain():
     )
     for j in range(ny + 1):
         for i in range(nx + 1):
-            r, g, b = (c**2.2 for c in rgb[j, i])
+            r, g, b = (0.7 * c**2.2 for c in rgb[j, i])
             ca.data[j * (nx + 1) + i].color = (r, g, b, 1.0)
     return ob
 
@@ -854,7 +854,7 @@ def two_storey(x, y):
         z0 + 2.0,
         WEST,
         rect_pts(-0.7, 0, 0.7, 0.24),
-        0.3,
+        0.32,
         "stone",
     )
     face(
@@ -867,7 +867,6 @@ def two_storey(x, y):
         0.26,
         "stone2",
     )
-    opening("t_w2", xu, y, z0 + 2.9, WEST, 0.3, 0.7, False)
     for sg in (-1, 1):
         blind(
             f"t_ba{sg}",
@@ -1099,7 +1098,7 @@ def paving():
             a,
         )
 
-    slab("p_a", 0.0, 0.0, 15.0, 12.0)
+    slab("p_a", 0.0, 0.0, 12.5, 10.0)
     slab("p_c", -8.5, 1.5, 6.0, 6.0)
     slab("p_d", 6.0, -6.0, 9.0, 2.4, 0.5)
     slab("p_e", -4.0, -8.0, 18.0, 2.0, 0.05)
@@ -1181,7 +1180,7 @@ def group(fn, tx, ty, deg):
 
 def older_church():
     cruciform(0.0, 0.0)
-    box("p_k", 0.0, 0.0, -0.02, 16.0, 11.5, 0.07, "paving")
+    box("p_k", 0.0, 0.0, -0.02, 13.5, 10.0, 0.07, "paving")
 
 
 def build():

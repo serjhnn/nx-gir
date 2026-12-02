@@ -29,7 +29,7 @@ from scipy.interpolate import griddata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCALE, YAW, A0 = 7.5, np.radians(44.0), (-2.2, 2.4)
-EXT = (-110.0, -120.0, 2.0)  # x0, y0, step (m), 100 x 90
+EXT = (-110.0, -120.0, 1.0)  # x0, y0, step (m)
 
 
 def arg(name, default=None):
@@ -105,7 +105,7 @@ def terrain(rec, R, p0):
     )
     B, _ = to_model(X, R, p0)
     x0, y0, st = EXT
-    nx, ny = 100, 90
+    nx, ny = 200, 180
     gx = x0 + st * np.arange(nx + 1)
     gy = y0 + st * np.arange(ny + 1)
     ix = np.clip(
@@ -121,7 +121,7 @@ def terrain(rec, R, p0):
     for k in np.unique(key):
         m = ok.copy()
         m[ok] = key == k
-        z.flat[k] = np.percentile(B[m, 2], 60)
+        z.flat[k] = np.percentile(B[m, 2], 80)
         rgb.flat[k * 3 : k * 3 + 3] = C[m].mean(0)
     have = ~np.isnan(z)
     gxx, gyy = np.meshgrid(gx, gy)
@@ -135,7 +135,8 @@ def terrain(rec, R, p0):
         lin = griddata(pts, v, (gxx, gyy), "linear")
         near = griddata(pts, v, (gxx, gyy), "nearest")
         out[..., k] = np.where(np.isnan(lin), near, lin)
-    z = ndimage.gaussian_filter(z, 1.0)
+    z = ndimage.median_filter(z, size=7)  # stray points
+    z = ndimage.gaussian_filter(z, 1.5)
     out = ndimage.gaussian_filter(out, (1.0, 1.0, 0))
     np.savez_compressed(
         os.path.join(HERE, "noravank_terrain.npz"),
