@@ -33,7 +33,7 @@ EXT = (-110.0, -120.0, 1.0)  # x0, y0, step (m)
 
 
 def arg(name, default=None):
-    for a in sys.argv[2:]:
+    for a in sys.argv[1:]:
         if a.startswith("--" + name + "="):
             return a.split("=", 1)[1]
     return default
@@ -181,7 +181,134 @@ def cams(rec, R, p0, names, out):
     print(len(frames), "cameras")
 
 
+# the belfry, in the church's frame (see noravank.py)
+BELFRY = dict(
+    world_axis=(3.36 + 0.5 * 0.515, 1.34 - 0.5 * 0.857),
+    turn=-59.0,
+    shift=(-2.75, -1.06, -0.18),  # the photos' own frame
+    z0=9.2,
+    z1=16.4,
+    w=1440,
+    ppm=150.0,
+)
+
+
+def belfry_radius(z):
+    """Radius of the solid belfry parts at height z, or None
+    where the arcade is open (the stack in noravank.py)."""
+    if z < 9.5:
+        return 1.9
+    if z < 9.75:
+        return 1.84
+    if z < 12.3:
+        return None
+    if z < 13.3:
+        return 1.8
+    if z < 13.45:
+        return 1.92
+    if z < 16.35:
+        return 1.95 - 1.85 * (z - 13.45) / 2.9
+    return None
+
+
+def unroll(cams_path, img_dir, out):
+    """Unroll the belfry from the photos that see it:
+    columns are the angle, rows the height."""
+    import cv2
+
+    d = json.load(open(cams_path))
+    b = BELFRY
+    ax = b["world_axis"][0] + b["shift"][0]
+    ay = b["world_axis"][1] + b["shift"][1]
+    w = b["w"]
+    h = int((b["z1"] - b["z0"]) * b["ppm"])
+    acc = np.zeros((h, w, 3))
+    wsum = np.zeros((h, w))
+    th = np.linspace(0, 2 * np.pi, w, endpoint=False)
+    zs = b["z1"] - (np.arange(h) + 0.5) / b["ppm"]
+    R = np.array([belfry_radius(z) or np.nan for z in zs])
+    ang = th + np.radians(b["turn"])
+    X = ax + R[:, None] * np.cos(ang)[None, :]
+    Y = ay + R[:, None] * np.sin(ang)[None, :]
+    Z = np.repeat(zs[:, None] + b["shift"][2], w, 1)
+    P = np.stack([X, Y, Z], -1).reshape(-1, 3)
+    # outward normal (slightly up on the cone)
+    nz = np.where(zs > 13.45, 0.55, 0.0)
+    N = np.stack(
+        [
+            np.cos(ang)[None, :] * np.ones((h, 1)),
+            np.sin(ang)[None, :] * np.ones((h, 1)),
+            np.repeat(nz[:, None], w, 1),
+        ],
+        -1,
+    ).reshape(-1, 3)
+    N /= np.linalg.norm(N, axis=1, keepdims=True)
+    valid = ~np.isnan(P[:, 0])
+    used = []
+    for name, M in d["frames"].items():
+        iw, ih, fx = d["intr"][name]
+        img = cv2.imread(
+            os.path.join(img_dir, name + ".jpg")
+        )
+        if img is None:
+            continue
+        M = np.array(M)
+        cam = M[:3, 3]
+        V = cam[None, :] - P
+        dist = np.linalg.norm(V, axis=1)
+        cosv = np.einsum("ij,ij->i", V, N) / dist
+        c = (
+            np.linalg.inv(M) @ np.c_[P, np.ones(len(P))].T
+        ).T
+        u = fx * c[:, 0] / -c[:, 2] + iw / 2
+        v = -fx * c[:, 1] / -c[:, 2] + ih / 2
+        ok = (
+            valid & (cosv > 0.35) & (c[:, 2] < 0)
+            & (u > 4) & (u < iw - 5)
+            & (v > 4) & (v < ih - 5)
+            & (dist < 40)
+        )  # fmt: skip
+        if ok.sum() < 500:
+            continue
+        wt = np.zeros(len(P))
+        wt[ok] = cosv[ok] ** 2 * (fx / dist[ok])
+        samp = cv2.remap(
+            img.astype(np.float32),
+            u.reshape(h, w).astype(np.float32),
+            v.reshape(h, w).astype(np.float32),
+            cv2.INTER_LINEAR,
+        )
+        acc += samp * wt.reshape(h, w, 1)
+        wsum += wt.reshape(h, w)
+        used.append((name, int(ok.sum())))
+    print("photos used:", used)
+    res = np.where(
+        wsum[..., None] > 0,
+        acc / np.maximum(wsum, 1e-9)[..., None],
+        0,
+    )
+    cover = (wsum > 0) & ~np.isnan(R)[:, None]
+    # fill holes from the nearest column (the far side)
+    res[~cover] = 0
+    cv2.imwrite(
+        out,
+        res.astype(np.uint8),
+        [cv2.IMWRITE_JPEG_QUALITY, 88],
+    )
+    print(
+        "saved",
+        out,
+        res.shape,
+        "coverage",
+        cover.mean().round(2),
+    )
+
+
 def main():
+    if arg("unroll"):
+        return unroll(
+            arg("unroll"), arg("imgs"), arg("out")
+        )
     rec = pycolmap.Reconstruction(sys.argv[1])
     R, p0 = load_align(rec)
     out = arg("out", os.path.join(HERE, "out"))

@@ -227,3 +227,15 @@ through the foot of the wall; the slight shear this leaves was
 removed using the facade's axis of symmetry. 140 pixels per
 metre (scale of the model: about 7.5 m per unit, 15%); the
 axis is at column 500 and the ground at row 1470.
+
+`belfry.jpg`: the belfry's cone of the same church, unrolled
+from eight of our drone photographs (the angle across, the
+height down; 150 px per metre, rows 9.2 to 16.4 m). Each photo's
+camera was placed in the flight-video model; the belfry's
+axis and height in the photos' own frame were found by making
+the photographs agree (the flight video places it 3 m away
+in the model's frame), so the image is a self-consistent skin
+of the cone, not a measurement of where the belfry stands.
+The sector no photo sees is filled from the arches beside it
+(the decoration repeats every 30 degrees). Only the cone is
+used; the band is plain stone in the model.

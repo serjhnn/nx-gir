@@ -193,7 +193,7 @@ def terr_mat():
     return m
 
 
-def photo_mat(name):
+def photo_mat(name, repeat=False):
     """A material of a photo from sources/noravank."""
     m = bpy.data.materials.new("photo_" + name)
     m.use_nodes = True
@@ -207,12 +207,13 @@ def photo_mat(name):
             HERE, "..", "sources", "noravank", name
         )
     )
-    tx.extension = "EXTEND"
+    tx.extension = "REPEAT" if repeat else "EXTEND"
     tx.image.pack()
     mx = nt.nodes.new("ShaderNodeMixRGB")
     mx.blend_type = "MULTIPLY"
     mx.inputs["Fac"].default_value = 1.0
-    mx.inputs["Color2"].default_value = (0.8, 0.8, 0.8, 1)
+    k = 0.5 if repeat else 0.8
+    mx.inputs["Color2"].default_value = (k, k, k, 1)
     nt.links.new(tx.outputs["Color"], mx.inputs["Color1"])
     nt.links.new(mx.outputs[0], bsdf.inputs["Base Color"])
     return m
@@ -250,6 +251,7 @@ def make_mats():
     MATS["iron"] = mat("iron", (0.10, 0.10, 0.10), 0.4)
     MATS["terr"] = terr_mat()
     MATS["facade"] = photo_mat("facade-west.jpg")
+    MATS["belfry"] = photo_mat("belfry.jpg", True)
     MATS["dark"] = mat("dark", (0.02, 0.015, 0.012), 1.0)
 
 
@@ -621,7 +623,7 @@ def rotunda(name, x, y, z, r, cols):
         32,
     )
     zc = z + 0.55
-    colh, rise = 1.5, 0.65
+    colh, rise = 1.9, 0.65
     rc = r - 0.2
     chord = 2 * rc * math.sin(math.pi / cols)
     for i in range(cols):
@@ -671,19 +673,19 @@ def rotunda(name, x, y, z, r, cols):
             "stone",
         )
     zb = zc + colh + rise
-    cyl(name + "band", x, y, zb, r, 0.75, "stone", 32)
+    cyl(name + "band", x, y, zb, r, 1.0, "stone", 32)
     cyl(
         name + "cor",
         x,
         y,
-        zb + 0.75,
+        zb + 1.0,
         r + 0.12,
         0.15,
         "stone2",
         32,
     )
-    top = zb + 0.9
-    rib_cone(
+    top = zb + 1.15
+    cone = rib_cone(
         name + "roof",
         x,
         y,
@@ -691,10 +693,11 @@ def rotunda(name, x, y, z, r, cols):
         r + 0.15,
         0.1,
         2.9,
-        "roof",
+        "belfry",
         24,
-        0.05,
+        0.03,
     )
+    cyl_uv(cone, x, y)
     tip = top + 2.9
     cyl(
         name + "ball",
@@ -708,6 +711,23 @@ def rotunda(name, x, y, z, r, cols):
     )
     cross(name + "x", x, y, tip + 0.2, 1.0)
     return tip + 1.6
+
+
+def cyl_uv(ob, cx, cy, z0=9.2, z1=16.4):
+    """UVs for the unrolled belfry photo: u the angle
+    round the axis (cx, cy), v the height."""
+    me = ob.data
+    uv = me.uv_layers.new(name="UV")
+    for poly in me.polygons:
+        pts = [me.vertices[i].co for i in poly.vertices]
+        us = [
+            math.atan2(p.y - cy, p.x - cx) / (2 * math.pi)
+            for p in pts
+        ]
+        if max(us) - min(us) > 0.5:
+            us = [u + 1.0 if u < 0 else u for u in us]
+        for li, u, p in zip(poly.loop_indices, us, pts):
+            uv.data[li].uv = (u, (p.z - z0) / (z1 - z0))
 
 
 # --- terrain
@@ -842,9 +862,10 @@ def two_storey(x, y):
     wide to a ledge at 3.0 m; the upper wall 4.5 wide, set
     back, to eaves at 5.7 m; a steep gable to 8.5 m; the
     drum as wide as the upper wall."""
-    L, W = 9.45, 6.0
+    L, W = 10.7, 6.0
     PL, LOW, UP, RH = 0.4, 2.6, 2.58, 2.8
-    W2, L2 = 4.5, L - 0.9
+    W2, L2 = 4.5, L - 0.8
+    BX = 0.5  # the crossing, east of the middle
     zc = PL + LOW  # the ledge
     zu = zc + 0.12
     zt = zu + UP  # eaves
@@ -860,11 +881,11 @@ def two_storey(x, y):
         0.12,
         "stone2",
     )
-    box("t_up", x - 0.45, y, zu, L2, W2, UP, "stone")
-    roofed(
-        "t_roof1", x - 0.45, y, zt, W2, L2, RH, math.pi / 2
-    )
-    roofed("t_roof2", x, y, zt, L - 3.2, W2, RH - 0.8)
+    box("t_up", x, y, zu, L2, W2, UP, "stone")
+    roofed("t_roof1", x, y, zt, W2, L2, RH, math.pi / 2)
+    # the cross arm: equal gables north and south
+    box("t_tr", x + BX, y, zu, W2, W, UP, "stone")
+    roofed("t_roof2", x + BX, y, zt, W2, W, RH)
     # apse
     ax = x + L / 2 - 0.2
     cyl("t_apse", ax, y, PL, 1.9, 5.3, "stone", 16)
@@ -882,7 +903,7 @@ def two_storey(x, y):
     # drum and belfry (the base ring at 9.2 m)
     cyl(
         "t_drum",
-        x,
+        x + BX,
         y,
         zt + 0.5,
         1.65,
@@ -890,10 +911,10 @@ def two_storey(x, y):
         "stone",
         32,
     )
-    top = rotunda("t_bell", x, y, 9.2, 1.8, 12)
+    top = rotunda("t_bell", x + BX, y, 9.2, 1.8, 12)
     # west facade: the photo on the wall and the gable
     xl = x - L / 2
-    xu = x - 0.45 - L2 / 2
+    xu = x - L2 / 2
     photo_face(
         "t_fl",
         xl - 0.01,
@@ -920,10 +941,10 @@ def two_storey(x, y):
                 False,
             )
         yu = sy * W2 / W
-        for k, ox in enumerate((-2.2, 0.8, 2.6)):
+        for k, ox in enumerate((-3.0, 4.3)):
             opening(
                 f"t_u{a:.0f}{k}",
-                x + ox - 0.45,
+                x + ox,
                 y + yu,
                 zu + 0.5,
                 a,
@@ -931,6 +952,16 @@ def two_storey(x, y):
                 1.3,
                 True,
             )
+        opening(
+            f"t_g{a:.0f}",
+            x + BX,
+            y + sy,
+            zu + 0.6,
+            a,
+            0.36,
+            1.4,
+            True,
+        )
     # the stair along the south wall to the upper door
     n, rise, run = 10, zu / 10, 0.38
     for i in range(n):
@@ -1207,8 +1238,8 @@ def build():
     # frame of the older church (walls fitted to the cloud)
     group(
         lambda: two_storey(0.0, 0.0),
-        float(arg("bx", 2.9)),
-        float(arg("by", 2.1)),
+        float(arg("bx", 3.36)),
+        float(arg("by", 1.34)),
         float(arg("brot", -59.0)),
     )
     group(
@@ -1233,7 +1264,7 @@ VIEWS = {
     "gorge": ((36, 24, 15), (0, -8, 5), 30),
     "top": ((0, -10, 90), (0, -10, 0), 36),
     "facade": ((-8.8, 21.5, 7.0), (0.5, 6.1, 5.0), 24),
-    "belfry": ((-6.0, 9.0, 14.0), (2.9, 2.1, 12.5), 22),
+    "belfry": ((-3.0, 9.0, 15.5), (3.9, 1.3, 14.5), 22),
     "older": ((-14, -34, 8), (2, -21, 5), 30),
     "stair": ((8, -16, 6), (0, -3.5, 3), 28),
 }
