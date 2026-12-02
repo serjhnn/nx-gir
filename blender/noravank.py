@@ -639,28 +639,98 @@ def arm_gable(name, x, y, a, zu, zt, rh):
             rect_pts(-hw, 0, hw, z1 - z0), dd, mm,
         )  # fmt: skip
     door(name + "w", x, y, 4.0, a, 0.45, 1.0, "rect", 0.13)
-    # the round blind arch and the cross inside it
-    blind(name + "ba", x, y, 5.05, a, 1.9, 2.55)
+    # the broad round arch (springing 6.0, crown 7.45), a
+    # double moulding, and the raking moulding on the edge
+    blind(name + "ba", x, y, 5.05, a, 2.4, 2.4)
     face(
-        name + "x0", x, y, 5.0, a,
-        rect_pts(-0.35, 0, 0.35, 0.1), 0.16, "stone2",
+        name + "bm", x, y, 5.05, a,
+        arch_pts(2.55, 2.5), 0.03, "stone2",
     )  # fmt: skip
+    hw = 2.25
+    for sg in (-1, 1):
+        for o1, o2, dd in (
+            (0.1, 0.17, 0.05),
+            (0.22, 0.27, 0.04),
+        ):
+            ax_, az_ = sg * hw, zt
+            bx_, bz_ = 0.0, zt + rh
+            dx, dz = bx_ - ax_, bz_ - az_
+            ln = math.hypot(dx, dz)
+            nx_, nz_ = -dz / ln, dx / ln
+            if nz_ > 0:
+                nx_, nz_ = -nx_, -nz_
+
+            def cl(u):  # stop at the middle: a clean mitre
+                return sg * max(sg * u, 0.0)
+
+            q = [
+                (ax_ + nx_ * o1, az_ + nz_ * o1),
+                (cl(bx_ + nx_ * o1), bz_ + nz_ * o1),
+                (cl(bx_ + nx_ * o2), bz_ + nz_ * o2),
+                (ax_ + nx_ * o2, az_ + nz_ * o2),
+            ]
+            if sg < 0:
+                q = q[::-1]
+            face(
+                name + f"r{sg}{o1}",
+                x,
+                y,
+                0.0,
+                a,
+                q,
+                dd,
+                "stone2",
+            )
+    # the cross (photo p06): a thin double stem
+    # from a pointed foot above the window frame, a narrow
+    # top with a knob, arms ending in scrolls
     face(
-        name + "xv", x, y, 5.1, a,
-        rect_pts(-0.09, 0, 0.09, 2.05), 0.17, "stone2",
+        name + "xf", x, y, 5.42, a,
+        [(-0.1, 0), (0.1, 0), (0.05, 0.16), (-0.05, 0.16)],
+        0.15, "stone2",
     )  # fmt: skip
-    face(
-        name + "xh", x, y, 6.4, a,
-        rect_pts(-0.55, 0, 0.55, 0.2), 0.17, "stone2",
-    )  # fmt: skip
-    for k, (u, z) in enumerate(
-        ((-0.55, 6.38), (0.55, 6.38), (0.0, 7.0))
-    ):
-        ex, ey = at(u)
+    for k, ux in enumerate((-0.04, 0.04)):
         face(
-            name + f"xe{k}", ex, ey, z, a,
-            rect_pts(-0.13, 0, 0.13, 0.24), 0.17, "stone2",
+            name + f"xv{k}", x, y, 5.55, a,
+            rect_pts(ux - 0.03, 0, ux + 0.03, 1.4),
+            0.17, "stone2",
         )  # fmt: skip
+    face(
+        name + "xt", x, y, 6.6, a,
+        rect_pts(-0.07, 0, 0.07, 0.3), 0.17, "stone2",
+    )  # fmt: skip
+    face(
+        name + "xk", x, y, 6.88, a,
+        [(u, v + 0.07) for u, v in ngon_pts(0.1, 10)],
+        0.18, "stone2",
+    )  # fmt: skip
+    face(
+        name + "xh", x, y, 6.28, a,
+        rect_pts(-0.45, 0, 0.45, 0.2), 0.17, "stone2",
+    )  # fmt: skip
+    for sg in (-1, 1):
+        ex, ey = at(sg * 0.46)
+        face(
+            name + f"xs{sg}", ex, ey, 6.2, a,
+            [(u, v + 0.1) for u, v in ngon_pts(0.13, 12)],
+            0.17, "stone2",
+        )  # fmt: skip
+        face(
+            name + f"xs{sg}b", ex, ey, 6.2, a,
+            [(u, v + 0.1) for u, v in ngon_pts(0.06, 10)],
+            0.19, "stone",
+        )  # fmt: skip
+    # the plait under the window
+    face(
+        name + "kn", x, y, 3.1, a,
+        [(0, 0), (0.12, 0.2), (0, 0.4), (-0.12, 0.2)],
+        0.07, "stone2",
+    )  # fmt: skip
+    face(
+        name + "kn2", x, y, 2.55, a,
+        [(0, 0), (0.12, 0.2), (0, 0.4), (-0.12, 0.2)],
+        0.07, "stone2",
+    )  # fmt: skip
     # tall blind arches (two a side), edge pilasters
     for sg in (-1, 1):
         for k, u in enumerate((1.05, 1.65)):
@@ -1766,6 +1836,12 @@ def build():
 # --- render
 
 VIEWS = {
+    "crossN": (
+        (17.9, 10.6, 6.6),
+        (2.77, 1.4, 6.6),
+        3.4,
+        4.0,
+    ),
     "ortho_N": (
         (17.34, 10.16, 5.0),
         (2.77, 1.405, 5.0),
