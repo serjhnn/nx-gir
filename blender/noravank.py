@@ -906,6 +906,110 @@ def photo_face(name, x, y, a, pts):
     return ob
 
 
+# Walls and gables of the two-storey church, in its frame
+# (x east, y north, z up): name, corner, direction along
+# the base (the wall faces to the right of it), width,
+# height, gable or not. noravank_fit.py --bake paints each
+# from the photographs; MAIN_BOXES hide a wall from them.
+MAIN_FACES = [
+    ("lowS", (-5.35, -3, 0.4), (1, 0), 10.7, 2.6, 0),
+    ("lowN", (5.35, 3, 0.4), (-1, 0), 10.7, 2.6, 0),
+    ("lowE", (5.35, -3, 0.4), (0, 1), 6.0, 2.6, 0),
+    ("upS", (-4.95, -2.25, 3.12), (1, 0), 9.9, 2.58, 0),
+    ("upN", (4.95, 2.25, 3.12), (-1, 0), 9.9, 2.58, 0),
+    ("upE", (4.95, -2.25, 3.12), (0, 1), 4.5, 2.58, 0),
+    ("gabE", (4.95, -2.25, 5.7), (0, 1), 4.5, 2.8, 1),
+    ("armS", (-1.75, -3, 3.12), (1, 0), 4.5, 2.58, 0),
+    ("armN", (2.75, 3, 3.12), (-1, 0), 4.5, 2.58, 0),
+    ("gabS", (-1.75, -3, 5.7), (1, 0), 4.5, 2.8, 1),
+    ("gabN", (2.75, 3, 5.7), (-1, 0), 4.5, 2.8, 1),
+]
+MAIN_BOXES = [  # centre, half sizes
+    ((0, 0, 1.7), (5.35, 3, 1.3)),
+    ((0, 0, 4.41), (4.95, 2.25, 1.29)),
+    ((0.5, 0, 4.41), (2.25, 3, 1.29)),
+]
+
+
+def baked(name):
+    """True when the painted image of a wall is made."""
+    return os.path.exists(
+        os.path.join(
+            HERE,
+            "..",
+            "sources",
+            "noravank",
+            f"main-{name}.jpg",
+        )
+    )
+
+
+def baked_face(f):
+    """Put a baked wall or gable on the church, 1 cm out."""
+    name, o, u2, w, h, tri = f
+    u = (u2[0], u2[1], 0)
+    n = (u2[1], -u2[0], 0)
+    o = [o[i] + n[i] * 0.012 for i in range(3)]
+    if tri:
+        pts = [(0, 0), (w, 0), (w / 2, h)]
+    else:
+        pts = [(0, 0), (w, 0), (w, h), (0, h)]
+    vs = [
+        (o[0] + u[0] * a, o[1] + u[1] * a, o[2] + b)
+        for a, b in pts
+    ]
+    key = "main-" + name
+    if key not in MATS:
+        MATS[key] = photo_mat(f"main-{name}.jpg")
+    ob = from_data(
+        "m_" + name, vs, [tuple(range(len(vs)))], key
+    )
+    uv = ob.data.uv_layers.new(name="UV")
+    for i, (a, b) in enumerate(pts):
+        uv.data[i].uv = (a / w, b / h)
+    return ob
+
+
+def export_faces(path):
+    """Write the faces and boxes (world metres)."""
+    import numpy as np
+
+    deg = float(arg("brot", -59.0))
+    th = math.radians(deg)
+    c, s_ = math.cos(th), math.sin(th)
+    t = np.array(
+        [
+            float(arg("bx", -0.06)),
+            float(arg("by", 0.29)),
+            0.0,
+        ]
+    )
+    R = np.array([[c, -s_, 0], [s_, c, 0], [0, 0, 1.0]])
+
+    def pt(p):
+        return (R @ np.array(p, float) + t).tolist()
+
+    def vec(p):
+        return (R @ np.array(p, float)).tolist()
+
+    out = {"faces": [], "boxes": []}
+    for name, o, u2, wd, h, tri in MAIN_FACES:
+        u, n = (u2[0], u2[1], 0), (u2[1], -u2[0], 0)
+        out["faces"].append(
+            dict(
+                name=name, o=pt(o), u=vec(u), n=vec(n),
+                w=wd, h=h, tri=tri,
+            )
+        )  # fmt: skip
+    for cen, half in MAIN_BOXES:
+        out["boxes"].append(
+            dict(c=pt(cen), half=list(half), rot=deg)
+        )
+    with open(path, "w") as fh:
+        json.dump(out, fh)
+    print("faces", len(out["faces"]))
+
+
 def two_storey(x, y):
     """The two-storey church with the belfry (1339).
 
@@ -980,7 +1084,11 @@ def two_storey(x, y):
     ]  # fmt: skip
     photo_face("t_fu", xu - 0.01, y, WEST, gab)
     # the long walls: slit windows and a blind arcade
-    for sy, a in ((-W / 2, SOUTH), (W / 2, NORTH)):
+    for sy, a in (
+        ()
+        if baked("lowS")
+        else ((-W / 2, SOUTH), (W / 2, NORTH))
+    ):
         for k, ox in enumerate((-2.6, 0.0, 2.6)):
             opening(
                 f"t_s{a:.0f}{k}",
@@ -1032,6 +1140,9 @@ def two_storey(x, y):
     opening(
         "t_ud", x - 2.6, y - W2 / 2, zu, SOUTH, 1.0, 1.9
     )
+    for f in MAIN_FACES:  # (only those made and checked)
+        if baked(f[0]):
+            baked_face(f)
     return top
 
 
@@ -1533,6 +1644,8 @@ def score_church(path):
 def main():
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
+    if arg("faces"):
+        return export_faces(arg("faces"))
     if arg("score"):
         return score_church(arg("score"))
     build()

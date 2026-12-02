@@ -304,7 +304,141 @@ def unroll(cams_path, img_dir, out):
     )
 
 
+def hits_box(o, d, box, dist):
+    """True when the ray o + t d, 0 < t < dist, crosses the
+    box (c, half sizes, turned rot degrees about z)."""
+    th = np.radians(box["rot"])
+    c, s_ = np.cos(th), np.sin(th)
+    R = np.array([[c, s_, 0], [-s_, c, 0], [0, 0, 1.0]])
+    oc = R @ (o - np.array(box["c"]))
+    dc = R @ d
+    h = np.array(box["half"])
+    with np.errstate(divide="ignore", invalid="ignore"):
+        t1, t2 = (-h - oc) / dc, (h - oc) / dc
+    tn = np.nanmax(np.minimum(t1, t2))
+    tf = np.nanmin(np.maximum(t1, t2))
+    return tn < tf and tf > 0 and tn < dist
+
+
+def bake(
+    faces_path, cams_path, img_dir, out_dir, ppm=100.0
+):
+    """Paint each wall from the photographs: each pixel
+    from the photo that sees it best (face-on, near, not
+    hidden by the church itself)."""
+    import cv2
+
+    data = json.load(open(faces_path))
+    d = json.load(open(cams_path))
+    imgs = {}
+    for name in d["frames"]:
+        im = cv2.imread(
+            os.path.join(img_dir, name + ".jpg")
+        )
+        if im is not None:
+            imgs[name] = im
+    os.makedirs(out_dir, exist_ok=True)
+    for f in data["faces"]:
+        o, u, n = (np.array(f[k]) for k in ("o", "u", "n"))
+        w, h = f["w"], f["h"]
+        nu, nv = int(w * ppm), int(h * ppm)
+        a = (np.arange(nu) + 0.5) / ppm
+        b = h - (np.arange(nv) + 0.5) / ppm
+        P = (
+            o[None, None, :]
+            + a[None, :, None] * u[None, None, :]
+            + b[:, None, None] * np.array([0, 0, 1.0])
+        ).reshape(-1, 3)
+        best = np.full(len(P), -1.0)
+        out = np.zeros((len(P), 3), np.float32)
+        order = []
+        for name, M in d["frames"].items():
+            if name not in imgs:
+                continue
+            M = np.array(M)
+            iw, ih, fx = d["intr"][name]
+            cam = M[:3, 3]
+            V = cam[None, :] - P
+            dist = np.linalg.norm(V, axis=1)
+            cosv = (V @ n) / dist
+            c = (
+                np.linalg.inv(M)
+                @ np.c_[P, np.ones(len(P))].T
+            ).T
+            uu = fx * c[:, 0] / -c[:, 2] + iw / 2
+            vv = -fx * c[:, 1] / -c[:, 2] + ih / 2
+            ok = (
+                (cosv > 0.3) & (c[:, 2] < 0) & (dist < 70)
+                & (uu > 3) & (uu < iw - 4)
+                & (vv > 3) & (vv < ih - 4)
+            )  # fmt: skip
+            score = np.where(ok, cosv**2 * fx / dist, -1.0)
+            # drop what the church itself hides
+            idx = np.where(score > best)[0]
+            if len(idx) == 0:
+                continue
+            sel = idx[:: max(1, len(idx) // 3000)]
+            dirs = V[sel] / dist[sel, None]
+            hid = np.zeros(len(sel), bool)
+            for k, q in enumerate(sel):
+                for bx in data["boxes"]:
+                    if hits_box(
+                        P[q] + n * 0.05,
+                        dirs[k],
+                        bx,
+                        dist[q],
+                    ):
+                        hid[k] = True
+                        break
+            order.append(
+                (name, score, uu, vv, idx, sel, hid)
+            )
+            hidden_frac = hid.mean() if len(hid) else 0
+            if hidden_frac > 0.9:
+                continue
+            m = score > best
+            smp = cv2.remap(
+                imgs[name].astype(np.float32),
+                uu.reshape(nv, nu).astype(np.float32),
+                vv.reshape(nv, nu).astype(np.float32),
+                cv2.INTER_LINEAR,
+            ).reshape(-1, 3)
+            if hidden_frac > 0.0:
+                vis = np.ones(len(P), bool)
+                full = np.arange(len(P))
+                near = np.searchsorted(sel, full)
+                near = np.clip(near, 0, len(sel) - 1)
+                vis = ~hid[near]
+                m &= vis
+            out[m] = smp[m]
+            best[m] = score[m]
+        missing = best < 0
+        if missing.any() and (~missing).any():
+            out[missing] = out[~missing].mean(0)
+        img = out.reshape(nv, nu, 3)
+        path = os.path.join(
+            out_dir, "main-" + f["name"] + ".jpg"
+        )
+        cv2.imwrite(
+            path,
+            img.astype(np.uint8),
+            [cv2.IMWRITE_JPEG_QUALITY, 86],
+        )
+        print(
+            f["name"],
+            img.shape,
+            "unseen %.0f%%" % (100 * missing.mean()),
+        )
+
+
 def main():
+    if arg("bake"):
+        return bake(
+            arg("bake"),
+            arg("cams"),
+            arg("imgs"),
+            arg("out"),
+        )
     if arg("unroll"):
         return unroll(
             arg("unroll"), arg("imgs"), arg("out")

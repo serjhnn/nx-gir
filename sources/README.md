@@ -239,3 +239,15 @@ of the cone, not a measurement of where the belfry stands.
 The sector no photo sees is filled from the arches beside it
 (the decoration repeats every 30 degrees). Only the cone is
 used; the band is plain stone in the model.
+
+`main-lowS.jpg`, `main-lowN.jpg`, `main-upS.jpg`, `main-upN.jpg`:
+the south and north walls of the same church, lower and upper,
+each pixel taken from the drone photograph that sees it best
+(face-on, near, not hidden by the church itself;
+`blender/noravank_fit.py --bake`, 100 px per metre). The photos'
+own frame sat about (2.1, 1.6, 1.0) m from the church of the
+flight video, found by making the photographs agree on the
+walls, and the cameras are moved by that before painting. The
+light and shadow of the day stay in the image. The east end and
+the gables were baked too but not kept: the photos do not agree
+on them yet.
