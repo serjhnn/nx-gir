@@ -627,6 +627,19 @@ an independent check of every text in it. (This note
 was `SOURCE.md` in the book's folder, where the
 Library took it for a part of the book.)
 
+| Folder | Work | Digilib | Sections | Parts |
+|--------|------|---------|---------:|------:|
+| `2-gandzer-tagher/` | Գանձեր և տաղեր (Odes and Songs) | [3052](https://www.digilib.am/book/3052/) | 31 | 1 |
+
+The single Grabar part (`01.txt`) has 2,327 reader lines.
+It contains 31 main numbered headings, from Ա to ԼԱ,
+with additional subheadings and a separate `Գանձեր`
+heading. Duplicate title lines are retained. One `։`
+has no following space (line 783, followed by a comma).
+The source also contains apparent typing or transcription
+irregularities in headings, such as `ԵԿԵՂԵՑԻՈ8` at line
+746; the Grabar text is left unchanged.
+
 ## grabar/anania-shirakatsi/
 
 Nineteen works of Anania Shirakatsi (Անանիա Շիրակացի,
