@@ -18,15 +18,25 @@ model of `web/models/glakavank.js`.
   above Mush, as it stood in 1893. The same sources
   and sizes as `web/models/glakavank.js` (copies in
   `sources/glakavank/`).
-- `noravank.py`: Noravank, from 20 drone photographs
-  (sizes estimated, no measured source found: about
-  10-15%). Arched openings, carved gable, a belfry of
-  12 arches, ribbed cones, standing-seam roofs, stone
-  courses on every wall (three brick projections mixed
-  by the normal), the outside stair, the court, ruins
-  and the rock face. Views: `aerial front gorge top
-  facade belfry older stair`. The `.glb` is for a look
-  in a viewer; the web page needs `.gltf` (see below).
+- `noravank.py`: Noravank, fitted to a flight video of
+  the monastery (and 20 earlier photographs). Two churches
+  (the two-storey one with the belfry, and the older
+  cruciform one 21 m to its south), the court wall and
+  gate, ruins, and land from the video's point cloud
+  (`noravank_terrain.npz`, heights and colours). Sizes are
+  not measured: about 7.5 m per model unit, good to 15%
+  (parked cars, the footprint and the roof heights agree).
+  Views: `west aerial gorge top facade belfry older stair`.
+  `--cams=cams.json [--full]` renders from the video's own
+  camera poses, to lay the model over the frames and
+  correct it part by part; `--krot`, `--kx`, `--ky` turn
+  and move the older church.
+- `noravank_fit.py`: makes `cams.json` and the terrain from
+  a COLMAP sparse model of the video (pycolmap, scipy; the
+  frames at 6 per second, OPENCV camera, sequential
+  matching: 124 of 124 frames registered, 69k points,
+  0.55 px). `noravank_align.json` is the ground plane it
+  found. The video and the model are not in git.
 - `renders/`: renders kept to compare with the old
   photographs; `renders/fixes/` the photographs and
   the model side by side, one picture per part

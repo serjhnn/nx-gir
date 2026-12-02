@@ -1,0 +1,191 @@
+"""Noravank: fit the model to the video reconstruction.
+
+Needs numpy, scipy and pycolmap, and a COLMAP sparse model
+of the flight video (sequential matching, OPENCV camera;
+see blender/README.md). Not run by the Blender script.
+
+    python3 blender/noravank_fit.py MODEL_DIR \\
+        [--cams=f0090,f0112] [--out=blender/out]
+
+Writes in the folder of this script:
+  noravank_align.json    ground plane (made once, kept)
+  noravank_terrain.npz   height field + colours (kept)
+and in --out: cams.json, for `noravank.py --cams=`.
+
+The frame: x, y on the ground, z up, metres; the cross
+facade of the two-storey church faces -x. SCALE is not a
+measurement: the cars, the footprint and the roof
+heights agree on about 7.5 m per model unit (15%).
+"""
+
+import json
+import os
+import sys
+
+import numpy as np
+import pycolmap
+from scipy import ndimage
+from scipy.interpolate import griddata
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SCALE, YAW, A0 = 7.5, np.radians(44.0), (-2.2, 2.4)
+EXT = (-110.0, -120.0, 2.0)  # x0, y0, step (m), 100 x 90
+
+
+def arg(name, default=None):
+    for a in sys.argv[2:]:
+        if a.startswith("--" + name + "="):
+            return a.split("=", 1)[1]
+    return default
+
+
+def ground_plane(rec):
+    """Up vector and a point: RANSAC planes by the path."""
+    ids = list(rec.points3D)
+    P = np.array([rec.points3D[i].xyz for i in ids])
+    cams = np.array(
+        [i.projection_center() for i in rec.images.values()]
+    )
+    pool = P[
+        np.linalg.norm(P - np.median(cams, 0), axis=1) < 14
+    ]
+    rng = np.random.default_rng(0)
+    planes = []
+    for _ in range(4):
+        best, bn = None, 0
+        for _ in range(3000):
+            s = pool[
+                rng.choice(len(pool), 3, replace=False)
+            ]
+            n = np.cross(s[1] - s[0], s[2] - s[0])
+            if np.linalg.norm(n) < 1e-9:
+                continue
+            n /= np.linalg.norm(n)
+            c = (np.abs((pool - s[0]) @ n) < 0.12).sum()
+            if c > bn:
+                bn, best = c, (n, s[0])
+        n, p = best
+        side = np.sign(((cams - p) @ n).mean())
+        planes.append((n * side, p))
+        pool = pool[np.abs((pool - p) @ n) >= 0.12]
+    up = np.mean([n for n, _ in planes], 0)
+    up /= np.linalg.norm(up)
+    a = np.cross(up, [1, 0, 0])
+    a /= np.linalg.norm(a)
+    R = np.stack([a, np.cross(up, a), up])
+    return R, planes[0][1]
+
+
+def load_align(rec):
+    path = os.path.join(HERE, "noravank_align.json")
+    if not os.path.exists(path):
+        R, p0 = ground_plane(rec)
+        with open(path, "w") as f:
+            json.dump(
+                {"R": R.tolist(), "p0": p0.tolist()}, f
+            )
+    d = json.load(open(path))
+    return np.array(d["R"]), np.array(d["p0"])
+
+
+def to_model(X, R, p0):
+    """Points in the COLMAP frame to model metres."""
+    c, s = np.cos(YAW), np.sin(YAW)
+    Rz = np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+    A = (X - p0) @ R.T - np.array([*A0, 0.0])
+    return SCALE * A @ Rz.T, Rz
+
+
+def terrain(rec, R, p0):
+    ids = list(rec.points3D)
+    X = np.array([rec.points3D[i].xyz for i in ids])
+    C = (
+        np.array([rec.points3D[i].color for i in ids])
+        / 255.0
+    )
+    B, _ = to_model(X, R, p0)
+    x0, y0, st = EXT
+    nx, ny = 100, 90
+    gx = x0 + st * np.arange(nx + 1)
+    gy = y0 + st * np.arange(ny + 1)
+    ix = np.clip(
+        ((B[:, 0] - x0) / st).astype(int), -1, nx + 1
+    )
+    iy = np.clip(
+        ((B[:, 1] - y0) / st).astype(int), -1, ny + 1
+    )
+    ok = (ix >= 0) & (ix <= nx) & (iy >= 0) & (iy <= ny)
+    z = np.full((ny + 1, nx + 1), np.nan)
+    rgb = np.zeros((ny + 1, nx + 1, 3))
+    key = iy[ok] * (nx + 1) + ix[ok]
+    for k in np.unique(key):
+        m = ok.copy()
+        m[ok] = key == k
+        z.flat[k] = np.percentile(B[m, 2], 60)
+        rgb.flat[k * 3 : k * 3 + 3] = C[m].mean(0)
+    have = ~np.isnan(z)
+    gxx, gyy = np.meshgrid(gx, gy)
+    pts = np.stack([gxx[have], gyy[have]], 1)
+    lin = griddata(pts, z[have], (gxx, gyy), "linear")
+    near = griddata(pts, z[have], (gxx, gyy), "nearest")
+    z = np.where(np.isnan(lin), near, lin)
+    out = np.zeros_like(rgb)
+    for k in range(3):
+        v = rgb[..., k][have]
+        lin = griddata(pts, v, (gxx, gyy), "linear")
+        near = griddata(pts, v, (gxx, gyy), "nearest")
+        out[..., k] = np.where(np.isnan(lin), near, lin)
+    z = ndimage.gaussian_filter(z, 1.0)
+    out = ndimage.gaussian_filter(out, (1.0, 1.0, 0))
+    np.savez_compressed(
+        os.path.join(HERE, "noravank_terrain.npz"),
+        z=z.astype(np.float16),
+        rgb=(out * 255).astype(np.uint8),
+        ext=np.array(EXT),
+    )
+    print(
+        "terrain",
+        z.shape,
+        z.min().round(1),
+        z.max().round(1),
+    )
+
+
+def cams(rec, R, p0, names, out):
+    _, Rz = to_model(np.zeros((1, 3)), R, p0)
+    frames = {}
+    for im in rec.images.values():
+        nm = im.name.split(".")[0]
+        if nm not in names:
+            continue
+        c2w = im.cam_from_world().inverse()
+        Rcw = c2w.rotation.matrix()
+        pos, _ = to_model(c2w.translation[None], R, p0)
+        ax = [Rz @ (R @ Rcw[:, k]) for k in range(3)]
+        M = np.eye(4)
+        M[:3, 0], M[:3, 1], M[:3, 2] = ax[0], -ax[1], -ax[2]
+        M[:3, 3] = pos[0]
+        frames[nm] = M.tolist()
+        cam = rec.cameras[im.camera_id]
+    data = {
+        "size": [cam.width, cam.height],
+        "fx": cam.params[0],
+        "frames": frames,
+    }
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "cams.json"), "w") as f:
+        json.dump(data, f)
+    print(len(frames), "cameras")
+
+
+def main():
+    rec = pycolmap.Reconstruction(sys.argv[1])
+    R, p0 = load_align(rec)
+    out = arg("out", os.path.join(HERE, "out"))
+    if arg("cams"):
+        cams(rec, R, p0, arg("cams").split(","), out)
+    else:
+        terrain(rec, R, p0)
+
+
+main()

@@ -14,6 +14,7 @@ x east, y north, z up. The cliff is to the west, the
 gorge to the north and east.
 """
 
+import json
 import math
 import os
 import sys
@@ -46,6 +47,7 @@ def mat(
 ):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
+    m.diffuse_color = (*color, 1)
     nt = m.node_tree
     bsdf = nt.nodes["Principled BSDF"]
     bsdf.inputs["Roughness"].default_value = rough
@@ -163,6 +165,34 @@ def brick3(nt, mp, base, scale):
     return mx.outputs[0]
 
 
+def terr_mat():
+    """Ground coloured by the video points, with grain."""
+    m = bpy.data.materials.new("terr")
+    m.use_nodes = True
+    nt = m.node_tree
+    bsdf = nt.nodes["Principled BSDF"]
+    bsdf.inputs["Roughness"].default_value = 1.0
+    bsdf.inputs["Specular IOR Level"].default_value = 0.05
+    vc = nt.nodes.new("ShaderNodeVertexColor")
+    vc.layer_name = "Col"
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    nz = nt.nodes.new("ShaderNodeTexNoise")
+    nz.inputs["Scale"].default_value = 1.2
+    nz.inputs["Detail"].default_value = 10.0
+    nt.links.new(tc.outputs["Object"], nz.inputs["Vector"])
+    mx = nt.nodes.new("ShaderNodeMixRGB")
+    mx.blend_type = "MULTIPLY"
+    mx.inputs["Fac"].default_value = 0.5
+    nt.links.new(vc.outputs[0], mx.inputs["Color1"])
+    nt.links.new(nz.outputs["Fac"], mx.inputs["Color2"])
+    nt.links.new(mx.outputs[0], bsdf.inputs["Base Color"])
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.4
+    nt.links.new(nz.outputs["Fac"], bp.inputs["Height"])
+    nt.links.new(bp.outputs[0], bsdf.inputs["Normal"])
+    return m
+
+
 MATS = {}
 
 
@@ -193,6 +223,7 @@ def make_mats():
         "paving", (0.55, 0.50, 0.45), 0.9, 0.3, 1.0, 1.2
     )
     MATS["iron"] = mat("iron", (0.10, 0.10, 0.10), 0.4)
+    MATS["terr"] = terr_mat()
     MATS["dark"] = mat("dark", (0.02, 0.015, 0.012), 1.0)
 
 
@@ -617,29 +648,6 @@ def rotunda(name, x, y, z, r, h, cols, roof_h):
 # --- terrain
 
 
-def hnoise(x, y):
-    return (
-        math.sin(x * 0.9 + y * 0.3) * math.cos(y * 0.7)
-        + 0.5 * math.sin(x * 2.1 - y * 1.7)
-        + 0.25 * math.sin(x * 4.3 + y * 3.9)
-    )
-
-
-def ground(x, y):
-    """Height of the land: a terrace by the cliff, the gorge
-    falling away to the north and east."""
-    z = 0.0
-    if x > 12:
-        z -= 0.55 * (x - 12) ** 1.25
-    if y > 14:
-        z -= 0.5 * (y - 14) ** 1.3
-    if y < -12:
-        z -= 0.25 * (-12 - y) ** 1.3
-    if x < -22:
-        z += 0.9 * (-22 - x) ** 1.15
-    return z
-
-
 def grid(name, n, m, f, mat_name):
     """A mesh over an n x m grid; f(i, j) gives a point."""
     bm = bmesh.new()
@@ -666,43 +674,33 @@ def grid(name, n, m, f, mat_name):
 
 
 def terrain():
-    n, size = 130, 130.0
+    """Land from the video: a height field and colours made
+    by noravank_fit.py from the reconstruction. The court is
+    held flat, the slopes follow the cloud."""
+    import numpy as np
+
+    d = np.load(os.path.join(HERE, "noravank_terrain.npz"))
+    z = d["z"].astype(float)
+    rgb = d["rgb"].astype(float) / 255.0
+    x0, y0, st = (float(v) for v in d["ext"])
+    ny, nx = z.shape[0] - 1, z.shape[1] - 1
 
     def f(i, j):
-        x = -size / 2 + size * i / n - 8
-        y = -size / 2 + size * j / n + 4
-        dx = max(-27.0 - x, 0.0, x - 13.0)
-        dy = max(-11.0 - y, 0.0, y - 15.0)
-        amp = min(1.0, math.hypot(dx, dy) / 8.0)
-        z = ground(x, y) + 0.3 * amp * hnoise(x, y)
-        return (x, y, z)
+        x, y = x0 + st * i, y0 + st * j
+        dx = max(-14.0 - x, 0.0, x - 18.0)
+        dy = max(-34.0 - y, 0.0, y - 14.0)
+        w = min(1.0, math.hypot(dx, dy) / 12.0)
+        return (x, y, -0.05 + w * (z[j, i] + 0.05))
 
-    return grid("terrain", n, n, f, "earth")
-
-
-def cliff_x(y, z):
-    """Rock face: leaning back, with ledges and gullies."""
-    ledge = max(0.0, math.sin(z * 0.8 + y * 0.05)) ** 3
-    return (
-        -27.0
-        - 0.22 * z
-        - 1.6 * ledge
-        + 1.4 * math.sin(y * 0.45 + z * 0.12)
-        + 0.9 * math.sin(y * 0.19 - z * 0.27)
-        + 0.5 * math.sin(y * 1.3 + z * 0.6)
+    ob = grid("terrain", nx, ny, f, "terr")
+    ca = ob.data.color_attributes.new(
+        "Col", "FLOAT_COLOR", "POINT"
     )
-
-
-def cliff():
-    """The red rock wall behind the monastery."""
-    ny, nz = 90, 40
-
-    def f(i, j):
-        y = -34 + 80 * i / ny
-        z = -3 + 66 * j / nz
-        return (cliff_x(y, z), y, z)
-
-    return grid("cliff", ny, nz, f, "cliff")
+    for j in range(ny + 1):
+        for i in range(nx + 1):
+            r, g, b = (c**2.2 for c in rgb[j, i])
+            ca.data[j * (nx + 1) + i].color = (r, g, b, 1.0)
+    return ob
 
 
 # --- buildings
@@ -746,24 +744,31 @@ def roofed(
 
 
 def two_storey(x, y):
-    """The two-storey church with the belfry (1339)."""
+    """The two-storey church with the belfry (1339).
+
+    Levels (m): plinth 0.5, lower wall to 3.9, cornice to
+    4.1, upper wall to 6.5, ridge 8.5, drum to 10.0, belfry
+    arcade to 12.7, cone tip 16.0. Proportions from the
+    video reconstruction (walls about half the height, a
+    tall drum and arcade)."""
     L, W = 9.0, 7.0
-    box(
-        "t_plinth", x, y, 0, L + 1.2, W + 1.2, 0.5, "stone2"
-    )
-    box("t_low", x, y, 0.5, L, W, 4.4, "stone")
+    PL, LOW, UP, RH = 0.5, 3.4, 2.4, 2.0
+    zc = PL + LOW  # cornice
+    zu = zc + 0.2  # upper wall starts
+    zt = zu + UP  # wall top, roof starts
+    box("t_plinth", x, y, 0, L + 1.2, W + 1.2, PL, "stone2")
+    box("t_low", x, y, PL, L, W, LOW, "stone")
     box(
         "t_cornice",
         x,
         y,
-        4.9,
+        zc,
         L + 0.3,
         W + 0.3,
         0.2,
         "stone2",
     )
-    box("t_up", x, y, 5.1, L - 0.8, W - 0.8, 3.8, "stone")
-    zt = 8.9
+    box("t_up", x, y, zu, L - 0.8, W - 0.8, UP, "stone")
     roofed(
         "t_roof1",
         x,
@@ -771,35 +776,44 @@ def two_storey(x, y):
         zt,
         W - 0.8,
         L - 0.8,
-        3.0,
+        RH,
         math.pi / 2,
     )
-    roofed("t_roof2", x, y, zt, L - 3.2, W - 0.8, 3.0)
+    roofed("t_roof2", x, y, zt, L - 3.2, W - 0.8, RH)
     # apse
     ax = x + L / 2 - 0.2
-    cyl("t_apse", ax, y, 0.5, 1.9, 6.5, "stone", 16)
+    cyl("t_apse", ax, y, PL, 1.9, 5.5, "stone", 16)
     rib_cone(
-        "t_apser", ax, y, 7.0, 2.0, 0.1, 1.6, "roof", 16
+        "t_apser",
+        ax,
+        y,
+        PL + 5.5,
+        2.0,
+        0.1,
+        1.6,
+        "roof",
+        16,
     )
     # drum and belfry
-    cyl("t_drum", x, y, zt + 0.5, 2.0, 2.3, "stone", 32)
+    cyl("t_drum", x, y, zt + 0.5, 2.0, 3.0, "stone", 32)
     top = rotunda(
-        "t_bell", x, y, zt + 2.8, 2.0, 1.45, 12, 3.3
+        "t_bell", x, y, zt + 3.5, 2.0, 1.7, 12, 3.3
     )
     # west facade (lower wall plane x - 4.5, upper x - 4.1)
     xl, xu = x - L / 2, x - L / 2 + 0.4
-    opening("t_door", xl, y, 0.5, WEST, 1.1, 2.3)
-    blind("t_wl", xl, y + 2.2, 0.9, WEST, 0.9, 2.6)
-    blind("t_wr", xl, y - 2.2, 0.9, WEST, 0.9, 2.6)
-    opening("t_w1", xl, y, 3.2, WEST, 0.36, 0.9, False)
+    opening("t_door", xl, y, PL, WEST, 1.1, 2.2)
+    blind("t_wl", xl, y + 2.2, PL + 0.4, WEST, 0.9, 2.3)
+    blind("t_wr", xl, y - 2.2, PL + 0.4, WEST, 0.9, 2.3)
+    opening("t_w1", xl, y, 2.9, WEST, 0.36, 0.8, False)
     # the carved gable: stepped frames, cross, medallion
+    z0 = zu + 0.15
     face(
         "t_f1",
         xu,
         y,
-        5.3,
+        z0,
         WEST,
-        arch_pts(3.6, 6.3, True),
+        arch_pts(3.4, 4.1, True),
         0.08,
         "stone2",
     )
@@ -807,9 +821,9 @@ def two_storey(x, y):
         "t_f2",
         xu,
         y,
-        5.5,
+        z0 + 0.15,
         WEST,
-        arch_pts(3.0, 5.7, True),
+        arch_pts(2.9, 3.7, True),
         0.14,
         "stone",
     )
@@ -817,9 +831,9 @@ def two_storey(x, y):
         "t_f3",
         xu,
         y,
-        5.8,
+        z0 + 0.4,
         WEST,
-        arch_pts(2.3, 4.9, True),
+        arch_pts(2.3, 3.1, True),
         0.2,
         "stone2",
     )
@@ -827,9 +841,9 @@ def two_storey(x, y):
         "t_cv",
         xu,
         y,
-        7.4,
+        z0 + 1.2,
         WEST,
-        rect_pts(-0.14, 0, 0.14, 3.0),
+        rect_pts(-0.12, 0, 0.12, 2.1),
         0.3,
         "stone",
     )
@@ -837,9 +851,9 @@ def two_storey(x, y):
         "t_ch",
         xu,
         y,
-        8.4,
+        z0 + 2.0,
         WEST,
-        rect_pts(-0.8, 0, 0.8, 0.28),
+        rect_pts(-0.7, 0, 0.7, 0.24),
         0.3,
         "stone",
     )
@@ -847,22 +861,22 @@ def two_storey(x, y):
         "t_md",
         xu,
         y,
-        6.35,
+        z0 + 0.9,
         WEST,
-        [(u, v + 0.0) for u, v in ngon_pts(0.55)],
+        [(u, v + 0.0) for u, v in ngon_pts(0.5)],
         0.26,
         "stone2",
     )
-    opening("t_w2", xu, y, 9.7, WEST, 0.34, 0.8, False)
+    opening("t_w2", xu, y, z0 + 2.9, WEST, 0.3, 0.7, False)
     for sg in (-1, 1):
         blind(
             f"t_ba{sg}",
             xu,
-            y + sg * 2.45,
-            5.5,
+            y + sg * 2.4,
+            z0 + 0.1,
             WEST,
-            0.6,
-            2.7,
+            0.55,
+            2.0,
         )
     # the long walls: slit windows and a blind arcade
     for sy, a in ((-W / 2, SOUTH), (W / 2, NORTH)):
@@ -871,7 +885,7 @@ def two_storey(x, y):
                 f"t_s{a:.0f}{k}",
                 x + ox,
                 y + sy,
-                1.6,
+                1.5,
                 a,
                 0.3,
                 1.0,
@@ -883,14 +897,14 @@ def two_storey(x, y):
                 f"t_u{a:.0f}{k}",
                 x + ox,
                 y + yu,
-                6.4,
+                zu + 0.4,
                 a,
                 0.32,
-                1.5,
+                1.4,
                 True,
             )
     # the stair along the south wall to the upper door
-    n, rise, run = 15, 4.9 / 15, 0.38
+    n, rise, run = 13, zu / 13, 0.38
     for i in range(n):
         box(
             f"t_st{i}",
@@ -907,19 +921,19 @@ def two_storey(x, y):
         x - 1.9,
         y - W / 2 - 1.2,
         0.0,
-        6.0,
+        5.0,
         0.18,
         1.0,
         "stone2",
     )
     opening(
         "t_ud",
-        x - 3.8,
+        x - 3.0,
         y - (W - 0.8) / 2,
-        4.9,
+        zu,
         SOUTH,
         1.0,
-        2.1,
+        1.9,
     )
     return top
 
@@ -1040,7 +1054,7 @@ def wall_run(name, pts, h=1.3, t=0.7):
         L = math.hypot(x1 - x0, y1 - y0)
         a = math.atan2(y1 - y0, x1 - x0)
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-        z0 = ground(cx, cy) - 0.3
+        z0 = -0.4
         box(
             f"{name}{i}",
             cx,
@@ -1086,7 +1100,6 @@ def paving():
         )
 
     slab("p_a", 0.0, 0.0, 15.0, 12.0)
-    slab("p_b", -17.0, 3.0, 16.0, 11.5)
     slab("p_c", -8.5, 1.5, 6.0, 6.0)
     slab("p_d", 6.0, -6.0, 9.0, 2.4, 0.5)
     slab("p_e", -4.0, -8.0, 18.0, 2.0, 0.05)
@@ -1151,39 +1164,56 @@ def ruins():
         )
 
 
+def group(fn, tx, ty, deg):
+    """Build with fn() at the origin, then turn the new
+    objects by deg about z and move them to tx, ty."""
+    from mathutils import Matrix
+
+    before = set(bpy.data.objects.keys())
+    fn()
+    m = Matrix.Translation((tx, ty, 0)) @ Matrix.Rotation(
+        math.radians(deg), 4, "Z"
+    )
+    for ob in bpy.data.objects:
+        if ob.name not in before:
+            ob.data.transform(m)
+
+
+def older_church():
+    cruciform(0.0, 0.0)
+    box("p_k", 0.0, 0.0, -0.02, 16.0, 11.5, 0.07, "paving")
+
+
 def build():
     make_mats()
     terrain()
-    cliff()
-    box("deep", -8, 4, -60, 1500, 1500, 20, "earth")
+    box("deep", -8, 4, -80, 1500, 1500, 20, "earth")
     paving()
     two_storey(0.0, 0.0)
-    cruciform(-17.0, 3.0)
+    group(
+        older_church,
+        float(arg("kx", 2.0)),
+        float(arg("ky", -21.0)),
+        float(arg("krot", 0.0)),
+    )
     ruins()
     small_house("h1", -9.0, 15.0, 0.1)
     small_house("h2", -17.0, 12.5, -0.2)
-    wall_run("wallE", [(12, -10), (13, 4), (11, 14)], 1.4)
-    wall_run(
-        "wallS", [(-26, -10), (-8, -10.5), (12, -10)], 1.2
-    )
-    wall_run(
-        "wallN",
-        [(-26, 8.5), (-26, 18), (-12, 22)],
-        1.6,
-        0.9,
-    )
+    # the east wall of the court, with a gate (video frames)
+    wall_run("wallE", [(15.5, -33), (16.3, -5)], 1.4)
+    wall_run("wallF", [(16.3, -2), (14.5, 16)], 1.4)
 
 
 # --- render
 
 VIEWS = {
-    "aerial": ((24, -26, 20), (-6, 3, 4), 28),
-    "front": ((-6, -34, 8), (-6, 2, 6), 35),
-    "gorge": ((30, 26, 16), (-6, 2, 5), 30),
-    "top": ((-8, 3, 70), (-8, 3, 0), 40),
-    "facade": ((-15, -5, 4), (-4.5, 0, 6.5), 30),
-    "belfry": ((-9, -9, 14), (0, 0, 13), 22),
-    "older": ((-9, -17, 7), (-17, 3, 5), 30),
+    "aerial": ((28, -34, 20), (0, -10, 5), 30),
+    "west": ((-30, 3, 8), (0, 0, 7), 28),
+    "gorge": ((36, 24, 15), (0, -8, 5), 30),
+    "top": ((0, -10, 90), (0, -10, 0), 36),
+    "facade": ((-16, 3, 5), (-4.5, 0, 6.5), 30),
+    "belfry": ((-8, -8, 16), (0, 0, 13), 22),
+    "older": ((-14, -34, 8), (2, -21, 5), 30),
     "stair": ((8, -16, 6), (0, -3.5, 3), 28),
 }
 
@@ -1196,7 +1226,7 @@ def setup_world():
     sky.sky_type = "NISHITA"
     sky.sun_elevation = math.radians(30)
     sky.sun_rotation = math.radians(250)
-    sky.sun_intensity = 0.7
+    sky.sun_intensity = 0.45
     nt.links.new(
         sky.outputs[0], nt.nodes["Background"].inputs[0]
     )
@@ -1213,8 +1243,8 @@ def look(cam, target):
 def render(views, size):
     sc = bpy.context.scene
     sc.render.engine = "CYCLES"
-    sc.view_settings.view_transform = "Standard"
-    sc.view_settings.exposure = -1.0
+    sc.view_settings.view_transform = "Filmic"
+    sc.view_settings.exposure = -0.6
     sc.cycles.samples = 48
     sc.cycles.use_denoising = True
     sc.render.resolution_x = size
@@ -1233,6 +1263,44 @@ def render(views, size):
         bpy.ops.render.render(write_still=True)
 
 
+def render_cams(path, size):
+    """Render the buildings from camera poses (a json from
+    noravank_fit.py) to compare with the video frames."""
+    from mathutils import Matrix
+
+    data = json.load(open(path))
+    sc = bpy.context.scene
+    sc.render.engine = "CYCLES"
+    full = "--full" in ARGS
+    sc.cycles.samples = 40 if full else 6
+    sc.cycles.use_denoising = full
+    sc.view_settings.view_transform = "Standard"
+    sc.view_settings.exposure = -1.0 if full else 0.0
+    sc.render.film_transparent = not full
+    for ob in bpy.data.objects:
+        if not full and ob.name in ("terrain", "deep"):
+            ob.hide_render = True
+    cam = bpy.data.objects.new(
+        "cam", bpy.data.cameras.new("cam")
+    )
+    bpy.context.collection.objects.link(cam)
+    sc.camera = cam
+    w, h = data["size"]
+    sc.render.resolution_x, sc.render.resolution_y = w, h
+    sc.render.resolution_percentage = 100
+    cam.data.sensor_width = 36
+    cam.data.lens = data["fx"] / w * 36
+    only = arg("frames", "")
+    for name, mw in data["frames"].items():
+        if only and name not in only.split(","):
+            continue
+        cam.matrix_world = Matrix(mw)
+        sc.render.filepath = os.path.join(
+            OUT, f"ov_{name}.png"
+        )
+        bpy.ops.render.render(write_still=True)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -1247,7 +1315,9 @@ def main():
             export_format="GLB",
             export_apply=True,
         )
-    if "--no-render" not in ARGS:
+    if arg("cams"):
+        render_cams(arg("cams"), 0)
+    elif "--no-render" not in ARGS:
         views = arg("views", ",".join(VIEWS)).split(",")
         render(views, int(arg("size", 960)))
 
