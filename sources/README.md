@@ -274,12 +274,15 @@ frame to 1.9 m, relief figures in the arch), the flights (feet 2.3 m
 from the middle, landing 0.8 m wide), the carved stele on a block
 by the south wall and a carved panel by the north flight.
 
-From the same ground photo, the south cross-arm gable (its straightened
-face, the five known corners agreeing within 0.15 m): the narrow
-window 1.5 m east of the middle (0.3 m wide, 1.0 m high, a stepped
-frame 0.8 m wide), a row of three small blind arches above it, a
-tall blind arch with colonnettes on the west side, a small niche
-high in the gable, a pilaster at each edge, and a rounded bay
-filling the inside corner against the east arm. The north gable is
-the same turned half way round, which the photographs do not
-show; it is an assumption.
+The cross-arm gables (`arm_gable()` in blender/noravank.py) were
+measured on our own drone photograph p06 of the north one: a single
+rectangular window (about 0.6 x 1.25 m) in the middle in a stepped
+frame with a band below it, a cross (about 1.1 m across, 1.6 m
+tall) inside a round blind arch that follows the gable, two tall
+narrow blind arches on each side and a pilaster at each edge. The
+south gable is built the same, as the north one's window is in the
+middle and the church looks two-fold symmetric. A ground photo of the
+south gable (see above) seemed to put its window 1.5 m east of the
+middle, which came from straightening it with corners that did not
+all lie on the gable plane, so it was set aside. A rounded bay fills
+each inside corner of the crossing.

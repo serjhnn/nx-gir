@@ -569,15 +569,18 @@ def opening(name, x, y, z, a, w, h, pointed=True, d=0.1):
 
 def door(name, x, y, z, a, w, h, pointed=False, d=0.1):
     """A door: a stone frame and a dark panel in front of it
-    (the opening sits in front of any arch behind it)."""
-    face(
-        name + "f", x, y, z, a,
-        arch_pts(w + 0.2, h + 0.1, pointed), d, "stone2",
-    )  # fmt: skip
-    face(
-        name + "h", x, y, z, a,
-        arch_pts(w, h, pointed), d + 0.015, "dark",
-    )  # fmt: skip
+    (the opening sits in front of any arch behind it).
+    pointed="rect" gives a rectangular opening."""
+    if pointed == "rect":
+        fp = rect_pts(
+            -(w + 0.2) / 2, 0, (w + 0.2) / 2, h + 0.1
+        )
+        hp = rect_pts(-w / 2, 0, w / 2, h)
+    else:
+        fp = arch_pts(w + 0.2, h + 0.1, pointed)
+        hp = arch_pts(w, h, pointed)
+    face(name + "f", x, y, z, a, fp, d, "stone2")
+    face(name + "h", x, y, z, a, hp, d + 0.015, "dark")
 
 
 def fillet(name, x, y, sx, sy, r, z0, z1, m="stone"):
@@ -610,64 +613,64 @@ def fillet(name, x, y, sx, sy, r, z0, z1, m="stone"):
 
 
 def arm_gable(name, x, y, a, zu, zt, rh):
-    """A cross-arm gable, from the ground photo of the
-    south one (its straightened face; the north one is the
-    same turned half way round): the narrow window sits
-    1.5 m off the middle with a stepped frame and a row of
-    small blind arches above, a tall blind arch with
-    colonnettes on the other side, a niche in the gable and
-    a pilaster at each edge. u is along the face, to the
-    right of the viewer in front of it."""
+    """A cross-arm gable, measured on the drone photo p06
+    of the north one (the south one is the same: the
+    window is in the middle of both): one window in a
+    stepped frame with a band below it, a large cross
+    above it inside a round blind arch that follows the
+    gable, two tall blind arches each side, and a pilaster
+    at each edge. u runs along the face, 4.5 m wide, z from
+    the ledge (zu) to the apex (zt + rh)."""
 
     def at(u):
         c = rot((u, 0, 0), a)
         return x + c[0], y + c[1]
 
-    wx, wy = at(1.5)
-    face(
-        name + "w1", wx, wy, zu - 0.1, a,
-        rect_pts(-0.4, 0, 0.4, 1.5), 0.05, "stone2",
-    )  # fmt: skip
-    face(
-        name + "w2", wx, wy, zu, a,
-        rect_pts(-0.3, 0, 0.3, 1.35), 0.09, "stone",
-    )  # fmt: skip
-    door(
-        name + "w",
-        wx,
-        wy,
-        zu + 0.15,
-        a,
-        0.3,
-        1.0,
-        False,
-        0.12,
-    )
-    for k, u in enumerate((1.15, 1.5, 1.85)):
-        ux, uy = at(u)
-        blind(
-            name + f"a{k}", ux, uy, zu + 1.65, a, 0.3, 0.55
+    # the frame of the window: three steps and a band below
+    for k, (hw, z0, z1, dd, mm) in enumerate(
+        (
+            (0.65, 3.6, 5.6, 0.05, "stone2"),
+            (0.5, 3.75, 5.45, 0.09, "stone"),
+            (0.2, zu, 3.65, 0.06, "stone2"),
         )
-    tx, ty = at(-1.25)
-    blind(name + "t", tx, ty, zu, a, 0.8, 2.2)
-    for k, u in enumerate((-1.75, -0.75)):
-        cx, cy = at(u)
-        cyl(
-            name + f"c{k}",
-            cx,
-            cy,
-            zu,
-            0.06,
-            1.9,
-            "stone",
-            8,
-        )
-    nx, ny = at(0.35)
-    blind(name + "n", nx, ny, zt + 0.4, a, 0.4, 0.75)
-    for k, u in enumerate((-2.16, 2.16)):
-        px, py = at(u)
+    ):
         face(
-            name + f"p{k}", px, py, zu, a,
+            name + f"f{k}", x, y, z0, a,
+            rect_pts(-hw, 0, hw, z1 - z0), dd, mm,
+        )  # fmt: skip
+    door(name + "w", x, y, 4.05, a, 0.6, 1.25, "rect", 0.13)
+    # the round blind arch and the cross inside it
+    blind(name + "ba", x, y, 5.2, a, 2.9, 2.9)
+    face(
+        name + "x0", x, y, 5.4, a,
+        rect_pts(-0.35, 0, 0.35, 0.1), 0.16, "stone2",
+    )  # fmt: skip
+    face(
+        name + "xv", x, y, 5.5, a,
+        rect_pts(-0.1, 0, 0.1, 1.6), 0.17, "stone2",
+    )  # fmt: skip
+    face(
+        name + "xh", x, y, 6.2, a,
+        rect_pts(-0.55, 0, 0.55, 0.2), 0.17, "stone2",
+    )  # fmt: skip
+    for k, (u, z) in enumerate(
+        ((-0.55, 6.18), (0.55, 6.18), (0.0, 6.95))
+    ):
+        ex, ey = at(u)
+        face(
+            name + f"xe{k}", ex, ey, z, a,
+            rect_pts(-0.13, 0, 0.13, 0.24), 0.17, "stone2",
+        )  # fmt: skip
+    # tall blind arches (two a side), edge pilasters
+    for sg in (-1, 1):
+        for k, u in enumerate((1.05, 1.65)):
+            bx, by = at(sg * u)
+            blind(
+                name + f"t{sg}{k}", bx, by, zu, a, 0.45, 2.1
+            )
+        px, py = at(sg * 2.16)
+        face(
+            name + f"p{sg}", px, py, zu, a,
             rect_pts(-0.09, 0, 0.09, zt - zu),
             0.08,
             "stone2",
