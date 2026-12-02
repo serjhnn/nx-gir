@@ -333,7 +333,12 @@ def gable(
         (1, 2, 5, 4),
         (3, 0, 4, 5),
     ]
-    return from_data(name, place(vs, x, y, z, a), fs, m)
+    ob = from_data(name, place(vs, x, y, z, a), fs, m)
+    # the triangular ends are masonry, not roof
+    ob.data.materials.append(MATS["stone"])
+    ob.data.polygons[1].material_index = 1
+    ob.data.polygons[2].material_index = 1
+    return ob
 
 
 def cone(name, x, y, z, r1, r2, h, m, n=24, cap=True):
@@ -1041,6 +1046,19 @@ def two_storey(x, y):
     # the cross arm: equal gables north and south
     box("t_tr", x + BX, y, zu, W2, W, UP, "stone")
     roofed("t_roof2", x + BX, y, zt, W2, W, RH)
+    # the four small gables in the valleys beside the drum
+    # (the drawing's small triangles), ridge in the valley
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            u = 1.5
+            zv = zt + RH * (1 - u / (W2 / 2))
+            gable(
+                f"t_cg{sx}{sy}",
+                x + BX + sx * u,
+                y + sy * u,
+                zv - 0.05, 1.1, 1.6, 1.25, "roof",
+                math.atan2(-sx, sy),
+            )  # fmt: skip
     # drum and belfry (the base ring at 9.2 m)
     cyl(
         "t_drum",
@@ -1084,7 +1102,29 @@ def two_storey(x, y):
     # flights climbing from the corners to a landing at the
     # upper door (photos p03, p04)
     xe = x + L / 2
-    opening("t_ed", xe, y, PL, EAST, 0.95, 1.7)
+    # lower door: a round arch with two little columns
+    opening("t_ed", xe, y, PL, EAST, 0.95, 1.7, False)
+    face(
+        "t_edf",
+        xe,
+        y,
+        PL,
+        EAST,
+        arch_pts(1.45, 1.95),
+        0.1,
+        "stone2",
+    )
+    for sg in (-1, 1):
+        cyl(
+            f"t_edc{sg}",
+            xe + 0.06,
+            y + sg * 0.66,
+            PL,
+            0.07,
+            1.2,
+            "stone",
+            8,
+        )
     n, run = 12, 2.4 / 12
     rise = (zc - 0.25 - PL) / 12
     for sg in (-1, 1):
@@ -1104,7 +1144,79 @@ def two_storey(x, y):
         0.25,
         "stone2",
     )
-    opening("t_eu", x + L2 / 2, y, zu, EAST, 0.8, 1.4, True)
+    # upper door (the drawing): three stepped rectangular
+    # frames round an arched one, a blind arch each side
+    # side and a cross in the gable
+    xu = x + L2 / 2
+    zd = zc - 0.2
+    for k, (hw, hh, dd, mm) in enumerate(
+        (
+            (0.85, 2.7, 0.06, "stone2"),
+            (0.72, 2.55, 0.11, "stone"),
+            (0.6, 2.4, 0.16, "stone2"),
+        )
+    ):
+        face(
+            f"t_ef{k}",
+            xu,
+            y,
+            zd,
+            EAST,
+            rect_pts(-hw, 0, hw, hh),
+            dd,
+            mm,
+        )
+    face(
+        "t_ea",
+        xu,
+        y,
+        zd + 0.1,
+        EAST,
+        arch_pts(1.0, 2.0),
+        0.22,
+        "stone",
+    )
+    opening("t_eu", xu, y, zu, EAST, 0.7, 1.35, False)
+    for sg in (-1, 1):
+        blind(
+            f"t_eb{sg}",
+            xu,
+            y + sg * 1.55,
+            zu,
+            EAST,
+            0.7,
+            2.1,
+        )
+        cyl(
+            f"t_ec{sg}",
+            xu + 0.05,
+            y + sg * 1.1,
+            zu,
+            0.07,
+            1.8,
+            "stone",
+            8,
+        )
+    face(
+        "t_xv",
+        xu,
+        y,
+        zt + 0.55,
+        EAST,
+        rect_pts(-0.1, 0, 0.1, 1.5),
+        0.08,
+        "stone2",
+    )
+    face(
+        "t_xh",
+        xu,
+        y,
+        zt + 1.3,
+        EAST,
+        rect_pts(-0.5, 0, 0.5, 0.2),
+        0.08,
+        "stone2",
+    )
     for f in MAIN_FACES:  # (only those made and checked)
         if baked(f[0]):
             baked_face(f)
