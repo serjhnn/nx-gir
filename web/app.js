@@ -6892,8 +6892,8 @@ const SIZE = 4;
 // the size of the whole interface, in percent of
 // the browser's (data-ui on <html>, style.css; also
 // set early by theme.js); 100 is the default
-const UI_SIZES = [90, 100, 115, 130];
-const UI_SIZE = 1;
+const UI_SIZES = [80, 90, 100, 115, 130];
+const UI_SIZE = 2;
 // space between lines, as line-height; the first is
 // the default
 const LINES = [1.75, 2.1, 2.5];

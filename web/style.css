@@ -424,6 +424,7 @@ html {
 
 /* the interface's size, picked in Settings
    (UI_SIZES in app.js): sizes in rem follow it */
+:root[data-ui="80"] { font-size: 80%; }
 :root[data-ui="90"] { font-size: 90%; }
 :root[data-ui="115"] { font-size: 115%; }
 :root[data-ui="130"] { font-size: 130%; }
