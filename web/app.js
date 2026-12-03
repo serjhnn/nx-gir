@@ -287,6 +287,11 @@ const ICONS = {
     "M20 4c0 8-5 13-13 13", "M9 14h6"],
   candle: ["M9 12h6v9H9z", "M12 12v-2",
     "M12 3c2 2 2 4 0 6c-2-2-2-4 0-6z"],
+  // a thick closed book with a clasp: the dark
+  // old book
+  tome: ["M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1"
+    + "-2-2z", "M5 18a2 2 0 0 1 2-2h12",
+    "M15 9h4v3h-4z"],
   left: ["M4 6h16M4 10h10M4 14h16M4 18h10"],
   // lines with an up-down arrow beside them
   spacing: ["M11 6h9M11 12h9M11 18h9",
@@ -870,7 +875,8 @@ const THEME_ICONS = {
   system: "screen" };
 const PAPER_ICONS = {
   plain: "left", papyrus: "reed", parchment: "book",
-  vellum: "quill", candle: "candle" };
+  vellum: "quill", candle: "candle",
+  darkbook: "tome" };
 
 function theme() {
   const t = document.documentElement.dataset.theme;
@@ -6897,7 +6903,7 @@ const FONT_NAMES = { grqi: "Arian Grqi",
 // data-paper, also set early by theme.js); the
 // first is none: the theme's own colors
 const PAPERS = ["plain", "papyrus", "parchment",
-  "vellum", "candle"];
+  "vellum", "candle", "darkbook"];
 const view = { size: SIZE, center: false, line: 0,
   font: 0, paper: 0, parallel: true, sentences: false,
   full: false, stacked: false,

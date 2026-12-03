@@ -29,7 +29,7 @@
     }
     // the paper behind the pages (PAPERS in app.js)
     var papers = { papyrus: 1, parchment: 1,
-      vellum: 1, candle: 1 };
+      vellum: 1, candle: 1, darkbook: 1 };
     if (papers[v.paper]) {
       document.documentElement.dataset.paper =
         v.paper;

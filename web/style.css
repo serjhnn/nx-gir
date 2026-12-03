@@ -260,6 +260,52 @@ radial-gradient(ellipse at center,
   --paper-size: 700px 700px, 175px 175px, auto;
 }
 
+/* a dark old book: a worn, browned page in the dark,
+   spots of age, a grain, edges burnt almost black */
+:root[data-paper="darkbook"],
+.paper-sample[data-paper="darkbook"] {
+  color-scheme: dark;
+  --bg: #1d160f;
+  --surface: #261d14;
+  --text: #e2d1aa;
+  --muted: #a8926d;
+  --rule: #3f3122;
+  --hover: #2c2117;
+  --mark: #5b3d1f;
+  --accent: #c99a52;
+  --accent-ink: #d9b06c;
+  --on-accent: #1d160f;
+  --panel: #33271b;
+  --panel-rule: #574430;
+  --shadow: rgba(0, 0, 0, 0.5);
+  --paper-img:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2\
+000/svg' width='700' height='700'><filter id='n' x='0' y='\
+0' width='1' height='1'><feTurbulence type='fractalNoise' \
+baseFrequency='0.008' numOctaves='4' seed='31' stitchTiles\
+='stitch'/><feColorMatrix values='0 0 0 0 0.32 0 0 0 0 0.2\
+7 0 0 0 0 0.11 0.9 0 0 0 -0.52'/></filter><rect width='100\
+%' height='100%' filter='url(%23n)'/></svg>"),
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2\
+000/svg' width='350' height='350'><filter id='n' x='0' y='\
+0' width='1' height='1'><feTurbulence type='fractalNoise' \
+baseFrequency='0.03 0.09' numOctaves='3' seed='13' stitchT\
+iles='stitch'/><feColorMatrix values='0 0 0 0 0.0 0 0 0 0 \
+0.0 0 0 0 0 0.0 1.2 0 0 0 -0.5'/></filter><rect width='100\
+%' height='100%' filter='url(%23n)'/></svg>"),
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2\
+000/svg' width='175' height='175'><filter id='n' x='0' y='\
+0' width='1' height='1'><feTurbulence type='fractalNoise' \
+baseFrequency='0.9' numOctaves='2' seed='5' stitchTiles='s\
+titch'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.36 0 \
+0 0 0 0.18 0.8 0 0 0 -0.34'/></filter><rect width='100%' h\
+eight='100%' filter='url(%23n)'/></svg>"),
+radial-gradient(ellipse at center,
+      transparent 40%, rgba(0, 0, 0, 0.62));
+  --paper-size: 700px 700px, 350px 350px, 175px 175px,
+    auto;
+}
+
 /* the samples in the paper list: each a bit of
    its paper, in its colors (the rules above) */
 .paper-sample {

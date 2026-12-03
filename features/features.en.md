@@ -82,7 +82,7 @@ A long part can be read a page at a time: the text is cut into pages of a few mi
 
 ## Themes and papers
 
-The theme button opens a menu: a light page, a dark one, a black one for reading at night, or as your system is set. Below them, the paper behind the page: plain, papyrus, an old book, vellum, or an old book by candlelight. While reading, the menu is with the text settings.
+The theme button opens a menu: a light page, a dark one, a black one for reading at night, or as your system is set. Below them, the paper behind the page: plain, papyrus, an old book, vellum, an old book by candlelight, or a dark old book, browned and worn at the edges. While reading, the menu is with the text settings.
 
 ## How far you have read
 
