@@ -24,6 +24,11 @@
   try {
     var v = JSON.parse(
       localStorage.getItem("nxgir-view") || "{}");
+    // the interface's size (UI_SIZES in app.js)
+    var ui = { 90: 1, 115: 1, 130: 1 };
+    if (ui[v.ui]) {
+      document.documentElement.dataset.ui = v.ui;
+    }
     if (v.font) {
       document.documentElement.dataset.font = v.font;
     }

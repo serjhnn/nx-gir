@@ -5958,7 +5958,7 @@ function settingsPage() {
       : ""), lang: "hy" },
     SAMPLE.map((l) => h("p", {}, l)));
     sample.style.setProperty("--text-size",
-      SIZES[n] + "rem");
+      textSize());
     sample.style.setProperty("--text-line",
       LINES[view.line]);
     const spacing = h("div", { class: "seg",
@@ -5966,6 +5966,11 @@ function settingsPage() {
     LINES.forEach((_, i) => spacing.append(btn(
       String(i + 1), () => set({ line: i }), {
         "aria-pressed": String(view.line === i) })));
+    const ui = h("div", { class: "seg",
+      role: "group", "aria-label": t("set.uisize") });
+    UI_SIZES.forEach((p, i) => ui.append(btn(
+      p + "%", () => set({ ui: i }), {
+        "aria-pressed": String(view.ui === i) })));
     const fonts = h("div", { class: "set-grid",
       role: "radiogroup", "aria-label": t("r.font") },
     FONTS.map((f, i) => card(h("span", {
@@ -6026,6 +6031,11 @@ function settingsPage() {
         sw(t("r.under"), view.stacked,
           () => set({ stacked: !view.stacked }),
           t("set.undernote"))),
+      part(t("set.ui"),
+        h("div", { class: "set-line" },
+          h("span", { class: "set-name" },
+            t("set.uisize"),
+            h("small", {}, t("set.uinote"))), ui)),
       part(t("r.font"), fonts),
       part(t("theme.themes"), themes),
       part(t("set.reading"),
@@ -6879,6 +6889,11 @@ window.addEventListener("resize", () => {
 const SIZES = [0.7, 0.8, 0.9, 1, 1.15, 1.3, 1.5, 1.75,
   2];
 const SIZE = 4;
+// the size of the whole interface, in percent of
+// the browser's (data-ui on <html>, style.css; also
+// set early by theme.js); 100 is the default
+const UI_SIZES = [90, 100, 115, 130];
+const UI_SIZE = 1;
 // space between lines, as line-height; the first is
 // the default
 const LINES = [1.75, 2.1, 2.5];
@@ -6904,7 +6919,14 @@ const FONT_NAMES = { grqi: "Arian Grqi",
 // first is none: the theme's own colors
 const PAPERS = ["plain", "papyrus", "parchment",
   "vellum", "candle", "darkbook"];
-const view = { size: SIZE, center: false, line: 0,
+// the book's text size: A− / A+ alone, the same
+// whatever the interface's size (rem follows it)
+function textSize() {
+  const k = 100 / UI_SIZES[view.ui];
+  return +(SIZES[view.size] * k).toFixed(4) + "rem";
+}
+const view = { size: SIZE, ui: UI_SIZE,
+  center: false, line: 0,
   font: 0, paper: 0, parallel: true, sentences: false,
   full: false, stacked: false,
   // read in pages: null = yes (the default)
@@ -6921,6 +6943,8 @@ try {
   // saved before 0.7 and 0.8 came: the place in
   // the list, from 0.9
   else if (SIZES[v.size + 2]) view.size = v.size + 2;
+  view.ui = Math.max(0, UI_SIZES.indexOf(v.ui));
+  if (!UI_SIZES.includes(v.ui)) view.ui = UI_SIZE;
   view.center = v.center === true;
   view.line = Math.max(0, LINES.indexOf(v.line));
   view.font = Math.max(0, FONTS.indexOf(v.font));
@@ -7027,10 +7051,13 @@ async function bakePaper() {
 function applyView() {
   // on the page too: the word panel follows the size
   document.documentElement.style.setProperty(
-    "--text-size", SIZES[view.size] + "rem");
+    "--text-size", textSize());
   // on the page, as the font list is drawn before
   // the text; style.css gives it to the text only
   const root = document.documentElement;
+  if (view.ui !== UI_SIZE) {
+    root.dataset.ui = UI_SIZES[view.ui];
+  } else delete root.dataset.ui;
   if (view.font) root.dataset.font = FONTS[view.font];
   else delete root.dataset.font;
   // the paper on every page, not only the text
@@ -7045,7 +7072,7 @@ function applyView() {
     !view.hideBars);
   if (!R.text) return;
   R.text.style.setProperty("--text-size",
-    SIZES[view.size] + "rem");
+    textSize());
   R.text.style.setProperty("--text-line",
     LINES[view.line]);
   R.text.classList.toggle("centered", view.center);
@@ -7100,6 +7127,7 @@ function saveView() {
   try {
     localStorage.setItem("nxgir-view",
       JSON.stringify({ rem: SIZES[view.size],
+        ui: UI_SIZES[view.ui],
         center: view.center,
         line: LINES[view.line],
         font: FONTS[view.font],
@@ -8364,7 +8392,7 @@ function textBox(value, placeholder) {
   box.value = value;
   // the size chosen with A− / A+ in the reader
   box.style.setProperty("--text-size",
-    SIZES[view.size] + "rem");
+    textSize());
   box.style.setProperty("--text-line",
     LINES[view.line]);
   box.addEventListener("input", () => {

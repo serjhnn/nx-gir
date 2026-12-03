@@ -422,6 +422,12 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* the interface's size, picked in Settings
+   (UI_SIZES in app.js): sizes in rem follow it */
+:root[data-ui="90"] { font-size: 90%; }
+:root[data-ui="115"] { font-size: 115%; }
+:root[data-ui="130"] { font-size: 130%; }
+
 /* the screen's edges under the phone's status bar
    and the gesture bar: in the Android app (which
    draws under them) set by MainActivity.java as
@@ -950,6 +956,40 @@ h1 {
   }
   .lang-slider .lf {
     display: inline;
+  }
+}
+/* a bigger interface (data-ui) on a phone: the logo
+   and the name keep their size, so the globe and
+   the theme button stay beside them */
+@media (max-width: 30rem) {
+  :root:is([data-ui="115"], [data-ui="130"])
+    :is(.brand-hy, .brand-en) {
+    font-size: 20px;
+  }
+  :root:is([data-ui="115"], [data-ui="130"])
+    .brand-mark {
+    width: 25.6px;
+    height: 28px;
+  }
+  :root:is([data-ui="115"], [data-ui="130"])
+    .brand-sep {
+    height: 19.2px;
+  }
+}
+/* 130% on a small phone: the buttons closer
+   together too, as on the narrowest phones */
+@media (max-width: 25rem) {
+  :root[data-ui="130"] .bar {
+    padding-left: 12px;
+    padding-right: 12px;
+    column-gap: 4px;
+  }
+  :root[data-ui="130"] .bar .top-btns {
+    column-gap: 4px;
+  }
+  :root[data-ui="130"] .top-btns > .icon-btn {
+    padding-left: 5px;
+    padding-right: 5px;
   }
 }
 /* the narrowest phones: a little less room taken by
