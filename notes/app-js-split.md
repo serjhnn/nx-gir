@@ -81,7 +81,7 @@ by file.)
   statement and the name: move the statement into
   `start()`, or the name into an earlier file.
 - Step 3 (2026-12-04): out of app.js (10,700 lines
-  to ~7,600):
+  to ~8,000):
   - loaded when their page opens (`need()`, `LAZY`
     in app.js): `js/search.js` (the engine and the
     page; the search box, `lineText()` and small
