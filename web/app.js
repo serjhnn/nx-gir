@@ -2373,9 +2373,13 @@ function bookCover(b) {
     (n, c) => (n * 31 + c.codePointAt(0)) >>> 0, 7);
   // the face inside: a container query measures
   // the cover's content box, so no padding on it
+  // the art in a layer of its own, so the cover
+  // (its size and shadow) stands while what is on
+  // it is drawn only near the screen (style.css)
   const el = h("span", { class: "cover",
     "aria-hidden": "true" },
-  h("span", { class: "cv-face" },
+  h("span", { class: "cv-art" },
+    h("span", { class: "cv-face" },
     b.kindName ? h("span", { class: "cv-kind",
       lang: LANG }, b.kindName, b.century
       ? h("span", { class: "cv-cent" },
@@ -2384,7 +2388,8 @@ function bookCover(b) {
     h("span", { class: "cv-title" }, b.name),
     h("span", { class: "cv-orn" }),
     h("span", { class: "cv-by" }, b.author || ""),
-    h("span", { class: "cv-cap" }, [...b.name][0])));
+    h("span", { class: "cv-cap" },
+      [...b.name][0]))));
   el.dataset.k = b.kind || "none";
   el.dataset.s = String(hash(b.id) % 3);
   el.dataset.g = String(
@@ -2420,7 +2425,380 @@ function bookCover(b) {
   const fs = Math.min(14, Math.max(7,
     66 / (long * 0.93)));
   el.style.setProperty("--fs", fs.toFixed(1) + "cqw");
+  el.dataset.id = b.id;
+  watchCover(el);
   return el;
+}
+
+// -- covers baked into one picture --
+// A cover's leather (its color and the tiles of
+// noise over it: --scratch, --wear, --mottle,
+// --grain, each from its own place) is many
+// semi-transparent SVG layers, slow to draw on every
+// scroll (notes/covers.md, measured with
+// scripts/measure-covers.js). So, as a cover comes
+// near the screen, they are drawn once into one
+// opaque picture (--baked, .baked in style.css), as
+// bakePaper() does for the papers, and kept while
+// the page is open. Until then, or if it fails, the
+// layers are drawn as they are.
+
+// [variable, its size (or the variable of its size),
+// the variables of its place], bottom one first
+const COVER_TILES = [
+  ["--grain", "--grain-size", "--gx", "--gy"],
+  ["--mottle", 300, "--mx", "--my"],
+  ["--wear", "--wear-size", "--wx", "--wy"],
+  ["--scratch", 200, "--mx", "--gy"],
+];
+// a tile drawn once at its size: src+px -> canvas
+const coverTiles = new Map();
+// a baked cover: id, color, size -> data: URL
+const coverBaked = new Map();
+let coverSeen = null;
+
+async function coverTile(src, size, px) {
+  const key = src + "|" + size + "|" + px;
+  if (!coverTiles.has(key)) {
+    coverTiles.set(key, (async () => {
+      const im = new Image();
+      im.src = src;
+      await im.decode();
+      const c = document.createElement("canvas");
+      c.width = c.height = Math.round(size * px);
+      c.getContext("2d").drawImage(im, 0, 0,
+        c.width, c.height);
+      return c;
+    })());
+  }
+  return coverTiles.get(key);
+}
+
+async function bakeCover(el) {
+  const art = el.firstElementChild;
+  const w = el.clientWidth;
+  const ht = el.clientHeight;
+  if (!art || !w || !ht) return;
+  const css = getComputedStyle(art);
+  const color = css.backgroundColor;
+  const px = Math.min(2, devicePixelRatio || 1);
+  const key = [el.dataset.id, color, w, ht, px]
+    .join("|");
+  if (!coverBaked.has(key)) {
+    const c = document.createElement("canvas");
+    c.width = Math.round(w * px);
+    c.height = Math.round(ht * px);
+    const g = c.getContext("2d");
+    g.fillStyle = color;
+    g.fillRect(0, 0, c.width, c.height);
+    const num = (v) => parseFloat(
+      css.getPropertyValue(v)) || 0;
+    for (const [v, size, x, y] of COVER_TILES) {
+      const [layer] = svgLayers(
+        css.getPropertyValue(v));
+      if (!layer) continue;
+      const s = typeof size === "number" ? size
+        : num(size);
+      if (!s) continue;
+      const tile = await coverTile(layer.src, s, px);
+      // tiles from the layer's place, as CSS repeats
+      // them both ways
+      const x0 = (num(x) % s) - s;
+      const y0 = (num(y) % s) - s;
+      for (let tx = x0; tx < w; tx += s) {
+        for (let ty = y0; ty < ht; ty += s) {
+          g.drawImage(tile, tx * px, ty * px,
+            s * px, s * px);
+        }
+      }
+    }
+    coverLight(g, css, w, ht, px);
+    await coverFrame(g, art, css, w, ht, px);
+    coverWear(g, css, w, ht, px);
+    // opaque: a JPEG, quicker to make than a WebP
+    coverBaked.set(key, c.toDataURL("image/jpeg",
+      0.9));
+  }
+  el.style.setProperty("--baked",
+    "url(" + coverBaked.get(key) + ")");
+  el.classList.add("baked");
+}
+
+// the light of a cover (--l-shade, --l-patina,
+// --l-light, --l-sun, --l-spine, --l-dim in
+// style.css, the same numbers), bottom one first
+function coverLight(g, css, w, h, px) {
+  const v = (k) => parseFloat(
+    css.getPropertyValue(k)) || 0;
+  const rgb = css.getPropertyValue("--rubc").trim()
+    .split(/\s+/).join(",");
+  g.save();
+  g.scale(px, px);
+  // an ellipse at (cx, cy), radii rx, ry, from color
+  // a to nothing at stop
+  const oval = (cx, cy, rx, ry, stops) => {
+    g.save();
+    g.translate(cx, cy);
+    g.scale(rx, ry);
+    const gr = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+    for (const [at, c] of stops) gr.addColorStop(at, c);
+    g.fillStyle = gr;
+    g.fillRect(-4, -4, 8, 8);
+    g.restore();
+  };
+  const lin = (x0, y0, x1, y1, stops) => {
+    const gr = g.createLinearGradient(x0, y0, x1, y1);
+    for (const [at, c] of stops) gr.addColorStop(at, c);
+    g.fillStyle = gr;
+    g.fillRect(0, 0, w, h);
+  };
+  oval(0.8 * w, 1.1 * h, 1.2 * w, 0.8 * h,
+    [[0, "rgba(0,0,0,0.3)"], [0.6, "rgba(0,0,0,0)"]]);
+  // farthest-corner: 0.55 * sqrt(2) of the sides
+  oval(0.55 * w, 0.45 * h, 0.778 * w, 0.778 * h,
+    [[0.5, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,0.22)"]]);
+  oval(v("--lx") / 100 * w || 0.3 * w,
+    v("--ly") / 100 * h || 0.15 * h, 1.3 * w, 0.9 * h,
+    [[0, "rgba(255,255,255,0.16)"],
+      [0.6, "rgba(255,255,255,0)"]]);
+  lin(0, 0, 0, h, [
+    [0, "rgba(" + rgb + "," + v("--sun") * 0.22 + ")"],
+    [0.26, "rgba(" + rgb + ",0)"]]);
+  lin(0, 0, w, 0, [[0, "rgba(0,0,0,0.5)"],
+    [0.015, "rgba(0,0,0,0.15)"],
+    [0.035, "rgba(255,255,255,0.16)"],
+    [0.055, "rgba(255,255,255,0.05)"],
+    [0.075, "rgba(0,0,0,0.18)"],
+    [0.096, "rgba(0,0,0,0.38)"],
+    [0.106, "rgba(255,255,255,0.1)"],
+    [0.13, "rgba(255,255,255,0)"]]);
+  const dim = v("--dim");
+  if (dim) {
+    g.fillStyle = "rgba(0,0,0," + dim + ")";
+    g.fillRect(0, 0, w, h);
+  }
+  g.restore();
+}
+
+// the wear of a cover (.cv-art::after in style.css,
+// the same numbers), drawn into its baked picture
+// in place of that layer: the corners of the
+// fore-edge, the thumb's place, the spine's hinge,
+// the bottom edge and a glow along the edges
+function coverWear(g, css, w, h, px) {
+  const v = (k) => css.getPropertyValue(k).trim();
+  const rub = parseFloat(v("--rub")) || 0;
+  const cs = parseFloat(v("--cs")) || 1;
+  const th = (parseFloat(v("--th")) || 56) / 100;
+  const rgb = v("--rubc").split(/\s+/).join(",");
+  const col = (a) => "rgba(" + rgb + "," + a + ")";
+  g.save();
+  g.scale(px, px);
+  const diag = Math.hypot(w, h);
+  // a corner: a circle fading out
+  const corner = (x, y, a, r) => {
+    const gr = g.createRadialGradient(x, y, 0, x, y,
+      r * diag);
+    gr.addColorStop(0, col(a));
+    gr.addColorStop(1, col(0));
+    g.fillStyle = gr;
+    g.fillRect(0, 0, w, h);
+  };
+  corner(w, 0, rub * 0.5, cs * 0.18);
+  corner(w, h, rub * 0.55, cs * 0.21);
+  corner(0, h, rub * 0.25, cs * 0.12);
+  // the thumb: an ellipse on the fore-edge
+  g.save();
+  g.translate(w, th * h);
+  g.scale(0.1 * w, 0.16 * h);
+  const t = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+  t.addColorStop(0, col(rub * 0.3));
+  t.addColorStop(1, col(0));
+  g.fillStyle = t;
+  g.fillRect(-1, -1, 2, 2);
+  g.restore();
+  // the hinge and the bottom edge
+  const hinge = g.createLinearGradient(0, 0, w, 0);
+  hinge.addColorStop(0.09, col(0));
+  hinge.addColorStop(0.105, col(rub * 0.22));
+  hinge.addColorStop(0.125, col(0));
+  g.fillStyle = hinge;
+  g.fillRect(0, 0, w, h);
+  const foot = g.createLinearGradient(0, h, 0, 0);
+  foot.addColorStop(0, col(rub * 0.35));
+  foot.addColorStop(0.035, col(0));
+  g.fillStyle = foot;
+  g.fillRect(0, 0, w, h);
+  // a glow along the edges and a fine line
+  const b = rub * 8;
+  if (b) {
+    for (const [x0, y0, x1, y1] of [[0, 0, b, 0],
+      [w, 0, w - b, 0], [0, 0, 0, b],
+      [0, h, 0, h - b]]) {
+      const e = g.createLinearGradient(x0, y0, x1, y1);
+      e.addColorStop(0, col(rub * 0.25));
+      e.addColorStop(1, col(0));
+      g.fillStyle = e;
+      g.fillRect(0, 0, w, h);
+    }
+  }
+  g.strokeStyle = col(rub * 0.25);
+  g.lineWidth = 1;
+  g.strokeRect(0.5, 0.5, w - 1, h - 1);
+  g.restore();
+}
+
+// the gold frame of a cover (.cv-art::before), as
+// the browser has resolved it (its place, borders,
+// outline, colors, opacity and the mask of worn
+// gold), drawn into its baked picture in place of
+// that layer: a mask is slow to draw on scrolling
+async function coverFrame(g, art, css, w, h, px) {
+  const f = getComputedStyle(art, "::before");
+  if (f.content === "none" || f.display === "none") {
+    return;
+  }
+  const n = (k) => parseFloat(f[k]) || 0;
+  const c = document.createElement("canvas");
+  c.width = g.canvas.width;
+  c.height = g.canvas.height;
+  const l = c.getContext("2d");
+  l.scale(px, px);
+  const x = n("left");
+  const y = n("top");
+  const bw = w - x - n("right");
+  const bh = h - y - n("bottom");
+  // a strip of gold, with a shadow above it
+  const strip = (sx, sy, sw, sh, color) => {
+    l.fillStyle = "rgba(0,0,0,0.45)";
+    l.fillRect(sx, sy - 0.6, sw, sh);
+    l.fillStyle = color;
+    l.fillRect(sx, sy, sw, sh);
+  };
+  // the four sides: their width, color, style
+  const sides = ["Top", "Right", "Bottom", "Left"]
+    .map((k) => ({ k, wd: n("border" + k + "Width"),
+      color: f["border" + k + "Color"],
+      dbl: f["border" + k + "Style"] === "double" }));
+  for (const sd of sides) {
+    if (!sd.wd) continue;
+    // double: two lines, each a third of the width
+    const parts = sd.dbl
+      ? [[0, sd.wd / 3], [sd.wd * 2 / 3, sd.wd / 3]]
+      : [[0, sd.wd]];
+    for (const [o, t] of parts) {
+      if (sd.k === "Top") strip(x, y + o, bw, t, sd.color);
+      if (sd.k === "Bottom") {
+        strip(x, y + bh - o - t, bw, t, sd.color);
+      }
+      if (sd.k === "Left") strip(x + o, y, t, bh, sd.color);
+      if (sd.k === "Right") {
+        strip(x + bw - o - t, y, t, bh, sd.color);
+      }
+    }
+  }
+  // an outline inside the border (a negative offset)
+  const ow = n("outlineWidth");
+  if (ow && f.outlineStyle !== "none") {
+    const off = n("outlineOffset");
+    const ox = x - off - ow;
+    const oy = y - off - ow;
+    const ow2 = bw + 2 * (off + ow);
+    const oh2 = bh + 2 * (off + ow);
+    const oc = f.outlineColor;
+    strip(ox, oy, ow2, ow, oc);
+    strip(ox, oy + oh2 - ow, ow2, ow, oc);
+    strip(ox, oy, ow, oh2, oc);
+    strip(ox + ow2 - ow, oy, ow, oh2, oc);
+  }
+  // the worn gold: only where the mask lets it be
+  const [mask] = svgLayers(f.webkitMaskImage
+    || f.maskImage || "");
+  if (mask) {
+    const s = 90;
+    const tile = await coverTile(mask.src, s, px);
+    l.setTransform(1, 0, 0, 1, 0, 0);
+    l.globalCompositeOperation = "destination-in";
+    const num = (k) => parseFloat(
+      css.getPropertyValue(k)) || 0;
+    const x0 = (num("--gx") % s) - s;
+    const y0 = (num("--wy") % s) - s;
+    // the mask covers the whole picture
+    const m = document.createElement("canvas");
+    m.width = c.width;
+    m.height = c.height;
+    const mg = m.getContext("2d");
+    for (let tx = x0; tx < w; tx += s) {
+      for (let ty = y0; ty < h; ty += s) {
+        mg.drawImage(tile, tx * px, ty * px,
+          s * px, s * px);
+      }
+    }
+    l.drawImage(m, 0, 0);
+  }
+  g.save();
+  g.globalAlpha = parseFloat(f.opacity) || 1;
+  g.drawImage(c, 0, 0);
+  g.restore();
+}
+
+// bake a cover when it comes near the screen
+function watchCover(el) {
+  if (!("IntersectionObserver" in window)) return;
+  if (!coverSeen) {
+    coverSeen = new IntersectionObserver((es) => {
+      for (const e of es) {
+        if (!e.isIntersecting) continue;
+        coverSeen.unobserve(e.target);
+        coverQueue.push(e.target);
+      }
+      bakeNext();
+    }, { rootMargin: "1000px 0px" });
+    // another theme or view: another color or size,
+    // baked again
+    const again = () => rebakeCovers();
+    matchMedia("(prefers-color-scheme: dark)")
+      .addEventListener("change", again);
+    new MutationObserver(again).observe(
+      document.documentElement,
+      { attributes: true,
+        attributeFilter: ["data-theme"] });
+  }
+  coverSeen.observe(el);
+}
+
+// the covers to bake, one at a time when the page
+// is idle, so scrolling does not wait for them
+const coverQueue = [];
+let coverPump = false;
+
+function bakeNext() {
+  if (coverPump || !coverQueue.length) return;
+  coverPump = true;
+  const idle = window.requestIdleCallback
+    || ((f) => setTimeout(() => f(null), 16));
+  // idle time, or at most 100 ms of waiting; as
+  // many as fit in it (one at least)
+  idle(async (d) => {
+    do {
+      const el = coverQueue.shift();
+      if (el && el.isConnected) {
+        await bakeCover(el).catch(() => {});
+      }
+    } while (coverQueue.length && d
+      && d.timeRemaining() > 10);
+    coverPump = false;
+    bakeNext();
+  }, { timeout: 100 });
+}
+
+function rebakeCovers() {
+  for (const el of document.querySelectorAll(
+    ".cover.baked")) {
+    el.classList.remove("baked");
+    el.style.removeProperty("--baked");
+    watchCover(el);
+  }
 }
 
 // the kinds of the Library's books: a drop-down
@@ -2518,7 +2896,12 @@ function viewSwitch(body) {
   const box = h("div", { class: "lib-view",
     role: "group", "aria-label": t("lib.view") });
   const set = (v, keep) => {
+    const was = body.classList.contains("grid");
     body.classList.toggle("grid", v === "covers");
+    // the covers' size changed: bake them again
+    if (keep && was !== (v === "covers")) {
+      rebakeCovers();
+    }
     for (const b of box.children) {
       b.setAttribute("aria-pressed",
         String(b.dataset.v === v));

@@ -1964,12 +1964,30 @@ body.home .bar::before,
   width: 2.3rem;
   aspect-ratio: 2 / 3;
   overflow: hidden;
+  /* drawn only near the screen: its size comes from
+     its width and aspect-ratio, not from what is in
+     it, so nothing moves when it is drawn */
+  content-visibility: auto;
   container-type: inline-size;
   border-radius: 2px var(--r1, 5px) var(--r2, 5px)
     2px;
-  background:
-    /* the spine, round, and the groove of its
-       hinge */
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3),
+    0 3px 8px rgba(0, 0, 0, 0.18);
+  color: var(--gold);
+  transition: transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+/* the leather and all on it, inside the cover */
+/* the leather and all on it, inside the cover. Its
+   layers are kept as variables, so a cover baked
+   into one picture (.baked, bakeCover() in app.js)
+   takes the light ones over it */
+.cv-art {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  /* the spine, round, and the groove of its hinge */
+  --l-spine:
     linear-gradient(90deg,
       rgba(0, 0, 0, 0.5) 0,
       rgba(0, 0, 0, 0.15) 1.5%,
@@ -1978,51 +1996,71 @@ body.home .bar::before,
       rgba(0, 0, 0, 0.18) 7.5%,
       rgba(0, 0, 0, 0.38) 9.6%,
       rgba(255, 255, 255, 0.1) 10.6%,
-      transparent 13%),
-    /* creases where the cover bends */
-    var(--crease, none),
-    /* sun faded at the top, as on a shelf */
+      transparent 13%);
+  /* sun faded at the top, as on a shelf */
+  --l-sun:
     linear-gradient(180deg,
       rgb(var(--rubc) / calc(var(--sun) * 0.22)),
-      transparent 26%),
+      transparent 26%);
+  --l-light:
     radial-gradient(130% 90%
       at var(--lx, 30%) var(--ly, 15%),
-      rgba(255, 255, 255, 0.16), transparent 60%),
-    /* patina: darker toward the edges */
+      rgba(255, 255, 255, 0.16), transparent 60%);
+  /* patina: darker toward the edges */
+  --l-patina:
     radial-gradient(ellipse at 55% 45%,
-      transparent 50%, rgba(0, 0, 0, 0.22)),
+      transparent 50%, rgba(0, 0, 0, 0.22));
+  --l-shade:
     radial-gradient(120% 80% at 80% 110%,
-      rgba(0, 0, 0, 0.3), transparent 60%),
-    var(--scratch, none),
-    var(--wear, none),
-    /* no leather is of one color: soft patches */
+      rgba(0, 0, 0, 0.3), transparent 60%);
+  /* on a dark page, dimmer (not a filter: cheaper) */
+  --l-dim: linear-gradient(rgb(0 0 0 / var(--dim, 0)),
+    rgb(0 0 0 / var(--dim, 0)));
+  /* no leather is of one color: soft patches */
+  --mottle:
     url("data:image/svg+xml,<svg xmlns='http://www.w3.org/\
 2000/svg' width='300' height='300'><filter id='n' x='0' y=\
 '0' width='1' height='1'><feTurbulence type='fractalNoise'\
  baseFrequency='0.011' numOctaves='3' seed='4' stitchTiles\
 ='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 \
 0 0 0 0 0 0 1.1 -0.4'/></filter><rect width='100%' height=\
-'100%' filter='url(%23n)'/></svg>"),
-    var(--grain, none),
-    /* a dye of its own: a little warmer or cooler */
+'100%' filter='url(%23n)'/></svg>");
+  /* a dye of its own: a little warmer or cooler */
+  background-color:
     color-mix(in srgb, var(--leather, var(--cv)) 90%,
       var(--tint, #8a8070));
-  background-size: auto, 7% 100%, auto, auto, auto,
-    auto, 200px 200px, var(--wear-size, auto),
+  background-image: var(--l-dim), var(--l-spine),
+    var(--crease, none), var(--l-sun),
+    var(--l-light), var(--l-patina), var(--l-shade),
+    var(--scratch, none), var(--wear, none),
+    var(--mottle), var(--grain, none);
+  background-size: auto, auto, 7% 100%, auto, auto,
+    auto, auto, 200px 200px, var(--wear-size, auto),
     300px 300px, var(--grain-size, auto);
-  background-position: 0 0, 7.5% 0, 0 0, 0 0, 0 0,
-    0 0, var(--mx, 0) var(--gy, 0),
+  background-position: 0 0, 0 0, 7.5% 0, 0 0, 0 0,
+    0 0, 0 0, var(--mx, 0) var(--gy, 0),
     var(--wx, 0) var(--wy, 0),
     var(--mx, 0) var(--my, 0),
     var(--gx, 0) var(--gy, 0);
   background-repeat: no-repeat, no-repeat,
     no-repeat, no-repeat, no-repeat, no-repeat,
-    repeat, repeat, repeat, repeat;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3),
-    0 3px 8px rgba(0, 0, 0, 0.18);
-  color: var(--gold);
-  transition: transform 0.2s ease,
-    box-shadow 0.2s ease;
+    no-repeat, repeat, repeat, repeat, repeat;
+}
+/* baked: the leather, its textures, its color, its
+   light (coverLight()), its gold frame (::before,
+   coverFrame()) and its wear (::after,
+   coverWear()) in one opaque picture */
+.cover.baked .cv-art::after,
+.cover.baked .cv-art::before {
+  display: none;
+}
+/* over the baked picture only the creases */
+.cover.baked .cv-art {
+  background-image: var(--crease, none),
+    var(--baked);
+  background-size: 7% 100%, 100% 100%;
+  background-position: 7.5% 0, 0 0;
+  background-repeat: no-repeat;
 }
 .cv-face {
   position: absolute;
@@ -2110,14 +2148,14 @@ body.home .bar::before,
   :root:not([data-theme="light"]) .cover {
     --rubc: 170 150 118;
     --fade: #6e5d45;
-    filter: brightness(0.84);
+    --dim: 0.16;
   }
 }
 :root:is([data-theme="dark"], [data-theme="black"])
   .cover {
   --rubc: 170 150 118;
   --fade: #6e5d45;
-  filter: brightness(0.84);
+  --dim: 0.16;
 }
 /* fine creases by the hinge (more when older) and,
    on old books, a few scratches (one of three sets,
@@ -2269,7 +2307,7 @@ ke='rgb(236,222,190)' stroke-opacity='0.34' stroke-width='\
 1.3' fill='none' stroke-linecap='round'/></svg>");
 }
 
-.cover::after {
+.cover .cv-art::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -2315,20 +2353,44 @@ ke='rgb(236,222,190)' stroke-opacity='0.34' stroke-width='\
   --g-lo: color-mix(in srgb, var(--gold) 58%,
     #5a3b12);
 }
-.cover::before {
-  filter: drop-shadow(0 -0.6px 0 rgba(0, 0, 0, 0.55))
-    drop-shadow(0 0.6px 0 rgba(255, 238, 200, 0.2));
+/* (shadows of the frame's box, not a filter: much
+   cheaper to draw) */
+.cover .cv-art::before {
+  box-shadow: 0 -0.6px 0 rgba(0, 0, 0, 0.45),
+    inset 0 0.6px 0 rgba(0, 0, 0, 0.35),
+    0 0.6px 0 rgba(255, 238, 200, 0.16);
 }
-.cover[data-age="2"]::before,
-.cover[data-age="3"]::before {
-  filter: drop-shadow(0 -0.6px 0 rgba(0, 0, 0, 0.55))
-    drop-shadow(0 0 1px rgba(35, 20, 5, 0.6));
+.cover[data-age="2"] .cv-art::before,
+.cover[data-age="3"] .cv-art::before {
+  box-shadow: 0 -0.6px 0 rgba(0, 0, 0, 0.45),
+    inset 0 0.6px 0 rgba(0, 0, 0, 0.35),
+    0 0 1px rgba(35, 20, 5, 0.6),
+    inset 0 0 1px rgba(35, 20, 5, 0.6);
+}
+/* the bands have no sides: no shadow of a box */
+.cover[data-o="2"] .cv-art::before {
+  box-shadow: none;
+}
+/* small, in the list: only the leather, its light
+   and the letter; no wear, worn gold or creases */
+.lib-panes:not(.grid) .cover {
+  --crease: none;
+  --scratch: none;
+}
+.lib-panes:not(.grid) .cv-art::after {
+  display: none;
+}
+.lib-panes:not(.grid) .cover .cv-art::before,
+.lib-panes:not(.grid) .cover .cv-face {
+  box-shadow: none;
+  -webkit-mask: none;
+  mask: none;
 }
 /* old gold wears away in patches: a mask of noise
    breaks the frame (age 2 and 3) and the letters
    (age 3), from a place of its own on each cover */
-.cover[data-age="2"]::before,
-.cover[data-age="3"]::before,
+.cover[data-age="2"] .cv-art::before,
+.cover[data-age="3"] .cv-art::before,
 .cover[data-age="3"] .cv-face {
   -webkit-mask-size: 90px 90px, auto;
   mask-size: 90px 90px, auto;
@@ -2336,8 +2398,8 @@ ke='rgb(236,222,190)' stroke-opacity='0.34' stroke-width='\
     0 0;
   mask-position: var(--gx, 0) var(--wy, 0), 0 0;
 }
-.cover[data-age="2"]::before,
-.cover[data-age="3"]::before {
+.cover[data-age="2"] .cv-art::before,
+.cover[data-age="3"] .cv-art::before {
   -webkit-mask-image: var(--mask-frame);
   mask-image: var(--mask-frame);
 }
@@ -2372,10 +2434,10 @@ stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 \
 .cover[data-age="3"] .cv-face {
   opacity: 0.9;
 }
-.cover[data-age="2"]::before {
+.cover[data-age="2"] .cv-art::before {
   opacity: 0.7;
 }
-.cover[data-age="3"]::before {
+.cover[data-age="3"] .cv-art::before {
   opacity: 0.6;
 }
 /* the century, after the kind, kept whole */
@@ -2541,7 +2603,7 @@ ht='100%' filter='url(%23n)'/></svg>");
 
 /* the frame: double, single with an inner line,
    or the bands of an old binding */
-.cover::before {
+.cover .cv-art::before {
   content: "";
   position: absolute;
   inset: 6cqw 6cqw 6cqw 12cqw;
@@ -2550,18 +2612,18 @@ ht='100%' filter='url(%23n)'/></svg>");
   opacity: 0.85;
   pointer-events: none;
 }
-.cover[data-o="1"]::before {
+.cover[data-o="1"] .cv-art::before {
   border: 1.2cqw solid var(--gold);
   outline: 0.8cqw solid var(--gold);
   outline-offset: -4cqw;
 }
-.cover[data-o="2"]::before {
+.cover[data-o="2"] .cv-art::before {
   inset: 9cqw 0 9cqw 12cqw;
   border-width: 3.5cqw 0;
 }
 /* the frame lit from above: lighter on top */
-.cover::before,
-.cover[data-o]::before {
+.cover .cv-art::before,
+.cover[data-o] .cv-art::before {
   border-color: var(--g-hi) var(--gold) var(--g-lo)
     var(--gold);
 }
