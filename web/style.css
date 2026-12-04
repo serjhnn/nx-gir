@@ -1971,9 +1971,11 @@ body.home .bar::before,
       rgba(255, 255, 255, 0.16), transparent 60%),
     radial-gradient(120% 80% at 80% 110%,
       rgba(0, 0, 0, 0.35), transparent 60%),
+    var(--wear, none),
     var(--grain, none),
-    var(--cv);
+    var(--leather, var(--cv));
   background-size: auto, auto, auto,
+    var(--wear-size, auto),
     var(--grain-size, auto);
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3),
     0 3px 8px rgba(0, 0, 0, 0.18);
@@ -2011,6 +2013,95 @@ body.home .bar::before,
 }
 .cover[data-k][data-s="2"] {
   --cv: color-mix(in srgb, var(--kc) 92%, #fff);
+}
+/* the age of a book (data-age, bookAge() in
+   app.js): the older, the more the leather fades
+   toward a dusty brown, the gold dulls, the edges
+   and corners are rubbed and, oldest, pale stains */
+.cover[data-age="1"] {
+  --leather: color-mix(in srgb, var(--cv) 88%,
+    #a08a68);
+}
+.cover[data-age="2"] {
+  --leather: color-mix(in srgb, var(--cv) 74%,
+    #a08a68);
+  --gold: #d3b97f;
+  --wear:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/\
+2000/svg' width='160' height='160'><filter id='n' x='0' y=\
+'0' width='1' height='1'><feTurbulence type='fractalNoise'\
+ baseFrequency='0.045' numOctaves='3' seed='5' stitchTiles\
+='stitch'/><feColorMatrix values='0 0 0 0 0.83 0 0 0 0 0.7\
+5 0 0 0 0 0.58 0 0 0 1.1 -0.68'/></filter><rect width='100\
+%' height='100%' filter='url(%23n)'/></svg>");
+  --wear-size: 160px;
+}
+.cover[data-age="3"] {
+  --leather: color-mix(in srgb, var(--cv) 60%,
+    #a08a68);
+  --gold: #c4ab78;
+  --wear:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/\
+2000/svg' width='160' height='160'><filter id='n' x='0' y=\
+'0' width='1' height='1'><feTurbulence type='fractalNoise'\
+ baseFrequency='0.05' numOctaves='4' seed='9' stitchTiles=\
+'stitch'/><feColorMatrix values='0 0 0 0 0.83 0 0 0 0 0.75\
+ 0 0 0 0 0.58 0 0 0 1.5 -0.86'/></filter><rect width='100%\
+' height='100%' filter='url(%23n)'/></svg>");
+  --wear-size: 160px;
+}
+/* rubbed edges and corners */
+.cover[data-age]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.cover[data-age="1"]::after {
+  box-shadow: inset 0 0 0 1px
+    rgba(235, 215, 175, 0.12);
+}
+.cover[data-age="2"]::after,
+.cover[data-age="3"]::after {
+  background:
+    radial-gradient(circle at 100% 0,
+      rgba(225, 205, 165, 0.35), transparent 14%),
+    radial-gradient(circle at 100% 100%,
+      rgba(225, 205, 165, 0.35), transparent 14%);
+  box-shadow: inset 0 0 0 1px
+      rgba(235, 215, 175, 0.22),
+    inset 0 0 6px rgba(225, 205, 165, 0.25);
+}
+.cover[data-age="3"]::after {
+  background:
+    radial-gradient(circle at 100% 0,
+      rgba(225, 205, 165, 0.5), transparent 20%),
+    radial-gradient(circle at 100% 100%,
+      rgba(225, 205, 165, 0.5), transparent 20%),
+    radial-gradient(circle at 0 100%,
+      rgba(225, 205, 165, 0.3), transparent 14%);
+  box-shadow: inset 0 0 0 1.5px
+      rgba(235, 215, 175, 0.3),
+    inset 0 0 10px rgba(225, 205, 165, 0.35);
+}
+.cover[data-age="2"] .cv-face,
+.cover[data-age="3"] .cv-face {
+  opacity: 0.88;
+}
+.cover[data-age="2"]::before {
+  opacity: 0.65;
+}
+.cover[data-age="3"]::before {
+  opacity: 0.5;
+}
+/* the century, after the kind, kept whole */
+.cv-cent {
+  white-space: nowrap;
+  text-transform: none;
+}
+.cv-cent::before {
+  content: " · ";
 }
 /* the kind, small, above the name */
 .cv-kind {

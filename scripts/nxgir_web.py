@@ -801,10 +801,10 @@ def library(app):
     folder of parts ("title · n/N") or a single
     file; its name is the short one in LIBRARY.tsv,
     or its title. "done" counts the parts with a
-    translation (PARALLEL). "kind" is the kind of
-    its card (GROUPS in nxgir_authors.py; a file of
-    a grouped book, the Bible's, has its group's),
-    or None; "kinds" names them, in that order."""
+    translation (PARALLEL). "kind" and "century"
+    are its card's (GROUPS in nxgir_authors.py; a
+    file of a grouped book, the Bible's, has its
+    group's), or None; "kinds" names the kinds."""
     top = PARALLEL[0] + "/"
     names = read_names(app.library)
     kinds = book_kinds(app)
@@ -839,9 +839,9 @@ def library(app):
         )
         if "kind" not in b:
             group = "/".join(b["id"].split("/")[:2])
-            b["kind"] = kinds.get(b["id"]) or kinds.get(
-                group
-            )
+            b["kind"], b["century"] = kinds.get(
+                b["id"]
+            ) or kinds.get(group, (None, None))
         b["parts"] += 1
         if app.parallel(name):
             b["done"] += 1
@@ -889,8 +889,9 @@ def library(app):
 
 
 def book_kinds(app):
-    """The kind (GROUPS) of each book with a card,
-    by id, from its English card."""
+    """The kind (GROUPS) and the century of each
+    book with a card, by id, from its English card:
+    {id: (kind, century)}."""
     if not app.authors:
         return {}
     out = {}
@@ -905,7 +906,10 @@ def book_kinds(app):
             ),
             card["versions"][0],
         )
-        out[cid] = author_info.group_of(en["kind"])
+        out[cid] = (
+            author_info.group_of(en["kind"]),
+            author_info.century_of(en["written"]),
+        )
     return out
 
 

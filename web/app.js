@@ -2338,12 +2338,36 @@ function libraryRow(b, by) {
 // (b.kind, history, law...; style.css), in one of
 // three shades, with one of GRAINS grains (0
 // plain) and a gold frame (one of three); on it the
-// kind (b.kindName), the name and the author. A
-// book in parts is a stack. Small (in a row) only
+// kind (b.kindName) and century, the name and the
+// author. The older the book (b.century), the more
+// worn its cover (data-age, bookAge()). A book in
+// parts is a stack. Small (in a row) only
 // the first letter shows (a container query). Each
 // is taken from the book's id, with its own salt,
 // so they do not go together.
 const GRAINS = 4;
+
+// how worn a book of century c looks: 3 for the 4th
+// to 6th, 2 to the 9th, 1 to the 13th, 0 later
+function bookAge(c) {
+  if (!c) return 0;
+  return c <= 6 ? 3 : c <= 9 ? 2 : c <= 13 ? 1 : 0;
+}
+
+// a number in Roman numerals (a century: XII)
+function roman(n) {
+  const rs = [[10, "X"], [9, "IX"], [5, "V"],
+    [4, "IV"], [1, "I"]];
+  let out = "";
+  for (const [v, r] of rs) {
+    while (n >= v) {
+      out += r;
+      n -= v;
+    }
+  }
+  return out;
+}
+
 function bookCover(b) {
   const hash = (x) => [...x].reduce(
     (n, c) => (n * 31 + c.codePointAt(0)) >>> 0, 7);
@@ -2353,7 +2377,10 @@ function bookCover(b) {
     "aria-hidden": "true" },
   h("span", { class: "cv-face" },
     b.kindName ? h("span", { class: "cv-kind",
-      lang: LANG }, b.kindName) : null,
+      lang: LANG }, b.kindName, b.century
+      ? h("span", { class: "cv-cent" },
+        t("lib.century", b.century, roman(b.century)))
+      : null) : null,
     h("span", { class: "cv-title" }, b.name),
     h("span", { class: "cv-orn" }),
     h("span", { class: "cv-by" }, b.author || ""),
@@ -2363,6 +2390,7 @@ function bookCover(b) {
   el.dataset.g = String(
     hash(b.id + "/grain") % GRAINS);
   el.dataset.o = String(hash(b.id + "/frame") % 3);
+  el.dataset.age = String(bookAge(b.century));
   if (b.parts > 1) el.classList.add("stack");
   // the longest word on one line where it can: a
   // letter of Bolorgir is about 0.93 em wide, the

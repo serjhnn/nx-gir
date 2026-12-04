@@ -297,6 +297,7 @@ const UI = {
     "lib.view": "Տեսք",
     "lib.kinds": "Գրքերի տեսակները",
     "lib.allkinds": "Բոլոր տեսակները",
+    "lib.century": (n, r) => r + " դ.",
     "lib.covers": "Շապիկներ",
     "lib.rows": "Ցանկ",
     "lib.tip": "Գրքերի մեջ տեքստ փնտրելու համար"
@@ -867,6 +868,9 @@ const UI = {
     "lib.view": "View",
     "lib.kinds": "Kinds of books",
     "lib.allkinds": "All kinds",
+    // the books' centuries are the 4th to the 17th
+    "lib.century": (n) => n + (["st", "nd", "rd"][n - 1]
+      || "th") + " c.",
     "lib.covers": "Covers",
     "lib.rows": "List",
     "lib.tip": "To search for text inside the books,"
@@ -1443,6 +1447,7 @@ const UI = {
     "lib.view": "Вид",
     "lib.kinds": "Виды книг",
     "lib.allkinds": "Все виды",
+    "lib.century": (n, r) => r + " в.",
     "lib.covers": "Обложки",
     "lib.rows": "Список",
     "lib.tip": "Чтобы искать текст внутри книг,"

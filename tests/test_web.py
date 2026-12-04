@@ -935,6 +935,7 @@ def test_library(tmp_path):
             "parts": 2,
             "done": 1,
             "kind": None,
+            "century": None,
             "with": [],
         },
         # no short name: its first line
@@ -946,6 +947,7 @@ def test_library(tmp_path):
             "parts": 1,
             "done": 0,
             "kind": None,
+            "century": None,
             "with": [],
         },
     ]

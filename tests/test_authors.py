@@ -292,6 +292,9 @@ def test_library_kinds():
     for a in lib["authors"]:
         for b in a["books"]:
             assert b["kind"] in gids, b["id"]
+            # the century ages the cover, when known
+            c = b["century"]
+            assert c is None or 1 <= c <= 21, b["id"]
     css = (ROOT / "web" / "style.css").read_text("utf-8")
     for k in lib["kinds"]:
         assert f'[data-k="{k["id"]}"]' in css, k["id"]
