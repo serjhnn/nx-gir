@@ -27,6 +27,10 @@ const PAPER = process.env.PAPER || "";
 // (a shutter open the whole frame); the page's own
 // animations slowed as much, so they keep their pace
 const BLUR = Math.max(1, Number(process.env.BLUR) || 1);
+// the part of a frame the shutter is open, as a film
+// camera's (half): fewer shots averaged, closer
+const SHUTTER = Number(process.env.SHUTTER) || 0.5;
+const OPEN = Math.max(1, Math.round(BLUR * SHUTTER));
 
 // a few books starred and read, so the tabs are not
 // empty: [file, line read to] (no sacred words in
@@ -314,8 +318,9 @@ function ease(t) {
   // the shots go to ffmpeg as they are made (no
   // files: with BLUR 4, some 4000 of them); BLUR at
   // a time averaged into one frame
-  const vf = (BLUR > 1 ? "tmix=frames=" + BLUR
-    + ",select='not(mod(n\\," + BLUR + "))',"
+  const vf = (BLUR > 1 ? "tmix=frames=" + OPEN
+    + ",select='eq(mod(n\\," + BLUR + ")\\,"
+    + (OPEN - 1) + ")',"
     + "setpts=N/(" + FPS + "*TB)," : "")
     + "scale=1080:1920,format=yuv420p";
   const ff = spawn("ffmpeg", ["-y", "-loglevel",
