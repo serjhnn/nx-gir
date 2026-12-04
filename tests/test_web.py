@@ -5,7 +5,7 @@ import threading
 
 import nxgir_web as web
 import pytest
-from conftest import few
+from conftest import few, web_js
 from nxgir_web import ApiError, App
 
 
@@ -409,7 +409,7 @@ def test_fonts_are_there():
 
 
 def test_fonts_match_app_js():
-    js = web.static_file("/app.js").read_text()
+    js = web_js()
     names = re.search(
         r"const FONTS = \[([^\]]*)\]", js
     ).group(1)
@@ -554,9 +554,7 @@ def test_js_word_key_matches_normalize():
     assert words
     bad = [w for w in words if js_key(w) != normalize(w)]
     assert not bad, few(bad)
-    assert "wordKey" in web.static_file(
-        "/app.js"
-    ).read_text(encoding="utf-8")
+    assert "wordKey" in web_js()
 
 
 # -- editing interpretations --
@@ -1271,9 +1269,7 @@ def test_report_url(tmp_path):
     node = shutil.which("node")
     if not node:
         pytest.skip("no node")
-    src = web.static_file("/app.js").read_text(
-        encoding="utf-8"
-    )
+    src = web_js()
     code = src[
         src.index("// REPORT-START") : src.index(
             "// REPORT-END"
@@ -1339,7 +1335,7 @@ def test_status_leaves_out_short_shirakatsi_works(tmp_path):
 def test_tab_bar_covers_the_menu():
     """Every MENU page is a tab or in the More sheet
     (TABS and MORE in web/app.js)."""
-    js = web.static_file("/app.js").read_text()
+    js = web_js()
 
     def links(name):
         start = js.index(f"const {name} = [")
@@ -1349,3 +1345,35 @@ def test_tab_bar_covers_the_menu():
         )
 
     assert links("MENU") <= links("TABS") | links("MORE")
+
+
+# -- the app's scripts (notes/app-js-split.md) --
+
+
+def test_app_scripts():
+    names = web.app_scripts()
+    assert names and names[-1] == "app.js"
+    for n in names:
+        assert web.static_file("/" + n), n
+    assert "i18n.js" not in names
+
+
+TOP_NAME = re.compile(
+    r"^(?:async\s+)?(?:function\*?|const|let|class)"
+    r"\s+(\w+)",
+    re.M,
+)
+
+
+def test_no_name_in_two_scripts():
+    """Classic scripts share one scope: a name
+    declared in two of them stops the second one."""
+    seen = {}
+    twice = []
+    for n in web.app_scripts():
+        text = web.static_file("/" + n).read_text("utf-8")
+        for name in set(TOP_NAME.findall(text)):
+            if name in seen:
+                twice.append(f"{name} ({seen[name]}, {n})")
+            seen[name] = n
+    assert not twice, few(twice)

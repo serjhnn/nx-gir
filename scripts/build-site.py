@@ -134,7 +134,6 @@ VERSIONED = (
     "style.css",
     "static.js",
     "i18n.js",
-    "app.js",
 )
 # GoatCounter (goatcounter.com): the site's code,
 # CODE.goatcounter.com, where the published copy
@@ -244,17 +243,27 @@ def pages(out, counter=GOATCOUNTER, download=False):
     mark = 'const BUILD = "dev";'
     if mark not in sw:
         raise SystemExit("sw.js: no BUILD line")
-    (out / "sw.js").write_text(
-        sw.replace(mark, f'const BUILD = "{build}";'),
-        encoding="utf-8",
+    sw = sw.replace(mark, f'const BUILD = "{build}";')
+    scripts = web.app_scripts(out)
+    mark = "const SCRIPTS = ["
+    i = sw.find(mark)
+    if i < 0:
+        raise SystemExit("sw.js: no SCRIPTS line")
+    j = sw.index("]", i)
+    sw = (
+        sw[:i]
+        + mark[:-1]
+        + json.dumps(scripts)
+        + sw[j + 1 :]
     )
+    (out / "sw.js").write_text(sw, encoding="utf-8")
     index = out / "index.html"
     html = index.read_text(encoding="utf-8")
-    tag = '<script src="app.js"></script>'
-    if tag not in html:
-        raise SystemExit("index.html: no app.js script")
+    mark = "<!-- app"
+    if mark not in html:
+        raise SystemExit("index.html: no <!-- app -->")
     html = html.replace(
-        tag, '<script src="static.js"></script>\n' + tag
+        mark, '<script src="static.js"></script>\n' + mark
     )
     index.write_text(versioned(html, out), "utf-8")
     # GitHub Pages: serve the files as they are
@@ -268,7 +277,7 @@ def versioned(html, out):
     app.js or theme.js would be broken. With a new
     name for each change the page and its files go
     together."""
-    for name in VERSIONED:
+    for name in VERSIONED + tuple(web.app_scripts(out)):
         data = (out / name).read_bytes()
         v = hashlib.sha256(data).hexdigest()[:10]
         for attr in ("src", "href"):

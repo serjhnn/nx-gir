@@ -6,6 +6,7 @@ import nxgir_blog as bl
 import nxgir_map as mp
 import nxgir_web as web
 import pytest
+from conftest import web_js  # noqa: E402
 from nxgir_web import ApiError, App
 
 ROOT = au.ROOT
@@ -169,7 +170,7 @@ def test_site_author_api():
 
 
 def test_ui_langs_match():
-    js = (ROOT / "web" / "app.js").read_text("utf-8")
+    js = web_js()
     block = js.split("const AUTHOR_UI = {", 1)[1]
     block = block.split("\n};", 1)[0]
     keys = re.findall(r"^  (\w+): \{", block, re.M)
@@ -274,7 +275,7 @@ def test_book_cards():
             assert c["name"] and c["lead"]
             assert c["to"].startswith(("#/b/", "#/read/"))
             assert c["authors"]
-    js = (ROOT / "web" / "app.js").read_text("utf-8")
+    js = web_js()
     block = js.split("const CARDS_UI = {", 1)[1]
     block = block.split("\n};", 1)[0]
     keys = re.findall(r"^  (\w+): \{", block, re.M)

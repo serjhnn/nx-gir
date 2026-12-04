@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from conftest import web_js  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
 path = ROOT / "scripts/build-site.py"
@@ -180,7 +181,7 @@ def test_build_again_and_not_elsewhere(tmp_path, files):
     not shutil.which("node"), reason="needs Node.js"
 )
 def test_bucket_matches_app_js():
-    js = (ROOT / "web/app.js").read_text("utf-8")
+    js = web_js()
     start = js.index("function bucket(")
     end = js.index("\n}\n", start) + 3
     words = ["ած", "Բանն", "եւ", "x", "Ա𐀀"]
@@ -935,3 +936,17 @@ def test_app_copy(tmp_path, built):
     assert "NXGIR_BUILD" in js
     for x in ("NXGIR_COUNT", "NXGIR_SW"):
         assert x not in js
+
+
+def test_app_scripts_in_the_build(built):
+    # static.js first, each script with its ?v=,
+    # and the worker keeps every one
+    names = bs.web.app_scripts(built)
+    html = (built / "index.html").read_text("utf-8")
+    first = html.index(f'src="{names[0]}?v=')
+    assert html.index('src="static.js?v=') < first
+    for n in names:
+        assert f'src="{n}?v=' in html, n
+    sw = (built / "sw.js").read_text("utf-8")
+    want = "const SCRIPTS = " + json.dumps(names) + ";"
+    assert want in sw

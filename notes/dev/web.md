@@ -13,6 +13,13 @@ static site.
   files it writes are `.md` texts in
   `interpretations/` (edited or new, saved exactly as
   given, never over a file changed on disk)
+- The app's scripts: `index.html` lists them
+  between `<!-- app` and `<!-- /app -->`
+  (`app_scripts()`; `app.js` is being split, see
+  `notes/app-js-split.md`). After a change to them,
+  `scripts/check-pages.py` opens every kind of
+  page in a browser and reports errors
+  (`--site DIR` for a built copy).
 - `web/`: the web pages (plain HTML, CSS, JS, no
   build step, nothing loaded from other sites but a
   blog post's YouTube video, only once it is played:

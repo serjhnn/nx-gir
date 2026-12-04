@@ -3,6 +3,7 @@ import json
 import nxgir_blog as bl
 import nxgir_web as web
 import pytest
+from conftest import web_js  # noqa: E402
 from nxgir_web import App
 
 POST = """# Hello
@@ -196,7 +197,7 @@ def test_posts_have_themes():
 
 
 def test_themes_match_app():
-    js = (bl.ROOT / "web/app.js").read_text("utf-8")
+    js = web_js()
     block = js.split("const BLOG_THEMES = {")[1]
     block = block.split("};")[0]
     for t in bl.THEMES:

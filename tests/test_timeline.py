@@ -4,7 +4,7 @@ import re
 import nxgir_timeline as tl
 import nxgir_web as web
 import pytest
-from conftest import few
+from conftest import few, web_js
 from nxgir_web import App
 
 ROOT = tl.ROOT
@@ -162,7 +162,7 @@ def test_the_timeline_file():
 
 
 def test_kinds_match_app_js():
-    js = (ROOT / "web/app.js").read_text("utf-8")
+    js = web_js()
     start = js.index("const KINDS = [")
     end = js.index("];", start)
     got = re.findall(r'"([A-Za-z]+)"', js[start:end])

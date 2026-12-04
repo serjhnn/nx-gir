@@ -16,8 +16,11 @@ const META = "nxgir-meta";
 const FRESH = ["sw.js", "offline.json", "download.json",
   "nxgir-site.zip"];
 // opened at once: what the first screen needs
+// the app's scripts: the build writes them from
+// index.html (app_scripts() in nxgir_web.py)
+const SCRIPTS = ["app.js"];
 const SHELL = ["./", "index.html", "style.css",
-  "app.js", "i18n.js", "theme.js", "fonts.css",
+  ...SCRIPTS, "i18n.js", "theme.js", "fonts.css",
   "static.js",
   "icon.svg", "manifest.webmanifest"];
 

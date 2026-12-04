@@ -44,6 +44,27 @@ the other files use exported, ~350 functions: a
 rewrite, not a move. (Modules could come later, file
 by file.)
 
+## Done
+
+- Step 0 (2026-12-04): `scripts/check-pages.py`
+  (starts `nxgir web` with a throwaway state;
+  `--site DIR` checks a copy built by
+  `build-site.py` instead) runs
+  `scripts/check-pages.js`: 24 kinds of page × 3
+  languages × phone and wide, 144 pages, ~2 min.
+  A page is bad on a console error, an uncaught
+  error or an empty `#main`. Only paths:
+  `scripts/check-pages.py library map`.
+- Step 1 (2026-12-04): `index.html` lists the app's
+  scripts between `<!-- app` and `<!-- /app -->`;
+  `app_scripts()` in `nxgir_web.py` reads them.
+  `build-site.py` puts `static.js` before the list,
+  versions each script and writes `SCRIPTS` in
+  `sw.js` (`SHELL` takes them). Tests read the
+  scripts with `web_js()` (`tests/conftest.py`);
+  `test_no_name_in_two_scripts` and
+  `test_app_scripts_in_the_build` guard the list.
+
 ## The steps
 
 0. **A safety net.** A Playwright check,
@@ -84,8 +105,10 @@ by file.)
 3. **Cut out the first files**, the areas with the
    fewest ties, one or two per commit, into `web/js/`:
    - `js/search.js` (l. 9159-10700, ~1,500 lines;
-     the most tests, so it proves step 1)
-   - `js/map.js` (map, 3D map, 3D reconstructions)
+     the most tests, so it proves step 1), loaded
+     when needed (below)
+   - `js/map.js` (map, 3D map, 3D reconstructions),
+     loaded when needed (below)
    - `js/blog.js` (blog, comics, features)
    - `js/stats.js`, `js/offline.js`
    Each in `index.html` before `app.js`.
@@ -109,12 +132,39 @@ by file.)
    file; `notes/browser-memory.md` measured again
    only if asked.
 
-## Later, if wanted
+## Loaded when their page opens (decided)
 
-Load the big page-only files when the page is opened
-(`js/map.js`, `js/search.js`), as `map3d.js` is: less
-to parse on a phone at start. Measure first
-(`scripts/measure-memory.js`).
+The user chose (2026-12-04): the big page-only files,
+search and the map, are not loaded at start but when
+their page opens, as `map3d.js` is. Less to parse on
+a phone at start. How, in step 3:
+
+- Not in the `<!-- app -->` list. `app.js` has
+  `const LAZY = { search: "js/search.js", map:
+  "js/map.js" }` and `need(name)`: adds a
+  `<script>` once, a promise for its `load`.
+- Every way into them waits for it: `route()` for
+  `search`, `map`, `map3d`, `3d/`; the search box on
+  every page, the reader's word and selection
+  search, the search result in the reader; the home
+  page's map banner stays in the core (only the
+  pages go). Find them all with `grep` of the moved
+  names in the other files: each call from outside
+  goes through `need()`.
+- A version for each: the build writes
+  `window.NXGIR_V = {"js/search.js": "<hash>", ...}`
+  in `static.js` and `need()` adds `?v=`. The worker
+  keeps them like the other files it fetches (not in
+  `SHELL`); the offline list has every file already.
+- `app_scripts()` gets a sibling, `lazy_scripts()`
+  (read from `LAZY`); `web_js()` and
+  `test_no_name_in_two_scripts` take both.
+- `check-pages` opens the search and map pages
+  directly and from another page (a first click),
+  so both ways of loading are tried.
+- Measure the first screen before and after
+  (`scripts/measure-memory.js`, only if the user
+  wants the numbers).
 
 ## Risks
 

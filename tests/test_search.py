@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import nxgir_search as srch  # noqa: E402
-from conftest import few  # noqa: E402
+from conftest import few, web_js  # noqa: E402
 from nxgir_reader import WORD_RE  # noqa: E402
 
 
@@ -151,7 +151,7 @@ def js_function(js, name):
     not shutil.which("node"), reason="needs Node.js"
 )
 def test_loose_matches_app_js():
-    js = (ROOT / "web/app.js").read_text("utf-8")
+    js = web_js()
     words = set()
     for p in (ROOT / "books" / "grabar").rglob("*.txt"):
         words.update(WORD_RE.findall(p.read_text("utf-8")))
@@ -195,7 +195,7 @@ def test_modern_keys_in_app_js():
     """A word is found in the modern cases too: the
     key with a modern ending, and from a key with one
     its stem with the others."""
-    js = (ROOT / "web/app.js").read_text("utf-8")
+    js = web_js()
     start = js.index("const MODERN_ENDINGS")
     stop = js.index("const STEM_MIN")
     consts = js[start : js.index("\n", stop) + 1]
@@ -256,7 +256,7 @@ def test_name_hits_in_app_js():
     each word starts a word of the name, in either
     spelling, and an author by its English or
     Russian name too."""
-    js = (ROOT / "web/app.js").read_text("utf-8")
+    js = web_js()
     parts = {
         "authors": [
             ["mkhitar-gosh", "Մխիթար Գոշ"],
@@ -528,7 +528,7 @@ def test_api_search_fuzzy(app):
 
 def run_js(names, code, data):
     """Run functions of app.js in Node on data."""
-    js = (ROOT / "web/app.js").read_text("utf-8")
+    js = web_js()
     src = (
         "const SEARCH_WORD = /\\p{L}+(?:[՛՜՞՟'’]"
         "\\p{L}*)*/gu;\n"
@@ -746,7 +746,7 @@ def find_lines(
     """app.js's findLines() for each query, against the
     server at url: the ids of its lines, in order, and
     the rest of what it found."""
-    js = (ROOT / "web/app.js").read_text("utf-8")
+    js = web_js()
     a = js.index("const SEARCH_WORD")
     b = js.index("let searchParts = null;")
     names = [

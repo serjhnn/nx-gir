@@ -1613,6 +1613,20 @@ def post(app, route, body):
     return POSTS[route](app, body)
 
 
+APP_RE = re.compile(r"<!-- app\b(.*?)<!-- /app -->", re.S)
+
+
+def app_scripts(web_dir=WEB_DIR):
+    """The scripts of the app, in the order
+    index.html loads them (between <!-- app -->
+    and <!-- /app -->; notes/app-js-split.md)."""
+    html = (Path(web_dir) / "index.html").read_text("utf-8")
+    m = APP_RE.search(html)
+    if not m:
+        raise ValueError("index.html: no <!-- app -->")
+    return re.findall(r'<script src="([^"?]+)["?]', m[1])
+
+
 def static_file(route, web_dir=WEB_DIR):
     """Path of a file in web/ for a route ("/" is
     index.html), or None. Nothing outside web/."""
