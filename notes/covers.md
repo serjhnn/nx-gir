@@ -92,7 +92,7 @@ were gone.
 
 ## Result
 
-Jumps (ms; covers, light, then dark):
+Jumps (ms; covers, light / dark):
 
 | version | open | scroll |
 |---|---|---|
@@ -100,25 +100,36 @@ Jumps (ms; covers, light, then dark):
 | natural covers (95184ab) | 743 / 873 | 4358 / 5051 |
 | drawn only near the screen | 592 / 569 | 4218 / 4854 |
 | baked at once | 278 / 265 | 1226 / 1251 |
-| baked when idle | 281 / 299 | 2701 / 2564 |
+| baked when idle, waiting as color | 259 / 258 | 1337 / 1291 |
 
 All covers baked first, then the jumps: 960 ms,
 against 943 for the plain covers: once baked, the
 natural covers cost what the plain ones did.
 
-The jumps leave no idle time, so the covers baked
-when idle are drawn unbaked first there; scrolled
-as a finger does (`FLICK=1`), they are baked ahead:
+Jumps leave no time to bake ahead. `STEPS=1` goes
+down in 40 steps of 260 px, each drawn, closer to a
+finger (ms, light / dark):
 
-| version (`FLICK=1`, covers) | open | scroll |
+| version | open | scroll |
 |---|---|---|
-| plain covers (b5f8604) | 301 / 234 | 226 / 203 |
-| baked when idle | 268 / 292 | 988 / 975 |
+| plain covers (b5f8604) | 242 / 242 | 3073 / 3035 |
+| natural covers (95184ab) | 910 / 906 | 11270 / 12329 |
+| baked (now) | 291 / 249 | 4052 / 3914 |
+
+About a third of what the natural covers cost, a
+third more than the plain ones. Headless, a scroll
+by the mouse wheel without screenshots drew almost
+no frames (the plain covers "cost" 226 ms), so it
+showed the baking and hid the drawing: not used.
 
 Baking costs the page itself about 8 ms a cover
 (JPEG; 15 as a WebP) on a desktop CPU, more on a
-phone: done when the page is idle, so as not to
-hold up the scrolling.
+phone; it waits for idle time (at most 100 ms). A
+cover waiting to be baked is only its color
+(`.wait`): drawing it first with all its layers and
+then again baked cost more than not baking.
+
+Not measured on a phone yet.
 
 ## Pitfalls
 
