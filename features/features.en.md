@@ -90,7 +90,7 @@ A bar above the text shows how much of the part you have read.
 
 ## The Library
 
-The Library page lists the Grabar books by author, with how many parts each has and how much of it is translated. Tap ☆ beside a book to star it: the Ընտրված (chosen) tab lists them, beside Բոլոր գրքերը (all books); Ընթերցվող (being read) lists the books you have started, each opening where you stopped. On a phone, swipe left or right to move between the tabs. The box at the top of the Library finds an author or a book by name (Շնորհ, Gosh): it goes to the first one found and marks the rest; with more than one it shows how many and which one you see (2 / 5), and ▲ ▼ or Enter go to the one before or after.
+The Library page lists the Grabar books by author, with how many parts each has and how much of it is translated. The books stand on the shelf as covers, like an e-reader's: each is bound in its author's color, with a gold frame and the book's name in nxGir Bolorgir, and a book in parts is a stack of volumes. The button beside the heading turns the covers into a list, with a small cover by each name; the Library remembers your choice. Tap ☆ on a cover (or beside a book in the list) to star it: the Ընտրված (chosen) tab lists them, beside Բոլոր գրքերը (all books); Ընթերցվող (being read) lists the books you have started, each opening where you stopped. On a phone, swipe left or right to move between the tabs. The box at the top of the Library finds an author or a book by name (Շնորհ, Gosh): it goes to the first one found and marks the rest; with more than one it shows how many and which one you see (2 / 5), and ▲ ▼ or Enter go to the one before or after.
 
 ## About the authors
 
@@ -100,7 +100,7 @@ On the home page, a framed Tip under the menu says what the scroll and the book 
 
 ## About the books
 
-Every book in the Library has a card of its own: its icon is in the accent color, and tapping it opens the card. It tells when the book was written, what it is and what is in it, in the same three languages. The rest of the row still opens the book. A book written by two authors shows both names, the earlier first, each with its own card: «Պատմութիւն Տարաւնոյ» is by Զենոբ Գլակ and Յովհան Մամիկոնեան, and its card tells which sections each wrote.
+Every book in the Library has a card of its own: the small book icon on its cover opens the card. It tells when the book was written, what it is and what is in it, in the same three languages. The rest of the cover still opens the book. A book written by two authors shows both names, the earlier first, each with its own card: «Պատմութիւն Տարաւնոյ» is by Զենոբ Գլակ and Յովհան Մամիկոնեան, and its card tells which sections each wrote.
 
 ## Reference
 

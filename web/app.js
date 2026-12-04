@@ -181,6 +181,10 @@ const ICONS = {
   ],
   // three lines: the menu
   menu: ["M4 7h16", "M4 12h16", "M4 17h16"],
+  // the Library's views: covers, rows
+  covers: ["M4 4h6.5v8H4z", "M13.5 4H20v8h-6.5z",
+    "M4 15h6.5v5H4z", "M13.5 15H20v5h-6.5z"],
+  listview: ["M4 6h16", "M4 12h16", "M4 18h16"],
   // an open book: continue reading
   resume: [
     "M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2"
@@ -2319,13 +2323,88 @@ function libraryRow(b, by) {
   const a = h("a", { class: "row",
     href: b.parts > 1 ? folderHref(dirOf(b.first))
       : "#/read/" + enc(b.first) },
-  icon(ICONS.book, "ico"),
+  bookCover(b),
   h("span", { class: "name" }, b.name,
     by ? h("span", { class: "by" }, by) : null),
   meta);
   // the full title, when the name is short
   if (b.title !== b.name) a.title = b.title;
   return a;
+}
+
+// a book's cover, as on a reader's shelf, made from
+// its name: the leather of its author (one of
+// COVERS colors, style.css), a gold frame (one of
+// three, by the book), the name and the author; a
+// book in parts is a stack. Small (in a row) only
+// the first letter shows (a container query).
+const COVERS = 8;
+function bookCover(b) {
+  const hash = (x) => [...x].reduce(
+    (n, c) => (n * 31 + c.codePointAt(0)) >>> 0, 7);
+  // the face inside: a container query measures
+  // the cover's content box, so no padding on it
+  const el = h("span", { class: "cover",
+    "aria-hidden": "true" },
+  h("span", { class: "cv-face" },
+    h("span", { class: "cv-title" }, b.name),
+    h("span", { class: "cv-orn" }),
+    h("span", { class: "cv-by" }, b.author || ""),
+    h("span", { class: "cv-cap" }, [...b.name][0])));
+  el.dataset.c = String(
+    hash(b.id.split("/")[0]) % COVERS);
+  el.dataset.o = String(hash(b.id) % 3);
+  if (b.parts > 1) el.classList.add("stack");
+  // the longest word on one line where it can: a
+  // letter of Bolorgir is about 0.93 em wide, the
+  // face 66% of the cover
+  const long = Math.max(...b.name.split(/\s+/)
+    .map((w) => [...w].length));
+  const fs = Math.min(14, Math.max(7,
+    66 / (long * 0.93)));
+  el.style.setProperty("--fs", fs.toFixed(1) + "cqw");
+  return el;
+}
+
+// the Library as covers or as rows; kept in this
+// browser, covers at first
+const LIB_VIEW = "nxgir-library-view";
+
+function libraryView() {
+  try {
+    return localStorage.getItem(LIB_VIEW) === "rows"
+      ? "rows" : "covers";
+  } catch (e) {
+    return "covers";
+  }
+}
+
+// the two buttons that switch the view of body
+function viewSwitch(body) {
+  const box = h("div", { class: "lib-view",
+    role: "group", "aria-label": t("lib.view") });
+  const set = (v, keep) => {
+    body.classList.toggle("grid", v === "covers");
+    for (const b of box.children) {
+      b.setAttribute("aria-pressed",
+        String(b.dataset.v === v));
+    }
+    if (!keep) return;
+    try {
+      localStorage.setItem(LIB_VIEW, v);
+    } catch (e) {}
+  };
+  for (const v of ["covers", "rows"]) {
+    const label = t("lib." + v);
+    const ico = v === "rows" ? ICONS.listview
+      : ICONS.covers;
+    const b = btn(icon(ico), () => set(v, true),
+      { "aria-label": label, title: label });
+    b.dataset.v = v;
+    box.append(b);
+  }
+  set(libraryView(), false);
+  return box;
 }
 
 // a tab's list slides in from the side of its tab
@@ -2366,6 +2445,8 @@ function openParts(li, b) {
   row.addEventListener("click", async (e) => {
     if (e.defaultPrevented || e.metaKey || e.ctrlKey
       || e.shiftKey || e.button) return;
+    // as covers: the link, to the book's page
+    if (li.closest(".grid")) return;
     e.preventDefault();
     const on = row.getAttribute("aria-expanded")
       !== "true";
@@ -2415,6 +2496,8 @@ async function libraryPage(who) {
   const books = new Map();
   for (const a of data.authors) {
     for (const b of a.books) {
+      // its cover names the author (bookCover())
+      b.author = a.name;
       books.set(b.first,
         { b, by: byLine(b.with, a.name) });
     }
@@ -2444,7 +2527,7 @@ async function libraryPage(who) {
   // the panes, one per tab
   const groups = data.authors.map((a) => {
     const id = a.folder.split("/").pop();
-    const list = h("ul", { class: "shelf" });
+    const list = h("ul", { class: "shelf covers" });
     // co-authors of all its books go in the
     // heading, others under a book's name
     const page = a.page;
@@ -2487,7 +2570,8 @@ async function libraryPage(who) {
   };
   // being read: each opens where it was left
   const reading = readingBooks(data, recent.items);
-  const readList = h("ul", { class: "shelf" });
+  const readList = h("ul",
+    { class: "shelf covers" });
   for (const r of reading) {
     const row = libraryRow(r.b, r.by);
     setRoute(row, "#/read/" + enc(r.at));
@@ -2573,7 +2657,7 @@ async function libraryPage(who) {
       "tab-" + t);
   }
   const drawStars = () => {
-    const list = h("ul", { class: "shelf" });
+    const list = h("ul", { class: "shelf covers" });
     for (const k of stars) {
       const x = books.get(k);
       if (!x) continue;
@@ -2703,7 +2787,9 @@ async function libraryPage(who) {
     h("p", { class: "crumbs" },
       h("a", { href: "#/" }, t("home"))),
     h("div", { class: "library" },
-      h("h1", {}, t("nav.library")),
+      h("div", { class: "lib-head" },
+        h("h1", {}, t("nav.library")),
+        viewSwitch(body)),
       h("p", { class: "sub" }, t("lib.sub", n),
         h("a", { href: "#/reference" },
           t("nav.reference") + " →")),

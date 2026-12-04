@@ -1946,6 +1946,315 @@ body.home .bar::before,
 .book-info:focus-visible {
   background: var(--hover);
 }
+
+/* -- book covers (bookCover() in app.js) --
+   a leather binding of the author's color, a
+   gold frame, the name in nxGir Bolorgir; sizes
+   inside it follow its width (cqw) */
+.cover {
+  --cv: #6e2a24;
+  --gold: #e6c784;
+  position: relative;
+  display: block;
+  width: 2.3rem;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  container-type: inline-size;
+  border-radius: 2px 5px 5px 2px;
+  background:
+    linear-gradient(90deg,
+      rgba(0, 0, 0, 0.4) 0,
+      rgba(255, 255, 255, 0.14) 3.5%,
+      rgba(0, 0, 0, 0.22) 7%,
+      transparent 11%),
+    radial-gradient(130% 90% at 30% 15%,
+      rgba(255, 255, 255, 0.16), transparent 60%),
+    radial-gradient(120% 80% at 80% 110%,
+      rgba(0, 0, 0, 0.35), transparent 60%),
+    var(--cv);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3),
+    0 3px 8px rgba(0, 0, 0, 0.18);
+  color: var(--gold);
+  transition: transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.cv-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5cqw;
+  padding: 16cqw 13cqw 16cqw 19cqw;
+  text-align: center;
+}
+.cover[data-c="1"] { --cv: #2e4a35; }
+.cover[data-c="2"] { --cv: #263b5c; }
+.cover[data-c="3"] { --cv: #5c3a20; }
+.cover[data-c="4"] { --cv: #4d2843; }
+.cover[data-c="5"] { --cv: #1d4b4b; }
+.cover[data-c="6"] { --cv: #7a5419; }
+.cover[data-c="7"] { --cv: #393f4d; }
+/* the frame: double, single with an inner line,
+   or the bands of an old binding */
+.cover::before {
+  content: "";
+  position: absolute;
+  inset: 6cqw 6cqw 6cqw 12cqw;
+  border: 3cqw double var(--gold);
+  border-radius: 1px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+.cover[data-o="1"]::before {
+  border: 1.2cqw solid var(--gold);
+  outline: 0.8cqw solid var(--gold);
+  outline-offset: -4cqw;
+}
+.cover[data-o="2"]::before {
+  inset: 9cqw 0 9cqw 12cqw;
+  border-width: 3.5cqw 0;
+}
+.cv-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  font: 400 var(--fs, 14cqw)/1.12 "nx Bolorgir",
+    var(--serif);
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+}
+/* a small diamond between the name and the author */
+.cv-orn {
+  flex: none;
+  width: 5cqw;
+  height: 5cqw;
+  background: var(--gold);
+  transform: rotate(45deg);
+  opacity: 0.8;
+}
+.cv-by {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font: 400 7.5cqw/1.2 var(--serif);
+  opacity: 0.85;
+}
+.cv-by:empty,
+.cv-by:empty ~ * {
+  display: none;
+}
+.cv-cap {
+  display: none;
+  font: 400 52cqw/1 "nx Bolorgir", var(--serif);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+}
+/* small, in a row: the first letter alone */
+@container (max-width: 64px) {
+  .cv-title,
+  .cv-orn,
+  .cv-by {
+    display: none;
+  }
+  .cv-cap {
+    display: block;
+  }
+}
+/* a book in parts: the next volumes behind it */
+.cover.stack {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3),
+    2px -2px 0 -1px var(--bg),
+    3px -3px 0 -1px var(--cv),
+    4px -4px 0 -2px var(--bg),
+    5px -5px 0 -2px var(--cv);
+}
+.row:hover .cover {
+  transform: translateY(-2px);
+}
+
+/* in a row of the list: the cover in place of the
+   icon; its card button over it, a badge in its
+   corner */
+.library .shelf.covers .row {
+  grid-template-columns: 2.3rem 1fr auto;
+  padding-left: 0.6rem;
+}
+.library .covers .has-card .book-info {
+  z-index: 1;
+  width: 3.4rem;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 0.15rem 0.9rem 0;
+}
+.library .covers .has-card .book-info svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  padding: 1px;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--rule);
+}
+@media (max-width: 480px) {
+  .library .shelf.covers .row {
+    grid-template-columns: 2.3rem 1fr;
+  }
+  .library .shelf.covers .row .cover {
+    grid-row: span 2;
+  }
+}
+
+/* the view switch beside the heading */
+.lib-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.lib-view {
+  display: flex;
+  flex: none;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+.lib-view .icon-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 999px;
+}
+.lib-view .icon-btn[aria-pressed="true"] {
+  background: var(--hover);
+  color: var(--accent-ink);
+}
+
+/* as covers: a shelf of them, three on a phone;
+   the name is on the cover (and for a screen
+   reader); the marks under it */
+.lib-panes.grid .shelf.covers {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 1.4rem 1rem;
+  padding: 0.6rem 0.2rem 1.2rem;
+  border-top: 0;
+}
+.lib-panes.grid .shelf.covers > li {
+  display: block;
+  position: relative;
+  border: 0;
+}
+.lib-panes.grid .covers .row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  padding: 0;
+}
+.lib-panes.grid .covers .cover {
+  width: 100%;
+}
+.lib-panes.grid .covers .cover.stack {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3),
+    3px -3px 0 -1px var(--bg),
+    4px -4px 0 -1px var(--cv),
+    7px -7px 0 -3px var(--bg),
+    8px -8px 0 -3px var(--cv);
+}
+.lib-panes.grid .covers .row:hover .cover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+.lib-panes.grid .covers .row:hover .cover.stack {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28),
+    3px -3px 0 -1px var(--bg),
+    4px -4px 0 -1px var(--cv),
+    7px -7px 0 -3px var(--bg),
+    8px -8px 0 -3px var(--cv);
+}
+.lib-panes.grid .covers .row .name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.lib-panes.grid .covers .row .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  min-height: 1.1rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-align: left;
+}
+.lib-panes.grid .covers .meta .done {
+  display: inline;
+}
+.lib-panes.grid .covers .meta .progress {
+  flex: 1 0 100%;
+}
+.lib-panes.grid .covers .chev {
+  display: none;
+}
+/* the star, the card and forget: chips on the
+   cover's top corners */
+.lib-panes.grid .covers .star,
+.lib-panes.grid .covers .forget,
+.lib-panes.grid .covers .has-card .book-info {
+  position: absolute;
+  top: 0.3rem;
+  bottom: auto;
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(20, 12, 8, 0.42);
+  color: #f3e3bd;
+  font-size: 1rem;
+  box-shadow: none;
+}
+.lib-panes.grid .covers .star {
+  right: 0.3rem;
+}
+.lib-panes.grid .covers .star[aria-pressed="false"] {
+  opacity: 0.7;
+}
+.lib-panes.grid .covers .star[aria-pressed="true"] {
+  color: #ffd27a;
+}
+.lib-panes.grid .covers .forget {
+  right: 2.35rem;
+}
+.lib-panes.grid .covers .has-card .book-info {
+  left: 0.55rem;
+}
+.lib-panes.grid .covers .has-card .book-info svg {
+  width: 1rem;
+  height: 1rem;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+.lib-panes.grid .covers .star:hover,
+.lib-panes.grid .covers .forget:hover,
+.lib-panes.grid .covers .book-info:hover {
+  background: rgba(20, 12, 8, 0.65);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover {
+    transition: none;
+  }
+  .row:hover .cover {
+    transform: none;
+  }
+}
 /* the tabs: all the books, the starred ones, the
    ones being read; lines above and below only, the
    chosen tab's in the accent color (they slide) */

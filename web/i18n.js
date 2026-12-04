@@ -293,6 +293,9 @@ const UI = {
     "star.on": "Աստղանշել",
     "lib.sub": (n) => "Գրաբար գրքեր · " + n + " · ",
     "lib.find": "Որոնել հեղինակ կամ գիրք",
+    "lib.view": "Տեսք",
+    "lib.covers": "Շապիկներ",
+    "lib.rows": "Ցանկ",
     "lib.tip": "Գրքերի մեջ տեքստ փնտրելու համար"
       + " օգտվեք ամբողջական որոնումից։",
     "lib.tipgo": "Բացել որոնումը",
@@ -857,6 +860,9 @@ const UI = {
     "star.on": "Star",
     "lib.sub": (n) => "Grabar books · " + n + " · ",
     "lib.find": "Find an author or a book",
+    "lib.view": "View",
+    "lib.covers": "Covers",
+    "lib.rows": "List",
     "lib.tip": "To search for text inside the books,"
       + " use the full search.",
     "lib.tipgo": "Open search",
@@ -1427,6 +1433,9 @@ const UI = {
     "star.on": "В избранное",
     "lib.sub": (n) => "Книги на грабаре · " + n + " · ",
     "lib.find": "Найти автора или книгу",
+    "lib.view": "Вид",
+    "lib.covers": "Обложки",
+    "lib.rows": "Список",
     "lib.tip": "Чтобы искать текст внутри книг,"
       + " используйте полный поиск.",
     "lib.tipgo": "Открыть поиск",
