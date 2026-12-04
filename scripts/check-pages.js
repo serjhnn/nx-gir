@@ -30,9 +30,15 @@ const PAGES = process.argv.length > 3
 // opened from another page (goTo() in app.js): a
 // script loaded when needed (need()) loads then
 const MOVES = [["", "#/search?q=թագաւոր"],
-  ["read/" + BOOK, "#/search?q=արքայ"]];
-// not loaded at start (need() loads them)
-const LATER = ["js/search.js"];
+  ["read/" + BOOK, "#/search?q=արքայ"],
+  ["", "#/map/bjni"], ["library", "#/map3d"],
+  ["blog", "#/3d/glakavank"]];
+// not loaded at start (need() loads them), but on
+// the pages that start so
+const LATER = {
+  "js/search.js": ["search"],
+  "js/map.js": ["map", "3d/"],
+};
 const LANGS = ["hy", "en", "ru"];
 const SCREENS = {
   phone: { ...devices["Pixel 7"] },
@@ -53,10 +59,12 @@ async function check(ctx, url, move) {
     const loaded = () => page.$$eval("script[src]",
       (ss) => ss.map((s) => s.getAttribute("src")));
     const first = await loaded();
-    for (const f of LATER) {
-      const page = url.replace(/^.*?\/\w\w\//, "");
+    const path = url.replace(/^.*?\/\w\w\//, "");
+    const opens = (f, p) => LATER[f]
+      .some((x) => p.replace(/^#\//, "").startsWith(x));
+    for (const f of Object.keys(LATER)) {
       if (first.some((s) => s.startsWith(f))
-        && !page.startsWith("search")) {
+        && !opens(f, path)) {
         bad.push(`${f} loaded at start`);
       }
     }
@@ -77,9 +85,8 @@ async function check(ctx, url, move) {
     if (err) bad.push("error shown: " + err);
     if (move) {
       const now = await loaded();
-      for (const f of LATER) {
-        if (move.includes(f.split("/").pop()
-          .replace(".js", ""))
+      for (const f of Object.keys(LATER)) {
+        if (opens(f, move)
           && !now.some((x) => x.startsWith(f))) {
           bad.push(`${f} not loaded`);
         }

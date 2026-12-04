@@ -12,9 +12,10 @@
 //   node scripts/check-load-order.js a.js ... -- l.js
 //
 // The files after -- are loaded when needed
-// (need() in app.js): they run last, and the others
-// may use their names only in a function that calls
-// need() before (an await need("search") line).
+// (need() in app.js), in any order: they run last,
+// and every other file may use their names only in
+// a function that calls need() before (an
+// await need("search") line).
 //
 // Exit 1 on a problem, 2 without TypeScript.
 
@@ -103,17 +104,17 @@ function uses(node, eager) {
 }
 
 const body = new Map();
-// lazy: the statement is in a lazy file; from the
-// others a lazy name is reached only after need()
-// (checked below), so it is not followed
-function needs(name, seen, lazy) {
+// file: where the statement is; from another file a
+// lazy name is reached only after need() (checked
+// below), so it is not followed
+function needs(name, seen, file) {
   if (seen.has(name)) return;
   const d = decl.get(name);
-  if (d.lazy && !lazy) return;
+  if (d.lazy && d.file !== file) return;
   seen.add(name);
   if (!d.fn) return;
   if (!body.has(name)) body.set(name, uses(d.st, false));
-  for (const n of body.get(name)) needs(n, seen, lazy);
+  for (const n of body.get(name)) needs(n, seen, file);
 }
 
 const args = process.argv.slice(2);
@@ -123,10 +124,9 @@ for (const f of args.slice(0, cut)) read(f, false);
 for (const f of args.slice(cut + 1)) read(f, true);
 let bad = 0;
 
-// a name of a lazy file used by the others: only
+// a name of a lazy file used by another file: only
 // after need() in a function around it
-const files = new Set(stmts.filter((s) => !s.lazy)
-  .map((s) => s.sf));
+const files = new Set(stmts.map((s) => s.sf));
 for (const sf of files) {
   const walk = (n) => {
     const d = ts.isIdentifier(n) && decl.get(n.text);
@@ -134,7 +134,8 @@ for (const sf of files) {
     const key = p && (
       (ts.isPropertyAccessExpression(p) && p.name === n)
       || (ts.isPropertyAssignment(p) && p.name === n));
-    if (d && d.lazy && !key && !afterNeed(n, sf)) {
+    if (d && d.lazy && d.file !== sf.fileName && !key
+      && !afterNeed(n, sf)) {
       bad++;
       const line = sf.getLineAndCharacterOfPosition(
         n.getStart()).line + 1;
@@ -161,7 +162,7 @@ for (const s of stmts) {
   if (ts.isFunctionDeclaration(s.st)) continue;
   const seen = new Set();
   for (const n of uses(s.st, true)) {
-    needs(n, seen, s.lazy);
+    needs(n, seen, s.file);
   }
   const later = [...seen]
     .filter((n) => decl.get(n).idx > s.idx);
