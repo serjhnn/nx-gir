@@ -141,9 +141,8 @@ by file.)
   by hand); `CLAUDE.md` says where the scripts are
   and that no words of the interface go in any of
   them; `notes/dev/web.md` lists the files. Left as
-  they were: notes that tell the past (PLANS.md,
-  `notes/bottom-tabs.md`, this file) and "app.js"
-  meaning the web app as a whole.
+  they were: this file (it tells the past) and
+  "app.js" meaning the web app as a whole.
 
 ## The steps
 
