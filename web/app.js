@@ -1226,10 +1226,11 @@ function tipIcon(name) {
 }
 
 // the tip under the menu of the top page: what the
-// scroll and the book icon of the Library open
+// scroll and a cover's i of the Library open
 function libraryTip() {
   return tip(t("tip.lib.a") + " ", tipIcon("scroll"),
-    " " + t("tip.lib.b") + " ", tipIcon("book"),
+    " " + t("tip.lib.b") + " ",
+    h("span", { class: "tip-ic" }, infoMark()),
     " " + t("tip.lib.c"));
 }
 
@@ -5330,9 +5331,15 @@ function authorInfoBtn(id, name, show) {
   return b;
 }
 
-// a book's row of the Library in its li: its icon
-// opens the card about the book (authors/<author>/
-// <book>.LANG.md), once it is known to have one; a
+// the "i" that opens a book's card: a letter in a
+// small round badge
+function infoMark() {
+  return h("span", { class: "info-i" }, "i");
+}
+
+// a book's row of the Library in its li: the i on
+// its cover's corner opens the card about the book
+// (authors/<author>/<book>.LANG.md), once it is known to have one; a
 // file of a grouped book (the Bible's Gospels) has
 // the card of its group (bible/new-testament)
 function bookItem(b, row, ...more) {
@@ -5347,7 +5354,7 @@ function bookItem(b, row, ...more) {
     const k = h("button", { type: "button",
       class: "book-info", title: ui.book,
       "aria-label": ui.book + "՝ " + b.name },
-    icon(ICONS.book));
+    infoMark());
     k.addEventListener("click", (e) => {
       e.preventDefault();
       bookInfo(id);

@@ -273,7 +273,8 @@ const UI = {
     "tip.lib.a": "Գրադարանում սեղմեք",
     "tip.lib.b": "հեղինակի անվան կողքին՝ նրա մասին"
       + " կարդալու, կամ",
-    "tip.lib.c": "գրքի կողքին՝ գրքի մասին կարդալու։",
+    "tip.lib.c": "շապիկի անկյունում՝ գրքի մասին"
+      + " կարդալու։",
     // the Library
     "lib.done": "թարգմանված",
     "lib.bookpage": "Գրքի էջը →",
@@ -840,7 +841,8 @@ const UI = {
     "tip.lib.a": "In the Library, tap",
     "tip.lib.b": "beside an author's name to read about"
       + " the author, and",
-    "tip.lib.c": "beside a book to read about the book.",
+    "tip.lib.c": "on a cover's corner to read about"
+      + " the book.",
     // the Library
     "lib.done": "translated",
     "lib.bookpage": "Book page →",
@@ -1413,7 +1415,8 @@ const UI = {
     "tip.lib.a": "В Библиотеке нажмите",
     "tip.lib.b": "рядом с именем автора, чтобы прочитать"
       + " об авторе, или",
-    "tip.lib.c": "рядом с книгой, чтобы прочитать о книге.",
+    "tip.lib.c": "в углу обложки, чтобы прочитать"
+      + " о книге.",
     // the Library
     "lib.done": "переведено",
     "lib.bookpage": "Страница книги →",

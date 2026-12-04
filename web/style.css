@@ -2082,20 +2082,34 @@ body.home .bar::before,
   grid-template-columns: 2.3rem 1fr auto;
   padding-left: 0.6rem;
 }
-.library .covers .has-card .book-info {
-  z-index: 1;
-  width: 3.4rem;
-  align-items: flex-end;
-  justify-content: flex-end;
-  padding: 0 0.15rem 0.9rem 0;
-}
-.library .covers .has-card .book-info svg {
-  width: 1.05rem;
-  height: 1.05rem;
-  padding: 1px;
+/* the i of a book's card: a small round badge */
+.info-i {
+  display: inline-grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
   border-radius: 50%;
   background: var(--bg);
-  box-shadow: 0 0 0 1px var(--rule);
+  box-shadow: 0 0 0 1px var(--accent);
+  color: var(--accent-ink);
+  font: italic 700 0.75rem/1 Georgia, var(--serif);
+}
+/* in a row: on the small cover's top left corner,
+   the button only as big as the cover */
+.library .covers .has-card .book-info {
+  z-index: 1;
+  top: 50%;
+  bottom: auto;
+  left: 0.25rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-top: -2.05rem;
+  border-radius: 50%;
+}
+@media (max-width: 480px) {
+  .library .covers .has-card .book-info {
+    margin-top: -2.15rem;
+  }
 }
 @media (max-width: 480px) {
   .library .shelf.covers .row {
@@ -2232,20 +2246,31 @@ body.home .bar::before,
 .lib-panes.grid .covers .forget {
   right: 2.35rem;
 }
+/* the card's i: small, on the top left corner */
 .lib-panes.grid .covers .has-card .book-info {
-  left: 0.55rem;
-}
-.lib-panes.grid .covers .has-card .book-info svg {
-  width: 1rem;
-  height: 1rem;
-  padding: 0;
+  top: 0.2rem;
+  left: 0.35rem;
+  margin: 0;
+  width: 1.6rem;
+  height: 1.6rem;
   background: none;
-  box-shadow: none;
+}
+.lib-panes.grid .covers .book-info .info-i {
+  width: 1.15rem;
+  height: 1.15rem;
+  background: rgba(20, 12, 8, 0.45);
+  box-shadow: 0 0 0 1px rgba(243, 227, 189, 0.7);
+  color: #f3e3bd;
+}
+.tip-ic .info-i {
+  vertical-align: -0.15em;
 }
 .lib-panes.grid .covers .star:hover,
-.lib-panes.grid .covers .forget:hover,
-.lib-panes.grid .covers .book-info:hover {
+.lib-panes.grid .covers .forget:hover {
   background: rgba(20, 12, 8, 0.65);
+}
+.lib-panes.grid .covers .book-info:hover .info-i {
+  background: rgba(20, 12, 8, 0.75);
 }
 @media (prefers-reduced-motion: reduce) {
   .cover {
