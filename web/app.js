@@ -2405,6 +2405,12 @@ function bookCover(b) {
   set("--cs", (0.7 + n("cs", 60) / 100).toFixed(2));
   set("--r1", 3 + n("r1", 4) + age * 1.5 + "px");
   set("--r2", 3 + n("r2", 4) + age * 2 + "px");
+  // the sheen of its gold, the tint of its dye and
+  // its set of scratches
+  set("--ga", 145 + n("ga", 60) + "deg");
+  set("--tint", ["#b5773a", "#6a7f9a", "#8d8a6a",
+    "#9a5a4a", "#8a8070"][n("tint", 5)]);
+  el.dataset.x = String(n("x", 3));
   if (b.parts > 1) el.classList.add("stack");
   // the longest word on one line where it can: a
   // letter of Bolorgir is about 0.93 em wide, the
