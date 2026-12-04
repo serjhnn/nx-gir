@@ -5,6 +5,7 @@ import threading
 
 import nxgir_web as web
 import pytest
+from conftest import few
 from nxgir_web import ApiError, App
 
 
@@ -552,7 +553,7 @@ def test_js_word_key_matches_normalize():
                 words.update(WORD_RE.findall(text))
     assert words
     bad = [w for w in words if js_key(w) != normalize(w)]
-    assert bad == []
+    assert not bad, few(bad)
     assert "wordKey" in web.static_file(
         "/app.js"
     ).read_text(encoding="utf-8")

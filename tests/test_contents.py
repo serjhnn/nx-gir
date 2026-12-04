@@ -7,6 +7,7 @@ NO_CONTENTS, with the reason."""
 
 from pathlib import Path
 
+from conftest import few
 from nxgir_reader import contents
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -77,7 +78,7 @@ def test_every_long_part_has_a_contents():
     ]
     assert not missing, (
         "no Contents for "
-        + ", ".join(missing)
+        + few(missing)
         + ": add the form of its headings to contents()"
         " in nxgir_reader.py (see CLAUDE.md)"
     )

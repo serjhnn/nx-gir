@@ -4,6 +4,7 @@ import re
 import nxgir_timeline as tl
 import nxgir_web as web
 import pytest
+from conftest import few
 from nxgir_web import App
 
 ROOT = tl.ROOT
@@ -157,7 +158,7 @@ def test_the_timeline_file():
         for e in events
         if e["link"] and not web.link_to(a, e["link"])
     ]
-    assert bad == []
+    assert not bad, few(bad)
 
 
 def test_kinds_match_app_js():

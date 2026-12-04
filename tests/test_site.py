@@ -25,6 +25,27 @@ def files(tmp_path):
     return [("grabar/john.txt", 1, john)]
 
 
+@pytest.fixture(scope="module")
+def built(tmp_path_factory):
+    """One site built for the tests that only read
+    it: a build takes seconds."""
+    tmp = tmp_path_factory.mktemp("built")
+    books = tmp / "books" / "grabar"
+    books.mkdir(parents=True)
+    john = books / "john.txt"
+    john.write_text(
+        "Ի սկզբանէ էր Բանն, ած։\n", encoding="utf-8"
+    )
+    tsv = tmp / "timeline.tsv"
+    tsv.write_text(
+        "2026-10-18\tBooks\t*\tJohn\t\tgrabar/john.txt\n",
+        encoding="utf-8",
+    )
+    out = tmp / "site"
+    bs.build(out, [("grabar/john.txt", 1, john)], tsv)
+    return out
+
+
 def test_build(tmp_path, files):
     out = tmp_path / "site"
     tsv = tmp_path / "timeline.tsv"
@@ -213,12 +234,11 @@ def test_pages_count_visits(tmp_path):
     assert "NXGIR_COUNT" not in js
 
 
-def test_searchable(tmp_path, files):
+def test_searchable(built):
     # search engines see no pages of app.js: each
     # book is a folder of its own with index.html,
     # the app with its own words, in the sitemap
-    out = tmp_path / "site"
-    bs.build(out, files)
+    out = built
     page = out / "hy/read/grabar/john.txt/index.html"
     html = page.read_text("utf-8")
     assert "<p>Ի սկզբանէ էր Բանն, ած։</p>" not in html
@@ -493,15 +513,9 @@ def test_offline_zip(tmp_path, files):
     )
 
 
-def test_no_zip_by_default(tmp_path, files):
+def test_no_zip_by_default(built):
     # the zip is kept for later, not built now
-    out = tmp_path / "site"
-    tsv = tmp_path / "timeline.tsv"
-    tsv.write_text(
-        "2026-10-18\tBooks\t*\tJohn\t\tgrabar/john.txt\n",
-        encoding="utf-8",
-    )
-    bs.build(out, files, tsv)
+    out = built
     assert not (out / bs.ZIP).exists()
     assert not (out / "download.json").exists()
     js = (out / "static.js").read_text("utf-8")
@@ -511,14 +525,8 @@ def test_no_zip_by_default(tmp_path, files):
     assert (out / "offline.json").is_file()
 
 
-def test_service_worker(tmp_path, files):
-    out = tmp_path / "site"
-    tsv = tmp_path / "timeline.tsv"
-    tsv.write_text(
-        "2026-10-18\tBooks\t*\tJohn\t\tgrabar/john.txt\n",
-        encoding="utf-8",
-    )
-    bs.build(out, files, tsv)
+def test_service_worker(built):
+    out = built
     js = (out / "static.js").read_text("utf-8")
     build = re.search(r'NXGIR_BUILD = "(\w+)"', js).group(1)
     assert 'NXGIR_SW = "sw.js"' in js
@@ -574,11 +582,10 @@ def ld_of(html):
     return json.loads(m.group(1))["@graph"]
 
 
-def test_social_tags(tmp_path, files):
+def test_social_tags(built):
     # every page tells sites what it is: og: and
     # twitter: lines, its locale, structured data
-    out = tmp_path / "site"
-    bs.build(out, files)
+    out = built
     page = out / "hy/read/grabar/john.txt/index.html"
     html = page.read_text("utf-8")
     assert 'name="twitter:card"' in html
@@ -726,9 +733,8 @@ def test_part_author():
     assert bs.part_author("grabar/a/1.txt", ids) == ""
 
 
-def test_part_page_head(tmp_path, files):
-    out = tmp_path / "site"
-    bs.build(out, files)
+def test_part_page_head(built):
+    out = built
     page = out / "hy/read/grabar/john.txt/index.html"
     html = page.read_text("utf-8")
     title = "Ի սկզբանէ էր Բանն, ած։"
@@ -907,16 +913,10 @@ def test_place_desc():
     assert bs.place_desc("Բջնի", []) == "Բջնի"
 
 
-def test_app_copy(tmp_path, files):
+def test_app_copy(tmp_path, built):
     # the web folder of the Android app: what the
     # zip holds, as files
-    out = tmp_path / "site"
-    tsv = tmp_path / "timeline.tsv"
-    tsv.write_text(
-        "2026-10-18\tBooks\t*\tJohn\t\tgrabar/john.txt\n",
-        encoding="utf-8",
-    )
-    bs.build(out, files, tsv)
+    out = built
     app = tmp_path / "www"
     (app / "old").mkdir(parents=True)
     bs.app_copy(out, app)

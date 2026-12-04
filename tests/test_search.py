@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import nxgir_search as srch  # noqa: E402
+from conftest import few  # noqa: E402
 from nxgir_reader import WORD_RE  # noqa: E402
 
 
@@ -184,7 +185,7 @@ def test_loose_matches_app_js():
         for w, a, b in zip(words, json.loads(got), want)
         if a != b
     ]
-    assert bad == []
+    assert not bad, few(bad)
 
 
 @pytest.mark.skipif(
