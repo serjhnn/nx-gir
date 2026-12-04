@@ -630,7 +630,10 @@
   the user's asking), drawn on a canvas and recorded
   by `reel/make.sh`; read `reel/README.md` first.
   Captions stay in the top band (Instagram's buttons
-  cover the bottom and right)
+  cover the bottom and right). The Library reel
+  (`reel/library.sh`, `library.js`: the real page
+  recorded on a phone screen, a throwaway state)
+  is not kept in git
 - `scripts/render-og.py`: makes
   `web/og-image.jpg`, the link preview image
   (`og:image` in `web/index.html`, for LinkedIn
