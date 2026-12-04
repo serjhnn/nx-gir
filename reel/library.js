@@ -17,13 +17,16 @@
 const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
-const { execFileSync } = require("child_process");
+const { spawn } = require("child_process");
 
 const [BASE, OUT] = process.argv.slice(2);
 // a paper of the site (PAPERS in app.js), e.g.
 // PAPER=candle; none: the plain light page
 const PAPER = process.env.PAPER || "";
-const FRAMES = path.join(OUT, "frames");
+// motion blur: BLUR shots a frame, averaged into one
+// (a shutter open the whole frame); the page's own
+// animations slowed as much, so they keep their pace
+const BLUR = Math.max(1, Number(process.env.BLUR) || 1);
 
 // a few books starred and read, so the tabs are not
 // empty: [file, line read to] (no sacred words in
@@ -120,8 +123,10 @@ async function seed(req) {
 }
 
 const FPS = 30;
+// the shots a second
+const RATE = FPS * BLUR;
 
-async function story(p, cdp) {
+async function story(p, cdp, out) {
   let n = 0;
   // the frame on the page now, to the next file;
   // a caption hidden at its frame (hideAt)
@@ -130,12 +135,14 @@ async function story(p, cdp) {
     if (n === hideAt) await setCap("");
     const s = await cdp.send("Page.captureScreenshot",
       { format: "jpeg", quality: 92 });
-    fs.writeFileSync(path.join(FRAMES,
-      String(n++).padStart(5, "0") + ".jpg"),
-    Buffer.from(s.data, "base64"));
+    n++;
+    // to ffmpeg, waiting when it is behind
+    if (!out.write(Buffer.from(s.data, "base64"))) {
+      await new Promise((ok) => out.once("drain", ok));
+    }
   };
   const hold = async (ms) => {
-    for (let i = Math.round(ms * FPS / 1000); i > 0;
+    for (let i = Math.round(ms * RATE / 1000); i > 0;
       i--) await shot();
   };
   const setCap = (t) => p.evaluate((x) => {
@@ -148,13 +155,13 @@ async function story(p, cdp) {
   // under it show (ms 0: until the end)
   const cap = async (txt, ms = 2300) => {
     await setCap(txt);
-    hideAt = ms ? n + Math.round(ms * FPS / 1000)
+    hideAt = ms ? n + Math.round(ms * RATE / 1000)
       : -1;
   };
   // the dot, from where it is, in frames
   let at = { x: 410, y: 560 };
   const move = async (x, y, ms) => {
-    const k = Math.max(1, Math.round(ms * FPS / 1000));
+    const k = Math.max(1, Math.round(ms * RATE / 1000));
     const from = at;
     for (let i = 1; i <= k; i++) {
       const e = ease(i / k);
@@ -179,7 +186,7 @@ async function story(p, cdp) {
   // finger does
   const scroll = async (dy, ms) => {
     const y0 = await p.evaluate(() => scrollY);
-    const k = Math.round(ms * FPS / 1000);
+    const k = Math.round(ms * RATE / 1000);
     for (let i = 1; i <= k; i++) {
       await p.evaluate((y) => scrollTo(0, y),
         Math.round(y0 + dy * ease(i / k)));
@@ -251,6 +258,7 @@ async function story(p, cdp) {
   await rest();
   await scroll(500, 1600);
   await hold(1500);
+  return n;
 }
 
 // slow at both ends
@@ -259,8 +267,7 @@ function ease(t) {
 }
 
 (async () => {
-  fs.rmSync(FRAMES, { recursive: true, force: true });
-  fs.mkdirSync(FRAMES, { recursive: true });
+  fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch();
   const ctx = await b.newContext({
     viewport: { width: 432, height: 768 },
@@ -296,21 +303,38 @@ function ease(t) {
   });
   await p.waitForTimeout(1500);
   const cdp = await ctx.newCDPSession(p);
-  await story(p, cdp);
-  await b.close();
+  if (BLUR > 1) {
+    await cdp.send("Animation.enable");
+    await cdp.send("Animation.setPlaybackRate",
+      { playbackRate: 1 / BLUR });
+  }
   const mp4 = path.join(OUT, "nxgir-library-reel"
-    + (PAPER ? "-" + PAPER : "") + ".mp4");
-  execFileSync("ffmpeg", ["-y", "-loglevel", "error",
-    "-framerate", String(FPS), "-i",
-    path.join(FRAMES, "%05d.jpg"),
+    + (PAPER ? "-" + PAPER : "")
+    + (BLUR > 1 ? "-blur" : "") + ".mp4");
+  // the shots go to ffmpeg as they are made (no
+  // files: with BLUR 4, some 4000 of them); BLUR at
+  // a time averaged into one frame
+  const vf = (BLUR > 1 ? "tmix=frames=" + BLUR
+    + ",select='not(mod(n\\," + BLUR + "))',"
+    + "setpts=N/(" + FPS + "*TB)," : "")
+    + "scale=1080:1920,format=yuv420p";
+  const ff = spawn("ffmpeg", ["-y", "-loglevel",
+    "error", "-f", "image2pipe", "-framerate",
+    String(RATE), "-i", "-",
     "-f", "lavfi", "-i",
     "anullsrc=channel_layout=stereo:sample_rate=44100",
-    "-vf", "scale=1080:1920,format=yuv420p",
+    "-vf", vf, "-r", String(FPS),
     "-c:v", "libx264", "-preset", "slow", "-crf",
     "20", "-c:a", "aac", "-shortest",
-    "-movflags", "+faststart", mp4]);
-  const got = fs.readdirSync(FRAMES);
-  console.log(mp4, got.length, "frames");
+    "-movflags", "+faststart", mp4],
+  { stdio: ["pipe", "inherit", "inherit"] });
+  const done = new Promise((ok, no) => ff.on("close",
+    (c) => (c ? no(new Error("ffmpeg " + c)) : ok())));
+  const shots = await story(p, cdp, ff.stdin);
+  ff.stdin.end();
+  await b.close();
+  await done;
+  console.log(mp4, shots, "shots");
 })().catch((e) => {
   console.error(e);
   process.exit(1);
