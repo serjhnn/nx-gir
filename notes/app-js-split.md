@@ -64,6 +64,22 @@ by file.)
   scripts with `web_js()` (`tests/conftest.py`);
   `test_no_name_in_two_scripts` and
   `test_app_scripts_in_the_build` guard the list.
+- Step 2 (2026-12-04): the rule is now checked:
+  code that runs at load uses only names defined
+  before it, in its file or an earlier one
+  (`scripts/check-load-order.js`, TypeScript's
+  parser, run by `test_load_order`; it follows the
+  functions called, so it errs on the strict side).
+  Five statements broke it (`langButton()`,
+  `tabs = tabBar()`, `headerMenu()`, `sideNav()`,
+  the `peekNow` listener): moved into `start()` at
+  the end of `app.js`, with `body.append(selSearch)`
+  so the page's elements keep their order (checked:
+  the same tree on three pages, phone and wide).
+  The rest of the load-time code stays where it is.
+  When a split breaks the rule, the test names the
+  statement and the name: move the statement into
+  `start()`, or the name into an earlier file.
 
 ## The steps
 
@@ -146,7 +162,10 @@ a phone at start. How, in step 3:
 - Every way into them waits for it: `route()` for
   `search`, `map`, `map3d`, `3d/`; the search box on
   every page, the reader's word and selection
-  search, the search result in the reader; the home
+  search, the search result in the reader;
+  `selSearch` (the button for selected text) is
+  added to the page at start, so it stays in the
+  core and its click waits for `need("search")`; the home
   page's map banner stays in the core (only the
   pages go). Find them all with `grep` of the moved
   names in the other files: each call from outside
@@ -158,7 +177,9 @@ a phone at start. How, in step 3:
   `SHELL`); the offline list has every file already.
 - `app_scripts()` gets a sibling, `lazy_scripts()`
   (read from `LAZY`); `web_js()` and
-  `test_no_name_in_two_scripts` take both.
+  `test_no_name_in_two_scripts` take both;
+  `test_load_order` passes the lazy files last, and
+  no code of the core run at load may need them.
 - `check-pages` opens the search and map pages
   directly and from another page (a first click),
   so both ways of loading are tried.

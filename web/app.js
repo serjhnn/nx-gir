@@ -1109,7 +1109,6 @@ function langButton() {
   topBar.prepend(nav);
   topBar.append(globe);
 }
-langButton();
 
 // the language of the address, if it changed: kept,
 // and every part drawn once (not the page) told
@@ -1597,10 +1596,11 @@ function tabBar() {
   document.body.append(sheet, bar);
   return bar;
 }
-const tabs = tabBar();
+// the tab bar (tabBar(), in start())
+let tabs = null;
 // the ☰ menu of the wider pages: every page of the tab
-// bar and its More sheet (MORE is defined above)
-headerMenu();
+// bar and its More sheet (MORE is defined above):
+// headerMenu(), in start()
 
 // the menu at the left of a wide screen (desktop
 // mode, 60rem and more, not in the reader): the
@@ -1693,7 +1693,6 @@ function sideNav() {
   window.addEventListener("navigate", mark);
   document.body.append(nav, toggle);
 }
-sideNav();
 
 // in the reader the bars (the tab bar, the toolbar
 // at the top) show on scrolling up, and go again on
@@ -1730,8 +1729,6 @@ function peekNow() {
   }
   lastY = y;
 }
-window.addEventListener("scroll", peekNow,
-  { passive: true });
 
 // mark the tab of the page shown
 function markTab(hash) {
@@ -10438,7 +10435,6 @@ function searchWordButton(w) {
 // the screen searches its words in the library
 const selSearch = h("a", { class: "sel-search",
   hidden: "" });
-document.body.append(selSearch);
 // at most this many words: a few words, not a page
 const SEL_WORDS = 6;
 let selTimer = 0;
@@ -10687,7 +10683,22 @@ function backToPlace(hash) {
   if (!reading(hash) && y) window.scrollTo(0, y);
 }
 
-window.addEventListener("navigate", route);
-drawTheme();
-route();
-startWorker();
+// What runs at load and needs functions from all over
+// the app: run last, once every script is loaded, so
+// that app.js can be split (notes/app-js-split.md).
+// Code above that runs at load uses only what is
+// defined before it (tests/test_web.py checks).
+function start() {
+  langButton();
+  tabs = tabBar();
+  headerMenu();
+  sideNav();
+  window.addEventListener("scroll", peekNow,
+    { passive: true });
+  document.body.append(selSearch);
+  window.addEventListener("navigate", route);
+  drawTheme();
+  route();
+  startWorker();
+}
+start();

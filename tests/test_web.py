@@ -1,6 +1,8 @@
 import http.client
 import json
 import re
+import shutil
+import subprocess
 import threading
 
 import nxgir_web as web
@@ -1263,9 +1265,6 @@ def test_part_title():
 
 def test_report_url(tmp_path):
     """reportUrl() in web/app.js builds the issue."""
-    import shutil
-    import subprocess
-
     node = shutil.which("node")
     if not node:
         pytest.skip("no node")
@@ -1377,3 +1376,23 @@ def test_no_name_in_two_scripts():
                 twice.append(f"{name} ({seen[name]}, {n})")
             seen[name] = n
     assert not twice, few(twice)
+
+
+def test_load_order():
+    """Code that runs at load uses only what is
+    defined before it (scripts/check-load-order.js):
+    the scripts can be split and loaded in order."""
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    js = web.ROOT / "scripts" / "check-load-order.js"
+    files = [
+        str(web.WEB_DIR / n) for n in web.app_scripts()
+    ]
+    r = subprocess.run(
+        ["node", str(js), *files],
+        capture_output=True,
+        text=True,
+    )
+    if r.returncode == 2:
+        pytest.skip("no typescript")
+    assert r.returncode == 0, r.stdout[-2000:]
