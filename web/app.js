@@ -2390,7 +2390,21 @@ function bookCover(b) {
   el.dataset.g = String(
     hash(b.id + "/grain") % GRAINS);
   el.dataset.o = String(hash(b.id + "/frame") % 3);
-  el.dataset.age = String(bookAge(b.century));
+  const age = bookAge(b.century);
+  el.dataset.age = String(age);
+  // its own: where its textures start, its light,
+  // its corners (rounder when older) and its wear
+  const n = (salt, m) => hash(b.id + "/" + salt) % m;
+  const set = (k, v) => el.style.setProperty(k, v);
+  for (const [k, m] of [["gx", 240], ["gy", 240],
+    ["mx", 300], ["my", 300], ["wx", 160],
+    ["wy", 160]]) set("--" + k, n(k, m) + "px");
+  set("--lx", 18 + n("lx", 30) + "%");
+  set("--ly", 6 + n("ly", 20) + "%");
+  set("--th", 45 + n("th", 25) + "%");
+  set("--cs", (0.7 + n("cs", 60) / 100).toFixed(2));
+  set("--r1", 3 + n("r1", 4) + age * 1.5 + "px");
+  set("--r2", 3 + n("r2", 4) + age * 2 + "px");
   if (b.parts > 1) el.classList.add("stack");
   // the longest word on one line where it can: a
   // letter of Bolorgir is about 0.93 em wide, the
