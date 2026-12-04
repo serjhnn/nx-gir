@@ -106,6 +106,28 @@ by file.)
     (`--site`; 174 pages, also search and map opened
     from other pages), and the text of the moved
     pages compared before and after (the same).
+- Step 4 (2026-12-04): the rest of app.js in files
+  of its sections, in the same order (`index.html`
+  lists them): `js/core.js` (helpers, addresses,
+  the published copy, theme, language; first),
+  `home.js` (top page, menus, tab bar, side menu,
+  banners), `library.js` (readings, a book's page,
+  the Library), `covers.js`, `news.js` (timeline,
+  contribute, about, announcements), `cards.js`
+  (author and book cards, Reference), `reader.js`,
+  `part.js` (a part's pages, contents, place, side
+  by side, editing), then blog, stats, offline;
+  `app.js` last (~520 lines: the search box, search
+  from the reader, `route()`, `start()`). No file
+  over ~1,200 lines. The load order needed no
+  change (step 2 did it). Checked: no line lost
+  (every line of the old file in one new file),
+  tests, the load-order check, check-pages on both
+  copies, and 13 pages on a phone and a wide screen
+  the same as before, text and elements.
+  `lazy_scripts()` reads `LAZY` from any script.
+  Cutting: by whole lines (a cut that ended inside
+  a line once ate the `//` of the next comment).
 
 ## The steps
 

@@ -1632,11 +1632,14 @@ LAZY_RE = re.compile(r"const LAZY = \{(.*?)\};", re.S)
 
 def lazy_scripts(web_dir=WEB_DIR):
     """The scripts loaded when their page opens
-    (LAZY and need() in app.js), in its order."""
-    js = (Path(web_dir) / "app.js").read_text("utf-8")
+    (LAZY and need() in js/core.js), in its order."""
+    js = "\n".join(
+        (Path(web_dir) / n).read_text("utf-8")
+        for n in app_scripts(web_dir)
+    )
     m = LAZY_RE.search(js)
     if not m:
-        raise ValueError("app.js: no const LAZY")
+        raise ValueError("no const LAZY in the scripts")
     return re.findall(r'"([\w/.-]+\.js)"', m[1])
 
 

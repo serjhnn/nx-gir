@@ -19,11 +19,22 @@ static site.
   runs what needs them all. Loaded when the page
   opens: `LAZY` and `need()` in `app.js`
   (`lazy_scripts()`). `app.js` is being split
-  (`notes/app-js-split.md`). Where things are:
-  `js/search.js` search (lazy), `js/map.js` map, 3D
-  map, 3D models (lazy), `js/blog.js` blog, comics,
-  features, `js/stats.js`, `js/offline.js`;
-  everything else in `app.js`. Code run at load
+  (`notes/app-js-split.md`). Where things are, in
+  `web/js/`: `core.js` helpers, addresses
+  (`goTo()`, `h()`, `api()`, `need()`), the
+  published copy, theme, language; `home.js` top
+  page, menus, tab bar, side menu, banners;
+  `library.js` readings, a book's page, Library;
+  `covers.js`; `news.js` timeline, contribute,
+  about, announcements; `cards.js` author and book
+  cards, Reference; `reader.js` the reader, word
+  panel, reports, bookmarks, text look; `part.js`
+  pages, contents, place, side by side, editing;
+  `blog.js` blog, comics, features; `stats.js`;
+  `offline.js`; lazy: `search.js`, `map.js`. In
+  `web/app.js`: the search box, search from the
+  reader, `route()`, `start()`. To find a function:
+  `grep -n "function name(" web/app.js web/js/*.js`. Code run at load
   uses only what is defined before it
   (`scripts/check-load-order.js`, a test). After a change to them,
   `scripts/check-pages.py` opens every kind of

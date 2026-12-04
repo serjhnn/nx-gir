@@ -1,0 +1,1162 @@
+// nx-gir web: the reader (#/read/): its text, the word
+// panel, error reports, bookmarks and notes, how
+// the text looks.
+// Part of app.js, split (notes/app-js-split.md).
+"use strict";
+
+// -- reader --
+
+// Key for comparing words: normalize() in
+// nxgir_reader.py. Ignores case and the marks
+// ՛ ՜ ՞, and ' ’ written for ՛; և is the same as
+// եւ (tests/test_web.py checks this matches on
+// the whole library).
+function wordKey(w) {
+  return w.toLowerCase().replace(/[՛՜՞'’]/g, "")
+    .replace(/և/g, "եւ");
+}
+
+// Key of a word for search: the classical spelling
+// folded into the reformed one, so թագավոր finds
+// թագաւոր; as loose() in nxgir_search.py
+function loose(w) {
+  return wordKey(w).replace(/իւ/g, "յու")
+    .replace(/եա/g, "յա").replace(/եօ/g, "յո")
+    .replace(/(?<!ո)ւ/g, "վ").replace(/է/g, "ե")
+    .replace(/օ/g, "ո").replace(/ույ/g, "ոյ")
+    .replace(/^յ(?=[աեէըիոօ])/, "հ");
+}
+
+const LANG_NAMES = { en: "English", hy: "Հայերեն" };
+const cache = new Map();
+
+// the language of the meanings of words: English
+// or Armenian (no Russian yet: English); the one
+// picked in the word panel, else the site's
+function meaningLang() {
+  return pagePick.meaning
+    || (LANG === "hy" ? "hy" : "en");
+}
+
+// state of the open book
+const R = {
+  name: "",
+  lines: 0, // lines in the file
+  spans: [], // every word, in reading order
+  keys: [], // wordKey of each
+  wpos: [], // [line, n] of each, as saved
+  starts: [], // first word of every sentence
+  marks: [], // [{pos, at}]: at = word index
+  notes: [], // [{pos, quote, text, date, at}]
+  sel: -1, // the chosen word
+  refs: [], // indexes of words with its key
+  panel: null,
+  tools: null,
+  prog: null, // the bar of how far in the reader is
+  title: "", // of the book open
+  head: "", // its first line
+  saved: "", // the position last saved
+  timer: 0,
+  par: null, // the other version: book() data
+  lineEls: [], // the <p> of each line (not .par)
+  ready: false, // the lines are in the page
+  parBuilt: false, // the other version is in the page
+  end: null, // the cards to the next part (partEnd)
+  src: [], // the lines of the part: [text, word, ...]
+  first: [], // the first word of each line (+ the end)
+  pages: [], // [first line, last line + 1] of each page
+  page: 0, // the page in the page now
+  lo: 0, // words of that page: [lo, hi)
+  hi: 0,
+  credited: false, // the part has its own credit
+  contents: [], // its chapters: [{line, n, title,
+  // level}]
+};
+
+async function send(path, body, keepalive) {
+  if (STATIC && (path === "mark" || path === "note")) {
+    return localSend(path, body);
+  }
+  const r = await fetch("/api/" + path, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    keepalive: !!keepalive,
+  });
+  const data = await r.json();
+  if (!r.ok) {
+    const e = new Error(data.error || r.status);
+    e.status = r.status;
+    throw e;
+  }
+  return data;
+}
+
+async function lookup(w) {
+  const lang = meaningLang();
+  const k = lang + "\n" + w;
+  if (!cache.has(k)) {
+    cache.set(k, api("word?w=" + encodeURIComponent(w)
+      + "&lang=" + lang));
+  }
+  try {
+    return await cache.get(k);
+  } catch (e) {
+    cache.delete(k);
+    throw e;
+  }
+}
+
+// Lines from the Grabar helpers as a list: a line
+// at the left is a heading, an indented one is an
+// item, "Source: ..." is a small note.
+function helperLines(lines) {
+  const box = h("div", { class: "entry",
+    lang: "hy" });
+  let list = null;
+  for (const line of lines) {
+    if (line.startsWith("Source:")) {
+      box.append(h("p", { class: "source",
+        lang: "en" }, line));
+    } else if (line.startsWith(" ")) {
+      if (!list) {
+        list = h("ul");
+        box.append(list);
+      }
+      list.append(h("li", {}, line.trim()));
+    } else {
+      list = null;
+      box.append(h("p", { class: "head" }, line));
+    }
+  }
+  return box;
+}
+
+function section(title, ...kids) {
+  return h("section", { class: "part" },
+    h("h3", {}, title), ...kids);
+}
+
+function btn(label, onClick, attrs) {
+  const b = h("button", Object.assign(
+    { type: "button", class: "icon-btn" }, attrs),
+  label);
+  b.addEventListener("click", onClick);
+  return b;
+}
+
+// -- the panel: a word, the bookmarks, the notes,
+// or a note being written --
+
+function sheet() {
+  return R.panel && !R.panel.hidden &&
+    getComputedStyle(R.panel).position === "fixed";
+}
+
+// kind: what the panel shows, for the buttons that
+// open it (the title is in LANG)
+function openPanel(title, titleLang, ...body) {
+  const close = btn("×", closePanel,
+    { class: "icon-btn close",
+      "aria-label": t("close") });
+  R.panel.replaceChildren(
+    h("div", { class: "panel-head" },
+      h("h2", { lang: titleLang }, title), close),
+    h("div", { class: "panel-body" }, ...body));
+  R.panel.hidden = false;
+  R.panel.dataset.kind = title === t("r.contents")
+    ? "Contents" : title;
+  document.body.classList.add("panel-open");
+  tocOpen(R.panel.dataset.kind === "Contents");
+}
+
+function closePanel() {
+  mark(false);
+  sentence(false);
+  R.sel = -1;
+  R.refs = [];
+  if (R.panel) R.panel.hidden = true;
+  document.body.classList.remove("panel-open");
+  tocOpen(false);
+}
+
+// A phone's keyboard covers the bottom of the page,
+// and the panel with it. The visual viewport is the
+// part left; lift the panel to its bottom, and keep
+// the panel short enough to fit above the keyboard.
+function lift() {
+  const v = window.visualViewport;
+  if (!v || !R.panel || R.panel.hidden) return;
+  // measure where the panel really is: the sizes of
+  // the window differ from the area a fixed box
+  // sits in (the address bar), so they can't be
+  // trusted. Only the panel moves: never scroll the
+  // page here, it would raise another event, and
+  // the text would creep upward.
+  R.panel.style.bottom = "";
+  R.panel.style.maxHeight = "";
+  const shown = v.offsetTop + v.height;
+  const kb = Math.round(Math.max(0,
+    R.panel.getBoundingClientRect().bottom - shown));
+  if (!kb) return;
+  R.panel.style.bottom = kb + "px";
+  R.panel.style.maxHeight =
+    Math.max(120, v.height * 0.7) + "px";
+}
+
+// While the keyboard is up the tab bar is hidden (the
+// body class "kbd", style.css): it would sit on top
+// of the keyboard and take room from the text
+function keyboardUp() {
+  const v = window.visualViewport;
+  const f = document.activeElement;
+  const typing = f && f.matches?.("input, textarea");
+  const up = !!(v && typing &&
+    v.height < screen.height * 0.75);
+  document.body.classList.toggle("kbd", up);
+}
+
+if (window.visualViewport) {
+  visualViewport.addEventListener("resize", keyboardUp);
+  addEventListener("focusout", () => setTimeout(
+    keyboardUp, 50));
+  visualViewport.addEventListener("resize", lift);
+  visualViewport.addEventListener("scroll", lift);
+}
+
+// the Contents button shows whether its list is open
+function tocOpen(open) {
+  R.tools?.querySelector(".toc-btn")
+    ?.setAttribute("aria-expanded", String(open));
+  R.tools?.querySelector(".saved-btn")
+    ?.setAttribute("aria-expanded",
+      String(savedOpen()));
+}
+
+function langSwitch() {
+  const box = h("div", { class: "seg",
+    role: "group", "aria-label": t("r.meanin") });
+  for (const l of ["en", "hy"]) {
+    box.append(btn(LANG_NAMES[l], () => {
+      if (l === meaningLang()) return;
+      pagePick.meaning = l;
+      drawWord();
+    }, { class: null, lang: l,
+      "aria-pressed": String(l === meaningLang()) }));
+  }
+  return box;
+}
+
+function placesNav() {
+  const n = R.refs.length;
+  const at = R.refs.indexOf(R.sel);
+  const off = n < 2 ? "" : null;
+  const label = n === 1 ? t("r.only")
+    : t("r.places", at + 1, n);
+  return section(t("r.inbook"),
+    h("div", { class: "places" },
+      h("span", {}, label),
+      btn("‹", () => step(-1), { disabled: off,
+        "aria-label": t("r.prevplace") }),
+      btn("›", () => step(1), { disabled: off,
+        "aria-label": t("r.nextplace") })));
+}
+
+function markAt(i) {
+  return R.marks.find((m) => m.at === i);
+}
+
+// the address of the line of word i, to share
+function lineLink(i) {
+  return location.origin +
+    pathOf("#/read/" + enc(R.name)) +
+    "?line=" + (R.wpos[i][0] + 1);
+}
+
+async function copyLink(b) {
+  const link = lineLink(R.sel);
+  try {
+    await navigator.clipboard.writeText(link);
+    b.textContent = t("r.copied");
+  } catch (e) {
+    // no clipboard: show it to copy by hand
+    prompt(t("r.linkto"), link);
+  }
+}
+
+function linkButton() {
+  const b = btn(t("r.link"), () => copyLink(b));
+  return b;
+}
+
+// -- reporting an error --
+// No server to send it to: the report opens as a
+// new issue on GitHub, filled in, for the reader
+// to look over and send
+
+const ISSUES = "https://github.com/serjhnn/nx-gir"
+  + "/issues/new";
+
+// the address of the issue; info: {name, par, line,
+// quote, fix, comment, link}
+// REPORT-START
+function reportText(info) {
+  const tr = info.name.startsWith("ashkharhabar/");
+  const quote = info.quote.length > 600
+    ? info.quote.slice(0, 599) + "…" : info.quote;
+  const body = [
+    "**" + (tr ? "Translation" : "Grabar text")
+      + ":** `books/" + info.name + "`, line "
+      + info.line,
+    info.par ? "**Other version:** `books/"
+      + info.par + "`" : "",
+    "**Place:** " + info.link,
+    "> " + quote.replace(/\n+/g, " "),
+    "**Correction:**\n" + (info.fix || "…"),
+    info.comment ? "**Comment:**\n" + info.comment
+      : "",
+    tr ? "_By sending this I agree that my"
+      + " correction is published under CC BY-SA"
+      + " 4.0._" : "",
+  ].filter(Boolean).join("\n\n");
+  return {
+    tr,
+    title: "Error in " + info.name + ", line "
+      + info.line,
+    body: body.slice(0, 5000),
+  };
+}
+
+function reportUrl(info) {
+  const r = reportText(info);
+  const q = new URLSearchParams({
+    title: r.title, body: r.body,
+    labels: r.tr ? "translation" : "grabar-text",
+  });
+  return ISSUES + "?" + q;
+}
+
+// the same report as an email, for those with no
+// GitHub account
+function reportMail(info) {
+  const r = reportText(info);
+  const at = CONTACT.join(String.fromCharCode(64));
+  return "mailto:" + at + "?subject="
+    + encodeURIComponent(r.title) + "&body="
+    + encodeURIComponent(r.body.slice(0, 1500));
+}
+// REPORT-END
+
+// the panel for an error in the chosen sentence
+function reportError() {
+  const at = R.sel;
+  mark(false);
+  sentence(true, at);
+  const [lo, hi] = lit;
+  const quote = wordsOf(lo, hi);
+  const fix = h("textarea", { rows: "4",
+    "aria-label": t("r.fix") });
+  const note = h("textarea", { rows: "3",
+    "aria-label": t("r.comment") });
+  const send = h("a", { class: "icon-btn primary",
+    target: "_blank", rel: "noopener" },
+  t("r.gh"));
+  const mail = h("a", { class: "icon-btn",
+    rel: "noopener" }, t("r.mail"));
+  const refresh = () => {
+    const info = {
+      name: R.name, par: R.par ? R.par.name : "",
+      line: R.wpos[at][0] + 1, quote,
+      fix: fix.value.trim(),
+      comment: note.value.trim(),
+      link: lineLink(at) };
+    send.href = reportUrl(info);
+    mail.href = reportMail(info);
+  };
+  fix.addEventListener("input", refresh);
+  note.addEventListener("input", refresh);
+  refresh();
+  const cancel = btn(t("cancel"), () => {
+    sentence(false);
+    choose(at);
+  });
+  openPanel(t("r.report"), LANG,
+    quoteEl("p",
+      "«" + (quote.length > 120
+        ? quote.slice(0, 119) + "…" : quote) + "»"),
+    h("label", { class: "rep-label" },
+      t("r.should"), fix),
+    h("label", { class: "rep-label" },
+      t("r.note"), note),
+    h("p", { class: "none" }, t("r.ghhow")),
+    h("div", { class: "actions" }, send, mail,
+      cancel));
+  reveal(spanOf(at));
+  fix.focus({ preventScroll: true });
+}
+
+function reportButton() {
+  return btn("⚑ " + t("r.report"), reportError);
+}
+
+function wordActions() {
+  const on = !!markAt(R.sel);
+  return h("div", { class: "actions" },
+    btn(on ? t("r.marked") : t("r.mark"),
+      toggleMark, { "aria-pressed": String(on) }),
+    btn(t("r.addnote"), () => editNote(-1)),
+    linkButton(), reportButton());
+}
+
+// draw the panel for the chosen word
+async function drawWord() {
+  const at = R.sel;
+  if (!R.panel || at < 0) return;
+  const w = wordAt(at);
+  openPanel(w, "hy",
+    h("p", { class: "loading" }, t("r.looking")));
+  let data;
+  try {
+    data = await lookup(w);
+  } catch (e) {
+    data = { error: e.message };
+  }
+  // a later word may have been chosen meanwhile
+  if (R.sel !== at) return;
+  const parts = [wordActions(),
+    placesNav(), searchWordButton(w)];
+  if (data.error) {
+    parts.push(h("p", { class: "error" },
+      t("r.failed") + data.error));
+  } else {
+    if (data.abbr.length) {
+      parts.push(section(t("r.abbr"),
+        helperLines(data.abbr)));
+    }
+    parts.push(section(t("r.meaning"), langSwitch(),
+      data.meaning.length ? helperLines(data.meaning)
+        : h("p", { class: "none" }, t("r.noword"))));
+  }
+  R.panel.querySelector(".panel-body")
+    .replaceChildren(...parts.filter(Boolean));
+}
+
+function mark(on) {
+  // only the words of the page in the page
+  for (const i of R.refs) {
+    (on ? spanOf(i) : R.spans[i])
+      ?.classList.toggle("ref", on);
+  }
+  if (R.sel >= 0) {
+    (on ? spanOf(R.sel) : R.spans[R.sel])
+      ?.classList.toggle("sel", on);
+  }
+}
+
+// [first, last + 1): the sentence with word i
+function sentenceOf(i) {
+  let k = 0;
+  while (k + 1 < R.starts.length &&
+    R.starts[k + 1] <= i) k++;
+  const hi = k + 1 < R.starts.length
+    ? R.starts[k + 1] : R.spans.length;
+  return [R.starts[k] || 0, hi];
+}
+
+let lit = null; // the sentence shown for a note
+function sentence(on, i) {
+  if (lit) {
+    for (let j = lit[0]; j < lit[1]; j++) {
+      R.spans[j]?.classList.remove("sent");
+    }
+    lit = null;
+  }
+  if (!on) return;
+  lit = sentenceOf(i);
+  for (let j = lit[0]; j < lit[1]; j++) {
+    spanOf(j)?.classList.add("sent");
+  }
+}
+
+// where the toolbar sticks: below the search box
+function stickTop() {
+  return R.tools ? parseFloat(
+    getComputedStyle(R.tools).top) || 0 : 0;
+}
+
+// the bottom of the toolbar stuck to the top
+function bar() {
+  if (!R.tools) return 0;
+  return (toolsHidden() ? 0 : R.tools.offsetHeight)
+    + stickTop();
+}
+
+// keep a word in view between the toolbar and the
+// bottom sheet
+function reveal(span) {
+  if (!span) return;
+  const r = span.getBoundingClientRect();
+  const cover = sheet()
+    ? R.panel.getBoundingClientRect().height : 0;
+  const top = bar() + 16;
+  const bottom = window.innerHeight - cover - 16;
+  if (r.top < top || r.bottom > bottom) {
+    const mid = (r.top + r.bottom) / 2;
+    window.scrollBy({ top: mid - (top + bottom) / 2 });
+  }
+}
+
+function choose(i) {
+  mark(false);
+  sentence(false);
+  const key = R.keys[i];
+  if (R.sel < 0 || R.keys[R.sel] !== key) {
+    R.refs = [];
+    R.keys.forEach((k, j) => {
+      if (k === key) R.refs.push(j);
+    });
+  }
+  ensure(i);
+  R.sel = i;
+  mark(true);
+  drawWord().then(() => reveal(spanOf(i)));
+}
+
+function step(d) {
+  const n = R.refs.length;
+  if (n < 2) return;
+  const at = R.refs.indexOf(R.sel);
+  choose(R.refs[(at + d + n) % n]);
+}
+
+// scroll to word i and make it blink once
+function go(i) {
+  ensure(i);
+  const s = spanOf(i);
+  if (!s) return;
+  if (sheet()) closePanel();
+  const top = s.getBoundingClientRect().top;
+  window.scrollBy({ top: top - bar() - 48 });
+  s.classList.remove("flash");
+  void s.offsetWidth; // restart the animation
+  s.classList.add("flash");
+}
+
+// -- bookmarks and notes --
+
+// the marks on the words, and the counts above
+function decorate() {
+  for (const s of main.querySelectorAll(
+    ".w.noted")) {
+    s.classList.remove("noted");
+  }
+  for (const p of main.querySelectorAll("p.bm")) {
+    p.classList.remove("bm");
+  }
+  // a bookmark belongs to its line: the whole line
+  for (const m of R.marks) {
+    R.lineEls[R.wpos[m.at][0]]?.classList.add("bm");
+  }
+  for (const n of R.notes) {
+    spanOf(n.at)?.classList.add("noted");
+  }
+  const saved = t("r.marks") + " · " + R.marks.length
+    + ", " + t("r.notes") + " · " + R.notes.length;
+  // back to the folder the book is in
+  const dir = dirOf(R.name || R.opening);
+  R.tools.replaceChildren(...[
+    R.who,
+    R.prog,
+    // the site's mark, once the top bar has
+    // scrolled away (see stick())
+    h("a", { class: "icon-btn home", href: "#/",
+      "aria-label": t("nav.home"),
+      title: t("nav.home") },
+    document.querySelector(".brand-mark")
+      .cloneNode(true)),
+    h("a", { class: "icon-btn back",
+      href: folderHref(dir),
+      "aria-label": t("r.back"),
+      title: t("r.backto", dir || t("nav.library")) },
+    icon(ICONS.back)),
+    pagesBtn(),
+    // a second click hides the list again
+    R.contents.length ? btn(["☰ ", h("span",
+      { class: "long" }, t("r.contents"))],
+    toggleContents, { class: "icon-btn toc-btn",
+      "aria-label": t("r.contents"),
+      "aria-expanded": String(!!R.panel &&
+        !R.panel.hidden &&
+        R.panel.dataset.kind === "Contents"),
+      title: t("r.contents") + ": "
+        + plural(R.contents.length, "heading") })
+      : null,
+    // bookmarks and notes: one button, a panel
+    // with the two lists as tabs
+    btn(["★ " + R.marks.length,
+      h("span", { class: "sep",
+        "aria-hidden": "true" }, "·"),
+      "✎ " + R.notes.length], toggleSaved, {
+      class: "icon-btn saved-btn",
+      "aria-label": saved, title: saved,
+      "aria-expanded": String(savedOpen()) }),
+    R.par ? btn(["⇆ ", h("span", { class: "long" },
+      t("r.par"))],
+    () => setView({ parallel: !view.parallel }), {
+      "aria-pressed": String(view.parallel),
+      "aria-label": t("r.two"),
+      title: t("r.beside", parLabel(R.par.name)) })
+      : null,
+    // on a phone the text tools hide behind this
+    btn(icon(ICONS.sliders), () => settingsOpen(
+      !R.tools.classList.contains("open")), {
+      class: "icon-btn more",
+      "aria-expanded": String(
+        R.tools.classList.contains("open")),
+      "aria-label": t("r.settings"),
+      title: t("r.settings") }),
+    viewTools(),
+    R.found ? foundStrip() : null,
+  ].filter(Boolean));
+  fit();
+}
+
+// The text settings behind the settings button: open
+// or shut. While open, a tap or the wheel on the text,
+// or the page scrolling, shuts them; the listeners are
+// there only while they are open.
+let settingsOff = null;
+function settingsOpen(on) {
+  if (settingsOff) {
+    settingsOff();
+    settingsOff = null;
+  }
+  if (!R.tools) return;
+  R.tools.classList.toggle("open", on);
+  R.tools.querySelector(".more")
+    ?.setAttribute("aria-expanded", String(on));
+  if (!on) return;
+  let y0 = scrollY;
+  // the last time the settings themselves were used:
+  // opening them, a bigger letter size, the font
+  // panel may move the page, and that is no reason
+  let used = Date.now();
+  const away = (e) => {
+    if (R.tools && R.tools.contains(e.target)) {
+      used = Date.now();
+    } else {
+      settingsOpen(false);
+    }
+  };
+  const key = (e) => {
+    if (R.tools && R.tools.contains(e.target)) {
+      used = Date.now();
+    }
+  };
+  const moved = () => {
+    if (Date.now() - used < 800) {
+      y0 = scrollY;
+    } else if (Math.abs(scrollY - y0) > 8) {
+      settingsOpen(false);
+    }
+  };
+  const opt = { capture: true, passive: true };
+  document.addEventListener("pointerdown", away, opt);
+  document.addEventListener("wheel", away, opt);
+  document.addEventListener("keydown", key, opt);
+  window.addEventListener("scroll", moved,
+    { passive: true });
+  settingsOff = () => {
+    document.removeEventListener("pointerdown", away,
+      opt);
+    document.removeEventListener("wheel", away, opt);
+    document.removeEventListener("keydown", key, opt);
+    window.removeEventListener("scroll", moved);
+  };
+}
+
+// Do all the buttons fit in one row? If not, the text
+// settings hide behind the settings button (class
+// collapsed); if they still do not, the names of the
+// buttons go and only their icons stay (compact; both
+// in style.css). Measured with everything shown, so it
+// follows the width of the window, the names and the
+// counts, not a fixed breakpoint.
+function fit() {
+  const t = R.tools;
+  if (!t || !t.isConnected) return;
+  const one = () => {
+    const kids = [...t.children].filter((e) =>
+      e.offsetParent
+      && !e.classList.contains("readbar")
+      && !e.classList.contains("found"));
+    const edge = t.getBoundingClientRect().right;
+    return !kids.some((e) =>
+      e.offsetTop !== kids[0].offsetTop
+      || e.getBoundingClientRect().right > edge + 1);
+  };
+  // the widest case: the home button shown too
+  const stuck = t.classList.contains("stuck");
+  t.classList.add("stuck");
+  t.classList.remove("collapsed", "compact");
+  if (!one()) {
+    t.classList.add("collapsed");
+    if (!one()) t.classList.add("compact");
+  }
+  t.classList.toggle("stuck", stuck);
+}
+
+let fitting = 0;
+window.addEventListener("resize", () => {
+  cancelAnimationFrame(fitting);
+  fitting = requestAnimationFrame(fit);
+}, { passive: true });
+
+// -- how the text looks: size and alignment, kept
+// in this browser (a phone and a computer may want
+// different sizes) --
+
+// text sizes in rem; SIZE is the default
+const SIZES = [0.7, 0.8, 0.9, 1, 1.15, 1.3, 1.5, 1.75,
+  2];
+const SIZE = 4;
+// the size of the whole interface, in percent of
+// the browser's (data-ui on <html>, style.css; also
+// set early by theme.js); 100 is the default
+const UI_SIZES = [80, 90, 100, 115, 130];
+const UI_SIZE = 2;
+// space between lines, as line-height; the first is
+// the default
+const LINES = [1.75, 2.1, 2.5];
+// the book fonts (fonts.css); the first is the
+// default
+const FONTS = ["grqi", "arianserif", "noto",
+  "faulmann", "geghagrutyun", "tumanian",
+  "garamond", "oldstandard", "bolorgir",
+  "dzeragir", "dzeragirthin"];
+const FONT_NAMES = { grqi: "Arian Grqi",
+  noto: "Noto Serif",
+  arianserif: "Arian AMU Serif",
+  faulmann: "Faulmann",
+  geghagrutyun: "Geghagrutyun",
+  tumanian: "Tumanian's Hand",
+  garamond: "EB Garamond",
+  oldstandard: "Old Standard",
+  bolorgir: "nxGir Bolorgir",
+  dzeragir: "nxGir Dzeragir",
+  dzeragirthin: "nxGir Dzeragir Thin" };
+// the paper behind the pages (style.css,
+// data-paper, also set early by theme.js); the
+// first is none: the theme's own colors
+const PAPERS = ["plain", "papyrus", "parchment",
+  "vellum", "candle", "darkbook"];
+// the book's text size: A− / A+ alone, the same
+// whatever the interface's size (rem follows it)
+function textSize() {
+  const k = 100 / UI_SIZES[view.ui];
+  return +(SIZES[view.size] * k).toFixed(4) + "rem";
+}
+const view = { size: SIZE, ui: UI_SIZE,
+  center: false, line: 0,
+  font: 0, paper: 0, parallel: true, sentences: false,
+  full: false, stacked: false,
+  // read in pages: null = yes (the default)
+  paged: null,
+  // the reader's toolbar and the phone's tab bar
+  // slide away on scrolling down; by default they
+  // stay (#/settings)
+  hideBars: false };
+try {
+  const v = JSON.parse(
+    localStorage.getItem("nxgir-view") || "{}");
+  const i = SIZES.indexOf(v.rem);
+  if (i >= 0) view.size = i;
+  // saved before 0.7 and 0.8 came: the place in
+  // the list, from 0.9
+  else if (SIZES[v.size + 2]) view.size = v.size + 2;
+  view.ui = Math.max(0, UI_SIZES.indexOf(v.ui));
+  if (!UI_SIZES.includes(v.ui)) view.ui = UI_SIZE;
+  view.center = v.center === true;
+  view.line = Math.max(0, LINES.indexOf(v.line));
+  view.font = Math.max(0, FONTS.indexOf(v.font));
+  view.paper = Math.max(0, PAPERS.indexOf(v.paper));
+  view.parallel = v.parallel !== false;
+  view.sentences = v.sentences === true;
+  view.full = v.full === true;
+  view.stacked = v.stacked === true;
+  view.paged = typeof v.paged === "boolean"
+    ? v.paged : null;
+  // kept as bars: "hide"; an old hideBars was
+  // saved without being chosen, so it is left
+  view.hideBars = v.bars === "hide";
+} catch (e) {}
+
+// The paper's texture is noise from SVG filters in
+// layers (style.css), slow to draw: a phone draws
+// it again for every new bit of page on scrolling.
+// So it is drawn once, with the paper's color, into
+// one opaque tile, which the page repeats; the
+// gradient at the edge stays as it is. Kept for
+// each paper; if the browser cannot, the SVG stays.
+const baked = {};
+let baking = "";
+
+function svgLayers(css) {
+  // url("data:image/svg+xml,...") layers, with the
+  // line breaks of style.css taken out
+  const re = /url\("(data:image\/svg\+xml[^"]*)"\)/g;
+  const nl = String.fromCharCode(92, 10);
+  return [...css.matchAll(re)].map(m => ({
+    css: m[0],
+    src: m[1].split(nl).join("")
+      .replace(/#/g, "%23"),
+  }));
+}
+
+async function bakeTile(root) {
+  const css = getComputedStyle(root);
+  const img = css.getPropertyValue("--paper-img");
+  const sizes = css.getPropertyValue("--paper-size")
+    .split(",").map(s => parseFloat(s));
+  const layers = svgLayers(img);
+  if (!layers.length) return null;
+  // one tile as wide as the biggest layer, which
+  // the smaller ones fill
+  const side = Math.max(...layers.map(
+    (l, i) => sizes[i] || 0));
+  const px = Math.min(2, devicePixelRatio || 1);
+  const c = document.createElement("canvas");
+  c.width = c.height = Math.round(side * px);
+  const g = c.getContext("2d");
+  g.fillStyle = css.getPropertyValue("--bg");
+  g.fillRect(0, 0, c.width, c.height);
+  // the first layer is on top: draw from the last
+  for (let i = layers.length - 1; i >= 0; i--) {
+    const w = sizes[i];
+    if (!w || side % w) return null;
+    const im = new Image();
+    im.src = layers[i].src;
+    await im.decode();
+    for (let x = 0; x < side; x += w) {
+      for (let y = 0; y < side; y += w) {
+        g.drawImage(im, x * px, y * px,
+          w * px, w * px);
+      }
+    }
+  }
+  const url = c.toDataURL("image/webp", 0.92);
+  // the rest of the layers (the gradient) after it
+  let rest = img;
+  layers.forEach(l => { rest = rest.replace(l.css,
+    ""); });
+  rest = rest.replace(/^[\s,]+/, "").trim();
+  return {
+    img: "url(" + url + ")" + (rest ? ", " + rest
+      : ""),
+    size: side + "px " + side + "px"
+      + (rest ? ", auto" : ""),
+  };
+}
+
+async function bakePaper() {
+  const root = document.documentElement;
+  const paper = root.dataset.paper || "";
+  if (paper === baking) return;
+  baking = paper;
+  root.style.removeProperty("--paper-img");
+  root.style.removeProperty("--paper-size");
+  if (!paper) return;
+  try {
+    if (!(paper in baked)) {
+      baked[paper] = await bakeTile(root);
+    }
+  } catch (e) {
+    baked[paper] = null;
+  }
+  const b = baked[paper];
+  if (!b || root.dataset.paper !== paper) return;
+  root.style.setProperty("--paper-img", b.img);
+  root.style.setProperty("--paper-size", b.size);
+}
+
+function applyView() {
+  // on the page too: the word panel follows the size
+  document.documentElement.style.setProperty(
+    "--text-size", textSize());
+  // on the page, as the font list is drawn before
+  // the text; style.css gives it to the text only
+  const root = document.documentElement;
+  if (view.ui !== UI_SIZE) {
+    root.dataset.ui = UI_SIZES[view.ui];
+  } else delete root.dataset.ui;
+  if (view.font) root.dataset.font = FONTS[view.font];
+  else delete root.dataset.font;
+  // the paper on every page, not only the text
+  if (view.paper) {
+    root.dataset.paper = PAPERS[view.paper];
+  } else delete root.dataset.paper;
+  bakePaper();
+  drawBanner();
+  // the bars in the reader: fixed, or hiding on
+  // scrolling down (style.css, .bars-fixed)
+  document.body.classList.toggle("bars-fixed",
+    !view.hideBars);
+  if (!R.text) return;
+  R.text.style.setProperty("--text-size",
+    textSize());
+  R.text.style.setProperty("--text-line",
+    LINES[view.line]);
+  R.text.classList.toggle("centered", view.center);
+  R.text.classList.toggle("sentences",
+    view.sentences);
+  // the whole width of the screen, not a column
+  R.text.classList.toggle("full", view.full);
+  document.body.classList.toggle("full", view.full);
+  syncPar();
+  const par = Boolean(R.par && view.parallel);
+  R.text.classList.toggle("parallel", par);
+  R.text.classList.toggle("stacked",
+    par && view.stacked);
+  // the page widens for two columns only
+  document.body.classList.toggle("parallel",
+    par && !view.stacked);
+}
+
+function setView(change) {
+  // Side by side turned on: its lines first
+  if (change.parallel && R.par && !R.par.lines) {
+    loadPar().then(() => setView(change));
+    return;
+  }
+  // keep the word at the top of the screen there
+  const i = R.ready && R.hi > R.lo ? topWord() : -1;
+  const before = i >= 0 ? wordRect(i).top : 0;
+  Object.assign(view, change);
+  saveView();
+  applyView();
+  if ("paged" in change) {
+    R.pages = pagesOf();
+    showPage(pageOfWord(Math.max(i, 0)), false);
+  }
+  if (i >= 0) {
+    const r = wordRect(i);
+    if (r) window.scrollBy(0, r.top - before);
+  }
+  decorate();
+}
+
+// the paper behind the pages, from the theme menu:
+// on every page, the reader's or not
+function setPaper(i) {
+  view.paper = i;
+  saveView();
+  applyView();
+  drawTheme();
+}
+
+function saveView() {
+  try {
+    localStorage.setItem("nxgir-view",
+      JSON.stringify({ rem: SIZES[view.size],
+        ui: UI_SIZES[view.ui],
+        center: view.center,
+        line: LINES[view.line],
+        font: FONTS[view.font],
+        paper: PAPERS[view.paper],
+        parallel: view.parallel,
+        sentences: view.sentences,
+        full: view.full,
+        stacked: view.stacked,
+        paged: view.paged,
+        bars: view.hideBars ? "hide" : "fixed" }));
+  } catch (e) {}
+}
+
+// a toggle shown as a small tile in the settings
+// panel: its icon over a short name (style.css)
+function tile(k) {
+  return { class: "icon-btn tile",
+    "data-short": t("r.tile." + k) };
+}
+
+function viewTools() {
+  const n = view.size;
+  return h("div", { class: "view",
+    role: "group", "aria-label": t("r.text") },
+  h("div", { class: "sizes" },
+  btn("A−", () => setView({ size: n - 1 }), {
+    class: "icon-btn size",
+    "aria-label": t("r.smaller"),
+    title: t("r.smaller"),
+    disabled: n === 0 ? "" : null }),
+  btn("A+", () => setView({ size: n + 1 }), {
+    class: "icon-btn size",
+    "aria-label": t("r.bigger"),
+    title: t("r.bigger"),
+    disabled: n === SIZES.length - 1 ? "" : null })),
+  h("div", { class: "tiles" },
+  btn(icon(ICONS[view.center ? "center" : "left"]),
+    () => setView({ center: !view.center }), {
+      ...tile("center"),
+      "aria-label": t("r.center"),
+      "aria-pressed": String(view.center),
+      title: view.center ? t("r.centered")
+        : t("r.left") }),
+  btn(icon(ICONS.spacing),
+    () => setView({
+      line: (view.line + 1) % LINES.length }), {
+      ...tile("spacing"),
+      "aria-label": t("r.spacing", view.line + 1,
+        LINES.length),
+      title: view.line === LINES.length - 1
+        ? t("r.widest") : t("r.more") }),
+  btn("¶", () => setView({
+    sentences: !view.sentences }), {
+    ...tile("sent"),
+    "aria-label": t("r.sent"),
+    "aria-pressed": String(view.sentences),
+    title: view.sentences ? t("r.apart")
+      : t("r.written") }),
+  btn(icon(ICONS.width),
+    () => setView({ full: !view.full }), {
+      ...tile("width"),
+      "aria-label": t("r.width"),
+      "aria-pressed": String(view.full),
+      title: view.full ? t("r.whole")
+        : t("r.column") }),
+  // on a wide screen, with the translation beside:
+  // each line under its pair, as on a phone
+  R.par && view.parallel ? btn(icon(ICONS[
+    view.stacked ? "rows" : "columns"]),
+  () => setView({ stacked: !view.stacked }), {
+    ...tile("layout"),
+    class: "icon-btn tile par-layout",
+    "aria-label": t("r.under"),
+    "aria-pressed": String(view.stacked),
+    title: view.stacked ? t("r.stacked")
+      : t("r.side") }) : null),
+  fontPick(),
+  // the theme menu joins the row while reading
+  themeMenu,
+  // nxgir web only: the text of the part, to edit
+  R.editable ? h("a", { class: "icon-btn edit",
+    href: "#/edit/" + enc(R.name || R.opening) },
+  t("r.edit")) : null);
+}
+
+// the book fonts: a button with the font's name and
+// a few letters in it, and a panel of the fonts, each
+// showing a line written in it (the faces are in
+// style.css, .font-sample[data-font])
+function fontPick() {
+  const sample = (f, text) => h("span", {
+    class: "font-sample", "data-font": f, lang: "hy" },
+  text);
+  return listPick({ items: FONTS, label: t("r.font"),
+    name: (f) => FONT_NAMES[f],
+    now: () => view.font,
+    set: (i) => setView({ font: i }),
+    face: (f) => sample(f, "Աա"),
+    sample: (f) => sample(f, t("r.fontsample")) });
+}
+
+// a button that opens a list to pick one from (the
+// fonts). face(item) is drawn on the
+// button, sample(item) above the name in the list.
+function listPick(o) {
+  const name = h("span", { class: "font-name" });
+  const face = h("span", { class: "font-face" });
+  const pick = h("button", { class: "font-pick",
+    type: "button", "aria-haspopup": "listbox",
+    "aria-expanded": "false", title: o.label,
+    "aria-label": o.label }, face, name);
+  const opts = o.items.map((f, i) => {
+    const b = h("button", { class: "font-opt",
+      type: "button", role: "option" },
+    o.sample(f),
+    h("span", { class: "font-name" }, o.name(f)));
+    b.addEventListener("click", () => {
+      o.set(i);
+      show();
+      open(false);
+      pick.focus();
+    });
+    return b;
+  });
+  const list = h("div", { class: "font-list",
+    role: "listbox", "aria-label": o.label,
+    hidden: "" }, opts);
+  const wrap = h("div", { class: "font-menu" },
+    pick, list);
+  // the chosen one on the button and in the list
+  const show = () => {
+    const f = o.items[o.now()];
+    name.textContent = o.name(f);
+    face.replaceChildren(o.face(f));
+    opts.forEach((b, i) => b.setAttribute(
+      "aria-selected", String(i === o.now())));
+  };
+  const away = (e) => {
+    if (!wrap.contains(e.target)) open(false);
+  };
+  const keys = (e) => {
+    const k = opts.indexOf(document.activeElement);
+    if (e.key === "Escape") {
+      open(false);
+      pick.focus();
+    } else if (e.key === "ArrowDown"
+      || e.key === "ArrowUp") {
+      e.preventDefault();
+      const d = e.key === "ArrowDown" ? 1 : -1;
+      const n = k < 0 ? o.now()
+        : (k + d + opts.length) % opts.length;
+      opts[n].focus();
+    }
+  };
+  // listeners only while open, so none are left
+  // behind when the row is drawn again
+  const open = (on) => {
+    list.hidden = !on;
+    pick.setAttribute("aria-expanded", String(on));
+    const go = on ? "addEventListener"
+      : "removeEventListener";
+    document[go]("pointerdown", away);
+    document[go]("keydown", keys);
+    if (on) {
+      opts[o.now()].focus({ preventScroll: true });
+    }
+  };
+  pick.addEventListener("click",
+    () => open(list.hidden));
+  show();
+  return wrap;
+}
+
+function fail(e) {
+  alert(t("r.fail") + e.message);
+}
+
+async function toggleMark() {
+  try {
+    const r = await send("mark",
+      { name: R.name, pos: R.wpos[R.sel] });
+    R.marks = r.marks;
+  } catch (e) {
+    return fail(e);
+  }
+  decorate();
+  if (R.sel >= 0) drawWord();
+}
+
+// the text of a line from word i on, cut to n
+function snippet(i, n = 70) {
+  const [line, k] = R.wpos[i];
+  const t = R.src[line].slice(2 * k + 1).join("")
+    .trim();
+  return t.length > n
+    ? t.slice(0, n - 1).trimEnd() + "…" : t;
+}
+
+function lineOf(i) {
+  return t("r.line", R.wpos[i][0] + 1);
+}

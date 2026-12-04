@@ -1,0 +1,1159 @@
+// nx-gir web: the shared core: small helpers, addresses
+// and the published copy (data/ in place of /api/),
+// its bookmarks, the theme, the language.
+// Loaded first.
+// Part of app.js, split (notes/app-js-split.md).
+"use strict";
+
+// Pages are #/ (top), #/f/<folder>, #/b/<book>
+// (a book's parts), #/read/<book>,
+// #/library, #/reference (the book cards),
+// #/timeline, #/blog, #/comics,
+// #/features, #/about,
+// #/contribute, #/news and #/stats; the
+// data
+// comes from
+// /api/.
+
+const main = document.getElementById("main");
+// the words index.html has before the app draws
+// the page: shown again under an error
+const ABOUT = document.getElementById("about");
+
+// -- small helpers --
+
+// h("a", {href: "#/"}, "text", child): an element.
+// Text is always set as text, never as HTML. Kids
+// may be lists; null kids are left out.
+// text with each nxGir in the accent color (the
+// name, as in the header): strings and spans for h()
+function named(text) {
+  return String(text).split(/(nxGir)/).map((t) =>
+    t === "nxGir"
+      ? h("span", { class: "nxgir" }, t) : t);
+}
+
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null) continue;
+    if (k === "class") el.className = v;
+    else if (k === "href" && (String(v).startsWith("#/")
+      || langOf(String(v)))) {
+      setRoute(el, v);
+    } else el.setAttribute(k, v);
+  }
+  el.append(...kids.flat().filter((k) => k != null));
+  return el;
+}
+
+// -- addresses --
+// A page is a path under its language (i18n.js):
+// /hy/library, /en/read/<book>?line=3. The code
+// names a page without the language, as it did when
+// the pages were after a #: "#/library"; setRoute()
+// turns that into the path for a link, in LANG,
+// hashNow() gives the page shown in that form,
+// goTo() opens one without reloading. A path with
+// its language (inLang()) is opened as it is.
+
+// the path of page "#/library" in language l
+function inLang(l, hash) {
+  const rest = hash.replace(/^#?\/?/, "");
+  return "/" + l + "/" + rest;
+}
+
+// the link of an <a> to a page: a path, opened by the
+// click handler below, not by the browser
+function setRoute(a, hash) {
+  a.setAttribute("href", hash.startsWith("#")
+    ? inLang(LANG, hash) : hash);
+  a.setAttribute("data-r", "");
+}
+
+// the page shown, as "#/library" (the root: "#/")
+function hashNow() {
+  const path = location.pathname
+    .replace(/^\/[a-z]{2}(?=\/|$)/, "")
+    .replace(/\/+$/, "");
+  return "#" + (path || "/") + location.search;
+}
+
+// a page as a path with its language: "#/library"
+// in LANG, "/library" too, "/ru/map" as it is
+function pathOf(to) {
+  if (to.startsWith("#")) return inLang(LANG, to);
+  return langOf(to) ? to : inLang(LANG, to);
+}
+
+// open a page: "#/library" (or a path); replace: the
+// entry of history is replaced, not added to
+function goTo(to, replace) {
+  const url = pathOf(to);
+  const now = location.pathname + location.search;
+  if (url === now) return;
+  if (replace) history.replaceState(null, "", url);
+  else history.pushState(null, "", url);
+  window.dispatchEvent(new Event("navigate"));
+}
+
+// back and forward
+window.addEventListener("popstate", () => {
+  window.dispatchEvent(new Event("navigate"));
+});
+
+// a link to a page: no reload
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[data-r]");
+  if (!a || e.defaultPrevented || e.button
+    || e.metaKey || e.ctrlKey || e.shiftKey
+    || e.altKey || a.target) return;
+  e.preventDefault();
+  goTo(a.getAttribute("href"));
+});
+
+// An old link: nxgir.am/#/library, /library, and
+// the language at the end, /blog/<slug>/en,
+// /map/<place>/ru, /features/hy: the same page with
+// the language first
+{
+  let path = location.pathname;
+  let search = location.search;
+  if (location.hash.startsWith("#/")) {
+    const [p, q] = location.hash.slice(1).split("?");
+    path = p;
+    search = q ? "?" + q : "";
+  }
+  if (!langOf(path)) {
+    let l = LANG;
+    const m = new RegExp("^/(blog|comics|features"
+      + "|map)(/.*?)?/([a-z]{2})/?$").exec(path);
+    if (m && LANGS.includes(m[3])) {
+      l = m[3];
+      path = "/" + m[1] + (m[2] || "");
+    }
+    history.replaceState(null, "",
+      inLang(l, path) + search);
+  }
+  LANG = langOf(location.pathname);
+  saveLang(LANG);
+  document.documentElement.lang = LANG;
+}
+
+const SVG = "http://www.w3.org/2000/svg";
+
+// An icon from SVG path data, 24x24, stroked.
+function icon(paths, cls) {
+  const s = document.createElementNS(SVG, "svg");
+  s.setAttribute("viewBox", "0 0 24 24");
+  s.setAttribute("fill", "none");
+  s.setAttribute("stroke", "currentColor");
+  s.setAttribute("stroke-width", "1.6");
+  s.setAttribute("stroke-linecap", "round");
+  s.setAttribute("stroke-linejoin", "round");
+  s.setAttribute("aria-hidden", "true");
+  if (cls) s.setAttribute("class", cls);
+  for (const d of paths) {
+    const p = document.createElementNS(SVG, "path");
+    p.setAttribute("d", d);
+    s.append(p);
+  }
+  return s;
+}
+
+const ICONS = {
+  // contacts: an envelope, a branch (GitHub),
+  // a camera (Instagram)
+  mail: ["M4 6h16v12H4z", "M4 7l8 6 8-6"],
+  branch: ["M7 4v12", "M17 8v1a4 4 0 0 1-4 4H9",
+    "M7 20a2 2 0 1 0 0-.01", "M17 4a2 2 0 1 0 0 .01"],
+  camera: [
+    "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7"
+      + "a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4z",
+    "M12 8a4 4 0 1 0 .01 0", "M17.2 6.8h.01"],
+  // a soft cross, drawn like a pen stroke: take off
+  // the list
+  tick: ["M5 12.5l4.5 4.5L19 7.5"],
+  close: ["M6.5 6c3.5 3 7 7 11 12",
+    "M17.5 6c-3.5 3-7 7-11 12"],
+  folder: [
+    "M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8" +
+      "a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z",
+  ],
+  book: [
+    "M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z",
+    "M5 18a2 2 0 0 1 2-2h11",
+  ],
+  // three lines: the menu
+  menu: ["M4 7h16", "M4 12h16", "M4 17h16"],
+  // the Library's views: covers, rows
+  covers: ["M4 4h6.5v8H4z", "M13.5 4H20v8h-6.5z",
+    "M4 15h6.5v5H4z", "M13.5 15H20v5h-6.5z"],
+  listview: ["M4 6h16", "M4 12h16", "M4 18h16"],
+  // an open book: continue reading
+  resume: [
+    "M12 6c-2-1.5-5-2-8-2v14c3 0 6 .5 8 2"
+      + "c2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z",
+    "M12 6v14",
+  ],
+  // a clock: the readings
+  clock: [
+    "M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18z",
+    "M12 7v5l3 2",
+  ],
+  // a pen: the blog
+  pen: [
+    "M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z",
+    "M13.5 6.5l4 4",
+  ],
+  // a person: an author
+  person: [
+    "M12 11a3.5 3.5 0 1 0 0-7a3.5 3.5 0 0 0 0 7z",
+    "M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5",
+  ],
+  // a circle with an i: about the project
+  info: [
+    "M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18z",
+    "M12 11v5M12 8h.01",
+  ],
+  // a rolled sheet with lines: about an author
+  scroll: [
+    "M7 4h11a2 2 0 0 1 0 4H7",
+    "M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10"
+      + "a2 2 0 0 0 2-2V8",
+    "M9 12h7M9 15h5",
+  ],
+  // a pin: a place on the map
+  pin: [
+    "M12 21s-6-5.5-6-11a6 6 0 0 1 12 0"
+      + "c0 5.5-6 11-6 11z",
+    "M12 12a2 2 0 1 0 0-4a2 2 0 0 0 0 4z",
+  ],
+  // a person and a plus: become a contributor
+  join: [
+    "M9 11a3.5 3.5 0 1 0 0-7a3.5 3.5 0 0 0 0 7z",
+    "M3 20a6 6 0 0 1 12 0",
+    "M19 8v6M16 11h6",
+  ],
+  // two panels: the comics
+  panels: [
+    "M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4" +
+      "a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z",
+    "M3 12h18M12 4v8",
+  ],
+  // a card over another: the book cards
+  cards: [
+    "M8 7h11a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H8" +
+      "a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z",
+    "M4 16V5a1 1 0 0 1 1-1h11",
+    "M10 11h7M10 14h7M10 17h4",
+  ],
+  // a folded map: the map
+  map: [
+    "M9 4L3 6v14l6-2l6 2l6-2V4l-6 2z",
+    "M9 4v14M15 6v14",
+  ],
+  // a horn: the announcements
+  horn: [
+    "M4 10v4h3l7 4V6L7 10z",
+    "M17.5 9a4 4 0 0 1 0 6",
+  ],
+  // a ticked box: the features
+  tick: [
+    "M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5" +
+      "a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z",
+    "M8 12l3 3l5-6",
+  ],
+  // a globe: the language slider shows or hides
+  globe: [
+    "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18z",
+    "M3 12h18",
+    "M12 3c3 2.5 3 15.5 0 18",
+    "M12 3c-3 2.5-3 15.5 0 18",
+  ],
+  sun: [
+    "M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8z",
+    "M12 2v2M12 20v2M2 12h2M20 12h2" +
+      "M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4" +
+      "M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+  ],
+  moon: [
+    "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z",
+  ],
+  // the moon and a star: the black theme
+  night: [
+    "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z",
+    "M17 3v4M15 5h4",
+  ],
+  // the look menu: the system's (a screen), papyrus
+  // (a reed), vellum (a quill), a candle
+  screen: ["M4 5h16v11H4z", "M9 20h6M12 16v4"],
+  reed: ["M12 22V3",
+    "M12 9c-3 0-5-2-6-5c3 0 5 2 6 5z",
+    "M12 14c3 0 5-2 6-5c-3 0-5 2-6 5z",
+    "M12 19c-3 0-5-2-6-5c3 0 5 2 6 5z"],
+  quill: ["M20 4c-8 0-13 5-14 13l-2 3",
+    "M20 4c0 8-5 13-13 13", "M9 14h6"],
+  candle: ["M9 12h6v9H9z", "M12 12v-2",
+    "M12 3c2 2 2 4 0 6c-2-2-2-4 0-6z"],
+  // a thick closed book with a clasp: the dark
+  // old book
+  tome: ["M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1"
+    + "-2-2z", "M5 18a2 2 0 0 1 2-2h12",
+    "M15 9h4v3h-4z"],
+  left: ["M4 6h16M4 10h10M4 14h16M4 18h10"],
+  // lines with an up-down arrow beside them
+  spacing: ["M11 6h9M11 12h9M11 18h9",
+    "M5 4v16M3 6l2-2l2 2M3 18l2 2l2-2"],
+  center: ["M4 6h16M7 10h10M4 14h16M7 18h10"],
+  back: ["M19 12H5M11 6l-6 6l6 6"],
+  // two sliders: the text settings
+  sliders: ["M4 7h9M17 7h3M4 17h3M11 17h9",
+    "M15 5a2 2 0 1 0 0 4a2 2 0 1 0 0-4z",
+    "M9 15a2 2 0 1 0 0 4a2 2 0 1 0 0-4z"],
+  // two columns: the versions side by side
+  columns: ["M4 5h7v14H4zM13 5h7v14h-7z"],
+  // two rows: each line under its pair
+  rows: ["M4 4h16v7H4zM4 13h16v7H4z"],
+  // arrows out to both sides: full width
+  width: ["M3 12h18M7 8l-4 4l4 4M17 8l4 4l-4 4"],
+  // a cog wheel: all the settings
+  gear: ["M18.9 10.0L21.4 10.2L21.4 13.8L18.9 14.0"
+    + "L18.3 15.5L20.0 17.4L17.4 20.0L15.5 18.3"
+    + "L14.0 18.9L13.8 21.4L10.2 21.4L10.0 18.9"
+    + "L8.5 18.3L6.6 20.0L4.0 17.4L5.7 15.5"
+    + "L5.1 14.0L2.6 13.8L2.6 10.2L5.1 10.0"
+    + "L5.7 8.5L4.0 6.6L6.6 4.0L8.5 5.7"
+    + "L10.0 5.1L10.2 2.6L13.8 2.6L14.0 5.1"
+    + "L15.5 5.7L17.4 4.0L20.0 6.6L18.3 8.5z",
+    "M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z"],
+  // a screen with a bar at the top and the
+  // bottom: the bars hide on scrolling
+  bars: ["M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1"
+    + "H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z",
+  "M4 8h16M4 16h16"],
+  // a magnifying glass: search
+  search: ["M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0"
+    + " 0-13z", "M16 16l4.5 4.5"],
+  // an arrow head: a folded list
+  fold: ["M9 6l6 6l-6 6"],
+  // up and down: the found one before, after
+  up: ["M6 15l6-6l6 6"],
+  down: ["M6 9l6 6l6-6"],
+  // an arrow into a tray: save for offline
+  save: ["M12 4v11M7 10l5 5l5-5",
+    "M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"],
+};
+
+// 16490140 bytes: "15.7 MB"; as human() in
+// nxgir_limits.py. (A second size(), 512 B to MB,
+// was here once: the one further down won, so this
+// is the one the pages always used.)
+function size(n) {
+  for (const [unit, k] of [["GB", 2 ** 30],
+    ["MB", 2 ** 20], ["KB", 2 ** 10]]) {
+    if (n >= k) return (n / k).toFixed(1) + " " + unit;
+  }
+  return n + " B";
+}
+
+// "3 books" in LANG: a count of a word that has a
+// key "n.<word>" in i18n.js, else in English
+function plural(n, word) {
+  if (UI.en["n." + word]) return t("n." + word, n);
+  return n + " " + word + (n === 1 ? "" : "s");
+}
+
+async function api(path) {
+  if (STATIC) return staticApi(path);
+  const r = await fetch("/api/" + path);
+  const data = await r.json();
+  if (!r.ok) throw new Error(data.error || r.status);
+  return data;
+}
+
+// scripts loaded when their page opens, not at start
+// (notes/app-js-split.md); the published copy gives
+// each its version (NXGIR_V, static.js)
+const LAZY = {
+  search: "js/search.js",
+  map: "js/map.js",
+};
+const lazyLoads = {};
+function need(name) {
+  if (!lazyLoads[name]) {
+    lazyLoads[name] = new Promise((ok, fail) => {
+      const file = LAZY[name];
+      const v = (window.NXGIR_V || {})[file];
+      const s = document.createElement("script");
+      s.src = file + (v ? "?v=" + v : "");
+      s.onload = ok;
+      s.onerror = () => {
+        delete lazyLoads[name];
+        s.remove();
+        fail(new Error(t("error")));
+      };
+      document.head.append(s);
+    });
+  }
+  return lazyLoads[name];
+}
+
+// -- the published copy (GitHub Pages) --
+// No server there: scripts/build-site.py wrote the
+// answers into files under data/, and sets
+// NXGIR_STATIC (static.js). It only reads: no
+// editing; bookmarks, notes (localSend()) and where
+// you stopped are kept in this browser.
+
+const STATIC = window.NXGIR_STATIC === true;
+// this build of the published copy: after each
+// file's address, so that a browser never mixes
+// this app.js with data of another build
+const BUILD = window.NXGIR_BUILD || "";
+
+// Visits to the published copy are counted by
+// GoatCounter (NXGIR_COUNT, set by static.js when
+// build-site.py has a code): the page (its path
+// starts with the language, /en/library) and its
+// title, where the visitor came from and the screen
+// width;
+// no cookies, nothing about the visitor. Sent as an
+// image, as GoatCounter allows, so no script of
+// theirs is loaded. Not when a program drives the
+// browser, and never on the local server.
+let counted = "";
+function visit(path) {
+  if (path === counted) return;
+  const first = counted === "";
+  counted = path;
+  const q = { p: path, t: document.title };
+  // where they came from, on the first page only
+  if (first && document.referrer) {
+    q.r = document.referrer;
+  }
+  beacon(q);
+}
+
+function beacon(q) {
+  const url = window.NXGIR_COUNT;
+  if (!STATIC || !url || navigator.webdriver) return;
+  const all = new URLSearchParams({ ...q,
+    s: String(screen.width),
+    rnd: Math.random().toString(36).slice(2) });
+  new Image().src = url + "?" + all;
+}
+
+// How far into a book readers get: the first time
+// this browser sees the end of a quarter of it, an
+// event "/read/<book>/50%" is counted (titled
+// "<title> · 50%"). The part seen is the line of
+// the last word on the screen. Kept per browser,
+// so a reader who comes back is not counted again.
+const DEPTHS = [25, 50, 75, 100];
+function depth(title) {
+  if (!STATIC || !window.NXGIR_COUNT) return;
+  const key = "nxgir-depth:" + R.name;
+  let got = 0;
+  try {
+    got = Number(localStorage.getItem(key)) || 0;
+  } catch (e) {}
+  const line = R.wpos[lastWord()][0] + 1;
+  const pct = 100 * line / R.lines;
+  const now = DEPTHS.filter((d) => d <= pct + 0.5)
+    .pop() || 0;
+  if (now <= got) return;
+  try {
+    localStorage.setItem(key, String(now));
+  } catch (e) {}
+  for (const d of DEPTHS) {
+    if (d <= got || d > now) continue;
+    beacon({ p: "/read/" + R.name + "/" + d + "%",
+      t: (title || R.name) + " · " + d + "%",
+      e: "true" });
+  }
+}
+
+// files the words are spread over, per language;
+// as BUCKETS in build-site.py
+const BUCKETS = 256;
+const buckets = new Map();
+
+// a file of the published copy; tried twice, as a
+// network may drop a request
+async function json(url) {
+  if (BUILD) url += "?b=" + BUILD;
+  let r;
+  try {
+    r = await fetch(url);
+  } catch (e) {
+    await new Promise((ok) => setTimeout(ok, 1000));
+    r = await fetch(url);
+  }
+  if (!r.ok) {
+    throw new Error(r.status === 404
+      ? "Not in the published copy" : r.status);
+  }
+  return r.json();
+}
+
+// FNV-1a over the code points of a word: which file
+// it is in; as bucket() in build-site.py
+function bucket(w) {
+  let x = 0x811c9dc5;
+  for (const ch of w) {
+    x = Math.imul(x ^ ch.codePointAt(0), 0x01000193);
+  }
+  return (x >>> 0) % BUCKETS;
+}
+
+function readAt(name) {
+  try {
+    return JSON.parse(localStorage.getItem(
+      "nxgir-read:" + name) || "null");
+  } catch (e) {
+    return null;
+  }
+}
+
+// -- bookmarks and notes of the published copy --
+// No server there: they are kept in this browser
+// (localStorage), one entry a book, with the same
+// answers as /api/mark and /api/note.
+
+function localGet(name) {
+  try {
+    const d = JSON.parse(localStorage.getItem(
+      "nxgir-marks:" + name) || "null");
+    return { marks: d?.marks || [],
+      notes: d?.notes || [] };
+  } catch (e) {
+    return { marks: [], notes: [] };
+  }
+}
+
+function localPut(name, d) {
+  try {
+    localStorage.setItem("nxgir-marks:" + name,
+      JSON.stringify(d));
+  } catch (e) {
+    throw new Error(t("r.nosave"));
+  }
+}
+
+// {marks, notes} of the open book, each with "at":
+// the index of its word
+function localPlaces(name) {
+  const d = localGet(name);
+  const at = new Map(R.wpos.map((p, i) =>
+    [p[0] + "," + p[1], i]));
+  const of = (pos) => at.get(pos[0] + "," + pos[1]);
+  return {
+    marks: d.marks.filter((m) => of(m) !== undefined)
+      .map((m) => ({ pos: m, at: of(m) })),
+    notes: d.notes.map((n) => ({ ...n,
+      at: of(n.pos) ?? 0 })),
+  };
+}
+
+// every bookmark kept in this browser, as
+// /api/bookmarks gives them
+async function localBookmarks() {
+  const items = [];
+  const names = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k.startsWith("nxgir-marks:")) {
+        names.push(k.slice(12));
+      }
+    }
+  } catch (e) {}
+  for (const name of names.sort()) {
+    const lines = new Set(
+      localGet(name).marks.map((m) => m[0] + 1));
+    for (const line of [...lines].sort((a, b) =>
+      a - b)) {
+      let text = "";
+      let title = name.split("/").pop();
+      try {
+        text = await lineText(name, line);
+        title = (await lineText(name, 1)) || title;
+      } catch (e) {}
+      items.push({ name, title, line,
+        text: quoteOf(text.trim(), 90) });
+    }
+  }
+  return { items };
+}
+
+// the start of a text, cut at a space with …
+function quoteOf(text, width = 50) {
+  if (text.length <= width) return text;
+  let cut = text.slice(0, width - 1);
+  if (cut.includes(" ")) {
+    cut = cut.slice(0, cut.lastIndexOf(" "));
+  }
+  return cut.replace(/[ ,.]+$/, "") + "…";
+}
+
+function localSend(path, body) {
+  const d = localGet(body.name);
+  if (path === "mark") {
+    const k = JSON.stringify(body.pos);
+    const i = d.marks.findIndex((m) =>
+      JSON.stringify(m) === k);
+    if (i >= 0) d.marks.splice(i, 1);
+    else d.marks.push(body.pos);
+    d.marks.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  } else if ("i" in body) {
+    if (body.delete === true) d.notes.splice(body.i, 1);
+    else d.notes[body.i].text = body.text;
+  } else {
+    const [lo, hi] = sentenceOf(R.wsel.get(
+      body.pos[0] + "," + body.pos[1]));
+    d.notes.push({ pos: R.wpos[lo],
+      quote: quoteOf(wordsOf(lo, hi)),
+      text: body.text,
+      date: new Date().toISOString().slice(0, 10) });
+    d.notes.sort((a, b) => a.pos[0] - b.pos[0]
+      || a.pos[1] - b.pos[1]);
+  }
+  localPut(body.name, d);
+  return localPlaces(body.name);
+}
+
+// the books read in this browser, newest first, as
+// /api/recent gives them: n of them, or all for 0;
+// titles from data/titles.json
+async function recentHere(n) {
+  let titles = {};
+  try {
+    titles = await json("data/titles.json");
+  } catch (e) {}
+  const loaded = Object.keys(titles).length > 0;
+  const pre = "nxgir-read:";
+  const items = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k.startsWith(pre)) continue;
+      const r = readAt(k.slice(pre.length));
+      if (!r || r.hidden) continue;
+      const name = k.slice(pre.length);
+      // a book no longer on the site
+      if (loaded && !(name in titles)) continue;
+      items.push({ name,
+        title: titles[name] || r.title
+          || name.split("/").pop(),
+        progress: r.pct, seen: r.t || 0 });
+    }
+  } catch (e) {}
+  items.sort((a, b) => b.seen - a.seen);
+  return n > 0 ? items.slice(0, n) : items;
+}
+
+async function staticApi(path) {
+  const [route, query] = path.split("?");
+  const q = new URLSearchParams(query);
+  if (route === "shelf") {
+    const f = q.get("folder") || "";
+    const data = await json("data/shelf/" +
+      (f ? enc(f) + "/" : "") + "index.json");
+    for (const item of data.items) {
+      const r = item.folder ? null : readAt(item.name);
+      if (r) item.progress = r.pct;
+    }
+    return data;
+  }
+  if (route === "bookmarks") {
+    return localBookmarks();
+  }
+  if (route === "timeline") {
+    return json("data/timeline.json");
+  }
+  if (route === "blog") {
+    return json("data/blog.json");
+  }
+  if (route === "features") {
+    return json("data/features.json");
+  }
+  if (route === "authors") {
+    return json("data/authors.json");
+  }
+  if (route === "author") {
+    return json("data/author/" + enc(q.get("id"))
+      + ".json");
+  }
+  if (route === "book-cards") {
+    return json("data/book-cards/"
+      + (q.get("lang") || "hy") + ".json");
+  }
+  if (route === "book-info") {
+    return json("data/book/" + q.get("id")
+      .split("/").map(enc).join("/") + ".json");
+  }
+  if (route === "comics") {
+    return json("data/comics.json");
+  }
+  if (route === "map") {
+    return json("data/map.json");
+  }
+  if (route === "recent") {
+    return { items: await recentHere(
+      Number(q.get("n")) || 0) };
+  }
+  if (route === "stats") {
+    return json("data/stats.json");
+  }
+  if (route === "library") {
+    return { ...(await json("data/library.json")),
+      stars: starsHere() };
+  }
+  if (route === "volume") {
+    const data = await json("data/volume/" +
+      enc(q.get("folder")) + ".json");
+    for (const g of data.groups) {
+      for (const p of g.parts) {
+        const r = readAt(p.name);
+        if (r) {
+          p.progress = r.pct;
+          p.seen = r.t || 0;
+        }
+      }
+    }
+    return data;
+  }
+  if (route === "book") {
+    const name = q.get("name");
+    const data = await json("data/book/" + enc(name)
+      + ".json");
+    const r = readAt(name);
+    if (r) data.at = r.at;
+    return data;
+  }
+  if (route === "word") {
+    const w = q.get("w").trim();
+    const k = q.get("lang") + "/" + bucket(w);
+    if (!buckets.has(k)) {
+      buckets.set(k, json("data/word/" + k + ".json")
+        .catch((e) => {
+          buckets.delete(k);
+          throw e;
+        }));
+    }
+    const e = (await buckets.get(k))[w];
+    return { word: w, abbr: e ? e[0] : [],
+      meaning: e ? e[1] : [] };
+  }
+  // search: the files of build-site.py
+  if (route === "search") {
+    const key = loose(q.get("w").trim());
+    const k = "search/" + bucket(key);
+    if (!buckets.has(k)) {
+      buckets.set(k, json("data/" + k + ".json")
+        .catch((e) => {
+          buckets.delete(k);
+          throw e;
+        }));
+    }
+    const e = (await buckets.get(k))[key];
+    return { key, entry: e || null };
+  }
+  if (route === "search-fuzzy") {
+    const k = "search/fuzzy/" + q.get("k") + "/"
+      + Number(q.get("n"));
+    if (!buckets.has(k)) {
+      buckets.set(k, json("data/" + k + ".json")
+        .catch((e) => {
+          buckets.delete(k);
+          throw e;
+        }));
+    }
+    return buckets.get(k);
+  }
+  if (route === "search-parts") {
+    return json("data/search/parts.json");
+  }
+  if (route === "search-lemmas") {
+    return json("data/search/lemmas.json");
+  }
+  if (route === "lines") {
+    return json("data/lines/" + enc(q.get("name"))
+      + "/" + Number(q.get("k")) + ".json");
+  }
+  throw new Error(t("err.static"));
+}
+
+// the end of every tab title
+const NAME = "Նախագիր | nxGir";
+
+// the top page's title, as in index.html: what
+// search results show
+function topTitle() {
+  return NAME + " · " + t("title.top");
+}
+
+function enc(name) {
+  return name.split("/").map(encodeURIComponent)
+    .join("/");
+}
+
+function show(...kids) {
+  // (replaceChildren would write null as "null")
+  main.replaceChildren(
+    ...withSearch(kids), siteFooter());
+  window.scrollTo(0, 0);
+}
+
+// a page without the footer (the Library: its
+// lists go on to the bottom of the screen)
+function showBare(...kids) {
+  main.replaceChildren(...withSearch(kids));
+  window.scrollTo(0, 0);
+}
+
+// the bottom of every page: the main pages, the
+// license, how to help and who made it
+const REPO = "https://github.com/serjhnn/nx-gir";
+const BY_SA = "https://creativecommons.org/"
+  + "licenses/by-sa/4.0/";
+
+function siteFooter() {
+  const pages = ["library", "search", "reference",
+    "blog", "comics", "map", "features", "timeline",
+    "about", "recent"];
+  return h("footer", { class: "site-foot" },
+    h("p", { class: "foot-name" },
+      h("span", { lang: "hy" }, "Նախագիր"),
+      h("span", { class: "foot-sep",
+        "aria-hidden": "true" }),
+      named("nxGir")),
+    h("nav", { "aria-label": t("nav.pages") },
+      pages.flatMap((p, i) => [
+        i ? " · " : null,
+        h("a", { href: "#/" + p }, t("nav." + p))])),
+    h("p", { class: "foot-keep" }, t("foot.tr"),
+      h("a", { href: BY_SA, rel: "license" },
+        "CC BY-SA 4.0"),
+      t("foot.pd")),
+    h("p", {},
+      h("a", { href: "#/contribute" },
+        t("foot.join")),
+      " · ",
+      h("a", { href: "#/news" }, t("nav.news")),
+      " · ",
+      h("a", { href: REPO }, "GitHub"),
+      offlineLink()),
+    h("p", { class: "foot-keep" }, t("foot.by1"),
+      h("a", { href: "#/about/contacts" },
+        t("foot.name")),
+      t("foot.by2")));
+}
+
+// the published site only: a link to #/offline
+function offlineLink() {
+  if (!hasWorker()) return null;
+  return [" · ", h("a", { href: "#/offline" },
+    t("nav.offline"))];
+}
+
+// an error, and under it what the site is: a
+// search engine that hits an error quotes that,
+// not the error (data-nosnippet)
+function showError(msg) {
+  show(
+    h("p", { class: "error", "data-nosnippet": "" },
+      msg + ". ",
+      h("a", { href: "#/" }, t("back.library"))),
+    ABOUT
+  );
+}
+
+// Library / grabar / bible: links up the folders;
+// above: [{label, folder}] from the API, with the
+// names of LIBRARY.tsv, else the folder names.
+function crumbs(path, last, above) {
+  const nav = h("nav", { class: "crumbs",
+    "aria-label": "Folders" });
+  const parts = path ? path.split("/") : [];
+  if (!last) parts.pop();
+  nav.append(h("a", { href: "#/" },
+    t("nav.library")));
+  parts.forEach((p, i) => {
+    const to = parts.slice(0, i + 1).join("/");
+    const a = above && above[i];
+    nav.append(h("span", { class: "sep" }, "/"),
+      h("a", { href: a ? a.to : folderHref(to),
+        lang: a ? "hy"
+        : null }, a ? a.label : p));
+  });
+  return nav;
+}
+
+// -- theme --
+
+// The theme button opens a menu, one list: the
+// themes (the system's, light, dark, black) and the
+// papers behind the page (PAPERS, as in the text
+// settings once, but not plain); one is picked: a
+// theme clears the paper, a paper replaces it.
+// themeMenu holds the button and the menu; it moves
+// to the reading tools and back.
+const button = document.getElementById("theme");
+const topBar = button.parentNode;
+const themeMenu = h("div",
+  { class: "font-menu theme-menu" });
+button.replaceWith(themeMenu);
+themeMenu.append(button);
+button.setAttribute("aria-haspopup", "menu");
+button.setAttribute("aria-expanded", "false");
+
+const THEMES = ["light", "dark", "black"];
+const THEME_ICONS = {
+  light: "sun", dark: "moon", black: "night",
+  system: "screen" };
+const PAPER_ICONS = {
+  plain: "left", papyrus: "reed", parchment: "book",
+  vellum: "quill", candle: "candle",
+  darkbook: "tome" };
+
+function theme() {
+  const t = document.documentElement.dataset.theme;
+  return THEMES.includes(t) ? t : "light";
+}
+
+// the one picked, or "system" if none was
+function themePicked() {
+  let t = null;
+  try {
+    t = localStorage.getItem("nxgir-theme");
+  } catch (e) {}
+  return THEMES.includes(t) ? t : "system";
+}
+
+function systemTheme() {
+  return matchMedia("(prefers-color-scheme: dark)")
+    .matches ? "dark" : "light";
+}
+
+function setTheme(t) {
+  try {
+    if (t === "system") {
+      localStorage.removeItem("nxgir-theme");
+    } else {
+      localStorage.setItem("nxgir-theme", t);
+    }
+  } catch (e) {}
+  document.documentElement.dataset.theme =
+    t === "system" ? systemTheme() : t;
+  drawTheme();
+}
+
+// the system's theme followed while none is picked
+matchMedia("(prefers-color-scheme: dark)")
+  .addEventListener("change", () => {
+    if (themePicked() === "system") {
+      setTheme("system");
+    }
+  });
+
+function paperNow() {
+  return document.documentElement.dataset.paper
+    || "plain";
+}
+
+function drawTheme() {
+  drawBanner();
+  const p = paperNow();
+  // a paper, if one is picked, else the theme
+  button.replaceChildren(icon(ICONS[p === "plain"
+    ? THEME_ICONS[theme()] : PAPER_ICONS[p]]));
+  // one choice: the paper's name, else the theme's
+  button.title = t("theme.pick", p === "plain"
+    ? t("theme." + themePicked()) : t("paper." + p));
+  button.setAttribute("aria-label", button.title);
+  themeMenu.querySelectorAll("[data-pick]")
+    .forEach((o) => o.setAttribute("aria-checked",
+      String(p === "plain"
+        ? o.dataset.pick === themePicked()
+        : o.dataset.pick === "paper:" + p)));
+}
+
+// the menu, made when first opened (PAPERS and the
+// words are not ready while this file loads), and
+// again in another language
+let themeList = null;
+function themeItems() {
+  const opt = (key, sample, name, pick) => {
+    const o = h("button", { class: "font-opt",
+      type: "button", role: "menuitemradio",
+      "data-pick": key }, sample, h("span",
+      { class: "font-name" }, name));
+    o.addEventListener("click", () => {
+      pick();
+      themeOpen(false);
+      button.focus();
+    });
+    return o;
+  };
+  const themes = ["system"].concat(THEMES)
+    .map((k) => opt(k, h("span", {
+      class: "theme-sample", "data-sample": k },
+    icon(ICONS[THEME_ICONS[k]])), t("theme." + k),
+    () => {
+      setPaper(PAPERS.indexOf("plain"));
+      setTheme(k);
+    }));
+  const papers = PAPERS.map((p, i) => p === "plain"
+    ? null : opt("paper:" + p, h("span", {
+      class: "paper-sample", "data-paper": p },
+    icon(ICONS[PAPER_ICONS[p]])), t("paper." + p),
+    () => setPaper(i))).filter(Boolean);
+  // one list, one choice: a theme (on plain paper)
+  // or a paper
+  return [h("div", { class: "theme-group" },
+    themes.concat(papers))];
+}
+
+function themeAway(e) {
+  if (!themeMenu.contains(e.target)) {
+    themeOpen(false);
+  }
+}
+
+function themeKeys(e) {
+  const opts = [...themeList.querySelectorAll(
+    ".font-opt")];
+  const k = opts.indexOf(document.activeElement);
+  if (e.key === "Escape") {
+    themeOpen(false);
+    button.focus();
+  } else if (e.key === "ArrowDown"
+    || e.key === "ArrowUp") {
+    e.preventDefault();
+    const d = e.key === "ArrowDown" ? 1 : -1;
+    const n = k < 0 ? 0
+      : (k + d + opts.length) % opts.length;
+    opts[n].focus();
+  }
+}
+
+// listeners only while open
+function themeOpen(on) {
+  if (on && !themeList) {
+    themeList = h("div", {
+      class: "font-list theme-list", role: "menu",
+      "aria-label": t("theme.menu") },
+    themeItems());
+    themeMenu.append(themeList);
+    drawTheme();
+  }
+  if (!themeList) return;
+  themeList.hidden = !on;
+  button.setAttribute("aria-expanded", String(on));
+  const go = on ? "addEventListener"
+    : "removeEventListener";
+  document[go]("pointerdown", themeAway);
+  document[go]("keydown", themeKeys);
+  if (on) {
+    (themeList.querySelector(
+      "[aria-checked='true']")
+      || themeList.querySelector(".font-opt"))
+      .focus({ preventScroll: true });
+  }
+}
+
+button.addEventListener("click", () =>
+  themeOpen(!themeList || themeList.hidden));
+
+// another language: the menu is made again
+window.addEventListener("langchange", () => {
+  themeOpen(false);
+  themeList?.remove();
+  themeList = null;
+});
+
+// the pages are always the wide ones (.wide on
+// <html>, set early by theme.js; a phone gets its
+// layout from the media queries in style.css)
+document.documentElement.classList.remove("phone");
+document.documentElement.classList.add("wide");
+
+// -- the language --
+// A slider in the top bar (Հայ, Eng, Рус): the three
+// languages always in view, each a link to the page
+// shown in it, the thumb under the current one. The
+// names are short; the full name is the title and the
+// aria-label. route() sees the new language in the
+// address and sends "langchange": the thumb slides,
+// the menus, the tab bar and the buttons draw their
+// words again, then the page itself is drawn.
+
+function langButton() {
+  const nav = h("nav", { class: "lang-slider",
+    id: "lang-slider", role: "group" });
+  // the globe hides the slider and brings it back; the
+  // choice is kept (shown at first)
+  const globe = h("button", {
+    class: "icon-btn lang-globe", type: "button",
+    "aria-controls": "lang-slider" }, icon(ICONS.globe));
+  const show = (on, keep) => {
+    nav.hidden = !on;
+    globe.setAttribute("aria-expanded", String(on));
+    if (!keep) return;
+    try {
+      localStorage.setItem("nxgir-lang-bar",
+        on ? "1" : "0");
+    } catch (e) {}
+  };
+  let shown = true;
+  try {
+    shown = localStorage.getItem("nxgir-lang-bar") !== "0";
+  } catch (e) {}
+  globe.addEventListener("click",
+    () => show(nav.hidden, true));
+  // short in the bar, the full name on a phone, where
+  // the slider has a row of its own (style.css)
+  const links = LANGS.map((l) => h("a",
+    { lang: l, hreflang: l },
+    h("span", { class: "ls" }, LANG_SHORT[l]),
+    h("span", { class: "lf" }, LANG_FULL[l])));
+  nav.append(...links);
+  const draw = () => {
+    nav.setAttribute("aria-label", t("lang.pick"));
+    nav.title = t("lang.pick");
+    globe.title = t("lang.pick");
+    globe.setAttribute("aria-label", t("lang.pick"));
+    nav.style.setProperty("--i", LANGS.indexOf(LANG));
+    links.forEach((a, i) => {
+      const l = LANGS[i];
+      setRoute(a, inLang(l, hashNow()));
+      a.title = LANG_FULL[l];
+      a.setAttribute("aria-label", LANG_FULL[l]);
+      if (l === LANG) {
+        a.setAttribute("aria-current", "true");
+      } else a.removeAttribute("aria-current");
+    });
+  };
+  window.addEventListener("navigate", draw);
+  // the language changes after "navigate": the links
+  // in each language and the thumb, drawn again
+  window.addEventListener("langchange", draw);
+  draw();
+  show(shown, false);
+  topBar.prepend(nav);
+  topBar.append(globe);
+}
+
+// the language of the address, if it changed: kept,
+// and every part drawn once (not the page) told
+function followLang() {
+  const l = langOf(location.pathname) || LANG;
+  if (l === LANG) return;
+  LANG = l;
+  saveLang(l);
+  document.documentElement.lang = l;
+  drawTheme();
+  window.dispatchEvent(new Event("langchange"));
+}
