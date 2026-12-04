@@ -1,0 +1,131 @@
+# Splitting web/app.js
+
+`web/app.js` is ~10,700 lines in one file. Every change
+to the pages means searching it and reading pieces; a
+session spends many tokens finding its way. The plan:
+split it into plain scripts by area, in steps, each
+step its own commit with the tests green and the site
+checked in a browser. No build step, no modules:
+nothing changes for the reader of the site.
+
+## How it works now
+
+- `index.html` loads `theme.js`, `i18n.js`, `app.js`
+  as classic scripts; `build-site.py` puts
+  `static.js` before `app.js` (it looks for the exact
+  tag `<script src="app.js"></script>`) and adds a
+  `?v=<hash>` to each name in `VERSIONED`.
+- `sw.js` keeps the first screen's files (`SHELL`:
+  `app.js` by name).
+- `map3d.js`, `model3d.js` are already apart, loaded
+  with `import()` on their pages.
+- Tests read `app.js` as text to compare it with
+  Python (`wordKey`, `loose`, `bucket`, `KINDS`,
+  `MAP_UI`, `BLOG_THEMES`, i18n keys, `TABS`), and
+  `test_search.py` cuts functions out of it to run
+  them in Node (`js_function()`, `run_js()`, and a
+  slice from `const SEARCH_WORD` to
+  `let searchParts`).
+- Code runs at load in many places, not only at the
+  end: `langButton()` (l. 1112), `headerMenu()`,
+  `sideNav()`, event listeners, `themeMenu` set-up,
+  the install prompt, the worker. In one file a
+  function can be called before its line (hoisting);
+  across files it can't: a call at load to a
+  function in a later file breaks the page.
+
+## Why classic scripts, not ES modules
+
+Classic scripts share one global scope: a top-level
+`function`, `const` or `let` in one is seen by the
+others, so the code moves with no `import`/`export`
+lines and no renaming. Modules would need every name
+the other files use exported, ~350 functions: a
+rewrite, not a move. (Modules could come later, file
+by file.)
+
+## The steps
+
+0. **A safety net.** A Playwright check,
+   `scripts/check-pages.js` (with `nxgir web`
+   running): opens every kind of page (top, library,
+   a book, the reader, search, map, 3D map, blog,
+   comics, reference, stats, offline, timeline,
+   features, about) in hy, en and ru, on a phone and a
+   wide screen, and fails on any console error or an
+   empty `#main`. Run before and after each step.
+
+1. **One list of the scripts, read by everyone.**
+   No code moves yet.
+   - `index.html` lists the scripts; `build-site.py`
+     reads that list (in place of the one tag and
+     `VERSIONED`'s `app.js`), versions each, and
+     puts `static.js` before the first of them.
+   - `sw.js` `SHELL`: written by the build from the
+     same list (a placeholder line, like `BUILD`).
+   - Tests: one helper, `web_js()` in
+     `tests/conftest.py`, gives the text of all the
+     scripts in order; every test reading
+     `web/app.js` uses it. `run_js()` and the search
+     slice take the functions by name from it.
+   - `nxgir_web.py` already serves any file in
+     `web/`: check, no change expected.
+
+2. **Start last.** Move every call made at load
+   (the list above: `grep -n '^[a-zA-Z]' web/app.js`
+   that is not `function`/`const`/`let`) into one
+   `start()` at the end of `app.js`, in the same
+   order. `const`s whose value calls a function
+   defined further down become `let` set in
+   `start()`, or move below that function. Still one
+   file: the site must work exactly as before. This
+   step is what makes the split safe.
+
+3. **Cut out the first files**, the areas with the
+   fewest ties, one or two per commit, into `web/js/`:
+   - `js/search.js` (l. 9159-10700, ~1,500 lines;
+     the most tests, so it proves step 1)
+   - `js/map.js` (map, 3D map, 3D reconstructions)
+   - `js/blog.js` (blog, comics, features)
+   - `js/stats.js`, `js/offline.js`
+   Each in `index.html` before `app.js`.
+
+4. **The rest**, by the `// -- name --` sections:
+   - `js/core.js`: helpers, addresses, the published
+     copy, theme, language (l. 1-1125)
+   - `js/shelf.js`: bookshelf, readings, a book's
+     page, library, covers
+   - `js/cards.js`: about an author, the Reference
+   - `js/news.js`: timeline, announcements, about,
+     contribute
+   - `js/reader.js` (l. 6805-9150, ~2,300: maybe two
+     files: the reader and its pages/contents)
+   - `app.js` keeps `route()` and `start()`.
+   Aim: no file over ~1,500 lines.
+
+5. **Docs.** `notes/dev/web.md` and CLAUDE.md say
+   which file holds what (a short table); comments
+   in the code that say "in app.js" point to the new
+   file; `notes/browser-memory.md` measured again
+   only if asked.
+
+## Later, if wanted
+
+Load the big page-only files when the page is opened
+(`js/map.js`, `js/search.js`), as `map3d.js` is: less
+to parse on a phone at start. Measure first
+(`scripts/measure-memory.js`).
+
+## Risks
+
+- A function used at load from a later file: caught
+  by step 2 and the check in step 0.
+- Two files declaring the same top-level name: a
+  `SyntaxError` that stops the second file. A test:
+  no top-level name in two files.
+- The Android app (`app/www/` from `build-site.py
+  --app`) and the offline list take every file of
+  the site: nothing to do but check one build.
+- Old cached `app.js` with a new `index.html`: the
+  `?v=` on every script, and a new `BUILD` in
+  `sw.js`, keep them together.
