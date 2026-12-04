@@ -1371,12 +1371,13 @@ TOP_NAME = re.compile(
 
 def test_no_name_in_two_scripts():
     """Classic scripts share one scope: a name
-    declared in two of them stops the second one."""
+    declared in two of them stops the second one (a
+    function: the last one wins, in one file too)."""
     seen = {}
     twice = []
     for n in web.app_scripts() + web.lazy_scripts():
         text = web.static_file("/" + n).read_text("utf-8")
-        for name in set(TOP_NAME.findall(text)):
+        for name in TOP_NAME.findall(text):
             if name in seen:
                 twice.append(f"{name} ({seen[name]}, {n})")
             seen[name] = n

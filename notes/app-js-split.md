@@ -80,6 +80,32 @@ by file.)
   When a split breaks the rule, the test names the
   statement and the name: move the statement into
   `start()`, or the name into an earlier file.
+- Step 3 (2026-12-04): out of app.js (10,700 lines
+  to ~7,600):
+  - loaded when their page opens (`need()`, `LAZY`
+    in app.js): `js/search.js` (the engine and the
+    page; the search box, `lineText()` and small
+    helpers stay in app.js) and `js/map.js` (map, 3D
+    map, 3D models; `stopMap3d()` stays). The build
+    writes their versions (`NXGIR_V`, static.js) and
+    the worker keeps them at once (search works with
+    no network).
+  - loaded at start, before app.js: `js/blog.js`
+    (blog, comics, features), `js/stats.js`,
+    `js/offline.js` (its worker listener now runs
+    from `start()`: `hearWorker()`).
+  - Found on the way: `size()` and `roman()` were
+    declared twice in app.js (the later one won
+    silently); one of each kept, the one in use.
+    `test_no_name_in_two_scripts` now counts names
+    in one file too.
+  - `import()` reads a path from the script that
+    calls it: from `js/` use `fromWeb()` (map.js).
+  - Checked each time: tests, `check-load-order.js`,
+    `check-pages.py` on `nxgir web` and on a build
+    (`--site`; 174 pages, also search and map opened
+    from other pages), and the text of the moved
+    pages compared before and after (the same).
 
 ## The steps
 
@@ -129,7 +155,11 @@ by file.)
    - `js/stats.js`, `js/offline.js`
    Each in `index.html` before `app.js`.
 
-4. **The rest**, by the `// -- name --` sections:
+4. **The rest**, by the `// -- name --` sections.
+   A file loaded at start goes before app.js in
+   `<!-- app -->` (app.js ends with `start()`, which
+   needs every page); its code run at load may use
+   only earlier files, so the core goes first:
    - `js/core.js`: helpers, addresses, the published
      copy, theme, language (l. 1-1125)
    - `js/shelf.js`: bookshelf, readings, a book's

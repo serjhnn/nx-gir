@@ -15,8 +15,17 @@ static site.
   given, never over a file changed on disk)
 - The app's scripts: `index.html` lists them
   between `<!-- app` and `<!-- /app -->`
-  (`app_scripts()`; `app.js` is being split, see
-  `notes/app-js-split.md`). After a change to them,
+  (`app_scripts()`); `app.js` last, its `start()`
+  runs what needs them all. Loaded when the page
+  opens: `LAZY` and `need()` in `app.js`
+  (`lazy_scripts()`). `app.js` is being split
+  (`notes/app-js-split.md`). Where things are:
+  `js/search.js` search (lazy), `js/map.js` map, 3D
+  map, 3D models (lazy), `js/blog.js` blog, comics,
+  features, `js/stats.js`, `js/offline.js`;
+  everything else in `app.js`. Code run at load
+  uses only what is defined before it
+  (`scripts/check-load-order.js`, a test). After a change to them,
   `scripts/check-pages.py` opens every kind of
   page in a browser and reports errors
   (`--site DIR` for a built copy).
