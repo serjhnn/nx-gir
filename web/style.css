@@ -2057,8 +2057,10 @@ body.home .bar::before,
 }
 /* the age of a book (data-age, bookAge() in
    app.js): the older, the more the leather fades
-   toward a dusty brown, the gold dulls, the edges
-   and corners are rubbed and, oldest, pale stains */
+   toward a dusty brown and the gold dulls; old
+   books have stains of water, a little darker with
+   a darker line where they dried, and the oldest
+   patches rubbed lighter, with hard edges */
 .cover[data-age="1"] {
   --leather: color-mix(in srgb, var(--cv) 88%,
     var(--fade, #a08a68));
@@ -2069,13 +2071,20 @@ body.home .bar::before,
   --gold: #d3b97f;
   --wear:
     url("data:image/svg+xml,<svg xmlns='http://www.w3.org/\
-2000/svg' width='160' height='160'><filter id='n' x='0' y=\
+2000/svg' width='180' height='180'><filter id='s' x='0' y=\
 '0' width='1' height='1'><feTurbulence type='fractalNoise'\
- baseFrequency='0.045' numOctaves='3' seed='5' stitchTiles\
-='stitch'/><feColorMatrix values='0 0 0 0 0.83 0 0 0 0 0.7\
-5 0 0 0 0 0.58 0 0 0 1.1 -0.68'/></filter><rect width='100\
-%' height='100%' filter='url(%23n)'/></svg>");
-  --wear-size: 160px;
+ baseFrequency='0.03' numOctaves='3' seed='5' stitchTiles=\
+'stitch'/><feColorMatrix values='0 0 0 0 0.24 0 0 0 0 0.16\
+ 0 0 0 0 0.08 0 0 0 14 -8.6' result='b'/><feMorphology in=\
+'b' operator='erode' radius='1.2' result='e'/><feComposite\
+ in='b' in2='e' operator='out' result='r'/><feComponentTra\
+nsfer in='b' result='bf'><feFuncA type='linear' slope='0.1\
+2'/></feComponentTransfer><feComponentTransfer in='r' resu\
+lt='rf'><feFuncA type='linear' slope='0.3'/></feComponentT\
+ransfer><feMerge><feMergeNode in='bf'/><feMergeNode in='rf\
+'/></feMerge></filter><rect width='100%' height='100%' fil\
+ter='url(%23s)'/></svg>");
+  --wear-size: 180px;
 }
 .cover[data-age="3"] {
   --leather: color-mix(in srgb, var(--cv) 60%,
@@ -2083,13 +2092,26 @@ body.home .bar::before,
   --gold: #c4ab78;
   --wear:
     url("data:image/svg+xml,<svg xmlns='http://www.w3.org/\
-2000/svg' width='160' height='160'><filter id='n' x='0' y=\
+2000/svg' width='180' height='180'><filter id='s' x='0' y=\
 '0' width='1' height='1'><feTurbulence type='fractalNoise'\
- baseFrequency='0.05' numOctaves='4' seed='9' stitchTiles=\
-'stitch'/><feColorMatrix values='0 0 0 0 0.83 0 0 0 0 0.75\
- 0 0 0 0 0.58 0 0 0 1.5 -0.86'/></filter><rect width='100%\
-' height='100%' filter='url(%23n)'/></svg>");
-  --wear-size: 160px;
+ baseFrequency='0.032' numOctaves='3' seed='9' stitchTiles\
+='stitch'/><feColorMatrix values='0 0 0 0 0.24 0 0 0 0 0.1\
+6 0 0 0 0 0.08 0 0 0 12 -7.0' result='b'/><feMorphology in\
+='b' operator='erode' radius='1.2' result='e'/><feComposit\
+e in='b' in2='e' operator='out' result='r'/><feComponentTr\
+ansfer in='b' result='bf'><feFuncA type='linear' slope='0.\
+16'/></feComponentTransfer><feComponentTransfer in='r' res\
+ult='rf'><feFuncA type='linear' slope='0.42'/></feComponen\
+tTransfer><feMerge><feMergeNode in='bf'/><feMergeNode in='\
+rf'/></feMerge></filter><filter id='a' x='0' y='0' width='\
+1' height='1'><feTurbulence type='fractalNoise' baseFreque\
+ncy='0.04' numOctaves='4' seed='3' stitchTiles='stitch'/><\
+feColorMatrix values='0 0 0 0 0.86 0 0 0 0 0.79 0 0 0 0 0.\
+64 0 0 0 16 -11.2'/><feComponentTransfer><feFuncA type='li\
+near' slope='0.17'/></feComponentTransfer></filter><rect w\
+idth='100%' height='100%' filter='url(%23a)'/><rect width=\
+'100%' height='100%' filter='url(%23s)'/></svg>");
+  --wear-size: 180px;
 }
 /* wear where hands and shelves touch a book: the
    corners of the fore-edge rounded and lighter
