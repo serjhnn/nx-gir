@@ -11,7 +11,7 @@ to draw: this note says why, what was done, and the
 numbers.
 
     node scripts/measure-covers.js
-    FLICK=1 node scripts/measure-covers.js
+    STEPS=1 node scripts/measure-covers.js
 
 (with `nxgir web` running, `BASE=` for its port)
 

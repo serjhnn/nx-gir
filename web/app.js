@@ -2478,7 +2478,12 @@ async function bakeCover(el) {
   const art = el.firstElementChild;
   const w = el.clientWidth;
   const ht = el.clientHeight;
-  if (!art || !w || !ht) return;
+  if (!art) return;
+  // not shown yet (a tab not open): when it is
+  if (!w || !ht) {
+    coverSeen.observe(el);
+    return;
+  }
   const css = getComputedStyle(art);
   const color = css.backgroundColor;
   const px = Math.min(2, devicePixelRatio || 1);
@@ -2522,6 +2527,7 @@ async function bakeCover(el) {
   el.style.setProperty("--baked",
     "url(" + coverBaked.get(key) + ")");
   el.classList.add("baked");
+  el.classList.remove("wait");
 }
 
 // the light of a cover (--l-shade, --l-patina,
@@ -2654,10 +2660,10 @@ function coverWear(g, css, w, h, px) {
 // gold), drawn into its baked picture in place of
 // that layer: a mask is slow to draw on scrolling
 async function coverFrame(g, art, css, w, h, px) {
+  // (hidden while it waits, .wait: its values are
+  // there all the same)
   const f = getComputedStyle(art, "::before");
-  if (f.content === "none" || f.display === "none") {
-    return;
-  }
+  if (f.content === "none") return;
   const n = (k) => parseFloat(f[k]) || 0;
   const c = document.createElement("canvas");
   c.width = g.canvas.width;
@@ -2742,9 +2748,11 @@ async function coverFrame(g, art, css, w, h, px) {
   g.restore();
 }
 
-// bake a cover when it comes near the screen
+// bake a cover when it comes near the screen; until
+// then it is only its color (.wait), not drawn twice
 function watchCover(el) {
   if (!("IntersectionObserver" in window)) return;
+  el.classList.add("wait");
   if (!coverSeen) {
     coverSeen = new IntersectionObserver((es) => {
       for (const e of es) {
@@ -2782,8 +2790,11 @@ function bakeNext() {
   idle(async (d) => {
     do {
       const el = coverQueue.shift();
+      // if it cannot be baked, its layers as they are
       if (el && el.isConnected) {
-        await bakeCover(el).catch(() => {});
+        await bakeCover(el).catch(() => {
+          el.classList.remove("wait");
+        });
       }
     } while (coverQueue.length && d
       && d.timeRemaining() > 10);

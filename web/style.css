@@ -2054,6 +2054,15 @@ body.home .bar::before,
 .cover.baked .cv-art::before {
   display: none;
 }
+/* waiting to be baked: only its color, cheap to
+   draw, so it is not drawn twice */
+.cover.wait .cv-art {
+  background-image: none;
+}
+.cover.wait .cv-art::before,
+.cover.wait .cv-art::after {
+  display: none;
+}
 /* over the baked picture only the creases */
 .cover.baked .cv-art {
   background-image: var(--crease, none),

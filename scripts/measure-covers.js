@@ -16,8 +16,9 @@
 // jumps of a screen and a half down the shelf
 // (style, layout, paint and raster of what comes
 // into view). The median of a few runs (default 3).
-// FLICK=1 scrolls the same way down in steps of
-// 100 px a frame (16 ms), as a quick finger does, in
+// STEPS=1 goes the same way down in steps of 260 px,
+// each drawn (a screenshot makes the browser draw;
+// headless, it skips frames no one asks for), in
 // place of jumps, which give no time to bake covers
 // ahead (bakeCover() in app.js).
 
@@ -69,13 +70,11 @@ async function measure(browser, view, scheme) {
   const open = work(file);
   await browser.startTracing(page,
     { path: file, categories: cats });
-  if (process.env.FLICK) {
-    for (let y = 100; y <= 8 * JUMP; y += 100) {
-      await page.mouse.wheel(0, 100);
-      await page.waitForTimeout(16);
+  if (process.env.STEPS) {
+    for (let y = 260; y <= 8 * JUMP; y += 260) {
+      await page.evaluate((v) => scrollTo(0, v), y);
+      await page.screenshot();
     }
-    await page.waitForTimeout(500);
-    await page.screenshot();
   } else {
     for (let i = 1; i <= 8; i++) {
       await page.evaluate((y) => scrollTo(0, y),
