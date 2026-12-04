@@ -281,6 +281,23 @@ def test_book_cards():
     assert tuple(keys) == au.LANGS
 
 
+def test_library_kinds():
+    """Every book of the Library has a kind (its
+    card's, or its group's), the color of its cover
+    (bookCover() in app.js); each kind has a color
+    in style.css and names in every language."""
+    app = App(bs.shelf_files())
+    lib = web.library(app)
+    gids = [k["id"] for k in lib["kinds"]]
+    for a in lib["authors"]:
+        for b in a["books"]:
+            assert b["kind"] in gids, b["id"]
+    css = (ROOT / "web" / "style.css").read_text("utf-8")
+    for k in lib["kinds"]:
+        assert f'[data-k="{k["id"]}"]' in css, k["id"]
+        assert set(k["name"]) == set(au.LANGS)
+
+
 def test_groups_and_centuries():
     """Every book card has a kind of GROUPS (else add
     a word to it); its century, when it has one, is

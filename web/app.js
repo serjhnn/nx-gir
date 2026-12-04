@@ -2334,14 +2334,15 @@ function libraryRow(b, by) {
 }
 
 // a book's cover, as on a reader's shelf, made from
-// its name: a leather of its own, one of COVERS
-// colors and GRAINS grains (style.css; 0 plain), a
-// gold frame (one of three), the name and the
-// author; a book in parts is a stack. Small (in a
-// row) only the first letter shows (a container
-// query). Each is taken from the book's id, with
-// its own salt, so they do not go together.
-const COVERS = 12;
+// its name: the leather's color is its kind's
+// (b.kind, history, law...; style.css), in one of
+// three shades, with one of GRAINS grains (0
+// plain) and a gold frame (one of three); on it the
+// kind (b.kindName), the name and the author. A
+// book in parts is a stack. Small (in a row) only
+// the first letter shows (a container query). Each
+// is taken from the book's id, with its own salt,
+// so they do not go together.
 const GRAINS = 4;
 function bookCover(b) {
   const hash = (x) => [...x].reduce(
@@ -2351,11 +2352,14 @@ function bookCover(b) {
   const el = h("span", { class: "cover",
     "aria-hidden": "true" },
   h("span", { class: "cv-face" },
+    b.kindName ? h("span", { class: "cv-kind",
+      lang: LANG }, b.kindName) : null,
     h("span", { class: "cv-title" }, b.name),
     h("span", { class: "cv-orn" }),
     h("span", { class: "cv-by" }, b.author || ""),
     h("span", { class: "cv-cap" }, [...b.name][0])));
-  el.dataset.c = String(hash(b.id) % COVERS);
+  el.dataset.k = b.kind || "none";
+  el.dataset.s = String(hash(b.id) % 3);
   el.dataset.g = String(
     hash(b.id + "/grain") % GRAINS);
   el.dataset.o = String(hash(b.id + "/frame") % 3);
@@ -2369,6 +2373,53 @@ function bookCover(b) {
     66 / (long * 0.93)));
   el.style.setProperty("--fs", fs.toFixed(1) + "cqw");
   return el;
+}
+
+// the kinds of the Library's books as chips of
+// their color, with how many; a chip shows only
+// the books of its kind in the pane it is in, a
+// second tap all of them again
+function kindChips(data, names) {
+  const count = {};
+  for (const a of data.authors) {
+    for (const b of a.books) {
+      if (b.kind) count[b.kind] = (count[b.kind] || 0) + 1;
+    }
+  }
+  const bar = h("div", { class: "kinds",
+    role: "group", "aria-label": t("lib.kinds"),
+    lang: LANG });
+  let on = "";
+  const show = (k) => {
+    on = on === k ? "" : k;
+    for (const c of bar.children) {
+      c.setAttribute("aria-pressed",
+        String(c.dataset.k === on));
+    }
+    const pane = bar.parentElement;
+    for (const li of pane.querySelectorAll(
+      "li[data-kind]")) {
+      li.hidden = !!on && li.dataset.kind !== on;
+    }
+    for (const sec of pane.querySelectorAll(
+      ".author")) {
+      sec.hidden = !sec.querySelector(
+        "li[data-kind]:not([hidden])");
+    }
+  };
+  for (const k of data.kinds || []) {
+    if (!count[k.id]) continue;
+    const c = h("button", { type: "button",
+      class: "kind", "aria-pressed": "false" },
+    h("span", { class: "dot",
+      "aria-hidden": "true" }), names[k.id],
+    h("span", { class: "count" },
+      String(count[k.id])));
+    c.dataset.k = k.id;
+    c.addEventListener("click", () => show(k.id));
+    bar.append(c);
+  }
+  return bar;
 }
 
 // the Library as covers or as rows; kept in this
@@ -2497,12 +2548,19 @@ async function libraryPage(who) {
   ]);
   document.title = t("nav.library") + " · " + NAME;
   let stars = data.stars || [];
+  // the kinds of books, by id, in LANG
+  const kindNames = {};
+  for (const k of data.kinds || []) {
+    kindNames[k.id] = k.name[LANG] || k.name.en;
+  }
   // first file -> the book and its author
   const books = new Map();
   for (const a of data.authors) {
     for (const b of a.books) {
-      // its cover names the author (bookCover())
+      // its cover names the author and the kind
+      // (bookCover())
       b.author = a.name;
+      b.kindName = kindNames[b.kind] || "";
       books.set(b.first,
         { b, by: byLine(b.with, a.name) });
     }
@@ -2545,6 +2603,7 @@ async function libraryPage(who) {
         own.length ? byLine(own, a.name) : null),
       starBtn(b));
       if (b.parts > 1 && !page) openParts(li, b);
+      li.dataset.kind = b.kind || "";
       list.append(li);
       return { el: li, names: [b.name, b.title,
         ...own.map((c) => c.name)],
@@ -2567,7 +2626,8 @@ async function libraryPage(who) {
       id: "author-" + id }, head, list);
   });
   const panes = {
-    all: h("div", {}, groups.length ? groups
+    all: h("div", {}, groups.length
+      ? [kindChips(data, kindNames), ...groups]
       : empty(t("lib.none"))),
     starred: h("div"),
     reading: h("div"),

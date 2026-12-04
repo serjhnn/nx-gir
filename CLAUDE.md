@@ -278,7 +278,12 @@
   `group_of()` of the English `kind` (`GROUPS` in
   `nxgir_authors.py`: a new book whose kind fits
   none fails a test, add a word there), the
-  century `century_of()` of the English `written`
+  century `century_of()` of the English `written`.
+  The kind is also the leather of the book's cover
+  in the Library (`library()` gives each book its
+  `kind`; `bookCover()`, `kindChips()` in `app.js`):
+  a new kind needs a `[data-k]` color in
+  `style.css` (a test checks it)
 - `features/`: the Features page (`/features`,
   `/api/features`): what the site can do, one
   `features.LANG.md` per language (drafts in

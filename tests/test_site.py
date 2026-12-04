@@ -72,7 +72,8 @@ def test_build(tmp_path, files):
     lib = json.loads(
         (data / "library.json").read_text("utf-8")
     )
-    assert lib == {"authors": []}
+    assert lib["authors"] == []
+    assert lib["kinds"]
     # the blog, from blog/
     blog = json.loads(
         (data / "blog.json").read_text("utf-8")

@@ -934,6 +934,7 @@ def test_library(tmp_path):
             "first": d + "01.txt",
             "parts": 2,
             "done": 1,
+            "kind": None,
             "with": [],
         },
         # no short name: its first line
@@ -944,6 +945,7 @@ def test_library(tmp_path):
             "first": "grabar/ann/2-poem.txt",
             "parts": 1,
             "done": 0,
+            "kind": None,
             "with": [],
         },
     ]

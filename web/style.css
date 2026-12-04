@@ -1992,17 +1992,82 @@ body.home .bar::before,
   padding: 16cqw 13cqw 16cqw 19cqw;
   text-align: center;
 }
-.cover[data-c="1"] { --cv: #2e4a35; }
-.cover[data-c="2"] { --cv: #263b5c; }
-.cover[data-c="3"] { --cv: #5c3a20; }
-.cover[data-c="4"] { --cv: #4d2843; }
-.cover[data-c="5"] { --cv: #1d4b4b; }
-.cover[data-c="6"] { --cv: #7a5419; }
-.cover[data-c="7"] { --cv: #393f4d; }
-.cover[data-c="8"] { --cv: #94643a; }
-.cover[data-c="9"] { --cv: #2a2422; }
-.cover[data-c="10"] { --cv: #4f5226; }
-.cover[data-c="11"] { --cv: #8f3a2a; }
+/* the leather of each kind of book (GROUPS in
+   nxgir_authors.py), on the covers and the chips;
+   a cover in one of three shades of it (data-s) */
+[data-k] { --kc: #5c3a20; }
+[data-k="history"] { --kc: #7d2b22; }
+[data-k="theology"] { --kc: #4d2a5a; }
+[data-k="sermons"] { --kc: #263b62; }
+[data-k="bible"] { --kc: #262120; }
+[data-k="law"] { --kc: #2c4a33; }
+[data-k="poetry"] { --kc: #1b5052; }
+[data-k="letters"] { --kc: #8e5f34; }
+[data-k="philosophy"] { --kc: #3d4250; }
+[data-k="science"] { --kc: #7a5a17; }
+.cover[data-k] { --cv: var(--kc); }
+.cover[data-k][data-s="0"] {
+  --cv: color-mix(in srgb, var(--kc) 78%, #000);
+}
+.cover[data-k][data-s="2"] {
+  --cv: color-mix(in srgb, var(--kc) 92%, #fff);
+}
+/* the kind, small, above the name */
+.cv-kind {
+  font: 500 5.6cqw/1.2 var(--sans, sans-serif);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+@container (max-width: 64px) {
+  .cv-kind {
+    display: none;
+  }
+}
+/* the kinds above the shelf: chips of their color */
+.kinds {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0 0 1.2rem;
+}
+.kinds .kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem 0.3rem 0.45rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.kinds .dot {
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: var(--kc);
+  box-shadow: inset 0 0 0 1.5px
+    rgba(230, 199, 132, 0.8);
+}
+.kinds .count {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.kinds .kind:hover {
+  background: var(--hover);
+}
+.kinds .kind[aria-pressed="true"] {
+  border-color: var(--kc);
+  background: var(--kc);
+  color: #f3e3bd;
+}
+.kinds .kind[aria-pressed="true"] .count {
+  color: inherit;
+  opacity: 0.8;
+}
 /* the leather's grain (data-g; 0 is plain): a tile
    of noise drawn once and repeated, as the
    papers' (notes/paper-texture.md) */
@@ -6888,4 +6953,12 @@ button.cta-main {
   .wide body.reading {
     padding-left: var(--side-w);
   }
+}
+
+/* a book or an author hidden by a kind chip
+   (kindChips() in app.js), also on the shelf of
+   covers, whose li is a block */
+.library .shelf li[hidden],
+.library .author[hidden] {
+  display: none;
 }
