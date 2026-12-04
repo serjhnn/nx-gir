@@ -3,7 +3,7 @@
 Notes for the next session. The Map page was built on
 2026-11-18 in four commits (6d829c1, 470f58e, 5f18e05,
 0daf747), all on `main`. Read this first, then
-`CLAUDE.md` (the `map/places.tsv` entry) and
+`notes/dev/map-3d.md` (the `map/places.tsv` entry) and
 `blog/README.md` (the `place:` line).
 
 ## What it is

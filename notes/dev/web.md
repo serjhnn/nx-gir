@@ -1,0 +1,171 @@
+# The web reader and the site
+
+Moved from `CLAUDE.md`, word for word.
+`nxgir web`, the pages in `web/`, routing, languages,
+search, the book page, the Reference page and the
+static site.
+
+- `scripts/nxgir_web.py`: `nxgir web`, the local web
+  reader: a standard-library HTTP server and a JSON
+  API (tested in `tests/test_web.py`); it reuses the
+  reader's text model and state, so both readers
+  share positions, bookmarks and notes. The only
+  files it writes are `.md` texts in
+  `interpretations/` (edited or new, saved exactly as
+  given, never over a file changed on disk)
+- `web/`: the web pages (plain HTML, CSS, JS, no
+  build step, nothing loaded from other sites but a
+  blog post's YouTube video, only once it is played:
+  `videoBlock()`, `blog/README.md`); the
+  60-character limit applies here too. `wordKey()`
+  in `app.js` must match `normalize()` in the reader
+  (a test checks it)
+- Routing: a page is a path under its language
+  (`/hy/library`, `/en/read/<book>?line=3`), opened
+  with `pushState` (`goTo()`, `hashNow()`,
+  `setRoute()`, `inLang()` in `app.js`; the code
+  still names a page `"#/library"`, without the
+  language, and `h()` turns an `href` of that form
+  into the path in `LANG` and marks it `data-r`,
+  which one click handler opens; a path with its
+  language, `inLang("ru", "#/map")`, is kept as it
+  is). `index.html` has `<base href="/">`, so files
+  are found from any path. An old link (`#/library`,
+  `/library`, `/blog/<slug>/en`) is replaced by its
+  path with the language first at start. `nxgir web`
+  gives `index.html` for a path that is no file (a
+  browser asking for a page). On the site,
+  `build-site.py` writes `<lang>/<path>/index.html`
+  for each page a search engine should list
+  (`route_page()`; the pages of Armenian text, books,
+  authors, the Library, under `hy/` only), and
+  `404.html` for the rest; a new page of that kind
+  goes in `searchable()`. Never write
+  `location.hash`.
+- **Languages** (`notes/i18n.md`, read it first):
+  every page is in Armenian, English and Russian.
+  `web/i18n.js` (loaded before `app.js`) has `LANGS`,
+  `LANG` (from the address; a first visit takes the
+  browser's; kept as `nxgir-ui-lang`) and `UI`, the
+  words of the pages, one table per language with
+  the same keys; `t("key", ...)` gives one in
+  `LANG` (else English, else Armenian). **Never
+  write words of the interface in `app.js`**: add a
+  key to all three languages of `UI`
+  (`tests/test_i18n.py` checks the keys, and that
+  every `t("...")` is there). `<html lang>` is
+  `LANG`; text of the books, authors' and books'
+  names keep `lang: "hy"`. The language slider
+  (`langButton()`: Հայ · Eng · Рус, the thumb slides
+  under the current one; on a phone a row of its own
+  with the full names) links the page in each
+  language; the globe button beside it hides and
+  shows it (kept as `nxgir-lang-bar`, shown at
+  first);
+  `route()` calls `followLang()`, which sends
+  `langchange` for what is drawn once (menus, tab
+  bar). The slider is the only language picker:
+  the blog, comics, map, Features, cards, Reference
+  and announcements are in `LANG` (a page falls back
+  to a version it has). Only the word meanings have
+  a picker of their own, which holds until the
+  language changes (`pagePick`). Word meanings: Armenian for hy, English for en and ru
+  (no Russian yet). The Timeline's events and the
+  limits on Statistics stay in English.
+- A book's page (`/b/<folder>`, `/api/volume`,
+  `volume()` in `nxgir_web.py`; on the site
+  `data/volume/<folder>.json`): the parts of a book
+  under `grabar/` or `ashkharhabar/` in order, with
+  their first heading, a ⇆ mark and progress; a
+  folder of single files (the Bible) is grouped by
+  sub-folder, named in `LIBRARY.tsv`. The Library,
+  the reader's back button and `folderHref()` in
+  `app.js` lead there; `up`
+  gives the links above it; the shelf's and the
+  reader's breadcrumbs use the same names
+  (`shelf_crumbs()`), and an old `/f/` link to a
+  book's folder redirects there. Keep `PAGED` in
+  `app.js` equal to `PARALLEL`
+- The Reference page, Տեղեկատու (`/reference`,
+  `referencePage()`, `bookCard()` in `app.js`;
+  `/api/book-cards?lang=`, `book_cards()` in
+  `nxgir_web.py`; on the site
+  `data/book-cards/<lang>.json` and `reference/`):
+  every book card, in the Library's order, with
+  chips for its kind and century. The kind is
+  `group_of()` of the English `kind` (`GROUPS` in
+  `nxgir_authors.py`: a new book whose kind fits
+  none fails a test, add a word there), the
+  century `century_of()` of the English `written`.
+  The kind is also the leather of the book's cover
+  in the Library (`library()` gives each book its
+  `kind`; `bookCover()`, `kindChips()` in `app.js`):
+  a new kind needs a `[data-k]` color in
+  `style.css` (a test checks it). The century
+  (`century_of()`) is written beside the kind and
+  ages the cover (`bookAge()`, `data-age`: all look
+  old, those up to the 9th century the most)
+- `scripts/nxgir_search.py`: search across the
+  library (`/search`; the search box at the top of
+  every page but the reader, kept in view on
+  scrolling: `searchBox()`, `searchPage()` in
+  `app.js`; in the reader the word panel's button,
+  `searchWordButton()`, and a button for selected
+  text, `selSearch`): an
+  index of `grabar/` and `ashkharhabar/` (not the
+  Bible, `LEFT_OUT`) by `loose()` key, which folds
+  the classical spelling into the reformed one
+  (թագավոր finds թագաւոր). `nxgir web` serves it
+  (`/api/search`, `/api/search-parts`,
+  `/api/lines`; built at start, in a thread) and
+  `build-site.py` writes it as `data/search/` and
+  `data/lines/`; the search itself is in `app.js`.
+  `loose()` in `app.js` must match the Python one
+  (a test checks it). Above the lines it lists the
+  authors and books whose name the words start
+  (`nameHits()`, `nameList()` in `app.js`), an
+  author also by its English and Russian names from
+  `authors/` (`/api/authors`); tested in
+  `tests/test_search.py`. The plan, what is built
+  and what is next: `notes/search.md`; similar lines,
+  phrases and slips (the story, the numbers, how to test
+  and the evaluation in `notes/search-eval/`):
+  `notes/search-similar-lines.md`
+- `scripts/build-site.py`: the read-only copy of the
+  web reader for GitHub Pages (`site/`, published by
+  `.github/workflows/pages.yml`): the answers of the
+  API as files, read by `app.js` when `static.js`
+  sets `NXGIR_STATIC`; for search engines, a page of
+  its own for the top page in each language
+  (`<lang>/`, `home_pages()`), each book
+  (`hy/read/<book>/`), author (`hy/library/<id>/`,
+  named in Armenian, English and Russian:
+  `all_names()`), book (`hy/b/<folder>/`) and blog
+  post (`<lang>/blog/<slug>/`), `sitemap.xml`
+  and `robots.txt`; tested in
+  `tests/test_site.py`. The sitemap names each
+  page's other languages (hreflang, `ALTS`) and
+  dates books, volumes and authors by the last git
+  commit of their files (`git_dates()`; so the
+  Pages workflow checks out the whole history, and
+  a shallow clone gets no dates). Each page has
+  JSON-LD, og: and twitter: lines (`route_page()`,
+  `social_head()`); a part of a book names its
+  author and its translation or original, and a
+  blog post its author (`AUTHOR`, by line
+  `postMeta()` in `app.js`). `bucket()` and `BUCKETS` must
+  match `app.js` (a test checks it). It also writes
+  `nxgir-site.zip` only with `--zip` (not built now,
+  kept for later: `offline_zip()`, the site without
+  the pages for search engines and the visit counter,
+  with `scripts/offline/`: `serve.py` and `README.txt`;
+  the Offline page shows it when `static.js` has
+  `NXGIR_DOWNLOAD`). The Offline page (`/offline`,
+  footer link `offlineLink()`, `offlinePage()` in
+  `app.js`) offers the install and the saved copy. The
+  site is also an installable app: `manifest.webmanifest`
+  (icons from `scripts/render-icons.py`) and the
+  service worker `web/sw.js`, started by
+  `startWorker()` on the published site only; the build
+  writes its build id into it and `offline.json`, the
+  files "Save for offline" keeps (`offline_list()`)

@@ -80,7 +80,7 @@ def test_every_long_part_has_a_contents():
         "no Contents for "
         + few(missing)
         + ": add the form of its headings to contents()"
-        " in nxgir_reader.py (see CLAUDE.md)"
+        " in nxgir_reader.py (notes/dev/contents.md)"
     )
 
 
