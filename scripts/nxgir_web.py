@@ -877,10 +877,14 @@ def library(app):
         out.append(a)
     return {
         "authors": out,
-        "kinds": [
-            {"id": gid, "name": name}
-            for gid, name, _ in author_info.GROUPS
-        ],
+        # the Bible last, as on the shelf
+        "kinds": sorted(
+            (
+                {"id": gid, "name": name}
+                for gid, name, _ in author_info.GROUPS
+            ),
+            key=lambda k: k["id"] == "bible",
+        ),
     }
 
 

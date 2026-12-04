@@ -2375,28 +2375,57 @@ function bookCover(b) {
   return el;
 }
 
-// the kinds of the Library's books as chips of
-// their color, with how many; a chip shows only
-// the books of its kind in the pane it is in, a
-// second tap all of them again
+// the kinds of the Library's books: a drop-down
+// (details) whose button names the kind shown, and
+// in it chips of the kinds' colors with how many,
+// "all" first; a chip shows only the books of its
+// kind in the pane the drop-down is in. A tap
+// outside it shuts it.
 function kindChips(data, names) {
   const count = {};
+  let total = 0;
   for (const a of data.authors) {
     for (const b of a.books) {
-      if (b.kind) count[b.kind] = (count[b.kind] || 0) + 1;
+      if (!b.kind) continue;
+      count[b.kind] = (count[b.kind] || 0) + 1;
+      total += 1;
     }
   }
-  const bar = h("div", { class: "kinds",
-    role: "group", "aria-label": t("lib.kinds"),
-    lang: LANG });
-  let on = "";
-  const show = (k) => {
-    on = on === k ? "" : k;
-    for (const c of bar.children) {
+  const list = h("div", { class: "kinds",
+    role: "group", "aria-label": t("lib.kinds") });
+  const now = h("span", { class: "kind-now" });
+  const drop = h("details", { class: "kind-drop",
+    lang: LANG },
+  h("summary", {}, now, icon(ICONS.down, "chev")),
+  list);
+  const chip = (id, name, n) => {
+    const c = h("button", { type: "button",
+      class: "kind", "aria-pressed": "false" },
+    id ? h("span", { class: "dot",
+      "aria-hidden": "true" }) : null, name,
+    h("span", { class: "count" }, String(n)));
+    if (id) c.dataset.k = id;
+    c.addEventListener("click", () => {
+      show(id);
+      drop.open = false;
+    });
+    list.append(c);
+  };
+  const show = (on) => {
+    for (const c of list.children) {
       c.setAttribute("aria-pressed",
-        String(c.dataset.k === on));
+        String((c.dataset.k || "") === on));
     }
-    const pane = bar.parentElement;
+    // the button: the kind shown, in its color
+    const dot = h("span", { class: "dot",
+      "aria-hidden": "true" });
+    if (on) dot.dataset.k = on;
+    now.replaceChildren(dot,
+      on ? names[on] : t("lib.allkinds"),
+      h("span", { class: "count" },
+        String(on ? count[on] : total)));
+    const pane = drop.parentElement;
+    if (!pane) return;
     for (const li of pane.querySelectorAll(
       "li[data-kind]")) {
       li.hidden = !!on && li.dataset.kind !== on;
@@ -2407,19 +2436,20 @@ function kindChips(data, names) {
         "li[data-kind]:not([hidden])");
     }
   };
+  chip("", t("lib.allkinds"), total);
   for (const k of data.kinds || []) {
-    if (!count[k.id]) continue;
-    const c = h("button", { type: "button",
-      class: "kind", "aria-pressed": "false" },
-    h("span", { class: "dot",
-      "aria-hidden": "true" }), names[k.id],
-    h("span", { class: "count" },
-      String(count[k.id])));
-    c.dataset.k = k.id;
-    c.addEventListener("click", () => show(k.id));
-    bar.append(c);
+    if (count[k.id]) chip(k.id, names[k.id], count[k.id]);
   }
-  return bar;
+  show("");
+  const shut = (e) => {
+    if (!drop.isConnected) {
+      document.removeEventListener("click", shut);
+    } else if (!drop.contains(e.target)) {
+      drop.open = false;
+    }
+  };
+  document.addEventListener("click", shut);
+  return drop;
 }
 
 // the Library as covers or as rows; kept in this

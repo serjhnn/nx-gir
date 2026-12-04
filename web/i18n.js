@@ -296,6 +296,7 @@ const UI = {
     "lib.find": "Որոնել հեղինակ կամ գիրք",
     "lib.view": "Տեսք",
     "lib.kinds": "Գրքերի տեսակները",
+    "lib.allkinds": "Բոլոր տեսակները",
     "lib.covers": "Շապիկներ",
     "lib.rows": "Ցանկ",
     "lib.tip": "Գրքերի մեջ տեքստ փնտրելու համար"
@@ -865,6 +866,7 @@ const UI = {
     "lib.find": "Find an author or a book",
     "lib.view": "View",
     "lib.kinds": "Kinds of books",
+    "lib.allkinds": "All kinds",
     "lib.covers": "Covers",
     "lib.rows": "List",
     "lib.tip": "To search for text inside the books,"
@@ -1440,6 +1442,7 @@ const UI = {
     "lib.find": "Найти автора или книгу",
     "lib.view": "Вид",
     "lib.kinds": "Виды книг",
+    "lib.allkinds": "Все виды",
     "lib.covers": "Обложки",
     "lib.rows": "Список",
     "lib.tip": "Чтобы искать текст внутри книг,"

@@ -2024,12 +2024,68 @@ body.home .bar::before,
     display: none;
   }
 }
-/* the kinds above the shelf: chips of their color */
+/* the kinds above the shelf: a drop-down (its
+   button names the kind shown) of chips of their
+   color */
+.kind-drop {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 1.2rem;
+}
+.kind-drop summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.7rem 0.4rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  list-style: none;
+  cursor: pointer;
+}
+.kind-drop summary::-webkit-details-marker {
+  display: none;
+}
+.kind-drop summary:hover {
+  background: var(--hover);
+}
+.kind-now {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.kind-now .count {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+/* "all kinds": a dot of every color */
+.kind-now .dot:not([data-k]) {
+  background: conic-gradient(#7d2b22 0 25%,
+    #4d2a5a 0 50%, #2c4a33 0 75%, #7a5a17 0);
+}
+.kind-drop .chev {
+  width: 1rem;
+  height: 1rem;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+.kind-drop[open] .chev {
+  transform: rotate(180deg);
+}
 .kinds {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 0.4rem);
+  left: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin: 0 0 1.2rem;
+  width: min(23rem, calc(100vw - 2rem));
+  padding: 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
 }
 .kinds .kind {
   display: inline-flex;
@@ -2044,7 +2100,8 @@ body.home .bar::before,
   font-size: 0.85rem;
   cursor: pointer;
 }
-.kinds .dot {
+.kinds .dot,
+.kind-now .dot {
   width: 0.95rem;
   height: 0.95rem;
   border-radius: 50%;
@@ -6961,4 +7018,11 @@ button.cta-main {
 .library .shelf li[hidden],
 .library .author[hidden] {
   display: none;
+}
+
+/* "all kinds" chosen: it has no color of a kind */
+.kinds .kind:not([data-k])[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--hover);
+  color: var(--accent-ink);
 }
