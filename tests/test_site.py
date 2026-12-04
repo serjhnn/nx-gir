@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
-from conftest import web_js  # noqa: E402
+from conftest import node, web_js  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
 path = ROOT / "scripts/build-site.py"
@@ -191,12 +191,7 @@ def test_bucket_matches_app_js():
         + f"console.log(JSON.stringify("
         f"{json.dumps(words)}.map(bucket)))"
     )
-    got = subprocess.run(
-        ["node", "-e", src],
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
+    got = node(src, None)
     assert json.loads(got) == [bs.bucket(w) for w in words]
 
 
@@ -948,5 +943,17 @@ def test_app_scripts_in_the_build(built):
     for n in names:
         assert f'src="{n}?v=' in html, n
     sw = (built / "sw.js").read_text("utf-8")
-    want = "const SCRIPTS = " + json.dumps(names) + ";"
+    lazy = bs.web.lazy_scripts(built)
+    want = json.dumps(names + lazy)
+    want = "const SCRIPTS = " + want + ";"
     assert want in sw
+    # those loaded later: their versions in static.js
+    js = (built / "static.js").read_text("utf-8")
+    v = json.loads(
+        re.search(r"NXGIR_V = (\{.*\});", js).group(1)
+    )
+    assert v == {
+        n: bs.version(built / n)
+        for n in bs.web.lazy_scripts(built)
+    }
+    assert "js/search.js" in v

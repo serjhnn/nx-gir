@@ -3,7 +3,6 @@
 import json
 import re
 import shutil
-import subprocess
 import sys
 import threading
 from pathlib import Path
@@ -14,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import nxgir_search as srch  # noqa: E402
-from conftest import few, web_js  # noqa: E402
+from conftest import few, node, web_js  # noqa: E402
 from nxgir_reader import WORD_RE  # noqa: E402
 
 
@@ -172,13 +171,7 @@ def test_loose_matches_app_js():
         ".readFileSync(0, 'utf8'));\n"
         "console.log(JSON.stringify(ws.map(loose)))"
     )
-    got = subprocess.run(
-        ["node", "-e", src],
-        input=json.dumps(words),
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
+    got = node(src, words)
     want = [srch.loose(w) for w in words]
     bad = [
         (w, a, b)
@@ -228,13 +221,7 @@ def test_modern_keys_in_app_js():
         "console.log(JSON.stringify(qs.map((q) =>"
         " modernKeys(q, keys))))"
     )
-    got = subprocess.run(
-        ["node", "-e", src],
-        input=json.dumps([queries, keys]),
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
+    got = node(src, [queries, keys])
     assert json.loads(got) == [
         ["ոսրոյենեում"],
         ["ուռհա", "ուռհայի"],
@@ -314,13 +301,7 @@ def test_name_hits_in_app_js():
         " b.also ? [b.key, b.also] : b.key)];"
         " })))"
     )
-    got = subprocess.run(
-        ["node", "-e", src],
-        input=json.dumps([queries, parts, names, titles]),
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
+    got = node(src, [queries, parts, names, titles])
     assert json.loads(got) == [
         [[["mkhitar-gosh", None]], []],
         [[["yeghishe", None]], []],
@@ -536,13 +517,7 @@ def run_js(names, code, data):
         + "const d = JSON.parse(require('fs')"
         ".readFileSync(0, 'utf8'));\n" + code
     )
-    got = subprocess.run(
-        ["node", "-e", src],
-        input=json.dumps(data),
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
+    got = node(src, data)
     return json.loads(got)
 
 
@@ -747,8 +722,11 @@ def find_lines(
     server at url: the ids of its lines, in order, and
     the rest of what it found."""
     js = web_js()
+    # the constants: in app.js, and in js/search.js
     a = js.index("const SEARCH_WORD")
     b = js.index("let searchParts = null;")
+    c = js.index("const SEARCH_FIRST")
+    d = js.index("let searchLemmas = null;")
     names = [
         "wordKey",
         "loose",
@@ -775,7 +753,7 @@ def find_lines(
         "needOf",
         "findLines",
     ]
-    head = js[a:b]
+    head = js[a:b] + js[c:d]
     # smaller limits, to try them on a small library
     for k, v in (consts or {}).items():
         head, n = re.subn(
@@ -808,13 +786,7 @@ def find_lines(
         "console.log(JSON.stringify(out));\n"
         "})();\n"
     )
-    got = subprocess.run(
-        ["node", "-e", src, url],
-        input=json.dumps([queries, mode, forms, deep]),
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
+    got = node(src, [queries, mode, forms, deep], url)
     return json.loads(got)
 
 

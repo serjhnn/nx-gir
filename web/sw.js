@@ -16,8 +16,9 @@ const META = "nxgir-meta";
 const FRESH = ["sw.js", "offline.json", "download.json",
   "nxgir-site.zip"];
 // opened at once: what the first screen needs
-// the app's scripts: the build writes them from
-// index.html (app_scripts() in nxgir_web.py)
+// the app's scripts, those loaded later too (kept at
+// once, so search opens with no network): the build
+// writes them (app_scripts(), lazy_scripts())
 const SCRIPTS = ["app.js"];
 const SHELL = ["./", "index.html", "style.css",
   ...SCRIPTS, "i18n.js", "theme.js", "fonts.css",

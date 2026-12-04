@@ -1627,6 +1627,19 @@ def app_scripts(web_dir=WEB_DIR):
     return re.findall(r'<script src="([^"?]+)["?]', m[1])
 
 
+LAZY_RE = re.compile(r"const LAZY = \{(.*?)\};", re.S)
+
+
+def lazy_scripts(web_dir=WEB_DIR):
+    """The scripts loaded when their page opens
+    (LAZY and need() in app.js), in its order."""
+    js = (Path(web_dir) / "app.js").read_text("utf-8")
+    m = LAZY_RE.search(js)
+    if not m:
+        raise ValueError("app.js: no const LAZY")
+    return re.findall(r'"([\w/.-]+\.js)"', m[1])
+
+
 def static_file(route, web_dir=WEB_DIR):
     """Path of a file in web/ for a route ("/" is
     index.html), or None. Nothing outside web/."""

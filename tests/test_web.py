@@ -1355,6 +1355,11 @@ def test_app_scripts():
     for n in names:
         assert web.static_file("/" + n), n
     assert "i18n.js" not in names
+    lazy = web.lazy_scripts()
+    assert "js/search.js" in lazy
+    for n in lazy:
+        assert web.static_file("/" + n), n
+        assert n not in names
 
 
 TOP_NAME = re.compile(
@@ -1369,7 +1374,7 @@ def test_no_name_in_two_scripts():
     declared in two of them stops the second one."""
     seen = {}
     twice = []
-    for n in web.app_scripts():
+    for n in web.app_scripts() + web.lazy_scripts():
         text = web.static_file("/" + n).read_text("utf-8")
         for name in set(TOP_NAME.findall(text)):
             if name in seen:
@@ -1385,8 +1390,11 @@ def test_load_order():
     if not shutil.which("node"):
         pytest.skip("no node")
     js = web.ROOT / "scripts" / "check-load-order.js"
+    names = web.app_scripts() + ["--"]
+    names += web.lazy_scripts()
     files = [
-        str(web.WEB_DIR / n) for n in web.app_scripts()
+        n if n == "--" else str(web.WEB_DIR / n)
+        for n in names
     ]
     r = subprocess.run(
         ["node", str(js), *files],

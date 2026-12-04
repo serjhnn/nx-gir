@@ -6,7 +6,6 @@ languages are those of the blog."""
 import json
 import re
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 
@@ -16,7 +15,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import nxgir_blog as blog  # noqa: E402
-from conftest import web_js  # noqa: E402
+from conftest import node, web_js  # noqa: E402
 
 I18N = ROOT / "web/i18n.js"
 
@@ -49,12 +48,7 @@ console.log(JSON.stringify({ langs: out.LANGS,
 def ui():
     if not shutil.which("node"):
         pytest.skip("needs Node.js")
-    got = subprocess.run(
-        ["node", "-e", LOAD, str(I18N)],
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
+    got = node(LOAD, None, str(I18N))
     return json.loads(got)
 
 

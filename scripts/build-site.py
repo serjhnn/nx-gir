@@ -234,6 +234,7 @@ def pages(out, counter=GOATCOUNTER, download=False):
             else ""
         )
         + 'window.NXGIR_SW = "sw.js";\n'
+        + lazy_versions(out)
         + count,
         encoding="utf-8",
     )
@@ -244,7 +245,7 @@ def pages(out, counter=GOATCOUNTER, download=False):
     if mark not in sw:
         raise SystemExit("sw.js: no BUILD line")
     sw = sw.replace(mark, f'const BUILD = "{build}";')
-    scripts = web.app_scripts(out)
+    scripts = web.app_scripts(out) + web.lazy_scripts(out)
     mark = "const SCRIPTS = ["
     i = sw.find(mark)
     if i < 0:
@@ -270,6 +271,20 @@ def pages(out, counter=GOATCOUNTER, download=False):
     (out / ".nojekyll").write_text("")
 
 
+def version(path):
+    """A short hash of a file's content: ?v= of it."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()[
+        :10
+    ]
+
+
+def lazy_versions(out):
+    """The line of static.js with the version of each
+    script app.js loads later (need()): NXGIR_V."""
+    v = {n: version(out / n) for n in web.lazy_scripts(out)}
+    return f"window.NXGIR_V = {json.dumps(v)};\n"
+
+
 def versioned(html, out):
     """html with ?v=<hash of the file> after each of
     VERSIONED: GitHub Pages lets browsers keep a
@@ -278,8 +293,7 @@ def versioned(html, out):
     name for each change the page and its files go
     together."""
     for name in VERSIONED + tuple(web.app_scripts(out)):
-        data = (out / name).read_bytes()
-        v = hashlib.sha256(data).hexdigest()[:10]
+        v = version(out / name)
         for attr in ("src", "href"):
             old = f'{attr}="{name}"'
             if old not in html:
@@ -492,6 +506,7 @@ def offline_static(out):
         for x in static.splitlines(keepends=True)
         if x.startswith(("//", "window.NXGIR_STATIC"))
         or "NXGIR_BUILD" in x
+        or "NXGIR_V" in x
     )
 
 

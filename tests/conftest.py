@@ -13,10 +13,28 @@ def few(items, n=10):
 def web_js():
     """The text of the app's scripts (web/app.js and
     those split from it), in the order index.html
-    loads them: what the tests read as app.js."""
-    import nxgir_web
+    loads them, then those loaded when needed: what
+    the tests read as app.js."""
+    import nxgir_web as w
 
+    names = w.app_scripts() + w.lazy_scripts()
     return "\n".join(
-        (nxgir_web.WEB_DIR / n).read_text("utf-8")
-        for n in nxgir_web.app_scripts()
+        (w.WEB_DIR / n).read_text("utf-8") for n in names
     )
+
+
+def node(src, data=None, *args):
+    """Run src in Node (node -e), data as JSON on its
+    input: its output. A failure shows Node's error,
+    not the whole program."""
+    import json
+    import subprocess
+
+    r = subprocess.run(
+        ["node", "-e", src, *args],
+        input=None if data is None else json.dumps(data),
+        capture_output=True,
+        text=True,
+    )
+    assert r.returncode == 0, r.stderr[-1500:]
+    return r.stdout

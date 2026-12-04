@@ -23,17 +23,23 @@ const PAGES = process.argv.length > 3
     "b/grabar/agathangelos/1-patmutiun-hayots",
     "read/" + BOOK, "read/" + BOOK + "?line=40",
     "search?q=թագաւոր", "reference", "timeline",
-    "blog", "blog/2026-11-07-welcome", "comics",
+    "blog", "blog/welcome", "comics",
     "map", "map/bjni", "map3d", "3d/glakavank",
     "features", "about", "contribute", "news",
     "stats", "offline", "settings", "recent"];
+// opened from another page (goTo() in app.js): a
+// script loaded when needed (need()) loads then
+const MOVES = [["", "#/search?q=թագաւոր"],
+  ["read/" + BOOK, "#/search?q=արքայ"]];
+// not loaded at start (need() loads them)
+const LATER = ["js/search.js"];
 const LANGS = ["hy", "en", "ru"];
 const SCREENS = {
   phone: { ...devices["Pixel 7"] },
   wide: { viewport: { width: 1400, height: 900 } },
 };
 
-async function check(ctx, url) {
+async function check(ctx, url, move) {
   const page = await ctx.newPage();
   const bad = [];
   page.on("console", (m) => {
@@ -44,9 +50,41 @@ async function check(ctx, url) {
     await page.goto(url, { waitUntil: "load" });
     await page.waitForLoadState("networkidle",
       { timeout: 8000 }).catch(() => {});
+    const loaded = () => page.$$eval("script[src]",
+      (ss) => ss.map((s) => s.getAttribute("src")));
+    const first = await loaded();
+    for (const f of LATER) {
+      const page = url.replace(/^.*?\/\w\w\//, "");
+      if (first.some((s) => s.startsWith(f))
+        && !page.startsWith("search")) {
+        bad.push(`${f} loaded at start`);
+      }
+    }
+    if (move) {
+      await page.evaluate((to) => goTo(to), move);
+      await page.waitForLoadState("networkidle",
+        { timeout: 8000 }).catch(() => {});
+      await page.waitForTimeout(300);
+    }
     const text = await page.$eval("#main",
       (m) => m.innerText.trim().length);
     if (!text) bad.push("#main is empty");
+    // route() caught an error: showError()
+    const err = await page.$eval("#main", (m) => {
+      const e = m.querySelector(":scope > p.error");
+      return e ? e.innerText : "";
+    });
+    if (err) bad.push("error shown: " + err);
+    if (move) {
+      const now = await loaded();
+      for (const f of LATER) {
+        if (move.includes(f.split("/").pop()
+          .replace(".js", ""))
+          && !now.some((x) => x.startsWith(f))) {
+          bad.push(`${f} not loaded`);
+        }
+      }
+    }
   } catch (e) {
     bad.push(e.message.split("\n")[0]);
   }
@@ -61,13 +99,16 @@ async function check(ctx, url) {
   for (const [name, opts] of Object.entries(SCREENS)) {
     const ctx = await browser.newContext(opts);
     for (const lang of LANGS) {
-      for (const p of PAGES) {
+      const todo = PAGES.map((p) => [p, null]);
+      if (process.argv.length <= 3) todo.push(...MOVES);
+      for (const [p, move] of todo) {
         const url = `${BASE}/${lang}/${p}`;
-        const bad = await check(ctx, url);
+        const bad = await check(ctx, url, move);
         pages++;
+        const what = p + (move ? " → " + move : "");
         for (const b of [...new Set(bad)].slice(0, 3)) {
           problems++;
-          console.log(`${name} /${lang}/${p}: ${b}`
+          console.log(`${name} /${lang}/${what}: ${b}`
             .slice(0, 200));
         }
       }
