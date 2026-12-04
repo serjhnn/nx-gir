@@ -5,11 +5,13 @@
 //
 //   node reel/library.js http://localhost:8099 out/
 //
-// The page is captured by Chrome's screencast at 2.5
-// pixels a point (432x768 points: 1080x1920), each
-// frame with its time, and ffmpeg makes them a 30
-// fps video with a silent sound track (Instagram
-// wants one). A dot shows the taps; the captions sit
+// The page is shot frame by frame at 2.5 pixels a
+// point (432x768 points: 1080x1920): the scroll, the
+// dot and the captions are set for each frame, so
+// the motion is even (a screencast dropped frames
+// and juddered); ffmpeg makes the frames a 30 fps
+// video with a silent sound track (Instagram wants
+// one). A dot shows the taps; the captions sit
 // in the top band (Instagram covers the bottom and a
 // column on the right). Read reel/README.md.
 const { chromium } = require("playwright");
@@ -117,44 +119,73 @@ async function seed(req) {
   }
 }
 
-async function story(p) {
-  const wait = (ms) => p.waitForTimeout(ms);
+const FPS = 30;
+
+async function story(p, cdp) {
+  let n = 0;
+  // the frame on the page now, to the next file;
+  // a caption hidden at its frame (hideAt)
+  let hideAt = -1;
+  const shot = async () => {
+    if (n === hideAt) await setCap("");
+    const s = await cdp.send("Page.captureScreenshot",
+      { format: "jpeg", quality: 92 });
+    fs.writeFileSync(path.join(FRAMES,
+      String(n++).padStart(5, "0") + ".jpg"),
+    Buffer.from(s.data, "base64"));
+  };
+  const hold = async (ms) => {
+    for (let i = Math.round(ms * FPS / 1000); i > 0;
+      i--) await shot();
+  };
+  const setCap = (t) => p.evaluate((x) => {
+    const k = document.getElementById("rec-cap");
+    if (!k) return;
+    if (x) k.textContent = x;
+    k.style.opacity = x ? "1" : "0";
+  }, t);
   // a caption for a while, then gone, so the covers
-  // under it show (ms 0: until the next)
+  // under it show (ms 0: until the end)
   const cap = async (txt, ms = 2300) => {
-    await p.evaluate((t) => {
-      const k = document.getElementById("rec-cap");
-      if (!k) return;
-      if (t) k.textContent = t;
-      k.style.opacity = t ? "1" : "0";
-    }, txt);
-    if (ms) {
-      setTimeout(() => p.evaluate(() => {
-        const k = document.getElementById("rec-cap");
-        if (k) k.style.opacity = "0";
-      }).catch(() => {}), ms);
+    await setCap(txt);
+    hideAt = ms ? n + Math.round(ms * FPS / 1000)
+      : -1;
+  };
+  // the dot, from where it is, in frames
+  let at = { x: 410, y: 560 };
+  const move = async (x, y, ms) => {
+    const k = Math.max(1, Math.round(ms * FPS / 1000));
+    const from = at;
+    for (let i = 1; i <= k; i++) {
+      const e = ease(i / k);
+      await p.mouse.move(from.x + (x - from.x) * e,
+        from.y + (y - from.y) * e);
+      await shot();
     }
+    at = { x, y };
   };
   const tap = async (loc) => {
     const r = await loc.boundingBox();
-    await p.mouse.move(r.x + r.width / 2,
-      r.y + r.height / 2, { steps: 14 });
-    await wait(150);
+    await move(r.x + r.width / 2, r.y + r.height / 2,
+      450);
+    await hold(100);
     await p.mouse.down();
-    await wait(110);
+    await hold(130);
     await p.mouse.up();
   };
-  // a slow scroll, as a finger does
+  // the dot off to the side while it scrolls
+  const rest = () => move(410, 560, 300);
+  // scroll by dy in ms, eased at both ends, as a
+  // finger does
   const scroll = async (dy, ms) => {
-    const n = Math.round(ms / 33);
-    for (let i = 0; i < n; i++) {
-      await p.mouse.wheel(0, dy / n);
-      await wait(33);
+    const y0 = await p.evaluate(() => scrollY);
+    const k = Math.round(ms * FPS / 1000);
+    for (let i = 1; i <= k; i++) {
+      await p.evaluate((y) => scrollTo(0, y),
+        Math.round(y0 + dy * ease(i / k)));
+      await shot();
     }
   };
-  // the dot off to the side while it scrolls
-  const rest = () => p.mouse.move(410, 560,
-    { steps: 8 });
   // a thing just under the stuck tabs
   const under = (sel, gap = 150) => p.evaluate(
     ([s, g]) => {
@@ -162,63 +193,69 @@ async function story(p) {
       scrollTo({ top: el.getBoundingClientRect().top
         + scrollY - g });
     }, [sel, gap]);
+  const top = () => p.evaluate(() => scrollTo(0, 0));
 
   await cap("The Library: a shelf of old books");
-  await wait(1600);
+  await hold(1600);
   await rest();
-  await scroll(600, 1300);
+  await scroll(600, 1500);
   await cap("Each kind of book has its own leather");
-  await scroll(1100, 2400);
+  await scroll(1100, 2800);
   await cap("Its century is on the cover: " +
     "the older, the more worn");
-  await scroll(1300, 2800);
-  await wait(400);
+  await scroll(1300, 3200);
+  await hold(400);
   // the kinds
   await under(".kind-drop", 200);
-  await wait(400);
+  await hold(400);
   await cap("Choose a kind", 1800);
   await tap(p.locator(".kind-drop summary"));
-  await wait(1000);
+  await hold(1000);
   await tap(p.locator(".kinds .kind[data-k=history]"));
-  await wait(500);
+  await hold(500);
   await rest();
-  await scroll(800, 1800);
-  await wait(300);
+  await scroll(800, 2000);
+  await hold(300);
   await under(".kind-drop", 200);
-  await wait(200);
+  await hold(200);
   await tap(p.locator(".kind-drop summary"));
-  await wait(600);
+  await hold(600);
   await tap(p.locator(".kinds .kind:not([data-k])"));
-  await wait(400);
+  await hold(400);
   // the tabs, stuck at the top, the caption below
   await under(".author", 150);
-  await wait(300);
+  await hold(300);
   await cap("★ Starred: the books you keep");
   await tap(p.locator("#tab-starred"));
-  await wait(2600);
+  await hold(2600);
   await cap("Reading: each opens where you stopped");
   await tap(p.locator("#tab-reading"));
-  await wait(2800);
+  await hold(2800);
   // the list
   await tap(p.locator("#tab-all"));
-  await wait(300);
-  await p.evaluate(() => scrollTo({ top: 0 }));
-  await wait(200);
+  await hold(300);
+  await top();
+  await hold(200);
   await cap("Or as a list, with small covers");
   await tap(p.locator(".lib-view [data-v=rows]"));
-  await wait(500);
+  await hold(500);
   await rest();
-  await scroll(900, 1800);
-  await wait(500);
-  await p.evaluate(() => scrollTo({ top: 0 }));
-  await wait(200);
+  await scroll(900, 2000);
+  await hold(500);
+  await top();
+  await hold(200);
   await tap(p.locator(".lib-view [data-v=covers]"));
-  await wait(400);
+  await hold(400);
   await under(".author", 150);
   await cap("nxgir.am · Նախագիր", 0);
   await rest();
-  await scroll(500, 1500);
-  await wait(1500);
+  await scroll(500, 1600);
+  await hold(1500);
+}
+
+// slow at both ends
+function ease(t) {
+  return t < 0.5 ? 2 * t * t : 1 - 2 * (1 - t) ** 2;
 }
 
 (async () => {
@@ -258,46 +295,21 @@ async function story(p) {
       + scrollY - 150 });
   });
   await p.waitForTimeout(1500);
-  // the frames, each with its time
   const cdp = await ctx.newCDPSession(p);
-  const got = [];
-  cdp.on("Page.screencastFrame", async (f) => {
-    const file = path.join(FRAMES,
-      String(got.length).padStart(5, "0") + ".jpg");
-    fs.writeFileSync(file,
-      Buffer.from(f.data, "base64"));
-    got.push({ file, t: f.metadata.timestamp });
-    await cdp.send("Page.screencastFrameAck",
-      { sessionId: f.sessionId }).catch(() => {});
-  });
-  await cdp.send("Page.startScreencast", {
-    format: "jpeg", quality: 92,
-    maxWidth: 1080, maxHeight: 1920,
-  });
-  await story(p);
-  await cdp.send("Page.stopScreencast");
+  await story(p, cdp);
   await b.close();
-  // each frame as long as until the next one
-  const list = got.map((g, i) => {
-    const next = got[i + 1] ? got[i + 1].t
-      : g.t + 1;
-    return "file '" + path.resolve(g.file) +
-      "'\nduration " + (next - g.t).toFixed(4);
-  });
-  list.push("file '" +
-    path.resolve(got[got.length - 1].file) + "'");
-  const txt = path.join(OUT, "frames.txt");
-  fs.writeFileSync(txt, list.join("\n") + "\n");
   const mp4 = path.join(OUT, "nxgir-library-reel"
     + (PAPER ? "-" + PAPER : "") + ".mp4");
   execFileSync("ffmpeg", ["-y", "-loglevel", "error",
-    "-f", "concat", "-safe", "0", "-i", txt,
+    "-framerate", String(FPS), "-i",
+    path.join(FRAMES, "%05d.jpg"),
     "-f", "lavfi", "-i",
     "anullsrc=channel_layout=stereo:sample_rate=44100",
-    "-vf", "scale=1080:1920,fps=30,format=yuv420p",
+    "-vf", "scale=1080:1920,format=yuv420p",
     "-c:v", "libx264", "-preset", "slow", "-crf",
     "20", "-c:a", "aac", "-shortest",
     "-movflags", "+faststart", mp4]);
+  const got = fs.readdirSync(FRAMES);
   console.log(mp4, got.length, "frames");
 })().catch((e) => {
   console.error(e);

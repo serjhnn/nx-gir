@@ -66,15 +66,22 @@ port with a throwaway state; `library.js` stars a
 few books and saves positions in three (`STARS`,
 `READ`; `pos` is `[line, 0]`), then records the
 real page on a phone screen (432x768 points at 2.5
-pixels a point) with Chrome's screencast, each
-frame with its time; ffmpeg makes them 30 fps with
-a silent sound track.
+pixels a point) frame by frame: the scroll, the dot
+and the captions are set for each frame, then the
+frame is shot (about 35 ms a frame, near real time,
+so the page's own animations keep their pace);
+ffmpeg makes them 30 fps with a silent sound track.
+Not Chrome's screencast (it dropped frames and the
+scrolling juddered) nor virtual time (a paused clock
+draws no frame to shoot).
 
-- The story is `story()`: `cap(text, ms)` shows a
-  caption in the top band for a while (the covers
-  under it show again), `tap()` moves the dot and
-  presses, `scroll()` turns the wheel slowly,
-  `under()` puts a thing just below the stuck tabs.
+- The story is `story()`, counted in frames:
+  `hold(ms)` shoots the frames of ms, `cap(text,
+  ms)` shows a caption in the top band for a while
+  (the covers under it show again), `tap()` moves
+  the dot and presses, `scroll(dy, ms)` scrolls
+  eased at both ends, `under()` puts a thing just
+  below the stuck tabs.
 - The page is `/en/`, the captions English.
 - Look at frames after the pages change
   (`ffmpeg -ss 20 -i reel.mp4 -frames:v 1 f.png`):
