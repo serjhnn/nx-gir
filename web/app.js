@@ -2334,12 +2334,15 @@ function libraryRow(b, by) {
 }
 
 // a book's cover, as on a reader's shelf, made from
-// its name: the leather of its author (one of
-// COVERS colors, style.css), a gold frame (one of
-// three, by the book), the name and the author; a
-// book in parts is a stack. Small (in a row) only
-// the first letter shows (a container query).
-const COVERS = 8;
+// its name: a leather of its own, one of COVERS
+// colors and GRAINS grains (style.css; 0 plain), a
+// gold frame (one of three), the name and the
+// author; a book in parts is a stack. Small (in a
+// row) only the first letter shows (a container
+// query). Each is taken from the book's id, with
+// its own salt, so they do not go together.
+const COVERS = 12;
+const GRAINS = 4;
 function bookCover(b) {
   const hash = (x) => [...x].reduce(
     (n, c) => (n * 31 + c.codePointAt(0)) >>> 0, 7);
@@ -2352,9 +2355,10 @@ function bookCover(b) {
     h("span", { class: "cv-orn" }),
     h("span", { class: "cv-by" }, b.author || ""),
     h("span", { class: "cv-cap" }, [...b.name][0])));
-  el.dataset.c = String(
-    hash(b.id.split("/")[0]) % COVERS);
-  el.dataset.o = String(hash(b.id) % 3);
+  el.dataset.c = String(hash(b.id) % COVERS);
+  el.dataset.g = String(
+    hash(b.id + "/grain") % GRAINS);
+  el.dataset.o = String(hash(b.id + "/frame") % 3);
   if (b.parts > 1) el.classList.add("stack");
   // the longest word on one line where it can: a
   // letter of Bolorgir is about 0.93 em wide, the
