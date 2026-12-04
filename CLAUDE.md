@@ -594,8 +594,10 @@
   writes its build id into it and `offline.json`, the
   files "Save for offline" keeps (`offline_list()`)
 - `scripts/render-logo.py`, `scripts/render-screens.py`,
-  `scripts/render-web.py`: regenerate the README
-  images in `docs/` after changing the logo, the
+  `scripts/render-web.py`: regenerate the images in
+  `docs/` (the README stays short; the terminal is in
+  `docs/terminal.md`, publishing the site in
+  `docs/development.md`) after changing the logo, the
   screens or the web pages
 - `scripts/record-web.py`, `scripts/record.js`: record
   the video tutorial of the web reader (Playwright for

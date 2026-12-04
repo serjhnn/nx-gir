@@ -1,0 +1,100 @@
+# Development
+
+## Published copy (nxgir.am)
+
+The published copy is at
+**[nxgir.am](https://nxgir.am)** (served by GitHub
+Pages). A read-only copy of the web reader can be
+published as plain files, with no server: the
+library, the books, word lookups and the text
+settings. It has no editing; bookmarks, notes and
+where you stopped are kept in each browser only. The test texts of `data/`,
+your own texts in `interpretations/` and your saved
+state are left out; the rest of the shelf goes in,
+and a GitHub Pages site can be seen by anyone.
+
+Visits to it can be counted with
+[GoatCounter](https://www.goatcounter.com/): set
+`GOATCOUNTER` in `scripts/build-site.py` to the
+site's code (`CODE.goatcounter.com`). Each page
+opened is sent there with its title, where the
+visitor came from and the screen width; no cookies
+and nothing about the visitor, and no script of
+GoatCounter's is loaded. How far readers get is
+counted too: the first time a browser shows the end
+of a quarter of a book, an event
+`/read/<book>/25%` (50%, 75%, 100%) is sent, once
+per browser and book, so the events of a book show
+how many readers got how far. So is how long they
+read: the time a book is open, in front and in use
+(a scroll, tap or key in the last two minutes) is
+added up per browser and book, and passing 1, 5,
+15, 30 and 60 minutes sends `/read/<book>/5min` and
+so on, once each. The local `nxgir web` counts
+nothing.
+
+The pages are paths (`/library`, `/read/<book>`), not
+`#/` addresses; an old `nxgir.am/#/library` link is
+turned into its path. Search engines do not run the
+app, so the copy has a folder with an `index.html`
+for each page they should list (`read/<book>/`, the
+blog posts, `library/`, `map/`, ...): the app with
+its own title, description and words, and a
+`sitemap.xml` that `robots.txt` names. Any other path
+gets `404.html`, the plain app, which reads the
+address. It is in Google: `nxgir.am` was added in
+[Google Search Console](https://search.google.com/search-console)
+(a domain property, proved with a DNS TXT record) on
+2026-11-29, and `https://nxgir.am/sitemap.xml` was
+submitted there. Keep the TXT record in the DNS.
+
+`.github/workflows/pages.yml` builds and publishes it
+on every push to `main`. Turn it on once: in the
+repository's **Settings → Pages**, set **Source** to
+**GitHub Actions**. The address nxgir.am is set
+there too, under **Custom domain**. To build it here and look at it
+(about a minute, 80 MB in `site/`):
+
+```sh
+scripts/build-site.py
+python3 -m http.server -d site
+```
+
+## Code style
+
+All code is limited to **60 characters per line**, so it
+fits a phone screen. The limit is set in `pyproject.toml`
+(ruff) and `.editorconfig`. Check with:
+
+```sh
+pip install ruff pytest
+ruff format scripts/ tests/
+ruff check scripts/ tests/
+python3 -m pytest
+```
+
+The logo image at the top of the README is generated
+from the logo in the CLI. After changing the logo,
+regenerate it:
+
+```sh
+scripts/render-logo.py
+```
+
+The terminal screenshots in `docs/` are made by running
+nxgir in a simulated terminal. After changing the
+screens, regenerate them (needs `pip install pyte
+pillow`):
+
+```sh
+scripts/render-screens.py
+```
+
+The web reader's screenshots are taken in a headless
+browser. After changing the pages in `web/`, regenerate
+them (needs Node.js and `npm install playwright`):
+
+```sh
+scripts/render-web.py
+```
+
