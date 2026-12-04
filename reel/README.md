@@ -57,8 +57,16 @@ the list view. Not kept in git.
     sh reel/library.sh [out-dir]
     PAPER=candle sh reel/library.sh [out-dir]
 
+    BLUR=8 PAPER=candle sh reel/library.sh [out-dir]
+
 (`PAPER`: a paper of the site, `PAPERS` in
-`app.js`; the video is named after it.)
+`app.js`; the video is named after it. `BLUR=8`:
+motion blur, 8 shots a frame, the first half of
+them averaged (`SHUTTER=0.5`, as a film camera's
+shutter), the page's own animations slowed 8 times
+to keep their pace; about 5 minutes. With 4 shots
+and the shutter open all the frame, fast scrolls
+showed 4 sharp copies, not a blur.)
 
 Run from the repository root (Node with Playwright,
 ffmpeg). `library.sh` starts `nxgir web` on a free
