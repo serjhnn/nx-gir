@@ -2347,11 +2347,11 @@ function libraryRow(b, by) {
 // so they do not go together.
 const GRAINS = 4;
 
-// how worn a book of century c looks: 3 for the 4th
-// to 6th, 2 to the 9th, 1 to the 13th, 0 later
+// how worn a book of century c looks (data-age, 0
+// to 3): all are old, 2, and those up to the 9th
+// century the most, 3
 function bookAge(c) {
-  if (!c) return 0;
-  return c <= 6 ? 3 : c <= 9 ? 2 : c <= 13 ? 1 : 0;
+  return c && c <= 9 ? 3 : 2;
 }
 
 // a number in Roman numerals (a century: XII)

@@ -285,7 +285,8 @@
   a new kind needs a `[data-k]` color in
   `style.css` (a test checks it). The century
   (`century_of()`) is written beside the kind and
-  ages the cover (`bookAge()`, `data-age`)
+  ages the cover (`bookAge()`, `data-age`: all look
+  old, those up to the 9th century the most)
 - `features/`: the Features page (`/features`,
   `/api/features`): what the site can do, one
   `features.LANG.md` per language (drafts in
