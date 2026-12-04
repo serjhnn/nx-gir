@@ -16,7 +16,7 @@ See also `notes/map.md`.
   `project()` only gives a rough fallback. A post or a
   comic names its places on a `place:` line after the
   title (`blog/README.md`). The Map page (`/map`,
-  `/map/<place>`, `mapPage()` in `app.js`; `/api/map`,
+  `/map/<place>`, `mapPage()` in `js/map.js`; `/api/map`,
   `map_data()` in `nxgir_web.py`; on the site
   `data/map.json`): pins on the picture, zoom and
   drag, a small panel over the map (`map-pop`, beside
@@ -24,7 +24,7 @@ See also `notes/map.md`.
   links to the stories, filters, and the list
   below it. A new place goes in `places.tsv` with its
   `x`, `y` (look at the picture); `MAP_UI` kinds in
-  `app.js` must match `KINDS` (a test checks it). The
+  `js/map.js` must match `KINDS` (a test checks it). The
   pins' position is set with `el.style`, never a style
   attribute (the CSP forbids it). A post page links
   its places (`placeChips()`). For search engines
@@ -36,7 +36,7 @@ See also `notes/map.md`.
   `scripts/render-web.py`. How it works, the pitfalls
   and the to-do list: `notes/map.md` (read it first)
 - The 3D map (`/map3d`, `/map3d/<place>`,
-  `map3dPage()` in `app.js`, `web/map3d.js`): the
+  `map3dPage()` in `js/map.js`, `web/map3d.js`): the
   painted map on a relief (`web/img/map/height.png`,
   made by `scripts/render-heightmap.py` from
   `RIDGES` set by eye), the same pins and panel.
@@ -46,7 +46,7 @@ See also `notes/map.md`.
   3D badge on the home page's map banner
   (`mapBanner()`) and the Map page
 - 3D reconstructions (`/3d/<id>`, `model3dPage()`
-  and `modelList()` in `app.js`, the viewer
+  and `modelList()` in `js/map.js`, the viewer
   `web/model3d.js`): monasteries and castles built in
   code from old photographs and plans, listed under
   the 3D map. A model's buildings may be made in

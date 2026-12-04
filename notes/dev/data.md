@@ -22,7 +22,7 @@ them.
   (`zenob-glak`), each with a name line and no
   folder: shown before the author everywhere
   (`coauthors()` in `nxgir_web.py`,
-  `authorNames()` in `app.js`)
+  `authorNames()` in `js/library.js`)
 - `books/TRANSLATIONS.tsv`: our translations in
   `books/ashkharhabar/` (all but `bible/`, which is
   not ours): their status (`machine`, `review`,
@@ -83,7 +83,7 @@ them.
   the scroll button (`ICONS.scroll`) beside the
   author's name on the Library, a book's page and
   the search page (`authorInfoBtn()`,
-  `authorInfo()` in `app.js`; `/api/authors`,
+  `authorInfo()` in `js/cards.js`; `/api/authors`,
   `/api/author?id=`; on the site
   `data/authors.json` and `data/author/<id>.json`):
   one `<id>.LANG.md` per author and language (hy,
@@ -96,7 +96,7 @@ them.
   `status: machine` until the user reviews one.
   The button shows only for an author with a file.
   A book has a card too, opened by its icon on the
-  Library (`bookItem()`, `bookInfo()` in `app.js`;
+  Library (`bookItem()`, `bookInfo()` in `js/cards.js`;
   `/api/book-info?id=<author>/<book>`, ids in
   `/api/authors`; on the site
   `data/book/<author>/<book>.json`):
@@ -121,7 +121,7 @@ them.
   `tests/test_timeline.py`); shown on the Timeline
   page (`/timeline`) and, the newest three, in the
   welcome. Add a line with every milestone, in
-  English for now. `KINDS` must match `app.js` (a
+  English for now. `KINDS` must match `js/news.js` (a
   test checks it)
 - `notes/`: working notes, e.g. what each part of a
   book covers (`notes/3-amaran-hator.md`,

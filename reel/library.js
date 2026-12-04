@@ -20,7 +20,7 @@ const path = require("path");
 const { spawn } = require("child_process");
 
 const [BASE, OUT] = process.argv.slice(2);
-// a paper of the site (PAPERS in app.js), e.g.
+// a paper of the site (PAPERS in js/reader.js), e.g.
 // PAPER=candle; none: the plain light page
 const PAPER = process.env.PAPER || "";
 // motion blur: BLUR shots a frame, averaged into one

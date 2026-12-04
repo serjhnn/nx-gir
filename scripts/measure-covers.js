@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // How costly the Library's book covers are to draw
-// (bookCover() in app.js, .cover in style.css):
+// (bookCover() in js/library.js, .cover in style.css):
 // notes/covers.md explains the numbers.
 //
 // Needs `nxgir web` running (another port: BASE=)
@@ -20,7 +20,7 @@
 // each drawn (a screenshot makes the browser draw;
 // headless, it skips frames no one asks for), in
 // place of jumps, which give no time to bake covers
-// ahead (bakeCover() in app.js).
+// ahead (bakeCover() in js/covers.js).
 
 const { chromium, devices } = require("playwright");
 const fs = require("fs");

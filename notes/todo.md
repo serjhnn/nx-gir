@@ -11,7 +11,7 @@ reader can read a part aloud.
 
 ## About page
 
-Done: `/about` (`aboutPage()` in `web/app.js`, keys
+Done: `/about` (`aboutPage()` in `web/js/news.js`, keys
 `ab.*` in `web/i18n.js`), linked from the footer and
 from the author's name there.
 

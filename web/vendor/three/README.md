@@ -11,7 +11,7 @@ module, made with esbuild:
       --outfile=three.min.js
 
 Only the 3D map loads it (`web/map3d.js`, opened
-by `map3dPage()` in `app.js`), when that page is
+by `map3dPage()` in `js/map.js`), when that page is
 opened. It is not in the files the first screen
 needs (`SHELL` in `web/sw.js`).
 

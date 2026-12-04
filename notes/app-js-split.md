@@ -1,5 +1,11 @@
 # Splitting web/app.js
 
+**Done (2026-12-04)**, all five steps: `app.js` is
+~520 lines and the rest is in `web/js/`, one file per
+area (the list: `notes/dev/web.md`). What follows is
+how it was done, kept for the reasons and the checks.
+"How it works now" below is the state before.
+
 `web/app.js` is ~10,700 lines in one file. Every change
 to the pages means searching it and reading pieces; a
 session spends many tokens finding its way. The plan:
@@ -128,6 +134,16 @@ by file.)
   `lazy_scripts()` reads `LAZY` from any script.
   Cutting: by whole lines (a cut that ended inside
   a line once ate the `//` of the next comment).
+- Step 5 (2026-12-04): the docs. Every "X() in
+  app.js" in comments, notes and tests that names a
+  moved function or table points to its file now
+  (96 by a script that looked each name up, a few
+  by hand); `CLAUDE.md` says where the scripts are
+  and that no words of the interface go in any of
+  them; `notes/dev/web.md` lists the files. Left as
+  they were: notes that tell the past (PLANS.md,
+  `notes/bottom-tabs.md`, this file) and "app.js"
+  meaning the web app as a whole.
 
 ## The steps
 

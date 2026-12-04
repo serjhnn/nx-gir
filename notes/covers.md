@@ -1,7 +1,7 @@
 # The book covers: what they cost, what helped
 
 The Library shows each book as a leather cover
-(`bookCover()` in `app.js`, `.cover` in
+(`bookCover()` in `js/library.js`, `.cover` in
 `web/style.css`): the color of its kind, a shade, a
 grain, patches, wear by its century, a gold frame,
 the kind, the name and the author. In December

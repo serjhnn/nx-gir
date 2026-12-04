@@ -33,7 +33,7 @@ Decided (2026-11-21):
   (the same line of the same part) are one result:
   the Grabar line, its translation under it, counted
   once, whichever of the two has the word
-  (`paired()` in `app.js`). թագավոր: 1,014 places,
+  (`paired()` in `js/search.js`). թագավոր: 1,014 places,
   not 932 + 192 lines.
 
 ## What it finds
@@ -43,7 +43,7 @@ Decided (2026-11-21):
    one. Both are folded to one key, so `թագավոր`
    finds `թագաւոր` and the other way round:
    - `normalize()` first (as `wordKey()` in
-     `app.js`),
+     `js/reader.js`),
    - then `ւ` → `վ` (but not in `ու`), `իւ` → `յու`,
      `եա` → `յա`, `եօ` → `յո`, `է` → `ե`, `օ` → `ո`,
      and `յ` before a vowel at the start → `հ`.
@@ -54,7 +54,7 @@ Decided (2026-11-21):
    chips). The lemma table `lemmas()` groups the
    index keys that are forms of one headword
    (`forms.tsv`); `data/search/lemmas.json`,
-   `/api/search-lemmas`; `formsEntry()` in `app.js`
+   `/api/search-lemmas`; `formsEntry()` in `js/search.js`
    joins the entries of a word's group. So `հույս`
    finds `յոյս` and `յուսով`. A word that is no form
    in the table, but is one with its article (ն ս դ)
@@ -70,7 +70,7 @@ Decided (2026-11-21):
    table is Grabar's, so a word of the translations,
    above all a name, was found only as written
    (Օսրոյենե missed Օսրոյենեում). Now the word with
-   the modern endings (`MODERN_ENDINGS` in `app.js`:
+   the modern endings (`MODERN_ENDINGS` in `js/search.js`:
    ‑ը ‑ն ‑ի ‑ին ‑ից ‑ով ‑ում ‑ու, ‑եր/‑ներ and their
    cases, ‑յի ‑յում … after a vowel) joins it too, and
    a word searched with one of them also its stem's
@@ -155,7 +155,7 @@ set of parts, and the search over it. Its users:
   by `staticApi("search")` in `app.js`.
 - (Maybe) `nxgir search` in the terminal.
 
-`loose()` in `app.js` must match the Python one,
+`loose()` in `js/reader.js` must match the Python one,
 as `wordKey()` does `normalize()` (a test checks
 both).
 
@@ -222,8 +222,9 @@ Run `check-limits.py --site --record` after it.
 
 4. (Built 2026-11-30.) Similar lines, phrases, slips:
    - **Similar** (`similarLines()`, `lineScore()` in
-     `app.js`): for 2 words or more (the first `SIM_MAX`
-     = 16) the lines with `needOf(n)` of them: one of
+     `js/search.js`): for 2 words or more (the
+     first `SIM_MAX` = 16) the lines with
+     `needOf(n)` of them: one of
      two (a lone one only if it has `RARE` lines or
      fewer), all but one of 3 or 4, then 3 in 5; the
      words too common to search count out of n. Over

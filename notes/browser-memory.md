@@ -111,7 +111,7 @@ of 65 MB for the page itself.
 ## Why it takes that much
 
 - **Every word is an element.** `book()` in
-  `app.js` puts each word in a `<span class="w"
+  `js/part.js` puts each word in a `<span class="w"
   data-i="...">` so that a tap finds it, and
   bookmarks, notes, search and the reading
   position point at it (`R.spans`, `R.keys`,
@@ -182,7 +182,7 @@ so nothing is lost). Start with 1 and 2 then.
 
 Both are done (plan: `notes/ram-plan.md`): the other
 version is built only while Side by side is on
-(`syncPar()` in `app.js`), and `.text > p` has
+(`syncPar()` in `js/part.js`), and `.text > p` has
 `content-visibility: auto` with a height guess from
 the line's length (`--rows`, `style.css`).
 
@@ -205,7 +205,7 @@ and on land where they did.
 A part is read a page at a time (the default; a switch
 on the Settings page turns it off): about 5,000
 characters of Grabar are in the page, the rest is
-only data (`showPage()` in `app.js`; plan:
+only data (`showPage()` in `js/part.js`; plan:
 `notes/ram-plan.md`). Same part, phone screen:
 
 | Case | One long text | In pages |
@@ -279,7 +279,7 @@ and 105 ms at 5,000: not worth the change for now.
 ## Plain lines, words on demand (2026-11-22)
 
 A line of the page is built as plain text (class `pl`,
-`plainLine()` in `app.js`), with no `<span class="w">`
+`plainLine()` in `js/part.js`), with no `<span class="w">`
 for each word. A word's element is made only when
 something needs it: a tap (`expandLine()`, then
 `elementFromPoint()` finds the word under the finger,

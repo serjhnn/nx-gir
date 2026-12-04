@@ -535,7 +535,7 @@ def test_dzeragir_thin_font():
 
 
 def js_key(w):
-    """wordKey() in web/app.js."""
+    """wordKey() in web/js/reader.js."""
     return (
         w.lower()
         .translate(str.maketrans("", "", "՛՜՞'’"))
@@ -1264,7 +1264,7 @@ def test_part_title():
 
 
 def test_report_url(tmp_path):
-    """reportUrl() in web/app.js builds the issue."""
+    """reportUrl() in web/js/reader.js builds the issue."""
     node = shutil.which("node")
     if not node:
         pytest.skip("no node")
@@ -1333,7 +1333,7 @@ def test_status_leaves_out_short_shirakatsi_works(tmp_path):
 
 def test_tab_bar_covers_the_menu():
     """Every MENU page is a tab or in the More sheet
-    (TABS and MORE in web/app.js)."""
+    (TABS and MORE in web/js/home.js)."""
     js = web_js()
 
     def links(name):

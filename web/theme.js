@@ -24,7 +24,7 @@
   try {
     var v = JSON.parse(
       localStorage.getItem("nxgir-view") || "{}");
-    // the interface's size (UI_SIZES in app.js)
+    // the interface's size (UI_SIZES in js/reader.js)
     var ui = { 80: 1, 90: 1, 115: 1, 130: 1 };
     if (ui[v.ui]) {
       document.documentElement.dataset.ui = v.ui;
@@ -32,7 +32,7 @@
     if (v.font) {
       document.documentElement.dataset.font = v.font;
     }
-    // the paper behind the pages (PAPERS in app.js)
+    // the paper behind the pages (PAPERS in js/reader.js)
     var papers = { papyrus: 1, parchment: 1,
       vellum: 1, candle: 1, darkbook: 1 };
     if (papers[v.paper]) {

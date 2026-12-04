@@ -13,7 +13,7 @@ and numpy.
 
 web/x.jpg gives web/x-book.jpg. The page shows it in
 place of x.jpg on every theme but black (pic() in
-app.js). Run it again after a new banner picture, and
+js/home.js). Run it again after a new banner picture, and
 list the picture in BANNERS.
 """
 

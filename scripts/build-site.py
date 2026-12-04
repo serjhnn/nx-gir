@@ -121,7 +121,7 @@ import nxgir_map as nm  # noqa: E402
 import nxgir_web as web  # noqa: E402
 
 # files the words are spread over, per language;
-# as BUCKETS in web/app.js
+# as BUCKETS in web/js/core.js
 BUCKETS = 256
 # marks a folder this script made, so it may be
 # emptied and made again
@@ -150,7 +150,7 @@ DESCRIBE = 155
 
 def bucket(w):
     """Which file a word is in: FNV-1a over its code
-    points; as bucket() in web/app.js."""
+    points; as bucket() in web/js/core.js."""
     x = 0x811C9DC5
     for ch in w:
         x = ((x ^ ord(ch)) * 0x01000193) & 0xFFFFFFFF
@@ -375,7 +375,7 @@ def build(
             )
         write_json(data / "map.json", web.map_data(app))
         # for the list of readings, which only has
-        # the names (recentHere() in app.js)
+        # the names (recentHere() in js/core.js)
         write_json(
             data / "titles.json",
             {
@@ -558,7 +558,7 @@ def page_path(name):
 def route_url(path):
     """The full address of the page at path: with a
     slash at the end, as GitHub Pages gives a folder.
-    Each part is %-escaped as in enc() of app.js."""
+    Each part is %-escaped as in enc() of js/core.js."""
     return f"{SITE}/{quote(path)}/" if path else SITE + "/"
 
 
@@ -580,7 +580,7 @@ def describe(lines, n=DESCRIBE):
 
 def named(html):
     """Escaped HTML with each nxGir in the accent
-    color, as named() in app.js."""
+    color, as named() in js/core.js."""
     return html.replace(
         "nxGir", '<span class="nxgir">nxGir</span>'
     )
@@ -1055,7 +1055,7 @@ def blog_block(block, lang="hy"):
 def post_byline(date, lang):
     """The line over a post's text: its date and its
     author, linked to the About page (postMeta() in
-    app.js)."""
+    js/blog.js)."""
     return (
         f'<p><time datetime="{date}">{date}</time> · '
         f'<a rel="author" href="/{lang}/about/">'
@@ -1178,7 +1178,7 @@ def feature_pages(out, app):
 
 
 # the title and the first words of the Map page, in
-# each language (MAP_UI in app.js)
+# each language (MAP_UI in js/map.js)
 MAP_PAGE = {
     "hy": (
         "Քարտեզ",

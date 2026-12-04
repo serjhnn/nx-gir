@@ -65,7 +65,7 @@ through all 15 pages of a part: no leak (7,300 to
 
 The idea (option 2 of the discussion): the part is
 cut into pages of about 5,000 characters of Grabar
-(`PAGE_CHARS` in `app.js`); only one page is in the
+(`PAGE_CHARS` in `js/part.js`); only one page is in the
 DOM, with ‹ Previous / Next › above and below.
 Parallel stays: a page holds its lines and their
 pairs. A part under 15,000 characters is one page.
@@ -354,7 +354,7 @@ size costs 0 MB. What is left to gain on the home page
 is the two banner images (about 4 MB by resizing
 `web/contribute.jpg` to 720 px and
 `web/smbat-sparapet-face.jpg` to 444 px wide; also
-the next announcement's `face`, `NEWS` in `app.js`),
+the next announcement's `face`, `NEWS` in `js/news.js`),
 and nothing else worth a change.
 
 ### H. Fewer nodes per word: done, see "Done: H"

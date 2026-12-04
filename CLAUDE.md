@@ -35,7 +35,7 @@
 - **nxGir**: the English name in text people read
   on the site (pages, blog, timeline), beside
   Նախագիր in the header and footer; shown in the
-  accent color (`named()` in `app.js` and
+  accent color (`named()` in `js/core.js` and
   `build-site.py`, class `nxgir`).
 - **nx-gir** / **nxgir**: code, commands, file
   names, the repository, nxgir.am.
@@ -91,10 +91,14 @@ Rules that are easy to break:
 
 - `scripts/`: the code (`nxgir-cli.py`, the
   `nxgir_*.py` modules), tested in `tests/`.
-- **Never write words of the interface in
-  `app.js`**: add a key to all three languages of
-  `UI` in `web/i18n.js`. Never write
+- **Never write words of the interface in the
+  scripts** (`web/app.js`, `web/js/`): add a key to
+  all three languages of `UI` in `web/i18n.js`. Never write
   `location.hash`. No style attributes (the CSP).
+- `web/app.js` is split by area into `web/js/`
+  (which file holds what: `notes/dev/web.md`); find
+  a function with `grep -n "function name("
+  web/app.js web/js/*.js`.
 - `web/`: plain HTML, CSS, JS, no build step,
   nothing loaded from other sites (but a blog
   post's video, once played).

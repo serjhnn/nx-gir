@@ -21,7 +21,7 @@ read by `scripts/nxgir_blog.py`. Content, not code.
   "All"), every time; nothing is remembered. A post
   without a theme is only on `/blog`. `THEMES` in
   `scripts/nxgir_blog.py` must match `BLOG_THEMES`
-  in `web/app.js` (a test checks it); a new theme is
+  in `web/js/blog.js` (a test checks it); a new theme is
   added to both.
 - Places: a line `place: ani, duin` right after the
   title (and the theme) names the places the post is

@@ -14,7 +14,7 @@ on a pin opens a small panel with links to those
 stories. Names are the ancient Armenian ones only.
 
 - Page: `#/map` and `#/map/<place>` (`mapPage()` in
-  `web/app.js`).
+  `web/js/map.js`).
 - API: `/api/map` (`map_data()` in
   `scripts/nxgir_web.py`); on the site
   `data/map.json` (`build-site.py`).
@@ -27,7 +27,7 @@ stories. Names are the ancient Armenian ones only.
   `map/<id>.<lang>.html` (`map_pages()` in
   `build-site.py`), in the sitemap.
 - A post page links its places (`placeNames()` and
-  `placeChips()` in `app.js`).
+  `placeChips()` in `js/blog.js`).
 - Tests: `tests/test_map.py`, and the map parts of
   `tests/test_site.py` and `tests/test_blog.py`.
 - README picture: `docs/web-map.jpg` (made by
@@ -45,7 +45,7 @@ file explains the fields:
 - `id`: Latin letters and dashes (`bjni`, `nor-getik`).
 - `kind`: `city`, `fortress`, `monastery`, `region`,
   `lake`, `mountain` (`KINDS`; the names in the three
-  languages are `KIND_NAMES`, and `MAP_UI` in `app.js`
+  languages are `KIND_NAMES`, and `MAP_UI` in `js/map.js`
   must have the same; a test checks it).
 - `lat`, `lon`: the true place, to about 0.1 degree.
 - `x`, `y`: where the pin stands on the PICTURE, in
@@ -149,7 +149,7 @@ of Ararat, Sevan, Van, Ani and Yerevan.
 If the picture is replaced, every `x`, `y` must be set
 again, and the `CONTROL` list too.
 
-## The page, `mapPage()` in `web/app.js`
+## The page, `mapPage()` in `web/js/map.js`
 
 Everything is in one function, drawn again by `draw()`
 when the language or the filter changes (`st` keeps
@@ -253,7 +253,7 @@ position).
    scale 1. Cluster into a count badge when zoomed out,
    or nudge the `x`, `y` apart.
 5. **The Announcements filter.** The mockup had it;
-   announcements are in `app.js` (`newsPage()`), not in
+   announcements are in `js/news.js` (`newsPage()`), not in
    data, so a pin cannot name them yet. They would need
    to move to files first.
 6. **Cilicia and the diaspora.** Out of bounds (west

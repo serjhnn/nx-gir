@@ -30,7 +30,8 @@ KINDS = (
     "mountain",
 )
 # what each kind is called, in the languages of the
-# site (app.js has the same, MAP_UI: a test checks it)
+# site (js/map.js has the same, MAP_UI: a test
+# checks it)
 KIND_NAMES = {
     "hy": {
         "city": "Քաղաք",

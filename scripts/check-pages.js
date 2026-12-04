@@ -27,7 +27,7 @@ const PAGES = process.argv.length > 3
     "map", "map/bjni", "map3d", "3d/glakavank",
     "features", "about", "contribute", "news",
     "stats", "offline", "settings", "recent"];
-// opened from another page (goTo() in app.js): a
+// opened from another page (goTo() in js/core.js): a
 // script loaded when needed (need()) loads then
 const MOVES = [["", "#/search?q=թագաւոր"],
   ["read/" + BOOK, "#/search?q=արքայ"],

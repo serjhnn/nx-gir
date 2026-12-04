@@ -54,7 +54,7 @@ app.
   `nxgir web` running); measure it only when the
   user asks, not with every new book. Why the
   papers' texture is drawn once into a tile
-  (`bakePaper()` in `app.js`), and what scrolling
+  (`bakePaper()` in `js/reader.js`), and what scrolling
   costs with each paper: `notes/paper-texture.md`,
   measured with `scripts/measure-paper.js`
 - `scripts/render-logo.py`, `scripts/render-screens.py`,
@@ -76,7 +76,7 @@ app.
   with a broad pen and traced to curves (scipy,
   scikit-image, fonttools, brotli, potracer, only
   there; see `web/fonts/README.md`). OFL, like Noto.
-  `bolorgir` in `FONTS` in `app.js`
+  `bolorgir` in `FONTS` in `js/reader.js`
 - `scripts/render-scan-font.py`: makes nxGir
   Dzeragir (`dzeragir` in `FONTS`), a scribe's
   hand: every letter traced from

@@ -8,8 +8,8 @@ one together, so թագավոր finds թագաւոր. Under the
 key, each spelling found and the lines it is in.
 
 This module only builds the index and serves it as
-data; the search itself is in web/app.js, the same
-for `nxgir web` (/api/search, /api/search-parts,
+data; the search itself is in web/js/search.js,
+the same for `nxgir web` (/api/search, /api/search-parts,
 /api/lines) and for the Pages site, which has the
 same answers as files (build-site.py):
 
@@ -40,7 +40,7 @@ One edit (a letter changed, left out, added or two
 swapped) leaves the first two letters or the last two
 whole in a word of FUZZ_MIN letters or more, so the
 client asks the two groups of its key and keeps those
-one edit away (near1() in web/app.js).
+one edit away (near1() in web/js/search.js).
 """
 
 import json
@@ -58,7 +58,7 @@ COMMON = 5000
 CHUNK = 100
 # files the fuzzy groups are spread over, and the
 # shortest key that has a fuzzy search (as FUZZ and
-# FUZZ_MIN in web/app.js)
+# FUZZ_MIN in web/js/search.js)
 FUZZ = 64
 FUZZ_MIN = 4
 # the first line of a part of a long book:
@@ -83,7 +83,7 @@ def loose(word):
     one: ւ → վ (not in ու), իւ → յու, եա → յա,
     եօ → յո, է → ե, օ → ո, ույ → ոյ
     (հույս, յոյս), and յ at the start before
-    a vowel → հ. As loose() in web/app.js."""
+    a vowel → հ. As loose() in web/js/reader.js."""
     k = normalize(word)
     for a, b in FOLDS:
         k = k.replace(a, b)
@@ -153,7 +153,7 @@ def lemmas(keys, pairs):
 def fuzz_bucket(part):
     """Which fuzzy file two letters are in: FNV-1a
     over their code points; as fuzzBucket() in
-    web/app.js."""
+    web/js/search.js."""
     x = 0x811C9DC5
     for ch in part:
         x = ((x ^ ord(ch)) * 0x01000193) & 0xFFFFFFFF

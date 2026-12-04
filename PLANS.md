@@ -605,7 +605,7 @@ Left as it is, with its reason:
       (e.g. nxgir.project@gmail.com, if it is still
       free), so the author's own address
       is not on the site; then put it in `CONTACT` in
-      `web/app.js` (kept in two parts there, so that
+      `web/js/home.js` (kept in two parts there, so that
       programs gathering addresses do not find it)
 - [ ] Faster Pages builds, when they get slow (more
       than about 5 minutes; now 2–3 from push to

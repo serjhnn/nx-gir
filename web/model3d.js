@@ -1,5 +1,5 @@
 // The 3D reconstructions (#/3d/<id>, model3dPage()
-// in app.js): a monastery or a castle built in code
+// in js/map.js): a monastery or a castle built in code
 // from old photographs and plans, one module each in
 // web/models/ (listed in web/models/models.json),
 // drawn with three.js (vendor/three/), loaded only

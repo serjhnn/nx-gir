@@ -91,7 +91,7 @@
 
 /* -- the papers: a page like papyrus or an old
    book, picked in the text settings (PAPERS in
-   app.js, data-paper on <html>, which theme.js
+   js/reader.js, data-paper on <html>, which theme.js
    sets early, and on the samples in the list). A
    paper sets its own colors over the theme's, and
    its texture is the page's background, so it
@@ -423,7 +423,7 @@ html {
 }
 
 /* the interface's size, picked in Settings
-   (UI_SIZES in app.js): sizes in rem follow it */
+   (UI_SIZES in js/reader.js): sizes in rem follow it */
 :root[data-ui="80"] { font-size: 80%; }
 :root[data-ui="90"] { font-size: 90%; }
 :root[data-ui="115"] { font-size: 115%; }
@@ -538,7 +538,7 @@ main {
     var(--serif);
 }
 
-/* nxGir in the texts (named() in app.js) */
+/* nxGir in the texts (named() in js/core.js) */
 .nxgir {
   color: var(--accent);
 }
@@ -645,7 +645,7 @@ h1 {
   line-height: 1.6;
 }
 
-/* a tip (tip() in app.js): a double frame, its label
+/* a tip (tip() in js/home.js): a double frame, its label
    in a pill on the top line, a diamond on the bottom */
 .tip {
   position: relative;
@@ -830,7 +830,7 @@ h1 {
 
 /* the menu buttons of the top page: one line to
    swipe on a phone, with a dot per button under it,
-   wrapped on a wide screen (menuBar() in app.js) */
+   wrapped on a wide screen (menuBar() in js/home.js) */
 .menu-bar {
   margin: 0.5rem 0 0.9rem;
 }
@@ -856,7 +856,7 @@ h1 {
   }
 }
 /* the language slider in the top bar (langButton() in
-   app.js): three links, a tinted thumb with an accent
+   js/core.js): three links, a tinted thumb with an accent
    outline slides under the current one (--i, 0 to 2) */
 .lang-slider {
   --i: 0;
@@ -1017,7 +1017,7 @@ h1 {
   }
 }
 /* the ☰ button in the top bar and the list it opens
-   (headerMenu() in app.js) */
+   (headerMenu() in js/home.js) */
 .bar {
   position: relative;
 }
@@ -1913,7 +1913,7 @@ body.home .bar::before,
 .library .star:focus-visible {
   background: var(--hover);
 }
-/* a book with a card (bookItem() in app.js): its
+/* a book with a card (bookItem() in js/cards.js): its
    icon is a button over the row's own, which
    opens the card about the book */
 .library .shelf li.has-card {
@@ -1947,7 +1947,7 @@ body.home .bar::before,
   background: var(--hover);
 }
 
-/* -- book covers (bookCover() in app.js) --
+/* -- book covers (bookCover() in js/library.js) --
    a leather binding of its kind's color, a gold
    frame, the name in nxGir Bolorgir; sizes inside
    it follow its width (cqw). Each cover has its
@@ -1980,7 +1980,7 @@ body.home .bar::before,
 /* the leather and all on it, inside the cover */
 /* the leather and all on it, inside the cover. Its
    layers are kept as variables, so a cover baked
-   into one picture (.baked, bakeCover() in app.js)
+   into one picture (.baked, bakeCover() in js/covers.js)
    takes the light ones over it */
 .cv-art {
   position: absolute;
@@ -2103,7 +2103,7 @@ body.home .bar::before,
   --cv: color-mix(in srgb, var(--kc) 92%, #fff);
 }
 /* the age of a book (data-age, bookAge() in
-   app.js): the older, the more the leather fades
+   js/library.js): the older, the more the leather fades
    toward a dusty brown, the gold dulls, the edges
    and corners are rubbed and, oldest, pale stains */
 .cover[data-age="1"] {
@@ -2998,7 +2998,7 @@ ht='100%' filter='url(%23n)'/></svg>");
   opacity: 0.8;
 }
 /* a swipe to the next tab: the rows slide in
-   (slideIn() in app.js), never wider than the page */
+   (slideIn() in js/covers.js), never wider than the page */
 .lib-panes {
   overflow-x: clip;
 }
@@ -4742,7 +4742,7 @@ body.reading.full .bar {
 }
 
 /* When the buttons do not fit in one row (fit() in
-   app.js: a phone, a folding phone, a tablet), the
+   js/reader.js: a phone, a folding phone, a tablet), the
    text settings hide behind the settings button and
    open in a column, each button with its name beside
    it (its aria-label); a long list scrolls instead
@@ -4768,7 +4768,7 @@ body.reading.full .bar {
 /* open: a card under the settings button, over the
    text. The size buttons in a row, the toggles as
    small tiles (an icon over a short name, tile() in
-   app.js), then the font and the theme, full width;
+   js/reader.js), then the font and the theme, full width;
    a long list scrolls instead of covering the page */
 .tools.collapsed.open .view {
   position: absolute;
@@ -5580,7 +5580,8 @@ body.reading.full .bar {
   color: var(--accent-ink);
 }
 
-/* -- search (searchBox(), searchPage() in app.js) -- */
+/* -- search (searchBox() in app.js, searchPage() in
+   js/search.js) -- */
 
 /* the box at the top of every page, kept in view on
    scrolling: below the pinned top bar on the top
@@ -6040,7 +6041,7 @@ body.home .search-wrap {
 }
 
 /* the scroll beside an author's name, and the card
-   it opens (authorInfo() in app.js) */
+   it opens (authorInfo() in js/cards.js) */
 .info-btn {
   display: inline-flex;
   vertical-align: -0.2em;
@@ -6071,7 +6072,7 @@ body.home .search-wrap {
   color: var(--accent-ink);
 }
 /* a book's co-authors and its author (authorNames()
-   in app.js); when they do not fit on one line, the
+   in js/library.js); when they do not fit on one line, the
    last goes on its own, smaller */
 .co-names .co-name {
   white-space: nowrap;
@@ -6189,7 +6190,7 @@ body.home .search-wrap {
 }
 
 /* the authors and books the search finds by
-   name (nameList() in app.js) */
+   name (nameList() in js/search.js) */
 .s-head2 {
   margin: 1.2rem 0 0.4rem;
   font: 500 0.95rem/1.3 var(--sans);
@@ -6211,7 +6212,7 @@ body.home .search-wrap {
 }
 
 /* the question before a reading is taken off the
-   list (askForget() in app.js) */
+   list (askForget() in js/library.js) */
 .ask {
   width: min(24rem, calc(100% - 2rem));
   padding: 0;
@@ -6260,7 +6261,7 @@ body.home .search-wrap {
   background: var(--accent-ink);
 }
 
-/* -- the tab bar of a phone (tabBar() in app.js) --
+/* -- the tab bar of a phone (tabBar() in js/home.js) --
    not in the reader, which has its own tools and
    the word panel at the bottom; not while typing */
 :root {
@@ -6738,7 +6739,7 @@ body.home .search-wrap {
 }
 
 /* a book's parts opened under its row (openParts()
-   in app.js) */
+   in js/covers.js) */
 .library .row .chev {
   width: 1rem;
   height: 1rem;
@@ -7044,7 +7045,7 @@ body.home .search-wrap {
 }
 
 /* -- the settings page (#/settings,
-   settingsPage() in app.js) -- */
+   settingsPage() in js/offline.js) -- */
 
 .settings {
   max-width: 40rem;
@@ -7284,7 +7285,7 @@ button.cta-main {
 }
 
 /* -- the menu at the left of a wide screen
-   (sideNav() in app.js): desktop mode, 60rem and
+   (sideNav() in js/home.js): desktop mode, 60rem and
    more, not in the reader. Open, or a rail of
    icons (.side-rail) on <html>.
    The page moves right to make room for it
@@ -7482,7 +7483,7 @@ button.cta-main {
 }
 
 /* a book or an author hidden by a kind chip
-   (kindChips() in app.js), also on the shelf of
+   (kindChips() in js/covers.js), also on the shelf of
    covers, whose li is a block */
 .library .shelf li[hidden],
 .library .author[hidden] {

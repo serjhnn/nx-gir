@@ -448,7 +448,7 @@ def test_lemmas_join_a_word_with_an_article():
     assert srch.loose("հարց") not in got[0]
 
 
-# -- fuzzy shards, and the ranking in app.js --
+# -- fuzzy shards, and the ranking in js/search.js --
 
 
 def test_fuzz_bucket_is_the_same_in_js():
@@ -508,7 +508,7 @@ def test_api_search_fuzzy(app):
 
 
 def run_js(names, code, data):
-    """Run functions of app.js in Node on data."""
+    """Run functions of the web scripts in Node."""
     js = web_js()
     src = (
         "const SEARCH_WORD = /\\p{L}+(?:[՛՜՞՟'’]"
@@ -658,7 +658,8 @@ def test_has_phrase_needs_the_words_in_a_row():
     assert got == [True, False, False, False]
 
 
-# -- the real search of app.js, on a small library --
+# -- the real search (js/search.js), on a small
+# library --
 
 # one Grabar part; line numbers are the ids "0:n"
 LIB = [
@@ -718,7 +719,7 @@ def find_lines(
     deep=False,
     consts=None,
 ):
-    """app.js's findLines() for each query, against the
+    """findLines() (js/search.js) for each query, on the
     server at url: the ids of its lines, in order, and
     the rest of what it found."""
     js = web_js()

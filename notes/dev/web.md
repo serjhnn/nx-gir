@@ -17,8 +17,8 @@ static site.
   between `<!-- app` and `<!-- /app -->`
   (`app_scripts()`); `app.js` last, its `start()`
   runs what needs them all. Loaded when the page
-  opens: `LAZY` and `need()` in `app.js`
-  (`lazy_scripts()`). `app.js` is being split
+  opens: `LAZY` and `need()` in `js/core.js`
+  (`lazy_scripts()`). `js/core.js` is being split
   (`notes/app-js-split.md`). Where things are, in
   `web/js/`: `core.js` helpers, addresses
   (`goTo()`, `h()`, `api()`, `need()`), the
@@ -34,9 +34,10 @@ static site.
   `offline.js`; lazy: `search.js`, `map.js`. In
   `web/app.js`: the search box, search from the
   reader, `route()`, `start()`. To find a function:
-  `grep -n "function name(" web/app.js web/js/*.js`. Code run at load
-  uses only what is defined before it
-  (`scripts/check-load-order.js`, a test). After a change to them,
+  `grep -n "function name(" web/app.js
+  web/js/*.js`. Code run at load uses only what is
+  defined before it (`scripts/check-load-order.js`,
+  a test). After a change to them,
   `scripts/check-pages.py` opens every kind of
   page in a browser and reports errors
   (`--site DIR` for a built copy).
@@ -45,12 +46,12 @@ static site.
   blog post's YouTube video, only once it is played:
   `videoBlock()`, `blog/README.md`); the
   60-character limit applies here too. `wordKey()`
-  in `app.js` must match `normalize()` in the reader
+  in `js/reader.js` must match `normalize()` in the reader
   (a test checks it)
 - Routing: a page is a path under its language
   (`/hy/library`, `/en/read/<book>?line=3`), opened
   with `pushState` (`goTo()`, `hashNow()`,
-  `setRoute()`, `inLang()` in `app.js`; the code
+  `setRoute()`, `inLang()` in `js/core.js`; the code
   still names a page `"#/library"`, without the
   language, and `h()` turns an `href` of that form
   into the path in `LANG` and marks it `data-r`,
@@ -77,8 +78,9 @@ static site.
   words of the pages, one table per language with
   the same keys; `t("key", ...)` gives one in
   `LANG` (else English, else Armenian). **Never
-  write words of the interface in `app.js`**: add a
-  key to all three languages of `UI`
+  write words of the interface in the scripts**
+  (`web/app.js`, `web/js/`): add a key to all
+  three languages of `UI`
   (`tests/test_i18n.py` checks the keys, and that
   every `t("...")` is there). `<html lang>` is
   `LANG`; text of the books, authors' and books'
@@ -107,14 +109,14 @@ static site.
   folder of single files (the Bible) is grouped by
   sub-folder, named in `LIBRARY.tsv`. The Library,
   the reader's back button and `folderHref()` in
-  `app.js` lead there; `up`
+  `js/library.js` lead there; `up`
   gives the links above it; the shelf's and the
   reader's breadcrumbs use the same names
   (`shelf_crumbs()`), and an old `/f/` link to a
   book's folder redirects there. Keep `PAGED` in
-  `app.js` equal to `PARALLEL`
+  `js/library.js` equal to `PARALLEL`
 - The Reference page, Տեղեկատու (`/reference`,
-  `referencePage()`, `bookCard()` in `app.js`;
+  `referencePage()`, `bookCard()` in `js/cards.js`;
   `/api/book-cards?lang=`, `book_cards()` in
   `nxgir_web.py`; on the site
   `data/book-cards/<lang>.json` and `reference/`):
@@ -126,7 +128,8 @@ static site.
   century `century_of()` of the English `written`.
   The kind is also the leather of the book's cover
   in the Library (`library()` gives each book its
-  `kind`; `bookCover()`, `kindChips()` in `app.js`):
+  `kind`; `bookCover()` in `js/library.js`,
+  `kindChips()` in `js/covers.js`):
   a new kind needs a `[data-k]` color in
   `style.css` (a test checks it). The century
   (`century_of()`) is written beside the kind and
@@ -135,10 +138,10 @@ static site.
 - `scripts/nxgir_search.py`: search across the
   library (`/search`; the search box at the top of
   every page but the reader, kept in view on
-  scrolling: `searchBox()`, `searchPage()` in
-  `app.js`; in the reader the word panel's button,
-  `searchWordButton()`, and a button for selected
-  text, `selSearch`): an
+  scrolling: `searchBox()` in `app.js`,
+  `searchPage()` in `js/search.js`; in the reader
+  the word panel's button, `searchWordButton()`,
+  and a button for selected text, `selSearch`): an
   index of `grabar/` and `ashkharhabar/` (not the
   Bible, `LEFT_OUT`) by `loose()` key, which folds
   the classical spelling into the reformed one
@@ -146,11 +149,11 @@ static site.
   (`/api/search`, `/api/search-parts`,
   `/api/lines`; built at start, in a thread) and
   `build-site.py` writes it as `data/search/` and
-  `data/lines/`; the search itself is in `app.js`.
-  `loose()` in `app.js` must match the Python one
+  `data/lines/`; the search itself is in `js/search.js`.
+  `loose()` in `js/reader.js` must match the Python one
   (a test checks it). Above the lines it lists the
   authors and books whose name the words start
-  (`nameHits()`, `nameList()` in `app.js`), an
+  (`nameHits()`, `nameList()` in `js/search.js`), an
   author also by its English and Russian names from
   `authors/` (`/api/authors`); tested in
   `tests/test_search.py`. The plan, what is built
@@ -180,17 +183,19 @@ static site.
   `social_head()`); a part of a book names its
   author and its translation or original, and a
   blog post its author (`AUTHOR`, by line
-  `postMeta()` in `app.js`). `bucket()` and `BUCKETS` must
-  match `app.js` (a test checks it). It also writes
+  `postMeta()` in `js/blog.js`). `bucket()` and
+  `BUCKETS` must match `js/core.js` (a test checks
+  it). It also writes
   `nxgir-site.zip` only with `--zip` (not built now,
   kept for later: `offline_zip()`, the site without
   the pages for search engines and the visit counter,
   with `scripts/offline/`: `serve.py` and `README.txt`;
   the Offline page shows it when `static.js` has
   `NXGIR_DOWNLOAD`). The Offline page (`/offline`,
-  footer link `offlineLink()`, `offlinePage()` in
-  `app.js`) offers the install and the saved copy. The
-  site is also an installable app: `manifest.webmanifest`
+  footer link `offlineLink()` in `js/core.js`,
+  `offlinePage()` in `js/offline.js`) offers the
+  install and the saved copy. The site is also an
+  installable app: `manifest.webmanifest`
   (icons from `scripts/render-icons.py`) and the
   service worker `web/sw.js`, started by
   `startWorker()` on the published site only; the build

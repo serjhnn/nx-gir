@@ -285,7 +285,7 @@ def test_book_cards():
 def test_library_kinds():
     """Every book of the Library has a kind (its
     card's, or its group's), the color of its cover
-    (bookCover() in app.js); each kind has a color
+    (bookCover() in js/library.js); each kind has a color
     in style.css and names in every language."""
     app = App(bs.shelf_files())
     lib = web.library(app)

@@ -40,7 +40,8 @@ BLOG = ROOT / "blog"
 # page offers them: Armenian first
 LANGS = ("hy", "en", "ru")
 # the themes of the posts, in the order the page
-# offers them: app.js has their names (BLOG_THEMES)
+# offers them: js/blog.js has their names
+# (BLOG_THEMES)
 THEMES = ("site", "authors", "books", "tech")
 THEME_RE = re.compile(r"theme: *([a-z]+)")
 # "place: ani, duin": ids of map/places.tsv

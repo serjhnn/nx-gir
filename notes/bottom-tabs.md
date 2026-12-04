@@ -10,7 +10,7 @@ reader (no bar):
 ![built](bottom-tabs/built-pages.jpg)
 
 Code: `TABS`, `MORE`, `tabFor()`, `tabBar()` in
-`web/app.js`; `.tabbar` at the end of `web/style.css`.
+`web/js/home.js`; `.tabbar` at the end of `web/style.css`.
 Below is the original plan.
 
 ## Why

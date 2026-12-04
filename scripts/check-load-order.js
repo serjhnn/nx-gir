@@ -12,7 +12,7 @@
 //   node scripts/check-load-order.js a.js ... -- l.js
 //
 // The files after -- are loaded when needed
-// (need() in app.js), in any order: they run last,
+// (need() in js/core.js), in any order: they run last,
 // and every other file may use their names only in
 // a function that calls need() before (an
 // await need("search") line).

@@ -60,7 +60,7 @@ the list view. Not kept in git.
     BLUR=8 PAPER=candle sh reel/library.sh [out-dir]
 
 (`PAPER`: a paper of the site, `PAPERS` in
-`app.js`; the video is named after it. `BLUR=8`:
+`js/reader.js`; the video is named after it. `BLUR=8`:
 motion blur, 8 shots a frame, the first half of
 them averaged (`SHUTTER=0.5`, as a film camera's
 shutter), the page's own animations slowed 8 times
