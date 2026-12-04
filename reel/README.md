@@ -55,6 +55,10 @@ the kinds drop-down, the Starred and Reading tabs,
 the list view. Not kept in git.
 
     sh reel/library.sh [out-dir]
+    PAPER=candle sh reel/library.sh [out-dir]
+
+(`PAPER`: a paper of the site, `PAPERS` in
+`app.js`; the video is named after it.)
 
 Run from the repository root (Node with Playwright,
 ffmpeg). `library.sh` starts `nxgir web` on a free

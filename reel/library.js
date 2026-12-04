@@ -18,6 +18,9 @@ const path = require("path");
 const { execFileSync } = require("child_process");
 
 const [BASE, OUT] = process.argv.slice(2);
+// a paper of the site (PAPERS in app.js), e.g.
+// PAPER=candle; none: the plain light page
+const PAPER = process.env.PAPER || "";
 const FRAMES = path.join(OUT, "frames");
 
 // a few books starred and read, so the tabs are not
@@ -235,6 +238,14 @@ async function story(p) {
       localStorage.setItem("nxgir-library-tab", "all");
     } catch (e) {}
   });
+  if (PAPER) {
+    await ctx.addInitScript((paper) => {
+      try {
+        localStorage.setItem("nxgir-view",
+          JSON.stringify({ paper }));
+      } catch (e) {}
+    }, PAPER);
+  }
   const p = await ctx.newPage();
   await seed(p.request);
   await p.goto(BASE + "/en/library");
@@ -277,8 +288,8 @@ async function story(p) {
     path.resolve(got[got.length - 1].file) + "'");
   const txt = path.join(OUT, "frames.txt");
   fs.writeFileSync(txt, list.join("\n") + "\n");
-  const mp4 = path.join(OUT,
-    "nxgir-library-reel.mp4");
+  const mp4 = path.join(OUT, "nxgir-library-reel"
+    + (PAPER ? "-" + PAPER : "") + ".mp4");
   execFileSync("ffmpeg", ["-y", "-loglevel", "error",
     "-f", "concat", "-safe", "0", "-i", txt,
     "-f", "lavfi", "-i",
