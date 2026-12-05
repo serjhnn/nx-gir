@@ -584,13 +584,10 @@ function tabFor(hash) {
 }
 
 // Each tab remembers its page and how far it was
-// scrolled (in the tab, one page deep as it goes:
-// Library, a book's page, Readings, Library again
-// returns to the book's page). A book's page is in
-// the tab it was opened from (pageTab()), and a tab
-// remembers only its own pages: a book opened from
-// a cover on the home page is in Home, and Library
-// still opens the Library. The Continue tab
+// scrolled. A book's page is never remembered (it
+// is to go), so Library opens the Library; it is
+// marked as the tab it was opened from (pageTab()).
+// The Continue tab
 // opens the book read last; the reader keeps its own
 // place. Tapping the tab shown scrolls to the top,
 // and from the top goes to the tab's first page.
@@ -627,10 +624,13 @@ function pageTab(hash) {
 }
 
 // a page kept as its tab's place (key: the tab it
-// was shown in), if it is a page of that tab
+// was shown in), if it is a page of that tab and
+// not a book's page (b/, f/)
 function rememberTab(hash, y, key) {
+  const top = hash.split(/[/?]/)[0];
   if (!REMEMBER.includes(key)
-    || tabFor(hash) !== key) return;
+    || tabFor(hash) !== key
+    || ["b", "f"].includes(top)) return;
   tabPlace[key] = { hash, y };
   try {
     sessionStorage.setItem("nxgir-tabs",
