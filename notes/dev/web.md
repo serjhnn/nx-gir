@@ -230,8 +230,9 @@ static site.
   and paper's own ink (`--bar`, `.term` in
   `style.css`); two switches (`termSwitch()`,
   kept in the browser): the last 30 days or the
-  last whole day (`day` in the file: a day of
-  Yerevan, `whole_day()`), counts or
+  last 24 whole hours before the build (`day` in
+  the file, `last_hours()`; GoatCounter's days
+  and hours are Yerevan's), counts or
   percentages. Most
   read, the first shelf of the home page
   (`popularRow()` in `js/home.js`), is

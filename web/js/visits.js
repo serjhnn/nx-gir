@@ -42,7 +42,7 @@ function termCut(s) {
 
 // the choices of the switches at the top (counts
 // or percentages; the last 30 days or the last
-// day), kept in this browser
+// 24 hours), kept in this browser
 const TERM_KEYS = { pct: "nxgir-visits-pct",
   one: "nxgir-visits-day" };
 function termKept(name) {
@@ -119,10 +119,10 @@ async function visitsPage() {
   const books = new Map((lib ? libraryBooks(lib)
     : []).map((b) => [b.id, b]));
   const term = h("div", { class: "term" });
-  // pct: percentages; one: the last day (v.day,
-  // in a file of a build that counts it)
+  // pct: percentages; one: the last hours (v.day,
+  // in a file of a build that counts them)
   const now = { pct: termKept("pct"),
-    one: termKept("one") && !!v.day };
+    one: termKept("one") && !!(v.day && v.day.end) };
   const flip = (name) => (on) => {
     termKeep(name, on);
     now[name] = on;
@@ -139,15 +139,18 @@ async function visitsPage() {
       : v.daily || [];
     const each = t(one ? "vs.hour" : "vs.day");
     term.replaceChildren(
-      termHead(one ? t("vs.oneday", day(P.date, true))
+      termHead(one ? t("vs.hours", P.hours)
         : t("vs.readers", v.days),
-      t("vs.counted", day(v.fetched, true))),
+      one ? t("vs.until", day(P.end.slice(0, 10), true)
+        + ", " + P.end.slice(11))
+        : t("vs.counted", day(v.fetched, true))),
       h("p", {}, P.views + " " + t("vs.views")
         + " · " + P.events + " " + t("vs.events")),
       h("p", { class: "term-spark", title: each,
         "aria-label": each }, spark(bars)),
       h("div", { class: "term-switch" },
-        v.day ? termSwitch(one, [t("vs.days", v.days),
+        v.day && v.day.end ? termSwitch(one,
+          [t("vs.days", v.days),
           t("vs.last")], t("vs.when"), flip("one"))
           : null,
         termSwitch(pct, [t("vs.num"), "%"],

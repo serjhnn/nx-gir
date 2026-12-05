@@ -61,6 +61,8 @@ KEEP = 8
 # the site's days, as GoatCounter counts them: in
 # the time of Yerevan (its settings), no summer time
 ZONE = dt.timezone(dt.timedelta(hours=4))
+# the short span of the page /visits, in hours
+HOURS = 24
 
 
 def when(x):
@@ -72,13 +74,32 @@ def when(x):
     return x.isoformat()
 
 
-def whole_day(day):
-    """The first and last second of a day of the
-    site, as times: GoatCounter takes a date as its
-    midnight, and the end as part of the range."""
-    start = dt.datetime.combine(day, dt.time(), ZONE)
-    end = start + dt.timedelta(days=1, seconds=-1)
-    return start, end
+def last_hours(now, hours=HOURS):
+    """The last whole hours before now, in the time
+    of the site: (their first hour, the hour after
+    them). GoatCounter counts by the hour."""
+    end = now.astimezone(ZONE).replace(
+        minute=0, second=0, microsecond=0
+    )
+    return end - dt.timedelta(hours=hours), end
+
+
+def hourly(stats, start, end):
+    """The counts an hour each from start up to end,
+    from the days of GoatCounter's total."""
+    out = []
+    for x in stats:
+        day = dt.date.fromisoformat(x["day"])
+        for h, n in enumerate(x["hourly"]):
+            at = dt.datetime.combine(day, dt.time(h), ZONE)
+            if start <= at < end:
+                out.append(n)
+    return out
+
+
+def local(at):
+    """A time of the site as "2026-12-05T06:00"."""
+    return at.astimezone(ZONE).strftime("%Y-%m-%dT%H:%M")
 
 
 def get(url, token=""):
@@ -285,26 +306,30 @@ def summary(code, token, start, end, found, fetch):
     }
 
 
-def visits(code, token, today, found, ids, fetch=get):
+def visits(code, token, today, now, found, ids, fetch=get):
     """data/visits.json, for the page /visits
     (visitsPage() in web/js/visits.js): the
     summary() of the last DAYS days (found: their
     hits()), with their counts a day each (daily);
-    and in "day", that of yesterday, the last whole
-    day, with its counts an hour each (hourly) and
-    its most read books (any read once)."""
+    and in "day", that of the last HOURS whole
+    hours before now (from start up to end, times
+    of the site), with their counts an hour each
+    (hourly) and their most read books (any read
+    once)."""
     start = today - dt.timedelta(days=DAYS)
     out = summary(code, token, start, today, found, fetch)
     out["daily"] = [
         [x["day"], x["daily"]] for x in out.pop("stats")
     ]
-    last = today - dt.timedelta(days=1)
-    first, end = whole_day(last)
+    first, after = last_hours(now)
+    # the end is in the range: its last second
+    end = after - dt.timedelta(seconds=1)
     seen = hits(code, token, first, end, fetch)
     day = summary(code, token, first, end, seen, fetch)
-    stats = day.pop("stats")
-    day["date"] = last.isoformat()
-    day["hourly"] = stats[0]["hourly"] if stats else []
+    day["hours"] = HOURS
+    day["start"] = local(first)
+    day["end"] = local(after)
+    day["hourly"] = hourly(day.pop("stats"), first, after)
     day["books"] = rank(seen, ids, least=1)
     return {
         "fetched": today.isoformat(),
@@ -322,12 +347,17 @@ EMPTY = {
 KEYS = {"popular": "books", "visits": "daily"}
 
 
-def counted(ids, code, token, site, today, fetch=get):
+def counted(
+    ids, code, token, site, today, fetch=get, now=None
+):
     """{"popular": data/popular.json, "visits":
     data/visits.json}. popular: {"fetched", "days",
     "books"}, fetched the day it was counted. Each
     is the one the site published last if it cannot
-    be counted now, else an empty one."""
+    be counted now, else an empty one. now: the
+    time of the count (the last hours end there).
+    """
+    now = now or dt.datetime.now(dt.timezone.utc)
     out = {}
     if token:
         # each on its own: one may fail alone
@@ -350,7 +380,13 @@ def counted(ids, code, token, site, today, fetch=get):
         if found is not None:
             try:
                 out["visits"] = visits(
-                    code, token, today, found, ids, fetch
+                    code,
+                    token,
+                    today,
+                    now,
+                    found,
+                    ids,
+                    fetch,
                 )
             except fail:
                 pass

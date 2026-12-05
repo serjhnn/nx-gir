@@ -431,8 +431,10 @@ const UI = {
     "vs.num": "Քանակ",
     "vs.when": "Ժամանակահատված",
     "vs.days": (n) => n + " օր",
-    "vs.last": "Վերջին օրը",
-    "vs.oneday": (d) => "Ընթերցողներ · " + d,
+    "vs.last": "24 ժամ",
+    "vs.hours": (n) => "Ընթերցողներ · վերջին " + n
+      + " ժամը",
+    "vs.until": (d) => "մինչև " + d,
     "vs.hour": "Մեկ սյուն՝ մեկ ժամ",
     "vs.none": "Թվեր դեռ չկան․ հրապարակված կայքը"
       + " դրանք հաշվում է օրը մեկ անգամ։",
@@ -1045,8 +1047,10 @@ const UI = {
     "vs.num": "Count",
     "vs.when": "Period",
     "vs.days": (n) => n + " days",
-    "vs.last": "Last day",
-    "vs.oneday": (d) => "Readers · " + d,
+    "vs.last": "24 hours",
+    "vs.hours": (n) => "Readers · last " + n
+      + " hours",
+    "vs.until": (d) => "until " + d,
     "vs.hour": "A bar an hour",
     "vs.none": "No numbers yet: the published site"
       + " counts them once a day.",
@@ -1662,8 +1666,10 @@ const UI = {
     "vs.num": "Количество",
     "vs.when": "Период",
     "vs.days": (n) => n + " дней",
-    "vs.last": "Последний день",
-    "vs.oneday": (d) => "Читатели · " + d,
+    "vs.last": "24 часа",
+    "vs.hours": (n) => "Читатели · последние " + n
+      + " часа",
+    "vs.until": (d) => "до " + d,
     "vs.hour": "Столбик — один час",
     "vs.none": "Чисел пока нет: опубликованный сайт"
       + " считает их раз в день.",

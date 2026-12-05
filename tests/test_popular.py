@@ -218,9 +218,13 @@ def test_counted():
     }
 
 
+# a time of the count: half past midnight in
+# Yerevan, on the day counted
+NOW = dt.datetime(2026, 12, 5, 0, 30, tzinfo=pop.ZONE)
+
+
 def test_counted_day():
-    # yesterday, the last whole day, from midnight
-    # to midnight in Yerevan
+    # the last 24 whole hours before the count
     asked = []
     fetch = fake()
 
@@ -229,13 +233,15 @@ def test_counted_day():
         return fetch(url, token)
 
     got = pop.counted(
-        IDS, "site", "key", "https://x", TODAY, spy
+        IDS, "site", "key", "https://x", TODAY, spy, NOW
     )
     day = got["visits"]["day"]
-    assert day["date"] == "2026-12-04"
+    assert day["hours"] == 24
+    assert day["start"] == "2026-12-04T00:00"
+    assert day["end"] == "2026-12-05T00:00"
     assert day["hourly"] == [10] + [0] * 23
     assert day["views"] == 23 and day["events"] == 7
-    # a book read once is listed for a day
+    # a book read once is listed for the hours
     assert day["books"] == [{"id": "tatev/one", "reads": 3}]
     span = "start=2026-12-03T20%3A00%3A00Z"
     span += "&end=2026-12-04T19%3A59%3A59Z"
@@ -245,9 +251,18 @@ def test_counted_day():
 
 def test_when():
     assert pop.when(TODAY) == "2026-12-05"
-    start, end = pop.whole_day(TODAY)
-    assert pop.when(start) == "2026-12-04T20:00:00Z"
-    assert pop.when(end) == "2026-12-05T19:59:59Z"
+    at = dt.datetime(2026, 12, 5, 6, 41, tzinfo=pop.ZONE)
+    start, end = pop.last_hours(at)
+    assert pop.when(start) == "2026-12-04T02:00:00Z"
+    assert pop.when(end) == "2026-12-05T02:00:00Z"
+    assert pop.local(end) == "2026-12-05T06:00"
+    # the hours of two days, from start up to end
+    stats = [
+        {"day": "2026-12-04", "hourly": list(range(24))},
+        {"day": "2026-12-05", "hourly": [99] * 24},
+    ]
+    got = pop.hourly(stats, start, end)
+    assert got == list(range(6, 24)) + [99] * 6
 
 
 OLD = {

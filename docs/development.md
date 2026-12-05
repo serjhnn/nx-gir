@@ -40,7 +40,7 @@ sent; its button starts the counting again. While
 it is off, Settings says so, with a link back to
 `/nocount`, and links the page `/visits`: the
 counter's numbers of the last 30 days or of the
-last whole day (page
+last 24 hours before the build (page
 views and reading events, a bar a day, the most
 read books, how long and how far parts are read,
 the languages, screens, countries and referrers),
