@@ -885,6 +885,7 @@ async function book(name, line, found) {
   const data = await api("book?name=" +
     encodeURIComponent(name));
   const title = name.split("/").pop();
+  // the file's name until the book's own is known
   document.title = title + " · " + NAME;
   Object.assign(R, {
     name: "", lines: data.lines.length,
@@ -981,6 +982,10 @@ async function book(name, line, found) {
       .concat(data.label || title);
   R.who = h("div", { class: "readwho", lang: "hy" },
     trail.join(" · "));
+  // the tab: the book, then its author (or the
+  // Bible's part and the Bible)
+  document.title = trail.slice().reverse()
+    .concat(NAME).join(" · ");
   R.end = partEnd(pt);
   if (R.end && R.page < R.pages.length - 1) {
     R.end.style.display = "none";
