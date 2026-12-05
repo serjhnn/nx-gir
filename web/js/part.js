@@ -982,10 +982,14 @@ async function book(name, line, found) {
       .concat(data.label || title);
   R.who = h("div", { class: "readwho", lang: "hy" },
     trail.join(" · "));
-  // the tab: the book, then its author (or the
-  // Bible's part and the Bible)
-  document.title = trail.slice().reverse()
-    .concat(NAME).join(" · ");
+  // the tab: the book (and the part, if there are
+  // more), then its author (or the Bible's part
+  // and the Bible)
+  const tab = trail.slice().reverse();
+  if (pt && pt.total > 1) {
+    tab.splice(1, 0, pt.n + "/" + pt.total);
+  }
+  document.title = tab.concat(NAME).join(" · ");
   R.end = partEnd(pt);
   if (R.end && R.page < R.pages.length - 1) {
     R.end.style.display = "none";
