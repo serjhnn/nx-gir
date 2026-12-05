@@ -178,24 +178,37 @@ def test_build_again_and_not_elsewhere(tmp_path, files):
 
 
 def test_build_popular(tmp_path, files, built):
-    # none counted: an empty list (the page shows no
-    # shelf)
-    most = built / "data" / "popular.json"
-    data = json.loads(most.read_text("utf-8"))
-    assert data == {"fetched": "", "books": []}
+    # none counted: empty lists (the page shows no
+    # shelf, /visits says there are none yet)
+    data = built / "data"
+    most = json.loads((data / "popular.json").read_text())
+    assert most["books"] == [] and not most["fetched"]
+    seen = json.loads((data / "visits.json").read_text())
+    assert seen["daily"] == [] and not seen["fetched"]
     # counted for the books of the Library
     asked = []
 
     def counts(ids):
         asked.append(ids)
-        return {"fetched": "2026-12-05", "books": []}
+        return {
+            "popular": {
+                "fetched": "2026-12-05",
+                "books": [],
+            },
+            "visits": {
+                "fetched": "2026-12-04",
+                "daily": [],
+            },
+        }
 
     out = tmp_path / "site"
     bs.build(out, files, counts=counts)
     assert asked == [set()]
-    most = out / "data" / "popular.json"
-    data = json.loads(most.read_text("utf-8"))
-    assert data["fetched"] == "2026-12-05"
+    data = out / "data"
+    most = json.loads((data / "popular.json").read_text())
+    assert most["fetched"] == "2026-12-05"
+    seen = json.loads((data / "visits.json").read_text())
+    assert seen["fetched"] == "2026-12-04"
 
 
 def test_pages_workflow_token():

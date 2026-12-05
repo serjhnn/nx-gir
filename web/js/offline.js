@@ -219,7 +219,14 @@ function settingsPage() {
           h("small", {}, t("set.statsnote"))),
         h("span", { "aria-hidden": "true" }, "›")),
         // only when /nocount stopped the counting
-        // here, a way back to it (noCountPage())
+        // here: the counter's numbers (/visits) and
+        // a way back to it (noCountPage())
+        notCounted() ? h("a", { class: "set-row",
+          href: "/visits" },
+        h("span", { class: "set-name" },
+          t("vs.h1"), h("small", {}, t("vs.note"))),
+        h("span", { "aria-hidden": "true" }, "›"))
+          : null,
         notCounted() ? h("a", { class: "set-row",
           href: "/nocount" },
         h("span", { class: "set-name" },

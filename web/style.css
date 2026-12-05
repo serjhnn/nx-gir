@@ -7715,3 +7715,73 @@ button.cta-main {
   background: var(--hover);
   color: var(--accent-ink);
 }
+
+/* the page /visits (js/visits.js): the visit
+   counter's numbers in the look of a terminal,
+   in the colors of the theme */
+.term {
+  margin: 1rem 0 2rem;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font: 0.9rem/1.5 ui-monospace, "DejaVu Sans Mono",
+    monospace;
+  overflow-wrap: anywhere;
+}
+.term p {
+  margin: 0.2rem 0;
+}
+.term-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1rem;
+  margin: 1.2rem 0 0.4rem;
+}
+.term-head:first-child {
+  margin-top: 0;
+}
+.term-head h2 {
+  margin: 0;
+  font: inherit;
+  color: var(--accent-ink, var(--accent));
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.term-head span {
+  color: var(--muted);
+}
+.term-spark {
+  color: var(--accent);
+  letter-spacing: 0;
+  white-space: pre;
+  overflow-x: auto;
+}
+.term-rows {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 0 0.8em;
+  align-items: baseline;
+}
+.term-bar {
+  color: var(--accent);
+  white-space: pre;
+}
+.term-n {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.term-rows a {
+  font-family: var(--sans, inherit);
+}
+/* label, bar, number: each as wide as its widest */
+.term-rows.bars {
+  grid-template-columns: auto auto auto;
+  justify-content: start;
+}
+.term-rows.bars > span:first-child,
+.term-rows.bars > span:nth-child(3n + 1) {
+  white-space: nowrap;
+}

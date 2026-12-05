@@ -386,6 +386,7 @@ async function api(path) {
 const LAZY = {
   search: "js/search.js",
   map: "js/map.js",
+  visits: "js/visits.js",
 };
 const lazyLoads = {};
 function need(name) {
@@ -752,6 +753,9 @@ async function staticApi(path) {
   }
   if (route === "popular") {
     return json("data/popular.json");
+  }
+  if (route === "visits") {
+    return json("data/visits.json");
   }
   if (route === "library") {
     return { ...(await json("data/library.json")),

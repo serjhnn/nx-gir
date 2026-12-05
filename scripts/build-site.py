@@ -31,6 +31,8 @@ the same functions (nxgir_web.py):
         books, from the visit counter
         (nxgir_popular.py); empty unless main()
         counts them
+    data/visits.json                the counter's
+        numbers, for the page /visits (the same)
     data/volume/<folder>.json       /api/volume, for each
         folder two or more levels into grabar/ and
         ashkharhabar/
@@ -327,8 +329,8 @@ def build(
     posts in blog (blog/) and the Features page
     (features/) into out; with zip_site, also the
     site as one zip file (offline_zip()); counts,
-    the most read books for the ids of the Library
-    (popular()), or None for none. Returns
+    the visit counter's numbers for the ids of the
+    Library (popular()), or None for none. Returns
     (books, folders, words)."""
     start = time.monotonic()
     out = Path(out)
@@ -367,12 +369,9 @@ def build(
             for a in lib["authors"]
             for b in a["books"]
         }
-        write_json(
-            data / "popular.json",
-            counts(books)
-            if counts
-            else {"fetched": "", "books": []},
-        )
+        counted = counts(books) if counts else pop.EMPTY
+        for name in pop.KEYS:
+            write_json(data / f"{name}.json", counted[name])
         write_json(data / "blog.json", web.blog(app))
         write_json(
             data / "features.json", web.features(app)
@@ -2058,11 +2057,12 @@ def stats(out, words, took, root=ROOT):
 
 
 def popular(books):
-    """The most read of books (ids of the Library):
-    counted by GoatCounter with the token in
-    GOATCOUNTER_TOKEN, else the list the site
+    """The most read of books (ids of the Library)
+    and the visit counter's numbers: counted by
+    GoatCounter with the token in
+    GOATCOUNTER_TOKEN, else those the site
     published last (nxgir_popular.py)."""
-    return pop.popular(
+    return pop.counted(
         books,
         GOATCOUNTER,
         os.environ.get("GOATCOUNTER_TOKEN", ""),

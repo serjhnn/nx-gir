@@ -1341,7 +1341,11 @@ def test_app_scripts():
         assert web.static_file("/" + n), n
     assert "i18n.js" not in names
     lazy = web.lazy_scripts()
-    assert lazy == ["js/search.js", "js/map.js"]
+    assert lazy == [
+        "js/search.js",
+        "js/map.js",
+        "js/visits.js",
+    ]
     for n in lazy:
         assert web.static_file("/" + n), n
         assert n not in names

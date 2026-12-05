@@ -26,7 +26,8 @@ const PAGES = process.argv.length > 3
     "blog", "blog/welcome", "comics",
     "map", "map/bjni", "map3d", "3d/glakavank",
     "features", "about", "contribute", "news",
-    "stats", "offline", "settings", "recent"];
+    "stats", "offline", "settings", "recent",
+    "visits", "nocount"];
 // opened from another page (goTo() in js/core.js): a
 // script loaded when needed (need()) loads then
 const MOVES = [["", "/search?q=թագաւոր"],
@@ -38,6 +39,7 @@ const MOVES = [["", "/search?q=թագաւոր"],
 const LATER = {
   "js/search.js": ["search"],
   "js/map.js": ["map", "3d/"],
+  "js/visits.js": ["visits"],
 };
 const LANGS = ["hy", "en", "ru"];
 // the first part of a page's path that route() in
@@ -46,7 +48,7 @@ const ROUTES = ["", "read", "edit", "new", "search",
   "timeline", "blog", "comics", "3d", "map3d", "map",
   "features", "reference", "contribute", "about",
   "news", "stats", "offline", "settings", "recent",
-  "library", "b", "f"];
+  "library", "b", "f", "nocount", "visits"];
 // clicked, not opened: [page, a link on it]; the
 // page must change without a reload
 const CLICKS = [["", "library"],

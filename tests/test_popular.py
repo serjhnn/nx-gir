@@ -120,71 +120,182 @@ def test_hits_pages():
     assert second[0].endswith("&exclude_paths=1")
 
 
-def test_popular_counted():
-    def fetch(url, token=""):
-        assert token == "key"
-        return page(
-            [
-                hit(
-                    1,
-                    "read/grabar/tatev/one.txt/1min",
-                    3,
-                    True,
-                )
-            ]
-        )
+# what a GoatCounter would answer (fake())
+HITS = [
+    hit(1, "read/grabar/tatev/one.txt/1min", 3, True),
+    hit(2, "read/grabar/tatev/one.txt/5min", 2, True),
+    hit(3, "read/grabar/tatev/one.txt/25%", 2, True),
+    hit(4, "/en/read/grabar/tatev/one.txt", 7),
+    hit(5, "/hy/library", 4),
+    hit(6, "/", 9),
+]
+LISTS = {
+    "total": {
+        "total": 30,
+        "total_events": 7,
+        "stats": [
+            {"day": "2026-12-04", "daily": 10},
+            {"day": "2026-12-05", "daily": 20},
+        ],
+    },
+    "sizes": {
+        "stats": [
+            {"id": "phone", "name": "", "count": 20},
+            {"id": "desktop", "name": "", "count": 10},
+            {"id": "unknown", "name": "", "count": 0},
+        ]
+    },
+    "locations": {
+        "stats": [{"name": "Armenia", "count": 29}]
+    },
+    "toprefs": {
+        "stats": [
+            {"name": "", "count": 25},
+            {"name": "Google", "count": 5},
+        ]
+    },
+}
 
-    got = pop.popular(
-        IDS, "site", "key", "https://x", TODAY, fetch
+
+def fake(down=(), site=None):
+    """A fetch: GoatCounter's answers, but those in
+    down fail; site, what the site published."""
+
+    def fetch(url, token=""):
+        if url.startswith("https://x/"):
+            name = url.rsplit("/", 1)[1][:-5]
+            if site and name in site:
+                return site[name]
+            raise OSError("no site")
+        assert token == "key"
+        what = url.split("/stats/")[1].split("?")[0]
+        if what in down:
+            raise OSError("down")
+        if what == "hits":
+            return page(HITS)
+        return LISTS[what]
+
+    return fetch
+
+
+def test_counted():
+    got = pop.counted(
+        IDS, "site", "key", "https://x", TODAY, fake()
     )
-    assert got == {
+    assert got["popular"] == {
         "fetched": "2026-12-05",
         "days": pop.DAYS,
         "books": [{"id": "tatev/one", "reads": 3}],
     }
+    assert got["visits"] == {
+        "fetched": "2026-12-05",
+        "days": pop.DAYS,
+        "views": 23,
+        "events": 7,
+        "daily": [["2026-12-04", 10], ["2026-12-05", 20]],
+        "minutes": {
+            "1": 3,
+            "5": 2,
+            "15": 0,
+            "30": 0,
+            "60": 0,
+        },
+        "depth": {"25": 2, "50": 0, "75": 0, "100": 0},
+        "langs": {"hy": 4, "en": 7, "ru": 0},
+        "sizes": [["phone", 20], ["desktop", 10]],
+        "countries": [["Armenia", 29]],
+        "refs": [["", 25], ["Google", 5]],
+    }
 
 
 OLD = {
-    "fetched": "2026-11-01",
-    "days": 30,
-    "books": [{"id": "gosh/1-law", "reads": 9}],
+    "popular": {
+        "fetched": "2026-11-01",
+        "days": 30,
+        "books": [{"id": "gosh/1-law", "reads": 9}],
+    },
+    "visits": {
+        "fetched": "2026-11-01",
+        "days": 30,
+        "daily": [["2026-11-01", 5]],
+    },
 }
 
 
-def test_popular_kept():
-    # the counter fails, or no token: the list the
-    # site published last
-    def fetch(url, token=""):
-        if "goatcounter" in url:
-            raise OSError("down")
-        assert url == "https://x/data/popular.json"
-        assert token == ""
-        return OLD
-
+def test_counted_kept():
+    # the counter fails, or no token: what the site
+    # published last
     for token in ("key", ""):
-        got = pop.popular(
-            IDS, "site", token, "https://x", TODAY, fetch
+        got = pop.counted(
+            IDS,
+            "site",
+            token,
+            "https://x",
+            TODAY,
+            fake(down=("hits",), site=OLD),
         )
         assert got == OLD
-
-
-def test_popular_none():
-    def fetch(url, token=""):
-        if "goatcounter" in url:
-            return {"error": "no permission"}
-        raise OSError("no site yet")
-
-    got = pop.popular(
-        IDS, "site", "key", "https://x", TODAY, fetch
+    # one fails alone: only it is the old one
+    got = pop.counted(
+        IDS,
+        "site",
+        "key",
+        "https://x",
+        TODAY,
+        fake(down=("sizes",), site=OLD),
     )
-    assert got == {
-        "fetched": "",
-        "days": pop.DAYS,
-        "books": [],
-    }
+    assert got["popular"]["fetched"] == "2026-12-05"
+    assert got["visits"] == OLD["visits"]
+
+
+def test_counted_none():
+    got = pop.counted(
+        IDS,
+        "site",
+        "key",
+        "https://x",
+        TODAY,
+        fake(down=("hits",)),
+    )
+    assert got == pop.EMPTY
     # nothing that looks like a list is kept
     for bad in ([], {"books": []}, {"fetched": "x"}):
-        assert pop.previous("s", lambda u: bad) is None
+        assert (
+            pop.previous("s", fetch=lambda u: bad) is None
+        )
+    good = {"fetched": "x", "daily": []}
+    assert (
+        pop.previous("s", "visits", "daily", lambda u: good)
+        == good
+    )
+
+
+def test_get_waits(monkeypatch):
+    # too many asks (429): it waits as long as it is
+    # told, then asks again
+    import io
+    import urllib.error
+
+    slept, calls = [], []
+
+    def urlopen(req, timeout):
+        calls.append(req.full_url)
+        if len(calls) == 1:
+            raise urllib.error.HTTPError(
+                req.full_url,
+                429,
+                "Too Many",
+                {"X-Rate-Limit-Reset": "3"},
+                None,
+            )
+        return io.BytesIO(b'{"ok": 1}')
+
+    monkeypatch.setattr(
+        pop.urllib.request, "urlopen", urlopen
+    )
+    monkeypatch.setattr(pop.time, "sleep", slept.append)
+    assert pop.get("https://a/b", "key") == {"ok": 1}
+    assert slept == [4] and len(calls) == 2
 
 
 def js_function(name):
@@ -241,3 +352,30 @@ def test_popular_row():
     assert popular_row(few, 1) is None
     # none counted
     assert popular_row(None, 1) is None
+
+
+def test_term_helpers():
+    # the bars and shares of the page /visits
+    src = (
+        'const SPARK = "▁▂▃▄▅▆▇█", BAR = 20;\n'
+        + js_function("termBar")
+        + js_function("spark")
+        + js_function("share")
+        + "console.log(JSON.stringify(["
+        "termBar(10, 20), termBar(1, 100),"
+        " termBar(0, 5), termBar(20, 20),"
+        " spark([['a', 0], ['b', 1], ['c', 8]]),"
+        " share(3, 4), share(1, 300),"
+        " share(0, 0)]));\n"
+    )
+    got = json.loads(node(src))
+    assert got == [
+        "█" * 10,
+        "▏",
+        "",
+        "█" * 20,
+        " ▂█",
+        "75%",
+        "<1%",
+        "0%",
+    ]

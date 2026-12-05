@@ -405,6 +405,30 @@ const UI = {
     "nc.on": "Այս զննարկչից այցելությունները նորից"
       + " հաշվվում են։",
     "nc.undo": "Նորից հաշվել",
+    // the page /visits (js/visits.js)
+    "vs.h1": "Այցելությունների վիճակագրություն",
+    "vs.note": "GoatCounter-ից, վերջին 30 օրը",
+    "vs.readers": (n) => "Ընթերցողներ · վերջին " + n
+      + " օրը",
+    "vs.counted": (d) => "հաշվված՝ " + d,
+    "vs.views": "էջի դիտում",
+    "vs.events": "ընթերցման իրադարձություն",
+    "vs.day": "Մեկ սյուն՝ մեկ օր",
+    "vs.far": "Որքան են կարդում",
+    "vs.min": (m) => "կարդացել են " + m + " ր",
+    "vs.pct": (p) => "հասել են " + p + "%-ի",
+    "vs.langs": "Կայքի լեզուն",
+    "vs.sizes": "Էկրաններ",
+    "vs.size.phone": "հեռախոս",
+    "vs.size.tablet": "պլանշետ",
+    "vs.size.desktop": "համակարգիչ",
+    "vs.size.desktophd": "մեծ էկրան",
+    "vs.size.unknown": "անհայտ",
+    "vs.countries": "Երկրներ",
+    "vs.refs": "Որտեղից են եկել",
+    "vs.direct": "ուղիղ, հավելված",
+    "vs.none": "Թվեր դեռ չկան․ հրապարակված կայքը"
+      + " դրանք հաշվում է օրը մեկ անգամ։",
     // the Offline page
     "off.h1": "Կարդալ առանց ցանցի",
     "off.here": "Այս օրինակն արդեն աշխատում է այս"
@@ -988,6 +1012,30 @@ const UI = {
     "nc.on": "Visits from this browser are counted"
       + " again.",
     "nc.undo": "Count again",
+    // the page /visits (js/visits.js)
+    "vs.h1": "Visit statistics",
+    "vs.note": "From GoatCounter, the last 30 days",
+    "vs.readers": (n) => "Readers · last " + n
+      + " days",
+    "vs.counted": (d) => "counted " + d,
+    "vs.views": "page views",
+    "vs.events": "reading events",
+    "vs.day": "A bar a day",
+    "vs.far": "How far readers get",
+    "vs.min": (m) => "read " + m + " min",
+    "vs.pct": (p) => "reached " + p + "%",
+    "vs.langs": "Language of the site",
+    "vs.sizes": "Screens",
+    "vs.size.phone": "phone",
+    "vs.size.tablet": "tablet",
+    "vs.size.desktop": "desktop",
+    "vs.size.desktophd": "large screen",
+    "vs.size.unknown": "unknown",
+    "vs.countries": "Countries",
+    "vs.refs": "Came from",
+    "vs.direct": "direct or an app",
+    "vs.none": "No numbers yet: the published site"
+      + " counts them once a day.",
     // the Offline page
     "off.h1": "Read offline",
     "off.here": "This copy already runs on this device:"
@@ -1574,6 +1622,30 @@ const UI = {
     "nc.on": "Посещения из этого браузера снова"
       + " считаются.",
     "nc.undo": "Считать снова",
+    // the page /visits (js/visits.js)
+    "vs.h1": "Статистика посещений",
+    "vs.note": "Из GoatCounter, за последние 30 дней",
+    "vs.readers": (n) => "Читатели · последние " + n
+      + " дней",
+    "vs.counted": (d) => "подсчитано " + d,
+    "vs.views": "просмотров страниц",
+    "vs.events": "событий чтения",
+    "vs.day": "Столбик — один день",
+    "vs.far": "Как далеко читают",
+    "vs.min": (m) => "читали " + m + " мин",
+    "vs.pct": (p) => "дошли до " + p + "%",
+    "vs.langs": "Язык сайта",
+    "vs.sizes": "Экраны",
+    "vs.size.phone": "телефон",
+    "vs.size.tablet": "планшет",
+    "vs.size.desktop": "компьютер",
+    "vs.size.desktophd": "большой экран",
+    "vs.size.unknown": "неизвестно",
+    "vs.countries": "Страны",
+    "vs.refs": "Откуда пришли",
+    "vs.direct": "прямо, приложение",
+    "vs.none": "Чисел пока нет: опубликованный сайт"
+      + " считает их раз в день.",
     // the Offline page
     "off.h1": "Читать офлайн",
     "off.here": "Эта копия уже работает на этом"

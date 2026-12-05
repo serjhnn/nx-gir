@@ -221,8 +221,13 @@ static site.
   in `js/part.js`; `docs/development.md`): the
   hidden page `/nocount` (`noCountPage()`, linked
   from nowhere) stops it in that browser, and
-  Settings then has a line that leads back to it
-  (`settingsPage()` in `js/offline.js`). Most
+  Settings then has two lines: the counter's
+  numbers, `/visits`, and a way back to `/nocount`
+  (`settingsPage()` in `js/offline.js`). `/visits`
+  (`js/visits.js`, loaded when it opens) shows
+  `data/visits.json` and `data/popular.json` in the
+  look of a terminal: text bars in the theme's
+  colors (`.term` in `style.css`). Most
   read, the first shelf of the home page
   (`popularRow()` in `js/home.js`), is
   `data/popular.json`, written by `build-site.py`

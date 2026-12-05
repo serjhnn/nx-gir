@@ -453,6 +453,9 @@ async function route() {
       settingsPage();
     } else if (hash === "nocount") {
       noCountPage();
+    } else if (hash === "visits") {
+      await need("visits");
+      await visitsPage();
     } else if (hash === "recent") {
       await recentPage();
     } else if (hash === "library"
