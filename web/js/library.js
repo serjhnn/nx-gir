@@ -121,16 +121,6 @@ function readingList(items) {
   return list;
 }
 
-// the top of the home page: the books read last
-function recentCard(items) {
-  return h("section", { class: "recent",
-    lang: LANG },
-    h("h2", {}, t("recent.go")),
-    readingList(items),
-    h("p", { class: "more" },
-      h("a", { href: "#/recent" }, t("recent.all"))));
-}
-
 async function recentPage() {
   const data = await api("recent");
   document.title = t("nav.recent") + " · " + NAME;
@@ -437,6 +427,13 @@ function watchNames(el) {
   return el;
 }
 
+// where a book of the Library opens: a long one on
+// its page, a short one in the reader
+function libraryHref(b) {
+  return b.parts > 1 ? folderHref(dirOf(b.first))
+    : "#/read/" + enc(b.first);
+}
+
 function libraryRow(b, by) {
   const meta = h("span", { class: "meta",
     lang: LANG });
@@ -447,11 +444,8 @@ function libraryRow(b, by) {
         : t("lib.done") + " " + b.done + "/"
           + b.parts));
   }
-  // a long book opens on its page, a short one in
-  // the reader
   const a = h("a", { class: "row",
-    href: b.parts > 1 ? folderHref(dirOf(b.first))
-      : "#/read/" + enc(b.first) },
+    href: libraryHref(b) },
   bookCover(b),
   h("span", { class: "name" }, b.name,
     by ? h("span", { class: "by" }, by) : null),

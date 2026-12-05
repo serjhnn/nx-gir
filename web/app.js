@@ -120,8 +120,8 @@ function setStick() {
     (home ? head : 0) + box + "px");
 }
 
-// a page's parts with the search box: under the menu
-// buttons on the top page, else first; the results
+// a page's parts with the search box: under the
+// first shelf on the top page, else first; the results
 // page has its own
 function withSearch(kids) {
   kids = kids.filter((k) => k != null);
@@ -137,9 +137,13 @@ function withSearch(kids) {
     return kids;
   }
   const box = searchBox("");
-  const at = kids.findIndex((k) => k.classList
-    && k.classList.contains("menu-bar"));
-  kids.splice(at + 1, 0, box);
+  // on the top page: under its first shelf of
+  // covers, else under its picture
+  const at = ["shelf-row", "going", "top-banner"]
+    .map((c) => kids.findIndex((k) => k.classList
+      && k.classList.contains(c)))
+    .find((i) => i >= 0);
+  kids.splice(at == null ? 0 : at + 1, 0, box);
   return kids;
 }
 

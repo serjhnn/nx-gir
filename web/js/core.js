@@ -337,6 +337,10 @@ const ICONS = {
     + " 0-13z", "M16 16l4.5 4.5"],
   // an arrow head: a folded list
   fold: ["M9 6l6 6l-6 6"],
+  // arrow heads to the sides: a shelf of covers
+  // scrolled (coverRow())
+  prev: ["M15 6l-6 6l6 6"],
+  next: ["M9 6l6 6l-6 6"],
   // up and down: the found one before, after
   up: ["M6 15l6-6l6 6"],
   down: ["M6 9l6 6l6-6"],

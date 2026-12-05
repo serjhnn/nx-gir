@@ -585,6 +585,31 @@ function openParts(li, b) {
   });
 }
 
+// the kinds of books, by id, in LANG
+function kindNamesOf(data) {
+  const names = {};
+  for (const k of data.kinds || []) {
+    names[k.id] = k.name[LANG] || k.name.en;
+  }
+  return names;
+}
+
+// the books of /api/library in its order, each
+// with what its cover names: the author and the
+// kind (bookCover())
+function libraryBooks(data, names) {
+  names = names || kindNamesOf(data);
+  const out = [];
+  for (const a of data.authors) {
+    for (const b of a.books) {
+      b.author = a.name;
+      b.kindName = names[b.kind] || "";
+      out.push(b);
+    }
+  }
+  return out;
+}
+
 async function libraryPage(who) {
   const [data, recent, marked] = await Promise.all([
     api("library"),
@@ -593,19 +618,12 @@ async function libraryPage(who) {
   ]);
   document.title = t("nav.library") + " · " + NAME;
   let stars = data.stars || [];
-  // the kinds of books, by id, in LANG
-  const kindNames = {};
-  for (const k of data.kinds || []) {
-    kindNames[k.id] = k.name[LANG] || k.name.en;
-  }
+  const kindNames = kindNamesOf(data);
+  libraryBooks(data, kindNames);
   // first file -> the book and its author
   const books = new Map();
   for (const a of data.authors) {
     for (const b of a.books) {
-      // its cover names the author and the kind
-      // (bookCover())
-      b.author = a.name;
-      b.kindName = kindNames[b.kind] || "";
       books.set(b.first,
         { b, by: byLine(b.with, a.name) });
     }

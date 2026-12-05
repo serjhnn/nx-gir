@@ -828,33 +828,153 @@ h1 {
   text-decoration: none;
 }
 
-/* the menu buttons of the top page: one line to
-   swipe on a phone, with a dot per button under it,
-   wrapped on a wide screen (menuBar() in js/home.js) */
-.menu-bar {
-  margin: 0.5rem 0 0.9rem;
-}
-.lib-btn {
-  margin: 0;
-  padding: 0.5rem 0 0.35rem;
+/* the top of the home page (continueCard() in
+   js/home.js): the book read last, its cover large */
+.going {
   display: flex;
-  flex-wrap: nowrap;
-  gap: 0.5rem;
-  overflow-x: auto;
-  scrollbar-width: none;
+  align-items: center;
+  gap: 1.1rem;
+  margin: 0.5rem 0 1.25rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
 }
-.lib-btn::-webkit-scrollbar {
-  display: none;
-}
-.lib-btn .icon-btn {
+.going-cover {
   flex: none;
 }
-@media (min-width: 700px) {
-  .wide .lib-btn {
-    flex-wrap: wrap;
-    overflow-x: visible;
-  }
+.going-cover .cover {
+  width: 7.4rem;
 }
+.going-text {
+  flex: 1;
+  min-width: 0;
+}
+.going h2 {
+  margin: 0;
+  font: 500 0.8rem/1.3 var(--sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.going-name {
+  margin: 0.2rem 0 0;
+  font: 600 1.25rem/1.25 var(--serif);
+}
+.going-by,
+.going-at {
+  margin: 0.15rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.going .progress {
+  width: 100%;
+  max-width: 16rem;
+  margin: 0.7rem 0 0.2rem;
+}
+.going-go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  margin: 0.7rem 0 0;
+  font-size: 0.9rem;
+}
+.going-go a {
+  color: var(--accent-ink);
+  text-decoration: none;
+}
+.going-go .go-btn {
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+}
+
+/* the shelves of covers on the home page (coverRow()
+   in js/home.js): a line to swipe; ‹ › on a wide
+   screen */
+.shelf-row {
+  margin: 1.1rem 0 0.6rem;
+  --cw: 5.4rem;
+}
+.shelf-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.4rem;
+}
+.shelf-head h2 {
+  margin: 0;
+  font: 600 1.15rem/1.3 var(--serif);
+}
+.shelf-head a {
+  flex: none;
+  color: var(--accent-ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.row-wrap {
+  position: relative;
+}
+.cover-row {
+  display: flex;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0.35rem 0.2rem 0.9rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 0.2rem;
+  scrollbar-width: none;
+}
+.cover-row::-webkit-scrollbar {
+  display: none;
+}
+.cover-row li {
+  flex: none;
+  scroll-snap-align: start;
+}
+.cover-row a {
+  display: block;
+}
+.cover-row .cover {
+  width: var(--cw);
+}
+.cover-row a:hover .cover,
+.cover-row a:focus-visible .cover {
+  transform: translateY(-3px);
+}
+.row-arrow {
+  display: none;
+  position: absolute;
+  top: calc(var(--cw) * 0.75 - 0.9rem);
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 2px 8px var(--shadow);
+  cursor: pointer;
+}
+.row-arrow svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.row-arrow.l { left: -1.1rem; }
+.row-arrow.r { right: -1.1rem; }
+@media (min-width: 700px) {
+  .wide .shelf-row { --cw: 7rem; }
+  .wide .row-arrow { display: flex; }
+  .wide .row-arrow[hidden] { display: none; }
+}
+
 /* the language slider in the top bar (langButton() in
    js/core.js): three links, a tinted thumb with an accent
    outline slides under the current one (--i, 0 to 2) */
@@ -1141,35 +1261,6 @@ body.home .bar::before,
 .scrolled body.home .bar {
   box-shadow: 0 1px 0 var(--rule);
 }
-.menu-dots {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 12px;
-  padding-bottom: 0.3rem;
-}
-.menu-dots[hidden] {
-  display: none;
-}
-.menu-dots span {
-  width: 6px;
-  height: 6px;
-  margin: 0 4px;
-  border-radius: 50%;
-  background: var(--rule);
-  transition: background 0.2s, transform 0.2s;
-}
-.menu-dots span.on {
-  background: var(--accent);
-  transform: scale(1.25);
-}
-.lib-btn .icon-btn {
-  color: var(--accent-ink);
-  border-color: var(--accent);
-  font-size: 0.95rem;
-  padding: 8px 14px;
-}
-
 /* #/blog: the posts, newest first */
 .blog .post {
   margin: 0 0 2rem;

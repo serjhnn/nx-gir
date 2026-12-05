@@ -23,7 +23,11 @@ static site.
   `web/js/`: `core.js` helpers, addresses
   (`goTo()`, `h()`, `api()`, `need()`), the
   published copy, theme, language; `home.js` top
-  page, menus, tab bar, side menu, banners;
+  page (the book read last, `continueCard()`;
+  shelves of covers to swipe, `coverRows()`: the
+  translated books, then the `HOME_KINDS` kinds
+  with the most), menus, tab bar, side menu,
+  banners;
   `library.js` readings, a book's page, Library;
   `covers.js`; `news.js` timeline, contribute,
   about, announcements; `cards.js` author and book

@@ -237,6 +237,12 @@ const UI = {
       + " կմնա, և նորից բացելիս այն կվերադառնա ցանկ։",
     "recent.go": "Շարունակել կարդալ",
     "recent.all": "Բոլոր ընթերցումները →",
+    "home.translated": "Թարգմանված գրքեր",
+    "home.all": "Բոլորը →",
+    "home.part": (n, of, pct) => "Մաս " + n + "/" + of
+      + " · " + pct + "%",
+    "home.prev": "Նախորդները",
+    "home.next": "Հաջորդները",
     "recent.h1": "Իմ ընթերցումները",
     "recent.static": "Պահված է միայն այս դիտարկիչում",
     "recent.local": "Այս համակարգչում",
@@ -270,11 +276,6 @@ const UI = {
       + " գրեք նախագծի հեղինակին՝ ",
     "intro.contacts": "Բոլոր կոնտակտները →",
     "tip.label": "Հուշում",
-    "tip.lib.a": "Գրադարանում սեղմեք",
-    "tip.lib.b": "հեղինակի անվան կողքին՝ նրա մասին"
-      + " կարդալու, կամ",
-    "tip.lib.c": "շապիկի անկյունում՝ գրքի մասին"
-      + " կարդալու։",
     // the Library
     "lib.done": "թարգմանված",
     "lib.bookpage": "Գրքի էջը →",
@@ -809,6 +810,12 @@ const UI = {
       + " back to the list.",
     "recent.go": "Continue reading",
     "recent.all": "All readings →",
+    "home.translated": "Translated books",
+    "home.all": "All →",
+    "home.part": (n, of, pct) => "Part " + n + "/" + of
+      + " · " + pct + "%",
+    "home.prev": "Back",
+    "home.next": "More",
     "recent.h1": "My readings",
     "recent.static": "Kept in this browser only",
     "recent.local": "On this computer",
@@ -841,11 +848,6 @@ const UI = {
       + " questions, ideas or mistakes found: ",
     "intro.contacts": "All contacts →",
     "tip.label": "Tip",
-    "tip.lib.a": "In the Library, tap",
-    "tip.lib.b": "beside an author's name to read about"
-      + " the author, and",
-    "tip.lib.c": "on a cover's corner to read about"
-      + " the book.",
     // the Library
     "lib.done": "translated",
     "lib.bookpage": "Book page →",
@@ -1388,6 +1390,12 @@ const UI = {
       + " список, когда вы откроете её снова.",
     "recent.go": "Продолжить чтение",
     "recent.all": "Всё чтение →",
+    "home.translated": "Переведённые книги",
+    "home.all": "Все →",
+    "home.part": (n, of, pct) => "Часть " + n + "/" + of
+      + " · " + pct + "%",
+    "home.prev": "Назад",
+    "home.next": "Дальше",
     "recent.h1": "Моё чтение",
     "recent.static": "Хранится только в этом браузере",
     "recent.local": "На этом компьютере",
@@ -1420,11 +1428,6 @@ const UI = {
       + " ошибками пишите автору проекта: ",
     "intro.contacts": "Все контакты →",
     "tip.label": "Совет",
-    "tip.lib.a": "В Библиотеке нажмите",
-    "tip.lib.b": "рядом с именем автора, чтобы прочитать"
-      + " об авторе, или",
-    "tip.lib.c": "в углу обложки, чтобы прочитать"
-      + " о книге.",
     // the Library
     "lib.done": "переведено",
     "lib.bookpage": "Страница книги →",

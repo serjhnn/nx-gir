@@ -41,26 +41,134 @@ function folderRow(item) {
     plural(item.size, item.unit || "book")));
 }
 
+// the top of the home page, as on an e-reader: the
+// book read last, with its cover, where it stopped
+// and a button to go on; null when nothing of the
+// Library was read (items: /api/recent, books:
+// libraryBooks()). A translation is found by its
+// classical text's file
+function continueCard(items, books) {
+  let r = null;
+  let b = null;
+  for (const it of items) {
+    const name = it.name.replace(/^ashkharhabar\//,
+      "grabar/");
+    b = books.find((x) => x.first === name
+      || name.startsWith("grabar/" + x.id + "/"));
+    if (b) {
+      r = it;
+      break;
+    }
+  }
+  if (!r) return null;
+  const pct = r.progress || 0;
+  // a part of a book: "Title · 3/4"
+  const m = / · (\d+)\/(\d+)$/.exec(r.title);
+  const n = m ? +m[1] : 1;
+  const of = m ? +m[2] : 1;
+  const fill = h("span");
+  fill.style.width = Math.round(
+    ((n - 1) * 100 + pct) / of) + "%";
+  const to = "#/read/" + enc(r.name);
+  return h("section", { class: "going",
+    lang: LANG },
+  h("a", { class: "going-cover", href: to,
+    tabindex: "-1", "aria-hidden": "true" },
+  bookCover(b)),
+  h("div", { class: "going-text" },
+    h("h2", {}, t("recent.go")),
+    h("p", { class: "going-name", lang: "hy" },
+      b.name),
+    h("p", { class: "going-by", lang: "hy" },
+      b.author || ""),
+    h("span", { class: "progress", role: "img",
+      "aria-label": t("pct.read", pct) }, fill),
+    h("p", { class: "going-at" }, m
+      ? t("home.part", n, of, pct) : pct + "%"),
+    h("p", { class: "going-go" },
+      h("a", { class: "go-btn", href: to },
+        t("nav.continue")),
+      h("a", { href: "#/recent" },
+        t("recent.all")))));
+}
+
+// how many kinds have a shelf of their own on the
+// home page, and how many translated books a kind
+// needs for one
+const HOME_KINDS = 3;
+const HOME_KIND_MIN = 3;
+
+// the shelves of the home page: the translated
+// books, then those of the kinds with the most of
+// them (books: libraryBooks(), in its order)
+function coverRows(books) {
+  const done = books.filter((b) => b.done > 0);
+  if (!done.length) return [];
+  const count = {};
+  for (const b of done) {
+    if (b.kind && b.kind !== "bible") {
+      count[b.kind] = (count[b.kind] || 0) + 1;
+    }
+  }
+  const kinds = Object.keys(count)
+    .filter((k) => count[k] >= HOME_KIND_MIN)
+    .sort((x, y) => count[y] - count[x])
+    .slice(0, HOME_KINDS);
+  return [coverRow(t("home.translated"), done,
+    "#/library"),
+  ...kinds.map((k) => coverRow(
+    done.find((b) => b.kind === k).kindName,
+    done.filter((b) => b.kind === k)))];
+}
+
+// a shelf: its title, a link to all (to), and
+// covers in a line to swipe, with ‹ › to scroll it
+// on a wide screen
+function coverRow(title, books, to) {
+  const row = h("ul", { class: "cover-row" },
+    ...books.map((b) => h("li", {},
+      h("a", { href: libraryHref(b), title: b.title,
+        "aria-label": b.name + " · " + b.author },
+      bookCover(b)))));
+  const step = (dir) => () => row.scrollBy({
+    left: dir * row.clientWidth * 0.8,
+    behavior: "smooth" });
+  const arrow = (dir, ic, label) => {
+    const btn = h("button", { type: "button",
+      class: "row-arrow " + (dir < 0 ? "l" : "r"),
+      "aria-label": t(label), title: t(label) },
+    icon(ICONS[ic]));
+    btn.addEventListener("click", step(dir));
+    return btn;
+  };
+  const prev = arrow(-1, "prev", "home.prev");
+  const next = arrow(1, "next", "home.next");
+  const update = () => {
+    const max = row.scrollWidth - row.clientWidth;
+    prev.hidden = row.scrollLeft <= 1;
+    next.hidden = row.scrollLeft >= max - 1;
+  };
+  row.addEventListener("scroll", update,
+    { passive: true });
+  if (window.ResizeObserver) {
+    new ResizeObserver(update).observe(row);
+  }
+  return h("section", { class: "shelf-row",
+    lang: LANG },
+  h("div", { class: "shelf-head" },
+    h("h2", {}, title),
+    to ? h("a", { href: to }, t("home.all"))
+      : null),
+  h("div", { class: "row-wrap" }, row, prev, next));
+}
+
 // where visitors can write: kept in parts and put
 // together only in the page, so that programs
 // gathering addresses from the files do not find it
 const CONTACT = ["nxgir.lib", "gmail.com"];
 
-// the menu items: the row on the top page and the
-// list the ☰ button of the top bar opens
-// (labels: keys of UI in i18n.js)
-const MENU = [
-  ["#/library", "book", "nav.library"],
-  ["#/reference", "cards", "nav.reference"],
-  ["#/blog", "pen", "nav.blog"],
-  ["#/comics", "panels", "nav.comics"],
-  ["#/map", "map", "nav.map"],
-  ["#/features", "tick", "nav.features"],
-  ["#/contribute", "join", "nav.contribute"],
-  ["#/news", "horn", "nav.news"],
-  ["#/settings", "gear", "nav.settings"],
-];
-
+// a link of the ☰ list: its address, icon and the
+// key of its label (UI in i18n.js)
 function menuLink([href, ic, label]) {
   return h("a", { class: "icon-btn", href },
     icon(ICONS[ic]), t(label));
@@ -103,15 +211,6 @@ function tip(...kids) {
 function tipIcon(name) {
   return h("span", { class: "tip-ic" },
     icon(ICONS[name]));
-}
-
-// the tip under the menu of the top page: what the
-// scroll and a cover's i of the Library open
-function libraryTip() {
-  return tip(t("tip.lib.a") + " ", tipIcon("scroll"),
-    " " + t("tip.lib.b") + " ",
-    h("span", { class: "tip-ic" }, infoMark()),
-    " " + t("tip.lib.c"));
 }
 
 // the newest steps of the timeline, in English
@@ -163,10 +262,16 @@ async function shelf(folder) {
     return;
   }
   const q = encodeURIComponent(folder);
-  const [data, last] = await Promise.all([
+  const [data, last, lib] = await Promise.all([
     api("shelf?folder=" + q),
     folder ? null : api("recent?n=" + RECENT)
+      .catch(() => null),
+    folder ? null : api("library")
       .catch(() => null)]);
+  const books = lib ? libraryBooks(lib) : [];
+  const going = folder ? null
+    : continueCard(last ? last.items : [], books);
+  const rows = folder ? [] : coverRows(books);
   // the top page: its top bar is pinned (CSS)
   document.body.classList.toggle("home", !folder);
   const title = folder
@@ -183,18 +288,16 @@ async function shelf(folder) {
     folder ? null : h("h1", { class: "sr-only" },
       "nxGir · ", h("span", { lang: "hy" },
         "Նախագիր")),
-    // at the top: the picture, the Library and the
-    // other pages, what was read last, then the
-    // welcome
-    folder ? null : topBanner(),
-    folder ? null : menuBar(...MENU.map(menuLink)),
-    folder ? null : libraryTip(),
+    // at the top: the book being read (else the
+    // picture), the shelves of covers (the search
+    // box under the first, withSearch()), the news,
+    // then the welcome
+    folder ? null : going || topBanner(),
+    ...rows,
     ...(folder ? [] : NEWS.slice(0, 3).map(
       (a) => newsBanner(a))),
     folder ? null : joinBanner(),
     folder ? null : mapBanner(),
-    last && last.items.length
-      ? recentCard(last.items) : null,
     folder ? null : intro(data.news),
     // the top page has no list of folders: it is
     // at the bottom of #/stats
@@ -210,34 +313,6 @@ async function shelf(folder) {
       t("new.text"))) : null,
     folder ? shelfList(data) : null
   );
-}
-
-// the menu buttons of the top page. On a phone
-// they are one line to swipe, with a dot per button
-// under it (the one in view is filled); the dots
-// are hidden when all the buttons fit
-function menuBar(...links) {
-  const row = h("p", { class: "lib-btn", lang: "hy" },
-    ...links);
-  const dots = h("div", { class: "menu-dots",
-    "aria-hidden": "true" },
-  ...links.map(() => h("span", {})));
-  const update = () => {
-    const max = row.scrollWidth - row.clientWidth;
-    dots.hidden = max <= 1;
-    const k = max > 0 ? Math.round(
-      row.scrollLeft / max * (links.length - 1)) : 0;
-    [...dots.children].forEach((d, i) =>
-      d.classList.toggle("on", i === k));
-  };
-  row.addEventListener("scroll", update,
-    { passive: true });
-  if (window.ResizeObserver) {
-    new ResizeObserver(update).observe(row);
-  } else {
-    window.addEventListener("resize", update);
-  }
-  return h("div", { class: "menu-bar" }, row, dots);
 }
 
 // the ☰ button in the top bar: it opens all the

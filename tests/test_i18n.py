@@ -74,7 +74,7 @@ def used_keys():
     """The keys app.js asks t() for by name."""
     js = web_js()
     keys = set(re.findall(r'\bt\("([\w.]*\w)"', js))
-    # MENU, TABS, MORE: labels that are keys
+    # TABS, MORE: labels that are keys
     keys |= set(re.findall(r'"(nav\.\w+)"', js))
     return keys
 

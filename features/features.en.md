@@ -40,8 +40,11 @@ Tapping a word also highlights the whole sentence it belongs to, so long Grabar 
 
 ## Where you stopped
 
-The site remembers where you stopped reading each book, in this browser. The home page shows what you read last under Continue reading, with how far you got; open a book and it starts where you left it. All your readings are on the Readings page.
+The site remembers where you stopped reading each book, in this browser. The home page opens on the book you read last, with its cover, how far you got and a Continue button; open a book and it starts where you left it. All your readings are on the Readings page.
 
+## A home page of covers
+
+The home page is laid out like an e-reader. At the top is the book you read last, its cover large, with the part and how far you got and a button to go on; before you have read anything, the picture stands there instead. Below are shelves of covers to swipe: the translated books, then those of the kinds with the most of them, such as Science and History. Tap a cover to open the book; on a computer the arrows at the sides scroll a shelf, and All opens the Library.
 ## Tabs at the bottom of a phone
 
 On a phone, a bar at the bottom of every page leads to the Home page, the Library, the book you read last (Continue) and the Reference; More opens the other pages (your Readings, the Blog, the Map, Comics, Features, Timeline and more). In the reader it stays too; on the Settings page you can have it step aside while you scroll down, to leave the room to the text, and come back when you scroll up. Each tab remembers where you were in it, and a second tap scrolls it to the top.
@@ -56,7 +59,7 @@ Every long book has a page of its own: open it from the Library to see all its p
 
 ## Comics
 
-Կոմիքսներ on the home page opens a page of comic series made from the books of the Library: each page of a series is a picture with a note under it giving the line of the book it retells, and below are a short explanation of the story and where to read it. The first series, Vasak and the Seven Wolves, is from Smbat Sparapet's Taregirk.
+Comics, in the menu (on a phone under More), opens a page of comic series made from the books of the Library: each page of a series is a picture with a note under it giving the line of the book it retells, and below are a short explanation of the story and where to read it. The first series, Vasak and the Seven Wolves, is from Smbat Sparapet's Taregirk.
 
 ## Map
 
@@ -96,8 +99,6 @@ The Library page lists the Grabar books by author, with how many parts each has 
 
 The scroll beside an author's name opens a short card about them: when and where they lived, what they wrote, their places on the map and a blog post about them. The card is in Armenian, English and Russian. The scroll is in the Library, on a book's page and in the search. Claude wrote the cards, and a card says so until a person has reviewed it.
 
-On the home page, a framed Tip under the menu says what the scroll and a cover's i do in the Library: tap them to read about an author or a book.
-
 ## About the books
 
 Every book in the Library has a card of its own: the small i in its cover's top left corner opens the card. It tells when the book was written, what it is and what is in it, in the same three languages. The rest of the cover still opens the book. A book written by two authors shows both names, the earlier first, each with its own card: «Պատմութիւն Տարաւնոյ» is by Զենոբ Գլակ and Յովհան Մամիկոնեան, and its card tells which sections each wrote.
@@ -116,11 +117,11 @@ Offline at the bottom of every page leads to two ways to read with no network: i
 
 ## Become a contributor
 
-Միանալ on the home page, and the banner with the reader under the tree below it, open a page on how to help: make first drafts of translations with AI, read them beside the Grabar to correct them, or bring texts and words.
+The banner with the reader under the tree on the home page, and Join in the menu, open a page on how to help: make first drafts of translations with AI, read them beside the Grabar to correct them, or bring texts and words.
 
 ## Announcements
 
-Հայտարարություններ on the home page, and the banner with Smbat Sparapet below it, open a page on what is new on the shelf, with a picture, a story and links to the books; the first is on Smbat Sparapet and his two books, the Datastanagirk and the Taregirk.
+The banner with Smbat Sparapet on the home page, and Announcements in the menu, open a page on what is new on the shelf, with a picture, a story and links to the books; the first is on Smbat Sparapet and his two books, the Datastanagirk and the Taregirk.
 
 ## Armenian, English or Russian
 
