@@ -312,14 +312,14 @@ def shelf_crumbs(app, folder):
     crumbs = []
     for i in range(len(parts) - 1):
         at = "/".join(parts[: i + 1])
-        to = "#/f/" + at
+        to = "/f/" + at
         if parts[0] in PARALLEL and i >= 1:
             # a book's page, or an author's if it is
             # Bible-like
             if i >= 2 or flat_author(
                 app, parts[0], parts[1]
             ):
-                to = "#/b/" + at
+                to = "/b/" + at
         crumbs.append(
             {"label": labels[i], "folder": at, "to": to}
         )
@@ -555,11 +555,11 @@ def book_cards(app, lang=None):
                 v,
             )
             if cid != b["id"]:
-                to = "#/" + a["folder"].join(["b/", ""])
+                to = "/" + a["folder"].join(["b/", ""])
             elif b["parts"] > 1:
-                to = "#/b/" + b["first"].rpartition("/")[0]
+                to = "/b/" + b["first"].rpartition("/")[0]
             else:
-                to = "#/read/" + b["first"]
+                to = "/read/" + b["first"]
             people = b["with"] + [
                 {"id": who, "name": a["name"]}
             ]
@@ -963,11 +963,11 @@ def up_links(app, folder):
     [{label, to}]."""
     top, _, key = folder.partition("/")
     who = key.partition("/")[0]
-    up = [{"label": "Գրադարան", "to": "#/library"}]
+    up = [{"label": "Գրադարան", "to": "/library"}]
     if "/" not in key:
         return up
     flat = flat_author(app, top, who)
-    to = f"#/b/{top}/{who}" if flat else f"#/library/{who}"
+    to = f"/b/{top}/{who}" if flat else f"/library/{who}"
     # a book's co-authors before its author
     people = coauthors(app, key)
     up.append({"label": author_label(people), "to": to})

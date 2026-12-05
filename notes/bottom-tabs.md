@@ -43,10 +43,10 @@ Reader (right: word panel open, bar visible). See
 
 | Tab | Icon | Goes to | Active on |
 | --- | --- | --- | --- |
-| Գրադարան | book | `#/library` | `#/`, `library`, `b/`, `f/` |
-| Բլոգ | pen | `#/blog` | `blog/*`, `comics/*` |
-| Քարտեզ | map | `#/map` | `map/*` |
-| Որոնում | search | `#/search` | `search` |
+| Գրադարան | book | `/library` | `/`, `library`, `b/`, `f/` |
+| Բլոգ | pen | `/blog` | `blog/*`, `comics/*` |
+| Քարտեզ | map | `/map` | `map/*` |
+| Որոնում | search | `/search` | `search` |
 | Ավելին | menu | opens a sheet | the rest |
 
 "Ավելին" (More) opens a sheet from the bottom with the
@@ -57,7 +57,7 @@ of the top page (`headerMenu()`), which then is not
 needed on a phone.
 
 Open question for the user: is Search better than
-Readings (`#/recent`, "continue where I stopped") as
+Readings (`/recent`, "continue where I stopped") as
 the fourth tab? Search already has a box at the top of
 every page, so Readings may be the more useful tab.
 

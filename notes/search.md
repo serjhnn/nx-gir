@@ -111,7 +111,7 @@ results).
   under the heading and holds the search (2). The word panel in the
   reader gets "Որոնել ամբողջ գրադարանում ·
   1074" under the ‹ › of the part (6).
-- **Results** (`#/search?q=...`, 2): the count
+- **Results** (`/search?q=...`, 2): the count
   (`892 տող · 40 հեղինակ · 58 գիրք`), the filters
   Բոլորը / Գրաբար / Աշխարհաբար with their counts,
   Գրաբար chosen at first (`&in=` keeps another
@@ -133,7 +133,7 @@ results).
 - **A phrase** (4): a hint under the box says what
   the quotes do.
 - **In the reader** (5): a result opens the part at
-  its line (`#/read/<part>?line=N`, as now), with
+  its line (`/read/<part>?line=N`, as now), with
   the word marked, and a strip under the reading
   tools: `Որոնում՝ թագավոր · արդյունք 37 / 1074`,
   ‹ › to the next result (into the next part or

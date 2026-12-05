@@ -46,9 +46,10 @@ read by `scripts/nxgir_blog.py`. Content, not code.
   prompt: a panel apart from the text with a Copy
   button, for text a reader pastes elsewhere.
 - Lines starting `- ` are a list (one item a line).
-- A line `[text](#/3d/glakavank)` on its own is a
-  link to a page of the site (a path as `h()` takes
-  it, starting `#/`).
+- A line `[text](/3d/glakavank)` on its own is a
+  link to a page of the site: its path without the
+  language, as `h()` takes it, starting `/`. The
+  old form, `(#/3d/glakavank)`, still works.
 - First line: `# Title`. Then paragraphs, split by
   empty lines; `## ` starts a subheading. No other
   Markdown for now: the text is shown as it is.

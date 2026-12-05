@@ -52,7 +52,7 @@ function searchHref(q, where, open, forms, mode, deep,
   if (open && open.size) {
     p.set("open", [...open].join(","));
   }
-  return "#/search?" + p;
+  return "/search?" + p;
 }
 
 // 1 074: thousands apart, as in the mockups
@@ -207,7 +207,7 @@ function linesOf(entry) {
 }
 
 function hitHref(q, name, line, r) {
-  return "#/read/" + enc(name) + "?" + new
+  return "/read/" + enc(name) + "?" + new
   URLSearchParams({ line, q, r });
 }
 
@@ -288,7 +288,7 @@ window.addEventListener("navigate", () => {
 // -- a result in the reader: the words marked, and
 // ‹ › to the results before and after it --
 
-// R.found from #/read/...?q=&r=: the search, this
+// R.found from /read/...?q=&r=: the search, this
 // result's number and the list, if this tab has it
 function foundOf(q, r, name, line) {
   if (!q) return null;
@@ -349,7 +349,7 @@ async function route() {
     E.back = false;
     return;
   }
-  if (E.hash && hashNow() !== E.hash) {
+  if (E.hash && pageNow() !== E.hash) {
     if (!leaveOk()) {
       E.back = true;
       goTo(E.hash);
@@ -361,7 +361,7 @@ async function route() {
   E.hash = "";
   stopMap3d();
   followLang();
-  const hash = hashNow().replace(/^#\/?/, "");
+  const hash = pageNow().replace(/^\//, "");
   const was = tabNow;
   tabNow = pageTab(hash);
   markTab(tabNow);
@@ -389,7 +389,7 @@ async function route() {
   }
   try {
     if (hash.startsWith("read/")) {
-      // #/read/<book>?line=N opens at line N; with
+      // /read/<book>?line=N opens at line N; with
       // q=, a search's result (r= its number)
       const [path, query] = hash.split("?");
       const p = new URLSearchParams(query);
@@ -400,10 +400,10 @@ async function route() {
       // opened at the top: the bars are there
       requestAnimationFrame(peekNow);
     } else if (hash.startsWith("edit/")) {
-      E.hash = hashNow();
+      E.hash = pageNow();
       await edit(decodeURIComponent(hash.slice(5)));
     } else if (hash.startsWith("new/")) {
-      E.hash = hashNow();
+      E.hash = pageNow();
       await newText(hash.slice(4));
     } else if (hash === "search"
       || hash.startsWith("search?")) {
@@ -489,7 +489,7 @@ let placeTimer = 0;
 window.addEventListener("scroll", () => {
   clearTimeout(placeTimer);
   placeTimer = setTimeout(() => {
-    const hash = hashNow().replace(/^#\/?/, "");
+    const hash = pageNow().replace(/^\//, "");
     if (reading(hash)) return;
     history.replaceState(
       { ...(history.state || {}), y: window.scrollY },

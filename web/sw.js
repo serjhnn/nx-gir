@@ -1,6 +1,6 @@
 // The service worker of the published site: keeps
 // the pages and files you open, so they open with no
-// network, and, when asked (#/offline), every file of
+// network, and, when asked (/offline), every file of
 // the site. build-site.py puts the build in BUILD and
 // writes offline.json, the list of files.
 //

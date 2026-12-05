@@ -1,12 +1,12 @@
-// nx-gir web: the readings, a book's page (#/b/) and
-// the Library (#/library).
+// nx-gir web: the readings, a book's page (/b/) and
+// the Library (/library).
 // Part of app.js, split (notes/app-js-split.md).
 "use strict";
 
 // -- readings --
 
 // how many of the books read last the top page
-// shows; #/recent shows them all
+// shows; /recent shows them all
 const RECENT = 3;
 
 // "seen" (seconds) as "how long ago", in LANG
@@ -108,7 +108,7 @@ function readingList(items) {
     });
     list.append(h("li", {},
       x,
-      h("a", { href: "#/read/" + enc(r.name),
+      h("a", { href: "/read/" + enc(r.name),
         lang: "hy" }, r.title),
       h("div", { class: "meta" },
         lang ? h("span", { class: "tag" }, lang)
@@ -126,7 +126,7 @@ async function recentPage() {
   document.title = t("nav.recent") + " · " + NAME;
   show(
     h("p", { class: "crumbs" },
-      h("a", { href: "#/" }, t("home"))),
+      h("a", { href: "/" }, t("home"))),
     h("h1", {}, t("recent.h1")),
     h("p", { class: "sub" },
       STATIC ? t("recent.static") : t("recent.local")),
@@ -134,7 +134,7 @@ async function recentPage() {
       ? h("section", { class: "recent all" },
         readingList(data.items))
       : h("p", { class: "empty" }, t("recent.none"),
-        h("a", { href: "#/" }, t("nav.library"))));
+        h("a", { href: "/" }, t("nav.library"))));
 }
 
 // -- a book's page --
@@ -153,15 +153,15 @@ function dirOf(name) {
 function folderHref(dir) {
   const [top, ...rest] = dir.split("/");
   if (rest.length > 1 && PAGED.includes(top)) {
-    return "#/b/" + enc(dir);
+    return "/b/" + enc(dir);
   }
-  return dir ? "#/f/" + enc(dir) : "#/";
+  return dir ? "/f/" + enc(dir) : "/";
 }
 
 // the name of a link up: the Library in LANG, the
 // authors and books in Armenian
 function upLabel(u) {
-  return u.to === "#/library" ? t("nav.library")
+  return u.to === "/library" ? t("nav.library")
     : u.label;
 }
 
@@ -172,7 +172,7 @@ function upLinks(up) {
   up.forEach((u, i) => {
     if (i) nav.append(h("span", { class: "sep" }, "/"));
     nav.append(h("a", { href: u.to,
-      lang: u.to === "#/library" ? null : "hy" },
+      lang: u.to === "/library" ? null : "hy" },
     upLabel(u)));
   });
   return nav;
@@ -194,7 +194,7 @@ function partRow(p, here) {
       fill));
   }
   const a = h("a", { class: "row part",
-    href: "#/read/" + enc(p.name) },
+    href: "/read/" + enc(p.name) },
   h("span", { class: "num" }, String(p.n)),
   p.title ? h("span", { class: "name", lang: "hy" },
     p.title)
@@ -204,7 +204,7 @@ function partRow(p, here) {
   return a;
 }
 
-// #/b/<folder>: a book, its parts in order; the
+// /b/<folder>: a book, its parts in order; the
 // button goes on from where it was left
 async function bookPage(folder) {
   const data = await api("volume?folder=" +
@@ -245,7 +245,7 @@ async function bookPage(folder) {
   show(
     h("p", { class: "crumbs" },
       h("a", { href: up.to, lang: up.to
-        === "#/library" ? null : "hy" },
+        === "/library" ? null : "hy" },
       "← " + upLabel(up))),
     h("div", { class: "volume" },
       h("h1", { lang: "hy" }, data.book,
@@ -260,7 +260,7 @@ async function bookPage(folder) {
         data.done, data.total) : "")),
       h("p", { class: "intro-btn" },
         h("a", { class: "icon-btn primary",
-          href: "#/read/" + enc(go.name) },
+          href: "/read/" + enc(go.name) },
         last ? [t("vol.go"), go.title
           ? h("span", { lang: "hy" }, go.title)
           : t("part.n", go.n)] : t("vol.start"))),
@@ -370,7 +370,7 @@ async function toggleStar(name) {
   return s;
 }
 
-// one book of #/library: its short name, how many
+// one book of /library: its short name, how many
 // parts and how much is translated; by: its
 // author, in the starred list
 // a book's authors in one line: its co-authors
@@ -431,7 +431,7 @@ function watchNames(el) {
 // its page, a short one in the reader
 function libraryHref(b) {
   return b.parts > 1 ? folderHref(dirOf(b.first))
-    : "#/read/" + enc(b.first);
+    : "/read/" + enc(b.first);
 }
 
 function libraryRow(b, by) {

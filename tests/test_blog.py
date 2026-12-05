@@ -135,9 +135,20 @@ def test_video():
 
 def test_link():
     _, blocks = bl.parse(
+        "# T\n\n[Open](/3d/glakavank)\n", "t"
+    )
+    assert blocks == [["link", "Open", "/3d/glakavank"]]
+    # as written before: the same page
+    _, blocks = bl.parse(
         "# T\n\n[Open](#/3d/glakavank)\n", "t"
     )
-    assert blocks == [["link", "Open", "#/3d/glakavank"]]
+    assert blocks == [["link", "Open", "/3d/glakavank"]]
+    # not a page: another site, or no page at all
+    for href in ("//x.org/a", "/", "#/"):
+        _, blocks = bl.parse(
+            f"# T\n\n[Open]({href})\n", "t"
+        )
+        assert blocks[0][0] == "p"
     _, blocks = bl.parse(
         "# T\n\n[Open](https://x.org)\n", "t"
     )

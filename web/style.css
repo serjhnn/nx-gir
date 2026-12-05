@@ -741,7 +741,7 @@ h1 {
 }
 
 /* the books read last, on the top page and on
-   #/recent */
+   /recent */
 .recent {
   margin: 0 0 1.25rem;
   padding: 0.9rem 1.25rem 1rem;
@@ -1395,7 +1395,7 @@ body.home .bar::before,
 .scrolled body.home .bar {
   box-shadow: 0 1px 0 var(--rule);
 }
-/* #/blog: the posts, newest first */
+/* /blog: the posts, newest first */
 .blog .post {
   margin: 0 0 2rem;
   padding-bottom: 1.5rem;
@@ -1533,7 +1533,7 @@ body.home .bar::before,
     var(--bg));
 }
 
-/* #/blog: one card per post, a link to its page;
+/* /blog: one card per post, a link to its page;
    the first paragraph cut at three lines */
 .blog:not(.one) {
   display: grid;
@@ -1587,7 +1587,7 @@ body.home .bar::before,
   }
 }
 
-/* #/features: one card per feature, two columns
+/* /features: one card per feature, two columns
    on a wide screen */
 .features {
   list-style: none;
@@ -1619,7 +1619,7 @@ body.home .bar::before,
   margin-bottom: 0;
 }
 
-/* #/contribute: the ways to contribute, a table in
+/* /contribute: the ways to contribute, a table in
    the look of the cards above it */
 .ways {
   margin: 0 0 2rem;
@@ -1703,7 +1703,7 @@ body.home .bar::before,
   }
 }
 
-/* #/contribute: a wide picture on top, and the
+/* /contribute: a wide picture on top, and the
    way to start */
 .hero {
   margin: 0.5rem 0 1.25rem;
@@ -1746,7 +1746,7 @@ body.home .bar::before,
   font-weight: 500;
 }
 
-/* #/news: the whole picture, its words in it */
+/* /news: the whole picture, its words in it */
 .hero.wide img {
   aspect-ratio: 3 / 2;
 }
@@ -1768,7 +1768,7 @@ body.home .bar::before,
   margin: 0 0 1.5rem;
 }
 
-/* #/news: the banners of the top page, one under
+/* /news: the banners of the top page, one under
    the other */
 .news-list {
   margin: 1rem 0 2rem;
@@ -1957,7 +1957,7 @@ body.home .bar::before,
 }
 
 /* a narrow banner (of an announcement, on
-   #/news), its picture behind the words */
+   /news), its picture behind the words */
 .join-banner {
   position: relative;
   display: block;
@@ -2037,7 +2037,7 @@ body.home .bar::before,
   pointer-events: auto;
 }
 
-/* #/library: the Grabar books, by author */
+/* /library: the Grabar books, by author */
 .library .author {
   margin: 0 0 1.5rem;
 }
@@ -3254,7 +3254,7 @@ ht='100%' filter='url(%23n)'/></svg>");
   font-size: 0.8rem;
 }
 
-/* #/b/<folder>: a book's page, its parts */
+/* /b/<folder>: a book's page, its parts */
 .volume h1 {
   margin-top: 0.5rem;
 }
@@ -5306,7 +5306,7 @@ body.reading.full .bar {
   text-shadow: 1px 1px 0 rgba(184, 134, 47, 0.6);
 }
 
-/* #/comics: a card with the first page as its cover;
+/* /comics: a card with the first page as its cover;
    a series with its pages one under the other */
 .comic-card img {
   display: block;
@@ -5325,7 +5325,7 @@ body.reading.full .bar {
   font-size: 0.9rem;
 }
 
-/* #/map: the painted map, panned and zoomed by a
+/* /map: the painted map, panned and zoomed by a
    transform; the pins keep their size (--inv). The
    picture is parchment in every theme, so the pins
    and labels use their own colors */
@@ -5579,7 +5579,7 @@ body.reading.full .bar {
   color: #7a6340;
   font-size: 0.85rem;
 }
-/* the 3D map (#/map3d, web/map3d.js): the canvas
+/* the 3D map (/map3d, web/map3d.js): the canvas
    under the pins; a pin out of view is hidden */
 .m3-view {
   aspect-ratio: 4 / 3;
@@ -5616,7 +5616,7 @@ body.reading.full .bar {
 .m3-go {
   margin: 0 0 1rem;
 }
-/* the names over a 3D model (#/3d/<id>) */
+/* the names over a 3D model (/3d/<id>) */
 .m3-tag {
   position: absolute;
   padding: 0.15rem 0.5rem;
@@ -6746,7 +6746,7 @@ body.home .search-wrap {
     overflow: hidden;
   }
 }
-/* -- the Reference: the book cards (#/reference) -- */
+/* -- the Reference: the book cards (/reference) -- */
 
 /* a grid of cards, two across where they fit; each
    has an edge in its author's color (--hue) */
@@ -7258,7 +7258,7 @@ body.home .search-wrap {
   }
 }
 
-/* -- the settings page (#/settings,
+/* -- the settings page (/settings,
    settingsPage() in js/offline.js) -- */
 
 .settings {
@@ -7405,7 +7405,7 @@ body.home .search-wrap {
   margin: 0 0 1rem;
 }
 
-/* #/about: the contact tiles */
+/* /about: the contact tiles */
 .contact {
   margin: 2rem 0 1rem;
 }

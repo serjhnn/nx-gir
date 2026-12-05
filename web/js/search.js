@@ -1,5 +1,5 @@
 // nx-gir web: search across the library, the engine
-// and the search page (#/search). Loaded when it is
+// and the search page (/search). Loaded when it is
 // needed (need("search") in app.js; notes/search.md,
 // notes/app-js-split.md). The search box on every
 // page and the reading of lines stay in app.js.
@@ -695,8 +695,8 @@ function hitItem(x, i, ctx) {
 
 function bookHref(key) {
   return /\.(txt|md)$/.test(key)
-    ? "#/read/grabar/" + enc(key)
-    : "#/b/grabar/" + enc(key);
+    ? "/read/grabar/" + enc(key)
+    : "/b/grabar/" + enc(key);
 }
 
 // an author's books and their lines
@@ -792,7 +792,7 @@ function nameList(q, parts, names, titles) {
   const list = h("ul", { class: "shelf s-names" });
   for (const a of authors) {
     const to = a.co ? bookHref(parts.books[a.bi][0])
-      : "#/library/" + enc(a.id);
+      : "/library/" + enc(a.id);
     list.append(h("li", {}, h("a", { class: "row",
       href: to },
     icon(ICONS.person, "ico"),
@@ -862,10 +862,10 @@ async function searchPage(query) {
     + t("nav.search") + " · " + NAME;
   // the blog post on how search works
   const how = () => h("a", { class: "s-how",
-    href: "#/blog/search" }, t("s.how") + " →");
+    href: "/blog/search" }, t("s.how") + " →");
   const head = [
     h("p", { class: "crumbs" },
-      h("a", { href: "#/" }, t("home"))),
+      h("a", { href: "/" }, t("home"))),
     h("h1", {}, t("nav.search")),
     withHome(searchBox(q)),
     // for an exact match: the words in quotes
@@ -881,7 +881,7 @@ async function searchPage(query) {
   // the first search of `nxgir web` waits for its
   // index
   say(t("s.wait"));
-  const at = hashNow();
+  const at = pageNow();
   const [parts, f, about] = await Promise.all([
     partsOf(), findLines(q, forms, mode, deep),
     authorsAbout()]);
@@ -894,7 +894,7 @@ async function searchPage(query) {
     return sp ? withSpelling(g, f, sp, similar) : g;
   };
   // gone to another page meanwhile
-  if (hashNow() !== at) return;
+  if (pageNow() !== at) return;
   // how many parts each book has, for "մաս n"
   for (const b of parts.books) b[3] = 0;
   const seen = new Set();

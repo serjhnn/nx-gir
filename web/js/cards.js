@@ -1,5 +1,5 @@
 // nx-gir web: the author and book cards (the scroll
-// button) and the Reference page (#/reference).
+// button) and the Reference page (/reference).
 // Part of app.js, split (notes/app-js-split.md).
 "use strict";
 
@@ -152,11 +152,11 @@ function infoCard(a) {
     shut.addEventListener("click", close);
     const links = [
       ...a.places.map((p) => h("a", {
-        href: "#/map/" + enc(p.id) },
+        href: "/map/" + enc(p.id) },
       icon(ICONS.pin), p[lang] || p.hy)),
     ];
     if (a.post) {
-      links.push(h("a", { href: "#/blog/"
+      links.push(h("a", { href: "/blog/"
         + enc(a.post.slug) }, icon(ICONS.pen),
       a.post.titles[lang] || a.post.titles.hy
         || Object.values(a.post.titles)[0]));
@@ -196,7 +196,7 @@ function infoCard(a) {
 
 // -- the Reference: the book cards --
 
-// the words of #/reference, in the language of the
+// the words of /reference, in the language of the
 // cards; age(n): a century, in Roman numerals
 const CARDS_UI = {
   hy: { title: "Տեղեկատու", home: "← Գլխավոր",
@@ -245,7 +245,7 @@ function authorHue(id) {
   return k;
 }
 
-// one card of #/reference: what the book is and
+// one card of /reference: what the book is and
 // when it was written, its name (opens it), its
 // authors, the first paragraph about it, its parts
 // and how much is translated; More opens the whole
@@ -300,7 +300,7 @@ function chipRow(name, items, now, pick) {
   }));
 }
 
-// #/reference: every book written about (authors/),
+// /reference: every book written about (authors/),
 // a card each, in the Library's order, in the
 // language of the site. The chips keep the books of one
 // kind (GROUPS in nxgir_authors.py) or century, and
@@ -378,12 +378,12 @@ async function referencePage() {
     chips.setAttribute("lang", lang);
     head.replaceChildren(
       h("p", { class: "crumbs" },
-        h("a", { href: "#/" }, ui.home)),
+        h("a", { href: "/" }, ui.home)),
       h("h1", {}, ui.title),
       h("p", { class: "sub" },
         ui.count(data.books.length, n), " · ",
-        h("a", { href: "#/library" }, ui.library)),
-      tip(ui.tip + " ", h("a", { href: "#/search" },
+        h("a", { href: "/library" }, ui.library)),
+      tip(ui.tip + " ", h("a", { href: "/search" },
         ui.tipgo + " →")));
     drawChips();
     grid.replaceChildren(
@@ -420,7 +420,7 @@ function newsText(a, lang) {
       [x.links[i], to]) };
 }
 
-// one announcement, whole: #/news/<id>
+// one announcement, whole: /news/<id>
 function newsItem(a0, lang) {
   const a = newsText(a0, lang);
   const [main, ...more] = a.links;
@@ -444,7 +444,7 @@ function newsItem(a0, lang) {
         h("a", { href: to }, label))));
 }
 
-// #/news: narrow banners, newest first; #/news/<id>
+// /news: narrow banners, newest first; /news/<id>
 // one announcement
 // the language of the announcements: the site's
 function newsLang() {
@@ -464,8 +464,8 @@ function newsPage(id) {
       + " · " : "") + t.title + " · " + NAME;
     show(
       h("p", { class: "crumbs", lang },
-        h("a", { href: "#/" }, t.home),
-        one ? [" · ", h("a", { href: "#/news" },
+        h("a", { href: "/" }, t.home),
+        one ? [" · ", h("a", { href: "/news" },
           t.title)] : null),
       one ? null : h("h1", { lang }, t.title),
       one ? newsItem(one, lang)

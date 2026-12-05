@@ -551,9 +551,9 @@ function slideIn(pane, dir) {
   }
 }
 
-// #/library: the Grabar books, by author, or the
+// /library: the Grabar books, by author, or the
 // starred ones, or those being read (tabs);
-// #/library/<author> scrolls to that author
+// /library/<author> scrolls to that author
 // a long book's parts open under its row, on the
 // same page (the row's click; "the book's page" is
 // a link in the list). The parts come from the
@@ -701,7 +701,7 @@ async function libraryPage(who) {
         ...authorNames(co.concat([{ id,
           name: a.name }]))))
       : h("h2", {}, page
-        ? h("a", { href: "#/b/" + enc(a.folder) },
+        ? h("a", { href: "/b/" + enc(a.folder) },
           a.name)
         : a.name, authorInfoBtn(id, a.name));
     finds.push({ el: head, names: [a.name,
@@ -724,7 +724,7 @@ async function libraryPage(who) {
     { class: "shelf covers" });
   for (const r of reading) {
     const row = libraryRow(r.b, r.by);
-    setRoute(row, "#/read/" + enc(r.at));
+    setRoute(row, "/read/" + enc(r.at));
     const meta = row.querySelector(".meta");
     const fill = h("span");
     fill.style.width = r.progress + "%";
@@ -759,7 +759,7 @@ async function libraryPage(who) {
   const markList = h("ul", { class: "shelf" });
   for (const x of marked.items) {
     const row = h("a", { class: "row",
-      href: "#/read/" + enc(x.name) + "?line="
+      href: "/read/" + enc(x.name) + "?line="
         + x.line },
     icon(ICONS.book, "ico"),
     h("span", { class: "name" }, x.title,
@@ -935,16 +935,16 @@ async function libraryPage(who) {
   });
   showBare(find,
     h("p", { class: "crumbs" },
-      h("a", { href: "#/" }, t("home"))),
+      h("a", { href: "/" }, t("home"))),
     h("div", { class: "library" },
       h("div", { class: "lib-head" },
         h("h1", {}, t("nav.library")),
         viewSwitch(body)),
       h("p", { class: "sub" }, t("lib.sub", n),
-        h("a", { href: "#/reference" },
+        h("a", { href: "/reference" },
           t("nav.reference") + " →")),
       tip(t("lib.tip") + " ", h("a",
-        { href: "#/search" }, t("lib.tipgo") + " →")),
+        { href: "/search" }, t("lib.tipgo") + " →")),
       tabs, body));
   drawStars();
   // the lists at least a screen high: a short one
@@ -1079,7 +1079,7 @@ function libraryFind(items, show, all) {
 // page
 function withHome(wrap) {
   const home = h("a", { class: "box-home",
-    href: "#/", "aria-label": t("nav.home"),
+    href: "/", "aria-label": t("nav.home"),
     title: t("nav.home") },
   document.querySelector(".brand-mark")
     .cloneNode(true));

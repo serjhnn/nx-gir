@@ -543,7 +543,7 @@ show the whole library:
 
 TODO:
 
-- [ ] Choose its address (e.g. `#/contents`) and
+- [ ] Choose its address (e.g. `/contents`) and
       what it is called in Armenian
 - [ ] An API answer with every book, its parts and
       their translation status (and the same file

@@ -1,4 +1,4 @@
-# The Library page (#/library): the Grabar books
+# The Library page (/library): the Grabar books
 # under books/grabar/, by author.
 # path<TAB>name, the path inside books/grabar/:
 # - an author's folder: the author's name; authors

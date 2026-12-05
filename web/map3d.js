@@ -1,4 +1,4 @@
-// The 3D map (#/map3d, map3dPage() in js/map.js): the
+// The 3D map (/map3d, map3dPage() in js/map.js): the
 // painted picture of the Map page laid on a relief
 // (img/map/height.png, scripts/render-heightmap.py)
 // with three.js (vendor/three/), loaded only when

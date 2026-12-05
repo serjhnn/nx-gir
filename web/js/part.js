@@ -1,6 +1,6 @@
 // nx-gir web: a part in the reader: its pages, contents,
 // where it was left, two versions side by side,
-// and editing interpretations (#/edit/, #/new/).
+// and editing interpretations (/edit/, /new/).
 // Part of app.js, split (notes/app-js-split.md).
 "use strict";
 
@@ -470,7 +470,7 @@ function parHead(name, other) {
     h("p", { class: "par par-head" },
       parLabel(name)),
     h("p", { class: "par par-head" },
-      h("a", { href: "#/read/" + enc(other) },
+      h("a", { href: "/read/" + enc(other) },
         parLabel(other))),
   ];
 }
@@ -857,7 +857,7 @@ function partEnd(p) {
   if (!p || !(p.prev || p.next)) return null;
   const card = (q, cls, label) => q
     ? h("a", { class: cls,
-      href: "#/read/" + enc(q.name) },
+      href: "/read/" + enc(q.name) },
     h("small", {}, label),
     q.title ? h("span", { lang: "hy" }, q.title)
       : null)
@@ -1121,7 +1121,7 @@ async function edit(name) {
       btn(t("save"), save,
         { class: "icon-btn primary" }),
       h("a", { class: "icon-btn",
-        href: "#/read/" + enc(name) }, t("ed.done")),
+        href: "/read/" + enc(name) }, t("ed.done")),
       reload, msg));
   box.focus({ preventScroll: true });
 }
@@ -1168,7 +1168,7 @@ async function newText(lang) {
       const r = await send("new", { lang,
         file: file.value.trim(), text: box.value });
       E.dirty = false;
-      goTo("#/read/" + enc(r.name));
+      goTo("/read/" + enc(r.name));
     } catch (e) {
       msg.className = "status error";
       msg.textContent = t("ed.not") + e.message;
@@ -1188,7 +1188,7 @@ async function newText(lang) {
       btn(t("ed.create"), create,
         { class: "icon-btn primary" }),
       h("a", { class: "icon-btn",
-        href: "#/f/interpretations" }, t("cancel")),
+        href: "/f/interpretations" }, t("cancel")),
       msg));
   file.focus();
 }

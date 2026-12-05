@@ -1,4 +1,4 @@
-// nx-gir web: the reader (#/read/): its text, the word
+// nx-gir web: the reader (/read/): its text, the word
 // panel, error reports, bookmarks and notes, how
 // the text looks.
 // Part of app.js, split (notes/app-js-split.md).
@@ -269,7 +269,7 @@ function markAt(i) {
 // the address of the line of word i, to share
 function lineLink(i) {
   return location.origin +
-    pathOf("#/read/" + enc(R.name)) +
+    pathOf("/read/" + enc(R.name)) +
     "?line=" + (R.wpos[i][0] + 1);
 }
 
@@ -569,7 +569,7 @@ function decorate() {
     R.prog,
     // the site's mark, once the top bar has
     // scrolled away (see stick())
-    h("a", { class: "icon-btn home", href: "#/",
+    h("a", { class: "icon-btn home", href: "/",
       "aria-label": t("nav.home"),
       title: t("nav.home") },
     document.querySelector(".brand-mark")
@@ -764,7 +764,7 @@ const view = { size: SIZE, ui: UI_SIZE,
   paged: null,
   // the reader's toolbar and the phone's tab bar
   // slide away on scrolling down; by default they
-  // stay (#/settings)
+  // stay (/settings)
   hideBars: false };
 try {
   const v = JSON.parse(
@@ -1040,7 +1040,7 @@ function viewTools() {
   themeMenu,
   // nxgir web only: the text of the part, to edit
   R.editable ? h("a", { class: "icon-btn edit",
-    href: "#/edit/" + enc(R.name || R.opening) },
+    href: "/edit/" + enc(R.name || R.opening) },
   t("r.edit")) : null);
 }
 

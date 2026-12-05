@@ -1,5 +1,5 @@
-// nx-gir web: the blog (#/blog), the comics
-// (#/comics) and the Features page (#/features).
+// nx-gir web: the blog (/blog), the comics
+// (/comics) and the Features page (/features).
 // Loaded before app.js (index.html).
 "use strict";
 
@@ -23,7 +23,7 @@ const BLOG = {
 };
 
 // the themes of the posts: THEMES in nxgir_blog.py;
-// each has a sub page, #/blog/theme/<name>
+// each has a sub page, /blog/theme/<name>
 const BLOG_THEMES = {
   site: { hy: "Կայքի մասին", en: "About the site",
     ru: "О сайте" },
@@ -114,7 +114,7 @@ function placeChips(item, names, lang) {
   return h("p", { class: "post-places", lang },
     icon(ICONS.map),
     h("span", {}, ids.flatMap((id, i) => [i ? ", " : "",
-      h("a", { href: "#/map/" + id },
+      h("a", { href: "/map/" + id },
         names.get(id)[lang])])));
 }
 
@@ -188,14 +188,14 @@ function postMeta(date, lang) {
   return h("div", { class: "post-meta" },
     h("time", { datetime: date }, longDay(date, lang)),
     " · ",
-    h("a", { href: "#/about", rel: "author" },
+    h("a", { href: "/about", rel: "author" },
       t("post.author")));
 }
 
 // one post: its date, title and text (parse()
 // in nxgir_blog.py: ["p", text], ["h", text],
 // ["img", file, alt], ["video", id, alt, still] or
-// ["link", text, "#/page"], ["prompt", text] or
+// ["link", text, "/page"], ["prompt", text] or
 // ["list", [item, ...]])
 function postItem(p, lang) {
   const v = version(p, lang);
@@ -203,7 +203,7 @@ function postItem(p, lang) {
     id: "post-" + p.slug, lang: v.lang },
   postMeta(p.date, v.lang),
   h("h2", {},
-    h("a", { href: "#/blog/" + p.slug },
+    h("a", { href: "/blog/" + p.slug },
       named(v.title))),
   v.blocks.map(([kind, text, alt, still]) =>
     kind === "video"
@@ -211,7 +211,7 @@ function postItem(p, lang) {
       : kind === "link"
       ? h("p", { class: "post-link" },
         h("a", { href: alt },
-          /^#\/(map)?3d(\/|$)/.test(alt) ? cube3d()
+          /^\/(map)?3d(\/|$)/.test(alt) ? cube3d()
             : null,
           named(text)))
       : kind === "img"
@@ -233,7 +233,7 @@ function postCard(p, lang) {
   const v = version(p, lang);
   const lead = v.blocks.find(([k]) => k === "p");
   return h("a", { class: "post-card",
-    href: "#/blog/" + p.slug, lang: v.lang },
+    href: "/blog/" + p.slug, lang: v.lang },
   h("span", { class: "pc-top" },
     h("time", { datetime: p.date },
       longDay(p.date, v.lang)),
@@ -245,10 +245,10 @@ function postCard(p, lang) {
     : null);
 }
 
-// #/blog: all the posts, newest first, always: no
-// theme is remembered; #/blog/<slug>
-// that one post; #/blog/<slug>/<lang> in lang;
-// #/blog/theme/<name> the posts of one theme
+// /blog: all the posts, newest first, always: no
+// theme is remembered; /blog/<slug>
+// that one post; /blog/<slug>/<lang> in lang;
+// /blog/theme/<name> the posts of one theme
 async function blogPage(path) {
   let [slug, want] = path.split("/");
   let theme = null;
@@ -281,10 +281,10 @@ async function blogPage(path) {
     // "All", then one tab for each theme
     const tabs = h("nav", { class: "filters outline themes",
       "aria-label": "Themes", lang },
-    h("a", { href: "#/blog",
+    h("a", { href: "/blog",
       "aria-current": home ? "page" : null }, t.all),
     Object.entries(BLOG_THEMES).map(([k, v]) =>
-      h("a", { href: "#/blog/theme/" + k,
+      h("a", { href: "/blog/theme/" + k,
       "aria-current": k === theme ? "page" : null },
       v[lang])));
     const name = theme
@@ -294,11 +294,11 @@ async function blogPage(path) {
       + t.title + " · " + NAME;
     show(
       h("p", { class: "crumbs", lang },
-        h("a", { href: "#/" }, t.home),
-        one || !home ? [" · ", h("a", { href: "#/blog" },
+        h("a", { href: "/" }, t.home),
+        one || !home ? [" · ", h("a", { href: "/blog" },
           t.title)] : null,
         one && one.theme ? [" · ", h("a", {
-          href: "#/blog/theme/" + one.theme },
+          href: "/blog/theme/" + one.theme },
         BLOG_THEMES[one.theme][lang])] : null),
       one ? null : h("h1", { lang }, name || t.title),
       one ? null : h("p", { class: "sub", lang },
@@ -339,7 +339,7 @@ function comicCard(s, lang) {
   const lead = v.blocks.find(([k]) => k === "p");
   const cover = v.blocks.find(([k]) => k === "img");
   return h("a", { class: "post-card comic-card",
-    href: "#/comics/" + s.slug, lang: v.lang },
+    href: "/comics/" + s.slug, lang: v.lang },
   cover ? h("img", { src: "img/" + cover[1],
     alt: cover[2], loading: "lazy" }) : null,
   h("span", { class: "pc-top" },
@@ -366,7 +366,7 @@ function comicItem(s, lang) {
       : kind === "link"
       ? h("p", { class: "post-link" },
         h("a", { href: alt },
-          /^#\/(map)?3d(\/|$)/.test(alt) ? cube3d()
+          /^\/(map)?3d(\/|$)/.test(alt) ? cube3d()
             : null,
           named(text)))
       : kind === "img"
@@ -381,8 +381,8 @@ function comicItem(s, lang) {
         named(text))));
 }
 
-// #/comics: the series, newest first; #/comics/<slug>
-// one series; #/comics/<slug>/<lang> in lang (the
+// /comics: the series, newest first; /comics/<slug>
+// one series; /comics/<slug>/<lang> in lang (the
 // language is the blog's choice)
 async function comicsPage(path) {
   const [slug] = path.split("/");
@@ -403,8 +403,8 @@ async function comicsPage(path) {
       + " · " : "") + t.title + " · " + NAME;
     show(
       h("p", { class: "crumbs", lang },
-        h("a", { href: "#/" }, BLOG[lang].home),
-        one ? [" · ", h("a", { href: "#/comics" },
+        h("a", { href: "/" }, BLOG[lang].home),
+        one ? [" · ", h("a", { href: "/comics" },
           t.title)] : null),
       one ? null : h("h1", { lang }, t.title),
       one ? null : h("p", { class: "sub", lang },
@@ -442,8 +442,8 @@ function featureCards(blocks) {
   return [intro, list];
 }
 
-// #/features: what the site can do, in the
-// language picked for the blog; #/features/<lang>
+// /features: what the site can do, in the
+// language picked for the blog; /features/<lang>
 // in lang
 async function featuresPage(want) {
   const data = await api("features");
@@ -459,7 +459,7 @@ async function featuresPage(want) {
       : [[], null];
     show(
       h("p", { class: "crumbs", lang },
-        h("a", { href: "#/" }, BLOG[lang].home)),
+        h("a", { href: "/" }, BLOG[lang].home)),
       h("h1", { lang }, v ? v.title : "Features"),
       h("div", { lang }, intro),
       v ? h("div", { lang }, list)

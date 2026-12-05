@@ -273,7 +273,7 @@ def test_book_cards():
         for c in cards:
             assert c["lang"] == lang
             assert c["name"] and c["lead"]
-            assert c["to"].startswith(("#/b/", "#/read/"))
+            assert c["to"].startswith(("/b/", "/read/"))
             assert c["authors"]
     js = web_js()
     block = js.split("const CARDS_UI = {", 1)[1]

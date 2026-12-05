@@ -24,7 +24,7 @@ function bookRow(item) {
     fill));
   }
   return h("a", { class: "row",
-    href: "#/read/" + enc(item.name) },
+    href: "/read/" + enc(item.name) },
   icon(ICONS.book, "ico"),
   h("span", { class: "name" }, base,
     ext ? h("span", { class: "ext" }, ext) : null),
@@ -69,7 +69,7 @@ function continueCard(items, books) {
   const fill = h("span");
   fill.style.width = Math.round(
     ((n - 1) * 100 + pct) / of) + "%";
-  const to = "#/read/" + enc(r.name);
+  const to = "/read/" + enc(r.name);
   return h("section", { class: "going",
     lang: LANG },
   h("a", { class: "going-cover", href: to,
@@ -88,7 +88,7 @@ function continueCard(items, books) {
     h("p", { class: "going-go" },
       h("a", { class: "go-btn", href: to },
         t("nav.continue")),
-      h("a", { href: "#/recent" },
+      h("a", { href: "/recent" },
         t("recent.all")))));
 }
 
@@ -117,7 +117,7 @@ function coverRows(books) {
     .slice(0, HOME_KINDS);
   const tiles = (list) => shuffled(list).map(bookTile);
   return [coverRow(t("home.translated"),
-    tiles(done), "#/library"),
+    tiles(done), "/library"),
   ...kinds.map((k) => coverRow(
     done.find((b) => b.kind === k).kindName,
     tiles(done.filter((b) => b.kind === k))))];
@@ -146,7 +146,7 @@ function bannerShelf(books) {
       || a.banner;
     const card = a.card || { pic: a.face };
     return { kind: NEWS_UI[lang].title,
-      title: w[0], text: w[1], to: "#/news/" + a.id,
+      title: w[0], text: w[1], to: "/news/" + a.id,
       lang, pic: card.pic, at: card.at,
       books: (card.books || []).map((id) =>
         books.find((b) => b.id === id))
@@ -155,10 +155,10 @@ function bannerShelf(books) {
   items.push({ kind: t("nav.contribute"),
     title: t("join.title"), text: t("join.text"),
     pic: "contribute.jpg", at: "38% 50%",
-    to: "#/contribute" },
+    to: "/contribute" },
   { kind: t("nav.map"), title: t("nav.map"),
     text: t("mapb.text"), pic: "img/map/base.webp",
-    to: "#/map", map3d: true });
+    to: "/map", map3d: true });
   return coverRow(t("side.news"),
     items.map(bannerTile), null, "banner-row");
 }
@@ -189,7 +189,7 @@ function bannerTile(it) {
     face, h("span", { class: "nb-text" }, it.text)),
   // the 3D map: three.js is loaded only there
   it.map3d ? h("a", { class: "m3-badge",
-    href: "#/map3d", "aria-label": t("nav.map3d"),
+    href: "/map3d", "aria-label": t("nav.map3d"),
     title: t("nav.map3d") }, t("m3.badge")) : null);
 }
 
@@ -364,12 +364,12 @@ function intro(news) {
       h("h3", {}, t("intro.q3")),
       newsList(news),
       h("p", { class: "more" },
-        h("a", { href: "#/timeline" },
+        h("a", { href: "/timeline" },
           t("intro.all")))] : null,
     qa("intro.q4", t("intro.a4")),
     qa("intro.q5", t("intro.a5"), mail(), t("dot")),
     h("p", { class: "more" },
-      h("a", { href: "#/about/contacts" },
+      h("a", { href: "/about/contacts" },
         t("intro.contacts"))));
 }
 
@@ -434,7 +434,7 @@ function shelfList(data) {
 async function shelf(folder) {
   // an old link to a book's folder: its page
   const page = folderHref(folder);
-  if (page.startsWith("#/b/")) {
+  if (page.startsWith("/b/")) {
     goTo(page, true);
     return;
   }
@@ -474,7 +474,7 @@ async function shelf(folder) {
     folder ? null : bannerShelf(books),
     folder ? null : intro(data.news),
     // the top page has no list of folders: it is
-    // at the bottom of #/stats
+    // at the bottom of /stats
     folder ? h("h1", { lang: data.title
       && data.title !== folder.split("/").pop()
       ? "hy" : null }, title) : null,
@@ -483,7 +483,7 @@ async function shelf(folder) {
     folder && data.editable ? h("div",
       { class: "actions" },
       h("a", { class: "icon-btn",
-        href: "#/new/" + (lang || "ru") },
+        href: "/new/" + (lang || "ru") },
       t("new.text"))) : null,
     folder ? shelfList(data) : null
   );
@@ -504,8 +504,8 @@ function headerMenu() {
     panel.lang = LANG;
     panel.setAttribute("aria-label", t("nav.menu"));
     panel.replaceChildren(
-      ...[["#/library", "book", "nav.library"],
-        ["#/search", "search", "nav.search"],
+      ...[["/library", "book", "nav.library"],
+        ["/search", "search", "nav.search"],
         ...MORE.flat()].map(menuLink),
       ...[sheetLinks()].filter(Boolean));
     more.title = t("nav.menu");
@@ -542,30 +542,30 @@ function headerMenu() {
 // the main pages, and a sheet with all the others
 // (labels: keys of UI in i18n.js)
 const TABS = [
-  ["#/", "logo", "nav.home", "home"],
-  ["#/library", "book", "nav.library", "library"],
-  ["#/recent", "resume", "nav.continue", "continue"],
-  ["#/search", "search", "nav.search", "search"],
+  ["/", "logo", "nav.home", "home"],
+  ["/library", "book", "nav.library", "library"],
+  ["/recent", "resume", "nav.continue", "continue"],
+  ["/search", "search", "nav.search", "search"],
 ];
 // the pages the More tab opens, in groups: what to
 // read, what is new, the project and its people
 const MORE = [
   [
-    ["#/recent", "clock", "nav.recent"],
-    ["#/reference", "cards", "nav.reference"],
-    ["#/blog", "pen", "nav.blog"],
-    ["#/comics", "panels", "nav.comics"],
-    ["#/map", "map", "nav.map"],
+    ["/recent", "clock", "nav.recent"],
+    ["/reference", "cards", "nav.reference"],
+    ["/blog", "pen", "nav.blog"],
+    ["/comics", "panels", "nav.comics"],
+    ["/map", "map", "nav.map"],
   ],
   [
-    ["#/news", "horn", "nav.news"],
-    ["#/timeline", "scroll", "nav.timeline"],
-    ["#/features", "tick", "nav.features"],
+    ["/news", "horn", "nav.news"],
+    ["/timeline", "scroll", "nav.timeline"],
+    ["/features", "tick", "nav.features"],
   ],
   [
-    ["#/about", "info", "nav.about"],
-    ["#/contribute", "join", "nav.contribute"],
-    ["#/settings", "gear", "nav.settings"],
+    ["/about", "info", "nav.about"],
+    ["/contribute", "join", "nav.contribute"],
+    ["/settings", "gear", "nav.settings"],
   ],
 ];
 
@@ -602,7 +602,7 @@ try {
 let shownHash = null;
 // the tab of the page shown (pageTab())
 let tabNow = "";
-// the page before this one (#/settings leads back
+// the page before this one (/settings leads back
 // to the book it was opened from)
 let prevHash = "";
 let restoreY = 0;
@@ -642,11 +642,11 @@ function rememberTab(hash, y, key) {
 
 // Continue: the book read last, else the readings
 async function continueTo() {
-  let to = "#/recent";
+  let to = "/recent";
   try {
     const data = await api("recent");
     const last = data.items[0];
-    if (last) to = "#/read/" + enc(last.name);
+    if (last) to = "/read/" + enc(last.name);
   } catch (err) {
     // the list of readings instead
   }
@@ -670,7 +670,7 @@ async function tabClick(e) {
   } else if (tabPlace[key]) {
     e.preventDefault();
     restoreY = tabPlace[key].y;
-    goTo("#/" + tabPlace[key].hash);
+    goTo("/" + tabPlace[key].hash);
   }
 }
 
@@ -686,7 +686,7 @@ function logoMark() {
 function sheetLinks() {
   if (!hasWorker()) return null;
   return h("a", { class: "icon-btn",
-    href: "#/offline" }, icon(ICONS.save),
+    href: "/offline" }, icon(ICONS.save),
   t("nav.offline"));
 }
 
@@ -800,10 +800,10 @@ function sideNav() {
     return a;
   };
   const mark = () => {
-    const top = hashNow().slice(1).split(/[/?]/)[1];
+    const top = pageNow().split(/[/?]/)[1];
     // runs before route(): its tab worked out here
     const now = pageTab(
-      hashNow().replace(/^#\/?/, ""));
+      pageNow().replace(/^\//, ""));
     for (const a of nav.querySelectorAll("a")) {
       // reading a book is Continue
       const k = a.dataset.continue ? "read"
@@ -822,11 +822,11 @@ function sideNav() {
     nav.replaceChildren(
       h("div", { class: "side-head" },
         h("span", {}, t("nav.menu"))),
-      ...[[["#/", "logo", "nav.home"],
-        ["#/library", "book", "nav.library"],
-        ["#/recent", "resume", "nav.continue",
+      ...[[["/", "logo", "nav.home"],
+        ["/library", "book", "nav.library"],
+        ["/recent", "resume", "nav.continue",
           "continue"],
-        ["#/search", "search", "nav.search"]],
+        ["/search", "search", "nav.search"]],
       ...MORE].map((g, i) => h("div",
         { class: "side-group" },
         SIDE_HEADS[i] ? h("div", { class: "side-sec" },
@@ -839,7 +839,7 @@ function sideNav() {
     const a = e.target.closest("a[data-continue]");
     if (!a || e.defaultPrevented) return;
     e.preventDefault();
-    if (hashNow().startsWith("#/read/")) return;
+    if (pageNow().startsWith("/read/")) return;
     continueTo();
   });
   window.addEventListener("langchange", draw);
@@ -929,17 +929,17 @@ function drawBanner() {
 
 // the picture at the very top of the top page,
 // with a short line in its corner; a click on it
-// leads to #/about, the link in the other corner
+// leads to /about, the link in the other corner
 // is for a keyboard
 function topBanner() {
   return h("div", { class: "top-banner" },
     picImg("banner.jpg", { alt: "",
       width: "1600", height: "550",
       fetchpriority: "high" }),
-    h("a", { class: "banner-all", href: "#/about",
+    h("a", { class: "banner-all", href: "/about",
       tabindex: "-1", "aria-hidden": "true" }),
     h("div", { class: "top-corner" },
-      h("a", { class: "top-about", href: "#/about" },
+      h("a", { class: "top-about", href: "/about" },
         t("top.about")),
       h("p", { class: "top-text", lang: "hy" },
         "… ժամանակ ժողովելոյ քարինս")));
@@ -953,7 +953,7 @@ function devBanner() {
     role: "note", lang: LANG },
   h("span", { class: "dev-dot", "aria-hidden": "true" }),
   h("span", { class: "dev-text" },
-    h("a", { class: "dev-go", href: "#/timeline" },
+    h("a", { class: "dev-go", href: "/timeline" },
       h("b", {}, t("dev.title")),
       h("span", {}, t("dev.text")),
       h("span", { class: "dev-more" },
@@ -972,7 +972,7 @@ function newsBanner(a = NEWS[0],
   lang = newsLang()) {
   const en = lang !== "hy" && a["banner_" + lang];
   const ui = NEWS_UI[lang];
-  const to = "#/news/" + a.id;
+  const to = "/news/" + a.id;
   return h("div", { class: "join-banner news-banner",
     lang },
   picImg(a.face, { alt: "",

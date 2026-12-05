@@ -1,4 +1,4 @@
-// nx-gir web: the Offline page (#/offline), the
+// nx-gir web: the Offline page (/offline), the
 // install and the service worker (web/sw.js).
 // Loaded before app.js (index.html).
 "use strict";
@@ -74,7 +74,7 @@ function startWorker() {
 // button stays); SAVE in sw.js must match
 const OFFLINE_SAVE = false;
 
-// #/settings: every setting of the reader on one
+// /settings: every setting of the reader on one
 // page, with a few lines of a book that show them:
 // the text (as in the reader's settings card), the
 // font, the theme and the paper, and what only this
@@ -213,7 +213,7 @@ function settingsPage() {
       // the site's numbers: its own page
       part(t("set.site"),
         h("a", { class: "set-row",
-          href: "#/stats" },
+          href: "/stats" },
         h("span", { class: "set-name" },
           t("nav.stats"),
           h("small", {}, t("set.statsnote"))),
@@ -224,22 +224,22 @@ function settingsPage() {
   // back to the book, if the page came from it
   const back = prevHash.startsWith("read/")
     ? h("a", { class: "icon-btn set-back",
-      href: "#/" + prevHash }, icon(ICONS.back),
+      href: "/" + prevHash }, icon(ICONS.back),
     t("set.back")) : null;
   show(h("p", { class: "crumbs" },
-    h("a", { href: "#/" }, t("home"))),
+    h("a", { href: "/" }, t("home"))),
   h("h1", {}, t("nav.settings")),
   h("p", { class: "sub" }, t("set.sub")),
   back, box);
 }
 
-// #/offline: install the app, save every book in
+// /offline: install the app, save every book in
 // this browser, or download the site as a file
 async function offlinePage() {
   document.title = t("nav.offline") + " · " + NAME;
   const head = [
     h("p", { class: "crumbs" },
-      h("a", { href: "#/" }, t("home"))),
+      h("a", { href: "/" }, t("home"))),
     h("h1", {}, t("off.h1")),
   ];
   if (!hasWorker()) {

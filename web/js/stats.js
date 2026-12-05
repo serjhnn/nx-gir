@@ -1,4 +1,4 @@
-// nx-gir web: the Statistics page (#/stats).
+// nx-gir web: the Statistics page (/stats).
 // Loaded before app.js (index.html).
 "use strict";
 
@@ -115,9 +115,9 @@ async function statsPage() {
   document.title = t("nav.stats") + " · " + NAME;
   const head = [
     h("p", { class: "crumbs" },
-      h("a", { href: "#/" }, t("home")),
+      h("a", { href: "/" }, t("home")),
       h("span", { class: "sep" }, "/"),
-      h("a", { href: "#/settings" },
+      h("a", { href: "/settings" },
         t("nav.settings"))),
     h("h1", {}, t("nav.stats")),
   ];

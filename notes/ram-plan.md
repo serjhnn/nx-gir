@@ -382,7 +382,7 @@ not enough.
   position, Contents, a bookmark jump, Side by side
   off and on, a font-size change (the script used for
   A and B is described above; recreate it with
-  Playwright: open `#/read/<part>?line=N`, read the
+  Playwright: open `/read/<part>?line=N`, read the
   `top` of that line's `<p>`, expect about 155 px).
 - Before committing: `ruff format scripts/ tests/`,
   `ruff check scripts/ tests/`, `python3 -m pytest`.

@@ -46,8 +46,11 @@ static site.
   defined before it (`scripts/check-load-order.js`,
   a test). After a change to them,
   `scripts/check-pages.py` opens every kind of
-  page in a browser and reports errors
-  (`--site DIR` for a built copy).
+  page in a browser and reports errors, links that
+  are not a page path in its language (`links()`),
+  links that reload the page when clicked
+  (`CLICKS`) and old links that open the wrong page
+  (`OLD`); `--site DIR` for a built copy.
 - `web/`: the web pages (plain HTML, CSS, JS, no
   build step, nothing loaded from other sites but a
   blog post's YouTube video, only once it is played:
@@ -57,14 +60,15 @@ static site.
   (a test checks it)
 - Routing: a page is a path under its language
   (`/hy/library`, `/en/read/<book>?line=3`), opened
-  with `pushState` (`goTo()`, `hashNow()`,
+  with `pushState` (`goTo()`, `pageNow()`,
   `setRoute()`, `inLang()` in `js/core.js`; the code
-  still names a page `"#/library"`, without the
-  language, and `h()` turns an `href` of that form
-  into the path in `LANG` and marks it `data-r`,
-  which one click handler opens; a path with its
-  language, `inLang("ru", "#/map")`, is kept as it
-  is). `index.html` has `<base href="/">`, so files
+  names a page by its path without the language,
+  `"/library"` (the top: `"/"`), and `h()` turns an
+  `href` that starts with `/` into the path in
+  `LANG` and marks it `data-r`, which one click
+  handler opens; a path with its language,
+  `inLang("ru", "/map")`, is kept as it is; a file
+  is named without the `/`, `img/x.jpg`). `index.html` has `<base href="/">`, so files
   are found from any path. An old link (`#/library`,
   `/library`, `/blog/<slug>/en`) is replaced by its
   path with the language first at start. `nxgir web`
@@ -76,7 +80,11 @@ static site.
   authors, the Library, under `hy/` only), and
   `404.html` for the rest; a new page of that kind
   goes in `searchable()`. Never write
-  `location.hash`.
+  `location.hash`, and never name a page
+  `"#/library"`: that is only an old link, read
+  once at start (a test checks it). Blog posts
+  link a page as `[text](/3d/id)` (the old
+  `(#/3d/id)` still works).
 - **Languages** (`notes/i18n.md`, read it first):
   every page is in Armenian, English and Russian.
   `web/i18n.js` (loaded before `app.js`) has `LANGS`,

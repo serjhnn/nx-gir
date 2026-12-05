@@ -1,6 +1,6 @@
-// nx-gir web: the Timeline (#/timeline), Contribute
-// (#/contribute), About (#/about) and the
-// announcements (#/news).
+// nx-gir web: the Timeline (/timeline), Contribute
+// (/contribute), About (/about) and the
+// announcements (/news).
 // Part of app.js, split (notes/app-js-split.md).
 "use strict";
 
@@ -36,7 +36,7 @@ function dayNo(start, iso) {
 // where an event's link goes (link_to() in
 // nxgir_web.py), or ""
 function eventHref(e) {
-  if (e.to === "read") return "#/read/" + enc(e.link);
+  if (e.to === "read") return "/read/" + enc(e.link);
   if (e.to === "folder") return folderHref(e.link);
   if (e.to === "url") return e.link;
   return "";
@@ -112,7 +112,7 @@ async function timelinePage() {
   }
   show(
     h("p", { class: "crumbs" },
-      h("a", { href: "#/" }, t("home"))),
+      h("a", { href: "/" }, t("home"))),
     h("h1", {}, t("nav.timeline")),
     h("p", { class: "sub" }, named(t("tl.sub"))),
     t("tl.en") ? h("p", { class: "sub" }, t("tl.en"))
@@ -132,13 +132,13 @@ async function timelinePage() {
       h("ol", { class: "tl next" },
         data.next.map(eventItem))) : null,
     h("p", { class: "more-link" },
-      h("a", { href: "#/stats" }, t("tl.limits")))
+      h("a", { href: "/stats" }, t("tl.limits")))
   );
 }
 
 // -- contribute --
 
-// #/contribute: how to help. The translations
+// /contribute: how to help. The translations
 // need two kinds of work: first drafts made with
 // AI for the parts not yet translated, and people
 // who read the drafts beside the Grabar
@@ -217,8 +217,8 @@ const WAYS = {
 // the ways to contribute, as a table: where you are,
 // how it goes, and the guide for it
 const WAY_ROWS = [
-  ["mobile", "#/blog/chatgpt-pull-request"],
-  ["pc", "#/blog/pc-pull-request"],
+  ["mobile", "/blog/chatgpt-pull-request"],
+  ["pc", "/blog/pc-pull-request"],
 ];
 
 function waysTable() {
@@ -244,7 +244,7 @@ function contributePage() {
         text.map((x) => h("p", {}, x)))));
   show(
     h("p", { class: "crumbs" },
-      h("a", { href: "#/" }, t("home"))),
+      h("a", { href: "/" }, t("home"))),
     h("figure", { class: "hero" },
       h("img", { src: "contribute.jpg",
         width: "1200", height: "675",
@@ -265,7 +265,7 @@ function contributePage() {
 
 // -- about --
 
-// #/about: the project and its author
+// /about: the project and its author
 const AUTHOR_URL = "https://github.com/serjhnn";
 const INSTAGRAM = "https://www.instagram.com/srg77.h";
 
@@ -304,7 +304,7 @@ function aboutPage(at) {
     h("p", {}, named(t("ab." + k + ".t"))));
   show(
     h("p", { class: "crumbs" },
-      h("a", { href: "#/" }, t("home"))),
+      h("a", { href: "/" }, t("home"))),
     h("h1", {}, t("ab.title")),
     h("p", { class: "sub" }, named(t("ab.sub"))),
     h("p", { class: "cta" }, jump),
@@ -312,7 +312,7 @@ function aboutPage(at) {
     h("ul", { class: "features" },
       ["what", "name", "do", "open"].map(part)),
     h("p", { class: "cta" },
-      h("a", { class: "cta-main", href: "#/contribute" },
+      h("a", { class: "cta-main", href: "/contribute" },
         t("foot.join")),
       h("a", { href: REPO }, t("co.gh"))),
     contacts);
@@ -322,7 +322,7 @@ function aboutPage(at) {
 
 // -- announcements --
 
-// #/news: what is new on the shelf, newest first.
+// /news: what is new on the shelf, newest first.
 // Each: a date, a picture, a title, a lead,
 // sections [heading, paragraphs...], links
 // [label, href] (the first the main one), and the
@@ -333,9 +333,9 @@ function aboutPage(at) {
 // cover at "at" (an object-position), free of
 // words drawn on it; or books, the ids of books
 // whose covers it shows. Without one, face
-const SMBAT = "#/b/grabar/smbat-sparapet/";
+const SMBAT = "/b/grabar/smbat-sparapet/";
 
-const ZENOB = "#/b/grabar/hovhan-mamikonean/";
+const ZENOB = "/b/grabar/hovhan-mamikonean/";
 
 // the words of the page itself, by language
 const NEWS_UI = {
@@ -349,7 +349,7 @@ const NEWS_UI = {
 
 const NEWS = [{
   id: "new-translations",
-  book: "#/read/grabar/eznik-koghbatsi/"
+  book: "/read/grabar/eznik-koghbatsi/"
     + "1-yeghts-aghandots/01.txt",
   bookText: {
     hy: "Կարդալ «Եղծ աղանդոցը» →",
@@ -458,17 +458,17 @@ const NEWS = [{
   ],
   links: [
     ["Read Eghts aghandots",
-      "#/b/grabar/eznik-koghbatsi/1-yeghts-aghandots"],
+      "/b/grabar/eznik-koghbatsi/1-yeghts-aghandots"],
     ["David: Analytics",
-      "#/b/grabar/davit-anyaght/2-verlutsakan"],
+      "/b/grabar/davit-anyaght/2-verlutsakan"],
     ["David: Isagoge",
-      "#/b/grabar/davit-anyaght/3-nerazutyun"],
+      "/b/grabar/davit-anyaght/3-nerazutyun"],
     ["David: Categories",
-      "#/b/grabar/davit-anyaght/4-storogutyun"],
+      "/b/grabar/davit-anyaght/4-storogutyun"],
     ["Read the Letters",
-      "#/b/grabar/grigor-magistros/1-tghter"],
+      "/b/grabar/grigor-magistros/1-tghter"],
     ["Help review the translations",
-      "#/contribute"],
+      "/contribute"],
   ],
   ask: "Which book of the Grabar would you like to see "
     + "translated next?",
@@ -654,7 +654,7 @@ const NEWS = [{
   },
 }, {
   id: "zenob-glak",
-  book: "#/read/grabar/hovhan-mamikonean/"
+  book: "/read/grabar/hovhan-mamikonean/"
     + "1-patmutiun-taronoy/01.txt",
   date: "2026-11-22",
   img: "zenob-glak.jpg",
@@ -714,9 +714,9 @@ const NEWS = [{
   links: [
     ["Read the History of Taron", ZENOB
       + "1-patmutiun-taronoy"],
-    ["Taron on the map", "#/map"],
+    ["Taron on the map", "/map"],
     ["Help review the translations",
-      "#/contribute"],
+      "/contribute"],
   ],
   ask: "Which other lands of the Highland have"
     + " a story that is still unread?",
@@ -826,7 +826,7 @@ const NEWS = [{
   },
 }, {
   id: "smbat-sparapet",
-  book: "#/read/grabar/smbat-sparapet/"
+  book: "/read/grabar/smbat-sparapet/"
     + "2-taregirk/01.txt",
   bookText: {
     hy: "Կարդալ Տարեգիրքը →",
@@ -944,7 +944,7 @@ const NEWS = [{
     ["Read the Datastanagirk",
       SMBAT + "1-datastanagirk"],
     ["Help review the translations",
-      "#/contribute"],
+      "/contribute"],
   ],
   ask: "How many remarkable stories from"
     + " Armenian history are still waiting to be"

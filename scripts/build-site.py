@@ -1015,8 +1015,9 @@ def blog_block(block, lang="hy"):
     """One block of a blog post as HTML."""
     kind, text, *alt = block
     if kind == "link":
-        # "#/3d/id" is the page /<lang>/3d/id
-        href = route_url(f"{lang}/{alt[0][2:]}")
+        # "/3d/id" is the page /<lang>/3d/id
+        page = alt[0].removeprefix("/")
+        href = route_url(f"{lang}/{page}")
         return (
             f'<p><a href="{htm.escape(href)}">'
             f"{named(htm.escape(text))}</a></p>"
@@ -1472,7 +1473,7 @@ def cards_page(out, app):
     esc = htm.escape
     body = []
     for c in web.book_cards(app, "hy")["books"]:
-        to = "hy/" + c["to"].removeprefix("#/")
+        to = "hy/" + c["to"].removeprefix("/")
         who = " · ".join(p["name"] for p in c["authors"])
         body.append(
             f'<h2><a href="/{esc(to)}/">'

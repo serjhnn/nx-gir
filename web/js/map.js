@@ -1,5 +1,5 @@
-// nx-gir web: the map (#/map), the 3D map (#/map3d)
-// and the 3D reconstructions (#/3d/<id>). Loaded
+// nx-gir web: the map (/map), the 3D map (/map3d)
+// and the 3D reconstructions (/3d/<id>). Loaded
 // when one of them opens (need("map") in app.js;
 // notes/map.md, notes/app-js-split.md); the 3D
 // viewers themselves are web/map3d.js and
@@ -14,10 +14,10 @@ function fromWeb(path) {
 
 // -- map --
 
-// #/map: the painted map of the Armenian Highland
+// /map: the painted map of the Armenian Highland
 // (map/places.tsv, nxgir_map.py): a pin on each
 // place, a card with the posts and comics that name
-// it; #/map/<place> opens that place
+// it; /map/<place> opens that place
 const MAP_UI = {
   hy: { title: "Քարտեզ",
     sub: "Գրառումներն ու կոմիքսները՝ իրենց վայրերում",
@@ -63,7 +63,7 @@ const MAP_FRESH = 14 * 24 * 3600 * 1000;
 
 // where a story is read
 function storyHref(s) {
-  return "#/" + (s.type === "comics" ? "comics/" : "blog/")
+  return "/" + (s.type === "comics" ? "comics/" : "blog/")
     + s.slug;
 }
 
@@ -245,14 +245,14 @@ async function mapPage(path) {
     function closePop() {
       st.sel = "";
       history.replaceState(history.state, "",
-        pathOf("#/map"));
+        pathOf("/map"));
       drawPop();
     }
     // move: bring the place to the middle of the view
     function pick(id, zoomIn, move) {
       st.sel = id;
       history.replaceState(history.state, "",
-        pathOf("#/map/" + id));
+        pathOf("/map/" + id));
       drawPop();
       if (move) center(zoomIn);
     }
@@ -399,13 +399,13 @@ async function mapPage(path) {
     document.title = t.title + " · " + NAME;
     show(
       h("p", { class: "crumbs", lang },
-        h("a", { href: "#/" }, BLOG[lang].home)),
+        h("a", { href: "/" }, BLOG[lang].home)),
       h("h1", { lang }, t.title),
       h("p", { class: "sub", lang }, t.sub),
       pickShow,
       h("div", { class: "map-wrap" }, view),
       h("p", { class: "m3-go" },
-        h("a", { class: "icon-btn", href: "#/map3d"
+        h("a", { class: "icon-btn", href: "/map3d"
           + (st.sel ? "/" + st.sel : "") },
         icon(ICONS.map), window.t("nav.map3d"))),
       h("h2", { class: "map-list-h", lang }, t.list),
@@ -419,7 +419,7 @@ async function mapPage(path) {
 
 // -- the 3D map --
 
-// #/map3d and #/map3d/<place>: the painted map on its
+// /map3d and /map3d/<place>: the painted map on its
 // relief, in 3D. web/map3d.js and three.js
 // (vendor/three/) are loaded only here.
 async function map3dPage(path) {
@@ -493,7 +493,7 @@ async function map3dPage(path) {
       ...models.filter((m) => m.place === p.id).map((m) =>
         h("p", { class: "m3-model-go" },
           h("a", { class: "icon-btn",
-            href: "#/3d/" + m.id }, t("m3.model")))),
+            href: "/3d/" + m.id }, t("m3.model")))),
       p.stories.length
         ? h("div", { class: "map-links" },
           p.stories.map((s) => mapLink(s, lang)))
@@ -504,7 +504,7 @@ async function map3dPage(path) {
   function pick(id) {
     sel = id;
     history.replaceState(history.state, "",
-      pathOf("#/map3d" + (id ? "/" + id : "")));
+      pathOf("/map3d" + (id ? "/" + id : "")));
     drawPop();
     if (id && m3) m3.pick(id);
   }
@@ -525,14 +525,14 @@ async function map3dPage(path) {
   document.title = t("nav.map3d") + " · " + NAME;
   show(
     h("p", { class: "crumbs", lang },
-      h("a", { href: "#/" }, BLOG[lang].home),
-      " / ", h("a", { href: "#/map" }, tm.title)),
+      h("a", { href: "/" }, BLOG[lang].home),
+      " / ", h("a", { href: "/map" }, tm.title)),
     h("h1", {}, t("nav.map3d")),
     h("p", { class: "sub" }, t("m3.sub")),
     h("div", { class: "map-wrap" }, view),
     h("p", { class: "m3-hint" }, t("m3.hint")),
     h("p", { class: "m3-go" },
-      h("a", { class: "icon-btn", href: "#/map"
+      h("a", { class: "icon-btn", href: "/map"
         + (sel ? "/" + sel : "") },
       icon(ICONS.map), t("m3.flat"))),
     modelList(models, lang));
@@ -591,7 +591,7 @@ function modelList(models, lang) {
     h("h2", {}, t("m3.models")),
     h("p", { class: "sub" }, t("m3.models.sub")),
     h("ul", { class: "m3-cards" }, models.map((m) =>
-      h("li", {}, h("a", { href: "#/3d/" + m.id },
+      h("li", {}, h("a", { href: "/3d/" + m.id },
         h("img", { src: m.image, alt: "",
           loading: "lazy", width: "640",
           height: "400" }),
@@ -604,7 +604,7 @@ function modelList(models, lang) {
           h("span", {}, m.sub[LANG])))))));
 }
 
-// #/3d/<id>: one model, its parts named over it,
+// /3d/<id>: one model, its parts named over it,
 // what it was and how it was made
 async function model3dPage(id) {
   const lang = LANG;
@@ -653,8 +653,8 @@ async function model3dPage(id) {
   document.title = name + " · " + NAME;
   show(
     h("p", { class: "crumbs" },
-      h("a", { href: "#/" }, t("nav.home")),
-      " / ", h("a", { href: "#/map3d" },
+      h("a", { href: "/" }, t("nav.home")),
+      " / ", h("a", { href: "/map3d" },
         t("nav.map3d"))),
     h("h1", { lang: "hy" }, m.names.hy),
     lang === "hy" ? null
@@ -664,7 +664,7 @@ async function model3dPage(id) {
     h("p", { class: "m3-hint" }, t("m3.hint3d")),
     h("p", { class: "m3-go" },
       m.place ? h("a", { class: "icon-btn",
-        href: "#/map3d/" + m.place },
+        href: "/map3d/" + m.place },
       icon(ICONS.map), t("m3.onmap")) : null,
       m.book ? h("a", { class: "icon-btn",
         href: folderHref(m.book) },

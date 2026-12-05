@@ -14,7 +14,7 @@ builds the Pages site in a temporary folder (about a
 quarter of a minute today).
 
 The same numbers are on the **Statistics** page of
-the web reader (`#/stats`, linked under the shelf
+the web reader (`/stats`, linked under the shelf
 and from the Timeline). On the Pages site they are
 measured at every publish, with the site's real size
 and build time; the git history is the last size in

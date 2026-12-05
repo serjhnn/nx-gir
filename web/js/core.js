@@ -5,12 +5,12 @@
 // Part of app.js, split (notes/app-js-split.md).
 "use strict";
 
-// Pages are #/ (top), #/f/<folder>, #/b/<book>
-// (a book's parts), #/read/<book>,
-// #/library, #/reference (the book cards),
-// #/timeline, #/blog, #/comics,
-// #/features, #/about,
-// #/contribute, #/news and #/stats; the
+// Pages are / (top), /f/<folder>, /b/<book>
+// (a book's parts), /read/<book>,
+// /library, /reference (the book cards),
+// /timeline, /blog, /comics,
+// /features, /about,
+// /contribute, /news and /stats; the
 // data
 // comes from
 // /api/.
@@ -22,7 +22,7 @@ const ABOUT = document.getElementById("about");
 
 // -- small helpers --
 
-// h("a", {href: "#/"}, "text", child): an element.
+// h("a", {href: "/"}, "text", child): an element.
 // Text is always set as text, never as HTML. Kids
 // may be lists; null kids are left out.
 // text with each nxGir in the accent color (the
@@ -38,8 +38,7 @@ function h(tag, attrs, ...kids) {
   for (const [k, v] of Object.entries(attrs || {})) {
     if (v == null) continue;
     if (k === "class") el.className = v;
-    else if (k === "href" && (String(v).startsWith("#/")
-      || langOf(String(v)))) {
+    else if (k === "href" && isPage(String(v))) {
       setRoute(el, v);
     } else el.setAttribute(k, v);
   }
@@ -50,44 +49,49 @@ function h(tag, attrs, ...kids) {
 // -- addresses --
 // A page is a path under its language (i18n.js):
 // /hy/library, /en/read/<book>?line=3. The code
-// names a page without the language, as it did when
-// the pages were after a #: "#/library"; setRoute()
-// turns that into the path for a link, in LANG,
-// hashNow() gives the page shown in that form,
-// goTo() opens one without reloading. A path with
-// its language (inLang()) is opened as it is.
+// names a page by its path without the language:
+// "/library" (the top: "/"). setRoute() turns that
+// into the path for a link, in LANG; pageNow()
+// gives the page shown in that form; goTo() opens
+// one without reloading. A path with its language
+// (inLang()) is kept as it is.
 
-// the path of page "#/library" in language l
-function inLang(l, hash) {
-  const rest = hash.replace(/^#?\/?/, "");
-  return "/" + l + "/" + rest;
+// a page: a path ("/library", "/ru/map"), not a
+// file ("img/x.jpg") or another site ("//x", "https:")
+function isPage(to) {
+  return /^\/(?!\/)/.test(to);
+}
+
+// the path of page "/library" in language l
+function inLang(l, page) {
+  return "/" + l + "/" + page.replace(/^\//, "");
+}
+
+// a page as a path with its language: "/library"
+// in LANG, "/ru/map" as it is
+function pathOf(to) {
+  return langOf(to) ? to : inLang(LANG, to);
 }
 
 // the link of an <a> to a page: a path, opened by the
 // click handler below, not by the browser
-function setRoute(a, hash) {
-  a.setAttribute("href", hash.startsWith("#")
-    ? inLang(LANG, hash) : hash);
+function setRoute(a, page) {
+  a.setAttribute("href", pathOf(page));
   a.setAttribute("data-r", "");
 }
 
-// the page shown, as "#/library" (the root: "#/")
-function hashNow() {
+// the page shown, as "/library" (the top: "/"), with
+// its query
+function pageNow() {
   const path = location.pathname
     .replace(/^\/[a-z]{2}(?=\/|$)/, "")
     .replace(/\/+$/, "");
-  return "#" + (path || "/") + location.search;
+  return (path || "/") + location.search;
 }
 
-// a page as a path with its language: "#/library"
-// in LANG, "/library" too, "/ru/map" as it is
-function pathOf(to) {
-  if (to.startsWith("#")) return inLang(LANG, to);
-  return langOf(to) ? to : inLang(LANG, to);
-}
-
-// open a page: "#/library" (or a path); replace: the
-// entry of history is replaced, not added to
+// open a page: "/library" (or a path with its
+// language); replace: the entry of history is
+// replaced, not added to
 function goTo(to, replace) {
   const url = pathOf(to);
   const now = location.pathname + location.search;
@@ -836,29 +840,29 @@ function siteFooter() {
     h("nav", { "aria-label": t("nav.pages") },
       pages.flatMap((p, i) => [
         i ? " · " : null,
-        h("a", { href: "#/" + p }, t("nav." + p))])),
+        h("a", { href: "/" + p }, t("nav." + p))])),
     h("p", { class: "foot-keep" }, t("foot.tr"),
       h("a", { href: BY_SA, rel: "license" },
         "CC BY-SA 4.0"),
       t("foot.pd")),
     h("p", {},
-      h("a", { href: "#/contribute" },
+      h("a", { href: "/contribute" },
         t("foot.join")),
       " · ",
-      h("a", { href: "#/news" }, t("nav.news")),
+      h("a", { href: "/news" }, t("nav.news")),
       " · ",
       h("a", { href: REPO }, "GitHub"),
       offlineLink()),
     h("p", { class: "foot-keep" }, t("foot.by1"),
-      h("a", { href: "#/about/contacts" },
+      h("a", { href: "/about/contacts" },
         t("foot.name")),
       t("foot.by2")));
 }
 
-// the published site only: a link to #/offline
+// the published site only: a link to /offline
 function offlineLink() {
   if (!hasWorker()) return null;
-  return [" · ", h("a", { href: "#/offline" },
+  return [" · ", h("a", { href: "/offline" },
     t("nav.offline"))];
 }
 
@@ -869,7 +873,7 @@ function showError(msg) {
   show(
     h("p", { class: "error", "data-nosnippet": "" },
       msg + ". ",
-      h("a", { href: "#/" }, t("back.library"))),
+      h("a", { href: "/" }, t("back.library"))),
     ABOUT
   );
 }
@@ -882,7 +886,7 @@ function crumbs(path, last, above) {
     "aria-label": "Folders" });
   const parts = path ? path.split("/") : [];
   if (!last) parts.pop();
-  nav.append(h("a", { href: "#/" },
+  nav.append(h("a", { href: "/" },
     t("nav.library")));
   parts.forEach((p, i) => {
     const to = parts.slice(0, i + 1).join("/");
@@ -1132,7 +1136,7 @@ function langButton() {
     nav.style.setProperty("--i", LANGS.indexOf(LANG));
     links.forEach((a, i) => {
       const l = LANGS[i];
-      setRoute(a, inLang(l, hashNow()));
+      setRoute(a, inLang(l, pageNow()));
       a.title = LANG_FULL[l];
       a.setAttribute("aria-label", LANG_FULL[l]);
       if (l === LANG) {

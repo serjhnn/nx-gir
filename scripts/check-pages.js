@@ -29,10 +29,10 @@ const PAGES = process.argv.length > 3
     "stats", "offline", "settings", "recent"];
 // opened from another page (goTo() in js/core.js): a
 // script loaded when needed (need()) loads then
-const MOVES = [["", "#/search?q=թագաւոր"],
-  ["read/" + BOOK, "#/search?q=արքայ"],
-  ["", "#/map/bjni"], ["library", "#/map3d"],
-  ["blog", "#/3d/glakavank"]];
+const MOVES = [["", "/search?q=թագաւոր"],
+  ["read/" + BOOK, "/search?q=արքայ"],
+  ["", "/map/bjni"], ["library", "/map3d"],
+  ["blog", "/3d/glakavank"]];
 // not loaded at start (need() loads them), but on
 // the pages that start so
 const LATER = {
@@ -40,10 +40,121 @@ const LATER = {
   "js/map.js": ["map", "3d/"],
 };
 const LANGS = ["hy", "en", "ru"];
+// the first part of a page's path that route() in
+// app.js opens; any other goes to the home page
+const ROUTES = ["", "read", "edit", "new", "search",
+  "timeline", "blog", "comics", "3d", "map3d", "map",
+  "features", "reference", "contribute", "about",
+  "news", "stats", "offline", "settings", "recent",
+  "library", "b", "f"];
+// clicked, not opened: [page, a link on it]; the
+// page must change without a reload
+const CLICKS = [["", "library"],
+  ["library",
+    "b/grabar/agathangelos/1-patmutiun-hayots"],
+  ["about", "timeline"],
+  ["blog/glakavank-3d", "3d/glakavank"],
+  ["blog", "blog/welcome"], ["about", "contribute"]];
 const SCREENS = {
   phone: { ...devices["Pixel 7"] },
   wide: { viewport: { width: 1400, height: 900 } },
 };
+
+// old links, shared before pages were paths: the
+// page they open, the language first (core.js)
+const OLD = [["#/library", "/library"],
+  ["#/read/" + BOOK + "?line=40",
+    "/read/" + BOOK + "?line=40"],
+  ["library", "/library"], ["#/", "/"],
+  ["blog/welcome/en", "/blog/welcome", "en"],
+  ["map/bjni/ru", "/map/bjni", "ru"]];
+
+async function old(ctx) {
+  const bad = [];
+  for (const [from, to, lang] of OLD) {
+    const page = await ctx.newPage();
+    try {
+      await page.goto(`${BASE}/${from}`,
+        { waitUntil: "load" });
+      const at = await page.evaluate(() =>
+        location.pathname + location.search
+        + location.hash);
+      const m = /^\/(hy|en|ru)(\/.*)$/.exec(at);
+      if (!m || (lang && m[1] !== lang)
+        || decodeURI(m[2]) !== to) {
+        bad.push(`/${from} opened ${at}`);
+      }
+    } catch (e) {
+      bad.push(e.message.split("\n")[0]);
+    }
+    await page.close();
+  }
+  return bad;
+}
+
+// the links of a page: a link to a page is a path
+// with its language (setRoute() in js/core.js),
+// opened by the click handler (data-r); "/" (the
+// logo in index.html) is the home page in LANG
+async function links(page) {
+  const bad = [];
+  const all = await page.$$eval("a[href]",
+    (as) => as.map((a) => [a.getAttribute("href"),
+      a.hasAttribute("data-r")]));
+  for (const [href, r] of all) {
+    if (href.includes("#/")) {
+      bad.push("a link with #/: " + href);
+    } else if (r) {
+      if (href === "/") continue;
+      const m = /^\/(hy|en|ru)(?:\/([^/?#]*))?/
+        .exec(href);
+      if (!m) bad.push("a page link: " + href);
+      else if (!ROUTES.includes(m[2] || "")) {
+        bad.push("a link to no page: " + href);
+      }
+    } else if (/^\/(?!\/)/.test(href)) {
+      bad.push("a path, not opened: " + href);
+    }
+  }
+  return bad;
+}
+
+// click the link to `to` on page `from`: the page
+// shown is `to`, and was not loaded again
+async function click(ctx, lang, from, to) {
+  const page = await ctx.newPage();
+  const bad = [];
+  page.on("pageerror", (e) => bad.push(e.message));
+  try {
+    await page.goto(`${BASE}/${lang}/${from}`,
+      { waitUntil: "load" });
+    await page.waitForLoadState("networkidle",
+      { timeout: 8000 }).catch(() => {});
+    await page.evaluate(() => { window.KEPT = 1; });
+    const sel = `#main a[data-r][href="/${lang}/${to}"]`;
+    const a = page.locator(sel + ":visible").first();
+    if (!(await a.count())) {
+      throw new Error("no link to " + to);
+    }
+    await a.click();
+    await page.waitForLoadState("networkidle",
+      { timeout: 8000 }).catch(() => {});
+    await page.waitForTimeout(300);
+    const at = await page.evaluate(
+      () => location.pathname);
+    if (at !== `/${lang}/${to}`) bad.push("at " + at);
+    if (!(await page.evaluate(() => window.KEPT))) {
+      bad.push("loaded again");
+    }
+    const text = await page.$eval("#main",
+      (m) => m.innerText.trim().length);
+    if (!text) bad.push("#main is empty");
+  } catch (e) {
+    bad.push(e.message.split("\n")[0]);
+  }
+  await page.close();
+  return bad;
+}
 
 async function check(ctx, url, move) {
   const page = await ctx.newPage();
@@ -61,7 +172,7 @@ async function check(ctx, url, move) {
     const first = await loaded();
     const path = url.replace(/^.*?\/\w\w\//, "");
     const opens = (f, p) => LATER[f]
-      .some((x) => p.replace(/^#\//, "").startsWith(x));
+      .some((x) => p.replace(/^\//, "").startsWith(x));
     for (const f of Object.keys(LATER)) {
       if (first.some((s) => s.startsWith(f))
         && !opens(f, path)) {
@@ -83,6 +194,7 @@ async function check(ctx, url, move) {
       return e ? e.innerText : "";
     });
     if (err) bad.push("error shown: " + err);
+    bad.push(...await links(page));
     if (move) {
       const now = await loaded();
       for (const f of Object.keys(LATER)) {
@@ -117,6 +229,22 @@ async function check(ctx, url, move) {
           problems++;
           console.log(`${name} /${lang}/${what}: ${b}`
             .slice(0, 200));
+        }
+      }
+      if (process.argv.length > 3) continue;
+      if (lang === "hy") {
+        for (const b of await old(ctx)) {
+          problems++;
+          console.log(`${name} old link: ${b}`);
+        }
+      }
+      for (const [from, to] of CLICKS) {
+        const bad = await click(ctx, lang, from, to);
+        pages++;
+        for (const b of [...new Set(bad)].slice(0, 3)) {
+          problems++;
+          console.log(`${name} /${lang}/${from} `
+            + `click ${to}: ${b}`.slice(0, 200));
         }
       }
     }

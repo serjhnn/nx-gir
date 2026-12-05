@@ -13,7 +13,7 @@ each place that a blog post or a comic is about. A tap
 on a pin opens a small panel with links to those
 stories. Names are the ancient Armenian ones only.
 
-- Page: `#/map` and `#/map/<place>` (`mapPage()` in
+- Page: `/map` and `/map/<place>` (`mapPage()` in
   `web/js/map.js`).
 - API: `/api/map` (`map_data()` in
   `scripts/nxgir_web.py`); on the site
@@ -185,17 +185,17 @@ position).
   and the zoom buttons go to the top (`.popped`). Closes
   by ×, Esc, or a tap on the map itself.
 - A pin click does not move the map; the list under the
-  map and `#/map/<id>` do (`center()`, zoom 2).
+  map and `/map/<id>` do (`center()`, zoom 2).
 - The address is kept with `history.replaceState`
-  (`#/map/<id>`, `#/map`), so no `hashchange` and no
+  (`/map/<id>`, `/map`), so no `navigate` event and no
   redraw.
 - Filters: All, Blog, Comics, Places (the places with
   no stories). Language buttons use the blog's choice
   (`blogLang()`, `setBlogLang()`).
 - Under the map a list of all places (a keyboard and
   screen reader way in, and a fallback).
-- The panel's links go to `#/blog/<slug>` or
-  `#/comics/<slug>` (`storyHref()`).
+- The panel's links go to `/blog/<slug>` or
+  `/comics/<slug>` (`storyHref()`).
 
 ## Pitfalls met while building it
 
@@ -297,7 +297,7 @@ position).
 
 ## The 3D map (2026-11-25)
 
-`#/map3d` (`web/map3d.js`): the same picture on a
+`/map3d` (`web/map3d.js`): the same picture on a
 relief, `web/img/map/height.png` (384x256), made by
 `scripts/render-heightmap.py`. The relief is not from
 real heights (the picture is not a projection): the

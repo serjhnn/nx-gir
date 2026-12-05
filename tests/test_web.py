@@ -1146,7 +1146,7 @@ def test_volume(tmp_path):
     ]
     # an author with part-books: no page of its own,
     # the author on the Library page
-    assert got["up"][1]["to"] == "#/library/ann"
+    assert got["up"][1]["to"] == "/library/ann"
     # single files: groups, a short name as the title,
     # and the author has a page
     bib = web.volume(app, "grabar/bib")
@@ -1158,12 +1158,12 @@ def test_volume(tmp_path):
         bib["groups"][0]["parts"][0]["title"] == "Մատթէոս"
     )
     assert bib["up"] == [
-        {"label": "Գրադարան", "to": "#/library"}
+        {"label": "Գրադարան", "to": "/library"}
     ]
     nt = web.volume(app, "grabar/bib/nt")
     assert nt["up"][1] == {
         "label": "Բիբլիա",
-        "to": "#/b/grabar/bib",
+        "to": "/b/grabar/bib",
     }
     # the book page links up from a part too
     two = web.parts(app, d + "02.txt")
@@ -1194,19 +1194,19 @@ def test_shelf_crumbs(tmp_path):
     d = "grabar/ann/1-book"
     # an author of single files has a page of its own
     bib = web.shelf_crumbs(app, "grabar/bib/nt/mt.txt")
-    assert bib[0][1]["to"] == "#/b/grabar/bib"
+    assert bib[0][1]["to"] == "/b/grabar/bib"
     got = web.shelf_crumbs(app, d)
     assert got == (
         [
             {
                 "label": "grabar",
                 "folder": "grabar",
-                "to": "#/f/grabar",
+                "to": "/f/grabar",
             },
             {
                 "label": "Աննա",
                 "folder": "grabar/ann",
-                "to": "#/f/grabar/ann",
+                "to": "/f/grabar/ann",
             },
         ],
         "Գիրքը",
@@ -1281,7 +1281,7 @@ def test_report_url(tmp_path):
         + "\nconst a = reportUrl({name:"
         ' "ashkharhabar/b/01.txt", par: "grabar/b/01.txt",'
         ' line: 3, quote: "ab\\ncd", fix: "x y",'
-        ' comment: "", link: "https://x/#/r"});\n'
+        ' comment: "", link: "https://x/hy/r"});\n'
         "const b = reportUrl({name: 'grabar/b/01.txt',"
         " line: 4, quote: 'q'.repeat(900), fix: '',"
         " comment: 'c', link: 'l'});\n"
@@ -1390,3 +1390,16 @@ def test_load_order():
     if r.returncode == 2:
         pytest.skip("no typescript")
     assert r.returncode == 0, r.stdout[-2000:]
+
+
+def test_pages_are_paths_not_hashes():
+    """A page is named by its path, "/library"
+    (setRoute() in js/core.js); "#/library" is only
+    an old link, read once at start."""
+    hashed = re.compile(r"""(^|[\s"'`(])#\\?/""")
+    for line in web_js().splitlines():
+        if hashed.search(line):
+            assert "location.hash" in line, line
+    # check-pages.js opens old links on purpose (OLD)
+    mem = web.ROOT / "scripts" / "measure-memory.js"
+    assert '"#/' not in mem.read_text()
