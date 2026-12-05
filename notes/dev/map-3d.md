@@ -43,7 +43,7 @@ See also `notes/map.md`.
   three.js is `web/vendor/three/three.min.js` (r187,
   see its README), loaded with `import()` only on
   the 3D pages, never by the first screen. Links: the
-  3D badge on the Map book of the home page
+  3D badge on the Map card of the home page
   (`bannerTile()`) and the Map page
 - 3D reconstructions (`/3d/<id>`, `model3dPage()`
   and `modelList()` in `js/map.js`, the viewer

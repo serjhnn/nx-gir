@@ -28,7 +28,8 @@ static site.
   translated books, then the `HOME_KINDS` kinds
   with the most, each shuffled anew whenever the
   page is drawn, `shuffled()`; the banners as
-  books, `bannerShelf()`), menus, tab bar, side
+  cards the size of a book, `bannerShelf()`,
+  `card` in `NEWS`), menus, tab bar, side
   menu, banners;
   `library.js` readings, a book's page, Library;
   `covers.js`; `news.js` timeline, contribute,

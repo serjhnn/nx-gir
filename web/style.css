@@ -985,53 +985,101 @@ h1 {
   .wide .row-arrow[hidden] { display: none; }
 }
 
-/* the banners as books (bannerShelf() in
-   js/home.js): larger covers, the picture set in
-   like a plate in a gold frame, the line under */
+/* the banners as cards the size of a book
+   (bannerShelf() in js/home.js): the picture fills
+   it, its name over a shade at the bottom, its line
+   under it */
 .banner-row {
   --cw: 8.6rem;
 }
-.banner-book {
+.banner-card {
   position: relative;
   width: var(--cw);
 }
-.banner-book > a {
+.banner-card > a {
   display: block;
   color: var(--text);
   text-decoration: none;
 }
-.cv-plate {
-  flex: none;
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  padding: 1.6cqw;
-  border-radius: 1.2cqw;
-  background: linear-gradient(135deg, var(--g-hi),
-    var(--gold) 45%, var(--g-lo));
-  box-shadow: 0 0.8cqw 2cqw rgba(0, 0, 0, 0.55);
-}
-.cv-plate img {
+.nb-face {
+  position: relative;
   display: block;
+  container-type: inline-size;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 2px 6px 6px 2px;
+  background: #1d140e;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3),
+    0 3px 8px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease;
+}
+.nb-face > img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 0.6cqw;
 }
-.banner-book .cv-kind {
-  max-width: 100%;
+.nb-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 45%,
+    rgb(0 0 0 / 0.8));
+}
+.nb-words {
+  position: absolute;
+  left: 0.55rem;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  z-index: 1;
+  color: #fff;
+}
+.nb-kind {
+  display: block;
+  margin-bottom: 0.2rem;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-size: 4.6cqw;
-  letter-spacing: 0.06em;
+  font: 500 0.55rem/1.2 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
 }
-.banner-book .cv-title {
-  overflow-wrap: normal;
+/* its longest word on one line: no larger than
+   --tw (bannerTile()) of the card's width */
+.nb-words b {
+  display: block;
+  overflow-wrap: anywhere;
+  font: 600 min(0.95rem, var(--tw, 10cqw))/1.2
+    var(--serif);
 }
-.banner-book .cv-face {
-  gap: 5cqw;
+/* a card of books: their covers fanned out */
+.nb-books {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%,
+    #4a3322, #1d140e);
 }
-.bb-text {
+.nb-books .cover {
+  position: absolute;
+  top: 14%;
+  width: 48%;
+}
+.nb-books .cover:nth-child(1) {
+  left: 6%;
+  transform: rotate(-12deg);
+}
+.nb-books .cover:nth-child(2) {
+  top: 10%;
+  left: 26%;
+  z-index: 1;
+}
+.nb-books .cover:nth-child(3) {
+  left: 46%;
+  transform: rotate(12deg);
+}
+.nb-text {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
@@ -1042,9 +1090,18 @@ h1 {
   line-height: 1.3;
   color: var(--muted);
 }
-.banner-book .m3-badge {
+@media (hover: hover) {
+  .banner-card > a:hover .nb-face {
+    transform: translateY(-3px);
+  }
+}
+.banner-card > a:focus-visible .nb-face {
+  transform: translateY(-3px);
+}
+.banner-card .m3-badge {
   top: 0.4rem;
   right: 0.4rem;
+  z-index: 2;
   padding: 0.2rem 0.45rem;
   font-size: 0.7rem;
 }
@@ -5655,7 +5712,7 @@ body.reading.full .bar {
     aspect-ratio: 4 / 5;
   }
 }
-/* the 3D badge on the map's book on the home page
+/* the 3D badge on the Map's card on the home page
    (bannerTile() in js/home.js) */
 .m3-badge {
   position: absolute;

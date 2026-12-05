@@ -44,7 +44,7 @@ The site remembers where you stopped reading each book, in this browser. The hom
 
 ## A home page of covers
 
-The home page is laid out like an e-reader. At the top is the book you read last, its cover large, with the part and how far you got and a button to go on; before you have read anything, the picture stands there instead. Below are shelves of covers to swipe: the translated books, then those of the kinds with the most of them, such as Science and History, in a new order at each visit. Further down, the News shelf has the newest announcements, Join and the Map as books too: a leather cover with its name in gold, the picture set in like a plate and a line under it. Tap a cover to open the book; on a computer the arrows at the sides scroll a shelf, and All opens the Library.
+The home page is laid out like an e-reader. At the top is the book you read last, its cover large, with the part and how far you got and a button to go on; before you have read anything, the picture stands there instead. Below are shelves of covers to swipe: the translated books, then those of the kinds with the most of them, such as Science and History, in a new order at each visit. Further down, the News shelf has the newest announcements, Join and the Map as cards the size of a book: the picture in colour fills the card, its name over a shade at the bottom and a line under it; the card of new translations shows the covers of the new books. Tap a cover to open the book; on a computer the arrows at the sides scroll a shelf, and All opens the Library.
 ## Tabs at the bottom of a phone
 
 On a phone, a bar at the bottom of every page leads to the Home page, the Library, the book you read last (Continue) and the Reference; More opens the other pages (your Readings, the Blog, the Map, Comics, Features, Timeline and more). In the reader it stays too; on the Settings page you can have it step aside while you scroll down, to leave the room to the text, and come back when you scroll up. Each tab remembers where you were in it, and a second tap scrolls it to the top.
@@ -67,7 +67,7 @@ The Map page shows the Armenian Highland on a painted map, with a pin on each pl
 
 ## 3D map and reconstructions
 
-The 3D map lays the painted map on a relief: the mountains rise, the lakes lie flat, and the same pins and panels are on it. Drag to move it; with two fingers (or the right button) turn and tilt it; the buttons zoom, turn and look from above or from the side. It has its own page, reached from the 3D badge on the Map book of the home page and from the Map page, and it loads only when you open it.
+The 3D map lays the painted map on a relief: the mountains rise, the lakes lie flat, and the same pins and panels are on it. Drag to move it; with two fingers (or the right button) turn and tilt it; the buttons zoom, turn and look from above or from the side. It has its own page, reached from the 3D badge on the Map card of the home page and from the Map page, and it loads only when you open it.
 
 Under the 3D map is a list of monasteries and castles rebuilt in 3D from old photographs and plans. The first is Glakavank, the monastery of Karapet above Mush, as H. F. B. Lynch photographed it in 1893: the walls, the hall church, the two chapels with their cones and the belfry over the porch. Its buildings are a model made in Blender, with stone from photographs. Turn round it, tap a name to go closer, and read how it was made and from which sources. The sizes are estimates; the page says so.
 
@@ -117,11 +117,11 @@ Offline at the bottom of every page leads to two ways to read with no network: i
 
 ## Become a contributor
 
-The Join book on the home page, with the reader under the tree on its cover, and Join in the menu, open a page on how to help: make first drafts of translations with AI, read them beside the Grabar to correct them, or bring texts and words.
+The Join card on the home page, with the reader under the tree, and Join in the menu, open a page on how to help: make first drafts of translations with AI, read them beside the Grabar to correct them, or bring texts and words.
 
 ## Announcements
 
-The announcements on the home page, books with their pictures on the cover, and Announcements in the menu, open a page on what is new on the shelf, with a picture, a story and links to the books; the first is on Smbat Sparapet and his two books, the Datastanagirk and the Taregirk.
+The announcement cards on the home page and Announcements in the menu open a page on what is new on the shelf, with a picture, a story and links to the books; the first is on Smbat Sparapet and his two books, the Datastanagirk and the Taregirk.
 
 ## Armenian, English or Russian
 

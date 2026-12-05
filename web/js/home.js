@@ -131,28 +131,32 @@ function bookTile(b) {
   bookCover(b));
 }
 
-// the banners of the home page as books on a shelf
-// of their own: the newest announcements, Join and
-// the Map. Each is a leather cover (bookCover())
-// with its name in gold and its picture set in like
-// a plate, as in an old book, so a picture with
-// words on it is seen whole; its line is under it
-function bannerShelf() {
+// the banners of the home page as cards the size
+// of a book on a shelf of their own: the newest
+// announcements, Join and the Map. Each is its
+// picture, in colour (not the old plate of pic()),
+// cut to a cover where it has no words drawn on it
+// (card in NEWS), with its name over a shade at
+// the bottom and its line under it (books:
+// libraryBooks(), for a card of covers)
+function bannerShelf(books) {
   const lang = newsLang();
   const items = NEWS.slice(0, 3).map((a) => {
     const w = (lang !== "hy" && a["banner_" + lang])
       || a.banner;
-    return { id: "news/" + a.id, kind: "history",
-      label: NEWS_UI[lang].title, title: w[0],
-      text: w[1], pic: a.face,
-      to: "#/news/" + a.id, lang };
+    const card = a.card || { pic: a.face };
+    return { kind: NEWS_UI[lang].title,
+      title: w[0], text: w[1], to: "#/news/" + a.id,
+      lang, pic: card.pic, at: card.at,
+      books: (card.books || []).map((id) =>
+        books.find((b) => b.id === id))
+        .filter(Boolean) };
   });
-  items.push({ id: "contribute", kind: "law",
-    label: t("nav.contribute"),
+  items.push({ kind: t("nav.contribute"),
     title: t("join.title"), text: t("join.text"),
-    pic: "contribute.jpg", to: "#/contribute" },
-  { id: "map", kind: "science",
-    label: t("nav.map"), title: t("nav.map"),
+    pic: "contribute.jpg", at: "38% 50%",
+    to: "#/contribute" },
+  { kind: t("nav.map"), title: t("nav.map"),
     text: t("mapb.text"), pic: "img/map/base.webp",
     to: "#/map", map3d: true });
   return coverRow(t("side.news"),
@@ -160,23 +164,29 @@ function bannerShelf() {
 }
 
 function bannerTile(it) {
-  const el = bookCover({ id: "banner/" + it.id,
-    name: it.title, author: "", kind: it.kind,
-    kindName: it.label, century: null });
-  // its longest word on one line, smaller than a
-  // book's may be (bookCover())
+  let art;
+  if (it.books && it.books.length) {
+    art = h("span", { class: "nb-books" },
+      ...it.books.map((b) => bookCover(b)));
+  } else {
+    art = h("img", { src: it.pic, alt: "",
+      loading: "lazy" });
+    if (it.at) art.style.objectPosition = it.at;
+  }
+  // its longest word on one line: a letter is
+  // about 0.65 em wide, the words 84% of the card
   const long = Math.max(...it.title.split(/\s+/)
     .map((w) => [...w].length));
-  el.style.setProperty("--fs", Math.min(13,
-    64 / (long * 0.93)).toFixed(1) + "cqw");
-  // the picture in the place of the diamond
-  el.querySelector(".cv-orn").replaceWith(
-    h("span", { class: "cv-plate" },
-      picImg(it.pic, { alt: "", loading: "lazy" })));
-  return h("div", { class: "banner-book",
+  const face = h("span", { class: "nb-face" }, art,
+    h("span", { class: "nb-words" },
+      h("span", { class: "nb-kind" }, it.kind),
+      h("b", {}, it.title)));
+  face.style.setProperty("--tw",
+    (84 / (long * 0.65)).toFixed(1) + "cqw");
+  return h("div", { class: "banner-card",
     lang: it.lang || LANG },
   h("a", { href: it.to, "aria-label": it.title },
-    el, h("span", { class: "bb-text" }, it.text)),
+    face, h("span", { class: "nb-text" }, it.text)),
   // the 3D map: three.js is loaded only there
   it.map3d ? h("a", { class: "m3-badge",
     href: "#/map3d", "aria-label": t("nav.map3d"),
@@ -461,7 +471,7 @@ async function shelf(folder) {
     // banners as books, then the welcome
     folder ? null : going || topBanner(),
     ...rows,
-    folder ? null : bannerShelf(),
+    folder ? null : bannerShelf(books),
     folder ? null : intro(data.news),
     // the top page has no list of folders: it is
     // at the bottom of #/stats

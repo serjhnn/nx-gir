@@ -326,8 +326,13 @@ function aboutPage(at) {
 // Each: a date, a picture, a title, a lead,
 // sections [heading, paragraphs...], links
 // [label, href] (the first the main one), and the
-// two lines of the banner on the top page, over
-// face, a crop of the picture
+// two lines of its banner (on this page), over
+// face, a crop of the picture. card: its book on
+// the home page's News shelf (bannerShelf() in
+// js/home.js): pic, a picture in colour, cut to a
+// cover at "at" (an object-position), free of
+// words drawn on it; or books, the ids of books
+// whose covers it shows. Without one, face
 const SMBAT = "#/b/grabar/smbat-sparapet/";
 
 const ZENOB = "#/b/grabar/hovhan-mamikonean/";
@@ -354,6 +359,9 @@ const NEWS = [{
   date: "2026-12-01",
   img: "new-translations.jpg",
   face: "new-translations-face.jpg",
+  card: { books: ["eznik-koghbatsi/1-yeghts-aghandots",
+    "davit-anyaght/4-storogutyun",
+    "grigor-magistros/1-tghter"] },
   alt: "A lettered plate on yellowed paper: New "
     + "translations, the names of Eznik Koghbatsi, David "
     + "the Invincible and Grigor Magistros, and the "
@@ -651,6 +659,8 @@ const NEWS = [{
   date: "2026-11-22",
   img: "zenob-glak.jpg",
   face: "zenob-glak-face.jpg",
+  // the map of Taron, right of the words
+  card: { pic: "zenob-glak.jpg", at: "100% 45%" },
   alt: "Zenob Glak, History of Taron, 4th century:"
     + " a painted map of Taron among mountains,"
     + " a castle on it, and a rider on a cliff",
@@ -826,6 +836,8 @@ const NEWS = [{
   date: "2026-11-16",
   img: "smbat-sparapet.jpg",
   face: "smbat-sparapet-face.jpg",
+  // his face, right of his name
+  card: { pic: "smbat-sparapet-face.jpg", at: "70% 30%" },
   alt: "Smbat Sparapet in a red cloak, a quill"
     + " and a book in his hands; behind him a"
     + " fortress under a snowy mountain, and a"
