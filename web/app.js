@@ -362,9 +362,11 @@ async function route() {
   stopMap3d();
   followLang();
   const hash = hashNow().replace(/^#\/?/, "");
-  markTab(hash);
+  const was = tabNow;
+  tabNow = pageTab(hash);
+  markTab(tabNow);
   if (shownHash !== null) {
-    rememberTab(shownHash, window.scrollY);
+    rememberTab(shownHash, window.scrollY, was);
   }
   if (shownHash !== hash) prevHash = shownHash || "";
   shownHash = hash;
@@ -492,7 +494,7 @@ window.addEventListener("scroll", () => {
     history.replaceState(
       { ...(history.state || {}), y: window.scrollY },
       "");
-    rememberTab(hash, window.scrollY);
+    rememberTab(hash, window.scrollY, tabNow);
   }, 150);
 }, { passive: true });
 

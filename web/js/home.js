@@ -586,7 +586,11 @@ function tabFor(hash) {
 // Each tab remembers its page and how far it was
 // scrolled (in the tab, one page deep as it goes:
 // Library, a book's page, Readings, Library again
-// returns to the book's page). The Continue tab
+// returns to the book's page). A book's page is in
+// the tab it was opened from (pageTab()), and a tab
+// remembers only its own pages: a book opened from
+// a cover on the home page is in Home, and Library
+// still opens the Library. The Continue tab
 // opens the book read last; the reader keeps its own
 // place. Tapping the tab shown scrolls to the top,
 // and from the top goes to the tab's first page.
@@ -599,14 +603,34 @@ try {
   tabPlace = {};
 }
 let shownHash = null;
+// the tab of the page shown (pageTab())
+let tabNow = "";
 // the page before this one (#/settings leads back
 // to the book it was opened from)
 let prevHash = "";
 let restoreY = 0;
 
-function rememberTab(hash, y) {
-  const key = tabFor(hash);
-  if (!REMEMBER.includes(key)) return;
+// the tab of a page: a book's page (b/, f/) is in
+// the tab it was opened from, Home, Library or
+// Search; any other page in tabFor(). Kept in its
+// entry of history, so Back finds it again
+function pageTab(hash) {
+  const st = history.state || {};
+  if (st.tab && st.tabOf === hash) return st.tab;
+  const top = hash.split(/[/?]/)[0];
+  const tab = ["b", "f"].includes(top)
+    && REMEMBER.includes(tabNow) ? tabNow
+    : tabFor(hash);
+  history.replaceState({ ...st, tab, tabOf: hash },
+    "");
+  return tab;
+}
+
+// a page kept as its tab's place (key: the tab it
+// was shown in), if it is a page of that tab
+function rememberTab(hash, y, key) {
+  if (!REMEMBER.includes(key)
+    || tabFor(hash) !== key) return;
   tabPlace[key] = { hash, y };
   try {
     sessionStorage.setItem("nxgir-tabs",
@@ -633,8 +657,7 @@ async function tabClick(e) {
   const a = e.target.closest("a[data-tab]");
   if (!a || e.defaultPrevented) return;
   const key = a.dataset.tab;
-  const now = tabFor(
-    hashNow().replace(/^#\/?/, ""));
+  const now = tabNow;
   if (key === "continue") {
     e.preventDefault();
     if (now === "continue") return; // already reading
@@ -693,9 +716,7 @@ function tabBar() {
     bar.lang = LANG;
     bar.setAttribute("aria-label", t("nav.main"));
     bar.replaceChildren(...TABS.map(link), more);
-    if (bar.isConnected) {
-      markTab(hashNow().replace(/^#\/?/, ""));
-    }
+    if (bar.isConnected) markTab(tabNow);
   };
   draw();
   window.addEventListener("langchange", draw);
@@ -780,7 +801,9 @@ function sideNav() {
   };
   const mark = () => {
     const top = hashNow().slice(1).split(/[/?]/)[1];
-    const now = tabFor(hashNow().replace(/^#\/?/, ""));
+    // runs before route(): its tab worked out here
+    const now = pageTab(
+      hashNow().replace(/^#\/?/, ""));
     for (const a of nav.querySelectorAll("a")) {
       // reading a book is Continue
       const k = a.dataset.continue ? "read"
@@ -860,9 +883,9 @@ function peekNow() {
   lastY = y;
 }
 
-// mark the tab of the page shown
-function markTab(hash) {
-  const now = tabFor(hash);
+// mark the tab of the page shown (now: a key of
+// TABS, "more" or "")
+function markTab(now) {
   for (const el of tabs.children) {
     if (el.dataset.tab === now) {
       el.setAttribute("aria-current", "page");
