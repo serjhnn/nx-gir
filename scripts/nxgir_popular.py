@@ -58,6 +58,27 @@ EVENT_RE = re.compile(r"/(?:(\d+)min|(\d+)%)$")
 LANG_RE = re.compile(r"/(hy|en|ru)(?:/|$)")
 # the countries, screens and referrers kept
 KEEP = 8
+# the site's days, as GoatCounter counts them: in
+# the time of Yerevan (its settings), no summer time
+ZONE = dt.timezone(dt.timedelta(hours=4))
+
+
+def when(x):
+    """A date, or a time (to GoatCounter in UTC), as
+    the API takes it."""
+    if isinstance(x, dt.datetime):
+        x = x.astimezone(dt.timezone.utc)
+        return x.strftime("%Y-%m-%dT%H:%M:%SZ")
+    return x.isoformat()
+
+
+def whole_day(day):
+    """The first and last second of a day of the
+    site, as times: GoatCounter takes a date as its
+    midnight, and the end as part of the range."""
+    start = dt.datetime.combine(day, dt.time(), ZONE)
+    end = start + dt.timedelta(days=1, seconds=-1)
+    return start, end
 
 
 def get(url, token=""):
@@ -93,19 +114,18 @@ def get(url, token=""):
             time.sleep(wait)
 
 
-def hits(code, token, today, days=DAYS, fetch=get):
-    """[(path, event, count)] of the last days days
-    up to today (a date), from GoatCounter's API,
-    page by page."""
-    start = today - dt.timedelta(days=days)
+def hits(code, token, start, end, fetch=get):
+    """[(path, event, count)] of the days from start
+    to end (dates, both in), from GoatCounter's
+    API, page by page."""
     base = (
         API.format(code=code)
         + "/stats/hits?"
         + (
             urllib.parse.urlencode(
                 {
-                    "start": start.isoformat(),
-                    "end": today.isoformat(),
+                    "start": when(start),
+                    "end": when(end),
                     "daily": "true",
                     "limit": PAGE,
                 }
@@ -195,11 +215,11 @@ def previous(site, name="popular", key="books", fetch=get):
     return data
 
 
-def stat(code, token, what, start, today, fetch, limit=0):
+def stat(code, token, what, start, end, fetch, limit=0):
     """One of GoatCounter's lists (stats/<what>)."""
     q = {
-        "start": start.isoformat(),
-        "end": today.isoformat(),
+        "start": when(start),
+        "end": when(end),
     }
     if limit:
         q["limit"] = limit
@@ -222,16 +242,16 @@ def pairs(data, n=KEEP):
     ][:n]
 
 
-def visits(code, token, today, found, fetch=get):
-    """data/visits.json, for the page /visits
-    (visitsPage() in web/js/visits.js): the counts
-    of the last DAYS days, a day each (daily), the
-    page views and reading events, how long and how
-    far parts were read (minutes, depth: the events
-    of all parts added up), the language of the
-    pages, the screens, countries and referrers."""
-    start = today - dt.timedelta(days=DAYS)
-    total = stat(code, token, "total", start, today, fetch)
+def summary(code, token, start, end, found, fetch):
+    """The numbers of the days from start to end
+    (found: their hits()): the page views and
+    reading events, how long and how far parts were
+    read (minutes, depth: the events of all parts
+    added up), the language of the pages, the
+    screens, countries and referrers; stats, the
+    days of GoatCounter's total (each with its
+    hours)."""
+    total = stat(code, token, "total", start, end, fetch)
     minutes = {str(m): 0 for m in MINUTES}
     depth = {str(d): 0 for d in DEPTHS}
     langs = {lang: 0 for lang in LANGS}
@@ -246,42 +266,51 @@ def visits(code, token, today, found, fetch=get):
         m = LANG_RE.match(path)
         if m:
             langs[m.group(1)] += n
+
+    def listed(what, n=0):
+        return pairs(
+            stat(code, token, what, start, end, fetch, n)
+        )
+
     return {
-        "fetched": today.isoformat(),
-        "days": DAYS,
         "views": total["total"] - total["total_events"],
         "events": total["total_events"],
-        "daily": [
-            [x["day"], x["daily"]] for x in total["stats"]
-        ],
+        "stats": total["stats"],
         "minutes": minutes,
         "depth": depth,
         "langs": langs,
-        "sizes": pairs(
-            stat(code, token, "sizes", start, today, fetch)
-        ),
-        "countries": pairs(
-            stat(
-                code,
-                token,
-                "locations",
-                start,
-                today,
-                fetch,
-                KEEP,
-            )
-        ),
-        "refs": pairs(
-            stat(
-                code,
-                token,
-                "toprefs",
-                start,
-                today,
-                fetch,
-                KEEP,
-            )
-        ),
+        "sizes": listed("sizes"),
+        "countries": listed("locations", KEEP),
+        "refs": listed("toprefs", KEEP),
+    }
+
+
+def visits(code, token, today, found, ids, fetch=get):
+    """data/visits.json, for the page /visits
+    (visitsPage() in web/js/visits.js): the
+    summary() of the last DAYS days (found: their
+    hits()), with their counts a day each (daily);
+    and in "day", that of yesterday, the last whole
+    day, with its counts an hour each (hourly) and
+    its most read books (any read once)."""
+    start = today - dt.timedelta(days=DAYS)
+    out = summary(code, token, start, today, found, fetch)
+    out["daily"] = [
+        [x["day"], x["daily"]] for x in out.pop("stats")
+    ]
+    last = today - dt.timedelta(days=1)
+    first, end = whole_day(last)
+    seen = hits(code, token, first, end, fetch)
+    day = summary(code, token, first, end, seen, fetch)
+    stats = day.pop("stats")
+    day["date"] = last.isoformat()
+    day["hourly"] = stats[0]["hourly"] if stats else []
+    day["books"] = rank(seen, ids, least=1)
+    return {
+        "fetched": today.isoformat(),
+        "days": DAYS,
+        **out,
+        "day": day,
     }
 
 
@@ -304,7 +333,13 @@ def counted(ids, code, token, site, today, fetch=get):
         # each on its own: one may fail alone
         fail = (OSError, ValueError, KeyError, TypeError)
         try:
-            found = hits(code, token, today, fetch=fetch)
+            found = hits(
+                code,
+                token,
+                today - dt.timedelta(days=DAYS),
+                today,
+                fetch,
+            )
             out["popular"] = {
                 "fetched": today.isoformat(),
                 "days": DAYS,
@@ -315,7 +350,7 @@ def counted(ids, code, token, site, today, fetch=get):
         if found is not None:
             try:
                 out["visits"] = visits(
-                    code, token, today, found, fetch
+                    code, token, today, found, ids, fetch
                 )
             except fail:
                 pass

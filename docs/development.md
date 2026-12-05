@@ -39,7 +39,8 @@ browser you use, and visits from it are no longer
 sent; its button starts the counting again. While
 it is off, Settings says so, with a link back to
 `/nocount`, and links the page `/visits`: the
-counter's numbers of the last 30 days (page
+counter's numbers of the last 30 days or of the
+last whole day (page
 views and reading events, a bar a day, the most
 read books, how long and how far parts are read,
 the languages, screens, countries and referrers),

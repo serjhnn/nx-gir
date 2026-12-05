@@ -40,15 +40,23 @@ function termCut(s) {
     ? s.slice(0, LABEL - 1) + "…" : s;
 }
 
-// numbers as counts or as percentages (the switch
-// at the top), kept in this browser
-const TERM_KEY = "nxgir-visits-pct";
-function termPct() {
+// the choices of the switches at the top (counts
+// or percentages; the last 30 days or the last
+// day), kept in this browser
+const TERM_KEYS = { pct: "nxgir-visits-pct",
+  one: "nxgir-visits-day" };
+function termKept(name) {
   try {
-    return localStorage.getItem(TERM_KEY) === "1";
+    return localStorage.getItem(TERM_KEYS[name]) === "1";
   } catch (e) {
     return false;
   }
+}
+function termKeep(name, on) {
+  try {
+    if (on) localStorage.setItem(TERM_KEYS[name], "1");
+    else localStorage.removeItem(TERM_KEYS[name]);
+  } catch (e) {}
 }
 
 // rows of label, bar and number, aligned; with
@@ -74,19 +82,19 @@ function termHead(text, side) {
     side ? h("span", {}, side) : null);
 }
 
-// the switch: counts or percentages
-function termSwitch(pct, flip) {
-  const b = (on, label) => {
+// a switch of two: off (its first label) or on
+function termSwitch(on, labels, label, flip) {
+  const b = (v, text) => {
     const el = h("button", { type: "button",
-      "aria-pressed": String(on === pct) }, label);
+      "aria-pressed": String(v === on) }, text);
     el.addEventListener("click", () => {
-      if (on !== pct) flip(on);
+      if (v !== on) flip(v);
     });
     return el;
   };
-  return h("div", { class: "seg term-switch",
-    role: "group", "aria-label": t("vs.show") },
-  b(false, t("vs.num")), b(true, "%"));
+  return h("div", { class: "seg", role: "group",
+    "aria-label": label },
+  b(false, labels[0]), b(true, labels[1]));
 }
 
 async function visitsPage() {
@@ -110,54 +118,70 @@ async function visitsPage() {
   }
   const books = new Map((lib ? libraryBooks(lib)
     : []).map((b) => [b.id, b]));
-  const read = ((most && most.books) || [])
-    .filter((x) => books.has(x.id));
-  const reads = read.reduce((s, x) => s + x.reads, 0);
   const term = h("div", { class: "term" });
-  const draw = (pct) => term.replaceChildren(
-    termHead(t("vs.readers", v.days),
+  // pct: percentages; one: the last day (v.day,
+  // in a file of a build that counts it)
+  const now = { pct: termKept("pct"),
+    one: termKept("one") && !!v.day };
+  const flip = (name) => (on) => {
+    termKeep(name, on);
+    now[name] = on;
+    draw();
+  };
+  const draw = () => {
+    const { pct, one } = now;
+    const P = one ? v.day : v;
+    const read = ((one ? P.books : most && most.books)
+      || []).filter((x) => books.has(x.id));
+    const reads = read.reduce((s, x) => s + x.reads, 0);
+    const bars = one
+      ? (P.hourly || []).map((n, i) => [i, n])
+      : v.daily || [];
+    const each = t(one ? "vs.hour" : "vs.day");
+    term.replaceChildren(
+      termHead(one ? t("vs.oneday", day(P.date, true))
+        : t("vs.readers", v.days),
       t("vs.counted", day(v.fetched, true))),
-    h("p", {}, v.views + " " + t("vs.views")
-      + " · " + v.events + " " + t("vs.events")),
-    h("p", { class: "term-spark",
-      title: t("vs.day"), "aria-label": t("vs.day") },
-    spark(v.daily || [])),
-    termSwitch(pct, (on) => {
-      try {
-        if (on) localStorage.setItem(TERM_KEY, "1");
-        else localStorage.removeItem(TERM_KEY);
-      } catch (e) {}
-      draw(on);
-    }),
-    read.length ? termHead(t("home.popular")) : null,
-    read.length ? h("div", { class: "term-rows" },
-      ...read.flatMap((x, i) => {
-        const b = books.get(x.id);
-        return [
-          h("span", {}, String(i + 1)),
-          h("span", { class: "term-n" },
-            pct ? share(x.reads, reads)
-              : String(x.reads)),
-          h("a", { href: libraryHref(b), lang: "hy" },
-            b.name + " · " + b.author)];
-      })) : null,
-    termHead(t("vs.far")),
-    termRows(Object.entries(v.minutes || {}).map(
-      ([m, n]) => [t("vs.min", m), n]), pct, "first"),
-    termRows(Object.entries(v.depth || {}).map(
-      ([p, n]) => [t("vs.pct", p), n]), pct, "first"),
-    termHead(t("vs.langs")),
-    termRows(Object.entries(v.langs || {}).map(
-      ([l, n]) => [LANG_FULL[l] || l, n]), pct),
-    termHead(t("vs.sizes")),
-    termRows((v.sizes || []).map(
-      ([s, n]) => [t("vs.size." + s), n]), pct),
-    termHead(t("vs.countries")),
-    termRows(v.countries || [], pct),
-    termHead(t("vs.refs")),
-    termRows((v.refs || []).map(([r, n]) =>
-      [r.replace(/^(www|l|m)\./, "")
-        || t("vs.direct"), n]), pct));
-  draw(termPct());
+      h("p", {}, P.views + " " + t("vs.views")
+        + " · " + P.events + " " + t("vs.events")),
+      h("p", { class: "term-spark", title: each,
+        "aria-label": each }, spark(bars)),
+      h("div", { class: "term-switch" },
+        v.day ? termSwitch(one, [t("vs.days", v.days),
+          t("vs.last")], t("vs.when"), flip("one"))
+          : null,
+        termSwitch(pct, [t("vs.num"), "%"],
+          t("vs.show"), flip("pct"))),
+      read.length ? termHead(t("home.popular")) : null,
+      read.length ? h("div", { class: "term-rows" },
+        ...read.flatMap((x, i) => {
+          const b = books.get(x.id);
+          return [
+            h("span", {}, String(i + 1)),
+            h("span", { class: "term-n" },
+              pct ? share(x.reads, reads)
+                : String(x.reads)),
+            h("a", { href: libraryHref(b), lang: "hy" },
+              b.name + " · " + b.author)];
+        })) : null,
+      termHead(t("vs.far")),
+      termRows(Object.entries(P.minutes || {}).map(
+        ([m, n]) => [t("vs.min", m), n]), pct, "first"),
+      termRows(Object.entries(P.depth || {}).map(
+        ([p, n]) => [t("vs.pct", p), n]), pct, "first"),
+      termHead(t("vs.langs")),
+      termRows(Object.entries(P.langs || {}).map(
+        ([l, n]) => [LANG_FULL[l] || l, n]), pct),
+      termHead(t("vs.sizes")),
+      termRows((P.sizes || []).map(
+        ([s, n]) => [t("vs.size." + s), n]), pct),
+      termHead(t("vs.countries")),
+      termRows(P.countries || [], pct),
+      termHead(t("vs.refs")),
+      termRows((P.refs || []).map(([r, n]) =>
+        [r.replace(/^(www|l|m)\./, "")
+          || t("vs.direct"), n]), pct));
+  };
+  draw();
   show(...head, term);
 }

@@ -429,6 +429,11 @@ const UI = {
     "vs.direct": "ուղիղ, հավելված",
     "vs.show": "Ցույց տալ",
     "vs.num": "Քանակ",
+    "vs.when": "Ժամանակահատված",
+    "vs.days": (n) => n + " օր",
+    "vs.last": "Վերջին օրը",
+    "vs.oneday": (d) => "Ընթերցողներ · " + d,
+    "vs.hour": "Մեկ սյուն՝ մեկ ժամ",
     "vs.none": "Թվեր դեռ չկան․ հրապարակված կայքը"
       + " դրանք հաշվում է օրը մեկ անգամ։",
     // the Offline page
@@ -1038,6 +1043,11 @@ const UI = {
     "vs.direct": "direct or an app",
     "vs.show": "Show",
     "vs.num": "Count",
+    "vs.when": "Period",
+    "vs.days": (n) => n + " days",
+    "vs.last": "Last day",
+    "vs.oneday": (d) => "Readers · " + d,
+    "vs.hour": "A bar an hour",
     "vs.none": "No numbers yet: the published site"
       + " counts them once a day.",
     // the Offline page
@@ -1650,6 +1660,11 @@ const UI = {
     "vs.direct": "прямо, приложение",
     "vs.show": "Показывать",
     "vs.num": "Количество",
+    "vs.when": "Период",
+    "vs.days": (n) => n + " дней",
+    "vs.last": "Последний день",
+    "vs.oneday": (d) => "Читатели · " + d,
+    "vs.hour": "Столбик — один час",
     "vs.none": "Чисел пока нет: опубликованный сайт"
       + " считает их раз в день.",
     // the Offline page

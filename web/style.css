@@ -7788,6 +7788,9 @@ button.cta-main {
 }
 /* counts or percentages (termSwitch()) */
 .term-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   margin: 0.8rem 0 0;
   font-family: var(--sans);
 }

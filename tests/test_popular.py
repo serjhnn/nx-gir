@@ -104,7 +104,8 @@ def test_hits_pages():
         asked.append((url, token))
         return pages[len(asked) - 1]
 
-    got = pop.hits("site", "key", TODAY, fetch=fetch)
+    start = TODAY - dt.timedelta(days=30)
+    got = pop.hits("site", "key", start, TODAY, fetch)
     assert got == [
         ("/library", False, 3),
         ("read/x/1min", True, 2),
@@ -134,8 +135,16 @@ LISTS = {
         "total": 30,
         "total_events": 7,
         "stats": [
-            {"day": "2026-12-04", "daily": 10},
-            {"day": "2026-12-05", "daily": 20},
+            {
+                "day": "2026-12-04",
+                "daily": 10,
+                "hourly": [10] + [0] * 23,
+            },
+            {
+                "day": "2026-12-05",
+                "daily": 20,
+                "hourly": [0] * 23 + [20],
+            },
         ],
     },
     "sizes": {
@@ -187,6 +196,7 @@ def test_counted():
         "days": pop.DAYS,
         "books": [{"id": "tatev/one", "reads": 3}],
     }
+    got["visits"].pop("day")  # test_counted_day()
     assert got["visits"] == {
         "fetched": "2026-12-05",
         "days": pop.DAYS,
@@ -206,6 +216,38 @@ def test_counted():
         "countries": [["Armenia", 29]],
         "refs": [["", 25], ["Google", 5]],
     }
+
+
+def test_counted_day():
+    # yesterday, the last whole day, from midnight
+    # to midnight in Yerevan
+    asked = []
+    fetch = fake()
+
+    def spy(url, token=""):
+        asked.append(url)
+        return fetch(url, token)
+
+    got = pop.counted(
+        IDS, "site", "key", "https://x", TODAY, spy
+    )
+    day = got["visits"]["day"]
+    assert day["date"] == "2026-12-04"
+    assert day["hourly"] == [10] + [0] * 23
+    assert day["views"] == 23 and day["events"] == 7
+    # a book read once is listed for a day
+    assert day["books"] == [{"id": "tatev/one", "reads": 3}]
+    span = "start=2026-12-03T20%3A00%3A00Z"
+    span += "&end=2026-12-04T19%3A59%3A59Z"
+    assert any(span in u for u in asked if "/hits" in u)
+    assert any(span in u for u in asked if "/total" in u)
+
+
+def test_when():
+    assert pop.when(TODAY) == "2026-12-05"
+    start, end = pop.whole_day(TODAY)
+    assert pop.when(start) == "2026-12-04T20:00:00Z"
+    assert pop.when(end) == "2026-12-05T19:59:59Z"
 
 
 OLD = {

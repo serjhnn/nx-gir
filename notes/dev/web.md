@@ -228,9 +228,11 @@ static site.
   `data/visits.json` and `data/popular.json` in the
   look of a terminal: text bars in each theme's
   and paper's own ink (`--bar`, `.term` in
-  `style.css`); a switch,
-  counts or percentages (`termSwitch()`, kept in
-  the browser). Most
+  `style.css`); two switches (`termSwitch()`,
+  kept in the browser): the last 30 days or the
+  last whole day (`day` in the file: a day of
+  Yerevan, `whole_day()`), counts or
+  percentages. Most
   read, the first shelf of the home page
   (`popularRow()` in `js/home.js`), is
   `data/popular.json`, written by `build-site.py`
