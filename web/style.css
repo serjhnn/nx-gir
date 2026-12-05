@@ -4909,11 +4909,10 @@ body.reading.full .bar {
   }
 }
 
-/* the home button: only in between a phone and a
-   computer, while the toolbar is stuck at the top
-   of the screen. A phone (40rem or less) has Home in
-   its tab bar, a computer (60rem and more) in the
-   menu rail at the left. */
+/* the home button of the toolbar: not shown. A phone
+   or tablet (under 60rem) has Home in its tab bar, a
+   computer (60rem and more) in the menu rail at the
+   left. */
 .tools .home {
   display: none;
   min-width: 2.5rem;
@@ -4926,11 +4925,6 @@ body.reading.full .bar {
   height: 20px;
 }
 
-@media (min-width: 40.0625rem) and (max-width: 59.9375rem) {
-  .wide .tools.stuck .home {
-    display: inline-flex;
-  }
-}
 
 /* bookmarks and notes: ★ n · ✎ n */
 .tools .saved-btn .sep {
@@ -6475,7 +6469,9 @@ body.home .search-wrap {
   background: var(--accent-ink);
 }
 
-/* -- the tab bar of a phone (tabBar() in js/home.js) --
+/* -- the tab bar of a phone or tablet: under 60rem,
+   where the side menu is not (tabBar() in
+   js/home.js) --
    not in the reader, which has its own tools and
    the word panel at the bottom; not while typing */
 :root {
@@ -6485,7 +6481,7 @@ body.home .search-wrap {
 .more-sheet {
   display: none;
 }
-@media (max-width: 40rem) {
+@media (max-width: 59.9375rem) {
   .tabbar {
     position: fixed;
     left: 0;
@@ -6538,10 +6534,12 @@ body.home .search-wrap {
   .tabbar [aria-current="page"] svg:not(.brand-mark) {
     stroke-width: 2.1;
   }
+  /* over the right end of the tab bar, which is
+     centred on a tablet */
   .more-sheet:not([hidden]) {
     position: fixed;
     left: auto;
-    right: 8px;
+    right: max(8px, calc((100% - 44rem + 16px) / 2));
     min-width: min(12.5rem, calc(100vw - 16px));
     bottom: calc(var(--tabbar) + 8px);
     z-index: 24;
@@ -6643,12 +6641,13 @@ body.home .search-wrap {
   }
 }
 
-/* the panels float above the text on a phone: the tab
+/* the panels float above the text on a phone or a
+   tablet (under 60rem): the tab
    bar, the reader's toolbar, the top bar and the
    search box of the top page, the Library's tabs.
    Rounded, a little see-through and blurred, with a
    lifted shadow and a line (--panel-line) */
-@media (max-width: 40rem) {
+@media (max-width: 59.9375rem) {
   :root {
     --tabbar: calc(64px + var(--safe-bottom));
     --panel-line: color-mix(in srgb,
@@ -6706,10 +6705,13 @@ body.home .search-wrap {
     .menu-panel:not([hidden])) {
     z-index: 30;
   }
+  /* as wide as the text of main under it, centred
+     on a tablet */
   body.home .bar {
     top: calc(6px + var(--safe-top));
-    width: auto;
-    margin: 6px 16px 0;
+    width: calc(100% - 32px);
+    max-width: calc(44rem - 32px);
+    margin: 6px auto 0;
     padding: 10px 12px;
   }
   .lib-tabs {
@@ -6721,9 +6723,12 @@ body.home .search-wrap {
     margin: 0 -8px 1rem;
     padding: 8px 10px;
   }
+  /* on a tablet no wider than the text, centred */
   .tabbar {
     left: 8px;
     right: 8px;
+    max-width: calc(44rem - 16px);
+    margin-inline: auto;
     bottom: calc(8px + var(--safe-bottom));
     height: 56px;
     padding-bottom: 0;
@@ -6880,7 +6885,7 @@ body.home .search-wrap {
 /* on a phone: each row of chips is one line to
    swipe, and the cards are low banners, the edge
    on the left */
-@media (max-width: 40rem) {
+@media (max-width: 59.9375rem) {
   .bc-chips {
     flex-wrap: nowrap;
     overflow-x: auto;

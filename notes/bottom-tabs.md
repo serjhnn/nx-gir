@@ -82,8 +82,9 @@ All in `web/`, no build step, no inline styles (CSP).
    `body { padding-bottom }` equal to the bar so the
    footer is never covered, `min-height: 52px` touch
    targets, accent for the active tab. Only under
-   `@media (max-width: 40rem)`; on wide screens the
-   header stays as it is. Works in light, dark and
+   `@media (max-width: 59.9375rem)`, phones and
+   tablets: from 60rem the side menu (`sideNav()`)
+   takes its place. Works in light, dark and
    black themes with the existing variables.
 4. Things at the bottom that must move up by the
    bar's height (a `--tabbar` variable): the word

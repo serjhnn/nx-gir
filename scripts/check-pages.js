@@ -57,8 +57,42 @@ const CLICKS = [["", "library"],
   ["blog", "blog/welcome"], ["about", "contribute"]];
 const SCREENS = {
   phone: { ...devices["Pixel 7"] },
+  tablet: { ...devices["iPad Mini"] },
   wide: { viewport: { width: 1400, height: 900 } },
 };
+// the menu of a width (style.css): the tab bar under
+// 60rem (phones and tablets), the side menu from it
+const MENUS = [[360, ".tabbar"], [800, ".tabbar"],
+  [959, ".tabbar"], [960, ".sidenav"],
+  [1400, ".sidenav"]];
+
+// at each width of MENUS, a page has its menu, and
+// not the other one
+async function menus(browser) {
+  const bad = [];
+  for (const [w, want] of MENUS) {
+    const ctx = await browser.newContext(
+      { viewport: { width: w, height: 900 } });
+    const page = await ctx.newPage();
+    try {
+      await page.goto(`${BASE}/hy/library`,
+        { waitUntil: "load" });
+      await page.waitForTimeout(500);
+      for (const sel of [".tabbar", ".sidenav"]) {
+        const on = await page.locator(sel)
+          .isVisible();
+        if (on !== (sel === want)) {
+          bad.push(`${w}px: ${sel} `
+            + (on ? "shown" : "not shown"));
+        }
+      }
+    } catch (e) {
+      bad.push(e.message.split("\n")[0]);
+    }
+    await ctx.close();
+  }
+  return bad;
+}
 
 // old links, shared before pages were paths: the
 // page they open, the language first (core.js)
@@ -215,6 +249,12 @@ async function check(ctx, url, move) {
   const browser = await chromium.launch();
   let problems = 0;
   let pages = 0;
+  if (process.argv.length <= 3) {
+    for (const b of await menus(browser)) {
+      problems++;
+      console.log("menu: " + b);
+    }
+  }
   for (const [name, opts] of Object.entries(SCREENS)) {
     const ctx = await browser.newContext(opts);
     for (const lang of LANGS) {

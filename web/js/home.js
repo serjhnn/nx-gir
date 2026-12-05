@@ -537,8 +537,9 @@ function headerMenu() {
   bar.append(panel);
 }
 
-// the tab bar at the bottom of a phone (shown by
-// style.css under 40rem; hidden in the reader):
+// the tab bar at the bottom of a phone or tablet
+// (shown by style.css under 60rem, where the side
+// menu is not; hidden in the reader):
 // the main pages, and a sheet with all the others
 // (labels: keys of UI in i18n.js)
 const TABS = [
