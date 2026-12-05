@@ -7785,3 +7785,13 @@ button.cta-main {
 .term-rows.bars > span:nth-child(3n + 1) {
   white-space: nowrap;
 }
+/* counts or percentages (termSwitch()) */
+.term-switch {
+  margin: 0.8rem 0 0;
+  font-family: var(--sans);
+}
+/* the minutes and the parts seen, one under the
+   other */
+.term-rows.bars + .term-rows.bars {
+  margin-top: 0.4rem;
+}

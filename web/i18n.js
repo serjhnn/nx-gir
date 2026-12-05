@@ -427,6 +427,8 @@ const UI = {
     "vs.countries": "Երկրներ",
     "vs.refs": "Որտեղից են եկել",
     "vs.direct": "ուղիղ, հավելված",
+    "vs.show": "Ցույց տալ",
+    "vs.num": "Քանակ",
     "vs.none": "Թվեր դեռ չկան․ հրապարակված կայքը"
       + " դրանք հաշվում է օրը մեկ անգամ։",
     // the Offline page
@@ -1034,6 +1036,8 @@ const UI = {
     "vs.countries": "Countries",
     "vs.refs": "Came from",
     "vs.direct": "direct or an app",
+    "vs.show": "Show",
+    "vs.num": "Count",
     "vs.none": "No numbers yet: the published site"
       + " counts them once a day.",
     // the Offline page
@@ -1644,6 +1648,8 @@ const UI = {
     "vs.countries": "Страны",
     "vs.refs": "Откуда пришли",
     "vs.direct": "прямо, приложение",
+    "vs.show": "Показывать",
+    "vs.num": "Количество",
     "vs.none": "Чисел пока нет: опубликованный сайт"
       + " считает их раз в день.",
     // the Offline page

@@ -40,11 +40,25 @@ function termCut(s) {
     ? s.slice(0, LABEL - 1) + "…" : s;
 }
 
+// numbers as counts or as percentages (the switch
+// at the top), kept in this browser
+const TERM_KEY = "nxgir-visits-pct";
+function termPct() {
+  try {
+    return localStorage.getItem(TERM_KEY) === "1";
+  } catch (e) {
+    return false;
+  }
+}
+
 // rows of label, bar and number, aligned; with
-// pct, the number as its share of them all
-function termRows(rows, pct) {
+// pct, each number as a percentage: of the first
+// row (of, "first": how many of those who began
+// got so far) or of them all
+function termRows(rows, pct, of) {
   const max = Math.max(0, ...rows.map((r) => r[1]));
-  const all = rows.reduce((s, r) => s + r[1], 0);
+  const all = of === "first" ? (rows[0] || [0, 0])[1]
+    : rows.reduce((s, r) => s + r[1], 0);
   return h("div", { class: "term-rows bars" },
     ...rows.flatMap(([label, n]) => [
       h("span", {}, termCut(label)),
@@ -58,6 +72,21 @@ function termHead(text, side) {
   return h("div", { class: "term-head" },
     h("h2", {}, text),
     side ? h("span", {}, side) : null);
+}
+
+// the switch: counts or percentages
+function termSwitch(pct, flip) {
+  const b = (on, label) => {
+    const el = h("button", { type: "button",
+      "aria-pressed": String(on === pct) }, label);
+    el.addEventListener("click", () => {
+      if (on !== pct) flip(on);
+    });
+    return el;
+  };
+  return h("div", { class: "seg term-switch",
+    role: "group", "aria-label": t("vs.show") },
+  b(false, t("vs.num")), b(true, "%"));
 }
 
 async function visitsPage() {
@@ -83,7 +112,9 @@ async function visitsPage() {
     : []).map((b) => [b.id, b]));
   const read = ((most && most.books) || [])
     .filter((x) => books.has(x.id));
-  const term = h("div", { class: "term" },
+  const reads = read.reduce((s, x) => s + x.reads, 0);
+  const term = h("div", { class: "term" });
+  const draw = (pct) => term.replaceChildren(
     termHead(t("vs.readers", v.days),
       t("vs.counted", day(v.fetched, true))),
     h("p", {}, v.views + " " + t("vs.views")
@@ -91,6 +122,13 @@ async function visitsPage() {
     h("p", { class: "term-spark",
       title: t("vs.day"), "aria-label": t("vs.day") },
     spark(v.daily || [])),
+    termSwitch(pct, (on) => {
+      try {
+        if (on) localStorage.setItem(TERM_KEY, "1");
+        else localStorage.removeItem(TERM_KEY);
+      } catch (e) {}
+      draw(on);
+    }),
     read.length ? termHead(t("home.popular")) : null,
     read.length ? h("div", { class: "term-rows" },
       ...read.flatMap((x, i) => {
@@ -98,27 +136,28 @@ async function visitsPage() {
         return [
           h("span", {}, String(i + 1)),
           h("span", { class: "term-n" },
-            String(x.reads)),
+            pct ? share(x.reads, reads)
+              : String(x.reads)),
           h("a", { href: libraryHref(b), lang: "hy" },
             b.name + " · " + b.author)];
       })) : null,
     termHead(t("vs.far")),
-    termRows([
-      ...Object.entries(v.minutes || {}).map(
-        ([m, n]) => [t("vs.min", m), n]),
-      ...Object.entries(v.depth || {}).map(
-        ([p, n]) => [t("vs.pct", p), n])]),
+    termRows(Object.entries(v.minutes || {}).map(
+      ([m, n]) => [t("vs.min", m), n]), pct, "first"),
+    termRows(Object.entries(v.depth || {}).map(
+      ([p, n]) => [t("vs.pct", p), n]), pct, "first"),
     termHead(t("vs.langs")),
     termRows(Object.entries(v.langs || {}).map(
-      ([l, n]) => [LANG_FULL[l] || l, n]), true),
+      ([l, n]) => [LANG_FULL[l] || l, n]), pct),
     termHead(t("vs.sizes")),
     termRows((v.sizes || []).map(
-      ([s, n]) => [t("vs.size." + s), n]), true),
+      ([s, n]) => [t("vs.size." + s), n]), pct),
     termHead(t("vs.countries")),
-    termRows(v.countries || [], true),
+    termRows(v.countries || [], pct),
     termHead(t("vs.refs")),
     termRows((v.refs || []).map(([r, n]) =>
       [r.replace(/^(www|l|m)\./, "")
-        || t("vs.direct"), n]), true));
+        || t("vs.direct"), n]), pct));
+  draw(termPct());
   show(...head, term);
 }

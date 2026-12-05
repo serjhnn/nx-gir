@@ -227,7 +227,9 @@ static site.
   (`js/visits.js`, loaded when it opens) shows
   `data/visits.json` and `data/popular.json` in the
   look of a terminal: text bars in the theme's
-  colors (`.term` in `style.css`). Most
+  colors (`.term` in `style.css`); a switch,
+  counts or percentages (`termSwitch()`, kept in
+  the browser). Most
   read, the first shelf of the home page
   (`popularRow()` in `js/home.js`), is
   `data/popular.json`, written by `build-site.py`
