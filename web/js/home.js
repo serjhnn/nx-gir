@@ -173,6 +173,7 @@ function coverRow(title, books, to) {
     requestAnimationFrame(update);
   }, { passive: true });
   watchShelf(row);
+  flingRow(row);
   if (window.ResizeObserver) {
     new ResizeObserver(update).observe(row);
   }
@@ -183,6 +184,90 @@ function coverRow(title, books, to) {
     to ? h("a", { href: to }, t("home.all"))
       : null),
   h("div", { class: "row-wrap" }, row, prev, next));
+}
+
+// a shelf swiped with a finger is moved by the
+// page, not the browser (touch-action: pan-y in
+// style.css; the page still scrolls up and down by
+// itself), so that a fast swipe glides on further
+// than the browser's own and reaches the end of a
+// long shelf: its speed times FLING_BOOST, of which
+// FLING_KEEP is kept every 16 ms. A mouse and its
+// wheel scroll it as the browser does
+const FLING_BOOST = 1.3;
+const FLING_KEEP = 0.985;
+
+function flingRow(row) {
+  let id = null;
+  let x0 = 0;
+  let left0 = 0;
+  let moved = false;
+  // [time, x] of the moves in the last 100 ms
+  let track = [];
+  let raf = 0;
+  const calm = matchMedia(
+    "(prefers-reduced-motion: reduce)");
+  row.addEventListener("pointerdown", (e) => {
+    if (e.pointerType === "mouse") return;
+    // a finger on a gliding shelf stops it
+    cancelAnimationFrame(raf);
+    id = e.pointerId;
+    x0 = e.clientX;
+    left0 = row.scrollLeft;
+    moved = false;
+    track = [[e.timeStamp, e.clientX]];
+  });
+  row.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== id) return;
+    const dx = e.clientX - x0;
+    if (!moved && Math.abs(dx) > 6) {
+      moved = true;
+      row.setPointerCapture(id);
+    }
+    if (!moved) return;
+    row.scrollLeft = left0 - dx;
+    track.push([e.timeStamp, e.clientX]);
+    while (track.length > 2
+      && e.timeStamp - track[0][0] > 100) {
+      track.shift();
+    }
+  });
+  const up = (e) => {
+    if (e.pointerId !== id) return;
+    id = null;
+    if (!moved || e.type === "pointercancel"
+      || calm.matches) return;
+    const [t0, xa] = track[0];
+    const dt = e.timeStamp - t0;
+    // held still before it was lifted: no glide
+    const still = e.timeStamp
+      - track[track.length - 1][0] > 60;
+    if (dt <= 0 || still) return;
+    // px per ms, of scrollLeft
+    let v = (xa - e.clientX) / dt * FLING_BOOST;
+    let last = performance.now();
+    const step = (now) => {
+      const ms = Math.min(50, now - last);
+      last = now;
+      const before = row.scrollLeft;
+      row.scrollLeft = before + v * ms;
+      v *= Math.pow(FLING_KEEP, ms / 16);
+      // slow enough, or at an end
+      if (Math.abs(v) < 0.02
+        || row.scrollLeft === before) return;
+      raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  };
+  row.addEventListener("pointerup", up);
+  row.addEventListener("pointercancel", up);
+  // a swipe is not a tap on the cover it began on
+  row.addEventListener("click", (e) => {
+    if (!moved) return;
+    moved = false;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
 }
 
 // where visitors can write: kept in parts and put

@@ -926,11 +926,11 @@ h1 {
   padding: 0.35rem 0.2rem 0.9rem;
   list-style: none;
   overflow-x: auto;
-  /* a swipe glides on and stops near a cover, not
-     pulled back to one; the swipe is not taken for
-     the browser's back */
-  scroll-snap-type: x proximity;
-  scroll-padding: 0 0.2rem;
+  /* a finger's swipe sideways is the page's, which
+     makes it glide further (flingRow() in
+     js/home.js); not taken for the browser's back.
+     No snap: a swipe stops where it stops */
+  touch-action: pan-y;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
@@ -939,7 +939,6 @@ h1 {
 }
 .cover-row li {
   flex: none;
-  scroll-snap-align: start;
 }
 .cover-row a {
   display: block;
