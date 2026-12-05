@@ -220,7 +220,9 @@ static site.
   `beacon()`, `depth()` in `js/core.js`, `tick()`
   in `js/part.js`; `docs/development.md`): the
   hidden page `/nocount` (`noCountPage()`, linked
-  from nowhere) stops it in that browser. Most
+  from nowhere) stops it in that browser, and
+  Settings then has a line that leads back to it
+  (`settingsPage()` in `js/offline.js`). Most
   read, the first shelf of the home page
   (`popularRow()` in `js/home.js`), is
   `data/popular.json`, written by `build-site.py`

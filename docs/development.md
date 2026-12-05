@@ -36,7 +36,9 @@ nothing.
 The site's own people need not be counted: open
 `/nocount` (linked from nowhere) once in each
 browser you use, and visits from it are no longer
-sent; its button starts the counting again.
+sent; its button starts the counting again. While
+it is off, Settings says so, with a link back to
+`/nocount`.
 
 The first shelf of the home page, Most read, comes
 from these counts (`scripts/nxgir_popular.py`): a

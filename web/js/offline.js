@@ -217,7 +217,15 @@ function settingsPage() {
         h("span", { class: "set-name" },
           t("nav.stats"),
           h("small", {}, t("set.statsnote"))),
-        h("span", { "aria-hidden": "true" }, "›"))),
+        h("span", { "aria-hidden": "true" }, "›")),
+        // only when /nocount stopped the counting
+        // here, a way back to it (noCountPage())
+        notCounted() ? h("a", { class: "set-row",
+          href: "/nocount" },
+        h("span", { class: "set-name" },
+          t("nc.h1"), h("small", {}, t("nc.off"))),
+        h("span", { "aria-hidden": "true" }, "›"))
+          : null),
       h("p", { class: "local-hint" }, t("set.kept")));
   };
   draw();
