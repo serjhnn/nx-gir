@@ -176,5 +176,6 @@
 2026-12-04	Site		A faster first load	The search and the map load only when their pages are opened.	
 2026-12-05	Site	*	A home page like an e-reader	The book read last at the top with a button to go on, then shelves of covers to swipe: the translated books, then by kind, in a new order at each visit.	
 2026-12-05	Site		News as cards	The newest announcements, Join and the Map on a shelf of their own, as cards the size of a book with their pictures in colour.	
+2026-12-05	Site		The most read books	The first shelf of the home page shows the books readers spent the most time with in the last 30 days, counted once a day from the site's anonymous visit counter.	
 next	Translation		All of Amaran hator in modern Armenian	Then the other works of Grigor Tatevatsi.	
 next	Site		A contents page for each book	What each part of a book is about.	
