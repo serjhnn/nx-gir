@@ -985,6 +985,73 @@ h1 {
   .wide .row-arrow[hidden] { display: none; }
 }
 
+/* the banners as books (bannerShelf() in
+   js/home.js): larger covers, the picture set in
+   like a plate in a gold frame, the line under */
+.banner-row {
+  --cw: 8.6rem;
+}
+.banner-book {
+  position: relative;
+  width: var(--cw);
+}
+.banner-book > a {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+}
+.cv-plate {
+  flex: none;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  padding: 1.6cqw;
+  border-radius: 1.2cqw;
+  background: linear-gradient(135deg, var(--g-hi),
+    var(--gold) 45%, var(--g-lo));
+  box-shadow: 0 0.8cqw 2cqw rgba(0, 0, 0, 0.55);
+}
+.cv-plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.6cqw;
+}
+.banner-book .cv-kind {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 4.6cqw;
+  letter-spacing: 0.06em;
+}
+.banner-book .cv-title {
+  overflow-wrap: normal;
+}
+.banner-book .cv-face {
+  gap: 5cqw;
+}
+.bb-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-top: 0.45rem;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+.banner-book .m3-badge {
+  top: 0.4rem;
+  right: 0.4rem;
+  padding: 0.2rem 0.45rem;
+  font-size: 0.7rem;
+}
+@media (min-width: 700px) {
+  .wide .banner-row { --cw: 10rem; }
+}
+
 /* the language slider in the top bar (langButton() in
    js/core.js): three links, a tinted thumb with an accent
    outline slides under the current one (--i, 0 to 2) */
@@ -1832,8 +1899,8 @@ body.home .bar::before,
   100% { box-shadow: 0 0 0 0 transparent; }
 }
 
-/* the top page: a narrow banner to #/contribute,
-   its picture behind the words */
+/* a narrow banner (of an announcement, on
+   #/news), its picture behind the words */
 .join-banner {
   position: relative;
   display: block;
@@ -1871,15 +1938,6 @@ body.home .bar::before,
   max-width: 24rem;
   font-size: 0.85rem;
   line-height: 1.35;
-}
-/* the map: a crop of the painted picture */
-.map-banner img {
-  object-position: 50% 50%;
-}
-.map-banner .join-text {
-  background: linear-gradient(90deg,
-    rgb(0 0 0 / 0.88), rgb(0 0 0 / 0.65) 55%,
-    rgb(0 0 0 / 0.15));
 }
 /* the announcement: a crop of the picture (the
    face, none of its words) on the right */
@@ -5597,10 +5655,8 @@ body.reading.full .bar {
     aspect-ratio: 4 / 5;
   }
 }
-/* the top page's map banner, with its 3D badge */
-.m3-banner {
-  position: relative;
-}
+/* the 3D badge on the map's book on the home page
+   (bannerTile() in js/home.js) */
 .m3-badge {
   position: absolute;
   top: 0.6rem;

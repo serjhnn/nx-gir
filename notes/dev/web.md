@@ -27,8 +27,9 @@ static site.
   shelves of covers to swipe, `coverRows()`: the
   translated books, then the `HOME_KINDS` kinds
   with the most, each shuffled anew whenever the
-  page is drawn, `shuffled()`), menus, tab bar, side menu,
-  banners;
+  page is drawn, `shuffled()`; the banners as
+  books, `bannerShelf()`), menus, tab bar, side
+  menu, banners;
   `library.js` readings, a book's page, Library;
   `covers.js`; `news.js` timeline, contribute,
   about, announcements; `cards.js` author and book

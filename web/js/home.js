@@ -115,11 +115,72 @@ function coverRows(books) {
     .filter((k) => count[k] >= HOME_KIND_MIN)
     .sort((x, y) => count[y] - count[x])
     .slice(0, HOME_KINDS);
+  const tiles = (list) => shuffled(list).map(bookTile);
   return [coverRow(t("home.translated"),
-    shuffled(done), "#/library"),
+    tiles(done), "#/library"),
   ...kinds.map((k) => coverRow(
     done.find((b) => b.kind === k).kindName,
-    shuffled(done.filter((b) => b.kind === k))))];
+    tiles(done.filter((b) => b.kind === k))))];
+}
+
+// a book on a shelf: its cover, a link to it
+function bookTile(b) {
+  return h("a", { href: libraryHref(b),
+    title: b.title,
+    "aria-label": b.name + " · " + b.author },
+  bookCover(b));
+}
+
+// the banners of the home page as books on a shelf
+// of their own: the newest announcements, Join and
+// the Map. Each is a leather cover (bookCover())
+// with its name in gold and its picture set in like
+// a plate, as in an old book, so a picture with
+// words on it is seen whole; its line is under it
+function bannerShelf() {
+  const lang = newsLang();
+  const items = NEWS.slice(0, 3).map((a) => {
+    const w = (lang !== "hy" && a["banner_" + lang])
+      || a.banner;
+    return { id: "news/" + a.id, kind: "history",
+      label: NEWS_UI[lang].title, title: w[0],
+      text: w[1], pic: a.face,
+      to: "#/news/" + a.id, lang };
+  });
+  items.push({ id: "contribute", kind: "law",
+    label: t("nav.contribute"),
+    title: t("join.title"), text: t("join.text"),
+    pic: "contribute.jpg", to: "#/contribute" },
+  { id: "map", kind: "science",
+    label: t("nav.map"), title: t("nav.map"),
+    text: t("mapb.text"), pic: "img/map/base.webp",
+    to: "#/map", map3d: true });
+  return coverRow(t("side.news"),
+    items.map(bannerTile), null, "banner-row");
+}
+
+function bannerTile(it) {
+  const el = bookCover({ id: "banner/" + it.id,
+    name: it.title, author: "", kind: it.kind,
+    kindName: it.label, century: null });
+  // its longest word on one line, smaller than a
+  // book's may be (bookCover())
+  const long = Math.max(...it.title.split(/\s+/)
+    .map((w) => [...w].length));
+  el.style.setProperty("--fs", Math.min(13,
+    64 / (long * 0.93)).toFixed(1) + "cqw");
+  // the picture in the place of the diamond
+  el.querySelector(".cv-orn").replaceWith(
+    h("span", { class: "cv-plate" },
+      picImg(it.pic, { alt: "", loading: "lazy" })));
+  return h("div", { class: "banner-book",
+    lang: it.lang || LANG },
+  h("a", { href: it.to, "aria-label": it.title },
+    el, h("span", { class: "bb-text" }, it.text)),
+  // the 3D map: three.js is loaded only there
+  it.map3d ? h("a", { class: "m3-badge",
+    href: "#/map3d", "aria-label": t("nav.map3d"),
+    title: t("nav.map3d") }, t("m3.badge")) : null);
 }
 
 // a copy of a list in a random order, another each
@@ -134,14 +195,12 @@ function shuffled(list) {
 }
 
 // a shelf: its title, a link to all (to), and
-// covers in a line to swipe, with ‹ › to scroll it
-// on a wide screen
-function coverRow(title, books, to) {
+// its tiles (bookTile(), bannerTile()) in a line to
+// swipe, with ‹ › to scroll it on a wide screen;
+// cls, a class of its own
+function coverRow(title, tiles, to, cls) {
   const row = h("ul", { class: "cover-row" },
-    ...books.map((b) => h("li", {},
-      h("a", { href: libraryHref(b), title: b.title,
-        "aria-label": b.name + " · " + b.author },
-      bookCover(b)))));
+    ...tiles.map((el) => h("li", {}, el)));
   const step = (dir) => () => row.scrollBy({
     left: dir * row.clientWidth * 0.8,
     behavior: "smooth" });
@@ -177,8 +236,8 @@ function coverRow(title, books, to) {
   if (window.ResizeObserver) {
     new ResizeObserver(update).observe(row);
   }
-  return h("section", { class: "shelf-row",
-    lang: LANG },
+  return h("section", { class: "shelf-row"
+    + (cls ? " " + cls : ""), lang: LANG },
   h("div", { class: "shelf-head" },
     h("h2", {}, title),
     to ? h("a", { href: to }, t("home.all"))
@@ -398,14 +457,11 @@ async function shelf(folder) {
         "Նախագիր")),
     // at the top: the book being read (else the
     // picture), the shelves of covers (the search
-    // box under the first, withSearch()), the news,
-    // then the welcome
+    // box under the first, withSearch()), the
+    // banners as books, then the welcome
     folder ? null : going || topBanner(),
     ...rows,
-    ...(folder ? [] : NEWS.slice(0, 3).map(
-      (a) => newsBanner(a))),
-    folder ? null : joinBanner(),
-    folder ? null : mapBanner(),
+    folder ? null : bannerShelf(),
     folder ? null : intro(data.news),
     // the top page has no list of folders: it is
     // at the bottom of #/stats
@@ -873,46 +929,12 @@ function devBanner() {
       t("dev.mail"), mail(), t("dot"))));
 }
 
-// a narrow banner on the top page, with the
-// picture of #/contribute, leading there
-function joinBanner() {
-  return h("a", { class: "join-banner",
-    href: "#/contribute", lang: LANG },
-  picImg("contribute.jpg", { alt: "",
-    width: "1200", height: "675" }),
-  h("span", { class: "join-text" },
-    h("b", {}, t("join.title")),
-    h("span", {}, t("join.text")),
-    h("span", { class: "join-go" }, t("join.go"))));
-}
-
-// a narrow banner on the top page, with the
-// painted map, leading to #/map
-function mapBanner() {
-  return h("div", { class: "m3-banner" },
-    mapBannerLink(),
-    // the 3D map: three.js is loaded only there
-    h("a", { class: "m3-badge", href: "#/map3d",
-      "aria-label": t("nav.map3d"),
-      title: t("nav.map3d") }, t("m3.badge")));
-}
-function mapBannerLink() {
-  return h("a", { class: "join-banner map-banner",
-    href: "#/map", lang: LANG },
-  picImg("img/map/base.webp", { alt: "",
-    width: "1536", height: "1024",
-    loading: "lazy" }),
-  h("span", { class: "join-text" },
-    h("b", {}, t("nav.map")),
-    h("span", {}, t("mapb.text")),
-    h("span", { class: "join-go" }, t("mapb.go"))));
-}
-
-// a narrow banner on the top page, with the
-// picture of the newest announcement. A click on it
-// leads to #/news; its two links, under the words,
-// to the announcement and to the book itself (its
-// own words in bookText, else "Read the book")
+// a narrow banner on the Announcements page, with
+// the picture of an announcement. A click on it
+// leads to the announcement; its two links, under
+// the words, to the announcement and to the book
+// itself (its own words in bookText, else "Read
+// the book")
 function newsBanner(a = NEWS[0],
   lang = newsLang()) {
   const en = lang !== "hy" && a["banner_" + lang];
