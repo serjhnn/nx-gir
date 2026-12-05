@@ -44,7 +44,7 @@ The site remembers where you stopped reading each book, in this browser. The hom
 
 ## A home page of covers
 
-The home page is laid out like an e-reader. At the top is the book you read last, its cover large, with the part and how far you got and a button to go on; before you have read anything, the picture stands there instead. Below are shelves of covers to swipe: the translated books, then those of the kinds with the most of them, such as Science and History. Tap a cover to open the book; on a computer the arrows at the sides scroll a shelf, and All opens the Library.
+The home page is laid out like an e-reader. At the top is the book you read last, its cover large, with the part and how far you got and a button to go on; before you have read anything, the picture stands there instead. Below are shelves of covers to swipe: the translated books, then those of the kinds with the most of them, such as Science and History, in a new order at each visit. Tap a cover to open the book; on a computer the arrows at the sides scroll a shelf, and All opens the Library.
 ## Tabs at the bottom of a phone
 
 On a phone, a bar at the bottom of every page leads to the Home page, the Library, the book you read last (Continue) and the Reference; More opens the other pages (your Readings, the Blog, the Map, Comics, Features, Timeline and more). In the reader it stays too; on the Settings page you can have it step aside while you scroll down, to leave the room to the text, and come back when you scroll up. Each tab remembers where you were in it, and a second tap scrolls it to the top.

@@ -100,7 +100,8 @@ const HOME_KIND_MIN = 3;
 
 // the shelves of the home page: the translated
 // books, then those of the kinds with the most of
-// them (books: libraryBooks(), in its order)
+// them, each in a random order (books:
+// libraryBooks())
 function coverRows(books) {
   const done = books.filter((b) => b.done > 0);
   if (!done.length) return [];
@@ -114,11 +115,22 @@ function coverRows(books) {
     .filter((k) => count[k] >= HOME_KIND_MIN)
     .sort((x, y) => count[y] - count[x])
     .slice(0, HOME_KINDS);
-  return [coverRow(t("home.translated"), done,
-    "#/library"),
+  return [coverRow(t("home.translated"),
+    shuffled(done), "#/library"),
   ...kinds.map((k) => coverRow(
     done.find((b) => b.kind === k).kindName,
-    done.filter((b) => b.kind === k)))];
+    shuffled(done.filter((b) => b.kind === k))))];
+}
+
+// a copy of a list in a random order, another each
+// time the home page is drawn (Fisher-Yates)
+function shuffled(list) {
+  const out = list.slice();
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [out[i], out[j]] = [out[j], out[i]];
+  }
+  return out;
 }
 
 // a shelf: its title, a link to all (to), and

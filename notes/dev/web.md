@@ -26,7 +26,8 @@ static site.
   page (the book read last, `continueCard()`;
   shelves of covers to swipe, `coverRows()`: the
   translated books, then the `HOME_KINDS` kinds
-  with the most), menus, tab bar, side menu,
+  with the most, each shuffled anew whenever the
+  page is drawn, `shuffled()`), menus, tab bar, side menu,
   banners;
   `library.js` readings, a book's page, Library;
   `covers.js`; `news.js` timeline, contribute,
