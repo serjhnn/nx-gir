@@ -926,8 +926,12 @@ h1 {
   padding: 0.35rem 0.2rem 0.9rem;
   list-style: none;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  /* a swipe glides on and stops near a cover, not
+     pulled back to one; the swipe is not taken for
+     the browser's back */
+  scroll-snap-type: x proximity;
   scroll-padding: 0 0.2rem;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
 .cover-row::-webkit-scrollbar {
@@ -940,10 +944,17 @@ h1 {
 .cover-row a {
   display: block;
 }
+/* all its covers drawn (baked, watchShelf()), so
+   none is laid out while it is swiped in */
 .cover-row .cover {
   width: var(--cw);
+  content-visibility: visible;
 }
-.cover-row a:hover .cover,
+@media (hover: hover) {
+  .cover-row a:hover .cover {
+    transform: translateY(-3px);
+  }
+}
 .cover-row a:focus-visible .cover {
   transform: translateY(-3px);
 }

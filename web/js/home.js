@@ -155,13 +155,24 @@ function coverRow(title, books, to) {
   };
   const prev = arrow(-1, "prev", "home.prev");
   const next = arrow(1, "next", "home.next");
+  // the arrows at the ends hidden: looked at once
+  // a frame while it scrolls, changed only when
+  // they change
+  let asked = false;
   const update = () => {
+    asked = false;
     const max = row.scrollWidth - row.clientWidth;
-    prev.hidden = row.scrollLeft <= 1;
-    next.hidden = row.scrollLeft >= max - 1;
+    const start = row.scrollLeft <= 1;
+    const end = row.scrollLeft >= max - 1;
+    if (prev.hidden !== start) prev.hidden = start;
+    if (next.hidden !== end) next.hidden = end;
   };
-  row.addEventListener("scroll", update,
-    { passive: true });
+  row.addEventListener("scroll", () => {
+    if (asked) return;
+    asked = true;
+    requestAnimationFrame(update);
+  }, { passive: true });
+  watchShelf(row);
   if (window.ResizeObserver) {
     new ResizeObserver(update).observe(row);
   }

@@ -348,6 +348,28 @@ function watchCover(el) {
   coverSeen.observe(el);
 }
 
+// the covers of a shelf to swipe sideways
+// (coverRow() in js/home.js): all baked as the
+// shelf comes near the screen, since watchCover()
+// looks only above and below it, and a cover at
+// the side would be baked while it is swiped in
+function watchShelf(row) {
+  if (!("IntersectionObserver" in window)) return;
+  const near = new IntersectionObserver((es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    near.disconnect();
+    for (const el of row.querySelectorAll(
+      ".cover.wait")) {
+      if (coverSeen) coverSeen.unobserve(el);
+      if (!coverQueue.includes(el)) {
+        coverQueue.push(el);
+      }
+    }
+    bakeNext();
+  }, { rootMargin: "1000px 0px" });
+  near.observe(row);
+}
+
 // the covers to bake, one at a time when the page
 // is idle, so scrolling does not wait for them
 const coverQueue = [];
