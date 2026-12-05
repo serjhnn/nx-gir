@@ -451,6 +451,8 @@ async function route() {
       await offlinePage();
     } else if (hash === "settings") {
       settingsPage();
+    } else if (hash === "nocount") {
+      noCountPage();
     } else if (hash === "recent") {
       await recentPage();
     } else if (hash === "library"

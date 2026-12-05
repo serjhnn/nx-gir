@@ -45,6 +45,10 @@ The site remembers where you stopped reading each book, in this browser. The hom
 ## A home page of covers
 
 The home page is laid out like an e-reader. At the top is the book you read last, its cover large, with the part and how far you got and a button to go on; before you have read anything, the picture stands there instead. Below are shelves of covers to swipe: the translated books, then those of the kinds with the most of them, such as Science and History, in a new order at each visit. Further down, the News shelf has the newest announcements, Join and the Map as cards the size of a book: the picture in colour fills the card, its name over a shade at the bottom and a line under it; the card of new translations shows the covers of the new books. Tap a cover to open the book; on a computer the arrows at the sides scroll a shelf, and All opens the Library.
+## The most read books
+
+The first shelf of the home page shows the books readers spend the most time with, most read first. It is counted once a day from the last 30 days of the site's anonymous visit counter: a book counts when someone read a part of it for a minute or got a quarter of the way through. Only books that several people read are shown.
+
 ## Tabs at the bottom of a phone or tablet
 
 On a phone or a tablet, a bar at the bottom of every page leads to the Home page, the Library, the book you read last (Continue) and the Reference; More opens the other pages (your Readings, the Blog, the Map, Comics, Features, Timeline and more). In the reader it stays too; on the Settings page you can have it step aside while you scroll down, to leave the room to the text, and come back when you scroll up. Each tab remembers where you were in it, and a second tap scrolls it to the top.

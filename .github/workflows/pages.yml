@@ -1,5 +1,7 @@
 # Publish the read-only web reader to GitHub Pages on
-# every push to main (scripts/build-site.py).
+# every push to main (scripts/build-site.py), and
+# once a day, for the most read books of the home
+# page (scripts/nxgir_popular.py).
 # Turn it on once in the repository: Settings, Pages,
 # Source: GitHub Actions.
 name: pages
@@ -8,6 +10,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # 02:41 UTC, 06:41 in Yerevan
+  schedule:
+    - cron: "41 2 * * *"
 
 permissions:
   contents: read
@@ -31,7 +36,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # the token reads the visit counter's numbers
+      # (repository secret); without it the build
+      # keeps the list published last
       - run: python3 scripts/build-site.py site
+        env:
+          GOATCOUNTER_TOKEN: >-
+            ${{ secrets.GOATCOUNTER_TOKEN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

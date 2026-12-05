@@ -216,3 +216,18 @@ static site.
   `startWorker()` on the published site only; the build
   writes its build id into it and `offline.json`, the
   files "Save for offline" keeps (`offline_list()`)
+- The visit counter (GoatCounter, `visit()`,
+  `beacon()`, `depth()` in `js/core.js`, `tick()`
+  in `js/part.js`; `docs/development.md`): the
+  hidden page `/nocount` (`noCountPage()`, linked
+  from nowhere) stops it in that browser. Most
+  read, the first shelf of the home page
+  (`popularRow()` in `js/home.js`), is
+  `data/popular.json`, written by `build-site.py`
+  with `scripts/nxgir_popular.py` (the score,
+  `rank()`; tested in `tests/test_popular.py`):
+  counted from GoatCounter's API when the Pages
+  workflow (daily, and on push) has the
+  `GOATCOUNTER_TOKEN` secret, else the list the
+  site published last; the page hides one older
+  than `POPULAR_AGE` days, and `nxgir web` has none

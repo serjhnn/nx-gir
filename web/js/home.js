@@ -98,13 +98,36 @@ function continueCard(items, books) {
 const HOME_KINDS = 3;
 const HOME_KIND_MIN = 3;
 
-// the shelves of the home page: the translated
-// books, then those of the kinds with the most of
-// them, each in a random order (books:
-// libraryBooks())
-function coverRows(books) {
+// the shelf of the most read books, most first,
+// as the visit counter counted them
+// (data/popular.json, nxgir_popular.py); none
+// for fewer than POPULAR_MIN books, or a count
+// older than POPULAR_AGE days (the build keeps the
+// last one when the counter does not answer)
+const POPULAR_MIN = 3;
+const POPULAR_AGE = 60;
+function popularRow(books, data) {
+  if (!data || !data.fetched) return null;
+  const age = (Date.now() - Date.parse(data.fetched))
+    / 864e5;
+  if (!(age <= POPULAR_AGE)) return null;
+  const ofId = new Map(books.map((b) => [b.id, b]));
+  const list = (data.books || [])
+    .map((x) => ofId.get(x.id)).filter(Boolean);
+  if (list.length < POPULAR_MIN) return null;
+  return coverRow(t("home.popular"),
+    list.map(bookTile));
+}
+
+// the shelves of the home page: the most read
+// books (popular: data/popular.json), the
+// translated books, then those of the kinds with
+// the most of them, each but the first in a random
+// order (books: libraryBooks())
+function coverRows(books, popular) {
+  const most = popularRow(books, popular);
   const done = books.filter((b) => b.done > 0);
-  if (!done.length) return [];
+  if (!done.length) return most ? [most] : [];
   const count = {};
   for (const b of done) {
     if (b.kind && b.kind !== "bible") {
@@ -116,8 +139,9 @@ function coverRows(books) {
     .sort((x, y) => count[y] - count[x])
     .slice(0, HOME_KINDS);
   const tiles = (list) => shuffled(list).map(bookTile);
-  return [coverRow(t("home.translated"),
-    tiles(done), "/library"),
+  return [...(most ? [most] : []),
+    coverRow(t("home.translated"),
+      tiles(done), "/library"),
   ...kinds.map((k) => coverRow(
     done.find((b) => b.kind === k).kindName,
     tiles(done.filter((b) => b.kind === k))))];
@@ -439,16 +463,19 @@ async function shelf(folder) {
     return;
   }
   const q = encodeURIComponent(folder);
-  const [data, last, lib] = await Promise.all([
+  // the most read: only the published copy counts
+  const [data, last, lib, most] = await Promise.all([
     api("shelf?folder=" + q),
     folder ? null : api("recent?n=" + RECENT)
       .catch(() => null),
     folder ? null : api("library")
+      .catch(() => null),
+    folder || !STATIC ? null : api("popular")
       .catch(() => null)]);
   const books = lib ? libraryBooks(lib) : [];
   const going = folder ? null
     : continueCard(last ? last.items : [], books);
-  const rows = folder ? [] : coverRows(books);
+  const rows = folder ? [] : coverRows(books, most);
   // the top page: its top bar is pinned (CSS)
   document.body.classList.toggle("home", !folder);
   const title = folder

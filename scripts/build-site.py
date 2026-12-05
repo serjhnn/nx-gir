@@ -27,6 +27,10 @@ the same functions (nxgir_web.py):
     data/titles.json                each book's title,
         for /api/recent (the rest is in the browser)
     data/library.json               /api/library
+    data/popular.json               the most read
+        books, from the visit counter
+        (nxgir_popular.py); empty unless main()
+        counts them
     data/volume/<folder>.json       /api/volume, for each
         folder two or more levels into grabar/ and
         ashkharhabar/
@@ -98,10 +102,12 @@ saved state on this computer goes into it.
 to main and publishes OUT.
 """
 
+import datetime as dt
 import hashlib
 import html as htm
 import importlib.util
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -118,6 +124,7 @@ sys.path.insert(0, str(HERE))
 
 import nxgir_limits as lim  # noqa: E402
 import nxgir_map as nm  # noqa: E402
+import nxgir_popular as pop  # noqa: E402
 import nxgir_web as web  # noqa: E402
 
 # files the words are spread over, per language;
@@ -313,12 +320,15 @@ def build(
     places=web.place_map.PLACES,
     authors=web.author_info.AUTHORS,
     zip_site=False,
+    counts=None,
 ):
     """Write the site for files [(name, size, path)],
     the events of timeline (timeline.tsv), the
     posts in blog (blog/) and the Features page
     (features/) into out; with zip_site, also the
-    site as one zip file (offline_zip()). Returns
+    site as one zip file (offline_zip()); counts,
+    the most read books for the ids of the Library
+    (popular()), or None for none. Returns
     (books, folders, words)."""
     start = time.monotonic()
     out = Path(out)
@@ -350,7 +360,19 @@ def build(
         write_json(
             data / "timeline.json", web.timeline(app)
         )
-        write_json(data / "library.json", web.library(app))
+        lib = web.library(app)
+        write_json(data / "library.json", lib)
+        books = {
+            b["id"]
+            for a in lib["authors"]
+            for b in a["books"]
+        }
+        write_json(
+            data / "popular.json",
+            counts(books)
+            if counts
+            else {"fetched": "", "books": []},
+        )
         write_json(data / "blog.json", web.blog(app))
         write_json(
             data / "features.json", web.features(app)
@@ -2035,6 +2057,20 @@ def stats(out, words, took, root=ROOT):
     return lim.stats(m, lim.history(), len(words))
 
 
+def popular(books):
+    """The most read of books (ids of the Library):
+    counted by GoatCounter with the token in
+    GOATCOUNTER_TOKEN, else the list the site
+    published last (nxgir_popular.py)."""
+    return pop.popular(
+        books,
+        GOATCOUNTER,
+        os.environ.get("GOATCOUNTER_TOKEN", ""),
+        SITE,
+        dt.date.today(),
+    )
+
+
 def shelf_files():
     """The books, as the CLI finds them, without the
     test texts of data/ and interpretations/."""
@@ -2081,11 +2117,21 @@ def main(argv):
         del argv[i : i + 2]
     out = Path(argv[0]) if argv else ROOT / "site"
     books, dirs, words = build(
-        out, shelf_files(), zip_site=zip_site
+        out,
+        shelf_files(),
+        zip_site=zip_site,
+        counts=popular,
     )
     print(
         f"{out}: {books} books, {dirs} folders,"
         f" {words} words, {size(out)}"
+    )
+    most = json.loads(
+        (out / "data" / "popular.json").read_text()
+    )
+    print(
+        f"most read: {len(most['books'])} books,"
+        f" counted {most['fetched'] or 'never'}"
     )
     if app:
         app_copy(out, app)

@@ -238,6 +238,7 @@ const UI = {
     "recent.go": "Շարունակել կարդալ",
     "recent.all": "Բոլոր ընթերցումները →",
     "home.translated": "Թարգմանված գրքեր",
+    "home.popular": "Ամենաընթերցվածները",
     "home.all": "Բոլորը →",
     "home.part": (n, of, pct) => "Մաս " + n + "/" + of
       + " · " + pct + "%",
@@ -397,6 +398,13 @@ const UI = {
     "st.history": "Պատմություն",
     "st.what": "Ինչ է նշանակում յուրաքանչյուր սահման՝ ",
     "st.folders": "Թղթապանակներ",
+    // the hidden page /nocount (core.js)
+    "nc.h1": "Այցելությունների հաշվարկ",
+    "nc.off": "Այս զննարկչից այցելություններն այլևս"
+      + " չեն հաշվվում։",
+    "nc.on": "Այս զննարկչից այցելությունները նորից"
+      + " հաշվվում են։",
+    "nc.undo": "Նորից հաշվել",
     // the Offline page
     "off.h1": "Կարդալ առանց ցանցի",
     "off.here": "Այս օրինակն արդեն աշխատում է այս"
@@ -811,6 +819,7 @@ const UI = {
     "recent.go": "Continue reading",
     "recent.all": "All readings →",
     "home.translated": "Translated books",
+    "home.popular": "Most read",
     "home.all": "All →",
     "home.part": (n, of, pct) => "Part " + n + "/" + of
       + " · " + pct + "%",
@@ -972,6 +981,13 @@ const UI = {
     "st.history": "History",
     "st.what": "What each limit means: ",
     "st.folders": "Folders",
+    // the hidden page /nocount (core.js)
+    "nc.h1": "Counting visits",
+    "nc.off": "Visits from this browser are no"
+      + " longer counted.",
+    "nc.on": "Visits from this browser are counted"
+      + " again.",
+    "nc.undo": "Count again",
     // the Offline page
     "off.h1": "Read offline",
     "off.here": "This copy already runs on this device:"
@@ -1391,6 +1407,7 @@ const UI = {
     "recent.go": "Продолжить чтение",
     "recent.all": "Всё чтение →",
     "home.translated": "Переведённые книги",
+    "home.popular": "Самые читаемые",
     "home.all": "Все →",
     "home.part": (n, of, pct) => "Часть " + n + "/" + of
       + " · " + pct + "%",
@@ -1550,6 +1567,13 @@ const UI = {
     "st.history": "История",
     "st.what": "Что значит каждый предел: ",
     "st.folders": "Папки",
+    // the hidden page /nocount (core.js)
+    "nc.h1": "Подсчёт посещений",
+    "nc.off": "Посещения из этого браузера больше"
+      + " не считаются.",
+    "nc.on": "Посещения из этого браузера снова"
+      + " считаются.",
+    "nc.undo": "Считать снова",
     // the Offline page
     "off.h1": "Читать офлайн",
     "off.here": "Эта копия уже работает на этом"

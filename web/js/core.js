@@ -433,6 +433,7 @@ const BUILD = window.NXGIR_BUILD || "";
 let counted = "";
 function visit(path) {
   if (path === counted) return;
+  if (path.endsWith("/nocount")) return;
   const first = counted === "";
   counted = path;
   const q = { p: path, t: document.title };
@@ -446,10 +447,45 @@ function visit(path) {
 function beacon(q) {
   const url = window.NXGIR_COUNT;
   if (!STATIC || !url || navigator.webdriver) return;
+  if (notCounted()) return;
   const all = new URLSearchParams({ ...q,
     s: String(screen.width),
     rnd: Math.random().toString(36).slice(2) });
   new Image().src = url + "?" + all;
+}
+
+// The site's own people are not counted: the
+// address /nocount, linked from nowhere, stops the
+// counting in this browser (kept in it), and its
+// button starts it again.
+const NOCOUNT = "nxgir-nocount";
+function notCounted() {
+  try {
+    return localStorage.getItem(NOCOUNT) === "1";
+  } catch (e) {
+    return false;
+  }
+}
+
+function noCountPage() {
+  document.title = t("nc.h1") + " · " + NAME;
+  const say = h("p", { class: "sub",
+    role: "status" });
+  const btn = h("button", { type: "button",
+    class: "icon-btn" }, t("nc.undo"));
+  const set = (off) => {
+    try {
+      if (off) localStorage.setItem(NOCOUNT, "1");
+      else localStorage.removeItem(NOCOUNT);
+    } catch (e) {}
+    say.textContent = t(off ? "nc.off" : "nc.on");
+    btn.hidden = !off;
+  };
+  btn.addEventListener("click", () => set(false));
+  set(true);
+  show(h("p", { class: "crumbs" },
+    h("a", { href: "/" }, t("home"))),
+  h("h1", {}, t("nc.h1")), say, btn);
 }
 
 // How far into a book readers get: the first time
@@ -713,6 +749,9 @@ async function staticApi(path) {
   }
   if (route === "stats") {
     return json("data/stats.json");
+  }
+  if (route === "popular") {
+    return json("data/popular.json");
   }
   if (route === "library") {
     return { ...(await json("data/library.json")),

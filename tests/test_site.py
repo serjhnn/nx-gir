@@ -177,6 +177,37 @@ def test_build_again_and_not_elsewhere(tmp_path, files):
         bs.build(other, files)
 
 
+def test_build_popular(tmp_path, files, built):
+    # none counted: an empty list (the page shows no
+    # shelf)
+    most = built / "data" / "popular.json"
+    data = json.loads(most.read_text("utf-8"))
+    assert data == {"fetched": "", "books": []}
+    # counted for the books of the Library
+    asked = []
+
+    def counts(ids):
+        asked.append(ids)
+        return {"fetched": "2026-12-05", "books": []}
+
+    out = tmp_path / "site"
+    bs.build(out, files, counts=counts)
+    assert asked == [set()]
+    most = out / "data" / "popular.json"
+    data = json.loads(most.read_text("utf-8"))
+    assert data["fetched"] == "2026-12-05"
+
+
+def test_pages_workflow_token():
+    # the token goes to the build only, and the site
+    # is built once a day
+    yml = (ROOT / ".github/workflows/pages.yml").read_text()
+    assert "schedule:" in yml
+    assert yml.count("secrets.GOATCOUNTER_TOKEN") == 1
+    run = yml.index("build-site.py site")
+    assert yml.index("GOATCOUNTER_TOKEN", run) > run
+
+
 @pytest.mark.skipif(
     not shutil.which("node"), reason="needs Node.js"
 )

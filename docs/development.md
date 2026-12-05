@@ -33,6 +33,27 @@ added up per browser and book, and passing 1, 5,
 so on, once each. The local `nxgir web` counts
 nothing.
 
+The site's own people need not be counted: open
+`/nocount` (linked from nowhere) once in each
+browser you use, and visits from it are no longer
+sent; its button starts the counting again.
+
+The first shelf of the home page, Most read, comes
+from these counts (`scripts/nxgir_popular.py`): a
+book's reads are, for each part, the browsers that
+read it a minute or reached 25%, over the last 30
+days; the top 10 with at least 3. The Pages
+workflow runs once a day as well as on each push,
+and `build-site.py` asks GoatCounter's API with
+the token in `GOATCOUNTER_TOKEN`, a repository
+secret (GitHub: Settings, Secrets and variables,
+Actions; a GoatCounter API token with Read
+statistics only). The list is
+`data/popular.json`; with no token, or when
+GoatCounter does not answer, the build takes the
+one the site published last, and the page hides a
+list older than 60 days.
+
 The pages are paths (`/library`, `/read/<book>`), not
 `#/` addresses; an old `nxgir.am/#/library` link is
 turned into its path. Search engines do not run the
