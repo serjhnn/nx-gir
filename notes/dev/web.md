@@ -226,8 +226,9 @@ static site.
   (`settingsPage()` in `js/offline.js`). `/visits`
   (`js/visits.js`, loaded when it opens) shows
   `data/visits.json` and `data/popular.json` in the
-  look of a terminal: text bars in the theme's
-  colors (`.term` in `style.css`); a switch,
+  look of a terminal: text bars in each theme's
+  and paper's own ink (`--bar`, `.term` in
+  `style.css`); a switch,
   counts or percentages (`termSwitch()`, kept in
   the browser). Most
   read, the first shelf of the home page

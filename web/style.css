@@ -7729,6 +7729,7 @@ button.cta-main {
   font: 0.9rem/1.5 ui-monospace, "DejaVu Sans Mono",
     monospace;
   overflow-wrap: anywhere;
+  --bar: var(--accent);
 }
 .term p {
   margin: 0.2rem 0;
@@ -7754,7 +7755,7 @@ button.cta-main {
   color: var(--muted);
 }
 .term-spark {
-  color: var(--accent);
+  color: var(--bar);
   letter-spacing: 0;
   white-space: pre;
   overflow-x: auto;
@@ -7766,7 +7767,7 @@ button.cta-main {
   align-items: baseline;
 }
 .term-bar {
-  color: var(--accent);
+  color: var(--bar);
   white-space: pre;
 }
 .term-n {
@@ -7794,4 +7795,35 @@ button.cta-main {
    other */
 .term-rows.bars + .term-rows.bars {
   margin-top: 0.4rem;
+}
+
+/* the bars in each look's own ink: the accent on
+   plain light, a soft amber in the dark, a dim one
+   on black, and each paper's ink (later rules win:
+   a paper over a theme) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .term {
+    --bar: #d6a26e;
+  }
+}
+:root[data-theme="dark"] .term {
+  --bar: #d6a26e;
+}
+:root[data-theme="black"] .term {
+  --bar: #b08a5c;
+}
+:root[data-paper="papyrus"] .term {
+  --bar: #8a5a2b;
+}
+:root[data-paper="parchment"] .term {
+  --bar: #9c4a2f;
+}
+:root[data-paper="vellum"] .term {
+  --bar: #a33a2a;
+}
+:root[data-paper="candle"] .term {
+  --bar: #e0a458;
+}
+:root[data-paper="darkbook"] .term {
+  --bar: #c99a52;
 }
