@@ -7391,20 +7391,10 @@ body.home .search-wrap {
 }
 
 /* the account button of the bar (drawAccButton()):
-   a guest, or the reader's first letter on the
-   accent; its menu (accountMenu()) */
+   a guest, or the reader's first letter, as the
+   other buttons; its menu (accountMenu()) */
 .acc-menu {
   display: inline-flex;
-}
-
-.acc-btn.in {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: #fff;
-}
-
-.acc-btn.in:hover {
-  background: var(--accent-ink);
 }
 
 .acc-initial {
