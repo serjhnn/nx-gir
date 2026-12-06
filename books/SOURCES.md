@@ -747,9 +747,13 @@ critical edition of fragments attributed to him, in
 (Digilib lists the first sections out of order).
 Part 1 had 847 lines before sentence splitting and has
 1483 lines after it, split at `։`, with blank lines
-between the source paragraphs. Only line breaks and
-paragraph spacing were changed; the Grabar wording is
-unchanged.
+between the source paragraphs. Part 2 had 367 lines
+before sentence splitting and has 852 reader lines
+after it, split at `։`, with blank lines between the
+source paragraphs. Across Part 2, 757 full stops were
+found and none lacked a following space. Only line
+breaks and paragraph spacing were changed; the Grabar
+wording is unchanged.
 
 ## grabar/yeghishe/4-kanonk/
 
