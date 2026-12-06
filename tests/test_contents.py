@@ -84,6 +84,32 @@ def test_every_long_part_has_a_contents():
     )
 
 
+def test_critical_edition_section_label_variants():
+    lines = [
+        "Գիրք · 2/3",
+        "",
+        "ՂԴ (ԿԲ I)",
+        "",
+        "Առաջին բաժին։",
+        "ՂԶ (ԿԳ 1)",
+        "",
+        "Երկրորդ բաժին։",
+        "ՃԱ (Կէ)",
+        "",
+        "Երրորդ բաժին։",
+    ]
+    got = [
+        (e["n"], e["title"])
+        for e in contents(lines)
+        if not e.get("start")
+    ]
+    assert got == [
+        ("ՂԴ", "Առաջին բաժին։"),
+        ("ՂԶ", "Երկրորդ բաժին։"),
+        ("ՃԱ", "Երրորդ բաժին։"),
+    ]
+
+
 def test_no_contents_list_is_current():
     # a part that now has a Contents leaves the list
     now = {n: lines for n, lines in long_parts()}
