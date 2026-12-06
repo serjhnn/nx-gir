@@ -19,6 +19,26 @@ Grabar wording was not edited.
 
 Part 1: all 1,483 source lines translated in twenty chunks (nineteen 75-line chunks and a final 58-line chunk). Source and translation line counts match, and all blank-line positions match. The machine draft is complete but has not yet undergone human review.
 
+## Part 2 progress
+
+The original Part 2 file had 367 lines. It has been split
+at Armenian full stops into 852 reader lines, keeping
+paragraph breaks. There were 757 full stops, and none
+lacked a following space. Only line breaks and paragraph
+spacing were changed; the Grabar wording was not edited.
+
+Part 2: all 852 source lines translated in twelve chunks
+(eleven 75-line chunks and a final 27-line chunk). Source
+and translation line counts match, all blank-line
+positions match, and the section headings and folio
+markers are preserved. The machine draft is complete but
+has not yet undergone human review.
+
+The part covers Isaac's blessing of Jacob and Esau; Jacob's
+departure, marriages, children, and return; the encounter
+with Esau and the events at Shechem; Joseph's sale and
+rise in Egypt; and Jacob's final blessings of his sons.
+
 ## Translation decisions
 
 - Modern Eastern Armenian, reformed spelling.
