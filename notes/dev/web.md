@@ -221,7 +221,13 @@ static site.
   only (`ACCOUNTS`: `NXGIR_ACCOUNTS` in
   `static.js`, left out of the app and the offline
   copy by `offline_static()`). Sign in with Google
-  in Settings (`accountPart()`), Firebase
+  from the account button of the bar, before the
+  theme button (`accButton`, `drawAccButton()` in
+  `js/core.js`: a guest, or the first letter of
+  the name kept in `nxgir-sync`; its menu
+  `accountMenu()`; the first click loads Firebase,
+  the popup opens from the menu) or in Settings
+  (`accountPart()`), Firebase
   Authentication from `vendor/firebase/` (the
   compat builds, not saved offline: `NOT_OFFLINE`).
   What is signed in, and the times of each change,

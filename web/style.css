@@ -1207,6 +1207,7 @@ h1 {
   .bar .top-btns {
     display: contents;
   }
+  .top-btns > .acc-menu,
   .top-btns > .theme-menu,
   .top-btns > .lang-globe {
     order: 2;
@@ -1215,18 +1216,30 @@ h1 {
   .top-btns > .theme-menu {
     margin-left: auto;
   }
+  /* the account button first, when there is one */
+  .top-btns > .acc-menu {
+    margin-left: auto;
+  }
+  .top-btns > .acc-menu + .theme-menu {
+    margin-left: 0;
+  }
   /* the menu under the bar, narrow, at its right */
   .bar {
     position: relative;
   }
-  .top-btns > .theme-menu {
+  .top-btns > .theme-menu,
+  .top-btns > .acc-menu {
     position: static;
   }
+  .top-btns > .acc-menu > .acc-list,
   .top-btns > .theme-menu > .theme-list {
     top: 3.4rem;
     left: auto;
     right: 16px;
     width: min(15rem, calc(100vw - 32px));
+  }
+  .top-btns > .acc-menu > .acc-list {
+    width: min(19rem, calc(100vw - 32px));
   }
   .lang-slider {
     order: 3;
@@ -6725,6 +6738,7 @@ body.home .search-wrap {
   }
   /* an open menu of the bar is over all of them */
   body.home .bar:has(.theme-list:not([hidden]),
+    .acc-list:not([hidden]),
     .menu-panel:not([hidden])) {
     z-index: 30;
   }
@@ -7374,6 +7388,37 @@ body.home .search-wrap {
 
 .acc-btns .danger:hover {
   color: var(--accent);
+}
+
+/* the account button of the bar (drawAccButton()):
+   a guest, or the reader's first letter on the
+   accent; its menu (accountMenu()) */
+.acc-menu {
+  display: inline-flex;
+}
+
+.acc-btn.in {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+
+.acc-btn.in:hover {
+  background: var(--accent-ink);
+}
+
+.acc-initial {
+  font: 600 0.95rem var(--sans);
+  line-height: 1;
+}
+
+.acc-list {
+  width: min(19rem, calc(100vw - 32px));
+  padding: 0.4rem 1rem 0.9rem;
+}
+
+.acc-list .acc-note:first-child {
+  margin-top: 0.4rem;
 }
 
 .set-name small {

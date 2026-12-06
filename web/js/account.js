@@ -40,6 +40,7 @@ const acc = {
   started: false, // accountStart() done
   taken: 0, // when last taken from the account
   box: null, // the part of Settings shown
+  list: null, // the menu of the account button
 };
 
 function loadScript(src) {
@@ -116,11 +117,14 @@ async function userChanged(user) {
     drawAccount();
     return;
   }
+  const name = user.displayName || user.email || "";
   if (!s || s.uid !== user.uid) {
     // new here: what this browser has is put
     // together with the account's (merge)
-    saveState({ uid: user.uid, t: {}, up: {},
+    saveState({ uid: user.uid, name, t: {}, up: {},
       merge: true });
+  } else if (s.name !== name) {
+    saveState({ ...s, name });
   }
   drawAccount();
   accountStart();
@@ -361,13 +365,15 @@ function redraw(keys) {
   route();
 }
 
-// -- the part of Settings --
+// -- the part of Settings, the menu --
 
 function setAccState(st) {
   acc.state = st;
-  const el = acc.box && acc.box.querySelector(
-    ".acc-state");
-  if (el) el.textContent = stateText();
+  for (const box of [acc.box, acc.list]) {
+    const el = box && box.querySelector(
+      ".acc-state");
+    if (el) el.textContent = stateText();
+  }
 }
 
 function stateText() {
@@ -386,9 +392,72 @@ function accountPart(box) {
   });
 }
 
+// the menu of the account button (drawAccButton()
+// in js/core.js): sign in, or who is signed in,
+// sign out and delete; Firebase is loaded on the
+// first click, so the popup of Google opens on the
+// second, from the menu
+function accountMenu() {
+  if (!acc.list) {
+    acc.list = h("div", {
+      class: "font-list acc-list", role: "menu",
+      "aria-label": t("acc.h"), hidden: "" });
+    accMenu.append(acc.list);
+    window.addEventListener("langchange", () => {
+      menuOpen(false);
+      drawAccount();
+    });
+  }
+  menuOpen(acc.list.hidden);
+}
+
+function menuAway(e) {
+  if (!accMenu.contains(e.target)) menuOpen(false);
+}
+
+function menuKeys(e) {
+  if (e.key === "Escape") {
+    menuOpen(false);
+    accButton.focus();
+  }
+}
+
+// listeners only while open
+function menuOpen(on) {
+  const list = acc.list;
+  if (!list) return;
+  if (on && !acc.auth) {
+    list.replaceChildren(h("p",
+      { class: "acc-note" }, t("acc.wait")));
+    accountReady().then(drawAccount, () => {
+      list.replaceChildren(h("p",
+        { class: "acc-note" }, t("acc.nonet")));
+    });
+  } else if (on) {
+    drawAccount();
+  }
+  list.hidden = !on;
+  accButton.setAttribute("aria-expanded",
+    String(on));
+  const go = on ? "addEventListener"
+    : "removeEventListener";
+  document[go]("pointerdown", menuAway);
+  document[go]("keydown", menuKeys);
+  if (on) {
+    const first = list.querySelector("button");
+    if (first) first.focus({ preventScroll: true });
+  }
+}
+
 function drawAccount() {
-  const box = acc.box;
-  if (!box || !box.isConnected || !acc.auth) return;
+  drawAccButton();
+  if (!acc.auth) return;
+  for (const box of [acc.box, acc.list]) {
+    if (box && box.isConnected) drawAccountIn(box);
+  }
+}
+
+function drawAccountIn(box) {
   const user = acc.auth.currentUser;
   if (!user) {
     const b = h("button", { type: "button",

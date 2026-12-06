@@ -141,4 +141,4 @@ On a wide screen in desktop mode, a menu with every page stands at the left, the
 
 ## An account for your notes
 
-Sign in with Google in Settings, and your bookmarks, notes, starred books and where you stopped in each book are kept in your account as well as in the browser: open the site on another phone or computer, sign in, and they are there. What the browser had before you signed in is put together with what the account has. Only you can see it; Settings also has Sign out and Delete account. Without signing in everything works as before, kept in this browser only.
+Press the person button at the top of any page (or go to Settings) and sign in with Google, and your bookmarks, notes, starred books and where you stopped in each book are kept in your account as well as in the browser: open the site on another phone or computer, sign in, and they are there. What the browser had before you signed in is put together with what the account has. Only you can see it; Settings also has Sign out and Delete account. Without signing in everything works as before, kept in this browser only.

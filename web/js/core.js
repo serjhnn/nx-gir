@@ -1169,6 +1169,45 @@ function themeOpen(on) {
 button.addEventListener("click", () =>
   themeOpen(!themeList || themeList.hidden));
 
+// -- the account button --
+// On the published site (ACCOUNTS), before the
+// theme button: a guest (a person) when signed out,
+// the first letter of the reader's name when signed
+// in. It opens the account's menu (accountMenu() of
+// js/account.js, loaded on the first click).
+const accMenu = h("div",
+  { class: "font-menu acc-menu" });
+const accButton = h("button", {
+  class: "icon-btn acc-btn", type: "button",
+  "aria-haspopup": "menu", "aria-expanded": "false",
+});
+accMenu.append(accButton);
+if (ACCOUNTS) topBar.insertBefore(accMenu, themeMenu);
+
+function drawAccButton() {
+  if (!ACCOUNTS) return;
+  const s = syncState();
+  const name = (s && s.name) || "";
+  accButton.classList.toggle("in", s !== null);
+  accButton.replaceChildren(name
+    ? h("span", { class: "acc-initial",
+      "aria-hidden": "true" },
+    [...name][0].toUpperCase())
+    : icon(ICONS.person));
+  accButton.title = s
+    ? t("acc.h") + (name ? ": " + name : "")
+    : t("acc.in");
+  accButton.setAttribute("aria-label",
+    accButton.title);
+}
+
+accButton.addEventListener("click", () => {
+  need("account").then(() => accountMenu(),
+    () => alert(t("acc.nonet")));
+});
+window.addEventListener("langchange",
+  drawAccButton);
+
 // another language: the menu is made again
 window.addEventListener("langchange", () => {
   themeOpen(false);

@@ -526,11 +526,12 @@ function start() {
   hearWorker();
   window.addEventListener("navigate", route);
   drawTheme();
+  drawAccButton();
   route();
   startWorker();
   // signed in here: the account is kept in step
   if (signedIn()) {
-    need("account").then(accountStart,
+    need("account").then(() => accountStart(),
       () => {});
   }
 }
