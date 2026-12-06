@@ -622,7 +622,9 @@ on 2026-12-06 in modern Eastern Armenian, line for line
 (1,795 lines, chapters `[ՀԵ]` to `[ՂԵ]`). It remains a
 machine draft, not yet human-reviewed. The source has
 no `։` without a following space. The marker `[ՁԴ ]`
-at line 957 has a space before `]` and is copied exactly;
+at line 957 has a space before `]`, and the marker
+of chapter 87 (line 1130) reads `[ԶԷ]`; both are
+copied exactly;
 see `notes/grigor-narekatsi.md` for translation notes
 and points for human review.
 

@@ -146,13 +146,16 @@ language.
   title; check whether it denotes the wooden clapper or
   sounding board used to call people to prayer.
 - The etymological explanation of `մյուռոն` and
-  `մեռ` in `[Ի]` is difficult; the translation follows
+  `մեռ` in `[ՂԳ]`, parts `ԺԹ` and `Ի` (lines 1676
+  and 1678), is difficult; the translation follows
   the source's wordplay and needs specialist review.
 - The long theological interpretation of myron
   (`[ՂԳ]`) and the extended metaphors and biblical
   references in `[ՂԲ]` deserve close review.
 - The marker `[ՁԴ ]` at line 957 has a space before
   `]`; it is copied exactly.
+- The marker for chapter 87 at line 1130 reads
+  `[ԶԷ]`, not `[ՁԷ]`; it is copied as it is.
 - `Բելիար` is kept as a name. `Քեզ` and `Քո` for God
   are capitalised, as in parts 1 and 2.
 
