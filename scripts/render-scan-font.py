@@ -75,12 +75,12 @@ CORE = 3  # a thinned letter keeps this much round
 # its middle line, in pixels, so hairlines stay
 # letters set right by hand: ւ written high comes
 # down to the line (units; ծ, below it, goes up to
-# the line), ծ written big is made smaller (from the
-# baseline), and the arms of Վ,
+# the line), ծ written big is made smaller, as tall as
+# ն (from the baseline), and the arms of Վ,
 # written short, are drawn longer: rows FROM..TO
 # of its initial stretched to ROWS
 LOWER = {"ւ": 85, "ծ": -170}
-SMALLER = {"ծ": 0.8}
+SMALLER = {"ծ": 0.62}
 LONGER = {"Վ": (60, 120, 105)}
 
 # the scribe writes ե and ւ as one sign, և

@@ -116,7 +116,8 @@ found yet are his small letters drawn bigger. ։ is
 two of his dots, and his և (the word եւ
 as one sign) stands for a typed ե ւ (liga).
 His ւ, written high, is set down to the line, and
-his ծ, written big, made a little smaller. օ and Օ,
+his ծ, written big, made smaller, as tall as
+his ն. օ and Օ,
 which he never wrote (he writes աւ), are drawn
 with a broad pen in his weight and slant, like the
 marks below. What else he never wrote (ֆ, Latin
