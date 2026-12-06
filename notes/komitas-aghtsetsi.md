@@ -50,9 +50,33 @@ supplied fragment in `Մ[եզ ]`; the translation renders the
 sense naturally. This machine draft has not been checked
 against the Greek witnesses or a critical edition.
 
+## Part 2 · 02.txt
+
+The Grabar source and machine translation have 1,376 aligned
+lines, including the original paragraph breaks. The part
+contains the second doctrinal discourse and extensive
+patristic testimony: readings and commentary from Matthew,
+Luke, John, Peter, James, Jude and Paul; Cyril of Alexandria's
+exposition and anathemas; and a closing excerpt from
+Severianus. Its recurring argument is the confession of one
+Christ, the Word incarnate, truly God and truly human.
+
+### Translation choices and cautions
+
+- Keep the Part 1 terminology: `Բան` for the divine Logos,
+  `Միածին` for Only-Begotten, `համագոյակից` for
+  consubstantial, and `տնօրինություն` for the divine economy.
+- Render anathema formulas as `նզովյա՛լ լինի`; preserve the
+  numbered sequence and each cited author's numbering.
+- The text contains dense Christological arguments and
+  quotations whose exact wording may depend on the Greek
+  patristic witnesses. The machine draft has not been
+  checked against a critical edition or reviewed by a
+  specialist.
+
 ## How to do the next part
 
-1. Start from the next Grabar file, `02.txt`, on the branch.
+1. Start from the next Grabar file, `03.txt`, on the branch.
    It is still in Digilib paragraph form.
 2. Split it in place with the sentence-splitting procedure
    in `notes/3-amaran-hator.md`: cut after each `։`, keep
