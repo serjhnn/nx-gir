@@ -7409,10 +7409,30 @@ body.home .search-wrap {
   padding: 0;
 }
 
+/* a phone: the bar's three buttons are circles of
+   one size, and the name grows smaller with the
+   screen, so that the logo, the name and the
+   buttons stay on one row */
 @media (max-width: 30rem) {
-  .acc-btn {
+  .acc-btn,
+  .bar #theme,
+  .bar .lang-globe {
+    justify-content: center;
     width: 1.875rem;
+    min-width: 0;
     height: 1.875rem;
+    padding: 0;
+  }
+  .bar {
+    column-gap: 0.4rem;
+  }
+  .brand {
+    gap: 0.4rem;
+  }
+  .brand-hy,
+  .brand-en {
+    font-size: clamp(0.8rem, 7.4vw - 10.5px,
+      1.25rem);
   }
 }
 
