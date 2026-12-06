@@ -1142,3 +1142,34 @@ Rabula had become bishop in Edessa. And the fourth
 time"). The translation renders them as they stand
 and fills the gap in parentheses
 (`notes/chronicle-of-edessa.md`).
+
+## grabar/komitas-aghtsetsi/
+
+`1-knik-havatoy/` is `Կնիք հաւատոյ` (The Seal of Faith), a
+florilegium compiled in Komitas Aghtsetsi's time. The
+Digilib catalogue lists it as a work of Armenian classical
+literature in theology: [book 1586](https://www.digilib.am/book/1586/),
+nine sections in four parts. The book is centuries old and
+in the public domain; Digilib does not state a license for
+its typed copy.
+
+Downloaded from Digilib with `scripts/fetch-digilib.py`:
+
+```sh
+D=books/grabar/komitas-aghtsetsi
+scripts/fetch-digilib.py 1586 "Կնիք հաւատոյ" $D/1-knik-havatoy
+```
+
+The first part, `01.txt`, was split into 889 sentence-level
+lines for the side-by-side reader: one sentence after each
+`։`, with blank lines where the source paragraphs ended.
+Only line breaks changed. No Armenian full stop lacked a
+following space before the split. The remaining parts are
+still in Digilib paragraph form and must be split before
+translation.
+
+The machine translation of part 1 is in
+`ashkharhabar/komitas-aghtsetsi/1-knik-havatoy/01.txt`;
+it has the same 889 lines and blank-line positions. It has
+not been human-reviewed. Working notes and translation
+choices: `notes/komitas-aghtsetsi.md`.
