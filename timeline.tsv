@@ -179,4 +179,8 @@
 2026-12-05	Site		The most read books	The first shelf of the home page shows the books readers spent the most time with in the last 30 days, counted once a day from the site's anonymous visit counter.	
 2026-12-06	Site	*	Accounts with Google	Sign in with Google (through Firebase) and your bookmarks, notes, starred books and where you stopped are kept in your account and synced across your devices.	
 next	Translation		All of Amaran hator in modern Armenian	Then the other works of Grigor Tatevatsi.	
-next	Site		A contents page for each book	What each part of a book is about.	
+next	Site		A contents page for each book	What each part of a book is about.
+2026-12-06	Translation		Knik havatoy, part 1	The first of four parts (889 aligned lines) translated into modern Eastern Armenian; machine draft, not yet human-reviewed.	grabar/komitas-aghtsetsi/1-knik-havatoy
+2026-12-06	Translation		Knik havatoy, part 2	The second of four parts (1,376 aligned lines) translated into modern Eastern Armenian; machine draft, not yet human-reviewed.	grabar/komitas-aghtsetsi/1-knik-havatoy
+2026-12-06	Translation		Knik havatoy, part 3	The third of four parts (643 aligned lines) translated into modern Eastern Armenian; machine draft, not yet human-reviewed.	grabar/komitas-aghtsetsi/1-knik-havatoy
+2026-12-06	Translation		Knik havatoy, part 4	The fourth of four parts (1,143 aligned lines) translated into modern Eastern Armenian; machine draft, not yet human-reviewed.	grabar/komitas-aghtsetsi/1-knik-havatoy
