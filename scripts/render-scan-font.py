@@ -79,7 +79,7 @@ CORE = 3  # a thinned letter keeps this much round
 # written short, are drawn longer: rows FROM..TO
 # of its initial stretched to ROWS
 LOWER = {"ւ": 85}
-SMALLER = {"ծ": 0.88}
+SMALLER = {"ծ": 0.8}
 LONGER = {"Վ": (60, 120, 105)}
 
 # the scribe writes ե and ւ as one sign, և
