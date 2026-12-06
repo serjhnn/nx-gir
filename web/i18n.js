@@ -178,12 +178,13 @@ const UI = {
       + "Firebase-ում՝ ձեր անվան և էլ. հասցեի հետ, "
       + "միայն որպեսզի դրանք ունենաք ձեր բոլոր "
       + "սարքերում։ Այլ ընթերցողները դրանք չեն "
-      + "տեսնում. կայքի հեղինակը կարող է տեսնել, բայց"
-      + " չի կարդում և ոչ մեկին չի փոխանցում։ Հաշվի "
-      + "ցանկի «Ջնջել հաշիվը» կոճակը ջնջում է "
-      + "ամբողջը։ Այցելությունները հաշվվում են առանց "
-      + "cookie-ների և առանց այցելուի մասին որևէ "
-      + "տվյալի։",
+      + "տեսնում։ Կայքի հեղինակը դրանց "
+      + "հասանելիություն ունի միայն կայքի աշխատանքն "
+      + "ապահովելու համար և երբեք դրանք ոչ մեկին չի "
+      + "փոխանցում։ Հաշվի ցանկի «Ջնջել հաշիվը» կոճակը"
+      + " ջնջում է ամբողջը։ Այցելությունները հաշվվում"
+      + " են առանց cookie-ների և առանց այցելուի մասին"
+      + " որևէ տվյալի։",
     "ab.author.h": "Հեղինակը",
     "post.author": "Սերգեյ Օհանյան",
     "ab.author.t":
@@ -832,12 +833,12 @@ const UI = {
       + "Google, they are also kept in Google "
       + "Firebase, with your name and email, only so "
       + "that you have them on all your devices. "
-      + "Other readers cannot see them; the site's "
-      + "author can, but does not read them or give "
-      + "them to anyone. Delete account in the "
-      + "account menu removes all of it. Visits are "
-      + "counted with no cookies and nothing about "
-      + "the visitor.",
+      + "Other readers cannot see them. The site's "
+      + "author can reach them only to keep the site "
+      + "working, and never shares them with anyone. "
+      + "Delete account in the account menu removes "
+      + "all of it. Visits are counted with no "
+      + "cookies and nothing about the visitor.",
     "ab.author.h": "The author",
     "post.author": "Sergey Ohanyan",
     "ab.author.t":
@@ -1492,11 +1493,12 @@ const UI = {
       + "хранятся также в Google Firebase, вместе с "
       + "вашим именем и почтой, только чтобы они были"
       + " на всех ваших устройствах. Другие читатели "
-      + "их не видят; автор сайта может их видеть, но"
-      + " не читает и никому не передаёт. «Удалить "
-      + "аккаунт» в меню аккаунта удаляет всё. "
-      + "Посещения считаются без cookie и без каких-"
-      + "либо данных о посетителе.",
+      + "их не видят. Автор сайта имеет к ним доступ "
+      + "только для поддержки работы сайта и никогда "
+      + "никому их не передаёт. «Удалить аккаунт» в "
+      + "меню аккаунта удаляет всё. Посещения "
+      + "считаются без cookie и без каких-либо данных"
+      + " о посетителе.",
     "ab.author.h": "Автор",
     "post.author": "Сергей Оганян",
     "ab.author.t":
