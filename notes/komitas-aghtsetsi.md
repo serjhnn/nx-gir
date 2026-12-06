@@ -1,0 +1,72 @@
+# Կնիք հաւատոյ: working translation notes
+
+Work: Կնիք հաւատոյ (The Seal of Faith), compiled in the time
+of Komitas Aghtsetsi. Digilib book 1586, four parts, nine
+catalogued sections. These notes are for the side-by-side
+Grabar and modern Eastern Armenian texts, not for the
+published book card.
+
+## Part 1 · 01.txt
+
+The Grabar was split into 889 sentence-level lines. The
+translation has the same line count and blank-line positions.
+
+Coverage: the opening table of ten doctrinal topics; the
+preface on the incomprehensibility of the Holy Trinity;
+patristic testimonies and excerpts on the Trinity and the
+Incarnation; and the extended dialogue between Basil and
+Apollinaris on Christ's body, soul, mind, suffering and
+human nature.
+
+The florilegium restarts its numbering with each cited
+author. Preserve that numbering. The reader's Contents
+uses the lines beginning with `1` as author/source headings;
+the source and translation have matching heading positions
+(21 entries in this part).
+
+### Translation choices
+
+- Use modern Eastern Armenian reformed spelling: `և`,
+  never `եւ`.
+- Render `Բան` as `Բան` when it means the divine Logos;
+  in the opening list's `Բան Առաջին` etc., render it as
+  `խոսք`.
+- Keep `բնություն` for nature, `անձ` / `անձավորություն`
+  for person or hypostasis as the context requires, and
+  `տնօրինություն` for the divine economy.
+- Keep the leading `*` markers and source ellipses
+  (`…`); do not fill lacunae by conjecture.
+- Names of patristic writers are rendered in modern
+  Armenian forms. Some obscure citations and theological
+  formulations still need a subject-matter review.
+
+### Textual cautions
+
+The source has damaged or incomplete readings marked by
+ellipses and occasional editorial asterisks. These have
+been retained rather than silently completed. In the
+opening contents line 3, the Grabar has an editorially
+supplied fragment in `Մ[եզ ]`; the translation renders the
+sense naturally. This machine draft has not been checked
+against the Greek witnesses or a critical edition.
+
+## How to do the next part
+
+1. Start from the next Grabar file, `02.txt`, on the branch.
+   It is still in Digilib paragraph form.
+2. Split it in place with the sentence-splitting procedure
+   in `notes/3-amaran-hator.md`: cut after each `։`, keep
+   a run of stops and a closing `)` on the same line, and
+   retain a blank line where a source paragraph ended.
+   Count `։` that had no following space before splitting.
+3. Translate in 75–150-line chunks. Keep one output line
+   for each source line, all blank lines, numbering,
+   asterisks and headings. Do not add quotation marks or
+   square brackets.
+4. Run the check in `TRANSLATION_GUIDE.md` after every
+   chunk and after joining the part. Record its coverage,
+   terms and uncertainties here.
+5. Add the finished part to `books/SOURCES.md`,
+   `books/TRANSLATIONS.tsv` as `machine`, and
+   `timeline.tsv`. Keep the status `machine` until a
+   person has read and corrected it.
