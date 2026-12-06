@@ -516,7 +516,9 @@ main {
 
 .brand {
   display: flex;
-  align-items: baseline;
+  /* the name in the middle of the row, as the
+     logo and the buttons */
+  align-items: center;
   /* the logo, then the name beside it */
   gap: 0.5rem;
   text-decoration: none;
