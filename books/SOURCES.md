@@ -1169,11 +1169,17 @@ before splitting.
 Part 2, `02.txt`, is split into 1,376 sentence-level lines;
 its translation has the same line count and blank-line
 positions. One Armenian full stop lacked a following space
-before splitting. Parts 3 and 4 remain in Digilib paragraph
-form and must be split before translation.
+before splitting.
+
+Part 3, `03.txt`, is split into 643 sentence-level lines;
+its translation has the same line count and blank-line
+positions. No Armenian full stop lacked a following space
+before splitting. Part 4 remains in Digilib paragraph form
+and must be split before translation.
 
 The machine translations are in
-`ashkharhabar/komitas-aghtsetsi/1-knik-havatoy/01.txt`
-and `02.txt`; both are line-aligned with their Grabar
-sources and have not been human-reviewed. Working notes and
-translation choices: `notes/komitas-aghtsetsi.md`.
+`ashkharhabar/komitas-aghtsetsi/1-knik-havatoy/01.txt`,
+`02.txt`, and `03.txt`; all three are line-aligned with
+their Grabar sources and have not been human-reviewed.
+Working notes and translation choices:
+`notes/komitas-aghtsetsi.md`.
