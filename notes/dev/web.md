@@ -24,10 +24,15 @@ static site.
   (`goTo()`, `h()`, `api()`, `need()`), the
   published copy, theme, language; `home.js` top
   page (the book read last, `continueCard()`;
-  shelves of covers to swipe, `coverRows()`: the
-  translated books, then the `HOME_KINDS` kinds
-  with the most, each shuffled anew whenever the
-  page is drawn, `shuffled()`; the banners as
+  the search box and a Library button,
+  `homeFind()`; shelves of covers to swipe,
+  `coverRows()`: the `HOME_NEW` newest translations
+  (`translated`, the newest date in
+  `TRANSLATIONS.tsv`, from `library()`), the most
+  read, then one kind of `HOME_SWITCH` at a time
+  with switches, `kindShelf()`, translated first,
+  shuffled anew whenever drawn, `shuffled()`; the
+  banners as
   cards the size of a book, `bannerShelf()`,
   `card` in `NEWS`), menus, tab bar, side
   menu, banners;
@@ -285,7 +290,7 @@ static site.
   the file, `last_hours()`; GoatCounter's days
   and hours are Yerevan's), counts or
   percentages. Most
-  read, the first shelf of the home page
+  read, the second shelf of the home page
   (`popularRow()` in `js/home.js`), is
   `data/popular.json`, written by `build-site.py`
   with `scripts/nxgir_popular.py` (the score,

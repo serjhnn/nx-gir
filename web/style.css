@@ -921,6 +921,68 @@ h1 {
 .row-wrap {
   position: relative;
 }
+
+/* the home page: the search box and a button to the
+   Library in a line (homeFind()) */
+.home-find {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.home-find > form {
+  flex: 1;
+  min-width: 0;
+}
+.lib-go {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.45rem 0.95rem;
+  color: var(--accent-ink);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.lib-go:hover,
+.lib-go:focus-visible {
+  border-color: var(--accent);
+}
+.lib-go svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* the shelf of one kind at a time: its switches
+   (kindShelf()) */
+.kind-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 0.7rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.kind-tabs::-webkit-scrollbar {
+  display: none;
+}
+.kind-tabs button {
+  flex: none;
+  padding: 0.3rem 0.85rem;
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.kind-tabs button[aria-selected="true"] {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
 .cover-row {
   display: flex;
   gap: 0.9rem;

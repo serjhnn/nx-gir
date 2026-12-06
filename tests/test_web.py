@@ -939,7 +939,19 @@ def test_library(tmp_path):
         "ann/1-book/\tՔարոզ\nbible\tԱստվածաշունչ\n",
         encoding="utf-8",
     )
-    app = App(files, tmp_path / "s.json", library=names)
+    tsv = tmp_path / "TRANSLATIONS.tsv"
+    tsv.write_text(
+        "ashkharhabar/ann\tmachine\t\t2026-11-01\n"
+        "ashkharhabar/ann/1-book/02.txt\tmachine"
+        "\t\t2026-12-06\n",
+        encoding="utf-8",
+    )
+    app = App(
+        files,
+        tmp_path / "s.json",
+        library=names,
+        translations=tsv,
+    )
     got = web.get(app, "/api/library", {})["authors"]
     # authors in the order of LIBRARY.tsv, then the
     # ones not listed
@@ -956,6 +968,8 @@ def test_library(tmp_path):
             "first": d + "01.txt",
             "parts": 2,
             "done": 1,
+            # its newest translated part's date
+            "translated": "2026-12-06",
             "kind": None,
             "century": None,
             "with": [],
@@ -968,6 +982,7 @@ def test_library(tmp_path):
             "first": "grabar/ann/2-poem.txt",
             "parts": 1,
             "done": 0,
+            "translated": "",
             "kind": None,
             "century": None,
             "with": [],

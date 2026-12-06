@@ -95,8 +95,13 @@ function continueCard(items, books) {
 // how many kinds have a shelf of their own on the
 // home page, and how many translated books a kind
 // needs for one
-const HOME_KINDS = 3;
-const HOME_KIND_MIN = 3;
+// the newest translated books on the home page,
+// and the kinds of the shelf with switches, in its
+// order (GROUPS in nxgir_authors.py)
+const HOME_NEW = 7;
+const HOME_SWITCH = ["science", "history", "law",
+  "theology"];
+const SWITCH_KEY = "nxgir.homeKind";
 
 // the shelf of the most read books, most first,
 // as the visit counter counted them
@@ -119,32 +124,110 @@ function popularRow(books, data) {
     list.map(bookTile));
 }
 
-// the shelves of the home page: the most read
-// books (popular: data/popular.json), the
-// translated books, then those of the kinds with
-// the most of them, each but the first in a random
-// order (books: libraryBooks())
+// the shelves of the home page: the newest
+// translations, the most read books (popular:
+// data/popular.json), then a shelf of one kind at a
+// time with switches (books: libraryBooks())
 function coverRows(books, popular) {
-  const most = popularRow(books, popular);
-  const done = books.filter((b) => b.done > 0);
-  if (!done.length) return most ? [most] : [];
-  const count = {};
-  for (const b of done) {
-    if (b.kind && b.kind !== "bible") {
-      count[b.kind] = (count[b.kind] || 0) + 1;
-    }
+  const done = books.filter((b) => b.done > 0)
+    .sort((x, y) => (y.translated || "")
+      .localeCompare(x.translated || ""));
+  const rows = [];
+  if (done.length) {
+    rows.push(coverRow(t("home.new"),
+      done.slice(0, HOME_NEW).map(bookTile),
+      "/library"));
   }
-  const kinds = Object.keys(count)
-    .filter((k) => count[k] >= HOME_KIND_MIN)
-    .sort((x, y) => count[y] - count[x])
-    .slice(0, HOME_KINDS);
-  const tiles = (list) => shuffled(list).map(bookTile);
-  return [...(most ? [most] : []),
-    coverRow(t("home.translated"),
-      tiles(done), "/library"),
-  ...kinds.map((k) => coverRow(
-    done.find((b) => b.kind === k).kindName,
-    tiles(done.filter((b) => b.kind === k))))];
+  const most = popularRow(books, popular);
+  if (most) rows.push(most);
+  const kinds = kindShelf(books);
+  if (kinds) rows.push(kinds);
+  return rows;
+}
+
+// the search box and a button to the Library, in a
+// line under the book being read (withSearch()
+// leaves a page with a search-wrap as it is)
+function homeFind() {
+  const wrap = searchBox("");
+  wrap.classList.add("home-find");
+  wrap.append(h("a", { class: "lib-go",
+    href: "/library" }, icon(ICONS.book),
+  h("span", {}, t("nav.library"))));
+  return wrap;
+}
+
+// one shelf, the books of one kind: a switch for
+// each kind of HOME_SWITCH that has books, the one
+// picked last kept in the browser; the translated
+// books first, each lot in a random order
+function kindShelf(books) {
+  const kinds = HOME_SWITCH.filter((k) =>
+    books.some((b) => b.kind === k));
+  if (!kinds.length) return null;
+  let now = null;
+  try {
+    now = localStorage.getItem(SWITCH_KEY);
+  } catch (e) {
+    now = null;
+  }
+  if (!kinds.includes(now)) now = kinds[0];
+  const slot = h("div", { class: "kind-slot",
+    id: "kind-shelf", role: "tabpanel" });
+  const btns = {};
+  const draw = (k) => {
+    now = k;
+    const of = books.filter((b) => b.kind === k);
+    const list = [
+      ...shuffled(of.filter((b) => b.done > 0)),
+      ...shuffled(of.filter((b) => !(b.done > 0)))];
+    const row = coverRow(of[0].kindName,
+      list.map(bookTile));
+    // the switch picked names it: its heading is
+    // for screen readers only
+    row.querySelector(".shelf-head")
+      .classList.add("sr-only");
+    slot.replaceChildren(...row.childNodes);
+    for (const [id, btn] of Object.entries(btns)) {
+      btn.setAttribute("aria-selected",
+        String(id === k));
+      btn.tabIndex = id === k ? 0 : -1;
+    }
+    slot.setAttribute("aria-labelledby",
+      "kind-" + k);
+  };
+  const tabs = h("div", { class: "kind-tabs",
+    role: "tablist", "aria-label": t("home.kinds") });
+  for (const k of kinds) {
+    const b = books.find((x) => x.kind === k);
+    const btn = h("button", { type: "button",
+      role: "tab", id: "kind-" + k,
+      "aria-controls": "kind-shelf" },
+    b.kindName || k);
+    btn.addEventListener("click", () => {
+      try {
+        localStorage.setItem(SWITCH_KEY, k);
+      } catch (e) {
+        // kept for this page only
+      }
+      draw(k);
+    });
+    btns[k] = btn;
+    tabs.append(btn);
+  }
+  // the arrow keys move between the switches
+  tabs.addEventListener("keydown", (e) => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!d) return;
+    const i = kinds.indexOf(now);
+    const k = kinds[(i + d + kinds.length)
+      % kinds.length];
+    draw(k);
+    btns[k].focus();
+  });
+  draw(now);
+  return h("section", { class: "shelf-row kind-row",
+    lang: LANG }, tabs, slot);
 }
 
 // a book on a shelf: its cover, a link to it, and
@@ -499,10 +582,11 @@ async function shelf(folder) {
       "nxGir · ", h("span", { lang: "hy" },
         "Նախագիր")),
     // at the top: the book being read (else the
-    // picture), the shelves of covers (the search
-    // box under the first, withSearch()), the
+    // picture), the search box and the Library
+    // (homeFind()), the shelves of covers, the
     // banners as books, then the welcome
     folder ? null : going || topBanner(),
+    folder ? null : homeFind(),
     ...rows,
     folder ? null : bannerShelf(books),
     folder ? null : intro(data.news),
