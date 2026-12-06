@@ -1,6 +1,6 @@
 # Features
 
-What Նախագիր can do today. Everything works in the browser, on a phone or a computer, with no account.
+What Նախագիր can do today. Everything works in the browser, on a phone or a computer, with no account; sign in only to have your bookmarks and notes on every device.
 
 ## Grabar and modern Armenian side by side
 
@@ -138,3 +138,7 @@ The About page, linked from the footer and from the author's name there, says wh
 ## A menu at the left on a computer
 
 On a wide screen in desktop mode, a menu with every page stands at the left, the current page marked. The pages are in sections (Read, News, Project). The ☰ button in the upper left corner switches the menu between the full list and a narrow rail of icons, and the site remembers your choice. It is not in the reader, where the text has the whole width; on a phone the tab bar is used instead.
+
+## An account for your notes
+
+Sign in with Google in Settings, and your bookmarks, notes, starred books and where you stopped in each book are kept in your account as well as in the browser: open the site on another phone or computer, sign in, and they are there. What the browser had before you signed in is put together with what the account has. Only you can see it; Settings also has Sign out and Delete account. Without signing in everything works as before, kept in this browser only.

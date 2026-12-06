@@ -119,6 +119,17 @@ function settingsPage() {
   const part = (title, ...kids) => h("section",
     { class: "set-part" }, h("h2", {}, title),
     ...kids);
+  // signing in, on the published site: drawn by
+  // js/account.js, loaded now
+  const accBox = ACCOUNTS
+    ? h("div", { class: "acc" }) : null;
+  if (accBox) {
+    accBox.append(h("p", { class: "acc-note" },
+      t("acc.wait")));
+    need("account").then(() => accountPart(accBox),
+      () => accBox.replaceChildren(h("p",
+        { class: "acc-note" }, t("acc.nonet"))));
+  }
   const draw = () => {
     const n = view.size;
     const sample = h("div", { class: "text"
@@ -172,6 +183,7 @@ function settingsPage() {
         () => setPaper(i) || draw()))
         .filter(Boolean)));
     box.replaceChildren(
+      ...(accBox ? [part(t("acc.h"), accBox)] : []),
       sample,
       part(t("r.text"),
         h("div", { class: "set-line" },

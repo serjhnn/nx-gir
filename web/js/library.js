@@ -77,6 +77,7 @@ async function forget(name) {
     localStorage.setItem("nxgir-read:" + name,
       JSON.stringify(r));
   } catch (e) {}
+  changed("nxgir-read:" + name);
 }
 
 // books read, newest first (/api/recent)
@@ -367,6 +368,7 @@ async function toggleStar(name) {
   try {
     localStorage.setItem(STARS, JSON.stringify(s));
   } catch (e) {}
+  changed(STARS);
   return s;
 }
 

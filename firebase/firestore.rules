@@ -1,0 +1,31 @@
+rules_version = '2';
+
+// nxgir.am accounts (web/js/account.js): each reader
+// reads and writes only their own documents,
+// users/<uid>/data/<id> = {k, v, t}: a key of the
+// site's localStorage, its JSON text, when it was
+// changed (ms). Deploy: firebase/README.md.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/data/{id} {
+      allow read, delete: if own(uid);
+      allow create, update: if own(uid)
+        && valid(request.resource.data);
+    }
+
+    function own(uid) {
+      return request.auth != null
+        && request.auth.uid == uid;
+    }
+
+    function valid(d) {
+      return d.keys().hasOnly(['k', 'v', 't'])
+        && d.k is string
+        && d.k.matches('nxgir-(marks:|read:|stars).*')
+        && d.k.size() < 400
+        && d.v is string
+        && d.v.size() < 500000
+        && d.t is int;
+    }
+  }
+}

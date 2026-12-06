@@ -200,6 +200,8 @@ NOT_OFFLINE = tuple(f"{x}/" for x in LANGS) + (
     "robots.txt",
     "sw.js",
     "offline.json",
+    # the sign-in (js/account.js) needs the network
+    "vendor/firebase/",
 )
 # not saved by "Save for offline" either (sw.js)
 NOT_SAVED = NOT_OFFLINE + (
@@ -243,6 +245,9 @@ def pages(out, counter=GOATCOUNTER, download=False):
             else ""
         )
         + 'window.NXGIR_SW = "sw.js";\n'
+        # sign in (js/account.js): not in a copy read
+        # with no network (offline_static())
+        + "window.NXGIR_ACCOUNTS = true;\n"
         + lazy_versions(out)
         + count,
         encoding="utf-8",

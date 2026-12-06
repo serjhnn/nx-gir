@@ -216,6 +216,34 @@ static site.
   `startWorker()` on the published site only; the build
   writes its build id into it and `offline.json`, the
   files "Save for offline" keeps (`offline_list()`)
+- Accounts (`js/account.js`, loaded by `need()`;
+  `firebase/README.md`): on the published site
+  only (`ACCOUNTS`: `NXGIR_ACCOUNTS` in
+  `static.js`, left out of the app and the offline
+  copy by `offline_static()`). Sign in with Google
+  in Settings (`accountPart()`), Firebase
+  Authentication from `vendor/firebase/` (the
+  compat builds, not saved offline: `NOT_OFFLINE`).
+  What is signed in, and the times of each change,
+  are in localStorage `nxgir-sync` (`syncState()`
+  in `js/core.js`). The keys of `SYNCED`
+  (`nxgir-marks:`, `nxgir-read:`, `nxgir-stars`)
+  go to Firestore by its REST API, one document
+  each, `users/<uid>/data/<docId(key)>` =
+  `{k, v, t}`; the rules are
+  `firebase/firestore.rules`. Each write of such a
+  key calls `changed(key)` (core.js), so add it
+  with any new one. `sync()` takes what changed in
+  the account, puts together a key changed on both
+  sides (`mergeValue()`: bookmarks, notes and stars
+  joined, the later reading place), and sends what
+  changed here (`sendNow()`, also when the page is
+  hidden); on the first sign-in in a browser
+  everything is put together. Taken again when the
+  page is shown (at most every 30 s); what was
+  taken redraws the open book's marks or the page
+  (`redraw()`). Tested in `tests/test_account.py`
+  (Node, a made-up localStorage and Firestore)
 - The visit counter (GoatCounter, `visit()`,
   `beacon()`, `depth()` in `js/core.js`, `tick()`
   in `js/part.js`; `docs/development.md`): the

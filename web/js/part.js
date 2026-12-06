@@ -94,7 +94,7 @@ function showContents() {
 // on the published copy: they stay in this browser
 function localHint() {
   return STATIC ? h("p", { class: "local-hint" },
-    t("r.local")) : null;
+    t(signedIn() ? "r.synced" : "r.local")) : null;
 }
 
 // Bookmarks and notes share a panel: a switch on top
@@ -345,6 +345,7 @@ function savePos(keepalive) {
           t: Math.floor(Date.now() / 1000),
           title: R.head }));
     } catch (e) {}
+    changed("nxgir-read:" + R.name);
     return;
   }
   send("position", { name: R.name, pos,

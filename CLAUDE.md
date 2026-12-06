@@ -101,7 +101,8 @@ Rules that are easy to break:
   web/app.js web/js/*.js`.
 - `web/`: plain HTML, CSS, JS, no build step,
   nothing loaded from other sites (but a blog
-  post's video, once played).
+  post's video, once played, and Google's
+  sign-in, `js/account.js`).
 - Pairs kept equal (tests check them): `wordKey()`
   and `normalize()`, `loose()` in JS and Python,
   `PAGED` and `PARALLEL`, `bucket()`/`BUCKETS`,

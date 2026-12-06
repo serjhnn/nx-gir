@@ -528,5 +528,10 @@ function start() {
   drawTheme();
   route();
   startWorker();
+  // signed in here: the account is kept in step
+  if (signedIn()) {
+    need("account").then(accountStart,
+      () => {});
+  }
 }
 start();

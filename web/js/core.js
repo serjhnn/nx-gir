@@ -387,6 +387,7 @@ const LAZY = {
   search: "js/search.js",
   map: "js/map.js",
   visits: "js/visits.js",
+  account: "js/account.js",
 };
 const lazyLoads = {};
 function need(name) {
@@ -416,6 +417,10 @@ function need(name) {
 // you stopped are kept in this browser.
 
 const STATIC = window.NXGIR_STATIC === true;
+// accounts (js/account.js): on the published site
+// only, not in the app or a copy read offline
+const ACCOUNTS = STATIC
+  && window.NXGIR_ACCOUNTS === true;
 // this build of the published copy: after each
 // file's address, so that a browser never mixes
 // this app.js with data of another build
@@ -584,6 +589,52 @@ function localPut(name, d) {
   } catch (e) {
     throw new Error(t("r.nosave"));
   }
+  changed("nxgir-marks:" + name);
+}
+
+// -- the account --
+// Signed in (js/account.js), what is kept in this
+// browser is kept in the account too: bookmarks and
+// notes, where each book was left, the starred
+// books (SYNCED: the keys of localStorage).
+// SYNC_KEY: who is signed in here, and when each
+// key was changed here (t) and last sent or taken
+// (up), times in ms.
+const SYNCED = ["nxgir-marks:", "nxgir-read:",
+  "nxgir-stars"];
+const SYNC_KEY = "nxgir-sync";
+
+function syncState() {
+  try {
+    const s = JSON.parse(
+      localStorage.getItem(SYNC_KEY) || "null");
+    if (s && s.uid) {
+      return { t: {}, up: {}, ...s };
+    }
+  } catch (e) {}
+  return null;
+}
+
+function signedIn() {
+  return ACCOUNTS && syncState() !== null;
+}
+
+// what js/account.js does after a change: sent
+// soon (sendSoon())
+let afterChange = null;
+
+// a key of SYNCED changed here: its time, and sent
+// soon
+function changed(key) {
+  const s = ACCOUNTS ? syncState() : null;
+  if (!s) return;
+  s.t[key] = Math.max(Date.now(),
+    (s.t[key] || 0) + 1);
+  try {
+    localStorage.setItem(SYNC_KEY,
+      JSON.stringify(s));
+  } catch (e) {}
+  if (afterChange) afterChange();
 }
 
 // {marks, notes} of the open book, each with "at":

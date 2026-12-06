@@ -7352,6 +7352,30 @@ body.home .search-wrap {
   cursor: pointer;
 }
 
+/* the account (js/account.js): who is signed in,
+   whether it is saved, sign out and delete */
+.acc-note {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.acc-state {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.acc-btns {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.8rem;
+}
+
+.acc-btns .danger:hover {
+  color: var(--accent);
+}
+
 .set-name small {
   display: block;
   margin-top: 0.15rem;

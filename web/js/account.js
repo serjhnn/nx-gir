@@ -1,0 +1,499 @@
+// nx-gir web: accounts. Sign in with Google
+// (Firebase Authentication, vendor/firebase/), and
+// what this browser keeps of the reader (SYNCED in
+// js/core.js: bookmarks and notes, where each book
+// was left, the starred books) is kept in Firestore
+// too, one document a key of localStorage:
+// users/<uid>/data/<key> = {k: key, v: its JSON
+// text, t: when it was changed, ms}. The rules are
+// firestore.rules: each reader reads and writes only
+// their own. Firestore by its REST API, so its SDK
+// is not loaded. Loaded when Settings opens or the
+// reader is signed in here (need("account")); on the
+// published site only (ACCOUNTS). notes/dev/web.md.
+"use strict";
+
+const FIREBASE = {
+  apiKey: "AIzaSyCwP9wiOuII-ROfLJh2Kd98nFP52Ajig_I",
+  authDomain: "nxgir-b55d0.firebaseapp.com",
+  projectId: "nxgir-b55d0",
+  appId: "1:372826009034:web:7fd035e6d9b797dd38b333",
+};
+const FB_FILES = [
+  "vendor/firebase/firebase-app-compat.js",
+  "vendor/firebase/firebase-auth-compat.js",
+];
+const STORE = "https://firestore.googleapis.com/v1/"
+  + "projects/" + FIREBASE.projectId
+  + "/databases/(default)/documents/";
+// a change is sent this long after the last one
+const SEND_AFTER = 2000;
+// taken again from the account when the page is
+// shown, at most this often
+const TAKE_EVERY = 30000;
+
+const acc = {
+  auth: null, // firebase.auth(), once loaded
+  ready: null, // its promise
+  state: "", // "busy", "ok", "fail"
+  timer: 0,
+  started: false, // accountStart() done
+  taken: 0, // when last taken from the account
+  box: null, // the part of Settings shown
+};
+
+function loadScript(src) {
+  return new Promise((ok, fail) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = ok;
+    s.onerror = () => {
+      s.remove();
+      fail(new Error(t("error")));
+    };
+    document.head.append(s);
+  });
+}
+
+// Firebase loaded, and who is signed in known
+function accountReady() {
+  if (!acc.ready) {
+    acc.ready = (async () => {
+      for (const f of FB_FILES) await loadScript(f);
+      firebase.initializeApp(FIREBASE);
+      acc.auth = firebase.auth();
+      await new Promise((ok) => {
+        const off = acc.auth.onAuthStateChanged(
+          () => {
+            off();
+            ok();
+          });
+      });
+      acc.auth.onAuthStateChanged(userChanged);
+    })().catch((e) => {
+      acc.ready = null;
+      throw e;
+    });
+  }
+  return acc.ready;
+}
+
+// at the start of the app, when signed in here,
+// or when signed in now
+function accountStart() {
+  accountReady().catch(() => {});
+  if (acc.started) return;
+  acc.started = true;
+  afterChange = sendSoon;
+  document.addEventListener("visibilitychange",
+    () => {
+      if (document.visibilityState === "hidden") {
+        sendNow(true);
+      } else if (Date.now() - acc.taken
+        > TAKE_EVERY) {
+        sync();
+      }
+    });
+  window.addEventListener("online", () => sync());
+}
+
+function saveState(s) {
+  try {
+    if (s) {
+      localStorage.setItem(SYNC_KEY,
+        JSON.stringify(s));
+    } else {
+      localStorage.removeItem(SYNC_KEY);
+    }
+  } catch (e) {}
+}
+
+async function userChanged(user) {
+  const s = syncState();
+  if (!user) {
+    // signed out, here or by Firebase
+    if (s) saveState(null);
+    drawAccount();
+    return;
+  }
+  if (!s || s.uid !== user.uid) {
+    // new here: what this browser has is put
+    // together with the account's (merge)
+    saveState({ uid: user.uid, t: {}, up: {},
+      merge: true });
+  }
+  drawAccount();
+  accountStart();
+  await sync();
+}
+
+// -- the sync --
+
+// is k one of the keys kept in the account
+function isSynced(k) {
+  return SYNCED.some((p) => p.endsWith(":")
+    ? k.startsWith(p) : k === p);
+}
+
+function syncedHere() {
+  const keys = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (isSynced(k)) keys.push(k);
+    }
+  } catch (e) {}
+  return keys;
+}
+
+// the id of the document of a key: no "/" in it
+function docId(k) {
+  return encodeURIComponent(k).replace(/%/g, "~");
+}
+
+async function call(method, path, body, keep) {
+  const user = acc.auth && acc.auth.currentUser;
+  if (!user) throw new Error(t("error"));
+  const token = await user.getIdToken();
+  const r = await fetch(STORE + path, {
+    method,
+    headers: { Authorization: "Bearer " + token,
+      "Content-Type": "application/json" },
+    body: body ? JSON.stringify(body) : undefined,
+    keepalive: !!keep,
+  });
+  if (!r.ok) throw new Error(String(r.status));
+  return r.json();
+}
+
+// every document of the account: [{k, v, t}]
+async function takeAll(uid) {
+  const out = [];
+  let page = "";
+  do {
+    const d = await call("GET", "users/" + uid
+      + "/data?pageSize=300"
+      + (page ? "&pageToken="
+        + encodeURIComponent(page) : ""));
+    for (const doc of d.documents || []) {
+      const f = doc.fields || {};
+      if (!f.k || !f.v || !f.t) continue;
+      out.push({ k: f.k.stringValue,
+        v: f.v.stringValue,
+        t: Number(f.t.integerValue),
+        id: doc.name.split("/").pop() });
+    }
+    page = d.nextPageToken || "";
+  } while (page);
+  return out;
+}
+
+// Two values of key k, here and in the account,
+// both changed since they were last the same: put
+// together (JSON texts). Bookmarks, notes and
+// stars: all of both; where a book was left: the
+// later.
+function mergeValue(k, here, there) {
+  let a;
+  let b;
+  try {
+    a = JSON.parse(here);
+    b = JSON.parse(there);
+  } catch (e) {
+    return there;
+  }
+  const both = (x, y) => {
+    const seen = new Set();
+    return x.concat(y).filter((i) => {
+      const s = JSON.stringify(i);
+      if (seen.has(s)) return false;
+      seen.add(s);
+      return true;
+    });
+  };
+  if (k.startsWith("nxgir-marks:")) {
+    const pos = (p, q) => p[0] - q[0] || p[1] - q[1];
+    return JSON.stringify({
+      marks: both(a?.marks || [], b?.marks || [])
+        .sort(pos),
+      notes: both(a?.notes || [], b?.notes || [])
+        .sort((p, q) => pos(p.pos, q.pos)),
+    });
+  }
+  if (k === "nxgir-stars") {
+    return JSON.stringify(both(
+      Array.isArray(a) ? a : [],
+      Array.isArray(b) ? b : []));
+  }
+  return (a?.t || 0) >= (b?.t || 0) ? here : there;
+}
+
+// Take what changed in the account, put together
+// what changed on both sides, then send what
+// changed here. Each key: t, changed here; up, as
+// it was last in the account (s in js/core.js).
+async function sync() {
+  const user = acc.auth && acc.auth.currentUser;
+  const s0 = syncState();
+  if (!user || !s0 || s0.uid !== user.uid) return;
+  acc.taken = Date.now();
+  setAccState("busy");
+  let docs;
+  try {
+    docs = await takeAll(user.uid);
+  } catch (e) {
+    setAccState("fail");
+    return;
+  }
+  // changes made here while it was taken count
+  const s = syncState();
+  if (!s || s.uid !== user.uid) return;
+  const touched = [];
+  const there = new Set();
+  const put = (k, v) => {
+    try {
+      localStorage.setItem(k, v);
+      touched.push(k);
+    } catch (e) {}
+  };
+  for (const d of docs) {
+    if (!isSynced(d.k)) continue;
+    there.add(d.k);
+    if (!s.merge && d.t === s.up[d.k]) continue;
+    let here = null;
+    try {
+      here = localStorage.getItem(d.k);
+    } catch (e) {}
+    const dirty = here !== null && (s.merge
+      || (s.t[d.k] || 0) !== (s.up[d.k] || 0));
+    if (!dirty) {
+      if (here !== d.v) put(d.k, d.v);
+      s.t[d.k] = s.up[d.k] = d.t;
+      continue;
+    }
+    const v = mergeValue(d.k, here, d.v);
+    if (v !== here) put(d.k, v);
+    s.up[d.k] = d.t;
+    s.t[d.k] = v === d.v ? d.t
+      : Math.max(Date.now(), d.t + 1);
+  }
+  // kept here and not in the account: sent
+  for (const k of syncedHere()) {
+    if (there.has(k)) continue;
+    delete s.up[k];
+    if (!s.t[k]) s.t[k] = Date.now();
+  }
+  delete s.merge;
+  saveState(s);
+  if (touched.length) redraw(touched);
+  await sendNow(false);
+}
+
+// changes made here: sent a little later, all
+// together
+function sendSoon() {
+  clearTimeout(acc.timer);
+  acc.timer = setTimeout(() => sendNow(false),
+    SEND_AFTER);
+}
+
+// send each key changed here since it was last in
+// the account; keep: the page is being left
+async function sendNow(keep) {
+  clearTimeout(acc.timer);
+  const user = acc.auth && acc.auth.currentUser;
+  const s = syncState();
+  if (!user || !s || s.uid !== user.uid) return;
+  const out = Object.keys(s.t).filter((k) =>
+    s.t[k] !== s.up[k]);
+  if (!out.length) {
+    setAccState("ok");
+    return;
+  }
+  setAccState("busy");
+  let failed = false;
+  for (const k of out) {
+    let v = null;
+    try {
+      v = localStorage.getItem(k);
+    } catch (e) {}
+    if (v === null) continue;
+    const t = s.t[k];
+    try {
+      await call("PATCH", "users/" + user.uid
+        + "/data/" + docId(k), { fields: {
+        k: { stringValue: k },
+        v: { stringValue: v },
+        t: { integerValue: String(t) },
+      } }, keep);
+    } catch (e) {
+      failed = true;
+      continue;
+    }
+    // what changed here while it was sent is sent
+    // next time
+    const now = syncState();
+    if (!now || now.uid !== user.uid) return;
+    now.up[k] = t;
+    saveState(now);
+  }
+  setAccState(failed ? "fail" : "ok");
+  if (failed && !keep) {
+    acc.timer = setTimeout(() => sendNow(false),
+      30000);
+  }
+}
+
+// what was taken from the account shown: the open
+// book's bookmarks and notes, or the page drawn
+// again
+function redraw(keys) {
+  if (R.name) {
+    if (keys.includes("nxgir-marks:" + R.name)
+      && R.wsel) {
+      const own = localPlaces(R.name);
+      R.marks = own.marks;
+      R.notes = own.notes;
+      decorate();
+    }
+    return;
+  }
+  route();
+}
+
+// -- the part of Settings --
+
+function setAccState(st) {
+  acc.state = st;
+  const el = acc.box && acc.box.querySelector(
+    ".acc-state");
+  if (el) el.textContent = stateText();
+}
+
+function stateText() {
+  return acc.state ? t("acc." + acc.state) : "";
+}
+
+// the part "Account" of Settings, in box: filled
+// when Firebase is loaded
+function accountPart(box) {
+  acc.box = box;
+  box.replaceChildren(h("p", { class: "acc-note" },
+    t("acc.wait")));
+  accountReady().then(drawAccount, () => {
+    box.replaceChildren(h("p",
+      { class: "acc-note" }, t("acc.nonet")));
+  });
+}
+
+function drawAccount() {
+  const box = acc.box;
+  if (!box || !box.isConnected || !acc.auth) return;
+  const user = acc.auth.currentUser;
+  if (!user) {
+    const b = h("button", { type: "button",
+      class: "set-row acc-in" },
+    h("span", { class: "set-name" }, t("acc.in"),
+      h("small", {}, t("acc.why"))),
+    h("span", { "aria-hidden": "true" }, "›"));
+    b.addEventListener("click", signIn);
+    box.replaceChildren(b,
+      h("p", { class: "acc-note" }, t("acc.note")));
+    return;
+  }
+  const out = btn(t("acc.out"), signOut,
+    { class: "link-btn" });
+  const del = btn(t("acc.del"), deleteAccount,
+    { class: "link-btn danger" });
+  box.replaceChildren(
+    h("div", { class: "set-line acc-who" },
+      h("span", { class: "set-name" },
+        user.displayName || user.email || "",
+        h("small", {}, user.email || "")),
+      h("small", { class: "acc-state",
+        "aria-live": "polite" }, stateText())),
+    h("p", { class: "acc-note" }, t("acc.kept")),
+    h("div", { class: "acc-btns" }, out, del));
+}
+
+// the popup opens from the click itself: Firebase
+// is loaded by then (accountPart())
+function signIn() {
+  if (!acc.auth) return;
+  const p = new firebase.auth.GoogleAuthProvider();
+  acc.auth.signInWithPopup(p).catch((e) => {
+    if (e && e.code === "auth/popup-closed-by-user") {
+      return;
+    }
+    alert(t("acc.fail"));
+  });
+}
+
+async function signOut() {
+  await sendNow(false);
+  await acc.auth.signOut();
+}
+
+// yes or no, before the account is deleted
+function askDelete() {
+  return new Promise((done) => {
+    const box = h("dialog", { class: "ask" });
+    const end = (yes) => {
+      box.close();
+      box.remove();
+      done(yes);
+    };
+    const no = h("button", { type: "button",
+      class: "icon-btn" }, t("cancel"));
+    const yes = h("button", { type: "button",
+      class: "icon-btn danger" }, t("acc.del"));
+    no.addEventListener("click", () => end(false));
+    yes.addEventListener("click", () => end(true));
+    box.append(h("div", { class: "ask-card",
+      lang: LANG },
+    h("h2", {}, t("acc.delq")),
+    h("p", { class: "ask-note" }, t("acc.delnote")),
+    h("div", { class: "ask-btns" }, no, yes)));
+    box.addEventListener("click", (e) => {
+      if (e.target === box) end(false);
+    });
+    box.addEventListener("cancel", (e) => {
+      e.preventDefault();
+      end(false);
+    });
+    document.body.append(box);
+    box.showModal();
+    no.focus();
+  });
+}
+
+// everything in the account, then the account;
+// what this browser keeps stays
+async function deleteAccount() {
+  const user = acc.auth.currentUser;
+  if (!user || !(await askDelete())) return;
+  setAccState("busy");
+  try {
+    for (const d of await takeAll(user.uid)) {
+      await call("DELETE", "users/" + user.uid
+        + "/data/" + d.id);
+    }
+    try {
+      await user.delete();
+    } catch (e) {
+      if (e.code !== "auth/requires-recent-login") {
+        throw e;
+      }
+      const p = new firebase.auth.GoogleAuthProvider();
+      await user.reauthenticateWithPopup(p);
+      await user.delete();
+    }
+  } catch (e) {
+    setAccState("fail");
+    alert(t("acc.fail"));
+    return;
+  }
+  saveState(null);
+  acc.state = "";
+  drawAccount();
+}
