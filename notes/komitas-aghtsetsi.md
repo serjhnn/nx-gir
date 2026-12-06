@@ -99,23 +99,38 @@ Cyril and Severianus.
   draft has not been checked against critical editions or
   reviewed by a specialist.
 
-## How to do the next part
+## Part 4 · 04.txt
 
-1. Start from the next Grabar file, `04.txt`, on the branch.
-   It is still in Digilib paragraph form.
-2. Split it in place with the sentence-splitting procedure
-   in `notes/3-amaran-hator.md`: cut after each `։`, keep
-   a run of stops and a closing `)` on the same line, and
-   retain a blank line where a source paragraph ended.
-   Count `։` that had no following space before splitting.
-3. Translate in 75–150-line chunks. Keep one output line
-   for each source line, all blank lines, numbering,
-   asterisks and headings. Do not add quotation marks or
-   square brackets.
-4. Run the check in `TRANSLATION_GUIDE.md` after every
-   chunk and after joining the part. Record its coverage,
-   terms and uncertainties here.
-5. Add the finished part to `books/SOURCES.md`,
-   `books/TRANSLATIONS.tsv` as `machine`, and
-   `timeline.tsv`. Keep the status `machine` until a
-   person has read and corrected it.
+The Grabar source and machine translation have 1,143 aligned
+lines, including the original paragraph breaks. The final
+part continues the ninth discourse on Christ's fearlessness
+and suffering, with excerpts from Severianus, Julius,
+Dioscorus, Timothy, John of Mayragom and Cyril of Alexandria.
+It explains the image of the cup, the voluntary nature of
+Christ's suffering, the unity of his divine and human
+nature, and closes with a confession of faith and manuscript
+memorial and colophon.
+
+### Translation choices and cautions
+
+- Continue the established terms: `Բան` for the divine
+  Logos, `Միածին` for Only-Begotten, `տնօրինություն`
+  for the divine economy, and `չարչարանք` for suffering.
+- Keep the author's repeated numbering, leading asterisks,
+  bracketed manuscript labels and the memorial/colophon.
+  The source's duplicated numbers in the closing confession
+  and its truncated final phrase are retained rather than
+  silently corrected.
+- The manuscript's personal names and several damaged or
+  unusual readings need review against the manuscript or a
+  critical edition. This is a machine draft, not a
+  specialist-reviewed text.
+
+## Review and next steps
+
+All four parts now have machine translations aligned with
+their Grabar sources. The four drafts still need human
+review, especially the dense Christological arguments,
+patristic quotations, damaged readings and manuscript
+names. Keep their status as `machine` until a person has
+read and corrected them.
