@@ -1142,3 +1142,48 @@ Rabula had become bishop in Edessa. And the fourth
 time"). The translation renders them as they stand
 and fills the gap in parentheses
 (`notes/chronicle-of-edessa.md`).
+
+## grabar/komitas-aghtsetsi/
+
+`1-knik-havatoy/` is `Կնիք հաւատոյ` (The Seal of Faith), a
+florilegium compiled in Komitas Aghtsetsi's time. The
+Digilib catalogue lists it as a work of Armenian classical
+literature in theology: [book 1586](https://www.digilib.am/book/1586/),
+nine sections in four parts. The book is centuries old and
+in the public domain; Digilib does not state a license for
+its typed copy.
+
+Downloaded from Digilib with `scripts/fetch-digilib.py`:
+
+```sh
+D=books/grabar/komitas-aghtsetsi
+scripts/fetch-digilib.py 1586 "Կնիք հաւատոյ" $D/1-knik-havatoy
+```
+
+The first part, `01.txt`, is split into 889 sentence-level
+lines for the side-by-side reader; its translation has the
+same 889 lines and blank-line positions. Only line breaks
+changed. No Armenian full stop lacked a following space
+before splitting.
+
+Part 2, `02.txt`, is split into 1,376 sentence-level lines;
+its translation has the same line count and blank-line
+positions. One Armenian full stop lacked a following space
+before splitting.
+
+Part 3, `03.txt`, is split into 643 sentence-level lines;
+its translation has the same line count and blank-line
+positions. No Armenian full stop lacked a following space
+before splitting.
+
+Part 4, `04.txt`, is split into 1,143 sentence-level lines;
+its translation has the same line count and blank-line
+positions. No Armenian full stop lacked a following space
+before splitting.
+
+The machine translations are in
+`ashkharhabar/komitas-aghtsetsi/1-knik-havatoy/01.txt`,
+`02.txt`, `03.txt`, and `04.txt`; all four are line-aligned
+with their Grabar sources and have not been human-reviewed.
+Working notes and translation choices:
+`notes/komitas-aghtsetsi.md`.
