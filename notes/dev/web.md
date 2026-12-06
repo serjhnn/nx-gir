@@ -24,7 +24,7 @@ static site.
   (`goTo()`, `h()`, `api()`, `need()`), the
   published copy, theme, language; `home.js` top
   page (the book read last, `continueCard()`;
-  the search box and a Library button,
+  a link to the Library above the search box,
   `homeFind()`; shelves of covers to swipe,
   `coverRows()`: the `HOME_NEW` newest translations
   (`translated`, the newest date in

@@ -145,16 +145,17 @@ function coverRows(books, popular) {
   return rows;
 }
 
-// the search box and a button to the Library, in a
-// line under the book being read (withSearch()
-// leaves a page with a search-wrap as it is)
+// a link to the Library, a line of its own, then
+// the search box, under the book being read
+// (withSearch() leaves a page with a search-wrap
+// as it is)
 function homeFind() {
-  const wrap = searchBox("");
-  wrap.classList.add("home-find");
-  wrap.append(h("a", { class: "lib-go",
+  const go = h("a", { class: "lib-go",
     href: "/library" }, icon(ICONS.book),
-  h("span", {}, t("nav.library"))));
-  return wrap;
+  h("span", {}, t("home.tolib")),
+  h("span", { class: "lib-go-arrow",
+    "aria-hidden": "true" }, "→"));
+  return [go, searchBox("")];
 }
 
 // one shelf, the books of one kind: a switch for
@@ -586,7 +587,7 @@ async function shelf(folder) {
     // (homeFind()), the shelves of covers, the
     // banners as books, then the welcome
     folder ? null : going || topBanner(),
-    folder ? null : homeFind(),
+    ...(folder ? [] : homeFind()),
     ...rows,
     folder ? null : bannerShelf(books),
     folder ? null : intro(data.news),

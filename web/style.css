@@ -922,37 +922,33 @@ h1 {
   position: relative;
 }
 
-/* the home page: the search box and a button to the
-   Library in a line (homeFind()) */
-.home-find {
+/* the home page: a link to the Library on a line
+   of its own, above the search box (homeFind()) */
+.lib-go {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-.home-find > form {
-  flex: 1;
-  min-width: 0;
-}
-.lib-go {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0.45rem 0.95rem;
+  margin: 0 0 0.6rem;
+  padding: 0.7rem 1rem;
   color: var(--accent-ink);
   background: var(--surface);
   border: 1px solid var(--rule);
-  border-radius: 999px;
+  border-radius: 14px;
   text-decoration: none;
-  font-size: 0.95rem;
+  font-size: 1.02rem;
+  font-weight: 600;
 }
 .lib-go:hover,
 .lib-go:focus-visible {
   border-color: var(--accent);
 }
 .lib-go svg {
-  width: 18px;
-  height: 18px;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.lib-go-arrow {
+  margin-left: auto;
 }
 
 /* the shelf of one kind at a time: its switches
