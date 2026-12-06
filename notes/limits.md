@@ -127,6 +127,12 @@ Syriac font, 17 KB): 316 book files, 53.1 MB of text;
 the site 314.5 MB (31%); git 96.0 MB (9%); the build
 78 s (13%). 74 of 236 parts translated, 25% of the
 words. The largest part is unchanged (35%).
+On 2026-12-06 (on 7b13d8b, with the third and last
+part of Narekatsi's Matean in translation): 322 book
+files, 54.5 MB of text; the site 321.3 MB (31%); git
+107.1 MB (10%); the build 74 s (12%). 80 of 236 parts
+translated, 28% of the words. The largest part is
+Knik havatoy 02 (360 KB, 35%).
 
 Since 2026-12-02 `limits.tsv` also records the
 translation: `tr_parts` and `tr_words`, the parts and
