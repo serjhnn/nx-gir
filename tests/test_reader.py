@@ -654,7 +654,7 @@ def test_contents_of_sections():
     ]
 
 
-def test_contents_of_critical_edition_section_label_variants():
+def test_contents_of_section_label_variants():
     lines = [
         "Գիրք · 2/3",
         "",
