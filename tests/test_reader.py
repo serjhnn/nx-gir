@@ -654,6 +654,32 @@ def test_contents_of_sections():
     ]
 
 
+def test_contents_of_section_label_variants():
+    lines = [
+        "Գիրք · 2/3",
+        "",
+        "ՂԴ (ԿԲ I)",
+        "",
+        "Առաջին բաժին։",
+        "ՂԶ (ԿԳ 1)",
+        "",
+        "Երկրորդ բաժին։",
+        "ՃԱ (Կէ)",
+        "",
+        "Երրորդ բաժին։",
+    ]
+    got = [
+        (e["n"], e["title"])
+        for e in contents(lines)
+        if not e.get("start")
+    ]
+    assert got == [
+        ("ՂԴ", "Առաջին բաժին։"),
+        ("ՂԶ", "Երկրորդ բաժին։"),
+        ("ՃԱ", "Երրորդ բաժին։"),
+    ]
+
+
 def test_short_cuts_at_a_word():
     assert short("ա  բ") == "ա բ"
     assert short("աբգ դեզ էըթ", 9) == "աբգ դեզ…"

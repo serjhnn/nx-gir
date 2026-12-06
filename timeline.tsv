@@ -179,5 +179,6 @@
 2026-12-05	Site		The most read books	The first shelf of the home page shows the books readers spent the most time with in the last 30 days, counted once a day from the site's anonymous visit counter.	
 2026-12-06	Site	*	Accounts with Google	Sign in with Google (through Firebase) and your bookmarks, notes, starred books and where you stopped are kept in your account and synced across your devices.	
 2026-12-06	Translation		Knik havatoy in modern Armenian	All four parts of the book compiled in the time of Komitas Aghtsetsi, in Grabar and in modern Eastern Armenian side by side, one sentence per line; a machine draft, not yet reviewed.	grabar/komitas-aghtsetsi/1-knik-havatoy/01.txt
+2026-12-06	Translation	*	The second part of Yeghishe's Commentary on Genesis in modern Armenian	All 852 reader lines of part 2 (the Grabar split one sentence to a line) translated line for line by GPT-6; the machine draft is open for human review.	grabar/yeghishe/2-meknutiun-ararodzots/02.txt
 next	Translation		All of Amaran hator in modern Armenian	Then the other works of Grigor Tatevatsi.	
 next	Site		A contents page for each book	What each part of a book is about.	
