@@ -76,11 +76,14 @@ CORE = 3  # a thinned letter keeps this much round
 # letters set right by hand: ւ written high comes
 # down to the line (units; ծ, below it, goes up to
 # the line), ծ written big is made smaller, as tall as
-# ն (from the baseline), and the arms of Վ,
+# ն (from the baseline; its strokes THICKER
+# times as wide, not to look thin), and the arms
+# of Վ,
 # written short, are drawn longer: rows FROM..TO
 # of its initial stretched to ROWS
 LOWER = {"ւ": 85, "ծ": -170}
 SMALLER = {"ծ": 0.62}
+THICKER = {"ծ": 1.3}
 LONGER = {"Վ": (60, 120, 105)}
 
 # the scribe writes ե and ւ as one sign, և
@@ -186,15 +189,18 @@ def thinned(ink, px):
     return ndimage.gaussian_filter(out * 1.0, 1.2) > 0.5
 
 
-def scanned(path, thin=0, side=SIDE):
+def scanned(path, thin=0, side=SIDE, g=1.0):
     """A letter from its picture: (contours, width).
     The width is the body's, in the middle of the
     x-height: tails on the baseline and hooks on top
     reach over the neighbours, as written. thin:
     pixels taken off each side of the strokes (the
-    width stays the full letter's)."""
+    width stays the full letter's); g: the strokes
+    g times as wide."""
     ink = np.array(Image.open(path).convert("L")) < 128
     ink = no_specks(ink)
+    if g != 1.0:
+        ink = widened(np.pad(ink, 40), g)[40:-40, 40:-40]
     band = ink[BASE - int(0.9 * PX) : BASE - int(0.3 * PX)]
     xs = np.nonzero(band.any(0))[0]
     if not len(xs):
@@ -334,7 +340,8 @@ def glyphs(thin=0):
         mark = path.parent.name == "marks"
         tight = mark and not ch.isalnum()
         side = MARK_SIDE if tight else SIDE
-        cont, w = scanned(path, thin, side)
+        g = THICKER.get(ch, 1.0)
+        cont, w = scanned(path, thin, side, g)
         if ch in LOWER:
             cont = moved(cont, dy=-LOWER[ch])
         if ch in SMALLER:
