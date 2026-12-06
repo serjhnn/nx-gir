@@ -210,6 +210,12 @@ const ICONS = {
     "M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z",
     "M13.5 6.5l4 4",
   ],
+  // a sheet with a folded corner: the notes
+  note: [
+    "M5 4h14v11l-5 5H5z",
+    "M14 20v-5h5",
+    "M8 9h8M8 12.5h5",
+  ],
   // a person: an author
   person: [
     "M12 11a3.5 3.5 0 1 0 0-7a3.5 3.5 0 0 0 0 7z",
@@ -388,6 +394,7 @@ const LAZY = {
   map: "js/map.js",
   visits: "js/visits.js",
   account: "js/account.js",
+  notes: "js/notes.js",
 };
 const lazyLoads = {};
 function need(name) {
@@ -683,6 +690,48 @@ async function localBookmarks() {
   return { items };
 }
 
+// every bookmark and note kept in this browser, as
+// /api/saved gives them; titles from
+// data/titles.json, the books read last first
+async function localSaved() {
+  let titles = {};
+  try {
+    titles = await json("data/titles.json");
+  } catch (e) {}
+  const books = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k.startsWith("nxgir-marks:")) continue;
+      const name = k.slice(12);
+      const d = localGet(name);
+      if (!d.marks.length && !d.notes.length) continue;
+      books.push({ name, d,
+        seen: (readAt(name) || {}).t || 0 });
+    }
+  } catch (e) {}
+  books.sort((a, b) => b.seen - a.seen
+    || (a.name < b.name ? -1 : 1));
+  const out = [];
+  for (const { name, d, seen } of books) {
+    const marks = [];
+    for (const pos of d.marks) {
+      let text = "";
+      try {
+        text = await lineText(name, pos[0] + 1);
+      } catch (e) {}
+      marks.push({ pos, line: pos[0] + 1,
+        text: quoteOf(text.trim(), 90) });
+    }
+    out.push({ name, seen,
+      title: titles[name] || name.split("/").pop(),
+      marks,
+      notes: d.notes.map((n, i) => ({ ...n, i,
+        line: n.pos[0] + 1 })) });
+  }
+  return { books: out };
+}
+
 // the start of a text, cut at a space with …
 function quoteOf(text, width = 50) {
   if (text.length <= width) return text;
@@ -716,7 +765,9 @@ function localSend(path, body) {
       || a.pos[1] - b.pos[1]);
   }
   localPut(body.name, d);
-  return localPlaces(body.name);
+  // from the Notes page no book is open
+  return R.name === body.name
+    ? localPlaces(body.name) : d;
 }
 
 // the books read in this browser, newest first, as
@@ -762,6 +813,7 @@ async function staticApi(path) {
     }
     return data;
   }
+  if (route === "saved") return localSaved();
   if (route === "bookmarks") {
     return localBookmarks();
   }

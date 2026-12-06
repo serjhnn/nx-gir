@@ -139,6 +139,10 @@ The About page, linked from the footer and from the author's name there, says wh
 
 On a wide screen in desktop mode, a menu with every page stands at the left, the current page marked. The pages are in sections (Read, News, Project). The ☰ button in the upper left corner switches the menu between the full list and a narrow rail of icons, and the site remembers your choice. It is not in the reader, where the text has the whole width; on a phone the tab bar is used instead.
 
+## All your notes and bookmarks
+
+Notes in the menu opens one page with every note and bookmark you made, book by book: Notes and Bookmarks are two tabs. Find a word in them, show the notes by book or the newest first, edit or delete a note there, remove a bookmark, or tap one to open the book at its line. Download all saves them as a text file. The bookmarks and notes panel of a book links to it.
+
 ## An account for your notes
 
 Press the person button at the top of any page (or go to Settings) and sign in with Google, and your bookmarks, notes, starred books and where you stopped in each book are kept in your account as well as in the browser: open the site on another phone or computer, sign in, and they are there. What the browser had before you signed in is put together with what the account has. Only you can see it; Settings also has Sign out and Delete account. Without signing in everything works as before, kept in this browser only.

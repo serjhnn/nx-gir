@@ -586,6 +586,7 @@ const TABS = [
 const MORE = [
   [
     ["/recent", "clock", "nav.recent"],
+    ["/notes", "note", "nav.notes"],
     ["/reference", "cards", "nav.reference"],
     ["/blog", "pen", "nav.blog"],
     ["/comics", "panels", "nav.comics"],

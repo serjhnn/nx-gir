@@ -135,7 +135,10 @@ function openSaved(tab, ...body) {
     b.addEventListener("click", show);
     seg.append(b);
   }
-  openPanel(t("r.saved"), LANG, seg, ...body);
+  // every book's: the page /notes
+  const all = h("a", { class: "saved-all",
+    href: "/notes" }, t("nt.all") + " ›");
+  openPanel(t("r.saved"), LANG, seg, ...body, all);
   R.panel.dataset.kind = "saved";
   tocOpen(false);
 }

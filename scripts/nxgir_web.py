@@ -22,6 +22,8 @@ tests/test_web.py); Handler only moves bytes.
   GET  /api/comics             the comics series
   GET  /api/map                the places and their stories
   GET  /api/bookmarks          every bookmark
+  GET  /api/saved              every bookmark and note,
+                               by book (the Notes page)
   GET  /api/recent?n=          the books read last
   GET  /api/stats              how close to the limits
   GET  /api/library            the Grabar books
@@ -1112,6 +1114,53 @@ def bookmarks(app):
     return {"items": items}
 
 
+def saved_all(app):
+    """Every bookmark and note, book by book (the
+    books read last first), for the Notes page:
+    {"books": [{"name", "title", "seen", "marks":
+    [{"pos", "line" (1-based), "text": the start of
+    its line}], "notes": [{"i": its index in
+    notes(), "pos", "line", "quote", "text",
+    "date"}]}]}. Only books on the shelf."""
+    st = app.state()
+    names = sorted(
+        st.books,
+        key=lambda k: -st.books[k].get("seen", 0),
+    )
+    books = []
+    for name in names:
+        marks = st.marks(name)
+        notes = st.notes(name)
+        if name not in app.paths or not (marks or notes):
+            continue
+        lines = book_text(app, name).splitlines()
+
+        def text_of(line):
+            text = lines[line] if line < len(lines) else ""
+            return quote(text.strip(), 90)
+
+        books.append(
+            {
+                "name": name,
+                "title": book_title(app, name),
+                "seen": st.books[name].get("seen", 0),
+                "marks": [
+                    {
+                        "pos": m,
+                        "line": m[0] + 1,
+                        "text": text_of(m[0]),
+                    }
+                    for m in marks
+                ],
+                "notes": [
+                    dict(n, i=i, line=n["pos"][0] + 1)
+                    for i, n in enumerate(notes)
+                ],
+            }
+        )
+    return {"books": books}
+
+
 def book_text(app, name):
     """The text the reader shows: Markdown marks
     taken out of .md files."""
@@ -1566,6 +1615,8 @@ def get(app, route, query):
         return map_data(app)
     if route == "/api/bookmarks":
         return bookmarks(app)
+    if route == "/api/saved":
+        return saved_all(app)
     if route == "/api/recent":
         n = arg("n", "0")
         if not n.isdigit():

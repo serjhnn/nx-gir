@@ -458,6 +458,9 @@ async function route() {
       await visitsPage();
     } else if (hash === "recent") {
       await recentPage();
+    } else if (hash === "notes") {
+      await need("notes");
+      await notesPage();
     } else if (hash === "library"
       || hash.startsWith("library/")) {
       await libraryPage(decodeURIComponent(

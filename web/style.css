@@ -8013,3 +8013,141 @@ button.cta-main {
 :root[data-paper="darkbook"] .term {
   --bar: #c99a52;
 }
+
+/* -- the page /notes (js/notes.js): every note and
+   bookmark, book by book -- */
+.nt-tabs {
+  margin: 1rem 0 0.4rem;
+}
+
+.nt-tabs .seg button {
+  padding: 5px 14px;
+  font-size: 0.9rem;
+}
+
+.nt-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.6rem 0 0.2rem;
+}
+
+.nt-tools[hidden] {
+  display: none;
+}
+
+.nt-find {
+  flex: 1 1 14rem;
+  min-width: 0;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.nt-find:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+.nt-book {
+  margin-top: 1.6rem;
+}
+
+.nt-book h2 {
+  margin: 0;
+  font: 600 1.05rem var(--sans);
+}
+
+.nt-book h2 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nt-book h2 a:hover {
+  color: var(--accent-ink);
+}
+
+.nt-count {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.nt-items {
+  margin: 0.3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nt-item {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.nt-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.nt-btns {
+  display: flex;
+  flex: none;
+  gap: 1rem;
+}
+
+/* the quote and the note: one link, to the line */
+.nt-open {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nt-item .item-quote {
+  display: block;
+  margin: 0.35rem 0 0.25rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+.nt-text {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.nt-open:hover .nt-text {
+  color: var(--accent-ink);
+}
+
+.nt-edit-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.nt-signin,
+.nt-down {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.nt-down {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+/* the reader's panel: a link to all of them */
+.saved-all {
+  display: inline-block;
+  margin-top: 0.8rem;
+  color: var(--accent-ink);
+  font-size: 0.85rem;
+}

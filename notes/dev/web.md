@@ -216,6 +216,21 @@ static site.
   `startWorker()` on the published site only; the build
   writes its build id into it and `offline.json`, the
   files "Save for offline" keeps (`offline_list()`)
+- The Notes page (`/notes`, `js/notes.js`, loaded
+  by `need("notes")`; in `MORE` after Readings, so
+  in the side menu and the phone's More): every
+  note and bookmark of every book, from
+  `/api/saved` (`saved_all()` in `nxgir_web.py`;
+  on the published copy `localSaved()` in
+  `js/core.js`, from this browser). Two tabs
+  (notes, bookmarks), a find box (`notesMatch()`),
+  notes by book or the newest first, a note edited
+  or deleted and a bookmark removed in place (the
+  same `/api/note` and `/api/mark`; `localSend()`
+  works with no book open), all of them as a .txt
+  (`notesText()`). The reader's bookmarks and notes
+  panel links to it (`.saved-all`). Tested in
+  `tests/test_notes_page.py` and `test_web.py`
 - Accounts (`js/account.js`, loaded by `need()`;
   `firebase/README.md`): on the published site
   only (`ACCOUNTS`: `NXGIR_ACCOUNTS` in

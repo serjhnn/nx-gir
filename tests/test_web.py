@@ -182,6 +182,27 @@ def test_bookmarks_of_all_books(app):
     assert items[1]["text"] == "Եւ Բանն էր առ ա՟ծ։"
 
 
+def test_saved_all_books(app):
+    assert web.get(app, "/api/saved", {}) == {"books": []}
+    name = "grabar/john.txt"
+    for pos in ([1, 1], [0, 0]):
+        web.post(
+            app, "/api/mark", {"name": name, "pos": pos}
+        )
+    web.post(
+        app,
+        "/api/note",
+        {"name": name, "pos": [1, 2], "text": "a note"},
+    )
+    (b,) = web.get(app, "/api/saved", {})["books"]
+    assert b["name"] == name
+    assert [m["line"] for m in b["marks"]] == [1, 2]
+    assert b["marks"][1]["text"] == "Եւ Բանն էր առ ա՟ծ։"
+    (n,) = b["notes"]
+    assert n["i"] == 0 and n["line"] == 2
+    assert n["text"] == "a note" and n["quote"]
+
+
 def test_book_position_and_sentences(app):
     name = "grabar/john.txt"
     b = web.book(app, name)
@@ -1346,6 +1367,7 @@ def test_app_scripts():
         "js/map.js",
         "js/visits.js",
         "js/account.js",
+        "js/notes.js",
     ]
     for n in lazy:
         assert web.static_file("/" + n), n
