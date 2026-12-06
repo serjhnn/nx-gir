@@ -120,18 +120,47 @@ the Grabar `02.txt`)
   `[ՀԱ]`).
 - The unclear places listed above.
 
-## How to do the next part
+## Part 3
 
-Part 3 (`03.txt`, 1,795 lines) is next. Follow
-`TRANSLATION_GUIDE.md`: check the part boundaries,
-translate in chunks of 75 to 150 lines, one chapter
-at a time works well (the chapters are 50 to 250
-lines), and run the check after every chunk. Take
-care that a fragment line is not joined with the line
-after it: most slips in part 2 were two Grabar lines
-written as one. Keep the status `machine` until a
-person has reviewed it.
+Translated in full on 2026-12-06 by GPT-6 into modern
+Eastern Armenian. The Grabar and translation each have
+1,795 reader lines; blank-line positions match. All 21
+chapter markers (`[ՀԵ]` to `[ՂԵ]`, chapters 75 to 95)
+are copied exactly and the Contents entries match at
+the same line positions. Spelling is reformed (`և`).
+The translation is `machine` in
+`books/TRANSLATIONS.tsv`; no human or Grabar
+specialist has read it.
 
+The title is `Մատյան ողբերգության · 3/3`, following
+parts 1 and 2. The verse sections keep one fragment
+per line; sentences run across lines. The later sections
+include extended meditations on the wooden sounding
+instrument (`[ՂԲ]`) and the holy anointing oil, myron
+(`[ՂԳ]`), with biblical allusions and dense theological
+language.
+
+### Terms and readings for human review
+
+- `ժամահար` is rendered as `փայտե ժամահար` in the
+  title; check whether it denotes the wooden clapper or
+  sounding board used to call people to prayer.
+- The etymological explanation of `մյուռոն` and
+  `մեռ` in `[Ի]` is difficult; the translation follows
+  the source's wordplay and needs specialist review.
+- The long theological interpretation of myron
+  (`[ՂԳ]`) and the extended metaphors and biblical
+  references in `[ՂԲ]` deserve close review.
+- The marker `[ՁԴ ]` at line 957 has a space before
+  `]`; it is copied exactly.
+- `Բելիար` is kept as a name. `Քեզ` and `Քո` for God
+  are capitalised, as in parts 1 and 2.
+
+## Status
+
+All three parts of the Book of Lamentations now have
+machine translations. No further part remains; all
+three drafts await human review.
 
 ## Գանձեր և տաղեր (Գրիգոր Նարեկացի)
 
