@@ -87,7 +87,8 @@ To check in the human review:
 
 ## How to do the next part
 
-Part 1 translation is complete. Next step: human review
-against the Grabar source, with particular attention to
-damaged or uncertain OCR passages and theological
-terminology. Then continue with Parts 2 and 3.
+Parts 1 and 2 are complete as machine drafts. Next step:
+human review against the Grabar source, with particular
+attention to damaged or uncertain OCR passages,
+theological terminology, and the difficult symbolic
+interpretations in Part 2. Then continue with Part 3.
