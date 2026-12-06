@@ -74,9 +74,34 @@ Christ, the Word incarnate, truly God and truly human.
   checked against a critical edition or reviewed by a
   specialist.
 
+## Part 3 · 03.txt
+
+The Grabar source and machine translation have 643 aligned
+lines, including the paragraph breaks. This part develops
+the argument for Christ's incorruptible body and true
+humanity: the Virgin's incorruptibility, circumcision and
+baptism, the new Adam, Christ's bodily passions and
+knowledge, and the signs of the resurrection. It draws on
+Irenaeus, Ephrem, Gregory the Wonderworker, Athanasius,
+Epiphanius, Basil, Gregory Nazianzen, John of Jerusalem,
+Cyril and Severianus.
+
+### Translation choices and cautions
+
+- Continue the established terminology for the Incarnation,
+  the Only-Begotten, the divine Logos, and the economy.
+- Keep source numbering, asterisks, headings and blank-line
+  positions. Render the repeated question-and-answer
+  sections in plain modern Eastern Armenian.
+- Some passages, especially Gregory of Nyssa's discussion
+  of animal passions and several quotations in the
+  Severianus material, are textually difficult. The machine
+  draft has not been checked against critical editions or
+  reviewed by a specialist.
+
 ## How to do the next part
 
-1. Start from the next Grabar file, `03.txt`, on the branch.
+1. Start from the next Grabar file, `04.txt`, on the branch.
    It is still in Digilib paragraph form.
 2. Split it in place with the sentence-splitting procedure
    in `notes/3-amaran-hator.md`: cut after each `։`, keep
