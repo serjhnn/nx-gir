@@ -105,15 +105,18 @@ scribe's: the capitals are the red initials that
 open his sentences (`sources/w541/capitals/`; Ռ
 and Ց, which he never writes as initials, from
 the Silver Gospels, W.542, `sources/w542/`; Ղ Ջ
-Ր, in neither, composed from his Ո, Լ and Ի, and
+Ր, in neither, composed from his Ո and Լ, and
 Ջ from nxGir Bolorgir's, leaned like his hand),
 all
 scaled by one factor and set on the baseline, their
 strokes widened to the weight of his text (the
-initials are written finer); the capitals not
+initials are written finer; the arms of his Վ,
+written short, drawn longer); the capitals not
 found yet are his small letters drawn bigger. ։ is
 two of his dots, and his և (the word եւ
-as one sign) stands for a typed ե ւ (liga). օ and Օ,
+as one sign) stands for a typed ե ւ (liga).
+His ւ, written high, is set down to the line, and
+his ծ, written big, made a little smaller. օ and Օ,
 which he never wrote (he writes աւ), are drawn
 with a broad pen in his weight and slant, like the
 marks below. What else he never wrote (ֆ, Latin

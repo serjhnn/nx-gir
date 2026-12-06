@@ -73,6 +73,14 @@ CAP_MIN, CAP_MAX = 1.9, 2.6
 COLON = 0.55  # ։ the upper dot, in x-heights
 CORE = 3  # a thinned letter keeps this much round
 # its middle line, in pixels, so hairlines stay
+# letters set right by hand: ւ written high comes
+# down to the line (units), ծ written big is made
+# smaller (from the baseline), and the arms of Վ,
+# written short, are drawn longer: rows FROM..TO
+# of its initial stretched to ROWS
+LOWER = {"ւ": 85}
+SMALLER = {"ծ": 0.88}
+LONGER = {"Վ": (60, 120, 105)}
 
 # the scribe writes ե and ւ as one sign, և
 FEATURES = """
@@ -256,13 +264,31 @@ def widened(ink, g):
     return out[pad:-pad, pad:-pad] | ink
 
 
-def initial(path, k, weight, thin=0):
+def longer(im, top, bottom, rows):
+    """The picture with its rows top..bottom
+    stretched to rows rows: the strokes there drawn
+    longer."""
+    w, h = im.size
+    size = (w, h - (bottom - top) + rows)
+    out = Image.new("L", size, 255)
+    out.paste(im.crop((0, 0, w, top)), (0, 0))
+    mid = im.crop((0, top, w, bottom))
+    out.paste(
+        mid.resize((w, rows), Image.LANCZOS), (0, top)
+    )
+    out.paste(im.crop((0, bottom, w, h)), (0, top + rows))
+    return out
+
+
+def initial(ch, path, k, weight, thin=0):
     """A capital from its initial: scaled by k, on
     the baseline, the width its whole ink. The red
     initials are drawn finer than the black text;
     their strokes are widened to his weight (the
     thick strokes of the small letters)."""
     im = Image.open(path).convert("L")
+    if ch in LONGER:
+        im = longer(im, *LONGER[ch])
     w, h = im.size
     im = im.resize(
         (round(w * k), round(h * k)), Image.LANCZOS
@@ -307,7 +333,14 @@ def glyphs(thin=0):
         mark = path.parent.name == "marks"
         tight = mark and not ch.isalnum()
         side = MARK_SIDE if tight else SIDE
-        out[ord(ch)] = scanned(path, thin, side)
+        cont, w = scanned(path, thin, side)
+        if ch in LOWER:
+            cont = moved(cont, dy=-LOWER[ch])
+        if ch in SMALLER:
+            k = SMALLER[ch]
+            cont = moved(cont, dx=SIDE * (1 - k), k=k)
+            w = round((w - 2 * SIDE) * k + 2 * SIDE)
+        out[ord(ch)] = (cont, w)
     pics = capitals()
     weight = float(
         np.median(
@@ -322,7 +355,9 @@ def glyphs(thin=0):
         )
     )
     for ch, k in cap_scale(pics).items():
-        out[ord(ch)] = initial(pics[ch], k, weight, thin)
+        out[ord(ch)] = initial(
+            ch, pics[ch], k, weight, thin
+        )
     for c in range(0x561, 0x587):
         if c in out and c - 0x30 not in out:
             cont, w = out[c]

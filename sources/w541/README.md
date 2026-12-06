@@ -139,8 +139,9 @@ eleven pages: ա դ ե զ է ը ի լ խ կ հ ձ ղ մ յ ն շ ո
    neither (nor were they found in a hymnal, W.547),
    so, at the user's asking, Claude composed them
    from his own capitals: Ր is his Ո with the right
-   leg ended short, Ղ his Լ with the hump of his Ի
-   on its stem; Ջ, which none of his forms gave
+   leg ended short, Ղ his Լ with the arch and left
+   leg of his Ո on top of its stem, the leg ended
+   short; Ջ, which none of his forms gave
    well, is the printed Ջ as nxGir Bolorgir writes
    it with a broad pen (Noto's letter, OFL),
    leaned like his hand (copies 0 in
