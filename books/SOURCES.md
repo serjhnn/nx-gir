@@ -1160,16 +1160,20 @@ D=books/grabar/komitas-aghtsetsi
 scripts/fetch-digilib.py 1586 "Կնիք հաւատոյ" $D/1-knik-havatoy
 ```
 
-The first part, `01.txt`, was split into 889 sentence-level
-lines for the side-by-side reader: one sentence after each
-`։`, with blank lines where the source paragraphs ended.
-Only line breaks changed. No Armenian full stop lacked a
-following space before the split. The remaining parts are
-still in Digilib paragraph form and must be split before
-translation.
+The first part, `01.txt`, is split into 889 sentence-level
+lines for the side-by-side reader; its translation has the
+same 889 lines and blank-line positions. Only line breaks
+changed. No Armenian full stop lacked a following space
+before splitting.
 
-The machine translation of part 1 is in
-`ashkharhabar/komitas-aghtsetsi/1-knik-havatoy/01.txt`;
-it has the same 889 lines and blank-line positions. It has
-not been human-reviewed. Working notes and translation
-choices: `notes/komitas-aghtsetsi.md`.
+Part 2, `02.txt`, is split into 1,376 sentence-level lines;
+its translation has the same line count and blank-line
+positions. One Armenian full stop lacked a following space
+before splitting. Parts 3 and 4 remain in Digilib paragraph
+form and must be split before translation.
+
+The machine translations are in
+`ashkharhabar/komitas-aghtsetsi/1-knik-havatoy/01.txt`
+and `02.txt`; both are line-aligned with their Grabar
+sources and have not been human-reviewed. Working notes and
+translation choices: `notes/komitas-aghtsetsi.md`.
