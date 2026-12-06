@@ -589,10 +589,13 @@ Notes:
   chapter starts with its title (`Ի ԽՈՐՈՑ ՍՐՏԻՑ
   ԽԱՒՍՔ ԸՆԴ ԱՍՏՈՒԾՈՅ`) and the numbers of its
   parts (`Ա`, `Բ`, …) stand on lines of their own.
-- The file is split into one sentence per line after `։`,
-  with blank lines at Digilib paragraph breaks. The
-  wording is unchanged; 964 reader lines, and no `։`
-  lacked a following space.
+- The parts preserve Digilib's sentence and
+  paragraph breaks: `01.txt` has 964 reader lines,
+  `02.txt` has 3,933, and `03.txt` has 1,795.
+  Parts 2 and 3 contain verse fragments, so a sentence
+  may run across several lines; the long meditations
+  in part 3 (`[ՂԲ]` and `[ՂԳ]`) remain as paragraphs.
+  No `։` in part 3 lacked a following space.
 - Digilib writes `~` for the exclamation mark `՜`,
   mostly inside a word (`Ձա~յն`), where the reader
   would cut the word in two; all 121 were replaced
@@ -613,6 +616,15 @@ of this part are verse lines, not whole sentences, so
 the translation keeps one fragment on each line. Source
 oddities (a repeated or missing chapter letter, a stray
 character) are listed in `notes/grigor-narekatsi.md`.
+
+Translation of part 3 (`03.txt`) was made by GPT-6
+on 2026-12-06 in modern Eastern Armenian, line for line
+(1,795 lines, chapters `[ՀԵ]` to `[ՂԵ]`). It remains a
+machine draft, not yet human-reviewed. The source has
+no `։` without a following space. The marker `[ՁԴ ]`
+at line 957 has a space before `]` and is copied exactly;
+see `notes/grigor-narekatsi.md` for translation notes
+and points for human review.
 
 
 ## grabar/grigor-narekatsi/2-gandzer-tagher/
