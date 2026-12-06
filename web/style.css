@@ -897,7 +897,7 @@ h1 {
    screen */
 .shelf-row {
   margin: 1.1rem 0 0.6rem;
-  --cw: 5.4rem;
+  --cw: 6.8rem;
 }
 .shelf-head {
   display: flex;
@@ -942,6 +942,33 @@ h1 {
 }
 .cover-row a {
   display: block;
+  width: var(--cw);
+  color: var(--text);
+  text-decoration: none;
+}
+/* under a cover: its name and author in plain
+   letters (bookTile() in js/home.js), on two lines
+   and one at most */
+.tile-name,
+.tile-by {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-family: var(--sans);
+  line-height: 1.25;
+}
+.tile-name {
+  -webkit-line-clamp: 2;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.tile-by {
+  -webkit-line-clamp: 1;
+  margin-top: 0.1rem;
+  font-size: 0.75rem;
+  color: var(--muted);
 }
 /* all its covers drawn (baked, watchShelf()), so
    none is laid out while it is swiped in */

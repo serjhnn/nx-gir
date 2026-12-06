@@ -147,12 +147,18 @@ function coverRows(books, popular) {
     tiles(done.filter((b) => b.kind === k))))];
 }
 
-// a book on a shelf: its cover, a link to it
+// a book on a shelf: its cover, a link to it, and
+// its name and author under it in plain letters,
+// readable where the gold on the cover is too small
 function bookTile(b) {
   return h("a", { href: libraryHref(b),
     title: b.title,
     "aria-label": b.name + " · " + b.author },
-  bookCover(b));
+  bookCover(b),
+  h("span", { class: "tile-name",
+    "aria-hidden": "true" }, b.name),
+  b.author ? h("span", { class: "tile-by",
+    "aria-hidden": "true" }, b.author) : null);
 }
 
 // the banners of the home page as cards the size
