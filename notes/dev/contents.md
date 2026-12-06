@@ -52,6 +52,12 @@ headings of a part, and what to do for a new book.
   A critical edition (Եղիշէ, Մեկնութիւն Արարածոց)
   has `Ա (Ա II)` section lines, read like Digilib's
   `[Ա]`, and ԾԱՆՕԹԱԳՐՈՒԹԻՒՆՆԵՐ, ՅԱՒԵԼՈՒԱԾ as groups.
+  Its section sublabels may also use Arabic digits or
+  lower-case Armenian numerals (for example
+  `ԿԳ 1` or `Կէ`); `SECTION_RE` accepts these forms
+  too, so the Contents works for both the source and
+  translation. Roman numerals in translated labels are
+  rendered as Armenian numerals.
   A `[Ա]` line followed by `ԳԼՈՒԽ Ա` is one entry,
   titled by the line after the ԳԼՈՒԽ line (Ուխտանէս).
   A chronicle in `[1]`, `[2]` sections with no other
