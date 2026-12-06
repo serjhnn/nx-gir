@@ -169,6 +169,21 @@ const UI = {
       + "մեքենայական սևագրեր. դրանք նշված են, մինչև "
       + "մարդը վերանայի։ Կոդը և տեքստերը GitHub-ում "
       + "են, և ցանկացողը կարող է օգնել։",
+    "ab.privacy.h": "Ձեր տվյալները",
+    "ab.privacy.t":
+      "Առանց հաշվի ձեր էջանիշները, նշումները, "
+      + "ընտրված գրքերը և որտեղ եք կանգնել մնում են "
+      + "միայն ձեր զննարկչում։ Եթե մուտք գործեք "
+      + "Google-ով, դրանք պահվում են նաև Google "
+      + "Firebase-ում՝ ձեր անվան և էլ. հասցեի հետ, "
+      + "միայն որպեսզի դրանք ունենաք ձեր բոլոր "
+      + "սարքերում։ Այլ ընթերցողները դրանք չեն "
+      + "տեսնում. կայքի հեղինակը կարող է տեսնել, բայց"
+      + " չի կարդում և ոչ մեկին չի փոխանցում։ Հաշվի "
+      + "ցանկի «Ջնջել հաշիվը» կոճակը ջնջում է "
+      + "ամբողջը։ Այցելությունները հաշվվում են առանց "
+      + "cookie-ների և առանց այցելուի մասին որևէ "
+      + "տվյալի։",
     "ab.author.h": "Հեղինակը",
     "post.author": "Սերգեյ Օհանյան",
     "ab.author.t":
@@ -614,7 +629,7 @@ const UI = {
     "acc.h": "Հաշիվ",
     "acc.in": "Մուտք գործել Google-ով",
     "acc.why": "Էջանիշները, նշումները, ընտրված գրքերը և որտեղ եք կանգնել ամեն գրքում՝ ձեր բոլոր սարքերում։",
-    "acc.note": "Ձեր հաշվում պահվածը տեսնում եք միայն դուք։ Մուտքը Google-ի միջոցով է (Firebase)։",
+    "acc.note": "Այլ ընթերցողները չեն տեսնում ձեր հաշվում պահվածը։ Մուտքը Google-ի միջոցով է (Firebase)։",
     "acc.kept": "Էջանիշները, նշումները, ընտրված գրքերը և որտեղ եք կանգնել պահվում են այս զննարկչում և ձեր հաշվում։",
     "acc.out": "Դուրս գալ",
     "acc.del": "Ջնջել հաշիվը",
@@ -809,6 +824,20 @@ const UI = {
       + "such until a person reviews them. The code "
       + "and the texts are on GitHub, and anyone can "
       + "help.",
+    "ab.privacy.h": "Your data",
+    "ab.privacy.t":
+      "Without an account, your bookmarks, notes, "
+      + "starred books and where you stopped stay in "
+      + "your browser only. If you sign in with "
+      + "Google, they are also kept in Google "
+      + "Firebase, with your name and email, only so "
+      + "that you have them on all your devices. "
+      + "Other readers cannot see them; the site's "
+      + "author can, but does not read them or give "
+      + "them to anyone. Delete account in the "
+      + "account menu removes all of it. Visits are "
+      + "counted with no cookies and nothing about "
+      + "the visitor.",
     "ab.author.h": "The author",
     "post.author": "Sergey Ohanyan",
     "ab.author.t":
@@ -1257,7 +1286,7 @@ const UI = {
     "acc.h": "Account",
     "acc.in": "Sign in with Google",
     "acc.why": "Your bookmarks, notes, starred books and where you stopped in each book, on all your devices.",
-    "acc.note": "Only you can see what is kept in your account. Sign-in is by Google (Firebase).",
+    "acc.note": "Other readers can't see what is kept in your account. Sign-in is by Google (Firebase).",
     "acc.kept": "Bookmarks, notes, starred books and where you stopped are kept in this browser and in your account.",
     "acc.out": "Sign out",
     "acc.del": "Delete account",
@@ -1454,6 +1483,20 @@ const UI = {
       + "черновики; они помечены, пока их не "
       + "проверит человек. Код и тексты лежат на "
       + "GitHub, помочь может каждый.",
+    "ab.privacy.h": "Ваши данные",
+    "ab.privacy.t":
+      "Без аккаунта ваши закладки, заметки, "
+      + "избранные книги и место, где вы "
+      + "остановились, хранятся только в вашем "
+      + "браузере. Если вы войдёте через Google, они "
+      + "хранятся также в Google Firebase, вместе с "
+      + "вашим именем и почтой, только чтобы они были"
+      + " на всех ваших устройствах. Другие читатели "
+      + "их не видят; автор сайта может их видеть, но"
+      + " не читает и никому не передаёт. «Удалить "
+      + "аккаунт» в меню аккаунта удаляет всё. "
+      + "Посещения считаются без cookie и без каких-"
+      + "либо данных о посетителе.",
     "ab.author.h": "Автор",
     "post.author": "Сергей Оганян",
     "ab.author.t":
@@ -1908,7 +1951,7 @@ const UI = {
     "acc.h": "Аккаунт",
     "acc.in": "Войти через Google",
     "acc.why": "Закладки, заметки, избранные книги и место, где вы остановились в каждой книге, — на всех ваших устройствах.",
-    "acc.note": "То, что хранится в аккаунте, видите только вы. Вход через Google (Firebase).",
+    "acc.note": "Другие читатели не видят то, что хранится в вашем аккаунте. Вход через Google (Firebase).",
     "acc.kept": "Закладки, заметки, избранные книги и место, где вы остановились, хранятся в этом браузере и в вашем аккаунте.",
     "acc.out": "Выйти",
     "acc.del": "Удалить аккаунт",
