@@ -225,9 +225,11 @@ static site.
   numbers, `/visits`, and a way back to `/nocount`
   (`settingsPage()` in `js/offline.js`). `/visits`
   (`js/visits.js`, loaded when it opens) shows
-  `data/visits.json` and `data/popular.json` in the
-  look of a terminal: text bars in each theme's
-  and paper's own ink (`--bar`, `.term` in
+  `data/visits.json` and `data/popular.json`, each
+  part on a card (`.vs-sec`): the totals large,
+  most read a line a book, and bars on a track
+  (`termBar()` sets `--w`) in each theme's and
+  paper's own ink (`--bar`, `.term` in
   `style.css`); two switches (`termSwitch()`,
   kept in the browser): the last 30 days or the
   last 24 whole hours before the build (`day` in

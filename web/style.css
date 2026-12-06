@@ -7740,19 +7740,22 @@ button.cta-main {
 }
 
 /* the page /visits (js/visits.js): the visit
-   counter's numbers in the look of a terminal,
-   in the colors of the theme */
+   counter's numbers, each part on a card */
 .term {
   margin: 1rem 0 2rem;
-  padding: 14px 16px;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: var(--surface);
   color: var(--text);
-  font: 0.9rem/1.5 ui-monospace, "DejaVu Sans Mono",
-    monospace;
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  line-height: 1.5;
   overflow-wrap: anywhere;
   --bar: var(--accent);
+}
+.vs-sec {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--surface);
 }
 .term p {
   margin: 0.2rem 0;
@@ -7761,53 +7764,131 @@ button.cta-main {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
+  align-items: baseline;
   gap: 0 1rem;
-  margin: 1.2rem 0 0.4rem;
-}
-.term-head:first-child {
-  margin-top: 0;
+  margin: 0 0 0.7rem;
 }
 .term-head h2 {
   margin: 0;
   font: inherit;
-  color: var(--accent-ink, var(--accent));
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--text);
 }
 .term-head span {
   color: var(--muted);
+  font-size: 0.85em;
 }
-.term-spark {
+/* the totals: views and reading events */
+.vs-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin: 0.4rem 0;
+}
+.vs-tile {
+  display: flex;
+  flex-direction: column;
+}
+.vs-tile b {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.vs-tile span {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+/* a day (or an hour) a block */
+.term .term-spark {
+  margin-top: 0.6rem;
   color: var(--bar);
+  font-family: ui-monospace, "DejaVu Sans Mono",
+    monospace;
   letter-spacing: 0;
   white-space: pre;
   overflow-x: auto;
-}
-.term-rows {
-  display: grid;
-  grid-template-columns: auto auto 1fr;
-  gap: 0 0.8em;
-  align-items: baseline;
-}
-.term-bar {
-  color: var(--bar);
-  white-space: pre;
 }
 .term-n {
   font-variant-numeric: tabular-nums;
   text-align: right;
 }
-.term-rows a {
-  font-family: var(--sans, inherit);
+/* most read: rank, book · author, reads; a line
+   each, a long name cut */
+.vs-top {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: vs;
 }
-/* label, bar, number: each as wide as its widest */
-.term-rows.bars {
-  grid-template-columns: auto auto auto;
-  justify-content: start;
+.vs-top li {
+  display: grid;
+  grid-template-columns: 1.6em 1fr auto;
+  gap: 0 0.6em;
+  align-items: baseline;
+  padding: 0.35rem 0;
+  counter-increment: vs;
 }
-.term-rows.bars > span:first-child,
-.term-rows.bars > span:nth-child(3n + 1) {
+.vs-top li + li {
+  border-top: 1px solid var(--rule);
+}
+.vs-top li::before {
+  content: counter(vs);
+  color: var(--muted);
+}
+.vs-top a {
+  min-width: 0;
+  overflow: hidden;
   white-space: nowrap;
+  text-overflow: ellipsis;
+  color: inherit;
+  text-decoration: none;
+}
+.vs-top a:hover .vs-book {
+  text-decoration: underline;
+}
+.vs-book {
+  font-weight: 500;
+}
+.vs-author {
+  color: var(--muted);
+}
+/* label, bar, number: the bars of every card
+   start at one place */
+.term-rows.bars {
+  display: grid;
+  grid-template-columns: 8.5em 1fr auto;
+  gap: 0.45rem 0.8em;
+  align-items: center;
+}
+.term-rows.bars > span:nth-child(3n + 1) {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.term-rows.bars .term-n {
+  min-width: 3ch;
+  color: var(--muted);
+}
+/* a bar on its track, as long as --w (termBar()) */
+.term-bar {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--rule);
+}
+.term-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--w, 0) * 100%);
+  min-width: 3px;
+  border-radius: 4px;
+  background: var(--bar);
+}
+.term-bar.none::after {
+  content: none;
 }
 /* counts or percentages (termSwitch()) */
 .term-switch {
@@ -7815,12 +7896,13 @@ button.cta-main {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin: 0.8rem 0 0;
-  font-family: var(--sans);
 }
 /* the minutes and the parts seen, one under the
    other */
 .term-rows.bars + .term-rows.bars {
-  margin-top: 0.4rem;
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule);
 }
 
 /* the bars in each look's own ink: the accent on

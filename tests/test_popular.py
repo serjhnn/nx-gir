@@ -412,25 +412,18 @@ def test_popular_row():
 
 
 def test_term_helpers():
-    # the bars and shares of the page /visits
+    # the sparkline and shares of the page /visits
     src = (
-        'const SPARK = "▁▂▃▄▅▆▇█", BAR = 20;\n'
-        + js_function("termBar")
+        'const SPARK = "▁▂▃▄▅▆▇█";\n'
         + js_function("spark")
         + js_function("share")
         + "console.log(JSON.stringify(["
-        "termBar(10, 20), termBar(1, 100),"
-        " termBar(0, 5), termBar(20, 20),"
-        " spark([['a', 0], ['b', 1], ['c', 8]]),"
+        "spark([['a', 0], ['b', 1], ['c', 8]]),"
         " share(3, 4), share(1, 300),"
         " share(0, 0)]));\n"
     )
     got = json.loads(node(src))
     assert got == [
-        "█" * 10,
-        "▏",
-        "",
-        "█" * 20,
         " ▂█",
         "75%",
         "<1%",
