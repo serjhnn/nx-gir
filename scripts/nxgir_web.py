@@ -803,13 +803,16 @@ def library(app):
     folder of parts ("title · n/N") or a single
     file; its name is the short one in LIBRARY.tsv,
     or its title. "done" counts the parts with a
-    translation (PARALLEL). "kind" and "century"
+    translation (PARALLEL), "translated" is the
+    newest date of theirs in TRANSLATIONS.tsv (or
+    ""). "kind" and "century"
     are its card's (GROUPS in nxgir_authors.py; a
     file of a grouped book, the Bible's, has its
     group's), or None; "kinds" names the kinds."""
     top = PARALLEL[0] + "/"
     names = read_names(app.library)
     kinds = book_kinds(app)
+    table = tr.read(app.translations)
     authors = {}
     for name, _, path in app.files:
         rest = name[len(top) :]
@@ -837,6 +840,7 @@ def library(app):
                 "first": name,
                 "parts": 0,
                 "done": 0,
+                "translated": "",
             },
         )
         if "kind" not in b:
@@ -845,8 +849,13 @@ def library(app):
                 b["id"]
             ) or kinds.get(group, (None, None))
         b["parts"] += 1
-        if app.parallel(name):
+        other = app.parallel(name)
+        if other:
             b["done"] += 1
+            e = tr.find(table, other[0]) or {}
+            b["translated"] = max(
+                b["translated"], e.get("date") or ""
+            )
     order = list(names)
 
     def place(who):

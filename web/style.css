@@ -921,6 +921,64 @@ h1 {
 .row-wrap {
   position: relative;
 }
+
+/* the home page: a link to the Library on a line
+   of its own, above the search box (homeFind()) */
+.lib-go {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 0.6rem;
+  padding: 0.7rem 1rem;
+  color: var(--accent-ink);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  text-decoration: none;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+.lib-go:hover,
+.lib-go:focus-visible {
+  border-color: var(--accent);
+}
+.lib-go svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.lib-go-arrow {
+  margin-left: auto;
+}
+
+/* the shelf of one kind at a time: its switches
+   (kindShelf()) */
+.kind-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 0.7rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.kind-tabs::-webkit-scrollbar {
+  display: none;
+}
+.kind-tabs button {
+  flex: none;
+  padding: 0.3rem 0.85rem;
+  font: inherit;
+  font-size: 0.92rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.kind-tabs button[aria-selected="true"] {
+  color: var(--bg);
+  background: var(--accent);
+  border-color: var(--accent);
+}
 .cover-row {
   display: flex;
   gap: 0.9rem;

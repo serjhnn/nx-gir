@@ -256,7 +256,9 @@ const UI = {
       + " կմնա, և նորից բացելիս այն կվերադառնա ցանկ։",
     "recent.go": "Շարունակել կարդալ",
     "recent.all": "Բոլոր ընթերցումները →",
-    "home.translated": "Թարգմանված գրքեր",
+    "home.new": "Նոր թարգմանություններ",
+    "home.kinds": "Ըստ բնագավառի",
+    "home.tolib": "Գնալ Գրադարան",
     "home.popular": "Ամենաընթերցվածները",
     "home.all": "Բոլորը →",
     "home.part": (n, of, pct) => "Մաս " + n + "/" + of
@@ -912,7 +914,9 @@ const UI = {
       + " back to the list.",
     "recent.go": "Continue reading",
     "recent.all": "All readings →",
-    "home.translated": "Translated books",
+    "home.new": "New translations",
+    "home.kinds": "By subject",
+    "home.tolib": "Go to the Library",
     "home.popular": "Most read",
     "home.all": "All →",
     "home.part": (n, of, pct) => "Part " + n + "/" + of
@@ -1577,7 +1581,9 @@ const UI = {
       + " список, когда вы откроете её снова.",
     "recent.go": "Продолжить чтение",
     "recent.all": "Всё чтение →",
-    "home.translated": "Переведённые книги",
+    "home.new": "Новые переводы",
+    "home.kinds": "По темам",
+    "home.tolib": "Перейти в Библиотеку",
     "home.popular": "Самые читаемые",
     "home.all": "Все →",
     "home.part": (n, of, pct) => "Часть " + n + "/" + of
