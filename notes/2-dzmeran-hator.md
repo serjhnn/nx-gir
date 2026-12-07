@@ -23,7 +23,7 @@ answers, and a closing doxology.
 
 ## How to do the next part
 
-Parts 1 and 2 are done. To do part N (3 next), follow
+Parts 1–3 are done. To do part N (4 next), follow
 "How to do the next part" in
 `notes/3-amaran-hator.md`, with these changes:
 
