@@ -129,7 +129,7 @@ The announcement cards on the home page and Announcements in the menu open a pag
 
 ## Armenian, English or Russian
 
-The whole site speaks the language you choose: press Հայ, Eng or Рус at the top of any page. On a first visit it takes your browser's language. The language is part of every address (nxgir.am/en/library, nxgir.am/ru/blog), so a link opens the page in the language it was shared in. The books stay as they are; word meanings come in English or Armenian (in Russian, for now, in English).
+The whole site speaks the language you choose: press the globe at the top of any page and pick Հայ, Eng or Рус. On a first visit it takes your browser's language. The language is part of every address (nxgir.am/en/library, nxgir.am/ru/blog), so a link opens the page in the language it was shared in. The books stay as they are; word meanings come in English or Armenian (in Russian, for now, in English).
 
 ## About the project
 

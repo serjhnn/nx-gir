@@ -1274,38 +1274,45 @@ document.documentElement.classList.remove("phone");
 document.documentElement.classList.add("wide");
 
 // -- the language --
-// A slider in the top bar (Հայ, Eng, Рус): the three
-// languages always in view, each a link to the page
-// shown in it, the thumb under the current one. The
-// names are short; the full name is the title and the
-// aria-label. route() sees the new language in the
-// address and sends "langchange": the thumb slides,
-// the menus, the tab bar and the buttons draw their
-// words again, then the page itself is drawn.
+// A slider in the top bar (Հայ, Eng, Рус), opened by
+// the globe button: the three languages, each a link
+// to the page shown in it, the thumb under the
+// current one. The names are short; the full name
+// is the title and the aria-label. route() sees
+// the new language in the address and sends
+// "langchange": the thumb slides, the menus, the
+// tab bar and the buttons draw their words again,
+// then the page itself is drawn.
 
 function langButton() {
   const nav = h("nav", { class: "lang-slider",
     id: "lang-slider", role: "group" });
-  // the globe hides the slider and brings it back; the
-  // choice is kept (shown at first)
+  // hidden at first: the globe opens it; a language
+  // picked, the globe again, Escape or a click
+  // elsewhere close it
   const globe = h("button", {
     class: "icon-btn lang-globe", type: "button",
     "aria-controls": "lang-slider" }, icon(ICONS.globe));
-  const show = (on, keep) => {
+  const show = (on) => {
     nav.hidden = !on;
     globe.setAttribute("aria-expanded", String(on));
-    if (!keep) return;
-    try {
-      localStorage.setItem("nxgir-lang-bar",
-        on ? "1" : "0");
-    } catch (e) {}
   };
-  let shown = true;
-  try {
-    shown = localStorage.getItem("nxgir-lang-bar") !== "0";
-  } catch (e) {}
   globe.addEventListener("click",
-    () => show(nav.hidden, true));
+    () => show(nav.hidden));
+  nav.addEventListener("click", (e) => {
+    if (e.target.closest("a")) show(false);
+  });
+  document.addEventListener("click", (e) => {
+    if (nav.hidden) return;
+    if (nav.contains(e.target)) return;
+    if (globe.contains(e.target)) return;
+    show(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || nav.hidden) return;
+    show(false);
+    globe.focus();
+  });
   // short in the bar, the full name on a phone, where
   // the slider has a row of its own (style.css)
   const links = LANGS.map((l) => h("a",
@@ -1334,7 +1341,7 @@ function langButton() {
   // in each language and the thumb, drawn again
   window.addEventListener("langchange", draw);
   draw();
-  show(shown, false);
+  show(false);
   topBar.prepend(nav);
   topBar.append(globe);
 }

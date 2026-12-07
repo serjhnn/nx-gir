@@ -108,9 +108,9 @@ static site.
   (`langButton()`: Հայ · Eng · Рус, the thumb slides
   under the current one; on a phone a row of its own
   with the full names) links the page in each
-  language; the globe button beside it hides and
-  shows it (kept as `nxgir-lang-bar`, shown at
-  first);
+  language; hidden at first, the globe button
+  beside it opens it, and a language picked, the
+  globe, Escape or a click elsewhere closes it;
   `route()` calls `followLang()`, which sends
   `langchange` for what is drawn once (menus, tab
   bar). The slider is the only language picker:
