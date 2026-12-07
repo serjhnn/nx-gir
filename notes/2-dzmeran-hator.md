@@ -23,7 +23,7 @@ answers, and a closing doxology.
 
 ## How to do the next part
 
-Part 1 is done. To do part N (2 next), follow
+Parts 1–3 are done. To do part N (4 next), follow
 "How to do the next part" in
 `notes/3-amaran-hator.md`, with these changes:
 
@@ -103,8 +103,96 @@ Part 1 is done. To do part N (2 next), follow
   and the manger; why at the end of the law, after
   the kings, in winter and at night.
 
+## Part 2 · Գլուխ Է–ԺԳ (sermons 7–13)
+
+- Է (line 3): the Nativity, Ps 84:11 «Ողորմութիւն եւ
+  ճշմարտութիւն պատապեսցին». The four virtues (mercy,
+  truth, justice and peace) dispute over Adam's fall;
+  the Son judges between them, becomes man, and
+  reconciles God and humanity.
+- Ը (line 258): the Lord's baptism, Prov 30:4 «Ո՞վ
+  ամփոփեաց զջուրս ի ձորձս իւր». The incarnation and
+  the mystery of the Word; why God became man; the
+  names Jesus, Christ and Christian; the Trinity at
+  the Jordan; the meaning of baptism.
+- Թ (line 422): baptism, Ps 35:10 «Ի քէն է Տէր աղբիւր
+  կենդանութեան». Why Christ was baptized by John, at
+  thirty, and in the Jordan; the essence and rites of
+  baptism; its spiritual benefits.
+- Ժ (line 620): the circumcision, Luke 2:21 «Իբրեւ
+  լցան աւուրք ութն՝ եկին թլփատել զնա». Circumcision
+  as a sign, its relation to faith and the law, and
+  the spiritual circumcision of repentance.
+- ԺԱ (line 750): the eight-day circumcision. The
+  analogy of the royal seal; twelve reasons Christ
+  accepted circumcision; the spiritual meanings of
+  circumcision and repentance.
+- ԺԲ (line 897): circumcision and the naming of Jesus.
+  The physician's parable; the name Jesus compared
+  with oil; six ways Christ saves; the four marks of
+  a great king and the seven sacraments.
+- ԺԳ (line 1036): the Presentation of the Lord in the
+  Temple, Luke 2:29. Simeon and Anna; release from
+  the law, sin and the body; the forty-day symbolism,
+  the evening lights and fire; Simeon's prophecy,
+  Christ's coming and the Last Judgment.
+
+## Part 3 · Գլուխ ԺԴ–ԻԲ (sermons 14–22)
+
+- ԺԴ (line 3): the Presentation of the Lord, Luke 2:27.
+  The firstborn and the law; why Christ was presented
+  in the Temple; four reasons for the presentation;
+  Joseph and Mary's betrothal (ten reasons); Simeon,
+  the seventy-two translators and his prophecy.
+- ԺԵ (line 172): the Presentation continued, Luke 2:22.
+  Christ as the fulfilment of the law and prophets;
+  why the second Adam appeared as an infant and grew;
+  the redemption of Adam and the encounter with Simeon.
+- ԺԶ (line 311): the birth of John the Baptist, Luke 1:76.
+  John's birth and calling as forerunner; the prophecy
+  to Zechariah; John's preparation and sanctification.
+- ԺԷ (line 451): John the Baptist, Malachi 3:1.
+  The kinds and meanings of baptism; John's gifts,
+  humility, titles and relation to Christ.
+- ԺԸ (line 702): John and his beheading, Isaiah 40:3.
+  The voice in the wilderness; John's praise and
+  martyrdom; Herod's feast; the analogy of voice and
+  Word.
+- ԺԹ (line 897): monks, members of communities and
+  students of books, Prov 30:24. The ant, rabbit,
+  locust and spider as images of monastic life,
+  ascetic work, faith and study.
+- Ի (line 1027): leaders of the fathers and their
+  followers, Prov 30:29. The lion cub, rooster, goat
+  and king as images of church and monastic leadership.
+- ԻԱ (line 1133): the common life of monks, Acts 4:32.
+  Unity in the Trinity, the Church, the body and the
+  apostolic community; common property, peace, the
+  rules of communal life and the dangers of solitude.
+- ԻԲ (line 1360): fasting, Matt 4:2. Satan's
+  temptations; kinds and benefits of fasting; the
+  seasons and reasons for the Lenten fast.
+
 ## Notes on the text
 
+- Part 3 line 67 gives two reported ages for Simeon
+  (500 and 580); line 69 then says 344. The discrepancy
+  is in the Grabar and has not been corrected.
+- Part 3 lines 546 and 548 both repeat the ordinal
+  «Երրորդ» in the comparison of Christ's baptism with
+  John's; kept as printed.
+- Part 3 line 998 has an obscure phrase about the
+  widow's embrace; translated tentatively by its
+  apparent sense.
+- Part 3 line 1206 «գերգասացի» is read as
+  «շատախոսության» in the context of idle joking;
+  this is tentative. Line 1208 «շոգմոգ» and «քսու»
+  are rendered as a tale-bearer and one who spreads
+  slander from house to house.
+- Part 3 line 1438 «նաքասութեան» is unclear; translated
+  as impurity/defilement by the apparent sense.
+
+- Part 2 line 750 has the unusual form «ութնօրեաեեյ»; translated by the sense as “eight-day”. Line 1038 is the page marker `2.29`, kept in the translation.
 - Part 1 line 81: the Illuminator's words in the
   dream have no quotation marks; kept so. Many
   lines open a quotation closed on a later line or
@@ -142,3 +230,7 @@ Part 1 is done. To do part N (2 next), follow
   աստուածածնաւն ողջասցի եւ Աստուծոյ»; translated
   by the sense (Eve healed through the God-bearer
   and through God).
+
+- Part 2 line 54 has «եսէր» (apparently for «ասէր»); line 60 has
+  «ճաշմարտութիւն» (for «ճշմարտութիւն»). Both are translated
+  by the apparent sense.
