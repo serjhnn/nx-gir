@@ -257,6 +257,20 @@ reader lines), made by ChatGPT (GPT-6) on
 translation, not a published or reviewed one: read
 it as a help to the Grabar, not in its place.
 
+`03.txt`: a translation into modern Eastern
+Armenian of `grabar/grigor-tatevatsi/2-dzmeran-hator/03.txt`
+(part 3 of 18 of Ձմեռան հատոր: sermons on the
+Presentation of the Lord, John the Baptist, monastic
+life and fasting, Գլուխ ԺԴ–ԻԲ; 1,492 reader lines).
+The Digilib source was split into sentences; one `։`
+had no following space in original line 51. The source
+has a conflicting age for Simeon (lines 67, 69) and
+repeats an ordinal in the baptism section (lines 546,
+548); see the work notes. Made by ChatGPT (GPT-6) on
+2026-12-07 at the user's request. It is a machine
+translation, not a published or reviewed one: read it
+as a help to the Grabar, not in its place.
+
 ## ashkharhabar/mkhitar-gosh/1-datastanagirk-a/
 
 `01.txt`: a translation into modern Eastern
