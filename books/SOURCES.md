@@ -182,6 +182,12 @@ How the files are made:
   1,254 sentence-level reader lines, with blank lines
   at paragraph breaks; no `։` lacked a following
   space before splitting.
+- `2-dzmeran-hator/04.txt` is cut the same way
+  (1,369 sentence-level lines; no `։` without a
+  space after it).
+- `2-dzmeran-hator/05.txt` is cut the same way
+  (1,299 sentence-level lines; no `։` without a
+  space after it).
 - `1-girk-harcmanc/01.txt` and `02.txt` are cut the
   same way (no `։` without a space after it in
   either).
@@ -270,6 +276,32 @@ repeats an ordinal in the baptism section (lines 546,
 2026-12-07 at the user's request. It is a machine
 translation, not a published or reviewed one: read it
 as a help to the Grabar, not in its place.
+
+`04.txt`: a translation into modern Eastern
+Armenian of `grabar/grigor-tatevatsi/2-dzmeran-hator/04.txt`
+(part 4 of 18 of Ձմեռան հատոր: ten sermons on
+fasting and Christ's temptations, human trials,
+fasting days, martyrs and St Sargis, the
+Translators, the Church's teachers and bishops,
+and the investiture and duties of a vardapet),
+made by GPT-6 on 2026-12-07 at the user's request,
+following the same line-by-line method. It is a
+machine translation, not a published or reviewed
+one: read it as a help to the Grabar, not in its
+place.
+
+`05.txt`: a translation into modern Eastern
+Armenian of `grabar/grigor-tatevatsi/2-dzmeran-hator/05.txt`
+(part 5 of 18 of Ձմեռան հատոր: nine sermons on
+wisdom and practical virtue, spiritual overseers
+and their duties, the light of wisdom and good
+works, the wise and the young, the remembrance of
+the Creator, angels and demons, and the praise of
+wisdom and the martyrs, Գլուխ ԼԴ–ԽԲ), made by GPT-6
+on 2026-12-07 at the user's request, following the
+same line-by-line method. It is a machine
+translation, not a published or reviewed one: read
+it as a help to the Grabar, not in its place.
 
 ## ashkharhabar/mkhitar-gosh/1-datastanagirk-a/
 

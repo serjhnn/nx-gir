@@ -23,7 +23,7 @@ answers, and a closing doxology.
 
 ## How to do the next part
 
-Parts 1–3 are done. To do part N (4 next), follow
+Parts 1–5 are done. To do part N (6 next), follow
 "How to do the next part" in
 `notes/3-amaran-hator.md`, with these changes:
 
@@ -173,6 +173,71 @@ Parts 1–3 are done. To do part N (4 next), follow
   temptations; kinds and benefits of fasting; the
   seasons and reasons for the Lenten fast.
 
+## Part 4 · Գլուխ ԻԳ–ԼԳ (ten sermons)
+
+- ԻԳ (line 3): fasting and the struggle between soul and body; the
+  two kinds of fasting; its spiritual and bodily benefits; Christ's
+  forty-day fast and its symbolism through Elijah and Horeb.
+- ԻԴ (line 151): Christ's temptations in the wilderness; Satan's
+  methods of tempting the faithful; Adam and Christ; the serpent,
+  asp and dragon as images of the tempter; resisting temptation at
+  the end of life.
+- ԻԵ (line 348): Job 7:1 and the trials of human life; trials sent
+  by God, Satan and other people; why God permits trials; their
+  benefits and the ways people are tested.
+- ԻԶ (line 498): fasting and the five-day fast; the patriarchs,
+  Nineveh, the lack of readings and liturgy, the name առաջավոր,
+  and the fast associated with St Sargis.
+- ԻԷ (line 594): Wednesday and Friday fasting; reasons for these
+  days, the canons and penances for breaking the fast, and the
+  reckoning of the Great Fast.
+- ԻԹ (line 685): the martyrs and St Sargis; why martyrs are
+  commemorated on Saturday; the spiritual value of tribulation.
+- Լ (line 866): the Translators, students and teachers; the fear
+  of the Lord as the beginning of wisdom; the kinds and benefits
+  of wisdom and instruction.
+- ԼԱ (line 1058): the two ranks in the Church, vardapets and
+  patriarchs; their examples from creation and the patriarchs
+  through Moses, the prophets, Christ, the apostles, Gregory and
+  Mesrop.
+- ԼԲ (line 1118): bishops and teachers; sixteen comparisons
+  explaining their distinct but complementary roles.
+- ԼԳ (line 1259): why vardapets receive authority at night; the
+  symbolism of the staff and the rose as an image of the teacher.
+
+The chapter numbering passes from ԻԷ to ԻԹ; there is no Գլուխ ԻԸ
+heading in this part. The repeated description beginning
+Երրորդ in lines 395–396 is retained as in the Grabar.
+
+## Part 5 · Գլուխ ԼԴ–ԽԲ (nine sermons)
+
+- ԼԴ (line 3): theoretical and practical wisdom; their relation, the
+  superiority of practical virtue in some cases, natural and
+  grace-given wisdom, faith and the ascent of the mind to truth.
+- ԼԵ (line 152): why the wise may lack bread, strength, greatness
+  and gratitude; free will, demonic temptation, chance and
+  providence; the spiritual benefits of poverty and wisdom.
+- ԼԶ (line 336): spiritual and temporal authority; the overseer as
+  watcher, the ten duties of a spiritual leader, warning the people
+  and responsibility for their souls.
+- ԼԷ (line 517): wisdom as light and good works as light; the
+  inner and outer senses, reason, memory and the virtues.
+- ԼԸ (line 654): the wise person's eyes in the head; fourteen
+  interpretations of the head, including God, wisdom, faith, law,
+  good works, love, rulers, teachers, clergy and Christ.
+- ԼԹ (line 840): youth and joy; the young person's need to remember
+  the Creator, practise virtue early and prepare for death.
+- Խ (line 938): remembering the Creator in childhood; its benefits,
+  the contrast between youth and old age, and the dangers of
+  immature and unstable judgement.
+- ԽԱ (line 1065): the four hard-to-understand traces—eagle, serpent,
+  ship and the young man's way—interpreted through angels, demons,
+  the sea of worldly life and spiritual youth.
+- ԽԲ (line 1208): wisdom praised at the crossroads and in public;
+  the three exits of life's road, the righteous person's freedom
+  from shame at death and judgement, and the witness of the
+  Levontian and Atovmian clergy and Armenian commanders.
+
 ## Notes on the text
 
 - Part 3 line 67 gives two reported ages for Simeon
@@ -234,3 +299,6 @@ Parts 1–3 are done. To do part N (4 next), follow
 - Part 2 line 54 has «եսէր» (apparently for «ասէր»); line 60 has
   «ճաշմարտութիւն» (for «ճշմարտութիւն»). Both are translated
   by the apparent sense.
+- Part 5 line 838: the phrase «ի ներգեւեալ եւ ի չարարդի անձնէ իմմէ» is corrupt or unclear; retained in Grabar in the translation and marked *.
+- Part 5 line 876: the opening word «ԱՇԽԷՆԵւ» is unclear in Digilib; retained as printed and marked *.
+- Part 5 line 1097: «ան?տանօր» is unreadable in the source; the translation is tentative and marked *.
