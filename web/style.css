@@ -1257,8 +1257,8 @@ h1 {
   display: none;
 }
 /* a phone: the brand and the theme button do not leave
-   room, so the slider takes a row of its own, with the
-   full names */
+   room, so the slider opens as a panel of its own,
+   with the full names */
 @media (max-width: 30rem) {
   .bar {
     flex-wrap: wrap;
@@ -1301,10 +1301,38 @@ h1 {
   .top-btns > .acc-menu > .acc-list {
     width: min(19rem, calc(100vw - 32px));
   }
+  /* the slider: a panel under the bar, at its
+     right, as the More sheet: the full names, one
+     under the other, the current one marked */
   .lang-slider {
-    order: 3;
-    flex: 1 0 100%;
-    width: auto;
+    position: absolute;
+    top: 3.4rem;
+    right: 16px;
+    z-index: 40;
+    display: block;
+    width: min(12.5rem, calc(100vw - 32px));
+    padding: 0.4rem;
+    border: 1px solid var(--panel-line);
+    border-radius: 12px;
+    background: var(--panel-bg);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--panel-glow);
+    font-size: 0.85rem;
+  }
+  .lang-slider::before {
+    display: none;
+  }
+  .lang-slider a {
+    display: block;
+    padding: 0.55rem 0.7rem;
+    border-radius: 10px;
+    text-align: left;
+    color: var(--text);
+  }
+  .lang-slider a[aria-current] {
+    background: var(--mark);
+    color: var(--accent-ink);
   }
   .lang-slider .ls {
     display: none;

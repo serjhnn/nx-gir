@@ -106,8 +106,8 @@ static site.
   `LANG`; text of the books, authors' and books'
   names keep `lang: "hy"`. The language slider
   (`langButton()`: Հայ · Eng · Рус, the thumb slides
-  under the current one; on a phone a row of its own
-  with the full names) links the page in each
+  under the current one; on a phone a panel under
+  the bar, as the More sheet, with the full names) links the page in each
   language; hidden at first, the globe button
   beside it opens it, and a language picked, the
   globe, Escape or a click elsewhere closes it;
