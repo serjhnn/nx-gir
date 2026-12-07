@@ -14,6 +14,11 @@
   python3 -m pytest
   ```
 
+- The tests run in parallel (`pytest-xdist`,
+  `-n auto` in `pyproject.toml`); install it with
+  `pip install pytest-xdist` if pytest says
+  `unrecognized arguments: -n`.
+
 - `ruff format` cannot split long strings, comments or
   docstrings; shorten or wrap those by hand.
 - Text files in `data/`, `grabar/`, `blog/` and
@@ -65,7 +70,7 @@
   bulk out of searches; search them by path when a
   task needs them.
 - While working, run only the tests you touched
-  (`python3 -m pytest tests/test_x.py -x`); the
+  (`python3 -m pytest -n 0 tests/test_x.py -x`); the
   whole suite before a commit.
 
 ## Layout

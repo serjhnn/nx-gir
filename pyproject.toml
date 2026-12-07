@@ -14,4 +14,8 @@ pythonpath = ["scripts"]
 testpaths = ["tests"]
 # Short output: dots, one line per failure, short
 # tracebacks (it is read by people and by Claude).
-addopts = "-q --tb=short -r fEs --no-header"
+# In parallel on every core (pytest-xdist); a slow
+# test frees its worker for the rest (worksteal).
+# One file: add -n 0, starting workers costs more.
+addopts = """-q --tb=short -r fEs --no-header
+  -n auto --dist worksteal"""

@@ -99,11 +99,17 @@ fits a phone screen. The limit is set in `pyproject.toml`
 (ruff) and `.editorconfig`. Check with:
 
 ```sh
-pip install ruff pytest
+pip install ruff pytest pytest-xdist
 ruff format scripts/ tests/
 ruff check scripts/ tests/
 python3 -m pytest
 ```
+
+The tests run in parallel on every core
+(pytest-xdist, set in `pyproject.toml`): about 20 s
+instead of 50 s on four cores. For one file, add
+`-n 0` to skip starting the workers:
+`python3 -m pytest -n 0 tests/test_timeline.py`.
 
 The logo image at the top of the README is generated
 from the logo in the CLI. After changing the logo,
