@@ -137,7 +137,58 @@ Parts 1 and 2 are done. To do part N (3 next), follow
   the evening lights and fire; Simeon's prophecy,
   Christ's coming and the Last Judgment.
 
+## Part 3 · Գլուխ ԺԴ–ԻԲ (sermons 14–22)
+
+- ԺԴ (line 3): the Presentation of the Lord, Luke 2:27.
+  The firstborn and the law; why Christ was presented
+  in the Temple; four reasons for the presentation;
+  Joseph and Mary's betrothal (ten reasons); Simeon,
+  the seventy-two translators and his prophecy.
+- ԺԵ (line 172): the Presentation continued, Luke 2:22.
+  Christ as the fulfilment of the law and prophets;
+  why the second Adam appeared as an infant and grew;
+  the redemption of Adam and the encounter with Simeon.
+- ԺԶ (line 311): the birth of John the Baptist, Luke 1:76.
+  John's birth and calling as forerunner; the prophecy
+  to Zechariah; John's preparation and sanctification.
+- ԺԷ (line 451): John the Baptist, Malachi 3:1.
+  The kinds and meanings of baptism; John's gifts,
+  humility, titles and relation to Christ.
+- ԺԸ (line 702): John and his beheading, Isaiah 40:3.
+  The voice in the wilderness; John's praise and
+  martyrdom; Herod's feast; the analogy of voice and
+  Word.
+- ԺԹ (line 897): monks, members of communities and
+  students of books, Prov 30:24. The ant, rabbit,
+  locust and spider as images of monastic life,
+  ascetic work, faith and study.
+- Ի (line 1027): leaders of the fathers and their
+  followers, Prov 30:29. The lion cub, rooster, goat
+  and king as images of church and monastic leadership.
+- ԻԱ (line 1133): the common life of monks, Acts 4:32.
+  Unity in the Trinity, the Church, the body and the
+  apostolic community; common property, peace, the
+  rules of communal life and the dangers of solitude.
+- ԻԲ (line 1360): fasting, Matt 4:2. Satan's
+  temptations; kinds and benefits of fasting; the
+  seasons and reasons for the Lenten fast.
+
 ## Notes on the text
+
+- Part 3 line 67 gives two reported ages for Simeon
+  (500 and 580); line 69 then says 344. The discrepancy
+  is in the Grabar and has not been corrected.
+- Part 3 lines 546 and 548 both repeat the ordinal
+  «Երրորդ» in the comparison of Christ's baptism with
+  John's; kept as printed.
+- Part 3 line 998 has an obscure phrase about the
+  widow's embrace; translated tentatively by its
+  apparent sense.
+- Part 3 line 1206 has «շոգմոգ» and «քսու»; rendered
+  as a tale-bearer and one who spreads slander from
+  house to house.
+- Part 3 line 1438 «նաքասութեան» is unclear; translated
+  as impurity/defilement by the apparent sense.
 
 - Part 2 line 750 has the unusual form «ութնօրեաեեյ»; translated by the sense as “eight-day”. Line 1038 is the page marker `2.29`, kept in the translation.
 - Part 1 line 81: the Illuminator's words in the
