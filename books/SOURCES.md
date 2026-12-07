@@ -178,6 +178,10 @@ How the files are made:
   the line break now stands there.
 - `2-dzmeran-hator/01.txt` is cut the same way
   (no `։` without a space after it).
+- `2-dzmeran-hator/02.txt` is split further into
+  1,254 sentence-level reader lines, with blank lines
+  at paragraph breaks; no `։` lacked a following
+  space before splitting.
 - `1-girk-harcmanc/01.txt` and `02.txt` are cut the
   same way (no `։` without a space after it in
   either).
@@ -242,6 +246,16 @@ the translation of Ամառան հատոր above. It is a
 machine translation, not a published or reviewed
 one: read it as a help to the Grabar, not in its
 place.
+
+`02.txt`: a translation into modern Eastern
+Armenian of `grabar/grigor-tatevatsi/2-dzmeran-hator/02.txt`
+(part 2 of 18 of Ձմեռան հատոր: the sermons on the
+Nativity, the Lord's baptism, circumcision and the
+Presentation in the Temple, Գլուխ Է–ԺԳ; 1,254
+reader lines), made by ChatGPT (GPT-6) on
+2026-12-07 at the user's request. It is a machine
+translation, not a published or reviewed one: read
+it as a help to the Grabar, not in its place.
 
 ## ashkharhabar/mkhitar-gosh/1-datastanagirk-a/
 
