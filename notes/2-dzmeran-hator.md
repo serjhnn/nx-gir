@@ -23,7 +23,7 @@ answers, and a closing doxology.
 
 ## How to do the next part
 
-Part 1 is done. To do part N (2 next), follow
+Parts 1 and 2 are done. To do part N (3 next), follow
 "How to do the next part" in
 `notes/3-amaran-hator.md`, with these changes:
 
@@ -103,8 +103,43 @@ Part 1 is done. To do part N (2 next), follow
   and the manger; why at the end of the law, after
   the kings, in winter and at night.
 
+## Part 2 · Գլուխ Է–ԺԳ (sermons 7–13)
+
+- Է (line 3): the Nativity, Ps 84:11 «Ողորմութիւն եւ
+  ճշմարտութիւն պատապեսցին». The four virtues (mercy,
+  truth, justice and peace) dispute over Adam's fall;
+  the Son judges between them, becomes man, and
+  reconciles God and humanity.
+- Ը (line 258): the Lord's baptism, Prov 30:4 «Ո՞վ
+  ամփոփեաց զջուրս ի ձորձս իւր». The incarnation and
+  the mystery of the Word; why God became man; the
+  names Jesus, Christ and Christian; the Trinity at
+  the Jordan; the meaning of baptism.
+- Թ (line 422): baptism, Ps 35:10 «Ի քէն է Տէր աղբիւր
+  կենդանութեան». Why Christ was baptized by John, at
+  thirty, and in the Jordan; the essence and rites of
+  baptism; its spiritual benefits.
+- Ժ (line 620): the circumcision, Luke 2:21 «Իբրեւ
+  լցան աւուրք ութն՝ եկին թլփատել զնա». Circumcision
+  as a sign, its relation to faith and the law, and
+  the spiritual circumcision of repentance.
+- ԺԱ (line 750): the eight-day circumcision. The
+  analogy of the royal seal; twelve reasons Christ
+  accepted circumcision; the spiritual meanings of
+  circumcision and repentance.
+- ԺԲ (line 897): circumcision and the naming of Jesus.
+  The physician's parable; the name Jesus compared
+  with oil; six ways Christ saves; the four marks of
+  a great king and the seven sacraments.
+- ԺԳ (line 1036): the Presentation of the Lord in the
+  Temple, Luke 2:29. Simeon and Anna; release from
+  the law, sin and the body; the forty-day symbolism,
+  the evening lights and fire; Simeon's prophecy,
+  Christ's coming and the Last Judgment.
+
 ## Notes on the text
 
+- Part 2 line 748 has the unusual form «ութնօրեաեեյ»; translated by the sense as “eight-day”. Line 1038 is the page marker `2.29`, kept in the translation.
 - Part 1 line 81: the Illuminator's words in the
   dream have no quotation marks; kept so. Many
   lines open a quotation closed on a later line or
@@ -142,3 +177,5 @@ Part 1 is done. To do part N (2 next), follow
   աստուածածնաւն ողջասցի եւ Աստուծոյ»; translated
   by the sense (Eve healed through the God-bearer
   and through God).
+
+- Part 2 line 54 has «եսէր» (apparently for «ասէր»); line 60 has «ճաշմարտութիւն» (for «ճշմարտութիւն»); both are translated by the apparent sense.
