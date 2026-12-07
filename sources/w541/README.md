@@ -70,6 +70,10 @@ eleven pages: ա դ ե զ է ը ի լ խ կ հ ձ ղ մ յ ն շ ո
    unclear, so each is one copy, chosen by eye by
    the user among the copies found (ծ from image
    120, թ from image 290), its edge only smoothed.
+   բ the same: the average of five filled the
+   notch of its top and left a knob of the joining
+   stroke; now one copy, chosen by the user (image
+   190, in «զբաժանեն»), cut where it joins ա.
 
 9. Punctuation. The manuscript gives only the dot
    (`.`, and ։ as two of them). The other marks of

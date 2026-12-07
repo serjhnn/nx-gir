@@ -74,9 +74,9 @@ COLON = 0.55  # ։ the upper dot, in x-heights
 CORE = 3  # a thinned letter keeps this much round
 # its middle line, in pixels, so hairlines stay
 # letters set right by hand: ւ, կ, չ, շ, և, մ, ռ,
-# ե, ճ, ա and բ written high come down to the line
+# ե, ճ and ա written high come down to the line
 # (units; ծ, below it, goes up to the line; է,
-# բ, ը, դ and ր come lower, as the user asked),
+# ը, դ and ր come lower, as the user asked),
 # ծ written big is made
 # smaller, as tall as ն (from the baseline; its
 # strokes THICKER times as wide, not to look thin),
@@ -95,7 +95,6 @@ LOWER = {
     "ե": 38,
     "ճ": 35,
     "ա": 33,
-    "բ": 110,
     "ը": 50,
     "դ": 50,
     "ր": 50,
