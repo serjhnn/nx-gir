@@ -178,6 +178,9 @@ How the files are made:
   the line break now stands there.
 - `2-dzmeran-hator/01.txt` is cut the same way
   (no `։` without a space after it).
+- `2-dzmeran-hator/06.txt` is also split into
+  sentence-level lines: 1,217 lines; no `։` lacked a
+  following space before the split.
 - `1-girk-harcmanc/01.txt` and `02.txt` are cut the
   same way (no `։` without a space after it in
   either).
