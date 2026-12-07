@@ -90,7 +90,8 @@ app.
   letters (`render-font.py`'s `save()` writes it).
   The same run makes nxGir Dzeragir Thin
   (`dzeragirthin`), the strokes `THIN` pixels
-  thinner a side (`--thin PX` tries other weights)
+  thinner a side (`--thin PX` tries other weights),
+  and heavy letters more (`THINNER`: ջ)
 - `reel/`: the Instagram Reel on how the fonts
   were made (`nxgir-fonts-reel.mp4`, kept in git at
   the user's asking), drawn on a canvas and recorded

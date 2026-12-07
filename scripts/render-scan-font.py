@@ -85,6 +85,9 @@ LOWER = {"ւ": 85, "ծ": -170}
 SMALLER = {"ծ": 0.62}
 THICKER = {"ծ": 1.3}
 LONGER = {"Վ": (60, 120, 105)}
+# in the thin one, letters written heavier lose
+# this many pixels more a side: ջ is the darkest
+THINNER = {"ջ": 6}
 
 # the scribe writes ե and ւ as one sign, և
 FEATURES = """
@@ -341,7 +344,8 @@ def glyphs(thin=0):
         tight = mark and not ch.isalnum()
         side = MARK_SIDE if tight else SIDE
         g = THICKER.get(ch, 1.0)
-        cont, w = scanned(path, thin, side, g)
+        px = thin + THINNER.get(ch, 0) if thin else 0
+        cont, w = scanned(path, px, side, g)
         if ch in LOWER:
             cont = moved(cont, dy=-LOWER[ch])
         if ch in SMALLER:
