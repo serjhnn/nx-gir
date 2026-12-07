@@ -73,15 +73,21 @@ CAP_MIN, CAP_MAX = 1.9, 2.6
 COLON = 0.55  # ։ the upper dot, in x-heights
 CORE = 3  # a thinned letter keeps this much round
 # its middle line, in pixels, so hairlines stay
-# letters set right by hand: ւ and կ written high
-# come down to the line (units; ծ, below it, goes up
-# to the line), ծ written big is made smaller, as tall as
-# ն (from the baseline; its strokes THICKER
-# times as wide, not to look thin), and the arms
-# of Վ,
-# written short, are drawn longer: rows FROM..TO
-# of its initial stretched to ROWS
-LOWER = {"ւ": 85, "կ": 80, "ծ": -170}
+# letters set right by hand: ւ, կ, չ and շ written
+# high come down to the line (units; ծ, below it,
+# goes up to the line), ծ written big is made
+# smaller, as tall as ն (from the baseline; its
+# strokes THICKER times as wide, not to look thin),
+# and the arms of Վ, written short, are drawn
+# longer: rows FROM..TO of its initial stretched to
+# ROWS
+LOWER = {
+    "ւ": 85,
+    "կ": 80,
+    "չ": 90,
+    "շ": 90,
+    "ծ": -170,
+}
 SMALLER = {"ծ": 0.62}
 THICKER = {"ծ": 1.3}
 LONGER = {"Վ": (60, 120, 105)}
