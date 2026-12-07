@@ -6740,10 +6740,12 @@ body.home .search-wrap {
   body.reading:is(.peek, .bars-fixed) .sel-search {
     bottom: calc(var(--tabbar) + 16px);
   }
-  body.reading.bars-fixed:not(:has(
+  /* room under the footer: the bar comes in at
+     the very bottom (atEnd() in js/home.js) */
+  body.reading:not(:has(
       input:not([type="search"]):focus,
       textarea:focus)) {
-    padding-bottom: var(--tabbar);
+    padding-bottom: calc(var(--tabbar) + 1rem);
   }
   body.panel-open .tabbar,
   body.panel-open .more-sheet,
