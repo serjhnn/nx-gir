@@ -184,9 +184,11 @@ Parts 1 and 2 are done. To do part N (3 next), follow
 - Part 3 line 998 has an obscure phrase about the
   widow's embrace; translated tentatively by its
   apparent sense.
-- Part 3 line 1206 has «շոգմոգ» and «քսու»; rendered
-  as a tale-bearer and one who spreads slander from
-  house to house.
+- Part 3 line 1206 «գերգասացի» is read as
+  «շատախոսության» in the context of idle joking;
+  this is tentative. Line 1208 «շոգմոգ» and «քսու»
+  are rendered as a tale-bearer and one who spreads
+  slander from house to house.
 - Part 3 line 1438 «նաքասութեան» is unclear; translated
   as impurity/defilement by the apparent sense.
 
