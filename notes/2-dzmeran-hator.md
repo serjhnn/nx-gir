@@ -178,4 +178,6 @@ Parts 1 and 2 are done. To do part N (3 next), follow
   by the sense (Eve healed through the God-bearer
   and through God).
 
-- Part 2 line 54 has «եսէր» (apparently for «ասէր»); line 60 has «ճաշմարտութիւն» (for «ճշմարտութիւն»); both are translated by the apparent sense.
+- Part 2 line 54 has «եսէր» (apparently for «ասէր»); line 60 has
+  «ճաշմարտութիւն» (for «ճշմարտութիւն»). Both are translated
+  by the apparent sense.
