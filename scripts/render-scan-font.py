@@ -77,8 +77,8 @@ CORE = 3  # a thinned letter keeps this much round
 # ե, ճ and ա written high come down to the line
 # (units; ծ, below it, goes up to the line; է,
 # ը, դ and ր come lower, as the user asked),
-# ծ written big is made
-# smaller, as tall as ն (from the baseline; its
+# ծ written big is made smaller, as tall as ն,
+# and բ a little (SMALLER, from the baseline; ծ's
 # strokes THICKER times as wide, not to look thin),
 # and the arms of Վ, written short, are drawn
 # longer: rows FROM..TO of its initial stretched to
@@ -100,7 +100,7 @@ LOWER = {
     "ր": 50,
     "է": 50,
 }
-SMALLER = {"ծ": 0.62}
+SMALLER = {"ծ": 0.62, "բ": 0.9}
 THICKER = {"ծ": 1.3}
 LONGER = {"Վ": (60, 120, 105)}
 # in the thin one, letters written heavier lose
