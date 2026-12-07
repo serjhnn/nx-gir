@@ -139,7 +139,7 @@ Parts 1 and 2 are done. To do part N (3 next), follow
 
 ## Notes on the text
 
-- Part 2 line 748 has the unusual form «ութնօրեաեեյ»; translated by the sense as “eight-day”. Line 1038 is the page marker `2.29`, kept in the translation.
+- Part 2 line 750 has the unusual form «ութնօրեաեեյ»; translated by the sense as “eight-day”. Line 1038 is the page marker `2.29`, kept in the translation.
 - Part 1 line 81: the Illuminator's words in the
   dream have no quotation marks; kept so. Many
   lines open a quotation closed on a later line or
