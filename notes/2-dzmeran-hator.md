@@ -23,7 +23,7 @@ answers, and a closing doxology.
 
 ## How to do the next part
 
-Part 1 is done. To do part N (2 next), follow
+Parts 1–4 are done. To do part N (5 next), follow
 "How to do the next part" in
 `notes/3-amaran-hator.md`, with these changes:
 
@@ -102,6 +102,42 @@ Part 1 is done. To do part N (2 next), follow
   flesh; Bethlehem, the cave, the swaddling clothes
   and the manger; why at the end of the law, after
   the kings, in winter and at night.
+
+## Part 4 · Գլուխ ԻԳ–ԼԳ (ten sermons)
+
+- ԻԳ (line 3): fasting and the struggle between soul and body; the
+  two kinds of fasting; its spiritual and bodily benefits; Christ's
+  forty-day fast and its symbolism through Elijah and Horeb.
+- ԻԴ (line 151): Christ's temptations in the wilderness; Satan's
+  methods of tempting the faithful; Adam and Christ; the serpent,
+  asp and dragon as images of the tempter; resisting temptation at
+  the end of life.
+- ԻԵ (line 348): Job 7:1 and the trials of human life; trials sent
+  by God, Satan and other people; why God permits trials; their
+  benefits and the ways people are tested.
+- ԻԶ (line 498): fasting and the five-day fast; the patriarchs,
+  Nineveh, the lack of readings and liturgy, the name առաջավոր,
+  and the fast associated with St Sargis.
+- ԻԷ (line 594): Wednesday and Friday fasting; reasons for these
+  days, the canons and penances for breaking the fast, and the
+  reckoning of the Great Fast.
+- ԻԹ (line 685): the martyrs and St Sargis; why martyrs are
+  commemorated on Saturday; the spiritual value of tribulation.
+- Լ (line 866): the Translators, students and teachers; the fear
+  of the Lord as the beginning of wisdom; the kinds and benefits
+  of wisdom and instruction.
+- ԼԱ (line 1058): the two ranks in the Church, vardapets and
+  patriarchs; their examples from creation and the patriarchs
+  through Moses, the prophets, Christ, the apostles, Gregory and
+  Mesrop.
+- ԼԲ (line 1118): bishops and teachers; sixteen comparisons
+  explaining their distinct but complementary roles.
+- ԼԳ (line 1259): why vardapets receive authority at night; the
+  symbolism of the staff and the rose as an image of the teacher.
+
+The chapter numbering passes from ԻԷ to ԻԹ; there is no Գլուխ ԻԸ
+heading in this part. The repeated description beginning
+Երրորդ in lines 395–396 is retained as in the Grabar.
 
 ## Notes on the text
 

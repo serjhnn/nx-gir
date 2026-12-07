@@ -178,6 +178,9 @@ How the files are made:
   the line break now stands there.
 - `2-dzmeran-hator/01.txt` is cut the same way
   (no `։` without a space after it).
+- `2-dzmeran-hator/04.txt` is cut the same way
+  (1,369 sentence-level lines; no `։` without a
+  space after it).
 - `1-girk-harcmanc/01.txt` and `02.txt` are cut the
   same way (no `։` without a space after it in
   either).
@@ -239,6 +242,20 @@ the Annunciation and on the Nativity, Գլուխ Ա–Զ),
 made by Claude (Anthropic's AI model) on
 2026-11-10 at the user's request, the same way as
 the translation of Ամառան հատոր above. It is a
+machine translation, not a published or reviewed
+one: read it as a help to the Grabar, not in its
+place.
+
+
+`04.txt`: a translation into modern Eastern
+Armenian of `grabar/grigor-tatevatsi/2-dzmeran-hator/04.txt`
+(part 4 of 18 of Ձմեռան հատոր: ten sermons on
+fasting and Christ's temptations, human trials,
+fasting days, martyrs and St Sargis, the
+Translators, the Church's teachers and bishops,
+and the investiture and duties of a vardapet),
+made by GPT-6 on 2026-12-07 at the user's request,
+following the same line-by-line method. It is a
 machine translation, not a published or reviewed
 one: read it as a help to the Grabar, not in its
 place.
