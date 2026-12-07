@@ -23,7 +23,7 @@ answers, and a closing doxology.
 
 ## How to do the next part
 
-Part 1 is done. To do part N (2 next), follow
+Parts 1–6 are done. To do part N (7 next), follow
 "How to do the next part" in
 `notes/3-amaran-hator.md`, with these changes:
 
@@ -142,3 +142,70 @@ Part 1 is done. To do part N (2 next), follow
   աստուածածնաւն ողջասցի եւ Աստուծոյ»; translated
   by the sense (Eve healed through the God-bearer
   and through God).
+
+
+## Part 6 · Գլուխ ԽԳ–ԾԹ (sermons 43–59)
+
+- Lines 3–130: sermons on sinners, heretics, Vasak the
+  apostate, and the two roads; the causes of sin and
+  the danger of mistaking a crooked road for a straight
+  one.
+- Lines 131–275: the good and evil roads, how to find
+  God's narrow path, and the ten ways in which it is
+  directed.
+- Lines 276–307: Armenian martyrs and the Oskeans and
+  Sukiasians; the departed and spiritual warfare.
+- Lines 308–315: death and the death of the saints.
+- Lines 316–553: funeral rites, prayer for the departed,
+  the rejection of purgatory, anointing, the final
+  greeting, the procession around the church, and the
+  priestly vestments.
+- Lines 554–627: the second-day memorial, Psalm 29:5,
+  and reasons for returning to the grave.
+- Lines 628–706: the third-day memorial and its
+  symbolism.
+- Lines 707–737: the fourth-day memorial.
+- Lines 738–767: the fifth-day memorial.
+- Lines 768–816: the sixth-day memorial.
+- Lines 817–882: the seventh-day memorial, the seven
+  days of burial rites, the cross, the Gospel, and the
+  intercession of the saints and the Mother of God.
+- Lines 883–986: Job's curse on the day of birth and the
+  six meanings of the evil day and night.
+- Lines 987–1066: mourning for the righteous and the
+  wicked, and the reasons for mourning more for the
+  wicked.
+- Lines 1067–1217: why the day of death is better than
+  the day of birth; the soul's rest, the refutation of
+  purgatory, the resurrection, the rewards of the
+  righteous, and the judgment.
+
+Terms used: քավարան (purgatory); հոգիների բնակարաններ
+(the dwellings of souls); հոգեվարք (the agony of death);
+օդային իշխանություններ (the aerial powers).
+
+## Notes on the text · Part 6
+
+- Line 294: the source gives the reference
+  «Եփես. 9.13», although Ephesians has no ninth chapter;
+  the reference is retained as printed.
+- Lines 539–544 and 546–552 repeat the same passage
+  about the sermon on death; the repetition is kept.
+- Line 562: the numeral «ՃՁԴ» is read as 184,000.
+- Line 645: the source says four days in the discussion
+  of the third-day memorial; kept as written.
+- Line 327: the last word after «զավ» is garbled; the
+  translation reads «գահը», provisionally.
+- Line 427: «Ագրիոս» is an uncertain name; retained in
+  Armenian transliteration.
+- Line 462: «ախթարմայից» is unclear; retained in Armenian
+  letters rather than silently replaced.
+- Line 516: «առնձկա» is garbled and remains in Armenian
+  letters.
+- Line 523: «օդ» in the list of footwear and vestments is
+  uncertain; rendered as footwear.
+- Line 525: the Gospel fragment «ելի ի հօրէ՝ եւ եկի
+  Յիսուս» is incomplete; translated by its apparent
+  sense.
+- Line 878: the numbering in «վեցն՝ ի յեօթն ի հանդերձեալ
+  երկրին» is unusual; translated literally.
