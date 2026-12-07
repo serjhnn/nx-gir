@@ -772,8 +772,7 @@ function parLine(line) {
 // who made and reviewed a translation and its
 // license (data.credit, books/TRANSLATIONS.tsv);
 // of the other version (of), it hides with it
-const HELP = "https://github.com/serjhnn/nx-gir/"
-  + "blob/main/CONTRIBUTING.md";
+const HELP = "/contribute";
 
 // Fetch the other version (R.par is only its name
 // until then): a reader of one column never needs
