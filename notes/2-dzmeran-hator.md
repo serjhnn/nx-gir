@@ -23,7 +23,7 @@ answers, and a closing doxology.
 
 ## How to do the next part
 
-Parts 1–6 are done. To do part N (7 next), follow
+Parts 1–7 are done. To do part N (8 next), follow
 "How to do the next part" in
 `notes/3-amaran-hator.md`, with these changes:
 
@@ -209,3 +209,67 @@ Terms used: քավարան (purgatory); հոգիների բնակարաններ
   sense.
 - Line 878: the numbering in «վեցն՝ ի յեօթն ի հանդերձեալ
   երկրին» is unusual; translated literally.
+
+## Part 7 · Գլուխ Կ–ԿԷ (sermons 60–67)
+
+- Lines 3–224: the movement and permanence of the earth; the
+  earth's place among the elements; Adam's three sins; Christ's
+  temptations; repentance; the order of the world before and
+  after the Flood; Israel's rejection of the spiritual bread.
+- Lines 225–373: the milk of scriptural knowledge and its ten
+  qualities; the limits of inquiry; heresies and the Church's
+  confession of Christ's full humanity and divinity.
+- Lines 374–539: the Good Shepherd and false shepherds; the
+  marks of Christ's sheep; the duties and dangers of pastoral
+  leadership.
+- Lines 540–707: the dignity and dangers of the episcopal
+  office; qualifications, appointment, the bishop's ten duties,
+  and the signs of an upright bishop.
+- Lines 708–819: the Good Samaritan as Christ; the wounded
+  human nature; the Church as the inn and the shepherds as its
+  keepers.
+- Lines 820–976: the honour of humanity, the Fall, the two
+  images in the human person, the causes of sin, and their
+  remedies.
+- Lines 977–1132: the eye as the body's lamp; the law,
+  almsgiving, the rational mind and church leaders as lamps;
+  seven ways in which sight fails, applied to spiritual faults.
+- Lines 1133–1311: the Lord's Prayer and its petitions:
+  praise, the Kingdom, God's will, daily bread, forgiveness,
+  temptation and deliverance from evil.
+
+## Notes on the text · Part 7
+
+- The original Digilib text has one full stop without a
+  following space, on its original line 64, before «Գ» in the
+  enumeration of the three matters of the episcopal office.
+  The sentence split is made at that point.
+- Line 924 begins with the stray page number 303; it is
+  retained in the translation.
+- Line 26: «յետնէ լեառն» is an uncertain place-name; rendered
+  as the mountain near Yednē.
+- Line 151: the numeral «Շ» before «ամ» is read as six hundred
+  years.
+- Line 157: «ԲՌ» is read as two thousand.
+- Line 383: the source breaks off at «մար»; the translation
+  follows the apparent sense, “patriarchs and prophets”.
+- Line 442: the story of the black child and the image is
+  retained as given.
+- Line 547: the name «Սատանաեյ» is unclear; rendered as
+  Սադայել.
+- Lines 618–619: the names Tamar, Perez and Zerah are rendered
+  as Թամար, Փարես and Զարեհ.
+- Line 782: «կալատրիսն հաւ» is an uncertain bird name; the
+  translation provisionally renders it as «աքաղաղը».
+- Line 1027: the comparison «քարտէզ անգիր» is rendered as a
+  blank sheet.
+- Line 1128: the Jonathan-and-honey passage is garbled and
+  repetitive in the source; the translation follows its
+  apparent sense.
+- Line 1227: the source's phrase about every knee and tongue is
+  rendered as the bowing of every knee and confession by every
+  tongue.
+
+Terms used: դահեկան and դանգ are kept as coin names; «հոգևոր
+հաց» for spiritual bread; «հերձվածող» for heretic; «բարի
+հովիվ» for good shepherd; «խոստովանահայր» for confessor.
