@@ -23,7 +23,7 @@ answers, and a closing doxology.
 
 ## How to do the next part
 
-Parts 1–4 are done. To do part N (5 next), follow
+Parts 1–5 are done. To do part N (6 next), follow
 "How to do the next part" in
 `notes/3-amaran-hator.md`, with these changes:
 
@@ -139,6 +139,35 @@ The chapter numbering passes from ԻԷ to ԻԹ; there is no Գլուխ ԻԸ
 heading in this part. The repeated description beginning
 Երրորդ in lines 395–396 is retained as in the Grabar.
 
+## Part 5 · Գլուխ ԼԴ–ԽԲ (nine sermons)
+
+- ԼԴ (line 3): theoretical and practical wisdom; their relation, the
+  superiority of practical virtue in some cases, natural and
+  grace-given wisdom, faith and the ascent of the mind to truth.
+- ԼԵ (line 152): why the wise may lack bread, strength, greatness
+  and gratitude; free will, demonic temptation, chance and
+  providence; the spiritual benefits of poverty and wisdom.
+- ԼԶ (line 336): spiritual and temporal authority; the overseer as
+  watcher, the ten duties of a spiritual leader, warning the people
+  and responsibility for their souls.
+- ԼԷ (line 517): wisdom as light and good works as light; the
+  inner and outer senses, reason, memory and the virtues.
+- ԼԸ (line 654): the wise person's eyes in the head; fourteen
+  interpretations of the head, including God, wisdom, faith, law,
+  good works, love, rulers, teachers, clergy and Christ.
+- ԼԹ (line 840): youth and joy; the young person's need to remember
+  the Creator, practise virtue early and prepare for death.
+- Խ (line 938): remembering the Creator in childhood; its benefits,
+  the contrast between youth and old age, and the dangers of
+  immature and unstable judgement.
+- ԽԱ (line 1065): the four hard-to-understand traces—eagle, serpent,
+  ship and the young man's way—interpreted through angels, demons,
+  the sea of worldly life and spiritual youth.
+- ԽԲ (line 1208): wisdom praised at the crossroads and in public;
+  the three exits of life's road, the righteous person's freedom
+  from shame at death and judgement, and the witness of the
+  Levontian and Atovmian clergy and Armenian commanders.
+
 ## Notes on the text
 
 - Part 1 line 81: the Illuminator's words in the
@@ -178,3 +207,7 @@ heading in this part. The repeated description beginning
   աստուածածնաւն ողջասցի եւ Աստուծոյ»; translated
   by the sense (Eve healed through the God-bearer
   and through God).
+
+- Part 5 line 838: the phrase «ի ներգեւեալ եւ ի չարարդի անձնէ իմմէ» is corrupt or unclear; retained in Grabar in the translation and marked *.
+- Part 5 line 876: the opening word «ԱՇԽԷՆԵւ» is unclear in Digilib; retained as printed and marked *.
+- Part 5 line 1097: «ան?տանօր» is unreadable in the source; the translation is tentative and marked *.
