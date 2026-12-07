@@ -100,7 +100,7 @@ LOWER = {
     "ր": 50,
     "է": 50,
 }
-SMALLER = {"ծ": 0.62, "բ": 0.9}
+SMALLER = {"ծ": 0.62, "բ": 0.8}
 THICKER = {"ծ": 1.3}
 LONGER = {"Վ": (60, 120, 105)}
 # in the thin one, letters written heavier lose
