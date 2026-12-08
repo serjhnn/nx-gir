@@ -25,10 +25,12 @@ its translation.
 
 ## Review notes
 
-- The final numbered entry (118) is cut off in the
-  source after a clause about demons taking forms
-  to mislead people; the translation does not try
-  to supply the missing continuation.
+- The final numbered entry (118) is the closing passage
+  in the AUA Digital Library transcription; it ends with
+  the complete statement that demons take forms to mislead
+  people. No continuation is missing from this witness.
+  Entry 103, by contrast, breaks off at “but angels and”,
+  as transmitted, before the next numbered question.
 - Several citations and quotations are abbreviated
   or broken off in the source, notably entries 10,
   20, 40, 57, 63, 73 and 103. They are translated
