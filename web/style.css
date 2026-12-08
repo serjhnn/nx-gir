@@ -2083,6 +2083,32 @@ body.home .bar::before,
   z-index: 3;
   left: 0.6rem;
   bottom: 0.6rem;
+  gap: 0.35rem;
+}
+/* small round buttons of dark glass with a thin
+   gold rim, to suit the night */
+.board-banner .board-ctl button {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid rgb(212 162 60 / 0.55);
+  border-radius: 50%;
+  background: rgb(20 13 8 / 0.6);
+  color: #f3dfae;
+  font: 400 0.95rem/1 var(--sans);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  box-shadow: 0 0 8px rgb(212 162 60 / 0.15);
+  transition: background 0.2s, border-color 0.2s,
+    box-shadow 0.2s;
+}
+.board-banner .board-ctl button:hover,
+.board-banner .board-ctl button:focus-visible {
+  background: rgb(40 26 14 / 0.8);
+  border-color: #d4a23c;
+  box-shadow: 0 0 10px rgb(212 162 60 / 0.4);
 }
 .square {
   position: relative;
