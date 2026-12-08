@@ -1131,7 +1131,8 @@ function topBanner() {
 // no two of a colour touching (mixKinds()): moved
 // by a drag, zoomed by a pinch, ctrl + wheel, the
 // + and − buttons or the keys; a cover opens its
-// book, the untranslated ones dimmer. With its
+// book, the untranslated ones dimmer; floating
+// until the first touch. With its
 // count and a link to the Library; null with no
 // books (books: libraryBooks()), then the picture
 // (topBanner())
@@ -1146,12 +1147,22 @@ function boardBanner(books) {
   board.style.setProperty("--cols", String(cols));
   for (let i = 0; i < rows * cols; i++) {
     const b = list[i];
-    board.append(b ? h("a", { class: b.done > 0
+    if (!b) {
+      board.append(h("span", { class: "square" }));
+      continue;
+    }
+    const sq = h("a", { class: b.done > 0
       ? "square" : "square dim",
     href: libraryHref(b), title: b.title,
     tabindex: "-1", "aria-hidden": "true",
-    draggable: "false" }, bookCover(b))
-      : h("span", { class: "square" }));
+    draggable: "false" }, bookCover(b));
+    // each floats in its own time (CSS .floating)
+    const r = (i * 7919) % 97 / 97;
+    sq.style.setProperty("--fl", (-r * 9).toFixed(2)
+      + "s");
+    sq.style.setProperty("--fd", (6 + r * 4)
+      .toFixed(2) + "s");
+    board.append(sq);
   }
   const view = h("div", { class: "board-view",
     tabindex: "0", role: "region",
@@ -1164,8 +1175,20 @@ function boardBanner(books) {
     return btn;
   };
   const done = list.filter((b) => b.done > 0).length;
-  return h("div", { class: "top-banner board-banner",
-    lang: LANG },
+  // the books float until the board is first
+  // touched
+  const still = () => {
+    banner.classList.remove("floating");
+    for (const ev of ["pointerdown", "wheel",
+      "keydown"]) view.removeEventListener(ev, still);
+  };
+  for (const ev of ["pointerdown", "wheel",
+    "keydown"]) {
+    view.addEventListener(ev, still,
+      { passive: true });
+  }
+  const banner = h("div", { class:
+    "top-banner board-banner floating", lang: LANG },
   view,
   h("div", { class: "map-ctl board-ctl" },
     ctl(t("board.in"), "+", () => pan.zoom(1.5)),
@@ -1176,6 +1199,7 @@ function boardBanner(books) {
     h("span", {}, plural(list.length, "book"),
       " · ", t("board.done", done)),
     h("a", { href: "/library" }, t("board.go"))));
+  return banner;
 }
 
 // books in rows of cols so that no two of a kind
@@ -1257,8 +1281,8 @@ function mixKinds(books, cols) {
 // move and zoom as a map: a drag, a pinch, ctrl +
 // wheel (a trackpad's pinch; the plain wheel
 // scrolls the page) and the keys; zoomed out to
-// show it whole at least, at 1 to start, in the
-// middle; a click that ends a drag opens nothing.
+// show it whole at least, to start just filling
+// the box, in the middle; a click that ends a drag opens nothing.
 // Gives zoom(by) and fit()
 function panZoom(view, stage) {
   const st = { x: 0, y: 0, s: 1 };
@@ -1297,14 +1321,17 @@ function panZoom(view, stage) {
     st.s = least();
     apply();
   };
-  // in the middle at 1 once it has a size
+  // once it has a size: zoomed out to fill the
+  // box, no more, in the middle
   const first = new ResizeObserver(() => {
     if (!view.clientWidth) return;
     first.disconnect();
     w = stage.offsetWidth;
     hh = stage.offsetHeight;
-    st.x = (view.clientWidth - w) / 2;
-    st.y = (view.clientHeight - hh) / 2;
+    st.s = Math.min(1, Math.max(
+      view.clientWidth / w, view.clientHeight / hh));
+    st.x = (view.clientWidth - w * st.s) / 2;
+    st.y = (view.clientHeight - hh * st.s) / 2;
     apply();
   });
   first.observe(view);

@@ -2091,6 +2091,26 @@ body.home .bar::before,
 .square:hover {
   z-index: 1;
 }
+/* the books float, each in its own time (--fl,
+   --fd: boardBanner()), until the first touch */
+.floating .square {
+  animation: float var(--fd, 8s) ease-in-out
+    var(--fl, 0s) infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  25% { transform: translate(2px, -5px)
+    rotate(-1deg); }
+  50% { transform: translate(-1px, -8px)
+    rotate(0.6deg); }
+  75% { transform: translate(-3px, -3px)
+    rotate(1deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating .square {
+    animation: none;
+  }
+}
 /* wider than 64px: its title shows, not only its
    letter (@container on .cover) */
 .square .cover {
