@@ -1194,6 +1194,7 @@ const WAVE = {
   amp: 14, // px
   life: 3.5, // s, to fade to a third
   far: 4000, // px, to fade to a third
+  start: 180, // px, the ring it is born as
 };
 const NEAR = 170;
 function boardWave(view, board) {
@@ -1228,12 +1229,12 @@ function boardWave(view, board) {
         const dx = it.x - w.x;
         const dy = it.y - w.y;
         const d = Math.hypot(dx, dy);
-        const behind = WAVE.v * age - d;
+        // born already past the nearest covers, so
+        // they move as the cover rises
+        const behind = WAVE.start + WAVE.v * age - d;
         if (behind <= 0 || !d) continue;
-        // a soft front, then crests and troughs
         const hgt = WAVE.amp
           * Math.sin(2 * Math.PI * behind / WAVE.len)
-          * Math.min(1, behind / (WAVE.len / 2))
           * Math.exp(-age / WAVE.life)
           * Math.exp(-d / WAVE.far);
         vx += dx / d * hgt;
