@@ -12,10 +12,6 @@ modern reader through them. It works on a phone or a computer, with no account.
 The name is written the way a scribe would write it: *նխ՟* is short for *նախ*,
 "first", and *գիր* is "letter, script", so *նխ՟գիր* is read *Նախագիր*.
 
-<p align="center">
-  <img src="docs/web-map.jpg" width="300"
-       alt="The map on a phone, with a place opened">
-</p>
 
 ## What it does
 
