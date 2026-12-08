@@ -66,6 +66,9 @@ const R = { name: "" };
 let routed = 0;
 const route = () => { routed++; };
 let afterChange = null;
+const drawAccount = () => {};
+const accountStart = () => {};
+const whenIdle = () => {};
 """
 
 
@@ -105,6 +108,7 @@ def run(steps):
             js,
             "SYNCED",
             "SYNC_KEY",
+            "GUEST_KEY",
             "SY",
             "FIREBASE",
             "DOCS",
@@ -122,6 +126,10 @@ def run(steps):
             "saveState",
             "isSynced",
             "syncedHere",
+            "takeSynced",
+            "toAccount",
+            "toGuest",
+            "userChanged",
             "docId",
             "call",
             "takeAll",
@@ -153,8 +161,7 @@ def run(steps):
     return json.loads(node(src))
 
 
-def test_first_sign_in_puts_both_together():
-    got = run(r"""
+GUEST = r"""
 localStorage.setItem("nxgir-marks:a.txt",
   JSON.stringify({ marks: [[1, 0]], notes: [] }));
 localStorage.setItem("nxgir-stars",
@@ -162,41 +169,86 @@ localStorage.setItem("nxgir-stars",
 localStorage.setItem("nxgir-read:here.txt",
   JSON.stringify({ at: 1, t: 5 }));
 localStorage.setItem("nxgir-theme", "dark");
+const before = JSON.stringify([...store].sort());
 put("nxgir-marks:a.txt", { marks: [[0, 2]],
   notes: [{ pos: [3, 0], text: "n" }] }, 100);
-put("nxgir-stars", ["y", "x"], 100);
+put("nxgir-stars", ["y"], 100);
 put("nxgir-read:there.txt", { at: 9, t: 7 }, 100);
-saveState({ uid: "u", t: {}, up: {},
-  merge: true });
+const user = acc.auth.currentUser;
+"""
+
+
+def test_sign_in_keeps_account_and_browser_apart():
+    got = run(
+        GUEST
+        + r"""
 // the page shown reads what is synced
 SY.used = true;
-await sync();
-console.log(JSON.stringify({
+await userChanged(user);
+const inAcc = {
   marks: J("nxgir-marks:a.txt"),
-  cloudMarks: C("nxgir-marks:a.txt"),
   stars: J("nxgir-stars"),
-  cloudStars: C("nxgir-stars"),
   there: J("nxgir-read:there.txt"),
-  here: C("nxgir-read:here.txt"),
-  theme: cloud.has(docId("nxgir-theme")),
-  merge: "merge" in syncState(),
-  routed,
-}));
-""")
-    both = {
-        "marks": [[0, 2], [1, 0]],
+  here: J("nxgir-read:here.txt"),
+  theme: localStorage.getItem("nxgir-theme"),
+  cloudHere: cloud.has(docId("nxgir-read:here.txt")),
+  cloudStars: C("nxgir-stars"),
+  sent: sent.length,
+};
+// a change while signed in stays in the account
+localStorage.setItem("nxgir-stars",
+  JSON.stringify(["y", "z"]));
+changed("nxgir-stars");
+await sendNow(false);
+await userChanged(null);
+console.log(JSON.stringify({ inAcc,
+  cloudStars: C("nxgir-stars"),
+  same: JSON.stringify([...store].sort()) === before,
+  routed }));
+"""
+    )
+    a = got["inAcc"]
+    assert a["marks"] == {
+        "marks": [[0, 2]],
         "notes": [{"pos": [3, 0], "text": "n"}],
     }
-    assert got["marks"] == both
-    assert got["cloudMarks"] == both
-    assert got["stars"] == ["x", "y"]
-    assert got["cloudStars"] == ["x", "y"]
-    assert got["there"] == {"at": 9, "t": 7}
-    assert got["here"] == {"at": 1, "t": 5}
-    # only the reader's things go to the account
-    assert got["theme"] is False
-    assert got["merge"] is False
-    assert got["routed"] == 1
+    assert a["stars"] == ["y"]
+    assert a["there"] == {"at": 9, "t": 7}
+    # nothing of the browser's in the account
+    assert a["here"] is None
+    assert a["cloudHere"] is False
+    assert a["cloudStars"] == ["y"]
+    assert a["sent"] == 0
+    # what is not synced is shared
+    assert a["theme"] == "dark"
+    assert got["cloudStars"] == ["y", "z"]
+    # signed out: the browser exactly as before
+    assert got["same"] is True
+    assert got["routed"] >= 2
+
+
+def test_other_account_signed_in_here():
+    got = run(
+        GUEST
+        + r"""
+await userChanged(user);
+// another account, with no signing out between
+cloud.clear();
+put("nxgir-stars", ["w"], 100);
+user.uid = "u";
+saveState({ ...syncState(), uid: "v" });
+await userChanged(user);
+const stars = J("nxgir-stars");
+const marks = J("nxgir-marks:a.txt");
+await userChanged(null);
+console.log(JSON.stringify({ stars, marks,
+  same: JSON.stringify([...store].sort()) === before }));
+"""
+    )
+    # the first account's is not in the second
+    assert got["stars"] == ["w"]
+    assert got["marks"] is None
+    assert got["same"] is True
 
 
 def test_later_changes():

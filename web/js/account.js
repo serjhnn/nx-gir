@@ -28,6 +28,9 @@ const DOCS = "projects/" + FIREBASE.projectId
   + "/databases/(default)/documents/";
 const STORE = "https://firestore.googleapis.com/v1/"
   + DOCS;
+// the keys of SYNCED as they were before signing
+// in (JSON {key: value}), put back on signing out
+const GUEST_KEY = "nxgir-guest";
 // the most writes in one request (documents:commit)
 const BATCH = 500;
 // and the most bytes in one sent as the page is
@@ -117,20 +120,95 @@ function saveState(s) {
   } catch (e) {}
 }
 
+// the keys of SYNCED here, removed: {key: value}
+function takeSynced() {
+  const out = {};
+  for (const k of syncedHere()) {
+    try {
+      out[k] = localStorage.getItem(k);
+      localStorage.removeItem(k);
+    } catch (e) {}
+  }
+  return out;
+}
+
+// Signed in: what the browser has is set aside
+// (GUEST_KEY) and the account's is taken in its
+// place (sync()). Set aside already (another
+// account was signed in here): what is here is
+// that account's, dropped. False if there was no
+// room to set it aside: all left as it was.
+function toAccount() {
+  let kept = null;
+  try {
+    kept = localStorage.getItem(GUEST_KEY);
+  } catch (e) {}
+  const had = takeSynced();
+  if (kept === null) {
+    try {
+      localStorage.setItem(GUEST_KEY,
+        JSON.stringify(had));
+    } catch (e) {
+      for (const k of Object.keys(had)) {
+        try {
+          localStorage.setItem(k, had[k]);
+        } catch (e2) {}
+      }
+      return false;
+    }
+  }
+  redraw(Object.keys(had));
+  return true;
+}
+
+// Signed out: the account's is removed and what
+// the browser had before is put back, as it was
+// (GUEST_KEY kept if any of it could not be)
+function toGuest() {
+  let kept = {};
+  try {
+    kept = JSON.parse(
+      localStorage.getItem(GUEST_KEY) || "{}")
+      || {};
+  } catch (e) {}
+  const keys = Object.keys(takeSynced());
+  let all = true;
+  for (const k of Object.keys(kept)) {
+    if (!isSynced(k)) continue;
+    try {
+      localStorage.setItem(k, kept[k]);
+      keys.push(k);
+    } catch (e) {
+      all = false;
+    }
+  }
+  if (all) {
+    try {
+      localStorage.removeItem(GUEST_KEY);
+    } catch (e) {}
+  }
+  saveState(null);
+  redraw([...new Set(keys)]);
+}
+
 async function userChanged(user) {
   const s = syncState();
   if (!user) {
     // signed out, here or by Firebase
-    if (s) saveState(null);
+    if (s) toGuest();
     drawAccount();
     return;
   }
   const name = user.displayName || user.email || "";
   if (!s || s.uid !== user.uid) {
-    // new here: what this browser has is put
-    // together with the account's (merge)
-    saveState({ uid: user.uid, name, t: {}, up: {},
-      merge: true });
+    // new here: the account's alone, what the
+    // browser had set aside
+    if (!toAccount()) {
+      alert(t("acc.fail"));
+      await acc.auth.signOut();
+      return;
+    }
+    saveState({ uid: user.uid, name, t: {}, up: {} });
   } else if (s.name !== name) {
     saveState({ ...s, name });
   }
@@ -315,13 +393,13 @@ async function sync() {
   for (const d of docs) {
     if (!isSynced(d.k)) continue;
     there.add(d.k);
-    if (!s.merge && d.t === s.up[d.k]) continue;
+    if (d.t === s.up[d.k]) continue;
     let here = null;
     try {
       here = localStorage.getItem(d.k);
     } catch (e) {}
-    const dirty = here !== null && (s.merge
-      || (s.t[d.k] || 0) !== (s.up[d.k] || 0));
+    const dirty = here !== null
+      && (s.t[d.k] || 0) !== (s.up[d.k] || 0);
     if (!dirty) {
       if (here !== d.v) put(d.k, d.v);
       s.t[d.k] = s.up[d.k] = d.t;
@@ -339,7 +417,6 @@ async function sync() {
     delete s.up[k];
     if (!s.t[k]) s.t[k] = Date.now();
   }
-  delete s.merge;
   saveState(s);
   if (touched.length) redraw(touched);
   await sendNow(false);
@@ -633,7 +710,7 @@ function askDelete() {
 }
 
 // everything in the account, then the account;
-// what this browser keeps stays
+// the browser back to what it had before (toGuest())
 async function deleteAccount() {
   const user = acc.auth.currentUser;
   if (!user || !(await askDelete())) return;
@@ -664,7 +741,8 @@ async function deleteAccount() {
     alert(t("acc.fail"));
     return;
   }
-  saveState(null);
+  // unless Firebase's signing out did it
+  if (syncState()) toGuest();
   acc.state = "";
   drawAccount();
 }

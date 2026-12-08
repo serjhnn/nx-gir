@@ -310,9 +310,14 @@ static site.
   joined, the later reading place), and sends what
   changed here (`sendNow()`, also when the page is
   hidden: all in one `documents:commit`, split by
-  `inBatches()`, under 64 KB for keepalive); on
-  the first sign-in in a browser everything is put
-  together. Firebase is loaded and the first sync
+  `inBatches()`, under 64 KB for keepalive). The
+  account and the browser are kept apart: on
+  signing in, the keys of `SYNCED` here are set
+  aside in `nxgir-guest` (`toAccount()`) and the
+  account's are taken; on signing out (or Delete
+  account) the account's are removed and the
+  browser's put back exactly (`toGuest()`), the
+  other keys (settings) shared by both. Firebase is loaded and the first sync
   run when the browser is idle (`whenIdle()` in
   `js/core.js`), so the page is drawn first. Taken
   again when the page is shown (at most every
