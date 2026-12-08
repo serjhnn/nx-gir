@@ -258,7 +258,12 @@ static site.
   opened out of the reader and nothing touched,
   else at the next page opened that is not the
   reader's next part (`takeBuild()` in `route()`),
-  never offline; the page then loads anew. A worker
+  never offline; the page then loads anew. A reload
+  in the reader stays in the old build (a waiting
+  worker never takes over by itself while a page is
+  open). The books are not warmed: after the switch
+  a book is fetched anew (its new text), opened at
+  the place kept for it in the browser. A worker
   from before (no `proto` in `nxgir-meta`) cannot
   ask: the new one takes over at once
 - The Notes page (`/notes`, `js/notes.js`, loaded
