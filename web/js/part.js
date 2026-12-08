@@ -884,9 +884,58 @@ function cut() {
   return h("span", { class: "cut" });
 }
 
+// the reader while a book's data comes (book()):
+// the title, the toolbar and lines of the text in
+// grey, at the size the text is read at; only when
+// slow (LIB_WAIT ms), as on the Library
+// the lengths of the grey lines, in %: the lines
+// of the book, then its translation under them
+const WAIT_LINES = [[[92], [64]], [[88, 96], [40]],
+  [[97], [58]], [[90, 94], [72]], [[85], [50]]];
+
+function readerWait() {
+  const line = (w, cls) => {
+    const el = skBar("sk-line" + cls);
+    el.style.width = w + "%";
+    return el;
+  };
+  const tool = (cls) => skBar("sk-tool" + cls);
+  const tools = h("div",
+    { class: "tools collapsed compact" },
+  h("div", { class: "readwho" }, skBar("sk-who")),
+  tool(""), tool(" wide"), tool(""), tool(" wide"),
+  tool(""), h("div", { class: "sk-tools-end" },
+    tool(" small")));
+  const text = h("div", { class: "text",
+    "aria-busy": "true",
+    "aria-label": t("r.loading") },
+  WAIT_LINES.map(([own, tr]) => h("div",
+    { class: "sk-par" },
+  own.map((w) => line(w, "")),
+  tr.map((w) => line(w, " tr")))));
+  tools.inert = true;
+  document.body.classList.add("reading");
+  applyView();
+  show(h("nav", { class: "crumbs" },
+    skBar("sk-crumb")),
+  h("h1", {}, skBar("sk-title")),
+  h("p", { class: "sub" }, skBar("sk-sub")),
+  tools, h("div", { class: "reader" }, text));
+}
+
 async function book(name, line, found) {
-  const data = await api("book?name=" +
-    encodeURIComponent(name));
+  // slow: the reader in grey meanwhile
+  const page = pageNow();
+  const wait = setTimeout(() => {
+    if (pageNow() === page) readerWait();
+  }, LIB_WAIT);
+  let data;
+  try {
+    data = await api("book?name=" +
+      encodeURIComponent(name));
+  } finally {
+    clearTimeout(wait);
+  }
   const title = name.split("/").pop();
   // the file's name until the book's own is known
   document.title = title + " · " + NAME;

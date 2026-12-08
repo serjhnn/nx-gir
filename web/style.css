@@ -3172,6 +3172,60 @@ ht='100%' filter='url(%23n)'/></svg>");
   height: 2rem;
   border-radius: 999px;
 }
+/* the reader (readerWait() in js/part.js): the
+   lines at the size of the text, a translation's
+   lighter and set in, as in the book */
+.sk-crumb {
+  width: 14rem;
+  height: 0.85rem;
+  margin: 0.3rem 0;
+}
+.sk-title {
+  width: 70%;
+  height: 2rem;
+  margin: 0.3rem 0;
+}
+.sk-sub {
+  width: 13rem;
+  height: 0.85rem;
+}
+.sk-who {
+  width: 12rem;
+  height: 0.6rem;
+  margin: 0.2rem 0;
+}
+.sk-tool {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 999px;
+}
+.sk-tool.wide {
+  width: 5.5rem;
+}
+.text[aria-busy] {
+  min-height: 100vh;
+}
+.sk-tool.small {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+.sk-tools-end {
+  display: flex;
+  flex: 1 1 100%;
+  justify-content: flex-end;
+}
+.sk-par {
+  margin: 0 0 1.6em;
+}
+.sk-line {
+  height: 0.8em;
+  margin: 0.55em 0 0.95em;
+}
+.sk-line.tr {
+  height: 0.7em;
+  margin-left: 0.8rem;
+  opacity: 0.6;
+}
 .sk-chip {
   width: 8.5rem;
   height: 2.2rem;

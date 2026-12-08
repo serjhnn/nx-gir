@@ -43,7 +43,9 @@ static site.
   about, announcements; `cards.js` author and book
   cards, Reference; `reader.js` the reader, word
   panel, reports, bookmarks, text look; `part.js`
-  pages, contents, place, side by side, editing;
+  pages, contents, place, side by side, editing,
+  the reader in grey while a book's data comes
+  (slower than `LIB_WAIT`, `readerWait()`);
   `offline.js`; lazy: `search.js`, `map.js`,
   `blog.js` blog, comics, features (the words and
   dates it shares with the map and announcements,
