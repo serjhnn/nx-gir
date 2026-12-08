@@ -25,9 +25,9 @@ static site.
   published copy, theme, language; `home.js` top
   page (a map of all the covers to move and
   zoom, floating, with snow in winter,
-  `boardBanner()`, `panZoom()`, `snow()`, else
-  the picture, `topBanner()`; under it the book
-  read last, `continueCard()`;
+  `boardBanner()`, `panZoom()`, `boardSnow()`,
+  else the picture, `topBanner()`; under it the
+  book read last, `continueCard()`;
   a link to the Library above the search box,
   `homeFind()`; shelves of covers to swipe,
   `coverRows()`: the `HOME_NEW` newest translations
