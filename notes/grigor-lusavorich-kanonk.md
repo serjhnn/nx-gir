@@ -11,3 +11,33 @@ The part has 30 short canon headings followed by 31 full canons. The Grabar line
 - The text is a machine draft, not human-reviewed.
 
 There is one part (1/1); no next part remains.
+
+## Part 2 · Կանոնք Գրիգորի Պարթևի
+
+The single part contains 118 numbered questions,
+answers and explanatory passages (126 reader lines,
+including the title, headings and blank lines). It
+was translated from the Grabar source, preserving
+the numbered sequence and the source's unfinished
+ending. The source was reflowed at numbered-entry
+boundaries so each numbered unit can be read beside
+its translation.
+
+## Review notes
+
+- The final numbered entry (118) is cut off in the
+  source after a clause about demons taking forms
+  to mislead people; the translation does not try
+  to supply the missing continuation.
+- Several citations and quotations are abbreviated
+  or broken off in the source, notably entries 10,
+  20, 40, 57, 63, 73 and 103. They are translated
+  as transmitted, without reconstructing missing
+  words.
+- The names and descriptions of beings in entries
+  80–104 (յուշկապարիկ, համբարու, պայ, առալեզ,
+  խանդիռ, նահանգ, շահապետ, քաջ, վիշապ) are
+  transliterated or rendered descriptively where
+  the source gives no clear modern equivalent;
+  they need review against the edition.
+- This is a machine draft, not human-reviewed.
