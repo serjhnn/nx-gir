@@ -1282,7 +1282,12 @@ passages. The original file grouped several numbered
 entries on a line; it was reflowed at the numbered
 entry boundaries for parallel reading. The wording is
 unchanged. It has 76 Armenian sentence marks (`։`),
-none without a following space. The final entry ends
-mid-sentence in the source and remains incomplete.
+none without a following space. The final entry (118) is the end of the preserved text and
+forms a complete closing sentence. This was cross-checked
+against the American University of Armenia Digital Library
+transcription (<https://digilib.aua.am/book/370/376/8880/?section=50>),
+which has the same 118 entries and ending. Entry 103 contains
+an abrupt unfinished phrase (“but angels and”) in the source;
+it is retained as transmitted before the next numbered question.
 Translation choices and uncertainties:
 `notes/grigor-lusavorich-kanonk.md`.
