@@ -2033,6 +2033,7 @@ body.home .bar::before,
    (boardBanner()); the untranslated dimmer */
 .board-banner {
   height: 17rem;
+  background: #0a0705;
 }
 .board-banner::after {
   pointer-events: none;

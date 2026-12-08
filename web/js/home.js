@@ -1128,7 +1128,7 @@ function topBanner() {
 
 // the top page with nothing read yet: a map of
 // all the Library's covers side by side, close,
-// the oldest first, row by row: moved
+// no two of a colour touching (mixKinds()): moved
 // by a drag, zoomed by a pinch, ctrl + wheel, the
 // + and − buttons or the keys; a cover opens its
 // book, the untranslated ones dimmer. With its
@@ -1138,11 +1138,9 @@ function topBanner() {
 const BOARD_MAX = 2.5;
 function boardBanner(books) {
   if (!books.length) return null;
-  const list = books.slice().sort((x, y) =>
-    (x.century || 99) - (y.century || 99)
-    || x.name.localeCompare(y.name, "hy"));
   // about twice as wide as high: a cover is 2:3
-  const cols = Math.ceil(Math.sqrt(list.length * 3));
+  const cols = Math.ceil(Math.sqrt(books.length * 3));
+  const list = mixKinds(books, cols);
   const rows = Math.ceil(list.length / cols);
   const board = h("div", { class: "board" });
   board.style.setProperty("--cols", String(cols));
@@ -1178,6 +1176,81 @@ function boardBanner(books) {
     h("span", {}, plural(list.length, "book"),
       " · ", t("board.done", done)),
     h("a", { href: "/library" }, t("board.go"))));
+}
+
+// books in rows of cols so that no two of a kind
+// (the colour of a cover) are side by side or one
+// over the other, and few across a corner: each
+// square takes the kind left with the most books
+// among those it may, the oldest first; then
+// swaps of two books that leave fewer touching
+// (MIX_TRIES, the same each time). A kind with
+// more than half of the books would have to touch
+const MIX_TRIES = 20000;
+function mixKinds(books, cols) {
+  const left = new Map();
+  for (const b of books.slice().sort((x, y) =>
+    (x.century || 99) - (y.century || 99)
+    || x.name.localeCompare(y.name, "hy"))) {
+    const k = b.kind || "";
+    if (!left.has(k)) left.set(k, []);
+    left.get(k).push(b);
+  }
+  const out = [];
+  const n = books.length;
+  const kindAt = (i) => (i >= 0 && i < n && out[i]
+    ? out[i].kind || "" : null);
+  // the squares that touch i: [side, corner]
+  const near = (i) => {
+    const c = i % cols;
+    const l = c > 0;
+    const r = c < cols - 1;
+    return [[l ? i - 1 : -1, r ? i + 1 : -1,
+      i - cols, i + cols],
+    [l ? i - cols - 1 : -1, r ? i - cols + 1 : -1,
+      l ? i + cols - 1 : -1, r ? i + cols + 1 : -1]];
+  };
+  // how badly i sits: 10 a side, 1 a corner
+  const cost = (i) => {
+    const k = kindAt(i);
+    const [side, corner] = near(i);
+    return side.filter((j) => kindAt(j) === k)
+      .length * 10 + corner.filter((j) =>
+      kindAt(j) === k).length;
+  };
+  for (let i = 0; i < n; i++) {
+    const [side, corner] = near(i);
+    const sk = side.map(kindAt);
+    const ck = corner.map(kindAt);
+    let best = null;
+    let score = -Infinity;
+    for (const [k, list] of left) {
+      if (!list.length) continue;
+      const v = (sk.includes(k) ? 0 : 1000)
+        + list.length - (ck.includes(k) ? 1.5 : 0);
+      if (v > score) {
+        score = v;
+        best = k;
+      }
+    }
+    out.push(left.get(best).shift());
+  }
+  let seed = 7;
+  const rand = () => {
+    seed = (seed * 1103515245 + 12345) >>> 0;
+    return seed % n;
+  };
+  for (let t = 0; t < MIX_TRIES; t++) {
+    const i = rand();
+    const j = rand();
+    if (kindAt(i) === kindAt(j)) continue;
+    const was = cost(i) + cost(j);
+    [out[i], out[j]] = [out[j], out[i]];
+    if (cost(i) + cost(j) > was) {
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+  }
+  return out;
 }
 
 // a picture (stage) in a box (view) to
