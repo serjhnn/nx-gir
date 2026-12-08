@@ -28,14 +28,17 @@ service cloud.firestore {
 
     function admin() {
       return request.auth != null
-        && request.auth.uid == '';
+        && request.auth.uid
+          == 'D6ruyYuQjFWTsGUIv1acZAJIrFb2';
     }
 
     function profile(d) {
       return d.keys().hasOnly(['name', 'email',
           'lang', 'first', 'last', 'days'])
         && d.name is string && d.name.size() < 200
-        && d.email is string && d.email.size() < 320
+        // the e-mail Google signed in with, no other
+        && d.email == request.auth.token.get(
+          'email', '')
         && d.lang is string && d.lang.size() < 8
         && d.first is int && d.last is int
         && d.days is int;

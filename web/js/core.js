@@ -488,7 +488,7 @@ function notCounted() {
 // firebase/firestore.rules (a test checks it);
 // that, not this, keeps the readers' profiles to
 // the admin. Empty: no admin.
-const ADMIN = "";
+const ADMIN = "D6ruyYuQjFWTsGUIv1acZAJIrFb2";
 function isAdmin() {
   const s = ACCOUNTS && syncState();
   return !!(ADMIN && s && s.uid === ADMIN);

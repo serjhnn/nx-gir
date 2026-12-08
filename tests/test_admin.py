@@ -17,7 +17,7 @@ def test_admin_is_the_same_in_the_rules():
     assert m
     rules = RULES.read_text("utf-8")
     got = re.findall(
-        r"request\.auth\.uid == '([^']*)'", rules
+        r"request\.auth\.uid\s*== '([^']*)'", rules
     )
     assert got == [m.group(1)]
 
