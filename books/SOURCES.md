@@ -1272,3 +1272,17 @@ The machine translations are in
 with their Grabar sources and have not been human-reviewed.
 Working notes and translation choices:
 `notes/komitas-aghtsetsi.md`.
+
+## Grigor Lusavorich, Կանոնք Գրիգորի Պարթեւի
+
+The Parthian canons, `grigor-lusavorich/2-kanonk-parthevi/01.txt`,
+are preserved as one part. The source is a sequence of
+118 numbered questions, answers and explanatory
+passages. The original file grouped several numbered
+entries on a line; it was reflowed at the numbered
+entry boundaries for parallel reading. The wording is
+unchanged. It has 76 Armenian sentence marks (`։`),
+none without a following space. The final entry ends
+mid-sentence in the source and remains incomplete.
+Translation choices and uncertainties:
+`notes/grigor-lusavorich-kanonk.md`.
