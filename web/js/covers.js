@@ -740,6 +740,66 @@ function libraryBooks(data, names) {
   return out;
 }
 
+// while the Library's data comes (libraryPage()):
+// the page as it will be, grey books in place of
+// the books, in the view chosen (covers or rows);
+// only when the data is slow (LIB_WAIT ms), so a
+// quick one shows no flash. Nothing in it is used
+// but the view switch.
+const LIB_WAIT = 120;
+
+function libraryWait() {
+  const bar = (cls) => h("span", { class: "sk "
+    + cls });
+  const book = () => h("li", {},
+    h("span", { class: "row" },
+      h("span", { class: "cover sk" }),
+      h("span", { class: "name" }, bar("sk-text")),
+      h("span", { class: "meta" }, bar("sk-meta"))));
+  const group = (k) => h("section",
+    { class: "author" }, h("h2", {}, bar("sk-head")),
+    h("ul", { class: "shelf covers" },
+      Array.from({ length: k }, book)));
+  const body = h("div", { class: "lib-panes",
+    "aria-busy": "true",
+    "aria-label": t("lib.loading") },
+  h("div", {}, bar("sk-chip"), group(4),
+    group(6)));
+  const tab = libraryTab();
+  const tabs = h("div", { class: "lib-tabs" },
+    h("span", { class: "thumb",
+      "aria-hidden": "true" }),
+    LIB_TABS.map((k) => h("button",
+      { type: "button",
+        "aria-selected": String(k === tab) },
+      h("span", { class: "label" },
+        t({ all: "lib.all", starred: "lib.starred",
+          reading: "lib.reading",
+          bookmarks: "lib.marks" }[k])),
+      // the other counts: none until known
+      k === "all" ? h("span", { class: "count" },
+        bar("sk-num")) : null)));
+  tabs.dataset.tab = tab;
+  const find = libraryFind([], () => {},
+    () => {});
+  find.querySelector("form").inert = true;
+  tabs.inert = true;
+  body.inert = true;
+  showBare(find,
+    h("p", { class: "crumbs" },
+      h("a", { href: "/" }, t("home"))),
+    h("div", { class: "library" },
+      h("div", { class: "lib-head" },
+        h("h1", {}, t("nav.library")),
+        viewSwitch(body)),
+      h("p", { class: "sub" }, t("lib.sub", "…"),
+        h("a", { href: "/reference" },
+          t("nav.reference") + " →")),
+      tip(t("lib.tip") + " ", h("a",
+        { href: "/search" }, t("lib.tipgo") + " →")),
+      tabs, body));
+}
+
 async function libraryPage(who) {
   // taken from the account (onSynced()): the
   // stars, readings and bookmarks drawn again in
@@ -748,11 +808,21 @@ async function libraryPage(who) {
   let update = null;
   onSynced((keys) => update ? update(keys)
     : taken.push(...keys));
-  const [data, recent, marked] = await Promise.all([
-    api("library"),
-    api("recent?n=0").catch(() => ({ items: [] })),
-    api("bookmarks").catch(() => ({ items: [] })),
-  ]);
+  // slow: the page with grey books meanwhile
+  const want = pageNow();
+  const wait = setTimeout(() => {
+    if (pageNow() === want) libraryWait();
+  }, LIB_WAIT);
+  let data, recent, marked;
+  try {
+    [data, recent, marked] = await Promise.all([
+      api("library"),
+      api("recent?n=0").catch(() => ({ items: [] })),
+      api("bookmarks").catch(() => ({ items: [] })),
+    ]);
+  } finally {
+    clearTimeout(wait);
+  }
   document.title = t("nav.library") + " · " + NAME;
   let stars = data.stars || [];
   const kindNames = kindNamesOf(data);

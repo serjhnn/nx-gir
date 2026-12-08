@@ -161,7 +161,11 @@ static site.
 - The Library opens quickly (measured on a
   phone): its page asks for `LIBRARY_DATA` with
   itself (`<link rel=preload>`, `preloads()` in
-  `build-site.py`); `libraryPage()` builds about a
+  `build-site.py`); while it comes (slower than
+  `LIB_WAIT`, 120 ms) the page is shown at once
+  with grey books in the view chosen
+  (`libraryWait()`, `.sk` in `style.css`);
+  `libraryPage()` builds about a
   screen of books (`LIB_FIRST`), the rest when idle
   after the covers on screen are baked
   (`laterGroups()`; all at once when a place in
