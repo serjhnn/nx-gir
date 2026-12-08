@@ -1127,8 +1127,8 @@ function topBanner() {
 }
 
 // the top page with nothing read yet: a map of
-// all the Library's covers on the squares of a
-// chess board, the oldest first, row by row: moved
+// all the Library's covers side by side, close,
+// the oldest first, row by row: moved
 // by a drag, zoomed by a pinch, ctrl + wheel, the
 // + and − buttons or the keys; a cover opens its
 // book, the untranslated ones dimmer. With its
@@ -1141,9 +1141,8 @@ function boardBanner(books) {
   const list = books.slice().sort((x, y) =>
     (x.century || 99) - (y.century || 99)
     || x.name.localeCompare(y.name, "hy"));
-  // odd, so the squares alternate down a column
-  const cols = Math.ceil(Math.sqrt(list.length * 2))
-    | 1;
+  // about twice as wide as high: a cover is 2:3
+  const cols = Math.ceil(Math.sqrt(list.length * 3));
   const rows = Math.ceil(list.length / cols);
   const board = h("div", { class: "board" });
   board.style.setProperty("--cols", String(cols));

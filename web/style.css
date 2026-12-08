@@ -2028,9 +2028,9 @@ body.home .bar::before,
   text-decoration: underline;
 }
 
-/* the top page with nothing read: a board of all
-   the covers, squares of two browns, to drag or
-   swipe (boardBanner()); the untranslated dimmer */
+/* the top page with nothing read: a map of all
+   the covers, side by side, to move and zoom
+   (boardBanner()); the untranslated dimmer */
 .board-banner {
   height: 17rem;
 }
@@ -2061,8 +2061,9 @@ body.home .bar::before,
   left: 0;
   display: grid;
   grid-template-columns:
-    repeat(var(--cols), 8.5rem);
-  grid-auto-rows: 8.5rem;
+    repeat(var(--cols), 5.2rem);
+  gap: 3px;
+  padding: 3px;
   width: max-content;
   transform-origin: 0 0;
 }
@@ -2072,12 +2073,11 @@ body.home .bar::before,
   bottom: 0.6rem;
 }
 .square {
-  display: grid;
-  place-items: center;
-  background: #2b1d12;
+  position: relative;
+  display: block;
 }
-.square:nth-child(odd) {
-  background: #1a110a;
+.square:hover {
+  z-index: 1;
 }
 /* wider than 64px: its title shows, not only its
    letter (@container on .cover) */
