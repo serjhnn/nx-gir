@@ -2098,9 +2098,9 @@ body.home .bar::before,
   75% { transform: translate(-3px, -3px)
     rotate(1deg); }
 }
-/* the snow of winter, a canvas on the board, over
-   its covers (boardSnow()) */
-.board .snow {
+/* the snow of winter, a canvas over the window
+   (boardSnow()) */
+.board-view .snow {
   position: absolute;
   z-index: 2;
   top: 0;

@@ -1172,7 +1172,7 @@ function boardBanner(books) {
     "aria-label": t("board.label") }, board);
   panZoom(view, board);
   boardWave(view, board);
-  boardSnow(board);
+  boardSnow(view, board);
   return h("div", { class:
     "top-banner board-banner floating", lang: LANG },
   view);
@@ -1304,95 +1304,107 @@ function boardWave(view, board) {
   });
 }
 
-// snow on the map in winter (December to
-// February), drawn on a canvas laid on the board,
-// so it moves and zooms with the books: each
-// flake shows itself in a gap, fades in and
-// falls, drifting; one that meets a cover melts
-// there, and one in the gaps falls on through
-// (SNOW). Not with less motion asked for; nothing
-// the rest of the year
+// snow in winter (December to February): falling
+// past the window, over the map, on a canvas of
+// the window's size; a flake that drifts over a
+// gap between the covers may fall into it, into
+// the dark, shrinking away (SNOW.sink a second),
+// and a new one starts at the top. Not with less
+// motion asked for; nothing the rest of the year
 const SNOW = {
-  flakes: 220,
-  fall: [40, 90], // px a second, on the board
-  size: [4, 9], // px, on the board
-  drift: 18, // px a second, side to side
-  melt: 0.7, // s
+  flakes: 90,
+  fall: [18, 42], // px a second
+  size: [1, 3], // px
+  drift: 10, // px a second, side to side
+  sink: 0.35, // chance a second, over a gap
+  gone: 0.9, // s, to fall into the dark
 };
-function boardSnow(board, now = new Date()) {
+function boardSnow(view, board, now = new Date()) {
   if (![11, 0, 1].includes(now.getMonth())
     || matchMedia("(prefers-reduced-motion: reduce)")
       .matches) return;
   const cv = h("canvas", { class: "snow",
     "aria-hidden": "true" });
-  board.append(cv);
+  view.append(cv);
   const g = cv.getContext("2d");
   const rnd = (a, b) => a + Math.random() * (b - a);
+  const dpr = Math.min(2, devicePixelRatio || 1);
   let w = 0;
   let hh = 0;
-  let rects = [];
+  let rects = null;
   const flakes = [];
-  const on = (x, y) => rects.some((r) => x > r[0]
-    && x < r[2] && y > r[1] && y < r[3]);
-  // anywhere but on a cover, or above the board
   const born = (f, top) => {
-    do {
-      f.x = rnd(0, w);
-      f.y = top ? -10 : rnd(0, hh);
-    } while (!top && on(f.x, f.y));
+    f.x = rnd(0, w);
+    f.y = top ? -4 : rnd(0, hh);
     f.v = rnd(...SNOW.fall);
     f.r = rnd(...SNOW.size) / 2;
     f.ph = rnd(0, 6.3);
     f.a = 0; // seconds alive
-    f.melt = 0; // seconds melting, 0 not yet
+    f.sink = 0; // seconds sinking, 0 not
     return f;
+  };
+  // is (x, y) of the window over a gap? The covers
+  // where the map now is, moved and zoomed
+  const gap = (x, y) => {
+    const b = board.getBoundingClientRect();
+    const v = view.getBoundingClientRect();
+    const s = b.width / board.offsetWidth;
+    const bx = (x + v.left - b.left) / s;
+    const by = (y + v.top - b.top) / s;
+    return !rects.some((r) => bx > r[0]
+      && bx < r[2] && by > r[1] && by < r[3]);
   };
   let last = 0;
   const tick = (t) => {
-    if (!board.isConnected) return;
+    if (!view.isConnected) return;
     requestAnimationFrame(tick);
     const dt = Math.min(0.05, (t - last) / 1000);
     last = t;
-    if (!w) {
-      // the board's own size, and its covers
-      w = board.offsetWidth;
-      hh = board.offsetHeight;
+    if (view.clientWidth !== w
+      || view.clientHeight !== hh) {
+      w = view.clientWidth;
+      hh = view.clientHeight;
       if (!w) return;
-      cv.width = w;
-      cv.height = hh;
+      cv.width = w * dpr;
+      cv.height = hh * dpr;
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!flakes.length) {
+        for (let i = 0; i < SNOW.flakes; i++) {
+          flakes.push(born({}, false));
+        }
+      }
+    }
+    if (!rects) {
       rects = [...board.querySelectorAll(
         "a.square")].map((el) => [el.offsetLeft,
         el.offsetTop, el.offsetLeft + el.offsetWidth,
         el.offsetTop + el.offsetHeight]);
-      for (let i = 0; i < SNOW.flakes; i++) {
-        flakes.push(born({}, false));
-      }
     }
     g.clearRect(0, 0, w, hh);
     g.fillStyle = "#fff";
     for (const f of flakes) {
       f.a += dt;
-      if (f.melt) {
-        f.melt += dt;
-        if (f.melt > SNOW.melt) born(f, false);
-      } else {
-        f.y += f.v * dt;
-        f.x += Math.sin(f.a * 1.3 + f.ph)
-          * SNOW.drift * dt;
-        if (f.y > hh + 10) born(f, true);
-        else if (on(f.x, f.y)) f.melt = 0.001;
+      const k = f.sink ? 1 - f.sink / SNOW.gone : 1;
+      f.y += f.v * k * dt;
+      f.x += Math.sin(f.a * 1.3 + f.ph)
+        * SNOW.drift * k * dt;
+      if (f.sink) {
+        f.sink += dt;
+        if (f.sink > SNOW.gone) born(f, true);
+      } else if (f.y > hh + 4) {
+        born(f, true);
+      } else if (Math.random() < SNOW.sink * dt
+        && gap(f.x, f.y)) {
+        f.sink = 0.001;
       }
-      const alpha = Math.min(1, f.a / 0.6)
-        * (f.melt ? 1 - f.melt / SNOW.melt : 1);
-      g.globalAlpha = 0.85 * alpha;
+      g.globalAlpha = 0.9 * k
+        * Math.min(1, f.a / 0.5);
       g.beginPath();
-      // a melting flake spreads a little
-      g.arc(f.x, f.y, f.r * (1 + f.melt), 0,
+      g.arc(f.x, f.y, f.r * Math.max(0.2, k), 0,
         6.2832);
       g.fill();
     }
   };
-  // a new start each time the page is drawn
   requestAnimationFrame((t) => {
     last = t;
     tick(t);
