@@ -317,7 +317,22 @@ static site.
   account's are taken; on signing out (or Delete
   account) the account's are removed and the
   browser's put back exactly (`toGuest()`), the
-  other keys (settings) shared by both. Firebase is loaded and the first sync
+  other keys (settings) shared by both.
+  What goes to the account (`SYNCED`): only what is
+  the reader's own and says something about them,
+  their reading: bookmarks, notes, stars, where each
+  book was left. Not the settings (theme,
+  `nxgir-view`, language, the side menu, the tabs
+  and views last picked): they say nothing about
+  the reader, are often different on a phone and a
+  computer, and kept apart they would change the
+  look on signing in. Not what the browser keeps
+  for itself (`nxgir-depth:`, `nxgir-time:`: so the
+  counter counts a browser once; `nxgir-nocount`,
+  the admin's switches). A new key of the reader's
+  own reading: add it to `SYNCED`, call `changed()`
+  on each write, and `mergeValue()` if it can
+  change on two devices. Firebase is loaded and the first sync
   run when the browser is idle (`whenIdle()` in
   `js/core.js`), so the page is drawn first. Taken
   again when the page is shown (at most every

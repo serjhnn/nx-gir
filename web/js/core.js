@@ -598,7 +598,9 @@ function localPut(name, d) {
 // Signed in (js/account.js), what is kept in this
 // browser is kept in the account too: bookmarks and
 // notes, where each book was left, the starred
-// books (SYNCED: the keys of localStorage).
+// books (SYNCED: the keys of localStorage). Only
+// the reader's own reading, not settings:
+// notes/dev/web.md.
 // SYNC_KEY: who is signed in here, and when each
 // key was changed here (t) and last sent or taken
 // (up), times in ms.
