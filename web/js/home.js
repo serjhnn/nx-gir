@@ -1189,9 +1189,9 @@ function boardBanner(books) {
 // any moves; not while dragging; with less motion
 // asked for, no waves and the cover rises at once
 const WAVE = {
-  v: 320, // px a second
+  v: 160, // px a second
   len: 240, // px from crest to crest
-  amp: 24, // px
+  amp: 14, // px
   life: 3.5, // s, to fade to a third
   far: 4000, // px, to fade to a third
 };
