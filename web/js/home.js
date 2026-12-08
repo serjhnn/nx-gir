@@ -1134,9 +1134,9 @@ function topBanner() {
 // by a drag, zoomed by a pinch, ctrl + wheel, the
 // + and − buttons or the keys; a cover opens its
 // book, the untranslated ones dimmer; the books
-// float, and in winter it snows (snow()). With its
-// count and a link to the Library; null with no
-// books (books: libraryBooks()), then the picture
+// float, and in winter it snows (snow()); the
+// Library's link is under it (homeFind()); null
+// with no books (books: libraryBooks()), then the picture
 // (topBanner())
 const BOARD_MAX = 2.5;
 function boardBanner(books) {
@@ -1176,7 +1176,6 @@ function boardBanner(books) {
     btn.addEventListener("click", fn);
     return btn;
   };
-  const done = list.filter((b) => b.done > 0).length;
   const banner = h("div", { class:
     "top-banner board-banner floating", lang: LANG },
   view, snow(),
@@ -1184,11 +1183,7 @@ function boardBanner(books) {
     ctl(t("board.in"), "+", () => pan.zoom(1.5)),
     ctl(t("board.out"), "−",
       () => pan.zoom(1 / 1.5)),
-    ctl(t("board.all"), "⌂", () => pan.fit())),
-  h("div", { class: "board-words" },
-    h("span", {}, plural(list.length, "book"),
-      " · ", t("board.done", done)),
-    h("a", { href: "/library" }, t("board.go"))));
+    ctl(t("board.all"), "⌂", () => pan.fit())));
   return banner;
 }
 
