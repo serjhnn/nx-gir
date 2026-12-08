@@ -567,6 +567,7 @@ function bucket(w) {
 }
 
 function readAt(name) {
+  SY.used = true;
   try {
     return JSON.parse(localStorage.getItem(
       "nxgir-read:" + name) || "null");
@@ -581,6 +582,7 @@ function readAt(name) {
 // answers as /api/mark and /api/note.
 
 function localGet(name) {
+  SY.used = true;
   try {
     const d = JSON.parse(localStorage.getItem(
       "nxgir-marks:" + name) || "null");
@@ -631,6 +633,29 @@ function signedIn() {
 // what js/account.js does after a change: sent
 // soon (sendSoon())
 let afterChange = null;
+
+// The page shown and what is taken from the
+// account (redraw() in js/account.js): used, it
+// read a key of SYNCED (readAt(), localGet(),
+// starsHere()), so it is drawn again; fn, it puts
+// the keys taken in place itself (onSynced()).
+// Both cleared by route().
+const SY = { used: false, fn: null };
+
+function onSynced(fn) {
+  SY.fn = fn;
+}
+
+// f when the browser has a moment (or in 3 s at
+// most), so it does not hold up the page drawn
+function whenIdle(f) {
+  if (window.requestIdleCallback) {
+    requestIdleCallback(() => f(),
+      { timeout: 3000 });
+  } else {
+    setTimeout(f, 200);
+  }
+}
 
 // a key of SYNCED changed here: its time, and sent
 // soon

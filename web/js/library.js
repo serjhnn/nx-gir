@@ -276,6 +276,7 @@ async function bookPage(folder) {
 const STARS = "nxgir-stars";
 
 function starsHere() {
+  SY.used = true;
   try {
     const s = JSON.parse(
       localStorage.getItem(STARS) || "[]");

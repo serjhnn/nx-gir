@@ -284,11 +284,20 @@ static site.
   sides (`mergeValue()`: bookmarks, notes and stars
   joined, the later reading place), and sends what
   changed here (`sendNow()`, also when the page is
-  hidden); on the first sign-in in a browser
-  everything is put together. Taken again when the
-  page is shown (at most every 30 s); what was
-  taken redraws the open book's marks or the page
-  (`redraw()`). Tested in `tests/test_account.py`
+  hidden: all in one `documents:commit`, split by
+  `inBatches()`, under 64 KB for keepalive); on
+  the first sign-in in a browser everything is put
+  together. Firebase is loaded and the first sync
+  run when the browser is idle (`whenIdle()` in
+  `js/core.js`), so the page is drawn first. Taken
+  again when the page is shown (at most every
+  30 s); what was taken redraws the open book's
+  marks; the Library puts it in place itself
+  (`onSynced()`: stars, readings, bookmarks);
+  another page is drawn again only if it read a
+  synced key (`SY.used`, set by `readAt()`,
+  `localGet()`, `starsHere()`; `redraw()`).
+  Tested in `tests/test_account.py`
   (Node, a made-up localStorage and Firestore)
 - The visit counter (GoatCounter, `visit()`,
   `beacon()`, `depth()` in `js/core.js`, `tick()`

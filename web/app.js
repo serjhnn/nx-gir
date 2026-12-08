@@ -373,6 +373,8 @@ async function route() {
   document.body.classList.remove("peek");
   if (R.timer) savePos(true);
   R.name = "";
+  SY.used = false;
+  SY.fn = null;
   closePanel();
   R.panel = null;
   R.par = null;
@@ -536,10 +538,11 @@ function start() {
   drawAccButton();
   route();
   startWorker();
-  // signed in here: the account is kept in step
+  // signed in here: the account is kept in step,
+  // once the page is drawn (Firebase is big)
   if (signedIn()) {
-    need("account").then(() => accountStart(),
-      () => {});
+    whenIdle(() => need("account").then(
+      () => accountStart(), () => {}));
   }
 }
 start();

@@ -23,9 +23,16 @@ const FB_FILES = [
   "vendor/firebase/firebase-app-compat.js",
   "vendor/firebase/firebase-auth-compat.js",
 ];
-const STORE = "https://firestore.googleapis.com/v1/"
-  + "projects/" + FIREBASE.projectId
+// the documents, as named in a write
+const DOCS = "projects/" + FIREBASE.projectId
   + "/databases/(default)/documents/";
+const STORE = "https://firestore.googleapis.com/v1/"
+  + DOCS;
+// the most writes in one request (documents:commit)
+const BATCH = 500;
+// and the most bytes in one sent as the page is
+// left (fetch keepalive: 64 KB in all)
+const KEEP_MAX = 60000;
 // a change is sent this long after the last one
 const SEND_AFTER = 2000;
 // taken again from the account when the page is
@@ -92,10 +99,11 @@ function accountStart() {
         sendNow(true);
       } else if (Date.now() - acc.taken
         > TAKE_EVERY) {
-        sync();
+        whenIdle(sync);
       }
     });
-  window.addEventListener("online", () => sync());
+  window.addEventListener("online",
+    () => whenIdle(sync));
 }
 
 function saveState(s) {
@@ -159,7 +167,10 @@ async function call(method, path, body, keep) {
   const user = acc.auth && acc.auth.currentUser;
   if (!user) throw new Error(t("error"));
   const token = await user.getIdToken();
-  const r = await fetch(STORE + path, {
+  // documents:commit, or a document
+  const url = path.startsWith(":")
+    ? STORE.slice(0, -1) + path : STORE + path;
+  const r = await fetch(url, {
     method,
     headers: { Authorization: "Bearer " + token,
       "Content-Type": "application/json" },
@@ -301,46 +312,87 @@ function sendSoon() {
     SEND_AFTER);
 }
 
+// writes in groups for documents:commit: at most
+// BATCH each, and with keep under KEEP_MAX bytes
+function inBatches(writes, keep) {
+  const out = [];
+  let cur = [];
+  let size = 0;
+  const bytes = new TextEncoder();
+  for (const w of writes) {
+    const n = bytes.encode(JSON.stringify(w))
+      .length + 1;
+    if (cur.length && (cur.length >= BATCH
+      || (keep && size + n > KEEP_MAX))) {
+      out.push(cur);
+      cur = [];
+      size = 0;
+    }
+    cur.push(w);
+    size += n;
+  }
+  if (cur.length) out.push(cur);
+  return out;
+}
+
+// the name of a key's document, in a write
+function docName(uid, k) {
+  return DOCS + "users/" + uid + "/data/"
+    + docId(k);
+}
+
 // send each key changed here since it was last in
-// the account; keep: the page is being left
+// the account, all in one request (or a few:
+// inBatches()); keep: the page is being left
 async function sendNow(keep) {
   clearTimeout(acc.timer);
   const user = acc.auth && acc.auth.currentUser;
   const s = syncState();
   if (!user || !s || s.uid !== user.uid) return;
-  const out = Object.keys(s.t).filter((k) =>
-    s.t[k] !== s.up[k]);
+  const out = [];
+  for (const k of Object.keys(s.t)) {
+    if (s.t[k] === s.up[k]) continue;
+    let v = null;
+    try {
+      v = localStorage.getItem(k);
+    } catch (e) {}
+    if (v !== null) out.push({ k, v, t: s.t[k] });
+  }
   if (!out.length) {
     setAccState("ok");
     return;
   }
   setAccState("busy");
   let failed = false;
-  for (const k of out) {
-    let v = null;
+  let gone = false;
+  const send = async (part) => {
     try {
-      v = localStorage.getItem(k);
-    } catch (e) {}
-    if (v === null) continue;
-    const t = s.t[k];
-    try {
-      await call("PATCH", "users/" + user.uid
-        + "/data/" + docId(k), { fields: {
-        k: { stringValue: k },
-        v: { stringValue: v },
-        t: { integerValue: String(t) },
-      } }, keep);
+      await call("POST", ":commit", {
+        writes: part.map((w) => ({ update: {
+          name: docName(user.uid, w.k),
+          fields: {
+            k: { stringValue: w.k },
+            v: { stringValue: w.v },
+            t: { integerValue: String(w.t) },
+          } } })),
+      }, keep);
     } catch (e) {
       failed = true;
-      continue;
+      return;
     }
     // what changed here while it was sent is sent
     // next time
     const now = syncState();
-    if (!now || now.uid !== user.uid) return;
-    now.up[k] = t;
+    if (!now || now.uid !== user.uid) {
+      gone = true;
+      return;
+    }
+    for (const w of part) now.up[w.k] = w.t;
     saveState(now);
-  }
+  };
+  // all at once: the page may be going
+  await Promise.all(inBatches(out, keep).map(send));
+  if (gone) return;
   setAccState(failed ? "fail" : "ok");
   if (failed && !keep) {
     acc.timer = setTimeout(() => sendNow(false),
@@ -349,8 +401,10 @@ async function sendNow(keep) {
 }
 
 // what was taken from the account shown: the open
-// book's bookmarks and notes, or the page drawn
-// again
+// book's bookmarks and notes; a page that puts it
+// in place itself (the Library: onSynced()); else
+// the page drawn again, if it shows any of it
+// (SY in js/core.js)
 function redraw(keys) {
   if (R.name) {
     if (keys.includes("nxgir-marks:" + R.name)
@@ -362,7 +416,8 @@ function redraw(keys) {
     }
     return;
   }
-  route();
+  if (SY.fn) SY.fn(keys);
+  else if (SY.used) route();
 }
 
 // -- the part of Settings, the menu --
@@ -543,9 +598,12 @@ async function deleteAccount() {
   if (!user || !(await askDelete())) return;
   setAccState("busy");
   try {
-    for (const d of await takeAll(user.uid)) {
-      await call("DELETE", "users/" + user.uid
-        + "/data/" + d.id);
+    const docs = (await takeAll(user.uid)).map(
+      (d) => ({ delete: DOCS + "users/" + user.uid
+        + "/data/" + d.id }));
+    for (const part of inBatches(docs, false)) {
+      await call("POST", ":commit",
+        { writes: part });
     }
     try {
       await user.delete();

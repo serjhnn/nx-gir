@@ -21,10 +21,31 @@ const localStorage = {
 };
 const cloud = new Map();
 const sent = [];
+const calls = [];
 async function fetch(url, o) {
+  calls.push(o.method + " " + url.split("/").pop());
   const path = url.split("/documents/")[1];
   const ok = (body) => ({ ok: true,
     json: async () => body });
+  if (url.endsWith("/documents:commit")) {
+    for (const w of JSON.parse(o.body).writes) {
+      const name = w.update ? w.update.name
+        : w.delete;
+      const at = name.indexOf("/databases/"
+        + "(default)/documents/users/u/data/");
+      if (!name.startsWith("projects/") || at < 0) {
+        throw new Error("bad name " + name);
+      }
+      const id = name.split("/").pop();
+      if (w.delete) {
+        cloud.delete(id);
+        continue;
+      }
+      sent.push(w.update.fields.k.stringValue);
+      cloud.set(id, w.update.fields);
+    }
+    return ok({});
+  }
   if (o.method === "GET") {
     const docs = [...cloud.entries()].map(
       ([id, f]) => ({ name: "x/" + id, fields: f }));
@@ -84,8 +105,12 @@ def run(steps):
             js,
             "SYNCED",
             "SYNC_KEY",
+            "SY",
             "FIREBASE",
+            "DOCS",
             "STORE",
+            "BATCH",
+            "KEEP_MAX",
             "SEND_AFTER",
             "acc",
         )
@@ -103,6 +128,8 @@ def run(steps):
             "mergeValue",
             "sync",
             "sendSoon",
+            "inBatches",
+            "docName",
             "sendNow",
             "redraw",
             "setAccState",
@@ -141,6 +168,8 @@ put("nxgir-stars", ["y", "x"], 100);
 put("nxgir-read:there.txt", { at: 9, t: 7 }, 100);
 saveState({ uid: "u", t: {}, up: {},
   merge: true });
+// the page shown reads what is synced
+SY.used = true;
 await sync();
 console.log(JSON.stringify({
   marks: J("nxgir-marks:a.txt"),
@@ -225,3 +254,64 @@ console.log(JSON.stringify(
   docId("nxgir-marks:hy/Book/1.txt")));
 """)
     assert "/" not in got and "%" not in got
+
+
+def test_redraw_only_when_shown():
+    got = run(r"""
+const keys = [];
+put("nxgir-stars", ["a"], 100);
+saveState({ uid: "u", t: {}, up: {} });
+// a page that shows nothing of it: left as it is
+await sync();
+const quiet = routed;
+// a page that puts it in place itself
+put("nxgir-stars", ["b"], 200);
+SY.fn = (k) => keys.push(...k);
+SY.used = true;
+await sync();
+console.log(JSON.stringify({ quiet, keys,
+  routed }));
+""")
+    assert got["quiet"] == 0
+    assert got["keys"] == ["nxgir-stars"]
+    assert got["routed"] == 0
+
+
+def test_changes_sent_in_one_request():
+    got = run(r"""
+saveState({ uid: "u", t: {}, up: {} });
+for (const k of ["nxgir-stars", "nxgir-read:a",
+  "nxgir-marks:b"]) {
+  localStorage.setItem(k, "[]");
+  changed(k);
+}
+await sendNow(false);
+const s = syncState();
+console.log(JSON.stringify({ calls,
+  sent: sent.sort(),
+  clean: Object.keys(s.t).every(
+    (k) => s.t[k] === s.up[k]) }));
+""")
+    assert got["calls"] == ["POST documents:commit"]
+    assert got["sent"] == [
+        "nxgir-marks:b",
+        "nxgir-read:a",
+        "nxgir-stars",
+    ]
+    assert got["clean"] is True
+
+
+def test_batches_kept_small():
+    got = run(r"""
+const w = (n) => ({ v: "x".repeat(n) });
+const many = Array.from({ length: BATCH + 1 },
+  () => w(1));
+console.log(JSON.stringify([
+  inBatches(many, false).map((b) => b.length),
+  inBatches([w(40000), w(40000), w(10)], true)
+    .map((b) => b.length),
+  inBatches([w(40000), w(40000)], false)
+    .map((b) => b.length),
+]));
+""")
+    assert got == [[500, 1], [1, 2], [2]]

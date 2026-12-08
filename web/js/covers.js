@@ -741,6 +741,13 @@ function libraryBooks(data, names) {
 }
 
 async function libraryPage(who) {
+  // taken from the account (onSynced()): the
+  // stars, readings and bookmarks drawn again in
+  // place; while the page is built, kept for after
+  const taken = [];
+  let update = null;
+  onSynced((keys) => update ? update(keys)
+    : taken.push(...keys));
   const [data, recent, marked] = await Promise.all([
     api("library"),
     api("recent?n=0").catch(() => ({ items: [] })),
@@ -842,73 +849,85 @@ async function libraryPage(who) {
     reading: h("div"),
     bookmarks: h("div"),
   };
+  const count = (k) => h("span", { class: "count" },
+    String(k));
+  const setCount = (el, k) => {
+    el.textContent = String(k);
+    el.hidden = !k;
+  };
+  const readCount = count(0);
+  const markCount = count(0);
   // being read: each opens where it was left
-  const reading = readingBooks(data, recent.items);
-  const readList = h("ul",
-    { class: "shelf covers" });
-  for (const r of reading) {
-    const row = libraryRow(r.b, r.by);
-    setRoute(row, "/read/" + enc(r.at));
-    const meta = row.querySelector(".meta");
-    const fill = h("span");
-    fill.style.width = r.progress + "%";
-    meta.lang = LANG;
-    meta.replaceChildren(
-      (r.part ? t("lib.part", r.part) : "")
-        + r.progress + "%",
-      h("span", { class: "progress", role: "img",
-        "aria-label": r.progress + "%" }, fill));
-    const x = h("button", { type: "button",
-      class: "forget",
-      "aria-label": t("forget.title"),
-      title: t("forget.title") },
-    icon(ICONS.close));
-    x.addEventListener("click", async () => {
-      if (!await askForget(r.b.name)) return;
-      x.disabled = true;
-      try {
-        for (const n of r.names) await forget(n);
-      } catch (e) {
-        x.disabled = false;
-        return;
-      }
-      route();
-    });
-    readList.append(
-      bookItem(r.b, row, starBtn(r.b), x));
-  }
-  panes.reading.append(reading.length ? readList
-    : empty(t("lib.noread")));
+  const drawReading = (items) => {
+    const reading = readingBooks(data, items);
+    const readList = h("ul",
+      { class: "shelf covers" });
+    for (const r of reading) {
+      const row = libraryRow(r.b, r.by);
+      setRoute(row, "/read/" + enc(r.at));
+      const meta = row.querySelector(".meta");
+      const fill = h("span");
+      fill.style.width = r.progress + "%";
+      meta.lang = LANG;
+      meta.replaceChildren(
+        (r.part ? t("lib.part", r.part) : "")
+          + r.progress + "%",
+        h("span", { class: "progress", role: "img",
+          "aria-label": r.progress + "%" }, fill));
+      const x = h("button", { type: "button",
+        class: "forget",
+        "aria-label": t("forget.title"),
+        title: t("forget.title") },
+      icon(ICONS.close));
+      x.addEventListener("click", async () => {
+        if (!await askForget(r.b.name)) return;
+        x.disabled = true;
+        try {
+          for (const n of r.names) await forget(n);
+        } catch (e) {
+          x.disabled = false;
+          return;
+        }
+        route();
+      });
+      readList.append(
+        bookItem(r.b, row, starBtn(r.b), x));
+    }
+    panes.reading.replaceChildren(reading.length
+      ? readList : empty(t("lib.noread")));
+    setCount(readCount, reading.length);
+  };
   // the bookmarks, each opens at its line
-  const markList = h("ul", { class: "shelf" });
-  for (const x of marked.items) {
-    const row = h("a", { class: "row",
-      href: "/read/" + enc(x.name) + "?line="
-        + x.line },
-    icon(ICONS.book, "ico"),
-    h("span", { class: "name" }, x.title,
-      h("span", { class: "by" },
-        t("r.line", x.line) + (x.text
-          ? " · " + x.text : ""))));
-    const b = bookOfPart(data, x.name);
-    markList.append(b ? bookItem(b, row)
-      : h("li", {}, row));
-  }
-  panes.bookmarks.append(marked.items.length
-    ? markList : empty(t("lib.nomarks")));
+  const drawMarks = (items) => {
+    const markList = h("ul", { class: "shelf" });
+    for (const x of items) {
+      const row = h("a", { class: "row",
+        href: "/read/" + enc(x.name) + "?line="
+          + x.line },
+      icon(ICONS.book, "ico"),
+      h("span", { class: "name" }, x.title,
+        h("span", { class: "by" },
+          t("r.line", x.line) + (x.text
+            ? " · " + x.text : ""))));
+      const b = bookOfPart(data, x.name);
+      markList.append(b ? bookItem(b, row)
+        : h("li", {}, row));
+    }
+    panes.bookmarks.replaceChildren(items.length
+      ? markList : empty(t("lib.nomarks")));
+    setCount(markCount, items.length);
+  };
+  drawReading(recent.items);
+  drawMarks(marked.items);
   // the tabs
   const n = data.authors.reduce(
     (k, a) => k + a.books.length, 0);
-  const count = (k) => h("span", { class: "count" },
-    String(k));
   const starCount = count(0);
   const labels = {
     all: [t("lib.all"), count(n)],
     starred: [t("lib.starred"), starCount],
-    reading: [t("lib.reading"), reading.length
-      ? count(reading.length) : null],
-    bookmarks: [t("lib.marks"), marked.items.length
-      ? count(marked.items.length) : null],
+    reading: [t("lib.reading"), readCount],
+    bookmarks: [t("lib.marks"), markCount],
   };
   const tabs = h("div", { class: "lib-tabs",
     role: "tablist", "aria-label": t("nav.library") },
@@ -941,8 +960,7 @@ async function libraryPage(who) {
     const k = list.children.length;
     panes.starred.replaceChildren(k ? list
       : empty(t("lib.nostars")));
-    starCount.textContent = String(k);
-    starCount.hidden = !k;
+    setCount(starCount, k);
     buttons = buttons.filter((x) => x.isConnected);
     for (const x of buttons) {
       const on = stars.includes(x.dataset.name);
@@ -1085,6 +1103,29 @@ async function libraryPage(who) {
   if (at) requestAnimationFrame(() => toView(at));
   laterGroups(data.authors.slice(next), group,
     panes.all, chips);
+  update = async (keys) => {
+    if (!body.isConnected) return;
+    const has = (p) => keys.some(
+      (k) => k.startsWith(p));
+    if (keys.includes(STARS)) {
+      stars = starsHere();
+      drawStars();
+    }
+    if (has("nxgir-read:")) {
+      const r = await api("recent?n=0")
+        .catch(() => null);
+      if (r && body.isConnected) {
+        drawReading(r.items);
+        drawStars();
+      }
+    }
+    if (has("nxgir-marks:")) {
+      const m = await api("bookmarks")
+        .catch(() => null);
+      if (m && body.isConnected) drawMarks(m.items);
+    }
+  };
+  if (taken.length) update(taken);
 }
 
 // books of the Library built before the page is
