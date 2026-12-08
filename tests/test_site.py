@@ -575,6 +575,15 @@ def test_service_worker(built):
     sw = (out / "sw.js").read_text("utf-8")
     assert f'const BUILD = "{build}";' in sw
     assert 'BUILD = "dev"' not in sw
+    # a new build waits, warmed, until the page
+    # asks for it (takeBuild() in js/offline.js,
+    # from route() in app.js)
+    assert 'type === "take"' in sw
+    assert "await warm(cache)" in sw
+    js = (out / "js" / "offline.js").read_text("utf-8")
+    assert '{ type: "take" }' in js
+    app = (out / "app.js").read_text("utf-8")
+    assert "takeBuild(" in app
     # the list of what "Save for offline" keeps
     info = json.loads(
         (out / "offline.json").read_text("utf-8")

@@ -356,6 +356,9 @@ async function route() {
       return;
     }
   }
+  // a new build waiting: this page from it
+  if (takeBuild(shownHash || "",
+    pageNow().replace(/^\//, ""))) return;
   E.dirty = false;
   E.save = null;
   E.hash = "";

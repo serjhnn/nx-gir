@@ -51,23 +51,91 @@ function hearWorker() {
 }
 
 // the published site keeps what you open, and a new
-// build replaces the old one: the page reloads once
-// when the new worker takes over
+// build replaces the old one. The new build waits,
+// warmed (sw.js), until the page asks for it: at
+// once if it is there when the site opens and
+// nothing has been touched yet, out of the reader;
+// else the next page opened, not the reader's next
+// part (takeBuild(), from route()). The page then
+// loads anew when the new worker takes over.
+let newBuild = null;
+let touched = false;
+// the page loads anew when a worker takes over:
+// one was there when it opened, or it asked
+let takeOver = false;
+// how often a page left open looks for a new
+// build: each LOOK ms while it is shown, and when
+// it is shown again after LOOK_AGAIN ms
+const LOOK = 30 * 60e3;
+const LOOK_AGAIN = 10 * 60e3;
+
 function startWorker() {
   if (!hasWorker()) return;
-  const had = !!navigator.serviceWorker.controller;
+  takeOver = !!navigator.serviceWorker.controller;
   let reloading = false;
   navigator.serviceWorker.addEventListener(
     "controllerchange", () => {
-      if (!had || reloading) return;
+      if (!takeOver || reloading) return;
       reloading = true;
       location.reload();
     });
+  for (const ev of ["pointerdown", "keydown"]) {
+    addEventListener(ev, () => {
+      touched = true;
+    }, { capture: true, once: true, passive: true });
+  }
   navigator.serviceWorker.register(window.NXGIR_SW, {
     scope: "./", updateViaCache: "none" })
     .then((reg) => {
-      reg.update().catch(() => {});
+      const ready = () => {
+        if (!navigator.serviceWorker.controller
+          || !reg.waiting) return;
+        newBuild = reg.waiting;
+        if (!touched && !pageNow()
+          .startsWith("/read/")) takeBuild();
+      };
+      reg.addEventListener("updatefound", () => {
+        const w = reg.installing;
+        if (!w) return;
+        w.addEventListener("statechange", () => {
+          if (w.state === "installed") ready();
+        });
+      });
+      ready();
+      let looked = Date.now();
+      const look = () => {
+        looked = Date.now();
+        reg.update().catch(() => {});
+      };
+      look();
+      setInterval(() => {
+        if (!document.hidden) look();
+      }, LOOK);
+      document.addEventListener("visibilitychange",
+        () => {
+          if (!document.hidden
+            && Date.now() - looked > LOOK_AGAIN) look();
+        });
     }).catch(() => {});
+}
+
+// a new build waiting: the page asks for it and
+// is loaded anew (controllerchange, above; by
+// itself if that does not come). from: the page
+// shown before, to: the one opened (route()): from
+// a part of a book to another, not yet. True if
+// the page is being loaded anew.
+function takeBuild(from, to) {
+  // offline: the build kept goes on (the new one
+  // has not the books opened in the old)
+  if (!newBuild || !navigator.onLine) return false;
+  if (from && from.startsWith("read/")
+    && to.startsWith("read/")) return false;
+  takeOver = true;
+  newBuild.postMessage({ type: "take" });
+  newBuild = null;
+  setTimeout(() => location.reload(), 3000);
+  return true;
 }
 
 // saving every book is switched off for now (the

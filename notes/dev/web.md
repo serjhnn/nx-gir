@@ -248,7 +248,19 @@ static site.
   service worker `web/sw.js`, started by
   `startWorker()` on the published site only; the build
   writes its build id into it and `offline.json`, the
-  files "Save for offline" keeps (`offline_list()`)
+  files "Save for offline" keeps (`offline_list()`).
+  A new build (looked for at start, every `LOOK`
+  and when the tab is shown again) installs in the
+  background and warms its cache (`warm()`: what
+  the old build kept but the books, and `WARM`, the
+  data of the home page and the Library), then
+  waits: it takes over at once if the site was just
+  opened out of the reader and nothing touched,
+  else at the next page opened that is not the
+  reader's next part (`takeBuild()` in `route()`),
+  never offline; the page then loads anew. A worker
+  from before (no `proto` in `nxgir-meta`) cannot
+  ask: the new one takes over at once
 - The Notes page (`/notes`, `js/notes.js`, loaded
   by `need("notes")`; in `MORE` after Readings, so
   in the side menu and the phone's More): every

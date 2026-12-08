@@ -84,11 +84,73 @@ async function state() {
     complete: ok && !busy };
 }
 
+// A new build waits until the page asks for it
+// ("take", takeBuild() in js/offline.js): a book
+// being read goes on in the build it was opened
+// in, the next page opens in the new one. While it
+// waits it is warmed (warm()), so that page opens
+// at once. A worker from before this (no "proto" in
+// META) knows nothing of asking: the new build
+// takes over at once, as it did then.
+const PROTO = "2";
+// the data of the home page and the Library,
+// warmed even if not opened before
+const WARM = ["data/library.json",
+  "data/titles.json", "data/authors.json",
+  "data/shelf/index.json", "data/popular.json"];
+
+async function asks() {
+  const r = await (await caches.open(META))
+    .match("proto");
+  return Boolean(r) && await r.text() === PROTO;
+}
+
+// what the build before kept, and WARM, into this
+// build's cache, fetched again (asked "no-cache":
+// a file not changed costs only a check); not the
+// books, each fetched when opened. Six at a time;
+// a file that fails is just not kept.
+async function warm(cache) {
+  const todo = new Set(WARM.map((p) =>
+    new URL(p, self.registration.scope).href));
+  for (const k of await caches.keys()) {
+    if (k === NAME || k === META
+      || !k.startsWith("nxgir-")
+      || k.startsWith("nxgir-covers-")) continue;
+    for (const req of await (await caches.open(k))
+      .keys()) {
+      if (!req.url.includes("/data/book/")) {
+        todo.add(req.url);
+      }
+    }
+  }
+  const list = [...todo];
+  const work = async () => {
+    while (list.length) {
+      const url = list.pop();
+      try {
+        if (await cache.match(url,
+          { ignoreSearch: true })) continue;
+        const r = await fetch(new Request(url,
+          { cache: "no-cache" }));
+        if (r.ok) await cache.put(url, r);
+      } catch (err) {
+        // offline or gone: fetched when asked
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, work));
+}
+
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
     const cache = await caches.open(NAME);
     await cache.addAll(SHELL.map(fresh));
-    await self.skipWaiting();
+    if (self.registration.active && await asks()) {
+      await warm(cache);
+    } else {
+      await self.skipWaiting();
+    }
   })());
 });
 
@@ -99,6 +161,8 @@ self.addEventListener("activate", (e) => {
         await caches.delete(k);
       }
     }
+    await (await caches.open(META)).put("proto",
+      new Response(PROTO));
     await self.clients.claim();
     // saved everything before: fill the new build too
     if ((await meta()).want) await saveAll();
@@ -163,7 +227,9 @@ async function saveAll() {
 
 self.addEventListener("message", (e) => {
   const type = e.data && e.data.type;
-  if (type === "status") {
+  if (type === "take") {
+    e.waitUntil(self.skipWaiting());
+  } else if (type === "status") {
     e.waitUntil(state().then(tell));
   } else if (type === "save") {
     e.waitUntil(meta().then((m) => meta({
