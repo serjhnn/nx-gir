@@ -1,26 +1,10 @@
 // nx-gir web: the blog (/blog), the comics
 // (/comics) and the Features page (/features).
-// Loaded before app.js (index.html).
+// Loaded when one of them opens (need("blog")
+// in app.js).
 "use strict";
 
 // -- blog --
-
-// the languages of the posts: LANGS in
-// nxgir_blog.py, with the page's own words
-const BLOG = {
-  hy: { name: "Հայերեն", title: "Բլոգ",
-    sub: "Նախագրի նորություններն ու գրառումները",
-    home: "← Գլխավոր", none: "Գրառումներ դեռ չկան։",
-    read: "Կարդալ →", all: "Բոլորը" },
-  en: { name: "English", title: "Blog",
-    sub: "News and notes from nxGir",
-    home: "← Home", none: "No posts yet.",
-    read: "Read →", all: "All" },
-  ru: { name: "Русский", title: "Блог",
-    sub: "Новости и заметки nxGir",
-    home: "← Главная", none: "Записей пока нет.",
-    read: "Читать →", all: "Все" },
-};
 
 // the themes of the posts: THEMES in nxgir_blog.py;
 // each has a sub page, /blog/theme/<name>
@@ -34,63 +18,6 @@ const BLOG_THEMES = {
   tech: { hy: "Տեխնիկական", en: "Technical",
     ru: "Техническое" },
 };
-
-const MONTHS_HY = ["հունվարի", "փետրվարի",
-  "մարտի", "ապրիլի", "մայիսի", "հունիսի",
-  "հուլիսի", "օգոստոսի", "սեպտեմբերի",
-  "հոկտեմբերի", "նոյեմբերի", "դեկտեմբերի"];
-
-const MONTHS_RU = ["января", "февраля", "марта",
-  "апреля", "мая", "июня", "июля", "августа",
-  "сентября", "октября", "ноября", "декабря"];
-
-// "2026-11-07" in lang, with the year
-function longDay(iso, lang) {
-  const d = isoDate(iso);
-  const n = d.getUTCDate();
-  const m = d.getUTCMonth();
-  const y = d.getUTCFullYear();
-  if (lang === "hy") {
-    return y + " թ. " + MONTHS_HY[m] + " " + n;
-  }
-  if (lang === "ru") {
-    return n + " " + MONTHS_RU[m] + " " + y;
-  }
-  return day(iso, true);
-}
-
-// The meanings of words have a language picker of
-// their own; one picked there is kept until the
-// language of the site changes. Every other page
-// is in the language of the address (the language
-// slider is the only picker).
-const pagePick = {};
-
-window.addEventListener("langchange", () => {
-  for (const k of Object.keys(pagePick)) {
-    delete pagePick[k];
-  }
-});
-
-// the pickers' own languages once kept in the
-// browser: the address says it now
-try {
-  for (const k of ["nxgir-blog-lang",
-    "nxgir-author-lang", "nxgir-lang"]) {
-    localStorage.removeItem(k);
-  }
-} catch (e) {}
-
-// the language of the blog's pages: the site's
-function blogLang() {
-  return LANG;
-}
-
-// a post's version in lang, or its first one
-function version(p, lang) {
-  return p.versions.find((v) => v.lang === lang)
-    || p.versions[0];
-}
 
 // the places a post or series names, as links to the
 // map: the names (by id) come from the map's data;

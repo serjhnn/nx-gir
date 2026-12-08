@@ -25,6 +25,61 @@ function day(iso, year) {
     (year ? " " + d.getUTCFullYear() : "");
 }
 
+const MONTHS_HY = ["հունվարի", "փետրվարի",
+  "մարտի", "ապրիլի", "մայիսի", "հունիսի",
+  "հուլիսի", "օգոստոսի", "սեպտեմբերի",
+  "հոկտեմբերի", "նոյեմբերի", "դեկտեմբերի"];
+
+const MONTHS_RU = ["января", "февраля", "марта",
+  "апреля", "мая", "июня", "июля", "августа",
+  "сентября", "октября", "ноября", "декабря"];
+
+// "2026-11-07" in lang, with the year
+function longDay(iso, lang) {
+  const d = isoDate(iso);
+  const n = d.getUTCDate();
+  const m = d.getUTCMonth();
+  const y = d.getUTCFullYear();
+  if (lang === "hy") {
+    return y + " թ. " + MONTHS_HY[m] + " " + n;
+  }
+  if (lang === "ru") {
+    return n + " " + MONTHS_RU[m] + " " + y;
+  }
+  return day(iso, true);
+}
+
+// -- shared with the blog (js/blog.js, loaded
+// later) and the map --
+
+// the languages of the posts: LANGS in
+// nxgir_blog.py, with the page's own words
+const BLOG = {
+  hy: { name: "Հայերեն", title: "Բլոգ",
+    sub: "Նախագրի նորություններն ու գրառումները",
+    home: "← Գլխավոր", none: "Գրառումներ դեռ չկան։",
+    read: "Կարդալ →", all: "Բոլորը" },
+  en: { name: "English", title: "Blog",
+    sub: "News and notes from nxGir",
+    home: "← Home", none: "No posts yet.",
+    read: "Read →", all: "All" },
+  ru: { name: "Русский", title: "Блог",
+    sub: "Новости и заметки nxGir",
+    home: "← Главная", none: "Записей пока нет.",
+    read: "Читать →", all: "Все" },
+};
+
+// the language of the blog's pages: the site's
+function blogLang() {
+  return LANG;
+}
+
+// a post's version in lang, or its first one
+function version(p, lang) {
+  return p.versions.find((v) => v.lang === lang)
+    || p.versions[0];
+}
+
 // days from start to iso (or today), the first 1
 function dayNo(start, iso) {
   const end = iso ? isoDate(iso)
@@ -84,7 +139,9 @@ function eventList(data, kind) {
 }
 
 async function timelinePage() {
-  const data = await api("timeline");
+  // its meter is the Statistics page's
+  const [data] = await Promise.all([api("timeline"),
+    need("stats")]);
   document.title = t("nav.timeline") + " · " + NAME;
   const stat = (n, label) => h("div", {},
     h("b", {}, String(n)), h("span", {}, label));

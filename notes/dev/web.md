@@ -42,8 +42,11 @@ static site.
   cards, Reference; `reader.js` the reader, word
   panel, reports, bookmarks, text look; `part.js`
   pages, contents, place, side by side, editing;
-  `blog.js` blog, comics, features; `stats.js`;
-  `offline.js`; lazy: `search.js`, `map.js`. In
+  `offline.js`; lazy: `search.js`, `map.js`,
+  `blog.js` blog, comics, features (the words and
+  dates it shares with the map and announcements,
+  `BLOG`, `longDay()`, in `news.js`), `stats.js`
+  (also for the Timeline's meter). In
   `web/app.js`: the search box, search from the
   reader, `route()`, `start()`. To find a function:
   `grep -n "function name(" web/app.js
@@ -155,6 +158,17 @@ static site.
   (`century_of()`) is written beside the kind and
   ages the cover (`bookAge()`, `data-age`: all look
   old, those up to the 9th century the most)
+- The Library opens quickly (measured on a
+  phone): its page asks for `LIBRARY_DATA` with
+  itself (`<link rel=preload>`, `preloads()` in
+  `build-site.py`); `libraryPage()` builds about a
+  screen of books (`LIB_FIRST`), the rest when idle
+  after the covers on screen are baked
+  (`laterGroups()`; all at once when a place in
+  the list is to be shown); a baked cover is kept
+  for the next visit in the cache
+  `nxgir-covers-<build>` (`keptCover()`,
+  `keepCover()`; published site only)
 - `scripts/nxgir_search.py`: search across the
   library (`/search`; the search box at the top of
   every page but the reader, kept in view on

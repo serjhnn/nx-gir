@@ -1,5 +1,6 @@
 // nx-gir web: the Statistics page (/stats).
-// Loaded before app.js (index.html).
+// Loaded when it opens (need("stats") in
+// app.js, and for the Timeline's meter).
 "use strict";
 
 // -- statistics --

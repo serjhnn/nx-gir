@@ -30,6 +30,28 @@ function loose(w) {
 const LANG_NAMES = { en: "English", hy: "Հայերեն" };
 const cache = new Map();
 
+// The meanings of words have a language picker of
+// their own; one picked there is kept until the
+// language of the site changes. Every other page
+// is in the language of the address (the language
+// slider is the only picker).
+const pagePick = {};
+
+window.addEventListener("langchange", () => {
+  for (const k of Object.keys(pagePick)) {
+    delete pagePick[k];
+  }
+});
+
+// the pickers' own languages once kept in the
+// browser: the address says it now
+try {
+  for (const k of ["nxgir-blog-lang",
+    "nxgir-author-lang", "nxgir-lang"]) {
+    localStorage.removeItem(k);
+  }
+} catch (e) {}
+
 // the language of the meanings of words: English
 // or Armenian (no Russian yet: English); the one
 // picked in the word panel, else the site's

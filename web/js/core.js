@@ -395,6 +395,8 @@ const LAZY = {
   visits: "js/visits.js",
   account: "js/account.js",
   notes: "js/notes.js",
+  blog: "js/blog.js",
+  stats: "js/stats.js",
 };
 const lazyLoads = {};
 function need(name) {

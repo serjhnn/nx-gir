@@ -96,10 +96,12 @@ by file.)
     writes their versions (`NXGIR_V`, static.js) and
     the worker keeps them at once (search works with
     no network).
-  - loaded at start, before app.js: `js/blog.js`
-    (blog, comics, features), `js/stats.js`,
+  - loaded at start, before app.js:
     `js/offline.js` (its worker listener now runs
-    from `start()`: `hearWorker()`).
+    from `start()`: `hearWorker()`). `js/blog.js`
+    (blog, comics, features) and `js/stats.js` were
+    too, now loaded when needed (`need("blog")`,
+    `need("stats")`), for a quicker Library.
   - Found on the way: `size()` and `roman()` were
     declared twice in app.js (the later one won
     silently); one of each kept, the one in use.

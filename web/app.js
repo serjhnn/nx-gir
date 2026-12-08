@@ -413,10 +413,12 @@ async function route() {
       await timelinePage();
     } else if (hash === "blog"
       || hash.startsWith("blog/")) {
+      await need("blog");
       await blogPage(decodeURIComponent(
         hash.slice(5)));
     } else if (hash === "comics"
       || hash.startsWith("comics/")) {
+      await need("blog");
       await comicsPage(decodeURIComponent(
         hash.slice(7)));
     } else if (hash.startsWith("3d/")) {
@@ -434,6 +436,7 @@ async function route() {
       await mapPage(decodeURIComponent(hash.slice(4)));
     } else if (hash === "features"
       || hash.startsWith("features/")) {
+      await need("blog");
       await featuresPage(hash.slice(9));
     } else if (hash === "reference") {
       await referencePage();
@@ -446,6 +449,7 @@ async function route() {
       || hash.startsWith("news/")) {
       newsPage(decodeURIComponent(hash.slice(5)));
     } else if (hash === "stats") {
+      await need("stats");
       await statsPage();
     } else if (hash === "offline") {
       await offlinePage();

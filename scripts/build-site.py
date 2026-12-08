@@ -486,15 +486,40 @@ def search_files(data, app):
             )
 
 
+def build_of(out):
+    """The build id, as static.js names it."""
+    return re.search(
+        r'NXGIR_BUILD = "(\w+)"',
+        (out / "static.js").read_text("utf-8"),
+    ).group(1)
+
+
+# the files the Library fetches first (libraryPage()
+# in js/covers.js, knownBooks() in js/cards.js,
+# data/titles.json in js/core.js): asked for by its
+# page with the page, not after all the scripts
+LIBRARY_DATA = ("library", "titles", "authors")
+
+
+def preloads(out, names):
+    """<link rel=preload> lines for data/<name>.json,
+    at the address json() in js/core.js asks for."""
+    if not names:
+        return ""
+    build = build_of(out)
+    return "".join(
+        '<link rel="preload" as="fetch" crossorigin'
+        f' href="data/{n}.json?b={build}">\n'
+        for n in names
+    )
+
+
 def offline_list(out):
     """offline.json: the build and every file the
     service worker keeps when asked to save the
     whole site, [path, bytes] (web/sw.js). The pages
     for search engines are not in it."""
-    build = re.search(
-        r'NXGIR_BUILD = "(\w+)"',
-        (out / "static.js").read_text("utf-8"),
-    ).group(1)
+    build = build_of(out)
     files = []
     for p in sorted(out.rglob("*")):
         rel = p.relative_to(out).as_posix()
@@ -1015,6 +1040,7 @@ def route_page(out, path, text, alt="", lang="hy", **kw):
         f'<link rel="canonical" href="{canon}">\n'
         + alt
         + head
+        + preloads(out, kw.get("preload", ()))
         + "</head>",
         1,
     )
@@ -1567,6 +1593,7 @@ def author_page(out, app, author, books, ids, names):
             [b["title"] for b in author["books"]],
         ),
         text="\n".join(body),
+        preload=LIBRARY_DATA,
         og_type="profile",
         kind="ProfilePage",
         ld={
@@ -1628,6 +1655,7 @@ def hub_pages(out, app, dirs):
         text="<p>Grabar (Classical Armenian) books,"
         " by author, with Modern Armenian"
         " translations.</p>\n" + "\n".join(body),
+        preload=LIBRARY_DATA,
     )
     links = [("hy/library", "Library")] + more
     links.append(cards_page(out, app))

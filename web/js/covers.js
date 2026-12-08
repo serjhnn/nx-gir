@@ -47,6 +47,50 @@ async function coverTile(src, size, px) {
   return coverTiles.get(key);
 }
 
+// baked covers kept for the next visit, on the
+// published site only (a build of its own: its
+// style.css, so a new build bakes them again; the
+// service worker also clears other builds' caches)
+let coverStore;
+
+function coverCache() {
+  if (coverStore === undefined) {
+    coverStore = null;
+    if (STATIC && BUILD && "caches" in window) {
+      const name = "nxgir-covers-" + BUILD;
+      coverStore = caches.open(name).then(async (c) => {
+        for (const k of await caches.keys()) {
+          if (k.startsWith("nxgir-covers-")
+            && k !== name) caches.delete(k);
+        }
+        return c;
+      }).catch(() => null);
+    }
+  }
+  return coverStore;
+}
+
+function coverUrl(key) {
+  return "/covers-baked/" + encodeURIComponent(key);
+}
+
+async function keptCover(key) {
+  try {
+    const c = await coverCache();
+    const r = c && await c.match(coverUrl(key));
+    return r ? await r.text() : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+async function keepCover(key, url) {
+  try {
+    const c = await coverCache();
+    if (c) await c.put(coverUrl(key), new Response(url));
+  } catch (e) {}
+}
+
 async function bakeCover(el) {
   const art = el.firstElementChild;
   const w = el.clientWidth;
@@ -62,6 +106,10 @@ async function bakeCover(el) {
   const px = Math.min(2, devicePixelRatio || 1);
   const key = [el.dataset.id, color, w, ht, px]
     .join("|");
+  if (!coverBaked.has(key)) {
+    const kept = await keptCover(key);
+    if (kept) coverBaked.set(key, kept);
+  }
   if (!coverBaked.has(key)) {
     const c = document.createElement("canvas");
     c.width = Math.round(w * px);
@@ -96,6 +144,7 @@ async function bakeCover(el) {
     // opaque: a JPEG, quicker to make than a WebP
     coverBaked.set(key, c.toDataURL("image/jpeg",
       0.9));
+    keepCover(key, coverBaked.get(key));
   }
   el.style.setProperty("--baked",
     "url(" + coverBaked.get(key) + ")");
@@ -444,6 +493,7 @@ function kindChips(data, names) {
     list.append(c);
   };
   const show = (on) => {
+    shown = on;
     for (const c of list.children) {
       c.setAttribute("aria-pressed",
         String((c.dataset.k || "") === on));
@@ -467,6 +517,11 @@ function kindChips(data, names) {
       sec.hidden = !sec.querySelector(
         "li[data-kind]:not([hidden])");
     }
+  };
+  // books added after (laterGroups()): the same
+  let shown = "";
+  drop.refilter = () => {
+    if (shown) show(shown);
   };
   chip("", t("lib.allkinds"), total);
   for (const k of data.kinds || []) {
@@ -672,8 +727,8 @@ async function libraryPage(who) {
   // what the find box finds: authors and books, in
   // the order shown (libraryFind())
   const finds = [];
-  // the panes, one per tab
-  const groups = data.authors.map((a) => {
+  // the panes, one per tab; an author's section
+  const group = (a) => {
     const id = a.folder.split("/").pop();
     const list = h("ul", { class: "shelf covers" });
     // co-authors of all its books go in the
@@ -709,10 +764,26 @@ async function libraryPage(who) {
     ids: [id, ...co.map((c) => c.id)] }, ...rows);
     return h("section", { class: "author",
       id: "author-" + id }, head, list);
-  });
+  };
+  // the first screen of books now, the others when
+  // the page is idle (laterGroups()); all now when
+  // a place in the list is to be shown (an author,
+  // or where it was left: backToPlace())
+  const all = who || restoreY
+    || (history.state && history.state.y);
+  const chips = kindChips(data, kindNames);
+  const first = [];
+  let k = 0;
+  let next = 0;
+  while (next < data.authors.length
+    && (all || k < LIB_FIRST)) {
+    k += data.authors[next].books.length;
+    first.push(group(data.authors[next]));
+    next += 1;
+  }
   const panes = {
-    all: h("div", {}, groups.length
-      ? [kindChips(data, kindNames), ...groups]
+    all: h("div", {}, first.length
+      ? [chips, ...first]
       : empty(t("lib.none"))),
     starred: h("div"),
     reading: h("div"),
@@ -959,6 +1030,39 @@ async function libraryPage(who) {
   // after setStick() has measured the find box
   // (withSearch(), the frame before)
   if (at) requestAnimationFrame(() => toView(at));
+  laterGroups(data.authors.slice(next), group,
+    panes.all, chips);
+}
+
+// books of the Library built before the page is
+// shown, about a screen of them in the grid
+const LIB_FIRST = 24;
+
+// the other authors of the Library (libraryPage()),
+// a few at a time when the page is idle, in order,
+// so the find box finds them as they come, after
+// the covers waiting to be baked (bakeNext()); the
+// kind chosen (kindChips()) shows on them too
+function laterGroups(rest, group, pane, chips) {
+  const idle = window.requestIdleCallback
+    || ((f) => setTimeout(() => f(null), 16));
+  const more = () => idle(() => {
+    if (!pane.isConnected) return;
+    // the covers on the screen baked first
+    if (coverQueue.length || coverPump) {
+      more();
+      return;
+    }
+    let k = 0;
+    while (rest.length && k < LIB_FIRST) {
+      const a = rest.shift();
+      k += a.books.length;
+      pane.append(group(a));
+    }
+    chips.refilter();
+    if (rest.length) more();
+  }, { timeout: 200 });
+  if (rest.length) more();
 }
 
 // The Library's find box: authors and books whose
