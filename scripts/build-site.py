@@ -2,8 +2,10 @@
 """Build the published, read-only copy of the web
 reader: plain files for GitHub Pages, no server.
 
-    scripts/build-site.py [--zip] [--app DIR] [OUT]
-        (OUT: site/ by default)
+    scripts/build-site.py [--zip] [--covers]
+        [--app DIR] [OUT]
+        (OUT: site/ by default; --covers: the covers
+        baked as files, scripts/bake-covers.py)
 
 It holds the pages of web/ and, under data/, the
 answers `nxgir web` would give, worked out once with
@@ -129,6 +131,22 @@ import nxgir_map as nm  # noqa: E402
 import nxgir_popular as pop  # noqa: E402
 import nxgir_web as web  # noqa: E402
 
+
+def _script(name):
+    """A script of scripts/ with a dash in its name,
+    as a module."""
+    path = HERE / f"{name}.py"
+    spec = importlib.util.spec_from_file_location(
+        name.replace("-", "_"), path
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+# the covers baked as files (--covers)
+BAKE = _script("bake-covers")
+
 # files the words are spread over, per language;
 # as BUCKETS in web/js/core.js
 BUCKETS = 256
@@ -213,7 +231,9 @@ NOT_SAVED = NOT_OFFLINE + (
 )
 
 
-def pages(out, counter=GOATCOUNTER, download=False):
+def pages(
+    out, counter=GOATCOUNTER, download=False, covers=False
+):
     """The pages of web/, told to read the files, and
     where to count visits (counter: a GoatCounter
     code, or "").
@@ -245,6 +265,12 @@ def pages(out, counter=GOATCOUNTER, download=False):
             else ""
         )
         + 'window.NXGIR_SW = "sw.js";\n'
+        # the covers baked as files (bake_covers())
+        + (
+            f'window.NXGIR_COVERS = "{BAKE.FOLDER}/";\n'
+            if covers
+            else ""
+        )
         # sign in (js/account.js): not in a copy read
         # with no network (offline_static())
         + "window.NXGIR_ACCOUNTS = true;\n"
@@ -328,6 +354,7 @@ def build(
     authors=web.author_info.AUTHORS,
     zip_site=False,
     counts=None,
+    covers=False,
 ):
     """Write the site for files [(name, size, path)],
     the events of timeline (timeline.tsv), the
@@ -335,8 +362,10 @@ def build(
     (features/) into out; with zip_site, also the
     site as one zip file (offline_zip()); counts,
     the visit counter's numbers for the ids of the
-    Library (popular()), or None for none. Returns
-    (books, folders, words)."""
+    Library (popular()), or None for none; with
+    covers, the art of the covers baked as files
+    (scripts/bake-covers.py, needs node and
+    Playwright). Returns (books, folders, words)."""
     start = time.monotonic()
     out = Path(out)
     if out.exists():
@@ -348,7 +377,7 @@ def build(
         shutil.rmtree(out)
     out.mkdir(parents=True)
     (out / MARK).write_text("")
-    pages(out, download=zip_site)
+    pages(out, download=zip_site, covers=covers)
     data = out / "data"
     with tempfile.TemporaryDirectory() as tmp:
         # an empty state: positions stay at home
@@ -444,6 +473,9 @@ def build(
         data / "stats.json",
         stats(out, words, time.monotonic() - start),
     )
+    if covers:
+        n, size = BAKE.bake(out)
+        print(f"covers: {n}, {size / 1024:.0f} KB")
     offline_list(out)
     if zip_site:
         offline_zip(out)
@@ -2142,7 +2174,10 @@ def size(path):
 
 def main(argv):
     zip_site = "--zip" in argv
-    argv = [a for a in argv if a != "--zip"]
+    covers = "--covers" in argv
+    argv = [
+        a for a in argv if a not in ("--zip", "--covers")
+    ]
     app = None
     if "--app" in argv:
         i = argv.index("--app")
@@ -2154,6 +2189,7 @@ def main(argv):
         shelf_files(),
         zip_site=zip_site,
         counts=popular,
+        covers=covers,
     )
     print(
         f"{out}: {books} books, {dirs} folders,"

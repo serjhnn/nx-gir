@@ -91,6 +91,34 @@ async function keepCover(key, url) {
   } catch (e) {}
 }
 
+// covers baked by the build, as files
+// (scripts/bake-covers.py): NXGIR_COVERS is their
+// folder, with covers/<theme>/<book id>.webp; the
+// published site only. The art of a cover without
+// its words, which stay text over it
+const COVERS = window.NXGIR_COVERS || "";
+// the size they are baked at (CSS px, and twice as
+// many pixels): the largest cover, others scaled
+const COVER_W = 120;
+const COVER_PX = 2;
+
+// a cover's file: light, or dark where its wear is
+// darker and it is dimmed (style.css, --dim)
+function coverFile(el, css) {
+  const dark = parseFloat(css.getPropertyValue(
+    "--dim")) > 0;
+  return COVERS + (dark ? "dark/" : "light/")
+    + el.dataset.id + ".webp";
+}
+
+// a baked picture shown on a cover, its words
+// over it
+function showBaked(el, url) {
+  el.style.setProperty("--baked", "url(" + url + ")");
+  el.classList.add("baked");
+  el.classList.remove("wait");
+}
+
 async function bakeCover(el) {
   const art = el.firstElementChild;
   const w = el.clientWidth;
@@ -102,6 +130,21 @@ async function bakeCover(el) {
     return;
   }
   const css = getComputedStyle(art);
+  // its file: asked for at once (the browser fetches
+  // and decodes it off the page's work), drawn here
+  // only if there is none; the small covers of the
+  // Library's rows are plainer (style.css), drawn
+  if (COVERS && !el.dataset.drawn
+    && !el.closest(".lib-panes:not(.grid)")) {
+    const im = new Image();
+    im.src = coverFile(el, css);
+    im.decode().then(() => showBaked(el, im.src), () => {
+      el.dataset.drawn = "1";
+      coverQueue.push(el);
+      bakeNext();
+    });
+    return;
+  }
   const color = css.backgroundColor;
   const px = Math.min(2, devicePixelRatio || 1);
   const key = [el.dataset.id, color, w, ht, px]
@@ -111,45 +154,55 @@ async function bakeCover(el) {
     if (kept) coverBaked.set(key, kept);
   }
   if (!coverBaked.has(key)) {
-    const c = document.createElement("canvas");
-    c.width = Math.round(w * px);
-    c.height = Math.round(ht * px);
-    const g = c.getContext("2d");
-    g.fillStyle = color;
-    g.fillRect(0, 0, c.width, c.height);
-    const num = (v) => parseFloat(
-      css.getPropertyValue(v)) || 0;
-    for (const [v, size, x, y] of COVER_TILES) {
-      const [layer] = svgLayers(
-        css.getPropertyValue(v));
-      if (!layer) continue;
-      const s = typeof size === "number" ? size
-        : num(size);
-      if (!s) continue;
-      const tile = await coverTile(layer.src, s, px);
-      // tiles from the layer's place, as CSS repeats
-      // them both ways
-      const x0 = (num(x) % s) - s;
-      const y0 = (num(y) % s) - s;
-      for (let tx = x0; tx < w; tx += s) {
-        for (let ty = y0; ty < ht; ty += s) {
-          g.drawImage(tile, tx * px, ty * px,
-            s * px, s * px);
-        }
-      }
-    }
-    coverLight(g, css, w, ht, px);
-    await coverFrame(g, art, css, w, ht, px);
-    coverWear(g, css, w, ht, px);
+    const c = await drawCover(el, w, ht, px);
     // opaque: a JPEG, quicker to make than a WebP
     coverBaked.set(key, c.toDataURL("image/jpeg",
       0.9));
     keepCover(key, coverBaked.get(key));
   }
-  el.style.setProperty("--baked",
-    "url(" + coverBaked.get(key) + ")");
-  el.classList.add("baked");
-  el.classList.remove("wait");
+  showBaked(el, coverBaked.get(key));
+}
+
+// a cover's art (not its words) on a canvas of w x
+// ht CSS px, px pixels each: the leather, its
+// textures, its color, its light (coverLight()),
+// its gold frame (coverFrame()) and its wear
+// (coverWear()); also what the build bakes
+// (scripts/bake-covers.js)
+async function drawCover(el, w, ht, px) {
+  const art = el.firstElementChild;
+  const css = getComputedStyle(art);
+  const c = document.createElement("canvas");
+  c.width = Math.round(w * px);
+  c.height = Math.round(ht * px);
+  const g = c.getContext("2d");
+  g.fillStyle = css.backgroundColor;
+  g.fillRect(0, 0, c.width, c.height);
+  const num = (v) => parseFloat(
+    css.getPropertyValue(v)) || 0;
+  for (const [v, size, x, y] of COVER_TILES) {
+    const [layer] = svgLayers(
+      css.getPropertyValue(v));
+    if (!layer) continue;
+    const s = typeof size === "number" ? size
+      : num(size);
+    if (!s) continue;
+    const tile = await coverTile(layer.src, s, px);
+    // tiles from the layer's place, as CSS repeats
+    // them both ways
+    const x0 = (num(x) % s) - s;
+    const y0 = (num(y) % s) - s;
+    for (let tx = x0; tx < w; tx += s) {
+      for (let ty = y0; ty < ht; ty += s) {
+        g.drawImage(tile, tx * px, ty * px,
+          s * px, s * px);
+      }
+    }
+  }
+  coverLight(g, css, w, ht, px);
+  await coverFrame(g, art, css, w, ht, px);
+  coverWear(g, css, w, ht, px);
+  return c;
 }
 
 // the light of a cover (--l-shade, --l-patina,

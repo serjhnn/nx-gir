@@ -165,10 +165,13 @@ static site.
   screen of books (`LIB_FIRST`), the rest when idle
   after the covers on screen are baked
   (`laterGroups()`; all at once when a place in
-  the list is to be shown); a baked cover is kept
-  for the next visit in the cache
-  `nxgir-covers-<build>` (`keptCover()`,
-  `keepCover()`; published site only)
+  the list is to be shown); the published site
+  shows the covers baked by the build
+  (`--covers`, `covers/<theme>/<id>.webp`,
+  `notes/covers.md`), a cover drawn in the page
+  (none baked, the Library's rows) is kept for the
+  next visit in the cache `nxgir-covers-<build>`
+  (`keptCover()`, `keepCover()`)
 - `scripts/nxgir_search.py`: search across the
   library (`/search`; the search box at the top of
   every page but the reader, kept in view on

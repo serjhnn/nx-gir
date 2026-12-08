@@ -131,6 +131,56 @@ then again baked cost more than not baking.
 
 Not measured on a phone yet.
 
+## Baked at build time (December 2026)
+
+Measured on a phone (Playwright's Pixel 7, CPU 4x
+slower), drawing a cover in the page cost about
+60 ms; most of it was turning the canvas into a
+JPEG (`toDataURL`, 40%), then stamping the tiles
+(700 `drawImage` for 37 covers) and the frame.
+Fetching the textures was little (100 ms for all,
+once). Two cheaper ways in the page did not help:
+the canvas shown as it is (no JPEG) and one
+pattern fill per texture were no quicker, slower
+on the home page (37 live canvases).
+
+So the build draws them (`build-site.py --covers`,
+`scripts/bake-covers.py` and `.js`): the site's
+own `drawCover()` in Chromium, each book at the
+largest size (120 x 180 CSS px, 2 pixels each:
+`COVER_W`, `COVER_PX`), light and dark (the colors
+of the kinds are the same in every theme; only the
+wear and `--dim` change), WebP of quality 0.2:
+`covers/<theme>/<id>.webp`, 2.3 KB each, 512 KB
+for 111 books. The art only: the words stay text
+over it (each language, sharp at any size). The
+page asks for a cover's file as it comes near the
+screen, all at once, and the browser fetches and
+decodes them off the page's work (`bakeCover()`,
+`NXGIR_COVERS`); with no file it draws as before.
+The small covers of the Library's rows are plainer
+(no scratches, no worn gold): still drawn.
+
+Quality: 0.2 keeps an old leather book; the grain
+is a little softer than drawn. 0.3 was 2.9 KB,
+0.1 lost the grain (plastic), the JPEG of 0.9 the
+page made was 17.6 KB.
+
+Covers on the screen drawn (ms), median of 5,
+the built site served as GitHub Pages does:
+
+| page, visit | drawn | baked |
+|---|---|---|
+| Library, phone 4G, first | 1774 | 1334 |
+| Library, slow phone, first | 3845 | 3245 |
+| home, phone 4G, first | 3291 | 2464 |
+| home, phone 4G, again | 2029 | 1531 |
+| home, slow phone, first | 7501 | 4898 |
+| home, desktop, first | 913 | 551 |
+
+The time the page is blocked fell by about half on
+a phone's first visit (Library 955 -> 518 ms).
+
 ## Pitfalls
 
 - With `content-visibility: auto` the size must not

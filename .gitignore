@@ -5,3 +5,6 @@ __pycache__/
 site/
 blender/cache/
 blender/out/
+
+# Playwright for the covers (pages.yml)
+scripts/node_modules/

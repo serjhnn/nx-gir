@@ -217,7 +217,7 @@ def test_pages_workflow_token():
     yml = (ROOT / ".github/workflows/pages.yml").read_text()
     assert "schedule:" in yml
     assert yml.count("secrets.GOATCOUNTER_TOKEN") == 1
-    run = yml.index("build-site.py site")
+    run = yml.index("build-site.py --covers site")
     assert yml.index("GOATCOUNTER_TOKEN", run) > run
 
 
@@ -1001,3 +1001,112 @@ def test_app_scripts_in_the_build(built):
         for n in bs.web.lazy_scripts(built)
     }
     assert "js/search.js" in v
+
+
+def test_pages_covers(tmp_path):
+    # with --covers static.js names the folder of the
+    # baked covers (bakeCover() in js/covers.js)
+    on = tmp_path / "on"
+    on.mkdir()
+    bs.pages(on, covers=True)
+    js = (on / "static.js").read_text("utf-8")
+    assert 'NXGIR_COVERS = "covers/"' in js
+    off = tmp_path / "off"
+    off.mkdir()
+    bs.pages(off)
+    js = (off / "static.js").read_text("utf-8")
+    assert "NXGIR_COVERS" not in js
+
+
+def test_library_preloads(built):
+    # the Library's pages ask for its data with
+    # themselves, at the address json() asks for
+    build = bs.build_of(built)
+    for path in ("hy/library", "hy/library/john"):
+        page = built / path / "index.html"
+        if not page.exists():
+            continue
+        html = page.read_text("utf-8")
+        for name in bs.LIBRARY_DATA:
+            assert (
+                '<link rel="preload" as="fetch"'
+                f' crossorigin href="data/{name}.json'
+                f'?b={build}">'
+            ) in html, (path, name)
+    about = (
+        built / "hy" / "about" / "index.html"
+    ).read_text("utf-8")
+    assert 'as="fetch"' not in about
+
+
+def bake_line(theme, bid, data=b"RIFF"):
+    import base64
+
+    return json.dumps(
+        {
+            "theme": theme,
+            "id": bid,
+            "webp": base64.b64encode(data).decode(),
+        }
+    )
+
+
+def test_bake_write(tmp_path):
+    # each cover in its theme's folder, by its id
+    lines = [
+        bake_line("light", "a/1-x", b"one"),
+        bake_line("dark", "a/1-x", b"two!"),
+        "",
+    ]
+    assert bs.BAKE.write(tmp_path, lines) == (2, 7)
+    c = tmp_path / "covers"
+    assert (c / "light/a/1-x.webp").read_bytes() == b"one"
+    assert (c / "dark/a/1-x.webp").read_bytes() == b"two!"
+    # nothing outside the folder, no other theme
+    for bad in (
+        bake_line("light", "../x"),
+        bake_line("light", "/x"),
+        bake_line("sepia", "a/1-x"),
+    ):
+        with pytest.raises(ValueError):
+            bs.BAKE.write(tmp_path, [bad])
+
+
+def has_playwright():
+    if not shutil.which("node"):
+        return False
+    r = subprocess.run(
+        ["node", "-e", "require('playwright')"],
+        capture_output=True,
+        cwd=ROOT / "scripts",
+    )
+    return r.returncode == 0
+
+
+def test_bake_covers(tmp_path):
+    # the covers drawn by the site's own code in a
+    # browser, light and dark, as WebP; a book of
+    # the Library (LIBRARY.tsv names it)
+    if not has_playwright():
+        pytest.skip("no node with Playwright")
+    name = "grabar/smbat-sparapet/1-datastanagirk/01.txt"
+    path = ROOT / "books" / name
+    out = tmp_path / "site"
+    bs.build(out, [(name, 1, path)], covers=True)
+    lib = json.loads(
+        (out / "data" / "library.json").read_text("utf-8")
+    )
+    ids = [
+        b["id"] for a in lib["authors"] for b in a["books"]
+    ]
+    assert ids
+    for theme in bs.BAKE.THEMES:
+        for bid in ids:
+            f = out / "covers" / theme / f"{bid}.webp"
+            data = f.read_bytes()
+            assert (
+                data[:4] == b"RIFF"
+                and data[8:12] == b"WEBP"
+            )
+    offline = (out / "offline.json").read_text("utf-8")
+    assert f"covers/light/{ids[0]}.webp" in offline
