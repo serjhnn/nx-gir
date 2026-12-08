@@ -171,7 +171,10 @@ static site.
   `notes/covers.md`), a cover drawn in the page
   (none baked, the Library's rows) is kept for the
   next visit in the cache `nxgir-covers-<build>`
-  (`keptCover()`, `keepCover()`)
+  (`keptCover()`, `keepCover()`). What was measured
+  and tried, with the tools
+  (`scripts/measure-load.js`,
+  `scripts/serve-pages.js`): `notes/perf-library.md`
 - `scripts/nxgir_search.py`: search across the
   library (`/search`; the search box at the top of
   every page but the reader, kept in view on

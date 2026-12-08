@@ -70,6 +70,12 @@ app.
   pages change. The video is not kept in git. How to
   run it and the pitfalls: `notes/video.md` (read it
   first)
+- `scripts/measure-load.js`, `scripts/serve-pages.js`:
+  how soon a page shows its covers, on a phone and a
+  desktop (Playwright, network and CPU slowed), the
+  real site or two built copies served as GitHub
+  Pages does; the numbers so far and how to read
+  them: `notes/perf-library.md`
 - `scripts/render-font.py`: makes nxGir Bolorgir
   (`web/fonts/bolorgir-400-normal.woff2`), our own
   calligraphic font: Noto's letters written again

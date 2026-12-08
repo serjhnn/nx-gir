@@ -133,6 +133,9 @@ Not measured on a phone yet.
 
 ## Baked at build time (December 2026)
 
+The whole story of the Library's speed, with every
+measurement: `notes/perf-library.md`.
+
 Measured on a phone (Playwright's Pixel 7, CPU 4x
 slower), drawing a cover in the page cost about
 60 ms; most of it was turning the canvas into a
