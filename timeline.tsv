@@ -183,4 +183,5 @@
 2026-12-06	Translation	*	The third part of Narekatsi's Book of Lamentations in modern Armenian	All 1,795 lines of part 3 (chapters 75–95) translated line for line by GPT-6; the machine draft is open for human review.	grabar/grigor-narekatsi/1-matean-voghbergutyan/03.txt
 2026-12-07	Translation	*	Parts 2–7 of Grigor Tatevatsi's Winter volume in modern Armenian	Six parts of the Winter Sermons, 7,942 reader lines from the Nativity to sermon 67, translated line for line by GPT-6; a machine draft, not yet human-reviewed.	grabar/grigor-tatevatsi/2-dzmeran-hator/02.txt
 next	Translation		All of Amaran hator in modern Armenian	Then the other works of Grigor Tatevatsi.	
-next	Site		A contents page for each book	What each part of a book is about.	
+next	Site		A contents page for each book	What each part of a book is about.
+2026-12-08	Translation	*	The Parthian Canons of Gregory the Illuminator in modern Armenian	The 118 numbered questions and answers, 126 reader lines with headings and blanks, translated line for line by GPT-6; a machine draft, not yet human-reviewed.	grabar/grigor-lusavorich/2-kanonk-parthevi/01.txt
