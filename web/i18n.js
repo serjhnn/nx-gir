@@ -241,9 +241,6 @@ const UI = {
     "mapb.go": "Բացել քարտեզը →",
     "top.about": "Նախագծի մասին →",
     "board.label": "Գրադարանի գրքերի քարտեզը",
-    "board.in": "Մոտեցնել",
-    "board.out": "Հեռացնել",
-    "board.all": "Ցույց տալ բոլորը",
     // readings
     "ago.now": "հենց նոր",
     "ago.min": (n) => n + " րոպե առաջ",
@@ -923,9 +920,6 @@ const UI = {
     "mapb.go": "Open the map →",
     "top.about": "About the project →",
     "board.label": "The map of the Library's books",
-    "board.in": "Zoom in",
-    "board.out": "Zoom out",
-    "board.all": "Show them all",
     // readings
     "ago.now": "just now",
     "ago.min": (n) => n + " min ago",
@@ -1618,9 +1612,6 @@ const UI = {
     "mapb.go": "Открыть карту →",
     "top.about": "О проекте →",
     "board.label": "Карта книг Библиотеки",
-    "board.in": "Приблизить",
-    "board.out": "Отдалить",
-    "board.all": "Показать все",
     // readings
     "ago.now": "только что",
     "ago.min": (n) => n + " мин. назад",

@@ -1131,13 +1131,14 @@ function topBanner() {
 // the top of the home page: a map of
 // all the Library's covers side by side, close,
 // no two of a colour touching (mixKinds()): moved
-// by a drag, zoomed by a pinch, ctrl + wheel, the
-// + and − buttons or the keys; a cover opens its
-// book, the untranslated ones dimmer; the books
-// float, and in winter it snows (snow()); the
-// Library's link is under it (homeFind()); null
-// with no books (books: libraryBooks()), then the picture
-// (topBanner())
+// by a drag, zoomed by a pinch, ctrl + wheel or
+// the keys; under the mouse a cover rises and a
+// wave of covers runs out from it (boardWave());
+// a cover opens its book, the untranslated ones
+// dimmer; the books float, and in winter it snows
+// (snow()); the Library's link is under it
+// (homeFind()); null with no books (books:
+// libraryBooks()), then the picture (topBanner())
 const BOARD_MAX = 2.5;
 function boardBanner(books) {
   if (!books.length) return null;
@@ -1169,22 +1170,53 @@ function boardBanner(books) {
   const view = h("div", { class: "board-view",
     tabindex: "0", role: "region",
     "aria-label": t("board.label") }, board);
-  const pan = panZoom(view, board);
-  const ctl = (label, text, fn) => {
-    const btn = h("button", { type: "button",
-      "aria-label": label, title: label }, text);
-    btn.addEventListener("click", fn);
-    return btn;
-  };
-  const banner = h("div", { class:
+  panZoom(view, board);
+  boardWave(view, board, cols);
+  return h("div", { class:
     "top-banner board-banner floating", lang: LANG },
-  view, snow(),
-  h("div", { class: "map-ctl board-ctl" },
-    ctl(t("board.in"), "+", () => pan.zoom(1.5)),
-    ctl(t("board.out"), "−",
-      () => pan.zoom(1 / 1.5)),
-    ctl(t("board.all"), "⌂", () => pan.fit())));
-  return banner;
+  view, snow());
+}
+
+// the wave under the mouse (boardBanner()): when
+// it comes onto a cover, the covers around it
+// within WAVE_R squares, nearest first, are
+// pushed out from it and back (CSS .wave, --wx,
+// --wy, --wt); not while dragging
+const WAVE_R = 5;
+function boardWave(view, board, cols) {
+  const sq = [...board.children];
+  let last = null;
+  view.addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse"
+      || view.classList.contains("dragging")) return;
+    const at = e.target.closest("a.square");
+    if (!at || at === last) return;
+    last = at;
+    const i = sq.indexOf(at);
+    const [c0, r0] = [i % cols, Math.floor(i / cols)];
+    sq.forEach((el, j) => {
+      const cover = el.firstChild;
+      if (j === i || !cover) return;
+      // a cover is half as high again as wide
+      const dx = j % cols - c0;
+      const dy = (Math.floor(j / cols) - r0) * 1.5;
+      const d = Math.hypot(dx, dy);
+      if (d > WAVE_R) return;
+      const push = 22 * (1 - d / (WAVE_R + 1));
+      const set = (k, v) =>
+        cover.style.setProperty(k, v);
+      set("--wx", (dx / d * push).toFixed(1) + "px");
+      set("--wy", (dy / d * push).toFixed(1) + "px");
+      set("--wt", Math.round(d * 70) + "ms");
+      // again from the start
+      cover.classList.remove("wave");
+      void cover.offsetWidth;
+      cover.classList.add("wave");
+    });
+  });
+  view.addEventListener("pointerleave", () => {
+    last = null;
+  });
 }
 
 // snow falling over the map in winter (December
@@ -1294,8 +1326,8 @@ function mixKinds(books, cols) {
 // wheel (a trackpad's pinch; the plain wheel
 // scrolls the page) and the keys; zoomed out to
 // show it whole at least, to start just filling
-// the box, in the middle; a click that ends a drag opens nothing.
-// Gives zoom(by) and fit()
+// the box, in the middle; a click that ends a
+// drag opens nothing
 function panZoom(view, stage) {
   const st = { x: 0, y: 0, s: 1 };
   // its size unzoomed (a transform leaves it)
@@ -1329,10 +1361,6 @@ function panZoom(view, stage) {
   };
   const mid = (by) => zoomAt(view.clientWidth / 2,
     view.clientHeight / 2, st.s * by);
-  const fit = () => {
-    st.s = least();
-    apply();
-  };
   // once it has a size: zoomed out to fill the
   // box, no more, in the middle
   const first = new ResizeObserver(() => {
@@ -1424,7 +1452,6 @@ function panZoom(view, stage) {
     } else return;
     e.preventDefault();
   });
-  return { zoom: mid, fit };
 }
 
 // a note on the About page: the site is being
