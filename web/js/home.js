@@ -1178,9 +1178,9 @@ function boardBanner(books) {
 }
 
 // waves on the map (boardBanner()): when the
-// mouse comes onto a cover, it rises, and its
-// neighbours a little with it, as if joined (NEAR
-// px), and a wave runs out from it as a ring,
+// mouse comes onto a cover, it rises with its
+// neighbours, as if joined (NEAR px); they sink
+// back (LIFT s) and it stays up; and a wave runs out from it as a ring,
 // slowly, fading in time and a little with
 // distance; each cover is pushed by every wave
 // passing it at once, so the waves overlap and meet like waves on water.
@@ -1197,6 +1197,7 @@ const WAVE = {
   start: 180, // px, the ring it is born as
 };
 const NEAR = 170;
+const LIFT = 0.4;
 function boardWave(view, board) {
   const calm = matchMedia(
     "(prefers-reduced-motion: reduce)").matches;
@@ -1205,6 +1206,7 @@ function boardWave(view, board) {
     cover: el.firstChild, x: 0, y: 0, pop: 0 }));
   const waves = [];
   let hot = null;
+  let hotAt = 0;
   let frame = 0;
   let placed = false;
   // the middles of the covers, on the unzoomed map
@@ -1241,12 +1243,16 @@ function boardWave(view, board) {
         vy += dy / d * hgt;
         up += hgt;
       }
-      // the one raised, and those near it less
-      const to = !hot ? 0 : it === hot ? 1
-        : 0.45 * Math.exp(-((it.x - hot.x) ** 2
-          + (it.y - hot.y) ** 2) / NEAR ** 2);
-      it.pop += (to - it.pop) * (calm ? 1 : 0.2);
-      if (Math.abs(to - it.pop) > 0.005) busy = true;
+      // the one raised, and those near it with it
+      // at first, sinking back
+      const near = !hot || it === hot || calm ? 0
+        : 0.8 * Math.exp(-((it.x - hot.x) ** 2
+          + (it.y - hot.y) ** 2) / NEAR ** 2
+          - (now - hotAt) / 1000 / LIFT);
+      const to = !hot ? 0 : it === hot ? 1 : near;
+      it.pop += (to - it.pop) * (calm ? 1 : 0.25);
+      if (Math.abs(to - it.pop) > 0.005
+        || near > 0.005) busy = true;
       else it.pop = to;
       it.cover.style.transform = "translate("
         + vx.toFixed(1) + "px, " + vy.toFixed(1)
@@ -1267,6 +1273,7 @@ function boardWave(view, board) {
     if (hot) hot.el.classList.remove("up");
     hot = it;
     if (it) it.el.classList.add("up");
+    hotAt = performance.now();
     if (it && !calm) {
       waves.push({ x: it.x, y: it.y,
         t: performance.now() });
