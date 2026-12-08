@@ -4161,7 +4161,9 @@ ht='100%' filter='url(%23n)'/></svg>");
 /* -- reader -- */
 
 body.reading main,
-body.reading .bar {
+body.reading .bar,
+:root.to-read main,
+:root.to-read .bar {
   max-width: 68rem;
 }
 
@@ -5046,6 +5048,30 @@ body.panel-open main {
   }
 }
 
+/* a laptop with two versions side by side: no room
+   for a third column, the word panel and Contents
+   come up from the bottom, as on a phone */
+@media (min-width: 64rem) and (max-width: 79.9375rem) {
+  .wide body.parallel .reader {
+    display: block;
+  }
+
+  .wide body.parallel .panel {
+    position: fixed;
+    top: auto;
+    left: var(--side-w);
+    max-height: 45vh;
+    border: 0;
+    border-top: 1px solid var(--rule);
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 -6px 24px var(--shadow);
+  }
+
+  .wide body.parallel.panel-open main {
+    padding-bottom: 50vh;
+  }
+}
+
 @media (min-width: 40rem) {
   .wide h1 {
     font-size: 2.4rem;
@@ -5180,7 +5206,9 @@ body.panel-open main {
 /* a computer: room for the word panel beside */
 @media (min-width: 64rem) {
   .wide body.reading.parallel main,
-  .wide body.reading.parallel .bar {
+  .wide body.reading.parallel .bar,
+  .wide main:is(.to-par *),
+  .wide .bar:is(.to-par *) {
     max-width: 100rem;
   }
 
@@ -7914,7 +7942,8 @@ button.cta-main {
   --side-w: 15.5rem;
 }
 
-:is(:root.side-rail, :root:has(body.reading)) {
+:is(:root.side-rail, :root.to-read,
+  :root:has(body.reading)) {
   --side-w: 4.4rem;
 }
 
@@ -8036,21 +8065,36 @@ button.cta-main {
   .wide .sidenav a[aria-current="page"] {
     border-color: var(--accent);
   }
-  /* the page, to the right of it */
-  .wide body:not(.reading) .menu-more {
+  /* its links are the menu (in the reader the
+     rail), so no ☰ in the top bar */
+  .wide .menu-more {
     display: none;
   }
+  /* centered in the room the menu leaves, not
+     in the whole window */
   .wide body .bar,
   .wide body main {
-    margin-left: max(var(--side-w),
-      calc((100% - 44rem) / 2));
+    --col: 44rem;
+    margin-left: calc(var(--side-w) + max(0px,
+      (100% - var(--side-w) - var(--col)) / 2));
     margin-right: auto;
+  }
+}
+
+/* pages of shelves and cards (.broad, route() in
+   app.js) use more of a wide screen */
+@media (min-width: 80rem) {
+  .wide body.broad .bar,
+  .wide body.broad main {
+    --col: 68rem;
+    max-width: var(--col);
   }
 }
 
 /* the rail: icons only, the names are tips (same
    weight as the rules above, and after them) */
-:is(:root.side-rail, :root:has(body.reading)) .sidenav {
+:is(:root.side-rail, :root.to-read,
+  :root:has(body.reading)) .sidenav {
   gap: 0.5rem;
   padding: 64px 8px 2rem;
 }
@@ -8058,22 +8102,28 @@ button.cta-main {
   justify-content: center;
   padding: 0;
 }
-:is(:root.side-rail, :root:has(body.reading)) .sidenav .side-head,
-:is(:root.side-rail, :root:has(body.reading)) .sidenav .side-sec {
+:is(:root.side-rail, :root.to-read,
+  :root:has(body.reading)) .sidenav .side-head,
+:is(:root.side-rail, :root.to-read,
+  :root:has(body.reading)) .sidenav .side-sec {
   display: none;
 }
-:is(:root.side-rail, :root:has(body.reading)) .sidenav .side-group + .side-group {
+:is(:root.side-rail, :root.to-read,
+  :root:has(body.reading))
+  .sidenav .side-group + .side-group {
   padding-top: 0.5rem;
   border-top: 1px solid var(--rule);
 }
-:is(:root.side-rail, :root:has(body.reading)) .sidenav a.icon-btn {
+:is(:root.side-rail, :root.to-read,
+  :root:has(body.reading)) .sidenav a.icon-btn {
   justify-content: center;
   /* the hidden name is still an item of the row */
   gap: 0;
   padding: 0;
   font-size: 0;
 }
-:is(:root.side-rail, :root:has(body.reading)) .sidenav a.icon-btn svg {
+:is(:root.side-rail, :root.to-read,
+  :root:has(body.reading)) .sidenav a.icon-btn svg {
   width: 22px;
   height: 22px;
 }
@@ -8082,21 +8132,25 @@ button.cta-main {
    ☰ button, and the page keeps clear of it: its own
    room (the body's padding), centered in what is
    left */
-:root.wide body.reading .side-toggle {
+:root.wide body.reading .side-toggle,
+:root.wide.to-read .side-toggle {
   display: none;
 }
 
-:root:has(body.reading) .sidenav {
+:is(:root.to-read, :root:has(body.reading)) .sidenav {
   padding-top: 12px;
 }
 
 :root.wide body.reading .bar,
-:root.wide body.reading main {
+:root.wide body.reading main,
+:root.wide.to-read .bar,
+:root.wide.to-read main {
   margin-left: auto;
 }
 
 @media (min-width: 60rem) {
-  .wide body.reading {
+  .wide body.reading,
+  .wide body:is(.to-read *) {
     padding-left: var(--side-w);
   }
 }

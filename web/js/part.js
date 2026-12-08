@@ -914,8 +914,14 @@ function readerWait() {
   own.map((w) => line(w, "")),
   tr.map((w) => line(w, " tr")))));
   tools.inert = true;
-  document.body.classList.add("reading");
+  readingOn();
   applyView();
+  // two columns, if Side by side is on: most
+  // books have a translation, and the page would
+  // widen when the text comes (applyView() sets it
+  // right then)
+  document.body.classList.toggle("parallel",
+    view.parallel && !view.stacked && !view.full);
   show(h("nav", { class: "crumbs" },
     skBar("sk-crumb")),
   h("h1", {}, skBar("sk-title")),
@@ -1025,7 +1031,7 @@ async function book(name, line, found) {
     role: "progressbar", "aria-label": t("r.read"),
     "aria-valuemin": "0", "aria-valuemax": "100" },
   h("span", { class: "track" }, h("span")));
-  document.body.classList.add("reading");
+  readingOn();
   const pt = data.parts;
   // author and book, in small type above the bar
   const trail = pt
@@ -1081,10 +1087,11 @@ async function book(name, line, found) {
   // the first line, for the list of readings
   R.head = (data.lines[0] || []).join("").trim();
   // wide screen: the Contents open beside the text
+  // (not where the panel comes up from the bottom:
+  // a phone, or a laptop with two versions)
   if (R.contents.length
-    && matchMedia("(min-width: 64rem)").matches
-    && document.documentElement.classList
-      .contains("wide")) {
+    && getComputedStyle(R.panel).position
+      === "sticky") {
     const y = window.scrollY;
     showContents();
     window.scrollTo(0, y);
@@ -1259,4 +1266,15 @@ async function newText(lang) {
 function clearReading() {
   document.body.classList.remove("reading",
     "parallel", "full");
+  document.documentElement.classList.remove(
+    "to-read", "to-par");
+}
+
+// the reader's layout, on <body> from now on: the
+// guess made before the page was drawn (theme.js)
+// goes
+function readingOn() {
+  document.body.classList.add("reading");
+  document.documentElement.classList.remove(
+    "to-read", "to-par");
 }

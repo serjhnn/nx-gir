@@ -39,5 +39,17 @@
       document.documentElement.dataset.paper =
         v.paper;
     }
+    // a book opened: the reader's layout (the rail,
+    // the width for two columns) before the page is
+    // drawn, so nothing moves when the app starts
+    // (.to-read and .to-par in style.css; gone once
+    // the reader is drawn, readingOn() in part.js)
+    var read = /^\/[a-z]+\/read\//;
+    if (read.test(location.pathname)) {
+      var cl = document.documentElement.classList;
+      cl.add("to-read");
+      if (v.parallel !== false && !v.stacked
+        && !v.full) cl.add("to-par");
+    }
   } catch (e) {}
 })();

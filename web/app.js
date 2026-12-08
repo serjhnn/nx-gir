@@ -342,6 +342,9 @@ function foundStrip() {
     n ? to(f.r + 1, "›", t("next")) : null);
 }
 
+// pages that are wider on a large screen
+const BROAD = ["", "reference"];
+
 async function route() {
   clearTimeout(placeTimer);
   // unsaved text: ask before leaving the editor
@@ -385,6 +388,10 @@ async function route() {
   // or the page would narrow and widen while it loads
   if (!hash.startsWith("read/")) clearReading();
   document.body.classList.remove("home");
+  // the pages of shelves and cards: wider on a
+  // computer (.broad, style.css)
+  document.body.classList.toggle("broad",
+    BROAD.includes(hash.split(/[/?]/)[0]));
   // back to the top bar from the reading tools
   // (in its place: before the language globe)
   if (themeMenu.parentNode !== topBar) {
