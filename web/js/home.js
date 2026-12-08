@@ -1178,13 +1178,16 @@ function boardBanner(books) {
 }
 
 // waves on the map (boardBanner()): when the
-// mouse comes onto a cover, it rises and a wave
-// runs out from it as a ring, slowly, fading in
-// time and a little with distance; each cover is
-// pushed by every wave passing it at once, so the
-// waves overlap and meet like waves on water.
-// Drawn while any moves; not while dragging, nor
-// with less motion asked for
+// mouse comes onto a cover, it rises, and its
+// neighbours a little with it, as if joined (NEAR
+// px), and a wave runs out from it as a ring,
+// slowly, fading in time and a little with
+// distance; each cover is pushed by every wave
+// passing it at once, so the waves overlap and meet like waves on water.
+// On a touch screen the first tap on a cover
+// raises it so, the second opens it. Drawn while
+// any moves; not while dragging; with less motion
+// asked for, no waves and the cover rises at once
 const WAVE = {
   v: 160, // px a second
   len: 240, // px from crest to crest
@@ -1192,9 +1195,10 @@ const WAVE = {
   life: 3.5, // s, to fade to a third
   far: 4000, // px, to fade to a third
 };
+const NEAR = 170;
 function boardWave(view, board) {
-  if (matchMedia("(prefers-reduced-motion: reduce)")
-    .matches) return;
+  const calm = matchMedia(
+    "(prefers-reduced-motion: reduce)").matches;
   const items = [...board.querySelectorAll(
     "a.square")].map((el) => ({ el,
     cover: el.firstChild, x: 0, y: 0, pop: 0 }));
@@ -1236,8 +1240,11 @@ function boardWave(view, board) {
         vy += dy / d * hgt;
         up += hgt;
       }
-      const to = it === hot ? 1 : 0;
-      it.pop += (to - it.pop) * 0.2;
+      // the one raised, and those near it less
+      const to = !hot ? 0 : it === hot ? 1
+        : 0.45 * Math.exp(-((it.x - hot.x) ** 2
+          + (it.y - hot.y) ** 2) / NEAR ** 2);
+      it.pop += (to - it.pop) * (calm ? 1 : 0.2);
       if (Math.abs(to - it.pop) > 0.005) busy = true;
       else it.pop = to;
       it.cover.style.transform = "translate("
@@ -1250,21 +1257,41 @@ function boardWave(view, board) {
   const go = () => {
     if (!frame) frame = requestAnimationFrame(tick);
   };
+  const itemAt = (e) => {
+    const el = e.target.closest("a.square");
+    return el && items.find((x) => x.el === el);
+  };
+  const raise = (it) => {
+    if (!placed) place();
+    if (hot) hot.el.classList.remove("up");
+    hot = it;
+    if (it) it.el.classList.add("up");
+    if (it && !calm) {
+      waves.push({ x: it.x, y: it.y,
+        t: performance.now() });
+    }
+    go();
+  };
   view.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse"
       || view.classList.contains("dragging")) return;
-    const el = e.target.closest("a.square");
-    const it = el && items.find((x) => x.el === el);
-    if (!it || it === hot) return;
-    if (!placed) place();
-    hot = it;
-    waves.push({ x: it.x, y: it.y,
-      t: performance.now() });
-    go();
+    const it = itemAt(e);
+    if (it && it !== hot) raise(it);
   });
-  view.addEventListener("pointerleave", () => {
-    hot = null;
-    go();
+  view.addEventListener("pointerleave", (e) => {
+    if (e.pointerType === "mouse") raise(null);
+  });
+  // a tap: the first raises, the second opens
+  let touch = false;
+  view.addEventListener("pointerdown", (e) => {
+    touch = e.pointerType !== "mouse";
+  });
+  view.addEventListener("click", (e) => {
+    if (!touch) return;
+    const it = itemAt(e);
+    if (it && it === hot) return;
+    e.preventDefault();
+    raise(it || null);
   });
 }
 

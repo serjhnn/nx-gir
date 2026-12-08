@@ -2083,9 +2083,6 @@ body.home .bar::before,
   position: relative;
   display: block;
 }
-.square:hover {
-  z-index: 1;
-}
 /* the books float, each in its own time (--fl,
    --fd: boardBanner()) */
 .floating .square {
@@ -2146,14 +2143,16 @@ body.home .bar::before,
   opacity: 0.5;
   filter: saturate(0.5);
 }
-/* under the mouse: the cover rises out of the
-   map (its size and the waves: boardWave()) */
-@media (hover: hover) {
-  .square:hover .cover {
-    opacity: 1;
-    filter: none;
-    box-shadow: 0 10px 28px rgb(0 0 0 / 0.75);
-  }
+/* under the mouse or tapped: the cover rises out
+   of the map (its size and the waves, .up:
+   boardWave()) */
+.square.up {
+  z-index: 1;
+}
+.square.up .cover {
+  opacity: 1;
+  filter: none;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.75);
 }
 /* the About page: the note that the site is being
    built, an outline with the accent on the left */
