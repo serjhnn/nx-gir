@@ -748,6 +748,10 @@ const FONT_NAMES = { grqi: "Arian Grqi",
 // the paper behind the pages (style.css,
 // data-paper, also set early by theme.js); the
 // first is none: the theme's own colors
+// how strong the book's letters are, in percent:
+// 100 is the default, DIM the faintest (a dim
+// slider, for a bright screen at night)
+const DIM = 40;
 const PAPERS = ["plain", "papyrus", "parchment",
   "vellum", "candle", "darkbook"];
 // the book's text size: A− / A+ alone, the same
@@ -757,7 +761,7 @@ function textSize() {
   return +(SIZES[view.size] * k).toFixed(4) + "rem";
 }
 const view = { size: SIZE, ui: UI_SIZE,
-  center: false, line: 0,
+  center: false, line: 0, dim: 100,
   font: 0, paper: 0, parallel: true, sentences: false,
   full: false, stacked: false,
   // read in pages: null = yes (the default)
@@ -777,6 +781,10 @@ try {
   view.ui = Math.max(0, UI_SIZES.indexOf(v.ui));
   if (!UI_SIZES.includes(v.ui)) view.ui = UI_SIZE;
   view.center = v.center === true;
+  if (Number.isFinite(v.dim)) {
+    view.dim = Math.min(100,
+      Math.max(DIM, Math.round(v.dim)));
+  }
   view.line = Math.max(0, LINES.indexOf(v.line));
   view.font = Math.max(0, FONTS.indexOf(v.font));
   view.paper = Math.max(0, PAPERS.indexOf(v.paper));
@@ -906,6 +914,8 @@ function applyView() {
     textSize());
   R.text.style.setProperty("--text-line",
     LINES[view.line]);
+  R.text.style.setProperty("--text-dim",
+    view.dim + "%");
   R.text.classList.toggle("centered", view.center);
   R.text.classList.toggle("sentences",
     view.sentences);
@@ -960,6 +970,7 @@ function saveView() {
       JSON.stringify({ rem: SIZES[view.size],
         ui: UI_SIZES[view.ui],
         center: view.center,
+        dim: view.dim,
         line: LINES[view.line],
         font: FONTS[view.font],
         paper: PAPERS[view.paper],
@@ -994,6 +1005,7 @@ function viewTools() {
     "aria-label": t("r.bigger"),
     title: t("r.bigger"),
     disabled: n === SIZES.length - 1 ? "" : null })),
+  dimSlider(),
   h("div", { class: "tiles" },
   btn(icon(ICONS[view.center ? "center" : "left"]),
     () => setView({ center: !view.center }), {
@@ -1042,6 +1054,29 @@ function viewTools() {
   R.editable ? h("a", { class: "icon-btn edit",
     href: "/edit/" + enc(R.name || R.opening) },
   t("r.edit")) : null);
+}
+
+// the dim slider: fainter letters, from 100% down
+// to DIM. Dragging changes the text at once and
+// draws nothing again (which would drop the thumb);
+// kept when let go. after(), if given, runs on each
+// move (the sample on the Settings page).
+function dimSlider(after) {
+  const r = h("input", { type: "range",
+    class: "dim-range", min: String(DIM),
+    max: "100", step: "5", value: String(view.dim),
+    "aria-label": t("r.dim"), title: t("r.dim") });
+  const out = h("span", { class: "dim-val" },
+    view.dim + "%");
+  r.addEventListener("input", () => {
+    view.dim = +r.value;
+    out.textContent = view.dim + "%";
+    applyView();
+    if (after) after();
+  });
+  r.addEventListener("change", saveView);
+  return h("label", { class: "dim" },
+    icon(ICONS.sun), r, out);
 }
 
 // the book fonts: a button with the font's name and

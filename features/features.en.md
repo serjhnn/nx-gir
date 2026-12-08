@@ -83,6 +83,8 @@ See a mistake in the Grabar text or in a translation? Tap the word, press Report
 
 Make the text bigger or smaller, set it on the left or in the center, change the line spacing, put each sentence on its own line, read in a column or across the whole width, and choose the font. When the buttons do not fit in one row, on a phone or a tablet, these are behind the settings button and open in a small card. The site remembers your choice. The Settings page, in the menu (More on a phone), has all of these on one page, with a few lines of a book that show them, and two settings more: the size of the whole interface (menus, buttons and headings: 80%, 90%, 100%, 115% or 130%, without zooming the browser; the text of the books keeps its own size), and whether the bars at the top and the bottom slide away while you scroll down (by default they stay). One of the fonts, nxGir Bolorgir, is our own: the letters written again with a broad pen, like a bolorgir manuscript. Another, nxGir Dzeragir, is the hand of a 17th-century scribe: its letters are traced from a manuscript of the Walters Art Museum; nxGir Dzeragir Thin is the same hand with a finer pen.
 
+A slider beside them dims the letters, from full strength down to 40%: easier on the eyes on a bright screen at night.
+
 ## Pages for a long part
 
 A long part can be read a page at a time: the text is cut into pages of a few minutes each, with ‹ Previous and Next › above and below, and ‹ 3/15 › in the tools. The reader then holds only one page, so it works on an old phone with little memory; the progress bar still shows how far you are in the whole part. This is how every long part opens; a switch on the Settings page turns it off, to read one long text.

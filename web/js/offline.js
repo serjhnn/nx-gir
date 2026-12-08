@@ -140,6 +140,9 @@ function settingsPage() {
       textSize());
     sample.style.setProperty("--text-line",
       LINES[view.line]);
+    const dimmed = () => sample.style.setProperty(
+      "--text-dim", view.dim + "%");
+    dimmed();
     const spacing = h("div", { class: "seg",
       role: "group", "aria-label": t("set.spacing") });
     LINES.forEach((_, i) => spacing.append(btn(
@@ -200,6 +203,9 @@ function settingsPage() {
         h("div", { class: "set-line" },
           h("span", { class: "set-name" },
             t("set.spacing")), spacing),
+        h("div", { class: "set-line" },
+          h("span", { class: "set-name" },
+            t("r.dim")), dimSlider(dimmed)),
         sw(t("r.center"), view.center,
           () => set({ center: !view.center })),
         sw(t("r.sent"), view.sentences,

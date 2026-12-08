@@ -4029,6 +4029,10 @@ body.reading .bar {
   max-width: 34em;
   font: var(--text-size, 1.15rem) /
     var(--text-line, 1.75) var(--book);
+  /* the dim slider (dimSlider() in js/reader.js):
+     the letters toward the paper */
+  color: color-mix(in srgb, var(--text)
+    var(--text-dim, 100%), var(--bg));
 }
 
 /* A long part is 2,000 paragraphs, 125,000 nodes:
@@ -4112,6 +4116,56 @@ body.reading .bar {
   .tools .long {
     display: none;
   }
+}
+
+/* the dim slider: an icon, the slider, the
+   percent; in the row, the slider short */
+.dim {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.dim svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.dim-range {
+  width: 5.5rem;
+  min-width: 3rem;
+  accent-color: var(--accent);
+}
+
+.dim-val {
+  min-width: 2.6em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tools .dim-val {
+  display: none;
+}
+
+.tools.collapsed.open .view .dim {
+  padding: 0.2rem 0.3rem;
+}
+
+.tools.collapsed.open .view .dim-range {
+  flex: 1;
+  width: auto;
+}
+
+.tools.collapsed.open .view .dim-val {
+  display: inline;
+}
+
+.set-line .dim-range {
+  width: 9rem;
 }
 
 .view .icon-btn {
