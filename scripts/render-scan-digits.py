@@ -50,8 +50,9 @@ SEED = 541
 # middle lines of the strokes in x-heights, y up
 # from the baseline, upright (slanted when drawn).
 # The nib reaches about 0.13 above and below a
-# line, 0.2 to the sides: tops of 0 1 2 at 0.8
-# (his small letters, 0.9 tall), bottoms at 0.13,
+# line, 0.2 to the sides: tops of 0 2 at 0.8
+# (his small letters, 0.9 tall), 1 a little
+# taller (0.98), bottoms at 0.13,
 # 6 8 up to 1.45, 3 4 5 7 9 down to -0.5
 DIGITS = {
     "0": [
@@ -66,8 +67,8 @@ DIGITS = {
         ]
     ],
     "1": [
-        [(0.16, 0.62), (0.34, 0.80)],
-        [(0.34, 0.80), (0.32, 0.40), (0.30, 0.13)],
+        [(0.16, 0.80), (0.36, 0.98)],
+        [(0.36, 0.98), (0.33, 0.50), (0.30, 0.13)],
     ],
     "2": [
         [
@@ -298,8 +299,10 @@ def main():
     ap.add_argument("--out", type=Path, default=OUT)
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
-    rng = np.random.default_rng(SEED)
     for ch, strokes in DIGITS.items():
+        # each its own wobble: one changed leaves
+        # the others as they are
+        rng = np.random.default_rng([SEED, ord(ch)])
         path = a.out / f"{ord(ch):04x}.png"
         picture(draw(strokes, rng)).save(path)
         print(path)
