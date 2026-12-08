@@ -23,11 +23,11 @@ static site.
   `web/js/`: `core.js` helpers, addresses
   (`goTo()`, `h()`, `api()`, `need()`), the
   published copy, theme, language; `home.js` top
-  page (the book read last, `continueCard()`,
-  else a map of all the covers to move and
-  zoom, `boardBanner()`, `panZoom()`, else the
-  picture,
-  `topBanner()`;
+  page (a map of all the covers to move and
+  zoom, floating, with snow in winter,
+  `boardBanner()`, `panZoom()`, `snow()`, else
+  the picture, `topBanner()`; under it the book
+  read last, `continueCard()`;
   a link to the Library above the search box,
   `homeFind()`; shelves of covers to swipe,
   `coverRows()`: the `HOME_NEW` newest translations

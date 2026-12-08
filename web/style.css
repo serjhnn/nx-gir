@@ -2080,7 +2080,7 @@ body.home .bar::before,
   transform-origin: 0 0;
 }
 .board-ctl {
-  z-index: 2;
+  z-index: 3;
   left: 0.6rem;
   bottom: 0.6rem;
 }
@@ -2092,7 +2092,7 @@ body.home .bar::before,
   z-index: 1;
 }
 /* the books float, each in its own time (--fl,
-   --fd: boardBanner()), until the first touch */
+   --fd: boardBanner()) */
 .floating .square {
   animation: float var(--fd, 8s) ease-in-out
     var(--fl, 0s) infinite;
@@ -2106,9 +2106,37 @@ body.home .bar::before,
   75% { transform: translate(-3px, -3px)
     rotate(1deg); }
 }
+/* the snow of winter (snow()): flakes falling
+   past the window, in front of the books */
+.snow {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.snow i {
+  position: absolute;
+  top: -1rem;
+  left: var(--x);
+  width: var(--sz);
+  height: var(--sz);
+  border-radius: 50%;
+  background: #fff;
+  opacity: var(--o);
+  box-shadow: 0 0 4px rgb(255 255 255 / 0.6);
+  animation: snow var(--t) linear var(--d)
+    infinite;
+}
+@keyframes snow {
+  to { transform: translate(var(--dx), 19rem); }
+}
 @media (prefers-reduced-motion: reduce) {
   .floating .square {
     animation: none;
+  }
+  .snow {
+    display: none;
   }
 }
 /* wider than 64px: its title shows, not only its
@@ -2130,7 +2158,7 @@ body.home .bar::before,
 }
 .board-words {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   right: 0.6rem;
   bottom: 0.6rem;
   display: flex;

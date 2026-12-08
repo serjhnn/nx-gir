@@ -598,12 +598,14 @@ async function shelf(folder) {
     folder ? null : h("h1", { class: "sr-only" },
       "nxGir · ", h("span", { lang: "hy" },
         "Նախագիր")),
-    // at the top: the book being read (else the
-    // picture), the search box and the Library
-    // (homeFind()), the shelves of covers, the
-    // banners as books, then the welcome
-    folder ? null : going || boardBanner(books)
+    // at the top: the map of the books (else the
+    // picture), the book being read, the search
+    // box and the Library (homeFind()), the
+    // shelves of covers, the banners as books,
+    // then the welcome
+    folder ? null : boardBanner(books)
       || topBanner(),
+    folder ? null : going,
     ...(folder ? [] : homeFind()),
     ...rows,
     folder ? null : bannerShelf(books),
@@ -663,8 +665,8 @@ function homeWait(reading) {
     "nxGir · ", h("span", { lang: "hy" },
       "Նախագիր")),
   // the board's dark box, empty (boardBanner())
-  reading ? going : h("div",
-    { class: "top-banner board-banner" }),
+  h("div", { class: "top-banner board-banner" }),
+  reading ? going : null,
   ...homeFind(), shelves);
 }
 
@@ -1126,13 +1128,13 @@ function topBanner() {
         "… ժամանակ ժողովելոյ քարինս")));
 }
 
-// the top page with nothing read yet: a map of
+// the top of the home page: a map of
 // all the Library's covers side by side, close,
 // no two of a colour touching (mixKinds()): moved
 // by a drag, zoomed by a pinch, ctrl + wheel, the
 // + and − buttons or the keys; a cover opens its
-// book, the untranslated ones dimmer; floating
-// until the first touch. With its
+// book, the untranslated ones dimmer; the books
+// float, and in winter it snows (snow()). With its
 // count and a link to the Library; null with no
 // books (books: libraryBooks()), then the picture
 // (topBanner())
@@ -1175,21 +1177,9 @@ function boardBanner(books) {
     return btn;
   };
   const done = list.filter((b) => b.done > 0).length;
-  // the books float until the board is first
-  // touched
-  const still = () => {
-    banner.classList.remove("floating");
-    for (const ev of ["pointerdown", "wheel",
-      "keydown"]) view.removeEventListener(ev, still);
-  };
-  for (const ev of ["pointerdown", "wheel",
-    "keydown"]) {
-    view.addEventListener(ev, still,
-      { passive: true });
-  }
   const banner = h("div", { class:
     "top-banner board-banner floating", lang: LANG },
-  view,
+  view, snow(),
   h("div", { class: "map-ctl board-ctl" },
     ctl(t("board.in"), "+", () => pan.zoom(1.5)),
     ctl(t("board.out"), "−",
@@ -1200,6 +1190,33 @@ function boardBanner(books) {
       " · ", t("board.done", done)),
     h("a", { href: "/library" }, t("board.go"))));
   return banner;
+}
+
+// snow falling over the map in winter (December
+// to February); null in the rest of the year.
+// Each flake its own place, size, speed and drift
+// (CSS .snow)
+const SNOW_FLAKES = 60;
+function snow(now = new Date()) {
+  if (![11, 0, 1].includes(now.getMonth())) {
+    return null;
+  }
+  const box = h("div", { class: "snow",
+    "aria-hidden": "true" });
+  for (let i = 0; i < SNOW_FLAKES; i++) {
+    const r = (k) => ((i + 1) * k) % 101 / 101;
+    const f = h("i");
+    const set = (k, v) => f.style.setProperty(k, v);
+    set("--x", (r(37) * 100).toFixed(1) + "%");
+    set("--sz", (2 + r(53) * 4).toFixed(1) + "px");
+    set("--t", (7 + r(71) * 8).toFixed(1) + "s");
+    set("--d", (-r(89) * 15).toFixed(1) + "s");
+    set("--dx", ((r(13) - 0.5) * 60).toFixed(0)
+      + "px");
+    set("--o", (0.4 + r(29) * 0.5).toFixed(2));
+    box.append(f);
+  }
+  return box;
 }
 
 // books in rows of cols so that no two of a kind
