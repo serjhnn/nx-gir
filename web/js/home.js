@@ -602,7 +602,8 @@ async function shelf(folder) {
     // picture), the search box and the Library
     // (homeFind()), the shelves of covers, the
     // banners as books, then the welcome
-    folder ? null : going || topBanner(),
+    folder ? null : going || boardBanner(books)
+      || topBanner(),
     ...(folder ? [] : homeFind()),
     ...rows,
     folder ? null : bannerShelf(books),
@@ -624,7 +625,7 @@ async function shelf(folder) {
 }
 
 // the top page while its data comes (shelf()):
-// the picture, or the book being read in grey
+// the board's box, or the book being read in grey
 // (reading: there is one), the Library and the
 // search box, then shelves of grey covers under
 // their headings, as they will be
@@ -661,7 +662,9 @@ function homeWait(reading) {
   show(h("h1", { class: "sr-only" },
     "nxGir · ", h("span", { lang: "hy" },
       "Նախագիր")),
-  reading ? going : topBanner(),
+  // the board's dark box, empty (boardBanner())
+  reading ? going : h("div",
+    { class: "top-banner board-banner" }),
   ...homeFind(), shelves);
 }
 
@@ -1121,6 +1124,196 @@ function topBanner() {
         t("top.about")),
       h("p", { class: "top-text", lang: "hy" },
         "… ժամանակ ժողովելոյ քարինս")));
+}
+
+// the top page with nothing read yet: a map of
+// all the Library's covers on the squares of a
+// chess board, the oldest first, row by row: moved
+// by a drag, zoomed by a pinch, ctrl + wheel, the
+// + and − buttons or the keys; a cover opens its
+// book, the untranslated ones dimmer. With its
+// count and a link to the Library; null with no
+// books (books: libraryBooks()), then the picture
+// (topBanner())
+const BOARD_MAX = 2.5;
+function boardBanner(books) {
+  if (!books.length) return null;
+  const list = books.slice().sort((x, y) =>
+    (x.century || 99) - (y.century || 99)
+    || x.name.localeCompare(y.name, "hy"));
+  // odd, so the squares alternate down a column
+  const cols = Math.ceil(Math.sqrt(list.length * 2))
+    | 1;
+  const rows = Math.ceil(list.length / cols);
+  const board = h("div", { class: "board" });
+  board.style.setProperty("--cols", String(cols));
+  for (let i = 0; i < rows * cols; i++) {
+    const b = list[i];
+    board.append(b ? h("a", { class: b.done > 0
+      ? "square" : "square dim",
+    href: libraryHref(b), title: b.title,
+    tabindex: "-1", "aria-hidden": "true",
+    draggable: "false" }, bookCover(b))
+      : h("span", { class: "square" }));
+  }
+  const view = h("div", { class: "board-view",
+    tabindex: "0", role: "region",
+    "aria-label": t("board.label") }, board);
+  const pan = panZoom(view, board);
+  const ctl = (label, text, fn) => {
+    const btn = h("button", { type: "button",
+      "aria-label": label, title: label }, text);
+    btn.addEventListener("click", fn);
+    return btn;
+  };
+  const done = list.filter((b) => b.done > 0).length;
+  return h("div", { class: "top-banner board-banner",
+    lang: LANG },
+  view,
+  h("div", { class: "map-ctl board-ctl" },
+    ctl(t("board.in"), "+", () => pan.zoom(1.5)),
+    ctl(t("board.out"), "−",
+      () => pan.zoom(1 / 1.5)),
+    ctl(t("board.all"), "⌂", () => pan.fit())),
+  h("div", { class: "board-words" },
+    h("span", {}, plural(list.length, "book"),
+      " · ", t("board.done", done)),
+    h("a", { href: "/library" }, t("board.go"))));
+}
+
+// a picture (stage) in a box (view) to
+// move and zoom as a map: a drag, a pinch, ctrl +
+// wheel (a trackpad's pinch; the plain wheel
+// scrolls the page) and the keys; zoomed out to
+// show it whole at least, at 1 to start, in the
+// middle; a click that ends a drag opens nothing.
+// Gives zoom(by) and fit()
+function panZoom(view, stage) {
+  const st = { x: 0, y: 0, s: 1 };
+  // its size unzoomed (a transform leaves it)
+  let w = 1;
+  let hh = 1;
+  const least = () => Math.min(1,
+    view.clientWidth / w, view.clientHeight / hh);
+  // the picture covers the box, or in its middle
+  const keep = () => {
+    const vw = view.clientWidth;
+    const vh = view.clientHeight;
+    const pw = w * st.s;
+    const ph = hh * st.s;
+    st.x = pw <= vw ? (vw - pw) / 2
+      : Math.min(0, Math.max(vw - pw, st.x));
+    st.y = ph <= vh ? (vh - ph) / 2
+      : Math.min(0, Math.max(vh - ph, st.y));
+  };
+  const apply = () => {
+    keep();
+    stage.style.transform = "translate(" + st.x
+      + "px, " + st.y + "px) scale(" + st.s + ")";
+  };
+  const zoomAt = (cx, cy, s) => {
+    const s2 = Math.min(BOARD_MAX,
+      Math.max(least(), s));
+    st.x = cx - (cx - st.x) * s2 / st.s;
+    st.y = cy - (cy - st.y) * s2 / st.s;
+    st.s = s2;
+    apply();
+  };
+  const mid = (by) => zoomAt(view.clientWidth / 2,
+    view.clientHeight / 2, st.s * by);
+  const fit = () => {
+    st.s = least();
+    apply();
+  };
+  // in the middle at 1 once it has a size
+  const first = new ResizeObserver(() => {
+    if (!view.clientWidth) return;
+    first.disconnect();
+    w = stage.offsetWidth;
+    hh = stage.offsetHeight;
+    st.x = (view.clientWidth - w) / 2;
+    st.y = (view.clientHeight - hh) / 2;
+    apply();
+  });
+  first.observe(view);
+  let moved = false;
+  const ptrs = new Map();
+  let start = null;
+  let pinch = 0;
+  const gap = () => {
+    const [a, b] = [...ptrs.values()];
+    return Math.hypot(a.clientX - b.clientX,
+      a.clientY - b.clientY);
+  };
+  view.addEventListener("pointerdown", (e) => {
+    if (e.target.closest("button")) return;
+    ptrs.set(e.pointerId, e);
+    moved = false;
+    start = { x: e.clientX, y: e.clientY };
+    pinch = ptrs.size === 2 ? gap() : 0;
+  });
+  view.addEventListener("pointermove", (e) => {
+    const prev = ptrs.get(e.pointerId);
+    if (!prev) return;
+    ptrs.set(e.pointerId, e);
+    if (ptrs.size === 2) {
+      const [a, b] = [...ptrs.values()];
+      const r = view.getBoundingClientRect();
+      const d = gap();
+      if (pinch) {
+        zoomAt((a.clientX + b.clientX) / 2 - r.left,
+          (a.clientY + b.clientY) / 2 - r.top,
+          st.s * d / pinch);
+      }
+      pinch = d;
+      moved = true;
+      return;
+    }
+    if (!moved && Math.hypot(e.clientX - start.x,
+      e.clientY - start.y) < 6) return;
+    if (!moved) {
+      view.setPointerCapture(e.pointerId);
+      view.classList.add("dragging");
+    }
+    moved = true;
+    st.x += e.clientX - prev.clientX;
+    st.y += e.clientY - prev.clientY;
+    apply();
+  });
+  const lift = (e) => {
+    ptrs.delete(e.pointerId);
+    pinch = 0;
+    if (!ptrs.size) view.classList.remove("dragging");
+  };
+  view.addEventListener("pointerup", lift);
+  view.addEventListener("pointercancel", lift);
+  view.addEventListener("click", (e) => {
+    if (!moved) return;
+    e.preventDefault();
+    e.stopPropagation();
+    moved = false;
+  }, true);
+  view.addEventListener("wheel", (e) => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    const r = view.getBoundingClientRect();
+    zoomAt(e.clientX - r.left, e.clientY - r.top,
+      st.s * Math.exp(-e.deltaY / 200));
+  }, { passive: false });
+  view.addEventListener("keydown", (e) => {
+    const step = { ArrowLeft: [60, 0],
+      ArrowRight: [-60, 0], ArrowUp: [0, 60],
+      ArrowDown: [0, -60] }[e.key];
+    if (e.key === "+" || e.key === "=") mid(1.5);
+    else if (e.key === "-") mid(1 / 1.5);
+    else if (step) {
+      st.x += step[0];
+      st.y += step[1];
+      apply();
+    } else return;
+    e.preventDefault();
+  });
+  return { zoom: mid, fit };
 }
 
 // a note on the About page: the site is being
