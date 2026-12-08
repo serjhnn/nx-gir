@@ -82,7 +82,11 @@ eleven pages: ա դ ե զ է ը ի լ խ կ հ ձ ղ մ յ ն շ ո
    his weight, so they are as heavy as his letters
    (`marks/`, listed in `marks.tsv`). The ASCII
    colon is drawn as his ։. The digits 0-9 are
-   drawn the same way, leaning with his hand.
+   drawn with his pen by
+   `scripts/render-scan-digits.py`: old-style
+   figures swept by a broad nib of the size and
+   angle measured on his letters, leaning with his
+   hand, their edges roughened like his ink.
 
 10. Capitals (`capitals/`, `capitals.tsv`). The
    text has no black capitals: its sentences open

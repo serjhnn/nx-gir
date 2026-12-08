@@ -10,9 +10,10 @@ are the red initials that open his sentences
 (sources/w541/capitals/), all scaled alike; those
 not found yet are his small letters drawn bigger.
 և is his own sign, ։ two of his dots.
-Punctuation he does not give and the digits are
-drawn with a round pen of his weight
-(sources/w541/marks/). What he never wrote (Latin
+Punctuation he does not give is drawn with a
+round pen of his weight, the digits with his own
+broad nib (scripts/render-scan-digits.py), in
+sources/w541/marks/. What he never wrote (Latin
 letters) is not in the font: the reader shows it
 in its next font.
 Typed ե and ւ become his և (liga), as he writes
@@ -76,9 +77,10 @@ CAP_MIN, CAP_MAX = 1.9, 2.6
 # they lean alike (measured: the shear that makes
 # the stems sharpest, the median of each set)
 LEAN = 17
-# small letters and digits that lean apart from the
-# rest (about 16 degrees): slanted this many degrees
-# more about the middle of the x-height (the
+# small letters that lean apart from the rest
+# (about 16 degrees; the digits are drawn so,
+# scripts/render-scan-digits.py): slanted this
+# many degrees more about the middle of the x-height (the
 # average of the two measures, checked by eye;
 # letters written on a diagonal, հ ձ ճ, kept)
 SLANT = {
@@ -91,7 +93,6 @@ SLANT = {
     "տ": -5,
     "ս": -8,
 }
-SLANT.update(dict.fromkeys("0123456789", 8))
 COLON = 0.55  # ։ the upper dot, in x-heights
 CORE = 3  # a thinned letter keeps this much round
 # its middle line, in pixels, so hairlines stay

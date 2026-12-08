@@ -117,8 +117,8 @@ found yet are his small letters drawn bigger. ։ is
 two of his dots, and his և (the word եւ
 as one sign) stands for a typed ե ւ (liga).
 His small letters that lean apart from the rest
-(ծ ք ը թ ջ less, ա տ ս more) and the digits are
-slanted to his 16 degrees.
+(ծ ք ը թ ջ less, ա տ ս more) are slanted to his
+16 degrees.
 His ւ, written high, is set down to the line, and
 his ծ, written big, made smaller, as tall as
 his ն, its strokes widened a little. օ and Օ,
@@ -127,11 +127,18 @@ with a broad pen in his weight and slant, like the
 marks below. What else he never wrote (ֆ, Latin
 letters) is not in the font; the reader shows it
 in Noto, the next font in the stack. The punctuation he does not give (՝ ՛ ՞
-՜ , ; « » - ֊ ( ), and : as his ։) and the digits
-0-9 are drawn with a round pen of his weight and
-slant
+՜ , ; « » - ֊ ( ), and : as his ։) is drawn with
+a round pen of his weight and slant
 (`sources/w541/marks/`), so it is as heavy as his
-letters.
+letters. The digits 0-9 are drawn with his own pen
+by `scripts/render-scan-digits.py`: a broad nib
+of the size and angle measured on his letters
+(51 by 21 pixels at 120 per x-height, held at 12
+degrees), swept along old-style figures (0 1 2 as
+tall as his small letters, 6 8 rising, 3 4 5 7 9
+below the line), at his 16 degrees, the pen
+pressed a little unevenly and the edges moved a
+little, like his ink.
 
 nxGir Dzeragir Thin is made in the same run: each
 letter picture loses `THIN` (10) pixels off each side
