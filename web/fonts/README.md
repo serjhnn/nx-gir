@@ -109,8 +109,9 @@ the Silver Gospels, W.542, `sources/w542/`; Ղ Ջ
 Ջ from nxGir Bolorgir's, leaned like his hand),
 all
 scaled by one factor and set on the baseline, their
-strokes widened to the weight of his text (the
-initials are written finer; the arms of his Վ,
+strokes widened to the weight of his text and
+slanted 17 degrees to lean like his small letters
+(the initials are written finer and upright; the arms of his Վ,
 written short, drawn longer); the capitals not
 found yet are his small letters drawn bigger. ։ is
 two of his dots, and his և (the word եւ

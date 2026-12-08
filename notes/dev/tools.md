@@ -84,8 +84,9 @@ app.
   they were taken in `sources/w541/README.md`);
   capitals are his red initials
   (`sources/w541/capitals/`, step 10 of its
-  README), scaled alike (`CAP_H`) and widened to
-  his weight; those not found yet are the small
+  README), scaled alike (`CAP_H`), widened to
+  his weight and slanted to lean like his small
+  letters (`LEAN`); those not found yet are the small
   letters bigger; no pen
   letters (`render-font.py`'s `save()` writes it).
   The same run makes nxGir Dzeragir Thin

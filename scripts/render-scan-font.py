@@ -70,6 +70,12 @@ CAP = 1.2  # capitals not found: the small letter,
 # many x-heights tall, none outside CAP_MIN..CAP_MAX
 CAP_H = 2.3
 CAP_MIN, CAP_MAX = 1.9, 2.6
+# the initials stand upright, his small letters lean
+# right about 15 degrees: the capitals are slanted
+# this many degrees more, about their middle, so
+# they lean alike (measured: the shear that makes
+# the stems sharpest, the median of each set)
+LEAN = 17
 COLON = 0.55  # ։ the upper dot, in x-heights
 CORE = 3  # a thinned letter keeps this much round
 # its middle line, in pixels, so hairlines stay
@@ -333,7 +339,25 @@ def initial(ch, path, k, weight, thin=0):
         thinned(ink, thin), xs[0] - SIDE / U, base
     )
     width = round((xs[-1] + 1 - xs[0]) * U + 2 * SIDE)
-    return contours, width
+    mid = (base - ys[0]) * U / 2
+    return leaned(contours, LEAN, mid), width
+
+
+def leaned(contours, deg, mid):
+    """Contours slanted deg degrees to the right,
+    the row mid (units) kept in place."""
+    t = np.tan(np.radians(deg))
+    return [
+        [
+            (s[0],)
+            + tuple(
+                (round(x + (y - mid) * t), y)
+                for x, y in s[1:]
+            )
+            for s in segs
+        ]
+        for segs in contours
+    ]
 
 
 def moved(contours, dx=0, dy=0, k=1.0):
