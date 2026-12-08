@@ -553,15 +553,31 @@ async function shelf(folder) {
     return;
   }
   const q = encodeURIComponent(folder);
+  const recent = folder ? null
+    : api("recent?n=" + RECENT).catch(() => null);
+  // the top page, slow: shown with grey shelves
+  // meanwhile (homeWait())
+  let read = null;
+  if (recent) recent.then((r) => { read = r; });
+  const want = pageNow();
+  const wait = folder ? 0 : setTimeout(() => {
+    if (pageNow() === want) {
+      homeWait(read && read.items.length);
+    }
+  }, LIB_WAIT);
   // the most read: only the published copy counts
-  const [data, last, lib, most] = await Promise.all([
-    api("shelf?folder=" + q),
-    folder ? null : api("recent?n=" + RECENT)
-      .catch(() => null),
-    folder ? null : api("library")
-      .catch(() => null),
-    folder || !STATIC ? null : api("popular")
-      .catch(() => null)]);
+  let data, last, lib, most;
+  try {
+    [data, last, lib, most] = await Promise.all([
+      api("shelf?folder=" + q),
+      recent,
+      folder ? null : api("library")
+        .catch(() => null),
+      folder || !STATIC ? null : api("popular")
+        .catch(() => null)]);
+  } finally {
+    clearTimeout(wait);
+  }
   const books = lib ? libraryBooks(lib) : [];
   const going = folder ? null
     : continueCard(last ? last.items : [], books);
@@ -605,6 +621,48 @@ async function shelf(folder) {
       t("new.text"))) : null,
     folder ? shelfList(data) : null
   );
+}
+
+// the top page while its data comes (shelf()):
+// the picture, or the book being read in grey
+// (reading: there is one), the Library and the
+// search box, then shelves of grey covers under
+// their headings, as they will be
+function homeWait(reading) {
+  const tile = () => h("li", {}, h("a", {},
+    h("span", { class: "cover sk" }),
+    skBar("sk-tile"), skBar("sk-by")));
+  const row = () => h("div",
+    { class: "row-wrap" }, h("ul",
+    { class: "cover-row" },
+    Array.from({ length: 7 }, tile)));
+  const going = h("section", { class: "going" },
+    h("span", { class: "going-cover" },
+      h("span", { class: "cover sk" })),
+    h("div", { class: "going-text" },
+      h("h2", {}, t("recent.go")),
+      skBar("sk-gname"), skBar("sk-by"),
+      skBar("sk-bar"), skBar("sk-btn")));
+  const shelves = h("div", {},
+    h("section", { class: "shelf-row",
+      lang: LANG },
+    h("div", { class: "shelf-head" },
+      h("h2", {}, t("home.new"))), row()),
+    h("section", { class: "shelf-row kind-row" },
+      h("div", { class: "kind-tabs" },
+        HOME_SWITCH.map(() => skBar("sk-kind"))),
+      row()));
+  shelves.inert = true;
+  shelves.setAttribute("aria-busy", "true");
+  shelves.setAttribute("aria-label",
+    t("home.loading"));
+  going.inert = true;
+  document.body.classList.add("home");
+  show(h("h1", { class: "sr-only" },
+    "nxGir · ", h("span", { lang: "hy" },
+      "Նախագիր")),
+  reading ? going : topBanner(),
+  ...homeFind(), shelves);
 }
 
 // the ☰ button in the top bar: it opens all the

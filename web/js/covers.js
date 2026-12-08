@@ -748,9 +748,14 @@ function libraryBooks(data, names) {
 // but the view switch.
 const LIB_WAIT = 120;
 
+// a grey shape of a page waiting for its data
+// (.sk in style.css)
+function skBar(cls) {
+  return h("span", { class: "sk " + cls });
+}
+
 function libraryWait() {
-  const bar = (cls) => h("span", { class: "sk "
-    + cls });
+  const bar = skBar;
   const book = () => h("li", {},
     h("span", { class: "row" },
       h("span", { class: "cover sk" }),

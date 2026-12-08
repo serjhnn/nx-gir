@@ -3136,6 +3136,42 @@ ht='100%' filter='url(%23n)'/></svg>");
   height: 0.7rem;
   vertical-align: middle;
 }
+.cover-row .cover.sk,
+.going-cover .cover.sk {
+  box-shadow: none;
+}
+.sk-tile {
+  width: 80%;
+  height: 0.75rem;
+  margin-top: 0.6rem;
+}
+.sk-by {
+  width: 55%;
+  height: 0.65rem;
+  margin-top: 0.35rem;
+}
+.sk-gname {
+  width: 70%;
+  height: 1.2rem;
+  margin-top: 0.4rem;
+}
+.sk-bar {
+  max-width: 16rem;
+  height: 0.4rem;
+  margin: 0.9rem 0 0.4rem;
+}
+.sk-btn {
+  width: 6.5rem;
+  height: 2rem;
+  margin-top: 0.9rem;
+  border-radius: 999px;
+}
+.sk-kind {
+  flex: none;
+  width: 5.2rem;
+  height: 2rem;
+  border-radius: 999px;
+}
 .sk-chip {
   width: 8.5rem;
   height: 2.2rem;

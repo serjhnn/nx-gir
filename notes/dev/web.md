@@ -31,7 +31,9 @@ static site.
   `TRANSLATIONS.tsv`, from `library()`), the most
   read, then one kind of `HOME_SWITCH` at a time
   with switches, `kindShelf()`, translated first,
-  shuffled anew whenever drawn, `shuffled()`; the
+  shuffled anew whenever drawn, `shuffled()`;
+  while its data comes, slower than `LIB_WAIT`,
+  the page with grey shelves, `homeWait()`; the
   banners as
   cards the size of a book, `bannerShelf()`,
   `card` in `NEWS`), menus, tab bar, side
