@@ -709,10 +709,13 @@ function settingsOpen(on) {
 // Do all the buttons fit in one row? If not, the text
 // settings hide behind the settings button (class
 // collapsed); if they still do not, the names of the
-// buttons go and only their icons stay (compact; both
-// in style.css). Measured with everything shown, so it
-// follows the width of the window, the names and the
-// counts, not a fixed breakpoint.
+// buttons go and only their icons stay (compact); if
+// still not, the arrows that turn the pages go too
+// (tight: the pager above and under the page turns
+// them; all three in style.css). Measured with
+// everything shown, so it follows the width of the
+// window, the names and the counts, not a fixed
+// breakpoint.
 function fit() {
   const t = R.tools;
   if (!t || !t.isConnected) return;
@@ -720,6 +723,7 @@ function fit() {
     const kids = [...t.children].filter((e) =>
       e.offsetParent
       && !e.classList.contains("readbar")
+      && !e.classList.contains("readwho")
       && !e.classList.contains("found"));
     const edge = t.getBoundingClientRect().right;
     return !kids.some((e) =>
@@ -729,10 +733,11 @@ function fit() {
   // the widest case: the home button shown too
   const stuck = t.classList.contains("stuck");
   t.classList.add("stuck");
-  t.classList.remove("collapsed", "compact");
+  t.classList.remove("collapsed", "compact", "tight");
   if (!one()) {
     t.classList.add("collapsed");
     if (!one()) t.classList.add("compact");
+    if (!one()) t.classList.add("tight");
   }
   t.classList.toggle("stuck", stuck);
 }

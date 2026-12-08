@@ -5355,6 +5355,13 @@ body.reading.full .bar {
   display: none;
 }
 
+/* and still too wide: no ‹ › to turn the pages
+   (the pager above and under the page has them),
+   only the number */
+.tools.tight .part-step {
+  display: none;
+}
+
 /* open: a card under the settings button, over the
    text. The size buttons in a row, the toggles as
    small tiles (an icon over a short name, tile() in
