@@ -2124,7 +2124,7 @@ body.home .bar::before,
   border-radius: 50%;
   background: #fff;
   opacity: var(--o);
-  box-shadow: 0 0 4px rgb(255 255 255 / 0.6);
+  box-shadow: 0 0 2px rgb(255 255 255 / 0.5);
   animation: snow var(--t) linear var(--d)
     infinite;
 }

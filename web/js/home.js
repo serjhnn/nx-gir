@@ -1208,7 +1208,7 @@ function snow(now = new Date()) {
     const f = h("i");
     const set = (k, v) => f.style.setProperty(k, v);
     set("--x", (r(37) * 100).toFixed(1) + "%");
-    set("--sz", (2 + r(53) * 4).toFixed(1) + "px");
+    set("--sz", (1 + r(53) * 2).toFixed(1) + "px");
     set("--t", (7 + r(71) * 8).toFixed(1) + "s");
     set("--d", (-r(89) * 15).toFixed(1) + "s");
     set("--dx", ((r(13) - 0.5) * 60).toFixed(0)
