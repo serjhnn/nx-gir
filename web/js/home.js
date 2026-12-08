@@ -1278,6 +1278,14 @@ function boardWave(view, board) {
     if (it && !calm) {
       waves.push({ x: it.x, y: it.y,
         t: performance.now() });
+      // a puff of air where it rose, in the
+      // window (boardSnow())
+      const r = it.cover.getBoundingClientRect();
+      const v = view.getBoundingClientRect();
+      view.dispatchEvent(new CustomEvent("puff",
+        { detail: { x: r.left + r.width / 2 - v.left,
+          y: r.top + r.height / 2 - v.top,
+          size: Math.max(r.width, r.height) } }));
     }
     go();
   };
@@ -1309,8 +1317,11 @@ function boardWave(view, board) {
 // the window's size; a flake that drifts over a
 // gap between the covers may fall into it, into
 // the dark, shrinking away (SNOW.sink a second),
-// and a new one starts at the top. Not with less
-// motion asked for; nothing the rest of the year
+// and a new one starts at the top. A cover that
+// rises blows the flakes near it away (a "puff"
+// from boardWave()), and they slow down again.
+// Not with less motion asked for; nothing the
+// rest of the year
 const SNOW = {
   flakes: 90,
   fall: [18, 42], // px a second
@@ -1318,6 +1329,8 @@ const SNOW = {
   drift: 10, // px a second, side to side
   sink: 0.35, // chance a second, over a gap
   gone: 0.9, // s, to fall into the dark
+  puff: 140, // px a second, the push of a puff
+  calm: 1.6, // s, for a push to fade to a third
 };
 function boardSnow(view, board, now = new Date()) {
   if (![11, 0, 1].includes(now.getMonth())
@@ -1341,8 +1354,25 @@ function boardSnow(view, board, now = new Date()) {
     f.ph = rnd(0, 6.3);
     f.a = 0; // seconds alive
     f.sink = 0; // seconds sinking, 0 not
+    f.vx = 0; // px a second, blown
+    f.vy = 0;
     return f;
   };
+  // the air a risen cover pushes out: the nearer
+  // a flake, the harder, out and a little up
+  view.addEventListener("puff", (e) => {
+    const { x, y, size } = e.detail;
+    const far = size * 1.6;
+    for (const f of flakes) {
+      const dx = f.x - x;
+      const dy = f.y - y;
+      const d = Math.hypot(dx, dy) || 1;
+      if (d > far) continue;
+      const push = SNOW.puff * (1 - d / far);
+      f.vx += dx / d * push;
+      f.vy += dy / d * push - push * 0.3;
+    }
+  });
   // is (x, y) of the window over a gap? The covers
   // where the map now is, moved and zoomed
   const gap = (x, y) => {
@@ -1385,13 +1415,18 @@ function boardSnow(view, board, now = new Date()) {
     for (const f of flakes) {
       f.a += dt;
       const k = f.sink ? 1 - f.sink / SNOW.gone : 1;
-      f.y += f.v * k * dt;
-      f.x += Math.sin(f.a * 1.3 + f.ph)
-        * SNOW.drift * k * dt;
+      const calm = Math.exp(-dt / SNOW.calm);
+      f.vx *= calm;
+      f.vy *= calm;
+      f.y += (f.v * k + f.vy) * dt;
+      f.x += (Math.sin(f.a * 1.3 + f.ph)
+        * SNOW.drift * k + f.vx) * dt;
       if (f.sink) {
         f.sink += dt;
         if (f.sink > SNOW.gone) born(f, true);
-      } else if (f.y > hh + 4) {
+      } else if (f.y > hh + 4 || f.y < -30
+        || f.x < -30 || f.x > w + 30) {
+        // fallen, or blown out of the window
         born(f, true);
       } else if (Math.random() < SNOW.sink * dt
         && gap(f.x, f.y)) {
