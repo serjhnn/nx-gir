@@ -1171,49 +1171,100 @@ function boardBanner(books) {
     tabindex: "0", role: "region",
     "aria-label": t("board.label") }, board);
   panZoom(view, board);
-  boardWave(view, board, cols);
+  boardWave(view, board);
   return h("div", { class:
     "top-banner board-banner floating", lang: LANG },
   view, snow());
 }
 
-// the wave under the mouse (boardBanner()): when
-// it comes onto a cover, all the others, nearest
-// first, are pushed out from it and back, less
-// the further they are (CSS .wave, --wx, --wy,
-// --wt); not while dragging
-function boardWave(view, board, cols) {
-  const sq = [...board.children];
-  let last = null;
+// waves on the map (boardBanner()): when the
+// mouse comes onto a cover, it rises and a wave
+// runs out from it as a ring, slowly, fading in
+// time and a little with distance; each cover is
+// pushed by every wave passing it at once, so the
+// waves overlap and meet like waves on water.
+// Drawn while any moves; not while dragging, nor
+// with less motion asked for
+const WAVE = {
+  v: 160, // px a second
+  len: 240, // px from crest to crest
+  amp: 14, // px
+  life: 3.5, // s, to fade to a third
+  far: 4000, // px, to fade to a third
+};
+function boardWave(view, board) {
+  if (matchMedia("(prefers-reduced-motion: reduce)")
+    .matches) return;
+  const items = [...board.querySelectorAll(
+    "a.square")].map((el) => ({ el,
+    cover: el.firstChild, x: 0, y: 0, pop: 0 }));
+  const waves = [];
+  let hot = null;
+  let frame = 0;
+  let placed = false;
+  // the middles of the covers, on the unzoomed map
+  const place = () => {
+    for (const it of items) {
+      it.x = it.el.offsetLeft + it.el.offsetWidth / 2;
+      it.y = it.el.offsetTop + it.el.offsetHeight / 2;
+    }
+    placed = true;
+  };
+  const tick = (now) => {
+    frame = 0;
+    while (waves.length && (now - waves[0].t) / 1000
+      > WAVE.life * 4) waves.shift();
+    let busy = waves.length > 0;
+    for (const it of items) {
+      let vx = 0;
+      let vy = 0;
+      let up = 0;
+      for (const w of waves) {
+        const age = (now - w.t) / 1000;
+        const dx = it.x - w.x;
+        const dy = it.y - w.y;
+        const d = Math.hypot(dx, dy);
+        const behind = WAVE.v * age - d;
+        if (behind <= 0 || !d) continue;
+        // a soft front, then crests and troughs
+        const hgt = WAVE.amp
+          * Math.sin(2 * Math.PI * behind / WAVE.len)
+          * Math.min(1, behind / (WAVE.len / 2))
+          * Math.exp(-age / WAVE.life)
+          * Math.exp(-d / WAVE.far);
+        vx += dx / d * hgt;
+        vy += dy / d * hgt;
+        up += hgt;
+      }
+      const to = it === hot ? 1 : 0;
+      it.pop += (to - it.pop) * 0.2;
+      if (Math.abs(to - it.pop) > 0.005) busy = true;
+      else it.pop = to;
+      it.cover.style.transform = "translate("
+        + vx.toFixed(1) + "px, " + vy.toFixed(1)
+        + "px) scale(" + (1 + up * 0.006
+        + it.pop * 0.45).toFixed(3) + ")";
+    }
+    if (busy) frame = requestAnimationFrame(tick);
+  };
+  const go = () => {
+    if (!frame) frame = requestAnimationFrame(tick);
+  };
   view.addEventListener("pointermove", (e) => {
     if (e.pointerType !== "mouse"
       || view.classList.contains("dragging")) return;
-    const at = e.target.closest("a.square");
-    if (!at || at === last) return;
-    last = at;
-    const i = sq.indexOf(at);
-    const [c0, r0] = [i % cols, Math.floor(i / cols)];
-    sq.forEach((el, j) => {
-      const cover = el.firstChild;
-      if (j === i || !cover) return;
-      // a cover is half as high again as wide
-      const dx = j % cols - c0;
-      const dy = (Math.floor(j / cols) - r0) * 1.5;
-      const d = Math.hypot(dx, dy);
-      const push = 20 / (1 + d * 0.12);
-      const set = (k, v) =>
-        cover.style.setProperty(k, v);
-      set("--wx", (dx / d * push).toFixed(1) + "px");
-      set("--wy", (dy / d * push).toFixed(1) + "px");
-      set("--wt", Math.round(d * 70) + "ms");
-      // again from the start
-      cover.classList.remove("wave");
-      void cover.offsetWidth;
-      cover.classList.add("wave");
-    });
+    const el = e.target.closest("a.square");
+    const it = el && items.find((x) => x.el === el);
+    if (!it || it === hot) return;
+    if (!placed) place();
+    hot = it;
+    waves.push({ x: it.x, y: it.y,
+      t: performance.now() });
+    go();
   });
   view.addEventListener("pointerleave", () => {
-    last = null;
+    hot = null;
+    go();
   });
 }
 
