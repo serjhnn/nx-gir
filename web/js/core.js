@@ -357,6 +357,23 @@ const ICONS = {
   // an arrow into a tray: save for offline
   save: ["M12 4v11M7 10l5 5l5-5",
     "M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2"],
+  // a star: a bookmark (filled when set, .on)
+  star: ["M12 3.5l2.6 5.4l5.9.8l-4.3 4.1l1 5.8"
+    + "L12 16.8l-5.2 2.8l1-5.8l-4.3-4.1l5.9-.8z"],
+  // lines with dots before them: the Contents
+  toc: ["M9 6h11M9 12h11M9 18h11",
+    "M4.5 6h.01M4.5 12h.01M4.5 18h.01"],
+  // two links of a chain: a link to the line
+  link: ["M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0"
+    + "-5.7-5.7l-1 1",
+  "M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7"
+    + " 5.7l1-1"],
+  // arrows both ways, as ⇆: the two versions side
+  // by side (the help texts name the button so)
+  swap: ["M4 9h15M15 5l4 4l-4 4",
+    "M20 15H5M9 11l-4 4l4 4"],
+  // a flag: report an error
+  flag: ["M5 21V4", "M5 4h11l-2 4l2 4H5"],
 };
 
 // 16490140 bytes: "15.7 MB"; as human() in

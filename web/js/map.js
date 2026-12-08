@@ -362,7 +362,7 @@ async function mapPage(path) {
         apply();
       })));
     const group = (items, now, set) => h("div", {
-      class: "filters outline", role: "group" },
+      class: "filters", role: "group" },
     items.map(([k, label, lg]) => {
       const b = h("button", { type: "button", lang: lg,
         "aria-pressed": String(k === now) }, label);

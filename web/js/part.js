@@ -19,12 +19,14 @@ function pagesBtn() {
       class: "icon-btn part-step" + (off ? " off" : ""),
       "aria-label": label, title: label });
   return h("span", { class: "part-tools" },
-    arrow(k - 1, "‹", t("r.prevpage"), k === 0),
+    arrow(k - 1, icon(ICONS.prev), t("r.prevpage"),
+      k === 0),
     h("span", { class: "icon-btn",
       "aria-label": t("r.page", k + 1, n),
       title: t("r.page", k + 1, n) },
     (k + 1) + "/" + n),
-    arrow(k + 1, "›", t("r.nextpage"), k === n - 1));
+    arrow(k + 1, icon(ICONS.next), t("r.nextpage"),
+      k === n - 1));
 }
 
 // -- the contents: the chapters and sermons --
@@ -125,13 +127,13 @@ function openSaved(tab, ...body) {
   savedTab = tab;
   const seg = h("div", { class: "seg saved-tabs" });
   for (const [k, sign, name, n, show] of [
-    ["marks", "★", t("r.marks"), R.marks.length,
+    ["marks", ICONS.star, t("r.marks"), R.marks.length,
       showMarks],
-    ["notes", "✎", t("r.notes"), R.notes.length,
+    ["notes", ICONS.note, t("r.notes"), R.notes.length,
       showNotes]]) {
     const b = h("button", { type: "button",
       "aria-pressed": String(k === tab) },
-    sign + " " + name + " · " + n);
+    icon(sign), name + " · " + n);
     b.addEventListener("click", show);
     seg.append(b);
   }

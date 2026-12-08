@@ -110,8 +110,10 @@ async function notesPage() {
     find, sorts);
   const drawTabs = () => {
     tabs.replaceChildren(seg(t("nav.notes"), [
-      ["notes", "✎ " + t("r.notes") + " · " + nNotes],
-      ["marks", "★ " + t("r.marks") + " · " + nMarks],
+      ["notes", [icon(ICONS.note),
+        t("r.notes") + " · " + nNotes]],
+      ["marks", [icon(ICONS.star),
+        t("r.marks") + " · " + nMarks]],
     ], tab, (k) => {
       tab = k;
       keepPick(NOTES_TAB, k);

@@ -178,7 +178,7 @@ function sheet() {
 // kind: what the panel shows, for the buttons that
 // open it (the title is in LANG)
 function openPanel(title, titleLang, ...body) {
-  const close = btn("×", closePanel,
+  const close = btn(icon(ICONS.close), closePanel,
     { class: "icon-btn close",
       "aria-label": t("close") });
   R.panel.replaceChildren(
@@ -278,9 +278,11 @@ function placesNav() {
   return section(t("r.inbook"),
     h("div", { class: "places" },
       h("span", {}, label),
-      btn("‹", () => step(-1), { disabled: off,
+      btn(icon(ICONS.prev), () => step(-1), {
+        disabled: off,
         "aria-label": t("r.prevplace") }),
-      btn("›", () => step(1), { disabled: off,
+      btn(icon(ICONS.next), () => step(1), {
+        disabled: off,
         "aria-label": t("r.nextplace") })));
 }
 
@@ -299,7 +301,8 @@ async function copyLink(b) {
   const link = lineLink(R.sel);
   try {
     await navigator.clipboard.writeText(link);
-    b.textContent = t("r.copied");
+    b.replaceChildren(icon(ICONS.link),
+      t("r.copied"));
   } catch (e) {
     // no clipboard: show it to copy by hand
     prompt(t("r.linkto"), link);
@@ -307,7 +310,8 @@ async function copyLink(b) {
 }
 
 function linkButton() {
-  const b = btn(t("r.link"), () => copyLink(b));
+  const b = btn([icon(ICONS.link), t("r.link")],
+    () => copyLink(b));
   return b;
 }
 
@@ -418,15 +422,18 @@ function reportError() {
 }
 
 function reportButton() {
-  return btn("⚑ " + t("r.report"), reportError);
+  return btn([icon(ICONS.flag), t("r.report")],
+    reportError);
 }
 
 function wordActions() {
   const on = !!markAt(R.sel);
   return h("div", { class: "actions" },
-    btn(on ? t("r.marked") : t("r.mark"),
+    btn([icon(ICONS.star, on ? "on" : null),
+      on ? t("r.marked") : t("r.mark")],
       toggleMark, { "aria-pressed": String(on) }),
-    btn(t("r.addnote"), () => editNote(-1)),
+    btn([icon(ICONS.pen), t("r.addnote")],
+      () => editNote(-1)),
     linkButton(), reportButton());
 }
 
@@ -603,7 +610,7 @@ function decorate() {
     icon(ICONS.back)),
     pagesBtn(),
     // a second click hides the list again
-    R.contents.length ? btn(["☰ ", h("span",
+    R.contents.length ? btn([icon(ICONS.toc), h("span",
       { class: "long" }, t("r.contents"))],
     toggleContents, { class: "icon-btn toc-btn",
       "aria-label": t("r.contents"),
@@ -615,14 +622,16 @@ function decorate() {
       : null,
     // bookmarks and notes: one button, a panel
     // with the two lists as tabs
-    btn(["★ " + R.marks.length,
+    btn([icon(ICONS.star), String(R.marks.length),
       h("span", { class: "sep",
         "aria-hidden": "true" }, "·"),
-      "✎ " + R.notes.length], toggleSaved, {
+      icon(ICONS.note), String(R.notes.length)],
+    toggleSaved, {
       class: "icon-btn saved-btn",
       "aria-label": saved, title: saved,
       "aria-expanded": String(savedOpen()) }),
-    R.par ? btn(["⇆ ", h("span", { class: "long" },
+    R.par ? btn([icon(ICONS.swap),
+      h("span", { class: "long" },
       t("r.par"))],
     () => setView({ parallel: !view.parallel }), {
       "aria-pressed": String(view.parallel),

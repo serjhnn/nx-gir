@@ -206,7 +206,7 @@ async function blogPage(path) {
       ? blogLang() : langs[0];
     const t = BLOG[lang];
     // "All", then one tab for each theme
-    const tabs = h("nav", { class: "filters outline themes",
+    const tabs = h("nav", { class: "filters themes",
       "aria-label": "Themes", lang },
     h("a", { href: "/blog",
       "aria-current": home ? "page" : null }, t.all),

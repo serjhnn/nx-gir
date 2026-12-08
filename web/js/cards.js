@@ -287,7 +287,7 @@ function bookCard(c, ui) {
 // the one picked pressed, one with a count of 0
 // off (null: no count); pick(value) on a click
 function chipRow(name, items, now, pick) {
-  return h("div", { class: "filters outline bc-chips",
+  return h("div", { class: "filters bc-chips",
     role: "group", "aria-label": name },
   items.map(([v, label, n]) => {
     const b = h("button", { type: "button",
