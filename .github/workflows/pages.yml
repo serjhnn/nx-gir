@@ -1,7 +1,6 @@
 # Publish the read-only web reader to GitHub Pages on
-# every push to main (scripts/build-site.py), and
-# once a day, for the most read books of the home
-# page (scripts/nxgir_popular.py).
+# every push to main (scripts/build-site.py), or by
+# hand (workflow_dispatch). No daily schedule.
 # Turn it on once in the repository: Settings, Pages,
 # Source: GitHub Actions.
 name: pages
@@ -10,9 +9,6 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # 02:41 UTC, 06:41 in Yerevan
-  schedule:
-    - cron: "41 2 * * *"
 
 permissions:
   contents: read

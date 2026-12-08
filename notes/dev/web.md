@@ -387,7 +387,7 @@ static site.
   with `scripts/nxgir_popular.py` (the score,
   `rank()`; tested in `tests/test_popular.py`):
   counted from GoatCounter's API when the Pages
-  workflow (daily, and on push) has the
+  workflow (on push or by hand) has the
   `GOATCOUNTER_TOKEN` secret, else the list the
   site published last; the page hides one older
   than `POPULAR_AGE` days, and `nxgir web` has none

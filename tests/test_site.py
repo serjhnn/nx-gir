@@ -212,10 +212,10 @@ def test_build_popular(tmp_path, files, built):
 
 
 def test_pages_workflow_token():
-    # the token goes to the build only, and the site
-    # is built once a day
+    # the token goes to the build only; no daily
+    # build (on push and by hand only)
     yml = (ROOT / ".github/workflows/pages.yml").read_text()
-    assert "schedule:" in yml
+    assert "schedule:" not in yml
     assert yml.count("secrets.GOATCOUNTER_TOKEN") == 1
     run = yml.index("build-site.py --covers site")
     assert yml.index("GOATCOUNTER_TOKEN", run) > run
