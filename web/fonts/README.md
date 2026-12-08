@@ -116,6 +116,9 @@ written short, drawn longer); the capitals not
 found yet are his small letters drawn bigger. ։ is
 two of his dots, and his և (the word եւ
 as one sign) stands for a typed ե ւ (liga).
+His small letters that lean apart from the rest
+(ծ ք ը թ ջ less, ա տ ս more) and the digits are
+slanted to his 16 degrees.
 His ւ, written high, is set down to the line, and
 his ծ, written big, made smaller, as tall as
 his ն, its strokes widened a little. օ and Օ,

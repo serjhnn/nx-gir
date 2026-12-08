@@ -76,6 +76,22 @@ CAP_MIN, CAP_MAX = 1.9, 2.6
 # they lean alike (measured: the shear that makes
 # the stems sharpest, the median of each set)
 LEAN = 17
+# small letters and digits that lean apart from the
+# rest (about 16 degrees): slanted this many degrees
+# more about the middle of the x-height (the
+# average of the two measures, checked by eye;
+# letters written on a diagonal, հ ձ ճ, kept)
+SLANT = {
+    "ծ": 12,
+    "ք": 7,
+    "ը": 6,
+    "թ": 4,
+    "ջ": 4,
+    "ա": -5,
+    "տ": -5,
+    "ս": -8,
+}
+SLANT.update(dict.fromkeys("0123456789", 8))
 COLON = 0.55  # ։ the upper dot, in x-heights
 CORE = 3  # a thinned letter keeps this much round
 # its middle line, in pixels, so hairlines stay
@@ -397,6 +413,8 @@ def glyphs(thin=0):
             k = SMALLER[ch]
             cont = moved(cont, dx=SIDE * (1 - k), k=k)
             w = round((w - 2 * SIDE) * k + 2 * SIDE)
+        if ch in SLANT:
+            cont = leaned(cont, SLANT[ch], XH / 2)
         out[ord(ch)] = (cont, w)
     pics = capitals()
     weight = float(
