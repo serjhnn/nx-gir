@@ -4,13 +4,41 @@ rules_version = '2';
 // reads and writes only their own documents,
 // users/<uid>/data/<id> = {k, v, t}: a key of the
 // site's localStorage, its JSON text, when it was
-// changed (ms). Deploy: firebase/README.md.
+// changed (ms). profiles/<uid>: the reader's
+// name, e-mail, language, first and last seen,
+// days (profileSend() in account.js), written by
+// the reader, read only by the admin (ADMIN in
+// web/js/core.js: the same uid, a test checks
+// it). Deploy: firebase/README.md.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /users/{uid}/data/{id} {
       allow read, delete: if own(uid);
       allow create, update: if own(uid)
         && valid(request.resource.data);
+    }
+
+    match /profiles/{uid} {
+      allow get: if own(uid) || admin();
+      allow list: if admin();
+      allow delete: if own(uid) || admin();
+      allow create, update: if own(uid)
+        && profile(request.resource.data);
+    }
+
+    function admin() {
+      return request.auth != null
+        && request.auth.uid == '';
+    }
+
+    function profile(d) {
+      return d.keys().hasOnly(['name', 'email',
+          'lang', 'first', 'last', 'days'])
+        && d.name is string && d.name.size() < 200
+        && d.email is string && d.email.size() < 320
+        && d.lang is string && d.lang.size() < 8
+        && d.first is int && d.last is int
+        && d.days is int;
     }
 
     function own(uid) {

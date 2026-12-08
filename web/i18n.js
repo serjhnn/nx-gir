@@ -418,16 +418,39 @@ const UI = {
     "st.history": "Պատմություն",
     "st.what": "Ինչ է նշանակում յուրաքանչյուր սահման՝ ",
     "st.folders": "Թղթապանակներ",
-    // the hidden page /nocount (core.js)
-    "nc.h1": "Այցելությունների հաշվարկ",
-    "nc.off": "Այս զննարկչից այցելություններն այլևս"
-      + " չեն հաշվվում։",
-    "nc.on": "Այս զննարկչից այցելությունները նորից"
+    // the admin's page /admin (js/admin.js)
+    "ad.h1": "Կառավարում",
+    "ad.note": "Վիճակագրություն, օգտատերեր, հաշվարկ",
+    "ad.site": "Միայն հրապարակված կայքում։",
+    "ad.only": "Այս էջը կայքի ադմինիստրատորի համար է։",
+    "ad.you": "Ձեր id-ն՝",
+    "ad.visits": "Այցելություններ",
+    "ad.views": (n) => "դիտում · " + n + " օր",
+    "ad.views24": (n) => "դիտում · " + n + " ժամ",
+    "ad.vsnote": "Բոլոր թվերը, GoatCounter-ից",
+    "ad.goat": "Հաշվիչի վահանակը",
+    "ad.users": "Գրանցված օգտատերեր",
+    "ad.total": "ընդամենը",
+    "ad.new": (n) => "նոր · " + n + " օր",
+    "ad.active": (n) => "ակտիվ · " + n + " օր",
+    "ad.joined": "Գրանցումներ՝ վերջին 30 օրը",
+    "ad.find": "Գտնել անունով կամ էլ. փոստով",
+    "ad.nousers": "Դեռ ոչ ոք։",
+    "ad.fail": (e) => "Չհաջողվեց կարդալ («" + e
+      + "»)․ կանոնները տեղադրվա՞ծ են։",
+    "ad.since": (d) => "առաջին՝ " + d,
+    "ad.seen": (d) => "վերջին՝ " + d,
+    "ad.ndays": (n) => n + " օր",
+    "ad.browser": "Այս զննարկիչը",
+    "ad.count": "Հաշվել իմ այցելությունները",
+    "ad.counted": "Այս զննարկչից այցելությունները"
       + " հաշվվում են։",
-    "nc.undo": "Նորից հաշվել",
+    "ad.notcounted": "Այս զննարկչից այցելությունները"
+      + " չեն հաշվվում։",
+    "ad.links": "Այլ տեղերում",
+    "ad.firebase": "Հաշիվները Firebase-ում",
     // the page /visits (js/visits.js)
     "vs.h1": "Այցելությունների վիճակագրություն",
-    "vs.note": "GoatCounter-ից, վերջին 30 օրը",
     "vs.readers": (n) => "Ընթերցողներ · վերջին " + n
       + " օրը",
     "vs.counted": (d) => "հաշվված՝ " + d,
@@ -1078,16 +1101,40 @@ const UI = {
     "st.history": "History",
     "st.what": "What each limit means: ",
     "st.folders": "Folders",
-    // the hidden page /nocount (core.js)
-    "nc.h1": "Counting visits",
-    "nc.off": "Visits from this browser are no"
-      + " longer counted.",
-    "nc.on": "Visits from this browser are counted"
-      + " again.",
-    "nc.undo": "Count again",
+    // the admin's page /admin (js/admin.js)
+    "ad.h1": "Admin",
+    "ad.note": "Statistics, readers, counting",
+    "ad.site": "Only on the published site.",
+    "ad.only": "This page is for the site's admin.",
+    "ad.you": "Your id:",
+    "ad.visits": "Visits",
+    "ad.views": (n) => "views · " + n + " days",
+    "ad.views24": (n) => "views · " + n + " hours",
+    "ad.vsnote": "All the numbers, from GoatCounter",
+    "ad.goat": "The counter's dashboard",
+    "ad.users": "Registered readers",
+    "ad.total": "in all",
+    "ad.new": (n) => "new · " + n + " days",
+    "ad.active": (n) => "active · " + n + " days",
+    "ad.joined": "Sign-ups, the last 30 days",
+    "ad.find": "Find by name or e-mail",
+    "ad.nousers": "No one yet.",
+    "ad.fail": (e) => "Could not read them (" + e
+      + "): are the rules deployed?",
+    "ad.since": (d) => "first " + d,
+    "ad.seen": (d) => "last " + d,
+    "ad.ndays": (n) => n + (n === 1 ? " day"
+      : " days"),
+    "ad.browser": "This browser",
+    "ad.count": "Count my visits",
+    "ad.counted": "Visits from this browser are"
+      + " counted.",
+    "ad.notcounted": "Visits from this browser are"
+      + " not counted.",
+    "ad.links": "Elsewhere",
+    "ad.firebase": "The accounts in Firebase",
     // the page /visits (js/visits.js)
     "vs.h1": "Visit statistics",
-    "vs.note": "From GoatCounter, the last 30 days",
     "vs.readers": (n) => "Readers · last " + n
       + " days",
     "vs.counted": (d) => "counted " + d,
@@ -1743,16 +1790,41 @@ const UI = {
     "st.history": "История",
     "st.what": "Что значит каждый предел: ",
     "st.folders": "Папки",
-    // the hidden page /nocount (core.js)
-    "nc.h1": "Подсчёт посещений",
-    "nc.off": "Посещения из этого браузера больше"
-      + " не считаются.",
-    "nc.on": "Посещения из этого браузера снова"
+    // the admin's page /admin (js/admin.js)
+    "ad.h1": "Админ-панель",
+    "ad.note": "Статистика, читатели, подсчёт",
+    "ad.site": "Только на опубликованном сайте.",
+    "ad.only": "Эта страница для администратора"
+      + " сайта.",
+    "ad.you": "Ваш id:",
+    "ad.visits": "Посещения",
+    "ad.views": (n) => "просмотров · " + n + " дн.",
+    "ad.views24": (n) => "просмотров · " + n + " ч",
+    "ad.vsnote": "Все цифры, из GoatCounter",
+    "ad.goat": "Панель счётчика",
+    "ad.users": "Зарегистрированные читатели",
+    "ad.total": "всего",
+    "ad.new": (n) => "новых · " + n + " дн.",
+    "ad.active": (n) => "активных · " + n + " дн.",
+    "ad.joined": "Регистрации за последние 30 дней",
+    "ad.find": "Найти по имени или почте",
+    "ad.nousers": "Пока никого.",
+    "ad.fail": (e) => "Не удалось прочитать (" + e
+      + "): правила развёрнуты?",
+    "ad.since": (d) => "впервые " + d,
+    "ad.seen": (d) => "последний раз " + d,
+    "ad.ndays": (n) => n + " " + ruN(n, "день",
+      "дня", "дней"),
+    "ad.browser": "Этот браузер",
+    "ad.count": "Считать мои посещения",
+    "ad.counted": "Посещения из этого браузера"
       + " считаются.",
-    "nc.undo": "Считать снова",
+    "ad.notcounted": "Посещения из этого браузера"
+      + " не считаются.",
+    "ad.links": "В других местах",
+    "ad.firebase": "Аккаунты в Firebase",
     // the page /visits (js/visits.js)
     "vs.h1": "Статистика посещений",
-    "vs.note": "Из GoatCounter, за последние 30 дней",
     "vs.readers": (n) => "Читатели · последние " + n
       + " дней",
     "vs.counted": (d) => "подсчитано " + d,

@@ -137,6 +137,47 @@ async function userChanged(user) {
   drawAccount();
   accountStart();
   await sync();
+  whenIdle(() => profileSend(user));
+}
+
+// -- the reader's profile --
+
+// profiles/<uid>, for the admin's list of readers
+// (js/admin.js; firestore.rules lets only the
+// admin read it): the name, e-mail and language
+// of the site; when first and last seen (ms), and
+// on how many days. Sent once a day from each
+// browser; PROFILE_SENT keeps the uid and the day.
+const PROFILE_SENT = "nxgir-profile";
+async function profileSend(user) {
+  const today = new Date().toISOString()
+    .slice(0, 10);
+  const mark = user.uid + " " + today;
+  try {
+    if (localStorage.getItem(PROFILE_SENT)
+      === mark) return;
+  } catch (e) {}
+  const now = { integerValue: String(Date.now()) };
+  const str = (v) => ({ stringValue: v || "" });
+  try {
+    await call("POST", ":commit", { writes: [{
+      update: { name: DOCS + "profiles/" + user.uid,
+        fields: { name: str(user.displayName),
+          email: str(user.email),
+          lang: str(LANG) } },
+      updateMask: { fieldPaths:
+        ["name", "email", "lang"] },
+      // kept the smallest, the largest, one more
+      updateTransforms: [
+        { fieldPath: "first", minimum: now },
+        { fieldPath: "last", maximum: now },
+        { fieldPath: "days",
+          increment: { integerValue: "1" } }],
+    }] });
+    localStorage.setItem(PROFILE_SENT, mark);
+  } catch (e) {
+    // tried again on the next page loaded
+  }
 }
 
 // -- the sync --
@@ -601,6 +642,9 @@ async function deleteAccount() {
     const docs = (await takeAll(user.uid)).map(
       (d) => ({ delete: DOCS + "users/" + user.uid
         + "/data/" + d.id }));
+    // and the profile (profileSend())
+    docs.push({ delete: DOCS + "profiles/"
+      + user.uid });
     for (const part of inBatches(docs, false)) {
       await call("POST", ":commit",
         { writes: part });

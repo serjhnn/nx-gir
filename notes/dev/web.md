@@ -324,14 +324,31 @@ static site.
   `localGet()`, `starsHere()`; `redraw()`).
   Tested in `tests/test_account.py`
   (Node, a made-up localStorage and Firestore)
+- The admin's page (`/admin`, `js/admin.js`,
+  loaded when it opens; it loads `account.js` and
+  `visits.js`): for `ADMIN` only (a uid, in
+  `js/core.js` and `firebase/firestore.rules`,
+  equal: `tests/test_admin.py`; `isAdmin()`), linked
+  from Settings for the admin; anyone else signed
+  in sees their own uid. On it: the visits'
+  totals and a link to `/visits`, `/stats`,
+  GoatCounter; the readers who signed in
+  (`profiles/<uid>` = name, email, lang, first,
+  last, days; sent once a day from each browser by
+  `profileSend()` in `account.js`, with Firestore
+  transforms `minimum`, `maximum`, `increment`;
+  deleted with the account), new and active in 7
+  days, sign-ups a day, a box to find one; the
+  switch of the counter here; the Firebase
+  console. The rules let only the admin list
+  profiles; the page itself hides nothing that
+  matters (`data/visits.json` is public anyway)
 - The visit counter (GoatCounter, `visit()`,
   `beacon()`, `depth()` in `js/core.js`, `tick()`
   in `js/part.js`; `docs/development.md`): the
-  hidden page `/nocount` (`noCountPage()`, linked
-  from nowhere) stops it in that browser, and
-  Settings then has two lines: the counter's
-  numbers, `/visits`, and a way back to `/nocount`
-  (`settingsPage()` in `js/offline.js`). `/visits`
+  switch on `/admin` stops it in that browser
+  (`NOCOUNT`; the old `/nocount` opens `/admin`).
+  `/visits`
   (`js/visits.js`, loaded when it opens) shows
   `data/visits.json` and `data/popular.json`, each
   part on a card (`.vs-sec`): the totals large,

@@ -8450,3 +8450,38 @@ button.cta-main {
   color: var(--accent-ink);
   font-size: 0.85rem;
 }
+
+/* the admin's page (js/admin.js): the readers,
+   one a line, and the box to find one */
+.ad-find {
+  width: 100%;
+  margin: 0.6rem 0 0.2rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+.ad-users {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ad-users li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.ad-users li:last-child {
+  border-bottom: 0;
+}
+.ad-name {
+  font-weight: 600;
+}
+.ad-mail,
+.ad-when {
+  color: var(--muted);
+  font-size: 0.8rem;
+}

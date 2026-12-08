@@ -304,19 +304,12 @@ function settingsPage() {
           t("nav.stats"),
           h("small", {}, t("set.statsnote"))),
         h("span", { "aria-hidden": "true" }, "›")),
-        // only when /nocount stopped the counting
-        // here: the counter's numbers (/visits) and
-        // a way back to it (noCountPage())
-        notCounted() ? h("a", { class: "set-row",
-          href: "/visits" },
+        // the admin's page, for the admin only
+        // (isAdmin(), js/admin.js)
+        isAdmin() ? h("a", { class: "set-row",
+          href: "/admin" },
         h("span", { class: "set-name" },
-          t("vs.h1"), h("small", {}, t("vs.note"))),
-        h("span", { "aria-hidden": "true" }, "›"))
-          : null,
-        notCounted() ? h("a", { class: "set-row",
-          href: "/nocount" },
-        h("span", { class: "set-name" },
-          t("nc.h1"), h("small", {}, t("nc.off"))),
+          t("ad.h1"), h("small", {}, t("ad.note"))),
         h("span", { "aria-hidden": "true" }, "›"))
           : null),
       h("p", { class: "local-hint" }, t("set.kept")));

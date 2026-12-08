@@ -8,7 +8,10 @@ project `nxgir-b55d0`.
 
 - `firestore.rules`: each reader reads and writes
   only `users/<their uid>/data/`, and only documents
-  `{k, v, t}`.
+  `{k, v, t}`; and their own `profiles/<uid>`,
+  which only the admin (`admin()`, the uid of
+  `ADMIN` in `web/js/core.js`) can list, for the
+  page `/admin`.
 - `firebase.json`, `.firebaserc`: for the Firebase
   CLI.
 

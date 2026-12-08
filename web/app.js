@@ -461,7 +461,12 @@ async function route() {
     } else if (hash === "settings") {
       settingsPage();
     } else if (hash === "nocount") {
-      noCountPage();
+      // the old hidden page: its switch is on
+      // /admin now
+      goTo("/admin", true);
+    } else if (hash === "admin") {
+      await need("admin");
+      await adminPage();
     } else if (hash === "visits") {
       await need("visits");
       await visitsPage();

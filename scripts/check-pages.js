@@ -27,7 +27,7 @@ const PAGES = process.argv.length > 3
     "map", "map/bjni", "map3d", "3d/glakavank",
     "features", "about", "contribute", "news",
     "stats", "offline", "settings", "recent",
-    "visits", "nocount", "notes"];
+    "visits", "nocount", "admin", "notes"];
 // opened from another page (goTo() in js/core.js): a
 // script loaded when needed (need()) loads then
 const MOVES = [["", "/search?q=թագաւոր"],
@@ -48,7 +48,7 @@ const ROUTES = ["", "read", "edit", "new", "search",
   "timeline", "blog", "comics", "3d", "map3d", "map",
   "features", "reference", "contribute", "about",
   "news", "stats", "offline", "settings", "recent",
-  "library", "b", "f", "nocount", "visits",
+  "library", "b", "f", "nocount", "visits", "admin",
   "notes"];
 // clicked, not opened: [page, a link on it]; the
 // page must change without a reload

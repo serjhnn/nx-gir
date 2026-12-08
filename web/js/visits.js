@@ -2,9 +2,10 @@
 // counter's numbers (data/visits.json and
 // data/popular.json, written once a day by
 // build-site.py with nxgir_popular.py), each part
-// on a card of its own. Linked only from Settings,
-// while /nocount stops the counting in this
-// browser. Loaded when it opens (need("visits")).
+// on a card of its own. Linked from the admin's
+// page (js/admin.js), which also uses spark() and
+// termHead(). Loaded when it opens
+// (need("visits")).
 "use strict";
 
 // the blocks of a day's bar, low to high
@@ -99,8 +100,7 @@ async function visitsPage() {
     h("p", { class: "crumbs" },
       h("a", { href: "/" }, t("home")),
       h("span", { class: "sep" }, "/"),
-      h("a", { href: "/settings" },
-        t("nav.settings"))),
+      h("a", { href: "/admin" }, t("ad.h1"))),
     h("h1", {}, t("vs.h1")),
   ];
   const [v, most, lib] = await Promise.all([
