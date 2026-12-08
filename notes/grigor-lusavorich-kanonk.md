@@ -18,8 +18,8 @@ The single part contains 118 numbered questions,
 answers and explanatory passages (126 reader lines,
 including the title, headings and blank lines). It
 was translated from the Grabar source, preserving
-the numbered sequence and the source's unfinished
-ending. The source was reflowed at numbered-entry
+the numbered sequence and the complete closing
+passage. The source was reflowed at numbered-entry
 boundaries so each numbered unit can be read beside
 its translation.
 
