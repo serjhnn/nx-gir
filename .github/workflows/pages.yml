@@ -26,7 +26,9 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Playwright (the covers, below) supports this
+    # Ubuntu; not yet ubuntu-latest (26.04)
+    runs-on: ubuntu-24.04
     steps:
       # the whole history: the dates of the sitemap are
       # those of the last commit of each file
