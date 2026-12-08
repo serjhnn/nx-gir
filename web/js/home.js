@@ -1178,11 +1178,10 @@ function boardBanner(books) {
 }
 
 // the wave under the mouse (boardBanner()): when
-// it comes onto a cover, the covers around it
-// within WAVE_R squares, nearest first, are
-// pushed out from it and back (CSS .wave, --wx,
-// --wy, --wt); not while dragging
-const WAVE_R = 5;
+// it comes onto a cover, all the others, nearest
+// first, are pushed out from it and back, less
+// the further they are (CSS .wave, --wx, --wy,
+// --wt); not while dragging
 function boardWave(view, board, cols) {
   const sq = [...board.children];
   let last = null;
@@ -1201,8 +1200,7 @@ function boardWave(view, board, cols) {
       const dx = j % cols - c0;
       const dy = (Math.floor(j / cols) - r0) * 1.5;
       const d = Math.hypot(dx, dy);
-      if (d > WAVE_R) return;
-      const push = 22 * (1 - d / (WAVE_R + 1));
+      const push = 20 / (1 + d * 0.12);
       const set = (k, v) =>
         cover.style.setProperty(k, v);
       set("--wx", (dx / d * push).toFixed(1) + "px");
