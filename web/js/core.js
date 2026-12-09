@@ -337,6 +337,10 @@ const ICONS = {
     + "L10.0 5.1L10.2 2.6L13.8 2.6L14.0 5.1"
     + "L15.5 5.7L17.4 4.0L20.0 6.6L18.3 8.5z",
     "M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z"],
+  // a shield: the admin's page (in the menus,
+  // for the admin only)
+  shield: ["M12 3l8 3v6c0 5-3.4 8.2-8 9"
+    + "c-4.6-.8-8-4-8-9V6z", "M9 12l2 2l4-4"],
   // a screen with a bar at the top and the
   // bottom: the bars hide on scrolling
   bars: ["M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1"

@@ -353,7 +353,10 @@ static site.
   `visits.js`): for `ADMIN` only (a uid, in
   `js/core.js` and `firebase/firestore.rules`,
   equal: `tests/test_admin.py`; `isAdmin()`), linked
-  from Settings for the admin; anyone else signed
+  from Settings and, at the end of the menus (the
+  More sheet, ☰, the side menu: `moreGroups()`,
+  `onAdmin()` in `js/home.js`), for the admin
+  only; anyone else signed
   in sees their own uid. On it: the visits'
   totals and a link to `/visits`, `/stats`,
   GoatCounter; the readers who signed in

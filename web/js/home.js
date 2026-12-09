@@ -687,14 +687,16 @@ function headerMenu() {
     panel.replaceChildren(
       ...[["/library", "book", "nav.library"],
         ["/search", "search", "nav.search"],
-        ...MORE.flat()].map(menuLink),
+        ...moreGroups().flat()].map(menuLink),
       ...[sheetLinks()].filter(Boolean));
     more.title = t("nav.menu");
     more.setAttribute("aria-label", t("nav.menu"));
   };
   draw();
   window.addEventListener("langchange", draw);
+  const admin = onAdmin(draw);
   const open = (on) => {
+    if (on) admin();
     panel.hidden = !on;
     more.setAttribute("aria-expanded", String(on));
   };
@@ -751,6 +753,30 @@ const MORE = [
     ["/settings", "gear", "nav.settings"],
   ],
 ];
+
+// MORE with the admin's page at the end of the
+// last group, for the admin only (isAdmin(); the
+// page itself checks again, js/admin.js)
+function moreGroups() {
+  if (!isAdmin()) return MORE;
+  return [...MORE.slice(0, -1), [...MORE.at(-1),
+    ["/admin", "shield", "ad.h1"]]];
+}
+
+// draw() again when the admin signs in or out
+// here or in another tab; check() is also called
+// before a menu opens
+function onAdmin(draw) {
+  let was = isAdmin();
+  const check = () => {
+    if (isAdmin() === was) return;
+    was = isAdmin();
+    draw();
+  };
+  window.addEventListener("navigate", check);
+  window.addEventListener("storage", check);
+  return check;
+}
 
 // which tab a page belongs to: a TABS key, "more",
 // or "" (the reader and the editor have no bar)
@@ -889,10 +915,11 @@ function tabBar() {
   const draw = () => {
     sheet.lang = LANG;
     sheet.setAttribute("aria-label", t("nav.more"));
-    sheet.replaceChildren(...MORE.map((g, i) =>
+    const groups = moreGroups();
+    sheet.replaceChildren(...groups.map((g, i) =>
       h("div", { class: "more-group",
         role: "group" }, g.map(menuLink),
-      i === MORE.length - 1 ? sheetLinks()
+      i === groups.length - 1 ? sheetLinks()
         : null)));
     more.replaceChildren(icon(ICONS.menu),
       t("nav.more"));
@@ -904,7 +931,9 @@ function tabBar() {
   draw();
   window.addEventListener("langchange", draw);
   bar.addEventListener("click", tabClick);
+  const admin = onAdmin(draw);
   const open = (on) => {
+    if (on) admin();
     sheet.hidden = !on;
     more.setAttribute("aria-expanded", String(on));
   };
@@ -1010,7 +1039,7 @@ function sideNav() {
         ["/recent", "resume", "nav.continue",
           "continue"],
         ["/search", "search", "nav.search"]],
-      ...MORE].map((g, i) => h("div",
+      ...moreGroups()].map((g, i) => h("div",
         { class: "side-group" },
         SIDE_HEADS[i] ? h("div", { class: "side-sec" },
           t(SIDE_HEADS[i])) : null,
@@ -1027,6 +1056,7 @@ function sideNav() {
   });
   window.addEventListener("langchange", draw);
   window.addEventListener("navigate", mark);
+  onAdmin(draw);
   document.body.append(nav, toggle);
 }
 
