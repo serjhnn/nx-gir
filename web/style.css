@@ -4506,6 +4506,12 @@ body.reading .bar,
   display: none;
 }
 
+/* the toolbar, with the fonts open, over the word
+   panel and the contents (z-index 10) */
+.tools:has(.font-list:not([hidden])) {
+  z-index: 11;
+}
+
 .font-opt {
   display: flex;
   flex-direction: column;
