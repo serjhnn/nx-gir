@@ -67,7 +67,8 @@ function termRows(rows, pct, of) {
     ...rows.flatMap(([label, n]) => [
       // a long one cut by the style sheet, whole
       // in its title
-      h("span", { title: label }, label),
+      h("span", { class: "term-label", title: label },
+        label),
       termBar(n, max),
       h("span", { class: "term-n" },
         pct ? share(n, all) : String(n))]));

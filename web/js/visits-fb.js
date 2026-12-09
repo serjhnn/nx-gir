@@ -144,6 +144,29 @@ async function vfLoad(days) {
 
 async function vfCards(days, goat, tsv) {
   await need("visits");
+  // the pages, as termRows() but each path (cut to
+  // fit on a phone) a button: a tap shows it whole
+  // on a line under it, another hides it
+  const pageRows = (rows) => {
+    const max = Math.max(0, ...rows.map((r) => r[1]));
+    return h("div", { class: "term-rows bars" },
+      ...rows.flatMap(([label, n]) => {
+        const full = h("span", { class: "term-full",
+          hidden: "" }, label);
+        const b = h("button", { type: "button",
+          class: "term-label term-open",
+          "aria-expanded": "false", title: label },
+        label);
+        b.addEventListener("click", () => {
+          full.hidden = !full.hidden;
+          b.setAttribute("aria-expanded",
+            String(!full.hidden));
+        });
+        return [b, termBar(n, max),
+          h("span", { class: "term-n" }, String(n)),
+          full];
+      }));
+  };
   const all = vfSum(days);
   const views = days.map((d) => [d.day,
     vfTotal(d.p)]);
@@ -203,7 +226,7 @@ async function vfCards(days, goat, tsv) {
   const far = vfFar(all.e);
   cards.push(
     sec(t("vf.pages"), null,
-      termRows(vfTop(all.p, VF_TOP), false)),
+      pageRows(vfTop(all.p, VF_TOP))),
     sec(t("vs.far"), null,
       termRows(Object.entries(far.min).map(
         ([m, n]) => [t("vs.min", m), n]), false),

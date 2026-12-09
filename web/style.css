@@ -8471,10 +8471,31 @@ button.cta-main {
   gap: 0.45rem 0.8em;
   align-items: center;
 }
-.term-rows.bars > span:nth-child(3n + 1) {
+.term-rows.bars > .term-label {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+/* a page's label a button: a tap shows its whole
+   path on a line of its own under it (vfPageRows()) */
+.term-label.term-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.term-label.term-open[aria-expanded="true"] {
+  color: var(--accent);
+}
+.term-full {
+  grid-column: 1 / -1;
+  margin-top: -0.25rem;
+  color: var(--muted);
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
 }
 .term-rows.bars .term-n {
   min-width: 3ch;
