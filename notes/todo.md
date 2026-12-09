@@ -56,3 +56,18 @@ Not sure it pays; measure first.
   when `window.Worker` is missing or fails.
 - [ ] Add the file to `offline_list()` and `sw.js`;
   check the CSP allows `worker-src 'self'`.
+
+## Foreign literature
+
+Idea (2026-12-09): books by foreign authors in
+Armenian, beside the Armenian ones. First wish: the
+Brothers Grimm (Գրիմ եղբայրներ), the user's favourite.
+
+- [ ] Find Armenian translations of the Grimms' tales
+  that are free to use (old Grabar or Ashkharhabar
+  editions, public domain); note them in `sources/`.
+- [ ] Decide how the Library shows them: a part of
+  its own ("Foreign literature") or among the rest.
+- [ ] Add the Grimms first, with all a new book needs
+  (Contents, `LIBRARY.tsv`, Timeline, limits).
+- [ ] Then other authors worth having.
