@@ -660,32 +660,40 @@ Firebase's count beside GoatCounter's
 (`data/visits.json`), to see how many GoatCounter
 misses.
 
+Built (2026-12-09). Unlike the plan: each write
+also names its counts in `k` (the rules cannot
+take a name out of a set); the time zones from
+`zone.tab` (one country a zone) and the old names,
+in `web/zones.tsv`; no Python `statKey()`, as
+nothing in Python reads the counts yet. Left: the
+rules deployed (`firebase/README.md`).
+
 TODO:
 
-- [ ] First, in `core.js`: send the count as soon
+- [x] First, in `core.js`: send the count as soon
       as the route is known, not after the page
       loads; count a page that fails too; send by
       `navigator.sendBeacon()`, the image only where
       it is missing. Both counters gain
-- [ ] `stat()` in `core.js` beside `beacon()`: the
+- [x] `stat()` in `core.js` beside `beacon()`: the
       same switch (`notCounted()`, `navigator
       .webdriver`, published copy only), one
       commit a page, `keepalive`
-- [ ] `firestore.rules`: `stats/{day}`, anyone may
+- [x] `firestore.rules`: `stats/{day}`, anyone may
       create or update, only fields of the known
       kinds, each one more than before (or 1 when
       new), at most a few fields a write, the day
       a real date; only the admin reads. Deploy
       (`firebase/README.md`)
-- [ ] Check a write that only increments makes the
+- [x] Check a write that only increments makes the
       day's document when it is not there yet
-- [ ] The page: route, `LAZY`, `need()`; its words
+- [x] The page: route, `LAZY`, `need()`; its words
       in the three languages of `UI` (`i18n.js`);
       a link from `/admin`
-- [ ] The time zone table (`zone1970.tab` as a
+- [x] The time zone table (`zone1970.tab` as a
       small file in `data/`, built by a script, a
       copy in `sources/`)
-- [ ] Tests: `statKey()` in JS and Python alike;
+- [x] Tests: `statKey()` in JS and Python alike;
       the rules (`tests/test_admin.py`); the route
 - [ ] Later, if wanted: a public part on `/visits`
       (`build-site.py` reads Firestore with a

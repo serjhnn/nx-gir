@@ -33,6 +33,25 @@ added up per browser and book, and passing 1, 5,
 so on, once each. The local `nxgir web` counts
 nothing.
 
+A second counter runs beside GoatCounter, in the
+accounts' Firestore (`stat()` in
+`web/js/core.js`): a document a day,
+`stats/<YYYY-MM-DD>`, with counts of the pages,
+the reading events and, once a visit, new or
+returning, the time zone, the screen and the site
+they came from; one write a page, no cookies, no
+IP. Each page is counted once it is drawn, or as
+it is left if that comes first, by both counters.
+`/visits-firebase` (for the admin, signed in)
+shows its last 30 days, the countries from the
+time zones (`web/zones.tsv`, made by
+`scripts/make-zones.py` from the tz database in
+`sources/tz/`), and each day's Firebase count
+beside GoatCounter's. `firebase/firestore.rules`
+lets anyone raise a count by one and only the
+admin read; deploy them after a change
+(`firebase/README.md`).
+
 The site's own people need not be counted: open
 `/nocount` (linked from nowhere) once in each
 browser you use, and visits from it are no longer

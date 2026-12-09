@@ -1386,6 +1386,7 @@ def test_app_scripts():
         "js/blog.js",
         "js/stats.js",
         "js/admin.js",
+        "js/visits-fb.js",
     ]
     for n in lazy:
         assert web.static_file("/" + n), n

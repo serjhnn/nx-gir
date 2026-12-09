@@ -240,3 +240,12 @@ Hallier's (Leipzig 1892, with a German translation)
 at <https://archive.org/details/TexteUndUntersuchungenZurGeschichte>,
 and B. H. Cowper's English (1864) is at
 <http://www.tertullian.org/fathers/chronicle_of_edessa.htm>.
+
+## tz/
+
+The time zone database (IANA tz, version 2026e, as
+installed in `/usr/share/zoneinfo/`): `zone.tab`,
+each zone and its country, and `links.txt`, the L
+lines of `tzdata.zi` (other names of a zone). For
+`web/zones.tsv`, the visit counter's countries
+(`scripts/make-zones.py`). Public domain.

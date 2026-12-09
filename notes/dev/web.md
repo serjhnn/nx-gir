@@ -367,9 +367,30 @@ static site.
   console. The rules let only the admin list
   profiles; the page itself hides nothing that
   matters (`data/visits.json` is public anyway)
-- The visit counter (GoatCounter, `visit()`,
+- The visit counters (GoatCounter, `goat()`, and
+  Firestore, `stat()`; `visitStart()`, `visit()`,
   `beacon()`, `depth()` in `js/core.js`, `tick()`
-  in `js/part.js`; `docs/development.md`): the
+  in `js/part.js`; `docs/development.md`): a page
+  is counted once drawn (`visit()` at the end of
+  `route()`) or, if left first, as it is left
+  (the next `visitStart()`, `pagehide`), with no
+  title. GoatCounter by `sendBeacon()`, an image
+  where it is missing. Firestore: a document a
+  day (Yerevan's), `stats/<day>`, maps of counts
+  (`statFields()`, names by `statKey()`), raised
+  by one with transforms; `k` names the count
+  raised in each map, for the rules
+  (`firestore.rules` cannot take a name out of a
+  set). Read by `/visits-firebase`
+  (`js/visits-fb.js`, the admin only, linked from
+  `/admin`): the last 30 days by `:batchGet`,
+  GoatCounter's day by day beside them
+  (`data/visits.json`), countries from time zones
+  (`zones.tsv`, `scripts/make-zones.py`). Tested
+  in `tests/test_stats.py`, the rules in
+  Firestore's emulator when it is installed
+  (`npx firebase-tools setup:emulators:firestore`;
+  skipped if not). The
   switch on `/admin` stops it in that browser
   (`NOCOUNT`; the old `/nocount` opens `/admin`).
   `/visits`

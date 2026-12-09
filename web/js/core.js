@@ -415,6 +415,7 @@ const LAZY = {
   blog: "js/blog.js",
   stats: "js/stats.js",
   admin: "js/admin.js",
+  visitsfb: "js/visits-fb.js",
 };
 const lazyLoads = {};
 function need(name) {
@@ -459,32 +460,182 @@ const BUILD = window.NXGIR_BUILD || "";
 // starts with the language, /en/library) and its
 // title, where the visitor came from and the screen
 // width;
-// no cookies, nothing about the visitor. Sent as an
-// image, as GoatCounter allows, so no script of
-// theirs is loaded. Not when a program drives the
-// browser, and never on the local server.
-let counted = "";
+// no cookies, nothing about the visitor. Sent by
+// sendBeacon() (or as an image where it is
+// missing), as GoatCounter's own script does, so
+// no script of theirs is loaded. And by Firebase
+// (stat()). Not when a program drives the browser,
+// and never on the local server.
+//
+// A page is counted once it is drawn (visit(),
+// with its title), or, if the reader leaves it
+// before that, as it is left (visitStart() of the
+// next page, pagehide), with no title.
+let counted = ""; // the page last counted
+let waiting = ""; // opened, not yet counted
+// the admin's own pages are not counted
+const UNCOUNTED = /\/(admin|nocount|visits-firebase)$/;
+function visitStart(path) {
+  visitSend("");
+  if (path === counted || UNCOUNTED.test(path)) {
+    return;
+  }
+  waiting = path;
+}
+
+// the page opened is drawn (or failed): count it
 function visit(path) {
-  if (path === counted) return;
-  if (/\/(admin|nocount)$/.test(path)) return;
+  if (path === waiting) visitSend(document.title);
+}
+
+function visitSend(title) {
+  if (!waiting) return;
+  const q = { p: waiting };
+  if (title) q.t = title;
   const first = counted === "";
-  counted = path;
-  const q = { p: path, t: document.title };
+  counted = waiting;
+  waiting = "";
   // where they came from, on the first page only
   if (first && document.referrer) {
     q.r = document.referrer;
   }
-  beacon(q);
+  beacon(q, first);
+}
+addEventListener("pagehide", () => visitSend(""));
+
+// q: GoatCounter's fields (p, t, r, e); first:
+// the first page of this load
+function beacon(q, first) {
+  if (!STATIC || navigator.webdriver) return;
+  if (notCounted()) return;
+  goat(q);
+  stat(q, first);
 }
 
-function beacon(q) {
+function goat(q) {
   const url = window.NXGIR_COUNT;
-  if (!STATIC || !url || navigator.webdriver) return;
-  if (notCounted()) return;
+  if (!url) return;
   const all = new URLSearchParams({ ...q,
     s: String(screen.width),
     rnd: Math.random().toString(36).slice(2) });
-  new Image().src = url + "?" + all;
+  const to = url + "?" + all;
+  try {
+    if (navigator.sendBeacon
+      && navigator.sendBeacon(to)) return;
+  } catch (e) {}
+  new Image().src = to;
+}
+
+// -- the second counter: Firebase --
+// Firestore (the accounts' project, as FIREBASE in
+// js/account.js), a document a day (Yerevan's, as
+// GoatCounter's): stats/<YYYY-MM-DD>, maps of
+// counts, each one raised by one (a transform,
+// firestore.rules allows nothing else):
+//   p: pages, e: events (/read/<book>/50%), and
+//   on the first page of a visit v: new or back,
+//   c: time zone, s: phone, tablet or desktop,
+//   r: the site they came from;
+//   k: the names raised by the last write.
+// One write a page. Read by /visits-firebase
+// (js/visits-fb.js), for the admin only.
+const FB_PROJECT = "nxgir-b55d0";
+const STAT_DOCS = "projects/" + FB_PROJECT
+  + "/databases/(default)/documents";
+const STAT_URL = "https://firestore.googleapis.com"
+  + "/v1/" + STAT_DOCS + ":commit";
+// a browser seen before; a visit begun in this tab
+const SEEN_KEY = "nxgir-seen";
+const VISIT_KEY = "nxgir-visit";
+// Yerevan: UTC+4, no summer time
+const YEREVAN = 4 * 3600000;
+
+// the day a time in ms is in, in Yerevan
+function statDay(ms) {
+  return new Date(ms + YEREVAN).toISOString()
+    .slice(0, 10);
+}
+
+// a name in a map of counts: any text, kept short
+function statKey(s) {
+  return encodeURIComponent(String(s).slice(0, 200));
+}
+
+function screenKind(w) {
+  return w < 600 ? "phone"
+    : w < 1024 ? "tablet" : "desktop";
+}
+
+// the counts a hit raises: [[map, name]]; env, on
+// the first page of a visit: {back, tz, w, ref}
+function statFields(q, env) {
+  const out = [[q.e ? "e" : "p", q.p]];
+  if (env) {
+    out.push(["v", env.back ? "back" : "new"],
+      ["c", env.tz || "?"],
+      ["s", screenKind(env.w)]);
+    if (env.ref) out.push(["r", env.ref]);
+  }
+  return out;
+}
+
+// the first page of a visit (not a reload, not a
+// new page of the same tab): what is known of it
+function statEnv() {
+  let back = false;
+  let again = false;
+  try {
+    back = localStorage.getItem(SEEN_KEY) === "1";
+    localStorage.setItem(SEEN_KEY, "1");
+    again = sessionStorage.getItem(VISIT_KEY) === "1";
+    sessionStorage.setItem(VISIT_KEY, "1");
+  } catch (e) {}
+  if (again) return null;
+  let tz = "";
+  try {
+    tz = Intl.DateTimeFormat().resolvedOptions()
+      .timeZone || "";
+  } catch (e) {}
+  let ref = "";
+  try {
+    const u = new URL(document.referrer);
+    if (u.host !== location.host) {
+      ref = u.hostname.replace(/^www\./, "");
+    }
+  } catch (e) {}
+  return { back, tz, w: screen.width, ref };
+}
+
+// the request that raises the counts of a hit on
+// a day (documents:commit, by Firestore's REST
+// API); k names the count raised in each map, for
+// firestore.rules
+function statBody(fields, day) {
+  const k = {};
+  for (const [m, name] of fields) {
+    k[m] = { stringValue: statKey(name) };
+  }
+  return { writes: [{
+    update: { name: STAT_DOCS + "/stats/" + day,
+      fields: { k: { mapValue: { fields: k } } } },
+    updateMask: { fieldPaths: ["k"] },
+    updateTransforms: fields.map(([m, k]) => ({
+      fieldPath: m + ".`" + statKey(k) + "`",
+      increment: { integerValue: "1" } })),
+  }] };
+}
+
+function stat(q, first) {
+  if (!ACCOUNTS) return;
+  const env = first ? statEnv() : null;
+  const body = statBody(statFields(q, env),
+    statDay(Date.now()));
+  try {
+    fetch(STAT_URL, { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      keepalive: true }).catch(() => {});
+  } catch (e) {}
 }
 
 // The site's own people are not counted: the
@@ -518,8 +669,11 @@ function isAdmin() {
 // the last word on the screen. Kept per browser,
 // so a reader who comes back is not counted again.
 const DEPTHS = [25, 50, 75, 100];
+// a counter to send to: GoatCounter or Firebase
+const COUNTING = STATIC
+  && (!!window.NXGIR_COUNT || ACCOUNTS);
 function depth(title) {
-  if (!STATIC || !window.NXGIR_COUNT) return;
+  if (!COUNTING) return;
   const key = "nxgir-depth:" + R.name;
   let got = 0;
   try {

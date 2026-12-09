@@ -450,6 +450,21 @@ const UI = {
       + " չեն հաշվվում։",
     "ad.links": "Այլ տեղերում",
     "ad.firebase": "Հաշիվները Firebase-ում",
+    // the page /visits-firebase (js/visits-fb.js)
+    "vf.h1": "Այցելություններ · Firebase",
+    "vf.note": "Երկրորդ հաշվիչը, GoatCounter-ի կողքին",
+    "vf.sum": (n) => "Վերջին " + n + " օրը",
+    "vf.visits": "այց",
+    "vf.new": "նոր այցելու",
+    "vf.both": "Firebase / GoatCounter, ըստ օրերի",
+    "vf.share": (p) => "GoatCounter-ը հաշվել է "
+      + p + "%-ը",
+    "vf.pages": "Էջեր",
+    "vf.tz": "ըստ ժամային գոտու",
+    "vf.who": "Նոր և վերադարձող",
+    "vf.isnew": "նոր",
+    "vf.isback": "վերադարձել են",
+    "vf.none": "Դեռ ոչինչ չի հաշվվել։",
     // the page /visits (js/visits.js)
     "vs.h1": "Այցելությունների վիճակագրություն",
     "vs.readers": (n) => "Ընթերցողներ · վերջին " + n
@@ -1135,6 +1150,21 @@ const UI = {
       + " not counted.",
     "ad.links": "Elsewhere",
     "ad.firebase": "The accounts in Firebase",
+    // the page /visits-firebase (js/visits-fb.js)
+    "vf.h1": "Visits · Firebase",
+    "vf.note": "The second counter, beside GoatCounter",
+    "vf.sum": (n) => "The last " + n + " days",
+    "vf.visits": "visits",
+    "vf.new": "new visitors",
+    "vf.both": "Firebase / GoatCounter, by day",
+    "vf.share": (p) => "GoatCounter counted " + p
+      + "%",
+    "vf.pages": "Pages",
+    "vf.tz": "by time zone",
+    "vf.who": "New and returning",
+    "vf.isnew": "new",
+    "vf.isback": "came back",
+    "vf.none": "Nothing counted yet.",
     // the page /visits (js/visits.js)
     "vs.h1": "Visit statistics",
     "vs.readers": (n) => "Readers · last " + n
@@ -1826,6 +1856,21 @@ const UI = {
       + " не считаются.",
     "ad.links": "В других местах",
     "ad.firebase": "Аккаунты в Firebase",
+    // the page /visits-firebase (js/visits-fb.js)
+    "vf.h1": "Посещения · Firebase",
+    "vf.note": "Второй счётчик, рядом с GoatCounter",
+    "vf.sum": (n) => "Последние " + n + " дн.",
+    "vf.visits": "визитов",
+    "vf.new": "новых посетителей",
+    "vf.both": "Firebase / GoatCounter по дням",
+    "vf.share": (p) => "GoatCounter насчитал " + p
+      + "%",
+    "vf.pages": "Страницы",
+    "vf.tz": "по часовому поясу",
+    "vf.who": "Новые и вернувшиеся",
+    "vf.isnew": "новые",
+    "vf.isback": "вернулись",
+    "vf.none": "Пока ничего не посчитано.",
     // the page /visits (js/visits.js)
     "vs.h1": "Статистика посещений",
     "vs.readers": (n) => "Читатели · последние " + n

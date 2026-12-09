@@ -1,0 +1,378 @@
+"""The second visit counter: stat() in
+web/js/core.js, stats/<day> in firestore.rules,
+the page /visits-firebase (web/js/visits-fb.js)
+and web/zones.tsv (scripts/make-zones.py)."""
+
+import glob
+import importlib.util
+import json
+import os
+import re
+import shutil
+import socket
+import subprocess
+import time
+from pathlib import Path
+
+import pytest
+from conftest import node, web_js
+
+ROOT = Path(__file__).resolve().parent.parent
+RULES = ROOT / "firebase" / "firestore.rules"
+JAR = os.path.expanduser(
+    "~/.cache/firebase/emulators/"
+    "cloud-firestore-emulator-*.jar"
+)
+
+
+def fn(js, name):
+    m = re.search(
+        r"^(async )?function " + name + r"\(.*?^}\n",
+        js,
+        re.M | re.S,
+    )
+    assert m, name
+    return m.group(0)
+
+
+def const(js, name):
+    m = re.search(
+        r"^const " + name + r" = .*?;\n", js, re.M | re.S
+    )
+    assert m, name
+    return m.group(0)
+
+
+def stat_src():
+    js = web_js()
+    return "".join(
+        const(js, n)
+        for n in ["FB_PROJECT", "STAT_DOCS", "YEREVAN"]
+    ) + "".join(
+        fn(js, n)
+        for n in [
+            "statDay",
+            "statKey",
+            "screenKind",
+            "statFields",
+            "statBody",
+        ]
+    )
+
+
+def test_stat_body():
+    src = (
+        stat_src()
+        + r"""
+const env = { back: false, tz: "Asia/Yerevan",
+  w: 400, ref: "google.com" };
+console.log(JSON.stringify({
+  page: statFields({ p: "/en/library" }, null),
+  event: statFields({ p: "/read/x/50%", e: "true" },
+    null),
+  first: statFields({ p: "/hy/" }, env),
+  back: statFields({ p: "/hy/" },
+    { back: true, tz: "", w: 1500, ref: "" }),
+  day: statDay(Date.UTC(2026, 11, 9, 21, 0)),
+  body: statBody([["p", "/en/a b"]], "2026-12-09"),
+}));
+"""
+    )
+    got = json.loads(node(src))
+    assert got["page"] == [["p", "/en/library"]]
+    assert got["event"] == [["e", "/read/x/50%"]]
+    assert got["first"] == [
+        ["p", "/hy/"],
+        ["v", "new"],
+        ["c", "Asia/Yerevan"],
+        ["s", "phone"],
+        ["r", "google.com"],
+    ]
+    assert got["back"] == [
+        ["p", "/hy/"],
+        ["v", "back"],
+        ["c", "?"],
+        ["s", "desktop"],
+    ]
+    # 21:00 UTC is 01:00 the next day in Yerevan
+    assert got["day"] == "2026-12-10"
+    w = got["body"]["writes"][0]
+    assert w["update"]["name"].endswith(
+        "/documents/stats/2026-12-09"
+    )
+    k = w["update"]["fields"]["k"]["mapValue"]["fields"]
+    assert k == {"p": {"stringValue": "%2Fen%2Fa%20b"}}
+    assert w["updateMask"] == {"fieldPaths": ["k"]}
+    assert w["updateTransforms"] == [
+        {
+            "fieldPath": "p.`%2Fen%2Fa%20b`",
+            "increment": {"integerValue": "1"},
+        }
+    ]
+
+
+def test_same_project_and_maps():
+    js = web_js()
+    m = re.search(r'projectId: "([^"]+)"', js)
+    assert m and f'FB_PROJECT = "{m[1]}"' in js
+    rules = RULES.read_text("utf-8")
+    maps = re.search(
+        r"const VF_MAPS = \[(.*?)\];", js
+    ).group(1)
+    maps = re.findall(r'"(\w)"', maps)
+    assert maps == ["p", "e", "v", "c", "r", "s"]
+    part = rules.split("function stats(n, o)")[1]
+    part = part.split("function one(")[0]
+    for x in maps:
+        assert f"one(n, o, '{x}')" in part
+    part = rules.split("match /stats/{day}")[1]
+    assert "allow get, list: if admin();" in part
+
+
+def test_page_sums():
+    js = web_js()
+    src = (
+        "const VF_MAPS = "
+        '["p", "e", "v", "c", "r", "s"];\n'
+        + "".join(
+            fn(js, n)
+            for n in [
+                "vfRead",
+                "vfSum",
+                "vfTotal",
+                "vfTop",
+                "vfFar",
+                "vfCountries",
+            ]
+        )
+        + r"""
+const n = (x) => ({ integerValue: String(x) });
+const doc = { fields: {
+  p: { mapValue: { fields: {
+    "%2Fen%2Flibrary": n(3), "%2Fhy%2F": n(1) } } },
+  e: { mapValue: { fields: {
+    "%2Fread%2Fa%2F50%25": n(2),
+    "%2Fread%2Fb%2F50%25": n(1),
+    "%2Fread%2Fa%2F5min": n(4) } } },
+  c: { mapValue: { fields: {
+    "Asia%2FYerevan": n(5), "Europe%2FKiev": n(1),
+    "Mars%2FBase": n(2) } } },
+  k: { mapValue: { fields: {} } } } };
+const a = vfRead(doc);
+const sum = vfSum([a, vfRead(null), a]);
+const tsv = "Asia/Yerevan\tAM\nEurope/Kiev\tUA\n";
+console.log(JSON.stringify({ a, sum,
+  top: vfTop(sum.p, 1),
+  far: vfFar(sum.e),
+  cc: vfCountries(sum.c, tsv) }));
+"""
+    )
+    got = json.loads(node(src))
+    assert got["a"]["p"] == {"/en/library": 3, "/hy/": 1}
+    assert got["a"]["v"] == {}
+    assert got["sum"]["p"] == {"/en/library": 6, "/hy/": 2}
+    assert got["top"] == [["/en/library", 6]]
+    assert got["far"] == {
+        "%": {"50": 6},
+        "min": {"5": 8},
+    }
+    assert got["cc"] == [["AM", 10], ["", 4], ["UA", 2]]
+
+
+def load_zones():
+    spec = importlib.util.spec_from_file_location(
+        "make_zones", ROOT / "scripts" / "make-zones.py"
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def test_zones():
+    mod = load_zones()
+    z = mod.zones(
+        "# c\nAM\t+4011+04430\tAsia/Yerevan\n"
+        "UA\t+5026+03031\tEurope/Kyiv\tmost\n",
+        "L Europe/Kyiv Europe/Kiev\nL Nowhere/X Y/Z\n",
+    )
+    assert z == {
+        "Asia/Yerevan": "AM",
+        "Europe/Kyiv": "UA",
+        "Europe/Kiev": "UA",
+    }
+    # web/zones.tsv as the script makes it
+    text = (ROOT / "web" / "zones.tsv").read_text("utf-8")
+    assert text == mod.text()
+    assert "Asia/Yerevan\tAM\n" in text
+
+
+# -- the rules, in Firestore's emulator --
+
+
+def free_port():
+    with socket.socket() as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+@pytest.fixture(scope="module")
+def emulator(tmp_path_factory):
+    """Firestore's emulator with firestore.rules:
+    its address. Skipped when it is not here
+    (npx firebase-tools setup:emulators:firestore
+    downloads it)."""
+    jars = sorted(glob.glob(JAR))
+    if not jars or not shutil.which("java"):
+        pytest.skip("no Firestore emulator")
+    port = free_port()
+    log = tmp_path_factory.mktemp("emu") / "log"
+    with open(log, "w") as out:
+        p = subprocess.Popen(
+            [
+                "java",
+                "-jar",
+                jars[-1],
+                "--host",
+                "127.0.0.1",
+                "--port",
+                str(port),
+                "--rules",
+                str(RULES),
+            ],
+            stdout=out,
+            stderr=subprocess.STDOUT,
+        )
+    try:
+        for _ in range(60):
+            if "API endpoint" in log.read_text():
+                break
+            time.sleep(0.5)
+        else:
+            pytest.skip("the emulator did not start")
+        yield f"http://127.0.0.1:{port}"
+    finally:
+        p.terminate()
+        p.wait()
+
+
+RULES_JS = r"""
+const B = process.argv[1]
+  + "/v1/" + STAT_DOCS;
+const today = statDay(Date.now());
+function body(fields, day = today, by = 1) {
+  const b = statBody(fields, day);
+  for (const x of b.writes[0].updateTransforms) {
+    x.increment.integerValue = String(by);
+  }
+  return b;
+}
+async function commit(b) {
+  const r = await fetch(B + ":commit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(b) });
+  return r.status;
+}
+function jwt(uid) {
+  const e = (o) => Buffer.from(JSON.stringify(o))
+    .toString("base64url");
+  return "Bearer " + e({ alg: "none" }) + "."
+    + e({ sub: uid, user_id: uid, iat: 1,
+      exp: 9e9, aud: FB_PROJECT,
+      iss: "https://securetoken.google.com/"
+        + FB_PROJECT }) + ".";
+}
+async function read(uid) {
+  const r = await fetch(B + "/stats/" + today,
+    uid ? { headers: { Authorization: jwt(uid) } }
+      : {});
+  return [r.status, r.ok ? (await r.json()).fields
+    : null];
+}
+(async () => {
+  const out = {};
+  const lie = body([["p", "/a"]]);
+  lie.writes[0].update.fields.k.mapValue.fields
+    .p.stringValue = "zz";
+  out.page = await commit(body([["p", "/en/x"]]));
+  out.again = await commit(body([["p", "/en/x"]]));
+  out.visit = await commit(body(statFields(
+    { p: "/hy/" }, { back: false,
+      tz: "Asia/Yerevan", w: 400,
+      ref: "google.com" })));
+  out.event = await commit(body([["e", "/read/a/50%"]]));
+  out.by2 = await commit(body([["p", "/en/x"]],
+    today, 2));
+  out.two = await commit(body([["p", "/a"],
+    ["p", "/b"]]));
+  out.map = await commit(body([["x", "a"]]));
+  out.old = await commit(body([["p", "/a"]],
+    "2020-01-01"));
+  out.lie = await commit(lie);
+  out.set = await commit({ writes: [{ update: {
+    name: STAT_DOCS + "/stats/" + today,
+    fields: { p: { mapValue: { fields: {} } } } } }] });
+  out.anon = (await read(""))[0];
+  out.other = (await read("someone"))[0];
+  const [st, f] = await read(ADMIN);
+  out.admin = st;
+  out.p = f.p.mapValue.fields;
+  console.log(JSON.stringify(out));
+})();
+"""
+
+
+def test_rules(emulator):
+    js = web_js()
+    src = stat_src() + const(js, "ADMIN") + RULES_JS
+    got = json.loads(node(src, None, emulator))
+    ok = ["page", "again", "visit", "event", "admin"]
+    for k in ok:
+        assert got[k] == 200, k
+    for k in ["by2", "two", "map", "old", "lie", "set"]:
+        assert got[k] == 403, k
+    assert got["anon"] == got["other"] == 403
+    assert got["p"] == {
+        "%2Fen%2Fx": {"integerValue": "2"},
+        "%2Fhy%2F": {"integerValue": "1"},
+    }
+
+
+def test_visit_counted_once_drawn_or_left():
+    js = web_js()
+    src = (
+        "let sent = [];\n"
+        "const document = { title: 'T', referrer: '' };\n"
+        "function addEventListener() {}\n"
+        "function beacon(q, first) {\n"
+        "  sent.push([q.p, q.t || '', first]);\n"
+        "}\n"
+        + re.search(
+            r"^let counted = .*?^const UNCOUNTED = .*?;\n",
+            js,
+            re.M | re.S,
+        ).group(0)
+        + fn(js, "visitStart")
+        + fn(js, "visit")
+        + fn(js, "visitSend")
+        + r"""
+visitStart("/en/a");
+visit("/en/a");      // drawn: counted, with title
+visit("/en/a");      // once only
+visitStart("/en/a"); // the same page again: no
+visit("/en/a");
+visitStart("/en/b"); // left before drawn...
+visitStart("/en/c"); // ...counted, no title
+visit("/en/b");      // drawn too late: no
+visitStart("/en/admin");
+visit("/en/admin");  // the admin's: no
+visitSend("");       // nothing waits
+console.log(JSON.stringify(sent));
+"""
+    )
+    got = json.loads(node(src))
+    assert got == [
+        ["/en/a", "T", True],
+        ["/en/b", "", False],
+        ["/en/c", "", False],
+    ]

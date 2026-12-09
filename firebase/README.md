@@ -12,6 +12,10 @@ project `nxgir-b55d0`.
   which only the admin (`admin()`, the uid of
   `ADMIN` in `web/js/core.js`) can list, for the
   page `/admin`.
+- `stats/<YYYY-MM-DD>`: the second visit counter
+  (`stat()` in `web/js/core.js`): anyone may raise
+  a count by one, only the admin reads
+  (`/visits-firebase`).
 - `firebase.json`, `.firebaserc`: for the Firebase
   CLI.
 

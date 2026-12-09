@@ -312,7 +312,7 @@ function tick() {
     }
   }
 }
-if (STATIC && window.NXGIR_COUNT) {
+if (COUNTING) {
   setInterval(tick, TICK * 1000);
 }
 

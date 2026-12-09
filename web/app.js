@@ -399,6 +399,13 @@ async function route() {
     topBar.insertBefore(themeMenu,
       topBar.querySelector(".lang-globe"));
   }
+  // counted once drawn, or as it is left
+  let counting = "/" + LANG + "/" + hash;
+  try {
+    counting = "/" + LANG + "/"
+      + decodeURIComponent(hash);
+  } catch (e) {}
+  visitStart(counting);
   try {
     if (hash.startsWith("read/")) {
       // /read/<book>?line=N opens at line N; with
@@ -474,6 +481,9 @@ async function route() {
     } else if (hash === "admin") {
       await need("admin");
       await adminPage();
+    } else if (hash === "visits-firebase") {
+      await need("visitsfb");
+      await visitsFbPage();
     } else if (hash === "visits") {
       await need("visits");
       await visitsPage();
@@ -494,11 +504,12 @@ async function route() {
       await shelf("");
     }
     backToPlace(hash);
-    visit("/" + LANG + "/" + decodeURIComponent(hash));
   } catch (e) {
     clearReading();
     showError(e.message || t("error"));
   }
+  // counted when drawn, or failed (core.js)
+  visit(counting);
 }
 
 // Back (the phone's back button too) returns to the

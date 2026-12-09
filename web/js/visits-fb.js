@@ -1,0 +1,255 @@
+// nx-gir web: the page /visits-firebase, the
+// second visit counter's numbers, for the admin
+// only: stats/<day> in Firestore (stat() in
+// js/core.js; firestore.rules lets only the admin
+// read them), the last VF_DAYS days, read when the
+// page opens; beside them GoatCounter's views a
+// day (data/visits.json), to see how many each
+// misses. Countries from the time zone
+// (zones.tsv, scripts/make-zones.py). Loaded when
+// it opens (need("visitsfb")); it loads
+// js/account.js and js/visits.js.
+"use strict";
+
+const VF_DAYS = 30;
+const VF_TOP = 15;
+const VF_MAPS = ["p", "e", "v", "c", "r", "s"];
+
+// the last n days, as stat() names them, oldest
+// first
+function vfDays(n, now) {
+  const out = [];
+  for (let i = n - 1; i >= 0; i--) {
+    out.push(statDay(now - i * 86400000));
+  }
+  return out;
+}
+
+// a document of stats/ as Firestore's REST API
+// gives it: {p: {"/en/library": 3}, ...}, the
+// names as they were (statKey() undone)
+function vfRead(doc) {
+  const f = (doc && doc.fields) || {};
+  const out = {};
+  for (const m of VF_MAPS) {
+    out[m] = {};
+    const x = f[m] && f[m].mapValue
+      && f[m].mapValue.fields;
+    for (const [k, v] of Object.entries(x || {})) {
+      let name = k;
+      try {
+        name = decodeURIComponent(k);
+      } catch (e) {}
+      out[m][name] = (out[m][name] || 0)
+        + (Number(v.integerValue) || 0);
+    }
+  }
+  return out;
+}
+
+// the days added up: {p: {...}, ...}
+function vfSum(days) {
+  const out = {};
+  for (const m of VF_MAPS) out[m] = {};
+  for (const d of days) {
+    for (const m of VF_MAPS) {
+      for (const [k, n] of Object.entries(d[m])) {
+        out[m][k] = (out[m][k] || 0) + n;
+      }
+    }
+  }
+  return out;
+}
+
+function vfTotal(map) {
+  return Object.values(map).reduce((s, n) => s + n,
+    0);
+}
+
+// [[name, n]], the most first
+function vfTop(map, n) {
+  return Object.entries(map)
+    .sort((a, b) => b[1] - a[1] || (a[0] < b[0]
+      ? -1 : 1))
+    .slice(0, n);
+}
+
+// the reading events added up over the books:
+// {"%": {25: n, ...}, min: {1: n, ...}}
+function vfFar(events) {
+  const out = { "%": {}, min: {} };
+  for (const [k, n] of Object.entries(events)) {
+    const m = k.match(/\/(\d+)(%|min)$/);
+    if (!m) continue;
+    out[m[2]][m[1]] = (out[m[2]][m[1]] || 0) + n;
+  }
+  return out;
+}
+
+// countries from time zones: {zone: n} and the
+// text of zones.tsv to [[country code, n]], the
+// most first ("" for a zone not known)
+function vfCountries(zones, tsv) {
+  const cc = new Map();
+  for (const line of tsv.split("\n")) {
+    const [z, c] = line.split("\t");
+    if (z && c) cc.set(z, c);
+  }
+  const out = {};
+  for (const [z, n] of Object.entries(zones)) {
+    const c = cc.get(z) || "";
+    out[c] = (out[c] || 0) + n;
+  }
+  return vfTop(out, Infinity);
+}
+
+function vfCountryName(code) {
+  if (!code) return t("vs.size.unknown");
+  try {
+    const names = new Intl.DisplayNames([LANG],
+      { type: "region" });
+    return names.of(code) || code;
+  } catch (e) {
+    return code;
+  }
+}
+
+async function vfZones() {
+  try {
+    const r = await fetch("zones.tsv"
+      + (BUILD ? "?b=" + BUILD : ""));
+    return r.ok ? await r.text() : "";
+  } catch (e) {
+    return "";
+  }
+}
+
+// the days, from Firestore: [{day, p, e, ...}]
+async function vfLoad(days) {
+  await need("account");
+  const got = await call("POST", ":batchGet", {
+    documents: days.map((d) => DOCS + "stats/" + d) });
+  const by = new Map();
+  for (const x of got) {
+    if (x.found) {
+      by.set(x.found.name.split("/").pop(), x.found);
+    }
+  }
+  return days.map((d) => ({ day: d,
+    ...vfRead(by.get(d)) }));
+}
+
+async function vfCards(days, goat, tsv) {
+  await need("visits");
+  const all = vfSum(days);
+  const views = days.map((d) => [d.day,
+    vfTotal(d.p)]);
+  const visits = vfTotal(all.v);
+  const sec = (title, side, ...kids) => h("section",
+    { class: "vs-sec" }, termHead(title, side),
+    ...kids);
+  const tile = (n, label) => h("div",
+    { class: "vs-tile" },
+    h("b", {}, String(n)), h("span", {}, label));
+  const cards = [
+    h("section", { class: "vs-sec vs-sum" },
+      termHead(t("vf.sum", days.length)),
+      h("div", { class: "vs-tiles" },
+        tile(vfTotal(all.p), t("vs.views")),
+        tile(visits, t("vf.visits")),
+        tile(all.v.new || 0, t("vf.new")),
+        tile(vfTotal(all.e), t("vs.events"))),
+      h("p", { class: "term-spark",
+        title: t("vs.day"), "aria-label": t("vs.day") },
+      spark(views))),
+  ];
+  // the two counters, day by day, on the days both
+  // counted
+  const g = new Map((goat && goat.daily) || []);
+  const both = views.filter(([d]) => g.has(d));
+  if (both.length) {
+    const fb = both.reduce((s, x) => s + x[1], 0);
+    const gc = both.reduce((s, x) => s + g.get(x[0]),
+      0);
+    const max = Math.max(0, ...both.map((x) => x[1]));
+    cards.push(sec(t("vf.both"),
+      fb ? t("vf.share", Math.round(100 * gc / fb))
+        : null,
+      h("div", { class: "term-rows bars" },
+        ...both.slice().reverse().flatMap(([d, n]) => [
+          h("span", {}, day(d)),
+          termBar(n, max),
+          h("span", { class: "term-n" },
+            n + " / " + g.get(d))]))));
+  }
+  const far = vfFar(all.e);
+  cards.push(
+    sec(t("vf.pages"), null,
+      termRows(vfTop(all.p, VF_TOP), false)),
+    sec(t("vs.far"), null,
+      termRows(Object.entries(far.min).map(
+        ([m, n]) => [t("vs.min", m), n]), false),
+      termRows(Object.entries(far["%"]).map(
+        ([p, n]) => [t("vs.pct", p), n]), false)),
+    sec(t("vs.countries"), t("vf.tz"),
+      termRows(vfCountries(all.c, tsv).map(
+        ([c, n]) => [vfCountryName(c), n]), false)),
+    sec(t("vf.who"), null,
+      termRows([[t("vf.isnew"), all.v.new || 0],
+        [t("vf.isback"), all.v.back || 0]], false)),
+    sec(t("vs.sizes"), null,
+      termRows(vfTop(all.s, Infinity).map(
+        ([s, n]) => [t("vs.size." + s), n]), false)),
+    sec(t("vs.refs"), null,
+      termRows([...vfTop(all.r, VF_TOP),
+        [t("vs.direct"), Math.max(0,
+          visits - vfTotal(all.r))]], false)));
+  return cards;
+}
+
+async function visitsFbPage() {
+  document.title = t("vf.h1") + " · " + NAME;
+  const head = [
+    h("p", { class: "crumbs" },
+      h("a", { href: "/" }, t("home")),
+      h("span", { class: "sep" }, "/"),
+      h("a", { href: "/admin" }, t("ad.h1"))),
+    h("h1", {}, t("vf.h1")),
+  ];
+  const note = (text) => h("p",
+    { class: "empty" }, text);
+  if (!ACCOUNTS) {
+    show(...head, note(t("ad.site")));
+    return;
+  }
+  show(...head, note(t("acc.wait")));
+  let user = null;
+  try {
+    await need("account");
+    await accountReady();
+    user = acc.auth.currentUser;
+  } catch (e) {
+    show(...head, note(t("acc.nonet")));
+    return;
+  }
+  if (!user || !ADMIN || user.uid !== ADMIN) {
+    show(...head, note(t("ad.only")));
+    return;
+  }
+  const names = vfDays(VF_DAYS, Date.now());
+  let days;
+  try {
+    days = await vfLoad(names);
+  } catch (e) {
+    show(...head, note(t("ad.fail", e.message)));
+    return;
+  }
+  const [goat, tsv] = await Promise.all([
+    api("visits").catch(() => null), vfZones()]);
+  const any = days.some((d) => vfTotal(d.p)
+    || vfTotal(d.e));
+  show(...head, any
+    ? h("div", { class: "term" },
+      ...await vfCards(days, goat, tsv))
+    : note(t("vf.none")));
+}
