@@ -129,11 +129,13 @@ HITS = [
     hit(4, "/en/read/grabar/tatev/one.txt", 7),
     hit(5, "/hy/library", 4),
     hit(6, "/", 9),
+    # a tab picked: an event, not a reading one
+    hit(7, "/library/tab/starred", 4, True),
 ]
 LISTS = {
     "total": {
-        "total": 30,
-        "total_events": 7,
+        "total": 34,
+        "total_events": 11,
         "stats": [
             {
                 "day": "2026-12-04",

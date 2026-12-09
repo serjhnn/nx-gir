@@ -695,6 +695,14 @@ function depth(title) {
   }
 }
 
+// A tab picked by the reader (not one restored
+// on opening the page): an event
+// "/library/tab/starred", each time.
+function tabEvent(page, tab) {
+  beacon({ p: "/" + page + "/tab/" + tab,
+    e: "true" });
+}
+
 // files the words are spread over, per language;
 // as BUCKETS in build-site.py
 const BUCKETS = 256;

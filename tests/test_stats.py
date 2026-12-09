@@ -376,3 +376,25 @@ console.log(JSON.stringify(sent));
         ["/en/b", "", False],
         ["/en/c", "", False],
     ]
+
+
+def test_tab_event():
+    # a tab the reader picks is sent as an event;
+    # one restored on opening the page is not
+    js = web_js()
+    src = (
+        "let sent = [];\n"
+        "function beacon(q, first) {\n"
+        "  sent.push([q.p, q.e, !!first]);\n"
+        "}\n"
+        + fn(js, "tabEvent")
+        + 'tabEvent("library", "starred");\n'
+        "console.log(JSON.stringify(sent));\n"
+    )
+    got = json.loads(node(src))
+    assert got == [["/library/tab/starred", "true", False]]
+    pick = re.search(
+        r"const pick = .*?\n  };\n", js, re.S
+    ).group(0)
+    keep = pick.index("if (!keep) return;")
+    assert keep < pick.index("tabEvent(")

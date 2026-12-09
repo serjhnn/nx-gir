@@ -1064,6 +1064,9 @@ async function libraryPage(who) {
       if (to !== from) slideIn(panes[tab], to - from);
     }
     if (!keep) return;
+    if (tab !== LIB_TABS[from]) {
+      tabEvent("library", tab);
+    }
     try {
       localStorage.setItem(LIB_TAB, tab);
     } catch (e) {}

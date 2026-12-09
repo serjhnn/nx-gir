@@ -374,7 +374,12 @@ static site.
   is counted once drawn (`visit()` at the end of
   `route()`) or, if left first, as it is left
   (the next `visitStart()`, `pagehide`), with no
-  title. GoatCounter by `sendBeacon()`, an image
+  title. A Library tab picked (`pick()` in
+  `js/covers.js`, not one restored) is an event
+  `/library/tab/<tab>` (`tabEvent()`), taken out
+  of the reading events by `summary()` in
+  `nxgir_popular.py` (`TAB_RE`).
+  GoatCounter by `sendBeacon()`, an image
   where it is missing. Firestore: a document a
   day (Yerevan's), `stats/<day>`, maps of counts
   (`statFields()`, names by `statKey()`), raised

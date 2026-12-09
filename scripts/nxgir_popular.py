@@ -55,6 +55,9 @@ MINUTES = (1, 5, 15, 30, 60)
 DEPTHS = (25, 50, 75, 100)
 LANGS = ("hy", "en", "ru")
 EVENT_RE = re.compile(r"/(?:(\d+)min|(\d+)%)$")
+# the tabs picked (tabEvent() in web/js/core.js):
+# events, but not reading ones
+TAB_RE = re.compile(r"/?[a-z]+/tab/[a-z]+")
 LANG_RE = re.compile(r"/(hy|en|ru)(?:/|$)")
 # the countries, screens and referrers kept
 KEEP = 8
@@ -276,8 +279,11 @@ def summary(code, token, start, end, found, fetch):
     minutes = {str(m): 0 for m in MINUTES}
     depth = {str(d): 0 for d in DEPTHS}
     langs = {lang: 0 for lang in LANGS}
+    tabs = 0
     for path, event, n in found:
-        if event:
+        if event and TAB_RE.fullmatch(path):
+            tabs += n
+        elif event:
             m = EVENT_RE.search(path)
             if m and m.group(1) in minutes:
                 minutes[m.group(1)] += n
@@ -295,7 +301,7 @@ def summary(code, token, start, end, found, fetch):
 
     return {
         "views": total["total"] - total["total_events"],
-        "events": total["total_events"],
+        "events": total["total_events"] - tabs,
         "stats": total["stats"],
         "minutes": minutes,
         "depth": depth,
