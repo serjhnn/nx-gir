@@ -175,6 +175,10 @@ console.log(JSON.stringify({ a, sum,
     assert got["far"] == {
         "%": {"50": 6},
         "min": {"5": 8},
+        "books": {
+            "%": {"50": {"a": 4, "b": 2}},
+            "min": {"5": {"a": 8}},
+        },
     }
     assert got["cc"] == [["AM", 10], ["", 4], ["UA", 2]]
 

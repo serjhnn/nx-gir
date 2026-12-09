@@ -78,13 +78,20 @@ function vfTop(map, n) {
 }
 
 // the reading events added up over the books:
-// {"%": {25: n, ...}, min: {1: n, ...}}
+// {"%": {25: n, ...}, min: {1: n, ...}}, and in
+// books the same by book: {"%": {25: {book: n}}}
 function vfFar(events) {
-  const out = { "%": {}, min: {} };
+  const out = { "%": {}, min: {},
+    books: { "%": {}, min: {} } };
   for (const [k, n] of Object.entries(events)) {
     const m = k.match(/\/(\d+)(%|min)$/);
     if (!m) continue;
     out[m[2]][m[1]] = (out[m[2]][m[1]] || 0) + n;
+    const book = k.slice(0, m.index)
+      .replace(/^\/read\//, "");
+    const by = out.books[m[2]];
+    by[m[1]] = by[m[1]] || {};
+    by[m[1]][book] = (by[m[1]][book] || 0) + n;
   }
   return out;
 }
@@ -144,15 +151,16 @@ async function vfLoad(days) {
 
 async function vfCards(days, goat, tsv) {
   await need("visits");
-  // the pages, as termRows() but each path (cut to
-  // fit on a phone) a button: a tap shows it whole
-  // on a line under it, another hides it
-  const pageRows = (rows) => {
+  // as termRows() but each label (cut to fit on a
+  // phone) a button: a tap shows more on a line
+  // under it (rows of [label, n, more]), another
+  // hides it
+  const openRows = (rows) => {
     const max = Math.max(0, ...rows.map((r) => r[1]));
     return h("div", { class: "term-rows bars" },
-      ...rows.flatMap(([label, n]) => {
-        const full = h("span", { class: "term-full",
-          hidden: "" }, label);
+      ...rows.flatMap(([label, n, more]) => {
+        const full = h("div", { class: "term-full",
+          hidden: "" }, more);
         const b = h("button", { type: "button",
           class: "term-label term-open",
           "aria-expanded": "false", title: label },
@@ -167,6 +175,14 @@ async function vfCards(days, goat, tsv) {
           full];
       }));
   };
+  // a mark of how far ("5 min", "50%"): a tap
+  // shows the books it was reached in, each path
+  // whole on another tap
+  const farRows = (far, kind, key) =>
+    Object.entries(far[kind]).map(([x, n]) =>
+      [t(key, x), n, openRows(vfTop(
+        far.books[kind][x], Infinity).map(
+        ([b, m]) => [b, m, b]))]);
   const all = vfSum(days);
   const views = days.map((d) => [d.day,
     vfTotal(d.p)]);
@@ -226,12 +242,11 @@ async function vfCards(days, goat, tsv) {
   const far = vfFar(all.e);
   cards.push(
     sec(t("vf.pages"), null,
-      pageRows(vfTop(all.p, VF_TOP))),
+      openRows(vfTop(all.p, VF_TOP).map(
+        ([p, n]) => [p, n, p]))),
     sec(t("vs.far"), null,
-      termRows(Object.entries(far.min).map(
-        ([m, n]) => [t("vs.min", m), n]), false),
-      termRows(Object.entries(far["%"]).map(
-        ([p, n]) => [t("vs.pct", p), n]), false)),
+      openRows(farRows(far, "min", "vs.min")),
+      openRows(farRows(far, "%", "vs.pct"))),
     sec(t("vs.countries"), t("vf.tz"),
       termRows(vfCountries(all.c, tsv).map(
         ([c, n]) => [vfCountryName(c), n]), false)),
