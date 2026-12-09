@@ -8364,6 +8364,30 @@ button.cta-main {
   color: var(--muted);
   font-size: 0.85em;
 }
+/* a card that folds (/visits-firebase): its
+   heading the button, a chevron at its end */
+.vs-fold > summary {
+  justify-content: flex-start;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+}
+.vs-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.vs-fold:not([open]) > summary {
+  margin-bottom: 0;
+}
+.vs-fold .chev {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-left: auto;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+.vs-fold[open] .chev {
+  transform: rotate(180deg);
+}
 /* the totals: views and reading events */
 .vs-tiles {
   display: flex;

@@ -14,6 +14,9 @@
 const VF_DAYS = 30;
 const VF_TOP = 15;
 const VF_MAPS = ["p", "e", "v", "c", "r", "s"];
+// the days of both counters shown (unfolded), kept
+// in this browser
+const VF_OPEN = "nxgir-vf-both";
 
 // the last n days, as stat() names them, oldest
 // first
@@ -172,15 +175,30 @@ async function vfCards(days, goat, tsv) {
     const gc = both.reduce((s, x) => s + g.get(x[0]),
       0);
     const max = Math.max(0, ...both.map((x) => x[1]));
-    cards.push(sec(t("vf.both"),
-      fb ? t("vf.share", Math.round(100 * gc / fb))
-        : null,
+    // folded: its heading (with the share) shows,
+    // the days on a tap; kept as left
+    const fold = h("details", { class: "vs-sec vs-fold" },
+      h("summary", { class: "term-head" },
+        h("h2", {}, t("vf.both")),
+        fb ? h("span", {}, t("vf.share",
+          Math.round(100 * gc / fb))) : null,
+        icon(ICONS.down, "chev")),
       h("div", { class: "term-rows bars" },
         ...both.slice().reverse().flatMap(([d, n]) => [
           h("span", {}, day(d)),
           termBar(n, max),
           h("span", { class: "term-n" },
-            n + " / " + g.get(d))]))));
+            n + " / " + g.get(d))])));
+    try {
+      fold.open = localStorage.getItem(VF_OPEN) === "1";
+    } catch (e) {}
+    fold.addEventListener("toggle", () => {
+      try {
+        if (fold.open) localStorage.setItem(VF_OPEN, "1");
+        else localStorage.removeItem(VF_OPEN);
+      } catch (e) {}
+    });
+    cards.push(fold);
   }
   const far = vfFar(all.e);
   cards.push(
