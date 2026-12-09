@@ -194,10 +194,15 @@ How the files are made:
 - `2-dzmeran-hator/07.txt` is split into 1,311
   sentence-level lines; one `։` lacked a following space
   before the split (original Digilib line 64, before `Գ`).
+  The stray page number `303` at reader line 924 is kept.
 - `2-dzmeran-hator/08.txt` is split into 1,356
   sentence-level lines; one `։` lacked a following space
-  before the split.
-  The stray page number `303` at reader line 924 is kept.
+  before the split (original Digilib line 66, before
+  `Եւ ճշմարիտ`).
+- `2-dzmeran-hator/09.txt` is split into 1,279
+  sentence-level lines; three `։` lacked a following
+  space before the split (original Digilib lines 20, 38
+  and 49).
 - `1-girk-harcmanc/01.txt` and `02.txt` are cut the
   same way (no `։` without a space after it in
   either).

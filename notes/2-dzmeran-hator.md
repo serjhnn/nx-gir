@@ -432,3 +432,51 @@ Terms used: քավարան (purgatory); հոգիների բնակարաններ
 Terms used: դահեկան and դանգ are kept as coin names; «հոգևոր
 հաց» for spiritual bread; «հերձվածող» for heretic; «բարի
 հովիվ» for good shepherd; «խոստովանահայր» for confessor.
+
+## Part 8 · Գլուխ ԿԸ–ՀԸ (sermons 68–78)
+
+- Lines 3–99: fasting and almsgiving, on Isaiah's «Cry
+  aloud».
+- Lines 100–253: the start of the fast and confession.
+- Lines 254–392: general repentance, on Isaiah's «Wash
+  you, make you clean».
+- Lines 393–495: a Saturday sermon for St Theodore, on
+  «So run, that ye may obtain».
+- Lines 496–573: the second Sunday of the fast: the
+  world passes away, but whoever does God's will abides.
+- Lines 574–740: asking: «Seek ye first the kingdom»;
+  the kingdom's six senses; what to ask for oneself and
+  for others, enemies included.
+- Lines 741–788: hospitality.
+- Lines 789–1008: two sermons on mercy, «Be ye
+  merciful».
+- Lines 1009–1172: a Saturday sermon on spiritual and
+  worldly leaders, on Proverbs' «be not surety»; the
+  bishop's ten names (salt, light, shepherd, water,
+  steward, surety and others).
+- Lines 1173–1356: the third Sunday: the name, time and
+  order of the Forty Days' fast.
+
+## Notes on the text · Part 8
+
+- The translation as first written lost the line
+  pairing at line 659; it was realigned at the merge
+  (two merged lines split, missing and extra blank
+  lines moved, the repeated line below restored).
+- Lines 1302–1303 repeat as 1304–1305 in the source;
+  the translation repeats them too.
+- Line 226: the source repeats «Երկրորդ»; the
+  translation reads «Երրորդ», as the count requires.
+
+## Part 9 · Գլուխ ՀԹ–ՁԷ (sermons 79–87)
+
+- Lines 3–156: prayer, on Luke.
+- Lines 157–335: the third Sunday of the fast, on the
+  Gospel.
+- Lines 336–556: two sermons on the prodigal son:
+  repentance and confession.
+- Lines 557–783: two sermons on Isaiah's «O thou
+  afflicted»: the Church, the martyrs, asking the Lord.
+- Lines 784–945: the fourth Sunday, on the Gospel.
+- Lines 946–1107: anger, on the apostle.
+- Lines 1108–1279: the steward, on the Gospel.
