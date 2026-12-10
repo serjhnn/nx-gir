@@ -23,7 +23,7 @@ answers, and a closing doxology.
 
 ## How to do the next part
 
-Parts 1–11 are done. To do part N (12 next), follow
+Parts 1–12 are done. To do part N (13 next), follow
 "How to do the next part" in
 `notes/3-amaran-hator.md`, with these changes:
 
@@ -566,3 +566,47 @@ Terms used: դահեկան and դանգ are kept as coin names; «հոգևոր
   `Գլուխ X.` so the Contents can read them.
 - The source's figures for the arrival from Rome, the
   martyrdoms and the baptisms are retained as given.
+
+## Part 12 · Գլուխ ՃԷ–ՃԺԴ (sermons 107–114)
+
+- Lines 3–178: Palm Sunday; Christ's entry into
+  Jerusalem as the Paschal Lamb; humility over worldly
+  glory; Bethany, Bethphage and the Mount of Olives;
+  the mission of teachers and the spiritual capture of
+  Jericho.
+- Lines 179–345: the donkey and colt; Adam's five
+  losses and Christ's five restorations; Satan's bonds
+  and the twelve-link chain of sin.
+- Lines 346–508: Great Week as a pattern of creation,
+  the ages of the world, Christ's Passion and the Last
+  Judgment; the withered fig tree and twelve
+  interpretations.
+- Lines 509–663: the adornments of heaven and earth;
+  the six meanings of earth and its spiritual readings
+  in Job's words.
+- Lines 664–883: Noah and the Flood; creation's six
+  days, the ark's construction and dimensions, and the
+  raven and dove as spiritual figures.
+- Lines 884–1066: the ten virgins; the lamps, oil,
+  virginity and mercy; readiness for the Bridegroom and
+  the closed door of the Kingdom.
+- Lines 1067–1211: the anointing at Bethany; Christ's
+  name as poured oil, the Incarnation and the fragrance
+  of virtue; Mary Magdalene's repentance.
+- Lines 1212–1335: Christ as the merciful physician;
+  the spiritual ailments of sinners, repentance, and
+  six reasons people despair of God's mercy.
+
+## Notes on the text · Part 12
+
+- The original Digilib text has one `։` without a
+  following space, on original line 20, before `եւ`;
+  the sentence split is made at that point.
+- The chapter headings run from ՃԷ to ՃԺԴ, with no
+  `ԳԼՈՒԽ` group lines; the headings are translated as
+  `Գլուխ X.` so the Contents can read them.
+- The translation preserves the source's number of `«`
+  and `»` marks on every reader line.
+- The Grabar's `.` inside a line is rendered `.`, as
+  in parts 1–11, never `։`; only the Grabar's `։`
+  ends a line.

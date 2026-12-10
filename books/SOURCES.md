@@ -212,6 +212,10 @@ How the files are made:
   breaks; three `։` lacked a following space before
   the split (original Digilib lines 34 (twice) and 35
   (once)).
+- `2-dzmeran-hator/12.txt` is split into 1,335
+  sentence-level lines, with blank lines at paragraph
+  breaks; one `։` lacked a following space before
+  the split (original Digilib line 20, before `եւ`).
 - `1-girk-harcmanc/01.txt` and `02.txt` are cut the
   same way (no `։` without a space after it in
   either).
@@ -326,6 +330,20 @@ on 2026-12-07 at the user's request, following the
 same line-by-line method. It is a machine
 translation, not a published or reviewed one: read
 it as a help to the Grabar, not in its place.
+
+`12.txt`: a translation into modern Eastern
+Armenian of
+`grabar/grigor-tatevatsi/2-dzmeran-hator/12.txt`
+(part 12 of 18 of Ձմեռան հատոր: sermons ՃԷ–ՃԺԴ
+on Palm Sunday and Christ's entry into Jerusalem,
+the Great Week, creation and Noah's flood, the ten
+virgins, the anointing at Bethany, and repentance;
+1,335 reader lines), made by ChatGPT (GPT-6) on
+2026-12-10 at the user's request, following the
+same line-by-line method. It is a machine
+translation, not a published or human-reviewed
+text: read it as a help to the Grabar, not in its
+place.
 
 ## ashkharhabar/mkhitar-gosh/1-datastanagirk-a/
 
