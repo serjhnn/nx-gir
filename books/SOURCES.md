@@ -220,20 +220,6 @@ How the files are made:
   same way (no `։` without a space after it in
   either).
 
-`12.txt`: a translation into modern Eastern
-Armenian of `grabar/grigor-tatevatsi/2-dzmeran-hator/12.txt`
-(part 12 of 18 of Ձմեռան հատոր: sermons ՃԷ–ՃԺԴ
-on Palm Sunday and Christ's entry into Jerusalem,
-the Great Week, creation and Noah's flood, the ten
-virgins, the anointing at Bethany, and repentance;
-1,335 reader lines), made by ChatGPT (GPT-6) on
-2026-12-10 at the user's request, following the
-same line-by-line method. The original Digilib text
-has one `։` without a following space, on line 20.
-It is a machine translation, not a published or
-human-reviewed text: read it as a help to the
-Grabar, not in its place.
-
 ## ashkharhabar/grigor-tatevatsi/3-amaran-hator/
 
 `01.txt` to `15.txt`: a translation into modern
@@ -344,6 +330,20 @@ on 2026-12-07 at the user's request, following the
 same line-by-line method. It is a machine
 translation, not a published or reviewed one: read
 it as a help to the Grabar, not in its place.
+
+`12.txt`: a translation into modern Eastern
+Armenian of
+`grabar/grigor-tatevatsi/2-dzmeran-hator/12.txt`
+(part 12 of 18 of Ձմեռան հատոր: sermons ՃԷ–ՃԺԴ
+on Palm Sunday and Christ's entry into Jerusalem,
+the Great Week, creation and Noah's flood, the ten
+virgins, the anointing at Bethany, and repentance;
+1,335 reader lines), made by ChatGPT (GPT-6) on
+2026-12-10 at the user's request, following the
+same line-by-line method. It is a machine
+translation, not a published or human-reviewed
+text: read it as a help to the Grabar, not in its
+place.
 
 ## ashkharhabar/mkhitar-gosh/1-datastanagirk-a/
 
