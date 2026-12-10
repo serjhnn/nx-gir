@@ -23,7 +23,7 @@ answers, and a closing doxology.
 
 ## How to do the next part
 
-Parts 1–12 are done. To do part N (13 next), follow
+Parts 1–10 are done. Part 11 remains the next uncompleted part; part 12 has been translated separately on branch `translate/grigor-tatevatsi-dzmeran-part-12-2026-12-10`. To do part N (11 next), follow
 "How to do the next part" in
 `notes/3-amaran-hator.md`, with these changes:
 
