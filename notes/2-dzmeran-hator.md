@@ -23,7 +23,7 @@ answers, and a closing doxology.
 
 ## How to do the next part
 
-Parts 1–10 are done. To do part N (11 next), follow
+Parts 1–12 are done. To do part N (13 next), follow
 "How to do the next part" in
 `notes/3-amaran-hator.md`, with these changes:
 
@@ -500,6 +500,34 @@ Terms used: դահեկան and դանգ are kept as coin names; «հոգևոր
 - The chapter headings run from ՁԸ to ՂԶ, with no `ԳԼՈՒԽ` group lines; the headings are translated as `Գլուխ X.` so the Contents can read them.
 - The names Լիկիանոս, Ագրիկոլայոս, Սոփի and Մելիտոն are retained in modern Armenian transliteration.
 
+
+
+## Part 11 · Գլուխ ՂԷ–ՃԶ (sermons 97–106)
+
+- Lines 3–215: Gregory the Illuminator; the martyrdom
+  of Hripsime and Gayane, Trdat's affliction and cure,
+  Gregory's preaching, Armenia's conversion,
+  ordination and the first churches.
+- Lines 216–334: the workers in the vineyard; work,
+  idleness and spiritual labor.
+- Lines 335–490: the wheat and tares; the origin of
+  good and evil, sin, church discipline, judgment and
+  the differing rewards of the righteous and wicked.
+- Lines 491–597: faith and love; the Trinity, faith
+  and works, and the forms of love.
+- Lines 598–668: love of God; its motives,
+  commandments and forms of service.
+- Lines 669–747: love of neighbour; the body as an
+  image of mutual care, mercy and practical love.
+- Lines 748–820: Lazarus; his resurrection as a figure
+  of the general resurrection.
+- Lines 821–913: Lazarus again; Christ's compassion,
+  the healing of sinners and the resurrection.
+- Lines 914–1087: Palm Sunday; Jerusalem, the colt,
+  the branches and Christ's kingship.
+- Lines 1088–1314: the olive and palm branches; their
+  spiritual meanings, the procession and the second
+  coming.
 
 ## Part 12 · Գլուխ ՃԷ–ՃԺԴ (eight sermons)
 
