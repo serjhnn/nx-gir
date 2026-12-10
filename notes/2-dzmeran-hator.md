@@ -23,7 +23,7 @@ answers, and a closing doxology.
 
 ## How to do the next part
 
-Parts 1–7 are done. To do part N (8 next), follow
+Parts 1–11 are done. To do part N (12 next), follow
 "How to do the next part" in
 `notes/3-amaran-hator.md`, with these changes:
 
@@ -480,3 +480,89 @@ Terms used: դահեկան and դանգ are kept as coin names; «հոգևոր
 - Lines 784–945: the fourth Sunday, on the Gospel.
 - Lines 946–1107: anger, on the apostle.
 - Lines 1108–1279: the steward, on the Gospel.
+
+## Part 10 · Գլուխ ՁԸ–ՂԶ (sermons 88–96)
+
+- Lines 3–223: the rich man and Lazarus, Luke 16:19;
+  wealth and poverty, the trials of the righteous,
+  Abraham's bosom, the afterlife and the rich man's
+  thirst.
+- Lines 224–310: the Saturday of the Forty Days and
+  the Forty Martyrs of Sebaste; their martyrdom and
+  the spiritual meaning of their number.
+- Lines 311–388: the symbolism of forty, the martyrs'
+  witness, fasting and imitation of the saints.
+- Lines 389–552: the fifth Sunday, death and the end
+  of the world; watchfulness, the four ages of human
+  life, signs of death, the Antichrist and the Last
+  Judgment.
+- Lines 553–694: the fig tree in the vineyard, Luke
+  13:6; Adam and the Church, the meaning of the
+  vineyard and fig tree, spiritual cultivation and
+  the three years without fruit.
+- Lines 695–795: the soul and body; the human being
+  as a small world; the benefits and dangers of
+  their union.
+- Lines 796–906: the unjust judge and the widow; the
+  mind as judge, the soul's appeal against the body,
+  free will and conscience.
+- Lines 907–1058: prayer, Luke 18:10; its benefits
+  and proper conduct, the Pharisee and the tax
+  collector, and the forms of prayer.
+- Lines 1059–1267: Isaiah's prophecy and Gregory the
+  Illuminator; his ancestry, Trdat, the martyrdom and
+  the years in Khor Virap, and the spiritual meaning
+  of his sufferings.
+
+## Notes on the text · Part 10
+
+- The original Digilib text has three `։` marks without
+  a following space, on original lines 27, 82 and 94;
+  the sentence split is made at those points.
+- Line 7 has the unclear/garbled form «վասեն»;
+  translated by context as the reason for telling
+  the parable.
+- The chapter headings run from ՁԸ to ՂԶ, with no
+  `ԳԼՈՒԽ` group lines; the headings are translated as
+  `Գլուխ X.` so the Contents can read them.
+- The names Լիկիանոս, Ագրիկոլայոս, Սոփի and Մելիտոն
+  are retained in modern Armenian transliteration.
+
+## Part 11 · Գլուխ ՂԷ–ՃԶ (sermons 97–106)
+
+- Lines 3–215: Gregory the Illuminator; the martyrdom
+  of Hripsime and Gayane, Trdat's affliction and cure,
+  Gregory's preaching, Armenia's conversion,
+  ordination and the first churches.
+- Lines 216–334: the workers in the vineyard; work,
+  idleness and spiritual labor.
+- Lines 335–490: the wheat and tares; the origin of
+  good and evil, sin, church discipline, judgment and
+  the differing rewards of the righteous and wicked.
+- Lines 491–597: faith and love; the Trinity, faith
+  and works, and the forms of love.
+- Lines 598–668: love of God; its motives,
+  commandments and forms of service.
+- Lines 669–747: love of neighbour; the body as an
+  image of mutual care, mercy and practical love.
+- Lines 748–820: Lazarus; his resurrection as a figure
+  of the general resurrection.
+- Lines 821–913: Lazarus again; Christ's compassion,
+  the healing of sinners and the resurrection.
+- Lines 914–1087: Palm Sunday; Jerusalem, the colt,
+  the branches and Christ's kingship.
+- Lines 1088–1314: the olive and palm branches; their
+  spiritual meanings, the procession and the second
+  coming.
+
+## Notes on the text · Part 11
+
+- The original Digilib text has three `։` marks without
+  a following space, on original lines 34 (twice) and
+  35 (once); the sentence split is made at those
+  points.
+- The chapter headings run from ՂԷ to ՃԶ, with no
+  `ԳԼՈՒԽ` group lines; they are translated as
+  `Գլուխ X.` so the Contents can read them.
+- The source's figures for the arrival from Rome, the
+  martyrdoms and the baptisms are retained as given.
