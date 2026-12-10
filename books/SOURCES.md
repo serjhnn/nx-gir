@@ -203,6 +203,10 @@ How the files are made:
   sentence-level lines; three `։` lacked a following
   space before the split (original Digilib lines 20, 38
   and 49).
+- `2-dzmeran-hator/10.txt` is split into 1,267
+  sentence-level lines, with blank lines at paragraph
+  breaks; three `։` lacked a following space before the split
+  (original Digilib lines 27, 82 and 94).
 - `1-girk-harcmanc/01.txt` and `02.txt` are cut the
   same way (no `։` without a space after it in
   either).
