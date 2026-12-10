@@ -529,6 +529,18 @@ Terms used: դահեկան and դանգ are kept as coin names; «հոգևոր
   spiritual meanings, the procession and the second
   coming.
 
+
+## Notes on the text · Part 11
+
+- The original Digilib text has three `։` marks without
+  a following space, on original lines 34 (twice) and
+  35 (once); the sentence split is made at those
+  points.
+- The chapter headings run from ՂԷ to ՃԶ, with no
+  `ԳԼՈՒԽ` group lines; they are translated as
+  `Գլուխ X.` so the Contents can read them.
+- The source's figures for the arrival from Rome, the
+  martyrdoms and the baptisms are retained as given.
 ## Part 12 · Գլուխ ՃԷ–ՃԺԴ (eight sermons)
 
 - Lines 3–178: Palm Sunday; Christ's entry into Jerusalem as the Paschal Lamb; humility over worldly glory; Bethany, Bethphage and the Mount of Olives; the mission of teachers and the spiritual capture of Jericho.
