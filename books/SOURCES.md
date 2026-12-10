@@ -207,6 +207,11 @@ How the files are made:
   sentence-level lines, with blank lines at paragraph
   breaks; three `։` lacked a following space before
   the split (original Digilib lines 27, 82 and 94).
+- `2-dzmeran-hator/11.txt` is split into 1,314
+  sentence-level lines, with blank lines at paragraph
+  breaks; three `։` lacked a following space before
+  the split (original Digilib lines 34 (twice) and 35
+  (once)).
 - `2-dzmeran-hator/12.txt` is split into 1,335
   sentence-level lines, with blank lines at paragraph
   breaks; one `։` lacked a following space before
