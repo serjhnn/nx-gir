@@ -41,6 +41,19 @@ service cloud.firestore {
           resource == null ? {} : resource.data);
     }
 
+    // the reader's settings (viewStat() in
+    // web/js/part.js): views/<YYYY-MM-DD>-<map>, a
+    // document a setting a day (all in one would
+    // take more than the 1000 expressions a rule
+    // may evaluate), n its map of counts, raised
+    // as stats/ above
+    match /views/{id} {
+      allow get, list: if admin();
+      allow create, update: if viewId(id)
+        && view(request.resource.data,
+          resource == null ? {} : resource.data);
+    }
+
     function statDay(day) {
       let p = day.split('-');
       let d = timestamp.date(int(p[0]), int(p[1]),
@@ -59,6 +72,23 @@ service cloud.firestore {
         && one(n, o, 'p') && one(n, o, 'e')
         && one(n, o, 'v') && one(n, o, 'c')
         && one(n, o, 'r') && one(n, o, 's');
+    }
+
+    // <day>-<map>, the maps VIEW_MAPS in
+    // web/js/part.js
+    function viewId(id) {
+      let p = id.split('-');
+      let maps = ['s', 'th', 'la', 'sz', 'ui', 'ln',
+        'fo', 'pa', 'di', 'ce', 'pl', 'se', 'fu',
+        'st', 'pg', 'hb', 'sd'];
+      return p.size() == 4 && p[3] in maps
+        && statDay(p[0] + '-' + p[1] + '-' + p[2]);
+    }
+
+    function view(n, o) {
+      return n.keys().hasOnly(['k', 'n'])
+        && n.k is map && n.k.keys().hasOnly(['n'])
+        && one(n, o, 'n');
     }
 
     // the map m of n: as in o, or its count named

@@ -298,6 +298,7 @@ function tick() {
   } catch (e) {
     return; // nowhere to keep it
   }
+  viewStat();
   const now = was + TICK;
   try {
     localStorage.setItem(key, String(now));
@@ -312,6 +313,60 @@ function tick() {
     }
   }
 }
+// The reader's settings, once a day a browser,
+// while a book is read (tick()): a count in the
+// map n of views/<YYYY-MM-DD>-<map> in Firestore,
+// a document a setting (viewBody(), the rules in
+// firestore.rules), so
+// the admin sees which settings readers use
+// (/visits-firebase). The day last sent is kept
+// in this browser.
+const VIEW_STAT = "nxgir-viewstat";
+// the maps (viewFields() in js/reader.js): s
+// screen, th theme, la language, sz text size, ui
+// interface size, ln line spacing, fo font, pa
+// paper, di dim, ce centered, pl parallel, se
+// sentences, fu full width, st stacked, pg pages,
+// hb bars hidden, sd the side menu
+const VIEW_MAPS = ["s", "th", "la", "sz", "ui",
+  "ln", "fo", "pa", "di", "ce", "pl", "se", "fu",
+  "st", "pg", "hb", "sd"];
+// all the settings in one commit: [[map, value]]
+// to views/<day>-<map>, n.<value> one more
+function viewBody(fields, day) {
+  return { writes: fields.flatMap(([m, v]) =>
+    statBody([["n", v]], day + "-" + m, "views")
+      .writes) };
+}
+
+function viewStat() {
+  if (!ACCOUNTS || !STATIC || navigator.webdriver
+    || notCounted()) return;
+  const day = statDay(Date.now());
+  try {
+    if (localStorage.getItem(VIEW_STAT) === day) {
+      return;
+    }
+    localStorage.setItem(VIEW_STAT, day);
+  } catch (e) {
+    return; // it would be sent on every tick
+  }
+  const html = document.documentElement;
+  const side = html.classList.contains("wide")
+    && matchMedia("(min-width: 60rem)").matches
+    ? (html.classList.contains("side-rail")
+      ? "rail" : "open") : "";
+  const body = viewBody(viewFields(view, {
+    w: screen.width, theme: themePicked(),
+    lang: LANG, side }), day);
+  try {
+    fetch(STAT_URL, { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+      keepalive: true }).catch(() => {});
+  } catch (e) {}
+}
+
 if (COUNTING) {
   setInterval(tick, TICK * 1000);
 }

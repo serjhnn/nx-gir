@@ -402,3 +402,143 @@ def test_tab_event():
     ).group(0)
     keep = pick.index("if (!keep) return;")
     assert keep < pick.index("tabEvent(")
+
+
+# -- the reader's settings: views/<day> --
+
+
+def view_src():
+    js = web_js()
+    return (
+        "".join(
+            const(js, n)
+            for n in [
+                "SIZES",
+                "SIZE",
+                "UI_SIZES",
+                "UI_SIZE",
+                "LINES",
+                "FONTS",
+                "DIM",
+                "PAPERS",
+                "VIEW_MAPS",
+            ]
+        )
+        + fn(js, "screenKind")
+        + fn(js, "viewFields")
+        + fn(js, "viewBody")
+    )
+
+
+def test_view_fields():
+    src = (
+        view_src()
+        + r"""
+const v = { size: SIZE, ui: UI_SIZE, center: false,
+  line: 0, dim: 100, font: 0, paper: 0,
+  parallel: true, sentences: false, full: false,
+  stacked: false, paged: null, hideBars: false };
+const o = { w: 400, theme: "system", lang: "hy",
+  side: "" };
+const dims = [40, 59, 60, 99, 100].map((d) =>
+  viewFields({ ...v, dim: d }, o)
+    .find((x) => x[0] === "di")[1]);
+console.log(JSON.stringify({
+  plain: viewFields(v, o),
+  other: viewFields({ ...v, size: 0, font: 2,
+    paged: false, center: true },
+  { ...o, w: 1500, side: "rail" }),
+  dims, maps: VIEW_MAPS }));
+"""
+    )
+    got = json.loads(node(src))
+    plain = dict(got["plain"])
+    assert plain == {
+        "s": "phone",
+        "th": "system",
+        "la": "hy",
+        "sz": "1.15",
+        "ui": "100",
+        "ln": "1.75",
+        "fo": "grqi",
+        "pa": "plain",
+        "di": "100",
+        "ce": "off",
+        "pl": "on",
+        "se": "off",
+        "fu": "off",
+        "st": "off",
+        "pg": "on",
+        "hb": "off",
+    }
+    other = dict(got["other"])
+    assert other["sz"] == "0.7"
+    assert other["fo"] == "noto"
+    assert other["pg"] == "off"
+    assert other["ce"] == "on"
+    assert other["s"] == "desktop"
+    assert other["sd"] == "rail"
+    assert got["dims"] == ["40", "40", "60", "80", "100"]
+    # each map once, all of VIEW_MAPS
+    names = [m for m, _ in got["other"]]
+    assert names == got["maps"]
+
+
+def test_view_maps():
+    js = web_js()
+    maps = re.findall(r'"(\w+)"', const(js, "VIEW_MAPS"))
+    rules = RULES.read_text("utf-8")
+    part = rules.split("function viewId(id)")[1]
+    part = part.split("function view(")[0]
+    listed = re.search(r"let maps = \[(.*?)\];", part, re.S)
+    assert re.findall(r"'(\w+)'", listed[1]) == maps
+    part = rules.split("match /views/{id}")[1]
+    assert "allow get, list: if admin();" in part
+    # a name for each, in each language
+    ui = (ROOT / "web" / "i18n.js").read_text("utf-8")
+    for x in maps:
+        assert ui.count(f'"vf.set.{x}":') == 3, x
+
+
+VIEWS_JS = r"""
+const B = process.argv[1] + "/v1/" + STAT_DOCS;
+const today = statDay(Date.now());
+async function commit(b) {
+  const r = await fetch(B + ":commit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(b) });
+  return r.status;
+}
+const v = { size: SIZE, ui: UI_SIZE, center: false,
+  line: 0, dim: 100, font: 0, paper: 0,
+  parallel: true, sentences: false, full: false,
+  stacked: false, paged: null, hideBars: false };
+const all = viewFields(v, { w: 1500,
+  theme: "dark", lang: "en", side: "open" });
+(async () => {
+  const out = {};
+  out.all = await commit(viewBody(all, today));
+  out.again = await commit(viewBody(all, today));
+  // a map not known; two in one; not n
+  out.map = await commit(viewBody([["xx", "a"]],
+    today));
+  out.two = await commit(statBody([["n", "a"],
+    ["n", "b"]], today + "-fo", "views"));
+  out.p = await commit(statBody([["p", "/a"]],
+    today + "-fo", "views"));
+  out.old = await commit(viewBody([["fo", "a"]],
+    "2020-01-01"));
+  const r = await fetch(B + "/views/" + today + "-fo");
+  out.read = r.status;
+  console.log(JSON.stringify(out));
+})();
+"""
+
+
+def test_view_rules(emulator):
+    src = view_src() + stat_src() + VIEWS_JS
+    got = json.loads(node(src, None, emulator))
+    assert got["all"] == got["again"] == 200
+    for k in ["map", "two", "p", "old", "read"]:
+        assert got[k] == 403, k

@@ -8370,6 +8370,14 @@ button.cta-main {
   color: var(--muted);
   font-size: 0.85em;
 }
+/* a setting's name over its values (the reader's
+   settings, /visits-firebase) */
+.vs-sec h3 {
+  margin: 1rem 0 0.3rem;
+  font: inherit;
+  font-size: 0.9em;
+  color: var(--muted);
+}
 /* a card that folds (/visits-firebase): its
    heading the button, a chevron at its end */
 .vs-fold > summary {

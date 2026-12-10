@@ -331,7 +331,8 @@ static site.
   the reader, are often different on a phone and a
   computer, and kept apart they would change the
   look on signing in. Not what the browser keeps
-  for itself (`nxgir-depth:`, `nxgir-time:`: so the
+  for itself (`nxgir-depth:`, `nxgir-time:`,
+  `nxgir-viewstat`: so the
   counter counts a browser once; `nxgir-nocount`,
   the admin's switches). A new key of the reader's
   own reading: add it to `SYNCED`, call `changed()`
@@ -398,7 +399,19 @@ static site.
   in `tests/test_stats.py`, the rules in
   Firestore's emulator when it is installed
   (`npx firebase-tools setup:emulators:firestore`;
-  skipped if not). The
+  skipped if not). The reader's settings: once a
+  day a browser, while a book is read (`tick()`
+  in `js/part.js` calls `viewStat()`; the day
+  sent in localStorage `nxgir-viewstat`), each
+  setting a count in `views/<day>-<map>` (`n`, a
+  map of counts; a document a setting, as all in
+  one would pass the rules' 1000 expressions),
+  all in one commit (`viewBody()`); the values by
+  `viewFields()` in `js/reader.js`, only from its
+  lists (`SIZES`, `FONTS`, ...), the maps
+  `VIEW_MAPS`, equal to `viewId()` in the rules
+  (`tests/test_stats.py`). Shown on
+  `/visits-firebase` as shares (`vfViews()`). The
   switch on `/admin` stops it in that browser
   (`NOCOUNT`; the old `/nocount` opens `/admin`).
   `/visits`

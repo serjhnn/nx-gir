@@ -1019,6 +1019,33 @@ function saveView() {
   } catch (e) {}
 }
 
+// the reader's settings as counts to raise, once a
+// day (viewStat() in js/part.js): [[map, value]],
+// the maps of VIEW_MAPS; only values of the lists
+// here, nothing typed. v: view; o: {w, theme,
+// lang, side} (side "" where the side menu is not
+// shown)
+function viewFields(v, o) {
+  const yes = (b) => b ? "on" : "off";
+  // the dim slider in steps: 40, 60, 80, 100
+  const dim = v.dim >= 100 ? 100
+    : Math.max(DIM, Math.floor(v.dim / 20) * 20);
+  const out = [["s", screenKind(o.w)],
+    ["th", o.theme], ["la", o.lang],
+    ["sz", String(SIZES[v.size])],
+    ["ui", String(UI_SIZES[v.ui])],
+    ["ln", String(LINES[v.line])],
+    ["fo", FONTS[v.font]], ["pa", PAPERS[v.paper]],
+    ["di", String(dim)],
+    ["ce", yes(v.center)], ["pl", yes(v.parallel)],
+    ["se", yes(v.sentences)], ["fu", yes(v.full)],
+    ["st", yes(v.stacked)],
+    ["pg", yes(v.paged !== false)],
+    ["hb", yes(v.hideBars)]];
+  if (o.side) out.push(["sd", o.side]);
+  return out;
+}
+
 // a toggle shown as a small tile in the settings
 // panel: its icon over a short name (style.css)
 function tile(k) {

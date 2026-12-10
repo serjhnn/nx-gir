@@ -5,7 +5,9 @@
 // read them), the last VF_DAYS days, read when the
 // page opens; beside them GoatCounter's views a
 // day (data/visits.json), to see how many each
-// misses. Countries from the time zone
+// misses. Below them the reader's settings,
+// views/<day>-<map> (viewStat() in js/part.js),
+// the maps VIEW_MAPS. Countries from the time zone
 // (zones.tsv, scripts/make-zones.py). Loaded when
 // it opens (need("visitsfb")); it loads
 // js/account.js and js/visits.js.
@@ -28,13 +30,14 @@ function vfDays(n, now) {
   return out;
 }
 
-// a document of stats/ as Firestore's REST API
-// gives it: {p: {"/en/library": 3}, ...}, the
-// names as they were (statKey() undone)
-function vfRead(doc) {
+// a document of stats/ (or views/, maps ["n"])
+// as Firestore's REST API gives it:
+// {p: {"/en/library": 3}, ...}, the names as they
+// were (statKey() undone)
+function vfRead(doc, maps = VF_MAPS) {
   const f = (doc && doc.fields) || {};
   const out = {};
-  for (const m of VF_MAPS) {
+  for (const m of maps) {
     out[m] = {};
     const x = f[m] && f[m].mapValue
       && f[m].mapValue.fields;
@@ -51,11 +54,11 @@ function vfRead(doc) {
 }
 
 // the days added up: {p: {...}, ...}
-function vfSum(days) {
+function vfSum(days, maps = VF_MAPS) {
   const out = {};
-  for (const m of VF_MAPS) out[m] = {};
+  for (const m of maps) out[m] = {};
   for (const d of days) {
-    for (const m of VF_MAPS) {
+    for (const m of maps) {
       for (const [k, n] of Object.entries(d[m])) {
         out[m][k] = (out[m][k] || 0) + n;
       }
@@ -134,19 +137,66 @@ async function vfZones() {
   }
 }
 
-// the days, from Firestore: [{day, p, e, ...}]
+// the days, from Firestore: [{day, p, e, ...,
+// view: {s, th, ...}}]
 async function vfLoad(days) {
   await need("account");
-  const got = await call("POST", ":batchGet", {
-    documents: days.map((d) => DOCS + "stats/" + d) });
+  const docs = days.flatMap((d) => [
+    "stats/" + d,
+    ...VIEW_MAPS.map((m) => "views/" + d + "-" + m)]);
   const by = new Map();
-  for (const x of got) {
-    if (x.found) {
-      by.set(x.found.name.split("/").pop(), x.found);
+  // a few hundred: in batches
+  for (let i = 0; i < docs.length; i += 100) {
+    const got = await call("POST", ":batchGet", {
+      documents: docs.slice(i, i + 100)
+        .map((x) => DOCS + x) });
+    for (const x of got) {
+      if (x.found) {
+        by.set(x.found.name.split("/").slice(-2)
+          .join("/"), x.found);
+      }
     }
   }
+  const view = (d) => Object.fromEntries(
+    VIEW_MAPS.map((m) => [m, vfRead(by.get(
+      "views/" + d + "-" + m), ["n"]).n]));
   return days.map((d) => ({ day: d,
-    ...vfRead(by.get(d)) }));
+    ...vfRead(by.get("stats/" + d)),
+    view: view(d) }));
+}
+
+// a value of a map of views/ as words
+function vfViewLabel(m, v) {
+  if (v === "on" || v === "off") {
+    return t("vf." + v);
+  }
+  if (m === "s") return t("vs.size." + v);
+  if (m === "th") return t("theme." + v);
+  if (m === "pa") return t("paper." + v);
+  if (m === "sd") return t("vf.sd." + v);
+  if (m === "la") return LANG_FULL[v] || v;
+  if (m === "fo") return FONT_NAMES[v] || v;
+  if (m === "ui" || m === "di") return v + "%";
+  return v;
+}
+
+// the reader's settings: a card, each setting its
+// values in shares of the browsers counted (one a
+// day each)
+async function vfViews(days) {
+  await need("visits");
+  const all = vfSum(days.map((d) => d.view),
+    VIEW_MAPS);
+  const n = vfTotal(all.s);
+  if (!n) return null;
+  return h("section", { class: "vs-sec" },
+    termHead(t("vf.view"), t("vf.viewn", n)),
+    ...VIEW_MAPS.filter((m) => vfTotal(all[m]))
+      .flatMap((m) => [
+        h("h3", {}, t("vf.set." + m)),
+        termRows(vfTop(all[m], Infinity).map(
+          ([v, k]) => [vfViewLabel(m, v), k]),
+        true)]));
 }
 
 async function vfCards(days, goat, tsv) {
@@ -260,6 +310,8 @@ async function vfCards(days, goat, tsv) {
       termRows([...vfTop(all.r, VF_TOP),
         [t("vs.direct"), Math.max(0,
           visits - vfTotal(all.r))]], false)));
+  const set = await vfViews(days);
+  if (set) cards.push(set);
   return cards;
 }
 
