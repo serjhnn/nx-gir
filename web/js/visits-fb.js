@@ -20,7 +20,7 @@ const VF_MAPS = ["p", "e", "v", "c", "r", "s"];
 // ("1" open, "0" folded): the days of both
 // counters, the reader's settings
 const VF_OPEN = "nxgir-vf-both";
-const VF_SET = "nxgir-vf-set";
+const VF_SET = "nxgir-vf-settings";
 
 // a card that folds: its heading (head, the kids
 // of a summary) shows, the rest on a tap of it or
@@ -213,7 +213,7 @@ async function vfViews(days) {
     VIEW_MAPS);
   const n = vfTotal(all.s);
   if (!n) return null;
-  return vfFold(VF_SET, true,
+  return vfFold(VF_SET, false,
     [h("h2", {}, t("vf.view")),
       h("span", {}, t("vf.viewn", n))],
     ...VIEW_MAPS.filter((m) => vfTotal(all[m]))

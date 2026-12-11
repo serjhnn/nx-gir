@@ -412,7 +412,8 @@ static site.
   `VIEW_MAPS`, equal to `viewId()` in the rules
   (`tests/test_stats.py`). Shown on
   `/visits-firebase` as shares (`vfViews()`), on
-  a card that folds by its chevron (`vfFold()`,
+  a card that folds by its chevron, folded at
+  first (`vfFold()`,
   as the card of both counters; kept in the
   browser). The
   switch on `/admin` stops it in that browser
