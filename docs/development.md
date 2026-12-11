@@ -30,11 +30,12 @@ read: the time a book is open, in front and in use
 (a scroll, tap or key in the last two minutes) is
 added up per browser and book, and passing 1, 5,
 15, 30, 60, 90, 120 and 150 minutes sends
-`/read/<book>/5min` and so on, once each. A tab of the Library the
-reader picks sends `/library/tab/<tab>` (all,
-starred, reading, bookmarks) each time; the tab
-shown on opening is not counted, and these are
-left out of the reading events of `/visits`.
+`/read/<book>/5min` and so on, once each. A tab
+of the Library the reader picks sends
+`/library/tab/<tab>` (all, starred, reading,
+bookmarks) each time; the tab shown on opening is
+not counted, and these are left out of the reading
+events of `/visits`.
 The local `nxgir web` counts nothing.
 
 A second counter runs beside GoatCounter, in the
