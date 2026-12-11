@@ -82,3 +82,24 @@ def test_text_file():
     assert "«Ի ժամանակս»" in lines
     assert "Compare with the Greek" in lines
     assert "☆ r.line 3 · Եւ էր այր" in lines
+
+
+def test_text_file_has_saved_searches():
+    got = run(
+        "const searchAbout = (href) => 'in ' + href;\n"
+        "const s = [{ q: 'այր', href: '/search?q=x' },"
+        " { q: 'թագ', href: '/search?q=y',"
+        " name: 'Kings' }];\n"
+        "console.log(JSON.stringify(notesText([b], s,"
+        " 'https://nxgir.am')));"
+    )
+    lines = got.split("\n")
+    at = lines.index("## nt.searches")
+    assert lines[at + 2 :] == [
+        "այր · in /search?q=x",
+        "https://nxgir.am/search?q=x",
+        "",
+        "Kings · թագ · in /search?q=y",
+        "https://nxgir.am/search?q=y",
+        "",
+    ]

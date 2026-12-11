@@ -172,7 +172,8 @@ const UI = {
     "ab.privacy.h": "Ձեր տվյալները",
     "ab.privacy.t":
       "Առանց հաշվի ձեր էջանիշները, նշումները, "
-      + "ընտրված գրքերը և որտեղ եք կանգնել մնում են "
+      + "ընտրված գրքերը, պահված որոնումները և որտեղ "
+      + "եք կանգնել մնում են "
       + "միայն ձեր զննարկչում։ Եթե մուտք գործեք "
       + "Google-ով, դրանք պահվում են նաև Google "
       + "Firebase-ում՝ ձեր անվան և էլ. հասցեի հետ, "
@@ -215,6 +216,7 @@ const UI = {
     // counts
     "n.book": (n) => n + " գիրք",
     "n.note": (n) => n + " նշում",
+    "n.search": (n) => n + " որոնում",
     "n.mark": (n) => n + " էջանիշ",
     "n.part": (n) => n + " մաս",
     "n.file": (n) => n + " ֆայլ",
@@ -617,6 +619,19 @@ const UI = {
     "s.deeper": (n) => "Որոնել ավելի խորը՝ մինչև "
       + nf(n) + " տող",
     "s.more": (n) => "Ցույց տալ ևս " + n,
+    // the saved and recent searches
+    "s.kept": "Պահված և վերջին որոնումներ",
+    "s.saved": "Պահված",
+    "s.savedh": "Պահվածները",
+    "s.recent": "Վերջինները",
+    "s.save": "Պահել որոնումը",
+    "s.unsave": "Հանել պահվածներից",
+    "s.forget": "Հեռացնել վերջիններից",
+    "s.clearrecent": "Մաքրել վերջինները",
+    "s.allsaved": "Բոլոր պահված որոնումները →",
+    "s.noforms": "առանց բառաձևերի",
+    "s.spell": (s) => "գրելաձև՝ " + s,
+    "s.deep": "խորը",
     // the reader
     "close": "Փակել",
     "r.meanin": "Իմաստները՝",
@@ -698,9 +713,9 @@ const UI = {
     "set.kept": "Կարգավորումները պահվում են այս զննարկչում։",
     "acc.h": "Հաշիվ",
     "acc.in": "Մուտք գործել Google-ով",
-    "acc.why": "Էջանիշները, նշումները, ընտրված գրքերը և որտեղ եք կանգնել ամեն գրքում՝ ձեր բոլոր սարքերում։",
+    "acc.why": "Էջանիշները, նշումները, ընտրված գրքերը, պահված որոնումները և որտեղ եք կանգնել ամեն գրքում՝ ձեր բոլոր սարքերում։",
     "acc.note": "Այլ ընթերցողները չեն տեսնում ձեր հաշվում պահվածը։ Մուտքը Google-ի միջոցով է (Firebase)։",
-    "acc.kept": "Էջանիշները, նշումները, ընտրված գրքերը և որտեղ եք կանգնել պահվում են այս զննարկչում և ձեր հաշվում։",
+    "acc.kept": "Էջանիշները, նշումները, ընտրված գրքերը, պահված որոնումները և որտեղ եք կանգնել պահվում են այս զննարկչում և ձեր հաշվում։",
     "acc.out": "Դուրս գալ",
     "acc.del": "Ջնջել հաշիվը",
     "acc.delq": "Ջնջե՞լ հաշիվը",
@@ -750,6 +765,11 @@ const UI = {
     "nt.down": "Ներբեռնել բոլորը (.txt)",
     "nt.signin": "Մուտք գործեք՝ դրանք բոլոր սարքերում ունենալու համար",
     "nt.all": "Բոլոր նշումները",
+    "nt.searches": "Որոնումներ",
+    "nt.finds": "Գտնել որոնումներում…",
+    "nt.nosearch": "Պահված որոնումներ դեռ չկան։ Որոնեք,"
+      + " ապա սեղմեք ☆ արդյունքների վերևում։",
+    "nt.rename": "Վերանվանել",
     "edit": "Խմբագրել",
     "delete": "Ջնջել",
     "r.delnote": "Ջնջե՞լ այս նշումը։",
@@ -897,7 +917,8 @@ const UI = {
     "ab.privacy.h": "Your data",
     "ab.privacy.t":
       "Without an account, your bookmarks, notes, "
-      + "starred books and where you stopped stay in "
+      + "starred books, saved searches and where you "
+      + "stopped stay in "
       + "your browser only. If you sign in with "
       + "Google, they are also kept in Google "
       + "Firebase, with your name and email, only so "
@@ -937,6 +958,8 @@ const UI = {
     "theme.menu": "Theme and paper",
     "n.book": (n) => n + enN(n, " book", " books"),
     "n.note": (n) => n + enN(n, " note", " notes"),
+    "n.search": (n) => n + enN(n, " search",
+      " searches"),
     "n.mark": (n) => n + enN(n, " bookmark",
       " bookmarks"),
     "n.part": (n) => n + enN(n, " part", " parts"),
@@ -1347,6 +1370,19 @@ const UI = {
     "s.deeper": (n) => "Search deeper: up to "
       + nf(n) + " lines",
     "s.more": (n) => "Show " + n + " more",
+    // the saved and recent searches
+    "s.kept": "Saved and recent searches",
+    "s.saved": "Saved",
+    "s.savedh": "Saved",
+    "s.recent": "Recent",
+    "s.save": "Save search",
+    "s.unsave": "Remove from saved",
+    "s.forget": "Remove from recent",
+    "s.clearrecent": "Clear recent",
+    "s.allsaved": "All saved searches →",
+    "s.noforms": "without word forms",
+    "s.spell": (s) => "spelling " + s,
+    "s.deep": "deeper",
     // the reader
     "close": "Close",
     "r.meanin": "Meanings in",
@@ -1425,9 +1461,9 @@ const UI = {
     "set.kept": "The settings are kept in this browser.",
     "acc.h": "Account",
     "acc.in": "Sign in with Google",
-    "acc.why": "Your bookmarks, notes, starred books and where you stopped in each book, on all your devices.",
+    "acc.why": "Your bookmarks, notes, starred books, saved searches and where you stopped in each book, on all your devices.",
     "acc.note": "Other readers can't see what is kept in your account. Sign-in is by Google (Firebase).",
-    "acc.kept": "Bookmarks, notes, starred books and where you stopped are kept in this browser and in your account.",
+    "acc.kept": "Bookmarks, notes, starred books, saved searches and where you stopped are kept in this browser and in your account.",
     "acc.out": "Sign out",
     "acc.del": "Delete account",
     "acc.delq": "Delete the account?",
@@ -1479,6 +1515,11 @@ const UI = {
     "nt.down": "Download all (.txt)",
     "nt.signin": "Sign in to keep them on all your devices",
     "nt.all": "All notes",
+    "nt.searches": "Searches",
+    "nt.finds": "Find in searches…",
+    "nt.nosearch": "No saved searches yet. Search,"
+      + " then tap ☆ above the results.",
+    "nt.rename": "Rename",
     "edit": "Edit",
     "delete": "Delete",
     "r.delnote": "Delete this note?",
@@ -1626,7 +1667,8 @@ const UI = {
     "ab.privacy.h": "Ваши данные",
     "ab.privacy.t":
       "Без аккаунта ваши закладки, заметки, "
-      + "избранные книги и место, где вы "
+      + "избранные книги, сохранённые поиски и место, "
+      + "где вы "
       + "остановились, хранятся только в вашем "
       + "браузере. Если вы войдёте через Google, они "
       + "хранятся также в Google Firebase, вместе с "
@@ -1667,6 +1709,8 @@ const UI = {
       " книг"),
     "n.note": (n) => n + ruN(n, " заметка", " заметки",
       " заметок"),
+    "n.search": (n) => n + ruN(n, " поиск", " поиска",
+      " поисков"),
     "n.mark": (n) => n + ruN(n, " закладка", " закладки",
       " закладок"),
     "n.part": (n) => n + ruN(n, " часть", " части",
@@ -2084,6 +2128,19 @@ const UI = {
     "s.deeper": (n) => "Искать глубже: до " + nf(n)
       + " строк",
     "s.more": (n) => "Показать ещё " + n,
+    // the saved and recent searches
+    "s.kept": "Сохранённые и недавние поиски",
+    "s.saved": "Сохранено",
+    "s.savedh": "Сохранённые",
+    "s.recent": "Недавние",
+    "s.save": "Сохранить поиск",
+    "s.unsave": "Убрать из сохранённых",
+    "s.forget": "Убрать из недавних",
+    "s.clearrecent": "Очистить недавние",
+    "s.allsaved": "Все сохранённые поиски →",
+    "s.noforms": "без словоформ",
+    "s.spell": (s) => "написание " + s,
+    "s.deep": "глубже",
     // the reader
     "close": "Закрыть",
     "r.meanin": "Значения на",
@@ -2162,9 +2219,9 @@ const UI = {
     "set.kept": "Настройки хранятся в этом браузере.",
     "acc.h": "Аккаунт",
     "acc.in": "Войти через Google",
-    "acc.why": "Закладки, заметки, избранные книги и место, где вы остановились в каждой книге, — на всех ваших устройствах.",
+    "acc.why": "Закладки, заметки, избранные книги, сохранённые поиски и место, где вы остановились в каждой книге, — на всех ваших устройствах.",
     "acc.note": "Другие читатели не видят то, что хранится в вашем аккаунте. Вход через Google (Firebase).",
-    "acc.kept": "Закладки, заметки, избранные книги и место, где вы остановились, хранятся в этом браузере и в вашем аккаунте.",
+    "acc.kept": "Закладки, заметки, избранные книги, сохранённые поиски и место, где вы остановились, хранятся в этом браузере и в вашем аккаунте.",
     "acc.out": "Выйти",
     "acc.del": "Удалить аккаунт",
     "acc.delq": "Удалить аккаунт?",
@@ -2215,6 +2272,12 @@ const UI = {
     "nt.down": "Скачать всё (.txt)",
     "nt.signin": "Войдите, чтобы они были на всех устройствах",
     "nt.all": "Все заметки",
+    "nt.searches": "Поиски",
+    "nt.finds": "Найти в поисках…",
+    "nt.nosearch": "Сохранённых поисков пока нет."
+      + " Найдите что-нибудь и нажмите ☆ над"
+      + " результатами.",
+    "nt.rename": "Переименовать",
     "edit": "Править",
     "delete": "Удалить",
     "r.delnote": "Удалить эту заметку?",

@@ -6617,6 +6617,129 @@ body.home .search-wrap {
 .s-modes {
   margin-top: 0.4rem;
 }
+/* the saved and recent searches, under the search
+   box while it is focused (searchList() in app.js),
+   placed against .search-wrap (sticky) */
+.sbox-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 4px);
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 0.4rem 0;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px var(--shadow);
+}
+.sbox-list[hidden] {
+  display: none;
+}
+.sbox-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sbox-list li {
+  display: flex;
+  align-items: center;
+}
+.sbox-head {
+  margin: 0.4rem 0.9rem 0.1rem;
+  color: var(--muted);
+  font: 600 0.72rem var(--sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sbox-go {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.sbox-go:hover,
+.sbox-go:focus {
+  background: var(--rule);
+  outline: none;
+}
+.sbox-go svg {
+  flex: none;
+  align-self: center;
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+}
+.sbox-list li.on .sbox-go svg {
+  color: var(--accent);
+}
+.sbox-q {
+  flex: none;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sbox-about {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sbox-star,
+.sbox-forget {
+  flex: none;
+  padding: 0.45rem 0.6rem;
+  color: var(--muted);
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.sbox-star[aria-pressed="true"],
+.sbox-star:hover,
+.sbox-forget:hover {
+  color: var(--accent-ink);
+}
+.sbox-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.3rem 0.9rem 0.1rem;
+  font-size: 0.8rem;
+}
+.sbox-foot a {
+  margin-left: auto;
+  color: var(--accent-ink);
+}
+/* the heading of the results and ☆ Save search */
+.s-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.s-save {
+  padding: 0.3rem 0.8rem;
+  color: var(--muted);
+  font: 0.85rem var(--sans);
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.s-save:hover,
+.s-save[aria-pressed="true"] {
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
 /* the note under the search box: exact match */
 .s-tip {
   margin: 0.5rem 0 1rem;
@@ -8592,6 +8715,20 @@ button.cta-main {
   font-size: 0.9rem;
 }
 
+.nt-tabs .seg button {
+  white-space: nowrap;
+}
+
+/* three tabs on a phone: no icons, on one line */
+@media (max-width: 480px) {
+  .nt-tabs .seg button {
+    padding: 5px 10px;
+  }
+  .nt-tabs .seg svg {
+    display: none;
+  }
+}
+
 .nt-tools {
   display: flex;
   flex-wrap: wrap;
@@ -8692,6 +8829,29 @@ button.cta-main {
 
 .nt-open:hover .nt-text {
   color: var(--accent-ink);
+}
+
+/* a saved search: its words, under its name if
+   renamed */
+.nt-q {
+  font-size: 1.05rem;
+}
+.nt-sq {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.nt-name {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0.4rem 0;
+  padding: 0.45rem 0.7rem;
+  color: var(--text);
+  font: inherit;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
 }
 
 .nt-edit-btns {

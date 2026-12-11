@@ -367,3 +367,29 @@ console.log(JSON.stringify([
 ]));
 """)
     assert got == [[500, 1], [1, 2], [2]]
+
+
+def test_saved_searches_merged_by_address():
+    got = run(r"""
+const k = "nxgir-searches";
+const here = [{ q: "a", href: "/search?q=a", t: 5,
+  name: "A" }, { q: "b", href: "/search?q=b", t: 1 }];
+const there = [{ q: "a", href: "/search?q=a", t: 5 },
+  { q: "c", href: "/search?q=c", t: 9 }];
+console.log(JSON.stringify([
+  isSynced(k),
+  JSON.parse(mergeValue(k, JSON.stringify(here),
+    JSON.stringify(there))),
+]));
+""")
+    assert got[0] is True
+    assert got[1] == [
+        {"q": "c", "href": "/search?q=c", "t": 9},
+        {
+            "q": "a",
+            "href": "/search?q=a",
+            "t": 5,
+            "name": "A",
+        },
+        {"q": "b", "href": "/search?q=b", "t": 1},
+    ]

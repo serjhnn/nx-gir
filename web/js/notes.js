@@ -2,10 +2,12 @@
 // bookmark of every book (/api/saved: the saved
 // state on the local server, this browser on the
 // published copy, kept in step with the account by
-// js/account.js). Two tabs, notes and bookmarks; a
-// box that finds; notes by book or the newest
-// first; a note edited or deleted in place, a
-// bookmark removed; all of them as one .txt file.
+// js/account.js), and the saved searches (app.js).
+// Three tabs: notes, bookmarks, searches (?tab=
+// opens one); a box that finds; notes by book or
+// the newest first; a note edited or deleted in
+// place, a bookmark removed, a search renamed or
+// removed; all of them as one .txt file.
 // Loaded when it opens (need("notes")).
 "use strict";
 
@@ -41,8 +43,9 @@ function lineHref(name, line) {
   return "/read/" + enc(name) + "?line=" + line;
 }
 
-// all of them as text, book by book
-function notesText(books) {
+// all of them as text, book by book, then the
+// saved searches (their addresses from base)
+function notesText(books, searches = [], base = "") {
   const out = [NAME + " · " + t("nav.notes") + " · "
     + new Date().toISOString().slice(0, 10), ""];
   for (const b of books) {
@@ -58,13 +61,21 @@ function notesText(books) {
     }
     if (b.marks.length) out.push("");
   }
+  if (searches.length) {
+    out.push("## " + t("nt.searches"), "");
+  }
+  for (const x of searches) {
+    out.push((x.name ? x.name + " · " : "") + x.q
+      + " · " + searchAbout(x.href), base + x.href, "");
+  }
   return out.join("\n");
 }
 
-function notesDownload(books) {
+function notesDownload(books, searches) {
   const a = h("a", {
     href: "data:text/plain;charset=utf-8,"
-      + encodeURIComponent(notesText(books)),
+      + encodeURIComponent(notesText(books, searches,
+        location.origin)),
     download: "nxgir-notes-"
       + new Date().toISOString().slice(0, 10)
       + ".txt" });
@@ -73,11 +84,19 @@ function notesDownload(books) {
   a.remove();
 }
 
-async function notesPage() {
+async function notesPage(query) {
   const data = await api("saved");
   document.title = t("nav.notes") + " · " + NAME;
   const books = data.books;
-  let tab = keptPick(NOTES_TAB, ["notes", "marks"]);
+  const TABS = ["notes", "marks", "searches"];
+  const asked = new URLSearchParams(query || "")
+    .get("tab");
+  let tab = TABS.includes(asked) ? asked
+    : keptPick(NOTES_TAB, TABS);
+  // the saved searches: drawn again when the
+  // account brings others (SY.used)
+  SY.used = true;
+  let searches = searchesKept(SAVED_SEARCHES);
   let sort = keptPick(NOTES_SORT, ["book", "new"]);
   let q = "";
   const nNotes = books.reduce(
@@ -114,6 +133,8 @@ async function notesPage() {
         t("r.notes") + " · " + nNotes]],
       ["marks", [icon(ICONS.star),
         t("r.marks") + " · " + nMarks]],
+      ["searches", [icon(ICONS.search),
+        t("nt.searches") + " · " + searches.length]],
     ], tab, (k) => {
       tab = k;
       keepPick(NOTES_TAB, k);
@@ -130,8 +151,8 @@ async function notesPage() {
         drawTabs();
         draw();
       })] : []));
-    const ph = t(tab === "notes" ? "nt.find"
-      : "nt.findm");
+    const ph = t({ notes: "nt.find", marks: "nt.findm",
+      searches: "nt.finds" }[tab]);
     find.placeholder = ph;
     find.setAttribute("aria-label", ph);
   };
@@ -212,6 +233,56 @@ async function notesPage() {
         href: lineHref(b.name, m.line) },
       quoteEl("span", m.text)));
   };
+  // a saved search: opened, renamed, removed
+  const searchItem = (x) => {
+    const li = h("li", { class: "nt-item" });
+    const again = () => {
+      searches = searchesKept(SAVED_SEARCHES);
+      drawTabs();
+      draw();
+    };
+    const show = () => {
+      const ren = btn(t("nt.rename"), () => naming(),
+        { class: "link-btn" });
+      const del = btn(t("remove"), () => {
+        forgetSearch(SAVED_SEARCHES, x.href);
+        again();
+      }, { class: "link-btn" });
+      li.replaceChildren(
+        h("div", { class: "nt-meta" },
+          h("span", {}, searchAbout(x.href)),
+          h("span", { class: "nt-btns" }, ren, del)),
+        h("a", { class: "nt-open", href: x.href },
+          h("span", { class: "nt-text nt-q",
+            lang: "hy" }, x.name || x.q),
+          x.name ? h("span", { class: "nt-sq",
+            lang: "hy" }, x.q) : null));
+    };
+    const naming = () => {
+      const box = h("input", { type: "text",
+        class: "nt-name", "aria-label": t("nt.rename") });
+      box.value = x.name || x.q;
+      const done = () => {
+        renameSearch(x.href, box.value.trim());
+        again();
+      };
+      box.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") done();
+        if (e.key === "Escape") show();
+      });
+      li.replaceChildren(
+        h("div", { class: "nt-meta" },
+          h("span", {}, searchAbout(x.href))),
+        box, h("div", { class: "nt-edit-btns" },
+          btn(t("cancel"), show),
+          btn(t("save"), done,
+            { class: "icon-btn primary" })));
+      box.focus();
+      box.select();
+    };
+    show();
+    return li;
+  };
   const group = (b, items) => h("section",
     { class: "nt-book" },
     h("h2", {}, h("a", { lang: "hy",
@@ -219,7 +290,20 @@ async function notesPage() {
     h("span", { class: "nt-count" },
       " · " + items.length)),
     h("ul", { class: "nt-items" }, items));
+  const drawSearches = () => {
+    sub.textContent = searches.length
+      ? plural(searches.length, "search") : "";
+    const fit = searches.filter((x) =>
+      searchFits(x, q));
+    list.replaceChildren(fit.length
+      ? h("ul", { class: "nt-items" },
+        fit.map(searchItem))
+      : h("p", { class: "empty" }, t(searches.length
+        ? "nt.none" : "nt.nosearch")));
+    tools.hidden = !searches.length;
+  };
   const draw = () => {
+    if (tab === "searches") return drawSearches();
     const notes = tab === "notes";
     const n = notes ? nNotes : nMarks;
     const used = books.filter((b) =>
@@ -267,7 +351,7 @@ async function notesPage() {
       () => accButton.click(),
       { class: "link-btn nt-signin" }) : null) : null;
   const down = btn("⤓ " + t("nt.down"),
-    () => notesDownload(books),
+    () => notesDownload(books, searches),
     { class: "link-btn nt-down" });
   drawTabs();
   draw();
@@ -276,5 +360,6 @@ async function notesPage() {
       h("a", { href: "/" }, t("home"))),
     h("h1", {}, t("nav.notes")),
     sub, hint, tabs, tools, list,
-    nNotes + nMarks ? h("p", {}, down) : null);
+    nNotes + nMarks + searches.length
+      ? h("p", {}, down) : null);
 }

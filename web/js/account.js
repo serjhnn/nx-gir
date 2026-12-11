@@ -359,6 +359,20 @@ function mergeValue(k, here, there) {
       Array.isArray(a) ? a : [],
       Array.isArray(b) ? b : []));
   }
+  // saved searches: both, one of each address
+  // (this browser's, if renamed), the newest first
+  if (k === "nxgir-searches") {
+    const out = new Map();
+    for (const x of [].concat(
+      Array.isArray(a) ? a : [],
+      Array.isArray(b) ? b : [])) {
+      if (x && x.href && !out.has(x.href)) {
+        out.set(x.href, x);
+      }
+    }
+    return JSON.stringify([...out.values()]
+      .sort((x, y) => (y.t || 0) - (x.t || 0)));
+  }
   return (a?.t || 0) >= (b?.t || 0) ? here : there;
 }
 

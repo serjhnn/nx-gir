@@ -863,13 +863,36 @@ async function searchPage(query) {
   // the blog post on how search works
   const how = () => h("a", { class: "s-how",
     href: "/blog/search" }, t("s.how") + " →");
+  // this search with its filters, kept: in the
+  // recent ones, and saved by ☆
+  const here = searchHref(q, where, null, forms, mode,
+    deep, spell);
+  const words = q.match(SEARCH_WORD);
+  if (words) rememberSearch(q, here);
+  const save = words ? h("button", { type: "button",
+    class: "s-save" }) : null;
+  const drawSave = () => {
+    const on = searchSaved(here);
+    save.setAttribute("aria-pressed", String(on));
+    save.textContent = (on ? "★ " : "☆ ")
+      + t(on ? "s.saved" : "s.save");
+    save.title = t(on ? "s.unsave" : "s.save");
+  };
+  if (save) {
+    drawSave();
+    save.addEventListener("click", () => {
+      toggleSavedSearch(q, here);
+      drawSave();
+    });
+  }
   const head = [
     h("p", { class: "crumbs" },
       h("a", { href: "/" }, t("home"))),
-    h("h1", {}, t("nav.search")),
+    h("div", { class: "s-title" },
+      h("h1", {}, t("nav.search")), save),
     withHome(searchBox(q)),
     // for an exact match: the words in quotes
-    q.match(SEARCH_WORD) ? h("p", { class: "hint s-tip" },
+    words ? h("p", { class: "hint s-tip" },
       t("s.exact"), " ", how()) : null,
   ];
   const say = (...x) => show(...head,

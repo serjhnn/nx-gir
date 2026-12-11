@@ -133,7 +133,8 @@ service cloud.firestore {
     function valid(d) {
       return d.keys().hasOnly(['k', 'v', 't'])
         && d.k is string
-        && d.k.matches('nxgir-(marks:|read:|stars).*')
+        && d.k.matches(
+            'nxgir-(marks:|read:|stars|searches).*')
         && d.k.size() < 400
         && d.v is string
         && d.v.size() < 500000
