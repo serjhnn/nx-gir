@@ -29,8 +29,8 @@ how many readers got how far. So is how long they
 read: the time a book is open, in front and in use
 (a scroll, tap or key in the last two minutes) is
 added up per browser and book, and passing 1, 5,
-15, 30 and 60 minutes sends `/read/<book>/5min` and
-so on, once each. A tab of the Library the
+15, 30, 60, 90, 120 and 150 minutes sends
+`/read/<book>/5min` and so on, once each. A tab of the Library the
 reader picks sends `/library/tab/<tab>` (all,
 starred, reading, bookmarks) each time; the tab
 shown on opening is not counted, and these are

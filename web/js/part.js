@@ -273,10 +273,11 @@ function topWord() {
 // book is open, the page in front and the reader
 // active (a scroll, tap or key in the last two
 // minutes) is added up per browser and book; when
-// it passes 1, 5, 15, 30 or 60 minutes, an event
-// "/read/<book>/5min" is counted (titled
-// "<title> · 5 min"), once each.
-const MINUTES = [1, 5, 15, 30, 60];
+// it passes 1, 5, 15, 30, 60, 90, 120 or 150
+// minutes, an event "/read/<book>/5min" is
+// counted (titled "<title> · 5 min"), once each.
+const MINUTES = [1, 5, 15, 30, 60, 90, 120,
+  150];
 const TICK = 10; // seconds
 const IDLE = 120; // seconds without a sign of life
 let alive = 0; // when the reader last did something

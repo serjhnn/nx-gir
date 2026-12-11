@@ -51,7 +51,7 @@ PATH_RE = re.compile(
 READ = ("1min", "25%")
 # the events sent (MINUTES in web/js/part.js,
 # DEPTHS in web/js/core.js), and the languages
-MINUTES = (1, 5, 15, 30, 60)
+MINUTES = (1, 5, 15, 30, 60, 90, 120, 150)
 DEPTHS = (25, 50, 75, 100)
 LANGS = ("hy", "en", "ru")
 EVENT_RE = re.compile(r"/(?:(\d+)min|(\d+)%)$")
