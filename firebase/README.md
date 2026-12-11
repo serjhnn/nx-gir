@@ -3,7 +3,8 @@
 The accounts of nxgir.am (`web/js/account.js`,
 `notes/dev/web.md`): Google sign-in (Firebase
 Authentication) and the readers' bookmarks, notes,
-starred books and where they stopped in Firestore,
+starred books, saved searches and where they
+stopped in Firestore,
 project `nxgir-b55d0`.
 
 - `firestore.rules`: each reader reads and writes

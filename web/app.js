@@ -55,6 +55,218 @@ function searchHref(q, where, open, forms, mode, deep,
   return "/search?" + p;
 }
 
+// -- searches kept --
+// The saved ones (☆; in the account too: SYNCED)
+// and the recent ones (this browser only), each
+// {q, href, t} (and name, a saved one renamed):
+// href is the search's address with its filters,
+// without the authors opened. The newest first.
+const SAVED_SEARCHES = "nxgir-searches";
+const RECENT_SEARCHES = "nxgir-recent";
+const RECENT_MAX = 8;
+const SAVED_MAX = 200;
+// saved ones shown under the search box
+const SAVED_SHOWN = 5;
+
+function searchesKept(key) {
+  try {
+    const s = JSON.parse(
+      localStorage.getItem(key) || "[]");
+    return Array.isArray(s) ? s.filter((x) => x
+      && typeof x.q === "string"
+      && typeof x.href === "string") : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function keepSearches(key, list) {
+  try {
+    localStorage.setItem(key, JSON.stringify(list));
+  } catch (e) {}
+  if (key === SAVED_SEARCHES) changed(key);
+}
+
+// x first, the others that are the same after it
+// left out; at most max
+function searchFirst(list, x, max, same) {
+  return [x, ...list.filter((y) => !same(x, y))]
+    .slice(0, max);
+}
+
+// the same words: one recent search for them, the
+// last filters picked
+function sameWords(x, y) {
+  return x.q.toLowerCase() === y.q.toLowerCase();
+}
+
+function sameHref(x, y) {
+  return x.href === y.href;
+}
+
+function rememberSearch(q, href) {
+  keepSearches(RECENT_SEARCHES, searchFirst(
+    searchesKept(RECENT_SEARCHES),
+    { q, href, t: Date.now() }, RECENT_MAX,
+    sameWords));
+}
+
+function searchSaved(href) {
+  return searchesKept(SAVED_SEARCHES)
+    .some((x) => x.href === href);
+}
+
+// saved, or no longer; true if it is now
+function toggleSavedSearch(q, href) {
+  const s = searchesKept(SAVED_SEARCHES);
+  if (s.some((x) => x.href === href)) {
+    keepSearches(SAVED_SEARCHES,
+      s.filter((x) => x.href !== href));
+    return false;
+  }
+  keepSearches(SAVED_SEARCHES, searchFirst(s,
+    { q, href, t: Date.now() }, SAVED_MAX,
+    sameHref));
+  return true;
+}
+
+function forgetSearch(key, href) {
+  keepSearches(key, searchesKept(key)
+    .filter((x) => x.href !== href));
+}
+
+// a saved one's name; "" for none (its words)
+function renameSearch(href, name) {
+  keepSearches(SAVED_SEARCHES,
+    searchesKept(SAVED_SEARCHES).map((x) => {
+      if (x.href !== href) return x;
+      const y = { q: x.q, href: x.href, t: x.t };
+      if (name && name !== x.q) y.name = name;
+      return y;
+    }));
+}
+
+// the filters of a search, in words: "Grabar ·
+// without word forms"
+function searchAbout(href) {
+  const p = new URLSearchParams(
+    href.split("?")[1] || "");
+  const w = p.get("in");
+  const out = [searchInName(SEARCH_IN.includes(w)
+    ? w : "grabar")];
+  if (p.get("m") === "all") out.push(t("s.mall"));
+  if (p.get("forms") === "0") {
+    out.push(t("s.noforms"));
+  }
+  if (p.get("sp")) out.push(t("s.spell", p.get("sp")));
+  if (p.get("deep") === "1") out.push(t("s.deep"));
+  return out.join(" · ");
+}
+
+// does a kept search have the words typed
+function searchFits(x, typed) {
+  if (!typed) return true;
+  const all = (x.q + " " + (x.name || ""))
+    .toLowerCase();
+  return typed.toLowerCase().split(/\s+/)
+    .every((w) => all.includes(w));
+}
+
+// the list under the search box: the saved
+// searches, then the recent ones, those with the
+// words typed
+function searchList(input) {
+  const list = h("div", { class: "sbox-list",
+    role: "group", "aria-label": t("s.kept") });
+  list.hidden = true;
+  const hide = () => {
+    list.hidden = true;
+  };
+  const row = (x, saved) => {
+    const go = h("a", { class: "sbox-go",
+      href: x.href },
+    // ★ is its button, at the end
+    icon(saved ? ICONS.search : ICONS.clock),
+    h("span", { class: "sbox-q", lang: "hy" },
+      x.name || x.q),
+    h("span", { class: "sbox-about" },
+      (x.name ? x.q + " · " : "")
+      + searchAbout(x.href)));
+    go.addEventListener("click", hide);
+    const star = btn(saved ? "★" : "☆", () => {
+      toggleSavedSearch(x.q, x.href);
+      draw();
+    }, { class: "sbox-star",
+      "aria-pressed": String(saved),
+      "aria-label": t(saved ? "s.unsave" : "s.save"),
+      title: t(saved ? "s.unsave" : "s.save") });
+    const forget = saved ? null : btn("✕", () => {
+      forgetSearch(RECENT_SEARCHES, x.href);
+      draw();
+    }, { class: "sbox-forget",
+      "aria-label": t("s.forget"),
+      title: t("s.forget") });
+    return h("li", { class: saved ? "on" : null },
+      go, star, forget);
+  };
+  const draw = () => {
+    const typed = input.value.trim();
+    const saved = searchesKept(SAVED_SEARCHES);
+    const hrefs = new Set(saved.map((x) => x.href));
+    const fit = saved.filter((x) =>
+      searchFits(x, typed));
+    const recent = searchesKept(RECENT_SEARCHES)
+      .filter((x) => !hrefs.has(x.href)
+        && searchFits(x, typed));
+    if (!fit.length && !recent.length) return hide();
+    const clear = recent.length && !typed
+      ? btn(t("s.clearrecent"), () => {
+        keepSearches(RECENT_SEARCHES, []);
+        draw();
+      }, { class: "link-btn" }) : null;
+    const more = saved.length > SAVED_SHOWN
+      || (saved.length && !typed)
+      ? h("a", { href: "/notes?tab=searches" },
+        t("s.allsaved")) : null;
+    if (more) more.addEventListener("click", hide);
+    list.replaceChildren(
+      fit.length ? h("p", { class: "sbox-head" },
+        t("s.savedh")) : null,
+      fit.length ? h("ul", {}, fit.slice(0,
+        SAVED_SHOWN).map((x) => row(x, true))) : null,
+      recent.length ? h("p", { class: "sbox-head" },
+        t("s.recent")) : null,
+      recent.length ? h("ul", {}, recent.map((x) =>
+        row(x, false))) : null,
+      clear || more ? h("div", { class: "sbox-foot" },
+        clear, more) : null);
+    list.hidden = false;
+  };
+  // a tap in the list keeps the box focused, so the
+  // list stays open (and the keyboard up)
+  list.addEventListener("mousedown", (e) => {
+    e.preventDefault();
+  });
+  // ↑ ↓ through the searches, Esc back to the box
+  list.addEventListener("keydown", (e) => {
+    const gos = [...list.querySelectorAll(".sbox-go")];
+    const i = gos.indexOf(document.activeElement);
+    if (e.key === "Escape") {
+      // back in the box, which opens the list: then
+      // closed
+      input.focus();
+      hide();
+    } else if (e.key === "ArrowDown" && i >= 0) {
+      if (gos[i + 1]) gos[i + 1].focus();
+    } else if (e.key === "ArrowUp" && i >= 0) {
+      if (i) gos[i - 1].focus();
+      else input.focus();
+    } else return;
+    e.preventDefault();
+  });
+  return { list, draw, hide };
+}
+
 // 1 074: thousands apart, as in the mockups
 function nf(n) {
   return String(n).replace(/\B(?=(\d{3})+$)/g, " ");
@@ -72,15 +284,31 @@ function searchBox(value) {
   const clear = h("button", { type: "button",
     class: "sbox-x", "aria-label": t("clear"),
     title: t("clear") }, "✕");
+  const kept = searchList(input);
   const showClear = () => {
     clear.hidden = !input.value;
   };
   showClear();
-  input.addEventListener("input", showClear);
+  input.addEventListener("input", () => {
+    showClear();
+    kept.draw();
+  });
   clear.addEventListener("click", () => {
     input.value = "";
     showClear();
     input.focus();
+    kept.draw();
+  });
+  // the saved and recent searches: on a tap in the
+  // box, gone when the focus leaves
+  input.addEventListener("focus", kept.draw);
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") kept.hide();
+    if (e.key === "ArrowDown" && !kept.list.hidden) {
+      e.preventDefault();
+      const go = kept.list.querySelector(".sbox-go");
+      if (go) go.focus();
+    }
   });
   const form = h("form", { class: "sbox",
     role: "search" },
@@ -89,10 +317,15 @@ function searchBox(value) {
     e.preventDefault();
     const q = input.value.trim();
     if (!q) return;
+    kept.hide();
     input.blur();
     goTo(searchHref(q));
   });
-  const wrap = h("div", { class: "search-wrap" }, form);
+  const wrap = h("div", { class: "search-wrap" },
+    form, kept.list);
+  wrap.addEventListener("focusout", (e) => {
+    if (!wrap.contains(e.relatedTarget)) kept.hide();
+  });
   stickBelow(wrap);
   return wrap;
 }
@@ -491,9 +724,10 @@ async function route() {
       await visitsPage();
     } else if (hash === "recent") {
       await recentPage();
-    } else if (hash === "notes") {
+    } else if (hash === "notes"
+      || hash.startsWith("notes?")) {
       await need("notes");
-      await notesPage();
+      await notesPage(hash.slice(6));
     } else if (hash === "library"
       || hash.startsWith("library/")) {
       await libraryPage(decodeURIComponent(

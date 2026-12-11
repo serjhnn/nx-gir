@@ -211,8 +211,19 @@ static site.
   (`nameHits()`, `nameList()` in `js/search.js`), an
   author also by its English and Russian names from
   `authors/` (`/api/authors`); tested in
-  `tests/test_search.py`. The plan, what is built
-  and what is next: `notes/search.md`; similar lines,
+  `tests/test_search.py`. Searches kept: the
+  saved ones (☆ Save search on the results page,
+  `toggleSavedSearch()`; localStorage
+  `nxgir-searches`, in `SYNCED`) and the recent
+  ones (`rememberSearch()` in `searchPage()`;
+  `nxgir-recent`, this browser only), each
+  `{q, href, t, name?}`, href with the filters;
+  listed under the box while it has the focus
+  (`searchList()` in `app.js`: ↑ ↓, Esc, ☆, ✕),
+  the saved ones also in the Notes page's Searches
+  tab; `tests/test_saved_searches.py`. The plan,
+  what is built and what is next:
+  `notes/search.md`; similar lines,
   phrases and slips (the story, the numbers, how to test
   and the evaluation in `notes/search-eval/`):
   `notes/search-similar-lines.md`
@@ -276,11 +287,13 @@ static site.
 - The Notes page (`/notes`, `js/notes.js`, loaded
   by `need("notes")`; in `MORE` after Readings, so
   in the side menu and the phone's More): every
-  note and bookmark of every book, from
+  note and bookmark of every book, and the saved
+  searches (`searchesKept()`), from
   `/api/saved` (`saved_all()` in `nxgir_web.py`;
   on the published copy `localSaved()` in
   `js/core.js`, from this browser). Two tabs
-  (notes, bookmarks), a find box (`notesMatch()`),
+  (notes, bookmarks, searches; `/notes?tab=` opens
+  one), a find box (`notesMatch()`),
   notes by book or the newest first, a note edited
   or deleted and a bookmark removed in place (the
   same `/api/note` and `/api/mark`; `localSend()`
@@ -305,15 +318,19 @@ static site.
   What is signed in, and the times of each change,
   are in localStorage `nxgir-sync` (`syncState()`
   in `js/core.js`). The keys of `SYNCED`
-  (`nxgir-marks:`, `nxgir-read:`, `nxgir-stars`)
+  (`nxgir-marks:`, `nxgir-read:`, `nxgir-stars`,
+  `nxgir-searches`)
   go to Firestore by its REST API, one document
   each, `users/<uid>/data/<docId(key)>` =
   `{k, v, t}`; the rules are
-  `firebase/firestore.rules`. Each write of such a
+  `firebase/firestore.rules` (a new key of
+  `SYNCED`: add it to `valid()` there too, and
+  deploy them). Each write of such a
   key calls `changed(key)` (core.js), so add it
   with any new one. `sync()` takes what changed in
   the account, puts together a key changed on both
-  sides (`mergeValue()`: bookmarks, notes and stars
+  sides (`mergeValue()`: bookmarks, notes, stars
+  and saved searches (one of each address)
   joined, the later reading place), and sends what
   changed here (`sendNow()`, also when the page is
   hidden: all in one `documents:commit`, split by
@@ -415,7 +432,15 @@ static site.
   `VIEW_MAPS`, equal to `viewId()` in the rules
   (`tests/test_stats.py`). Shown on
   `/visits-firebase` as shares (`vfViews()`), on
-  a card that folds by its chevron, folded at
+  a card: four answers first (phone, dark theme,
+  text size and font changed), then who reads,
+  the text (a setting with an order a column a
+  value, `VF_ORDER`, `vfCols()`; the others rows,
+  the most first) and the switches (the share
+  on), each default marked (`VF_DEFAULT`, equal to
+  what `viewFields()` sends for a reader who
+  changed nothing: `test_settings_card`); it
+  folds by its chevron, folded at
   first (`vfFold()`,
   as the card of both counters; kept in the
   browser). The

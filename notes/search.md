@@ -263,6 +263,18 @@ Run `check-limits.py --site --record` after it.
      queries from real lines (2026-11-30): it brings 14
      of the 32 misses into the first 20.
 
+5. (Built 2026-12-11.) Saved and recent searches,
+   kept by their address (`searchHref()`, the
+   filters in it, not `open`): the recent ones in
+   localStorage `nxgir-recent` (`RECENT_MAX`, one
+   for the same words, this browser only), the
+   saved ones (☆ on the results page,
+   `toggleSavedSearch()`) in `nxgir-searches`,
+   synced with the account. A list under the search
+   box while it has the focus (`searchList()` in
+   `app.js`), the Searches tab of `/notes`.
+   Tested in `tests/test_saved_searches.py`.
+
 The story, the examples, the measured numbers and how
 to test step 4: `search-similar-lines.md`; the evaluation
 scripts are in `search-eval/`.

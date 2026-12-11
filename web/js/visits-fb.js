@@ -204,24 +204,158 @@ function vfViewLabel(m, v) {
   return v;
 }
 
-// the reader's settings: a card, each setting its
-// values in shares of the browsers counted (one a
-// day each)
+// the reader's settings as the reader starts
+// with them (reader.js): marked on the card
+const VF_DEFAULT = {
+  sz: String(SIZES[SIZE]),
+  ui: String(UI_SIZES[UI_SIZE]),
+  ln: String(LINES[0]), di: "100",
+  fo: FONTS[0], pa: PAPERS[0],
+  ce: "off", pl: "on", se: "off", fu: "off",
+  st: "off", pg: "on", hb: "off",
+};
+// the settings with an order, in their order
+// (the dim slider in viewFields()'s steps)
+const VF_ORDER = {
+  sz: SIZES.map(String), ui: UI_SIZES.map(String),
+  ln: LINES.map(String), di: ["40", "60", "80", "100"],
+};
+// the card's three parts: who reads, the text,
+// the switches
+const VF_WHO = ["s", "th", "la", "sd"];
+const VF_TEXT = ["sz", "ui", "ln", "di", "fo", "pa"];
+const VF_SWITCH = ["pl", "pg", "se", "ce", "fu", "st",
+  "hb"];
+
+// a map's values as [[value, n]]: in their order
+// (VF_ORDER; others after them), else the most
+// first
+function vfOrdered(m, map) {
+  const order = VF_ORDER[m];
+  if (!order) return vfTop(map, Infinity);
+  const rest = Object.keys(map)
+    .filter((v) => !order.includes(v));
+  return [...order, ...rest]
+    .map((v) => [v, map[v] || 0]);
+}
+
+// the share of a map not at its default: "48%"
+function vfChanged(m, map) {
+  const all = vfTotal(map);
+  return share(all - (map[VF_DEFAULT[m]] || 0), all);
+}
+
+// a setting with an order: a column a value, in
+// that order, the default marked (▾); its count
+// and share in its title
+function vfCols(m, map) {
+  const vals = vfOrdered(m, map);
+  const all = vfTotal(map);
+  const max = Math.max(0, ...vals.map((x) => x[1]));
+  const def = (v) => v === VF_DEFAULT[m]
+    ? " is-def" : "";
+  return h("div", { class: "vf-cols-box" },
+    h("div", { class: "vf-cols" },
+      ...vals.map(([v, n]) => {
+        const label = vfViewLabel(m, v) + ": " + n
+          + " · " + share(n, all);
+        const c = h("span", { class: "vf-col"
+          + def(v), role: "img", title: label,
+        "aria-label": label });
+        c.style.setProperty("--h", max ? n / max : 0);
+        return c;
+      })),
+    h("div", { class: "vf-ticks", "aria-hidden": "true" },
+      ...vals.map(([v]) => h("span",
+        { class: def(v).trim() || null },
+      vfViewLabel(m, v)))));
+}
+
+// a setting without an order: rows, the most
+// first, the default named
+function vfRows(m, map) {
+  const rows = termRows(vfTop(map, Infinity).map(
+    ([v, n]) => [vfViewLabel(m, v), n]), true);
+  const labels = rows.querySelectorAll(".term-label");
+  vfTop(map, Infinity).forEach(([v, n], i) => {
+    labels[i].title += ": " + n;
+    if (v === VF_DEFAULT[m]) {
+      labels[i].append(h("small", { class: "vf-def" },
+        " · " + t("vf.default")));
+    }
+  });
+  return rows;
+}
+
+// the switches: a row each, the share on, the
+// default named; a share most readers moved away
+// from the default in the accent
+function vfSwitches(all) {
+  return h("div", { class: "term-rows bars vf-sw" },
+    ...VF_SWITCH.filter((m) => vfTotal(all[m]))
+      .flatMap((m) => {
+        const n = vfTotal(all[m]);
+        const on = all[m].on || 0;
+        const def = VF_DEFAULT[m];
+        const odd = (on * 2 > n) !== (def === "on");
+        const bar = termBar(on, n);
+        bar.title = t("vf.set." + m) + ": "
+          + t("vf.on") + " " + on + " / " + n;
+        return [
+          h("span", { class: "term-label" },
+            t("vf.set." + m), " ",
+            h("small", { class: "vf-def" },
+              t("vf.defsw", t("vf." + def)))),
+          bar,
+          h("span", { class: "term-n"
+            + (odd ? " vf-odd" : "") },
+          share(on, n))];
+      }));
+}
+
+// the reader's settings: a card, in the shares of
+// the browsers counted (one a day each): four
+// answers first, then who reads, the text, the
+// switches
 async function vfViews(days) {
   await need("visits");
   const all = vfSum(days.map((d) => d.view),
     VIEW_MAPS);
   const n = vfTotal(all.s);
   if (!n) return null;
+  const tile = (m, x, label) => vfTotal(all[m])
+    ? h("div", { class: "vs-tile" },
+      h("b", {}, x), h("span", {}, t(label)))
+    : null;
+  const th = all.th;
+  const tiles = h("div", { class: "vs-tiles vf-tiles" },
+    tile("s", share(all.s.phone || 0, n), "vf.tphone"),
+    tile("th", share((th.dark || 0) + (th.black || 0),
+      vfTotal(th)), "vf.tdark"),
+    tile("sz", vfChanged("sz", all.sz), "vf.tsize"),
+    tile("fo", vfChanged("fo", all.fo), "vf.tfont"));
+  const part = (title, maps) => {
+    const kids = maps.filter((m) => vfTotal(all[m]))
+      .flatMap((m) => [
+        h("h3", {}, t("vf.set." + m),
+          m === "sd" ? h("small", {},
+            " · " + t("vf.sdonly")) : null,
+          VF_ORDER[m] ? h("small", { class: "vf-mark" },
+            "▾ " + t("vf.default")) : null),
+        VF_ORDER[m] ? vfCols(m, all[m])
+          : vfRows(m, all[m])]);
+    return kids.length ? [h("h4", { class: "vf-part" },
+      t(title)), ...kids] : [];
+  };
+  const sw = VF_SWITCH.some((m) => vfTotal(all[m]));
   return vfFold(VF_SET, false,
     [h("h2", {}, t("vf.view")),
       h("span", {}, t("vf.viewn", n))],
-    ...VIEW_MAPS.filter((m) => vfTotal(all[m]))
-      .flatMap((m) => [
-        h("h3", {}, t("vf.set." + m)),
-        termRows(vfTop(all[m], Infinity).map(
-          ([v, k]) => [vfViewLabel(m, v), k]),
-        true)]));
+    tiles,
+    ...part("vf.pwho", VF_WHO),
+    ...part("vf.ptext", VF_TEXT),
+    ...(sw ? [h("h4", { class: "vf-part" },
+      t("vf.psw")), vfSwitches(all)] : []));
 }
 
 async function vfCards(days, goat, tsv) {

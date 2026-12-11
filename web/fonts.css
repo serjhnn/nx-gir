@@ -431,14 +431,16 @@
 /* nxGir Dzeragir: the hand of the scribe of
    Walters Ms. W.541 (17th c.), every letter traced
    from the manuscript (scripts/render-scan-font.py);
-   Armenian letters only, the rest from Noto; low
-   letters, so drawn bigger */
+   Armenian letters only, the rest from Noto; its
+   letters are wide and its capitals tall, so not
+   drawn bigger: it would look bigger than the
+   others at the same size */
 @font-face {
   font-family: "nx Dzeragir";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  size-adjust: 112%;
+  size-adjust: 100%;
   src: url("fonts/dzeragir-400-normal.woff2")
     format("woff2");
 }
@@ -450,7 +452,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  size-adjust: 112%;
+  size-adjust: 100%;
   src: url("fonts/dzeragirthin-400-normal.woff2")
     format("woff2");
 }

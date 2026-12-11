@@ -149,6 +149,10 @@ Notes in the menu opens one page with every note and bookmark you made, book by 
 
 Press the person button at the top of any page (or go to Settings) and sign in with Google, and your bookmarks, notes, starred books and where you stopped in each book are kept in your account as well as in the browser: open the site on another phone or computer, sign in, and they are there. The account and the browser are kept apart: what the browser had before you signed in is set aside, and after you sign out it is back just as it was. Other readers can't see it (the About page tells what is kept and why); Settings also has Sign out and Delete account. Without signing in everything works as before, kept in this browser only.
 
+## Saved and recent searches
+
+Tap the search box and your saved searches open under it, then the recent ones, each with its filters (which texts, with or without word forms, which spelling), just as you left it. As you type, the list keeps only the searches with those words. ☆ Save search above the results keeps a search with its filters; a recent search can be saved from the list with its ☆ too. The saved ones are in the Searches tab of the Notes page, where you can open, rename or remove them, and they are in the file Download all saves. Signed in, the saved searches are kept in your account too; the recent ones stay in this browser only.
+
 ## Privacy policy
 
 The Privacy page, linked from the footer and the About page, says in plain words what the site and the Android app keep about you, and how to delete it: the app sends nothing anywhere, and the site keeps your notes only if you sign in.
