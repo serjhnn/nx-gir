@@ -25,9 +25,16 @@ python3 ../scripts/build-site.py --app www ../site
 npm ci --no-audit --no-fund
 npx cap sync android
 # Maven Central may answer "too many requests":
-# one download at a time
-# shellcheck disable=SC2086
-(cd android && ./gradlew $task -q --max-workers=1)
+# one download at a time, and three more tries a
+# minute apart (what is downloaded is kept)
+for try in 1 2 3 4; do
+    # shellcheck disable=SC2086
+    (cd android && ./gradlew $task -q --max-workers=1) \
+        && break
+    [ "$try" = 4 ] && exit 1
+    echo "Gradle failed, trying again in a minute"
+    sleep 60
+done
 cp "android/app/build/outputs/apk/$kind/app-$kind.apk" \
     nxgir.apk
 ls -l nxgir.apk
