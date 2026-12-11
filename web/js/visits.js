@@ -74,6 +74,42 @@ function termRows(rows, pct, of) {
         pct ? share(n, all) : String(n))]));
 }
 
+// The time read, at least, from the marks of
+// time (MINUTES in js/part.js: {"1": n, "5": n,
+// ...}): each mark adds the minutes since the one
+// before it (a "5 min" one, 4 more), so a reader
+// whose first marks fell before the days counted
+// is not counted twice. [minutes in all, readers
+// (the "1 min" marks)]
+function readTime(marks) {
+  let all = 0;
+  let was = 0;
+  const ms = Object.keys(marks || {}).map(Number)
+    .sort((a, b) => a - b);
+  for (const m of ms) {
+    all += (marks[m] || 0) * (m - was);
+    was = m;
+  }
+  return [all, (marks || {})[ms[0]] || 0];
+}
+
+// a card of the time read: in all and the mean
+// for a reader of a book
+function readTimeSec(marks) {
+  const [all, n] = readTime(marks);
+  const hm = (m) => t("vs.hm", Math.floor(m / 60),
+    Math.round(m % 60));
+  return h("section", { class: "vs-sec" },
+    termHead(t("vs.time"), t("vs.least")),
+    h("div", { class: "vs-tiles" },
+      h("div", { class: "vs-tile" },
+        h("b", {}, hm(all)),
+        h("span", {}, t("vs.all"))),
+      h("div", { class: "vs-tile" },
+        h("b", {}, hm(n ? all / n : 0)),
+        h("span", {}, t("vs.each")))));
+}
+
 function termHead(text, side) {
   return h("div", { class: "term-head" },
     h("h2", {}, text),
@@ -179,6 +215,7 @@ async function visitsPage() {
           ([m, n]) => [t("vs.min", m), n]), pct, "first"),
         termRows(Object.entries(P.depth || {}).map(
           ([p, n]) => [t("vs.pct", p), n]), pct, "first")),
+      readTimeSec(P.minutes),
       sec(t("vs.langs"),
         termRows(Object.entries(P.langs || {}).map(
           ([l, n]) => [LANG_FULL[l] || l, n]), pct)),

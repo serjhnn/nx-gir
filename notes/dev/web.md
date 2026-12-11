@@ -426,7 +426,12 @@ static site.
   last 24 whole hours before the build (`day` in
   the file, `last_hours()`; GoatCounter's days
   and hours are Yerevan's), counts or
-  percentages. Most
+  percentages The time read
+  (`readTimeSec()`, on `/visits-firebase` too):
+  at least, from the minute marks, each adding
+  the minutes since the one before
+  (`readTime()`), in all and a reader a book.
+  Most
   read, the second shelf of the home page
   (`popularRow()` in `js/home.js`), is
   `data/popular.json`, written by `build-site.py`

@@ -297,6 +297,7 @@ async function vfCards(days, goat, tsv) {
     sec(t("vs.far"), null,
       openRows(farRows(far, "min", "vs.min")),
       openRows(farRows(far, "%", "vs.pct"))),
+    readTimeSec(far.min),
     sec(t("vs.countries"), t("vf.tz"),
       termRows(vfCountries(all.c, tsv).map(
         ([c, n]) => [vfCountryName(c), n]), false)),
