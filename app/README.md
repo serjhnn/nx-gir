@@ -66,8 +66,8 @@ no network. GitHub builds it
 ## Build
 
 Needs Node 22, Java 21 and the Android SDK
-(command-line tools, `platforms;android-35`,
-`build-tools;35.0.0`, `platform-tools`):
+(command-line tools, `platforms;android-36`,
+`build-tools;36.0.0`, `platform-tools`):
 
 ```sh
 ANDROID_HOME=~/android-sdk app/build.sh
@@ -142,6 +142,34 @@ Actions, New repository secret, add four:
 An app signed with another key (a test build from
 a computer, or a debug build) does not install over
 a signed one: remove it first.
+
+## Google Play
+
+Play takes the bundle, `nxgir.aab`, not the APK. A
+release build (with the key) makes both; on GitHub
+a tag build keeps `nxgir-<version>.aab` with the
+run (Artifacts, a zip), and only the APK goes on
+the Releases page.
+
+- **Signing**: at the first release choose to
+  sign with your own key and upload `nxgir.jks`
+  (Play App Signing, "Use a different key"), not a
+  key made by Google. Then the APKs of the Releases
+  page and the Play version install over each
+  other.
+- **Target**: new apps and updates must target the
+  Android of the year before (`targetSdkVersion`
+  in `android/variables.gradle`: 36, Android 16,
+  since August 2026). Raise it each year, with
+  `compileSdkVersion` and the Android Gradle
+  plugin (`android/build.gradle`).
+- **Privacy policy**: `https://nxgir.am/en/privacy/`
+  (`/privacy`, `privacyPage()` in `web/js/news.js`).
+- **Data safety**: the app collects nothing
+  (accounts and the visit counter are on the web
+  site only, `offline_static()`); Auto Backup is
+  Android's, to the user's own Drive.
+- **The listing**: `store/` (its README).
 
 ## Test the backup
 

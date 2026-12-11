@@ -185,6 +185,47 @@ const UI = {
       + " ջնջում է ամբողջը։ Այցելությունները հաշվվում"
       + " են առանց cookie-ների և առանց այցելուի մասին"
       + " որևէ տվյալի։",
+    "nav.privacy": "Գաղտնիություն",
+    "pv.title": "Գաղտնիության քաղաքականություն",
+    "pv.sub":
+      "Ինչ է պահում Նախագիրը՝ nxgir.am կայքը և նրա "
+      + "Android հավելվածը, ձեր մասին։ Կարճ՝ միայն այն, ինչ "
+      + "դուք եք ընտրում պահել, և դա երբեք չի վաճառվում և "
+      + "ոչ մեկին չի փոխանցվում։",
+    "pv.app.h": "Android հավելվածը",
+    "pv.app.t":
+      "Հավելվածում չկան հաշիվ, գովազդ և այցելությունների "
+      + "հաշվիչ, և այն ձեր մասին ոչինչ ոչ մի տեղ չի "
+      + "ուղարկում. բոլոր գրքերը նրա մեջ են, իսկ ձեր "
+      + "էջանիշները, նշումները, ընտրված գրքերը, որտեղ եք "
+      + "կանգնել, և կարգավորումները մնում են ձեր "
+      + "հեռախոսում։ Եթե հեռախոսի կարգավորումներում "
+      + "պահուստավորումը միացված է, Android-ը դրանք "
+      + "պատճենում է ձեր սեփական Google Drive-ում, ինչպես "
+      + "մյուս հավելվածներինը. հեղինակն այդ պատճենը չի "
+      + "տեսնում։",
+    "pv.site.h": "Կայքը",
+    "pv.other.h": "Այլ կայքեր",
+    "pv.other.t":
+      "Այլ կայքերից ոչինչ չի բեռնվում, բացի բլոգի գրառման "
+      + "տեսանյութից՝ YouTube-ից, երբ այն միացնում եք, և "
+      + "կայքում Google-ով մուտքից, երբ մուտք եք գործում։ "
+      + "Դրանց վրա գործում են իրենց սեփական գաղտնիության "
+      + "կանոնները։",
+    "pv.delete.h": "Ձեր տվյալների ջնջումը",
+    "pv.delete.t":
+      "Հավելվածում՝ ջնջեք հավելվածը կամ մաքրեք նրա "
+      + "տվյալները հեռախոսի կարգավորումներում։ Կայքում "
+      + "հաշվի ցանկի «Ջնջել հաշիվը» կոճակը միանգամից ջնջում "
+      + "է հաշիվը և այն ամենը, ինչ պահված է նրանում։ Եթե "
+      + "այլևս չեք կարողանում մուտք գործել, գրեք հեղինակին "
+      + "(ներքևում), և հաշիվը կջնջվի։",
+    "pv.change.h": "Փոփոխություններ",
+    "pv.change.t":
+      "Ցանկացած փոփոխություն արվում է այս էջում՝ իր "
+      + "ամսաթվով։ Վերջին փոփոխությունը՝ 2026 թ. դեկտեմբերի "
+      + "11։",
+    "ab.privacy.more": "Գաղտնիության քաղաքականությունը →",
     "ab.author.h": "Հեղինակը",
     "post.author": "Սերգեյ Օհանյան",
     "ab.author.t":
@@ -908,6 +949,42 @@ const UI = {
       + "Delete account in the account menu removes "
       + "all of it. Visits are counted with no "
       + "cookies and nothing about the visitor.",
+    "nav.privacy": "Privacy",
+    "pv.title": "Privacy policy",
+    "pv.sub":
+      "What nxGir, the site nxgir.am and its Android app, "
+      + "keeps about you. In short: only what you choose to "
+      + "keep, and it is never sold or shared.",
+    "pv.app.h": "The Android app",
+    "pv.app.t":
+      "The app has no account, no ads and no visit "
+      + "counter, and sends nothing about you anywhere: "
+      + "every book is inside it, and your bookmarks, "
+      + "notes, starred books, where you stopped and your "
+      + "settings stay on your phone. If backup is on in "
+      + "your phone's settings, Android copies them to your "
+      + "own Google Drive, as it does for other apps; the "
+      + "author cannot see that copy.",
+    "pv.site.h": "The web site",
+    "pv.other.h": "Other sites",
+    "pv.other.t":
+      "Nothing is loaded from other sites, except a blog "
+      + "post's video, from YouTube, once you play it, and "
+      + "Google's sign-in on the web site, when you sign "
+      + "in. Their own privacy policies apply to them.",
+    "pv.delete.h": "Deleting your data",
+    "pv.delete.t":
+      "In the app, remove the app or clear its data in "
+      + "your phone's settings. On the web site, Delete "
+      + "account in the account menu removes your account "
+      + "and everything kept with it at once. If you can no "
+      + "longer sign in, write to the author (below), and "
+      + "the account will be deleted.",
+    "pv.change.h": "Changes",
+    "pv.change.t":
+      "Any change is made on this page, with its date. "
+      + "Last changed: 11 December 2026.",
+    "ab.privacy.more": "The privacy policy →",
     "ab.author.h": "The author",
     "post.author": "Sergey Ohanyan",
     "ab.author.t":
@@ -1638,6 +1715,44 @@ const UI = {
       + "меню аккаунта удаляет всё. Посещения "
       + "считаются без cookie и без каких-либо данных"
       + " о посетителе.",
+    "nav.privacy": "Конфиденциальность",
+    "pv.title": "Политика конфиденциальности",
+    "pv.sub":
+      "Что nxGir — сайт nxgir.am и его приложение для "
+      + "Android — хранит о вас. Коротко: только то, что вы "
+      + "сами сохраняете, и это никогда не продаётся и "
+      + "никому не передаётся.",
+    "pv.app.h": "Приложение для Android",
+    "pv.app.t":
+      "В приложении нет аккаунта, рекламы и счётчика "
+      + "посещений, и оно никуда не отправляет ничего о "
+      + "вас: все книги внутри него, а ваши закладки, "
+      + "заметки, избранные книги, место, где вы "
+      + "остановились, и настройки остаются на телефоне. "
+      + "Если в настройках телефона включено резервное "
+      + "копирование, Android копирует их на ваш "
+      + "собственный Google Диск, как и для других "
+      + "приложений; автор эту копию не видит.",
+    "pv.site.h": "Сайт",
+    "pv.other.h": "Другие сайты",
+    "pv.other.t":
+      "С других сайтов ничего не загружается, кроме видео "
+      + "в записи блога — с YouTube, когда вы его "
+      + "запускаете, — и входа через Google на сайте, когда "
+      + "вы входите. К ним относятся их собственные правила "
+      + "конфиденциальности.",
+    "pv.delete.h": "Удаление данных",
+    "pv.delete.t":
+      "В приложении удалите его или очистите его данные в "
+      + "настройках телефона. На сайте «Удалить аккаунт» в "
+      + "меню аккаунта сразу удаляет аккаунт и всё, что в "
+      + "нём хранится. Если вы больше не можете войти, "
+      + "напишите автору (ниже), и аккаунт будет удалён.",
+    "pv.change.h": "Изменения",
+    "pv.change.t":
+      "Любые изменения вносятся на этой странице, с "
+      + "датой. Последнее изменение: 11 декабря 2026 г.",
+    "ab.privacy.more": "Политика конфиденциальности →",
     "ab.author.h": "Автор",
     "post.author": "Сергей Оганян",
     "ab.author.t":

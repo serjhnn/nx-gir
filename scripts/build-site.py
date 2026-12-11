@@ -738,6 +738,24 @@ LISTS = {
             " вместе с Claude.",
         ),
     },
+    # its words are pv.* in web/i18n.js
+    "privacy": {
+        "hy": (
+            "Գաղտնիության քաղաքականություն",
+            "Ինչ է պահում Նախագիրը՝ կայքը և Android"
+            " հավելվածը, ձեր մասին։",
+        ),
+        "en": (
+            "Privacy policy",
+            "What nxGir, the site and the Android"
+            " app, keeps about you.",
+        ),
+        "ru": (
+            "Политика конфиденциальности",
+            "Что nxGir — сайт и приложение для"
+            " Android — хранит о вас.",
+        ),
+    },
 }
 
 # the top page in each language: its title (as
@@ -1642,7 +1660,8 @@ def hub_pages(out, app, dirs):
     """The lists: hy/library/ (the authors and their
     books), hy/b/<folder>/ (volume_pages()), and in
     each language <lang>/blog/, <lang>/comics/,
-    <lang>/timeline/ and <lang>/about/. Returns
+    <lang>/timeline/, <lang>/about/ and
+    <lang>/privacy/. Returns
     [(path, title)]."""
     esc = htm.escape
     info = web.authors(app)
@@ -1749,18 +1768,19 @@ def hub_pages(out, app, dirs):
             alt=lang_alt("timeline"),
         )
         links.append((f"{lang}/timeline", title))
-    for lang in LANGS:
-        title, desc = LISTS["about"][lang]
-        route_page(
-            out,
-            f"{lang}/about",
-            lang=lang,
-            title=title,
-            desc=desc,
-            text=f"<p>{esc(desc)}</p>",
-            alt=lang_alt("about"),
-        )
-        links.append((f"{lang}/about", title))
+    for page in ("about", "privacy"):
+        for lang in LANGS:
+            title, desc = LISTS[page][lang]
+            route_page(
+                out,
+                f"{lang}/{page}",
+                lang=lang,
+                title=title,
+                desc=desc,
+                text=f"<p>{esc(desc)}</p>",
+                alt=lang_alt(page),
+            )
+            links.append((f"{lang}/{page}", title))
     return links
 
 

@@ -1,6 +1,7 @@
 # Build the Android app (app/README.md) on GitHub.
 #   a tag app-v1.2: a signed release, version 1.2, on
-#     the Releases page
+#     the Releases page; its .aab (the bundle for
+#     Google Play) is kept with the run (Artifacts)
 #   the "Run workflow" button (Actions, app): a test
 #     build, its APK kept with the run (Artifacts)
 # The release key is in the repository's secrets
@@ -66,11 +67,17 @@ jobs:
             ${{ secrets.NXGIR_KEY_PASSWORD }}
         run: |
           app/build.sh
-          mv app/nxgir.apk "app/nxgir-$NXGIR_VERSION.apk"
+          v=$NXGIR_VERSION
+          mv app/nxgir.apk "app/nxgir-$v.apk"
+          if [ -f app/nxgir.aab ]; then
+            mv app/nxgir.aab "app/nxgir-$v.aab"
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: nxgir-${{ env.NXGIR_VERSION }}
-          path: app/nxgir-*.apk
+          path: |
+            app/nxgir-*.apk
+            app/nxgir-*.aab
           retention-days: 30
       - name: Release
         if: github.ref_type == 'tag'

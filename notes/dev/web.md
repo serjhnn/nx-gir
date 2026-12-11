@@ -44,7 +44,10 @@ static site.
   menu, banners;
   `library.js` readings, a book's page, Library;
   `covers.js`; `news.js` timeline, contribute,
-  about, announcements; `cards.js` author and book
+  about, privacy (`/privacy`, `pv.*`, the page
+  Google Play links; its site part is the About
+  page's `ab.privacy.t`: change them together),
+  announcements; `cards.js` author and book
   cards, Reference; `reader.js` the reader, word
   panel, reports, bookmarks, text look; `part.js`
   pages, contents, place, side by side, editing,

@@ -357,7 +357,10 @@ function aboutPage(at) {
       { behavior: "smooth", block: "start" }));
   const part = (k) => h("li", {},
     h("h2", {}, t("ab." + k + ".h")),
-    h("p", {}, named(t("ab." + k + ".t"))));
+    h("p", {}, named(t("ab." + k + ".t"))),
+    k === "privacy" ? h("p", {},
+      h("a", { href: "/privacy" },
+        t("ab.privacy.more"))) : null);
   show(
     h("p", { class: "crumbs" },
       h("a", { href: "/" }, t("home"))),
@@ -375,6 +378,27 @@ function aboutPage(at) {
     contacts);
   // from the footer: straight to the contacts
   if (at === "contacts") contacts.scrollIntoView();
+}
+
+// /privacy: what the site and the app keep about
+// the reader (Google Play asks for this page); the
+// site's part is the About page's "Your data"
+function privacyPage() {
+  document.title = t("pv.title") + " · " + NAME;
+  const text = (k) => k === "site"
+    ? t("ab.privacy.t") : t("pv." + k + ".t");
+  const part = (k) => h("li", {},
+    h("h2", {}, t("pv." + k + ".h")),
+    h("p", {}, named(text(k))));
+  show(
+    h("p", { class: "crumbs" },
+      h("a", { href: "/" }, t("home"))),
+    h("h1", {}, t("pv.title")),
+    h("p", { class: "sub" }, named(t("pv.sub"))),
+    h("ul", { class: "features" },
+      ["app", "site", "other", "delete",
+        "change"].map(part)),
+    contactTable());
 }
 
 // -- announcements --

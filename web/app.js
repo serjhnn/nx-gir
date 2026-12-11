@@ -464,6 +464,8 @@ async function route() {
     } else if (hash === "about"
       || hash === "about/contacts") {
       aboutPage(hash.slice(6));
+    } else if (hash === "privacy") {
+      privacyPage();
     } else if (hash === "news"
       || hash.startsWith("news/")) {
       newsPage(decodeURIComponent(hash.slice(5)));

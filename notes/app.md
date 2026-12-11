@@ -59,5 +59,6 @@ shown.
 
 ## Other
 
-- Play Store: signing key (owner only, never in
-  git), privacy page, store listing
+- Play Store: `app/README.md`, Google Play. The
+  privacy page (`/privacy`) and the bundle are
+  done; the store texts: `app/store/`

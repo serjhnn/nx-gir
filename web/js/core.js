@@ -1202,6 +1202,8 @@ function siteFooter() {
       " · ",
       h("a", { href: "/news" }, t("nav.news")),
       " · ",
+      h("a", { href: "/privacy" }, t("nav.privacy")),
+      " · ",
       h("a", { href: REPO }, "GitHub"),
       offlineLink()),
     h("p", { class: "foot-keep" }, t("foot.by1"),
