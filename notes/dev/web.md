@@ -429,7 +429,15 @@ static site.
   `VIEW_MAPS`, equal to `viewId()` in the rules
   (`tests/test_stats.py`). Shown on
   `/visits-firebase` as shares (`vfViews()`), on
-  a card that folds by its chevron, folded at
+  a card: four answers first (phone, dark theme,
+  text size and font changed), then who reads,
+  the text (a setting with an order a column a
+  value, `VF_ORDER`, `vfCols()`; the others rows,
+  the most first) and the switches (the share
+  on), each default marked (`VF_DEFAULT`, equal to
+  what `viewFields()` sends for a reader who
+  changed nothing: `test_settings_card`); it
+  folds by its chevron, folded at
   first (`vfFold()`,
   as the card of both counters; kept in the
   browser). The

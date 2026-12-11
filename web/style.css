@@ -8501,6 +8501,91 @@ button.cta-main {
   font-size: 0.9em;
   color: var(--muted);
 }
+/* the reader's settings card (vfViews()): its
+   three parts, a heading each */
+.vs-sec h4.vf-part {
+  margin: 1.4rem 0 0.2rem;
+  color: var(--muted);
+  font: 600 0.72rem var(--sans);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.vs-sec h3 small {
+  font-size: 0.85em;
+  font-weight: 400;
+}
+/* "▾ default" at the end of a heading */
+.vs-sec h3:has(.vf-mark) {
+  display: flex;
+  align-items: baseline;
+}
+.vf-mark {
+  margin-left: auto;
+}
+.vf-def {
+  color: var(--muted);
+  font-size: 0.78em;
+}
+.vs-tiles.vf-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 0.2rem;
+}
+/* a setting with an order: a column a value, its
+   height --h (the share of the highest, 0 to 1) */
+.vf-cols {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 2px;
+  align-items: end;
+  height: 64px;
+  margin-top: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+.vf-col {
+  position: relative;
+  height: calc(var(--h, 0) * 100%);
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: var(--bar);
+}
+.vf-col.is-def::before {
+  content: "▾";
+  position: absolute;
+  top: -1.1em;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text);
+  font-size: 0.7rem;
+  line-height: 1;
+}
+.vf-ticks {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 2px;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.vf-ticks .is-def {
+  color: var(--text);
+  font-weight: 600;
+}
+/* the switches: a name may take two lines */
+.term-rows.bars.vf-sw {
+  grid-template-columns: 1fr 5.5em auto;
+}
+.term-rows.bars.vf-sw > .term-label {
+  white-space: normal;
+}
+.term-rows.bars .term-n.vf-odd {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
 /* a card that folds (/visits-firebase): its
    heading the button, a chevron at its end */
 .vs-fold > summary {

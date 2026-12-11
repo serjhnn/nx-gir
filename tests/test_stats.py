@@ -531,6 +531,71 @@ def test_view_maps():
         assert ui.count(f'"vf.set.{x}":') == 3, x
 
 
+def test_settings_card():
+    """The card's defaults are what a reader who
+    changed nothing sends; its three parts show
+    each setting once; the values in order."""
+    js = web_js()
+    src = (
+        view_src()
+        + "".join(
+            const(js, n)
+            for n in [
+                "VF_DEFAULT",
+                "VF_ORDER",
+                "VF_WHO",
+                "VF_TEXT",
+                "VF_SWITCH",
+            ]
+        )
+        + "".join(
+            fn(js, n)
+            for n in [
+                "vfTotal",
+                "vfTop",
+                "share",
+                "vfOrdered",
+                "vfChanged",
+            ]
+        )
+        + r"""
+const v = { size: SIZE, ui: UI_SIZE, center: false,
+  line: 0, dim: 100, font: 0, paper: 0,
+  parallel: true, sentences: false, full: false,
+  stacked: false, paged: null, hideBars: false };
+const plain = Object.fromEntries(viewFields(v,
+  { w: 400, theme: "system", lang: "hy", side: "" }));
+console.log(JSON.stringify({
+  plain, def: VF_DEFAULT, maps: VIEW_MAPS,
+  parts: [...VF_WHO, ...VF_TEXT, ...VF_SWITCH],
+  sz: vfOrdered("sz", { "2": 1, "1.15": 5, "9": 2 }),
+  fo: vfOrdered("fo", { noto: 1, grqi: 5 }),
+  changed: [vfChanged("sz", { "1.15": 3, "1": 1 }),
+    vfChanged("fo", { noto: 2 })] }));
+"""
+    )
+    got = json.loads(node(src))
+    for m, d in got["def"].items():
+        assert got["plain"][m] == d, m
+    assert sorted(got["parts"]) == sorted(got["maps"])
+    assert len(set(got["parts"])) == len(got["parts"])
+    sz = got["sz"]
+    assert [x[0] for x in sz][:9] == [
+        "0.7",
+        "0.8",
+        "0.9",
+        "1",
+        "1.15",
+        "1.3",
+        "1.5",
+        "1.75",
+        "2",
+    ]
+    assert sz[4] == ["1.15", 5] and sz[9] == ["9", 2]
+    assert got["fo"] == [["grqi", 5], ["noto", 1]]
+    assert got["changed"] == ["25%", "100%"]
+
+
 VIEWS_JS = r"""
 const B = process.argv[1] + "/v1/" + STAT_DOCS;
 const today = statDay(Date.now());
