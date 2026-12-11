@@ -183,6 +183,37 @@ console.log(JSON.stringify({ a, sum,
     assert got["cc"] == [["AM", 10], ["", 4], ["UA", 2]]
 
 
+def test_read_time():
+    # the time read, at least: a part at a mark
+    # passed the ones before, though their events
+    # were sent before the days counted
+    js = web_js()
+    src = (
+        fn(js, "readTime")
+        + fn(js, "readTimes")
+        + r"""
+console.log(JSON.stringify({
+  // a reader each to 1, 5, 15 min; one at 1 min
+  each: readTime({ 1: 4, 5: 3, 15: 2 }),
+  // three at 30, two of them at 60, the early
+  // marks of some sent before
+  gap: readTime({ 1: 3, 5: 2, 15: 2, 30: 3,
+    60: 2 }),
+  none: readTime({}),
+  parts: readTimes({ 1: { c: 1 },
+    30: { a: 1, b: 1, c: 1 }, 60: { a: 1, b: 1 },
+    5: { d: 1 } }),
+}));
+"""
+    )
+    got = json.loads(node(src))
+    assert got["each"] == [4 + 3 * 4 + 2 * 10, 4]
+    assert got["gap"] == [150, 3]
+    assert got["none"] == [0, 0]
+    # a, b: 60; c: 30; d: 5
+    assert got["parts"] == [155, 4]
+
+
 def load_zones():
     spec = importlib.util.spec_from_file_location(
         "make_zones", ROOT / "scripts" / "make-zones.py"

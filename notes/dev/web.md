@@ -431,9 +431,13 @@ static site.
   and hours are Yerevan's), counts or
   percentages The time read
   (`readTimeSec()`, on `/visits-firebase` too):
-  at least, from the minute marks, each adding
-  the minutes since the one before
-  (`readTime()`), in all and a reader a book.
+  at least, from the minute marks: the readers
+  at a mark at least those at any later one (the
+  early marks may be before the days counted),
+  each adding the minutes from the mark before
+  (`readTime()`; on `/visits-firebase` part by
+  part, `readTimes()`), in all and a reader a
+  part.
   Most
   read, the second shelf of the home page
   (`popularRow()` in `js/home.js`), is

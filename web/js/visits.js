@@ -76,27 +76,46 @@ function termRows(rows, pct, of) {
 
 // The time read, at least, from the marks of
 // time (MINUTES in js/part.js: {"1": n, "5": n,
-// ...}): each mark adds the minutes since the one
-// before it (a "5 min" one, 4 more), so a reader
-// whose first marks fell before the days counted
-// is not counted twice. [minutes in all, readers
-// (the "1 min" marks)]
+// ...}). A reader at a mark passed the ones
+// before it too, even when those were sent
+// before the days counted: so the readers at a
+// mark are at least those at any later one, and
+// each adds the minutes from the mark before.
+// [minutes in all, readers (at the first mark)]
 function readTime(marks) {
-  let all = 0;
-  let was = 0;
   const ms = Object.keys(marks || {}).map(Number)
     .sort((a, b) => a - b);
-  for (const m of ms) {
-    all += (marks[m] || 0) * (m - was);
-    was = m;
+  // the readers at each mark or past it
+  const at = ms.map((m) => marks[m] || 0);
+  for (let i = at.length - 2; i >= 0; i--) {
+    at[i] = Math.max(at[i], at[i + 1]);
   }
-  return [all, (marks || {})[ms[0]] || 0];
+  let all = 0;
+  ms.forEach((m, i) => {
+    all += at[i] * (m - (i ? ms[i - 1] : 0));
+  });
+  return [all, at[0] || 0];
+}
+
+// as readTime(), each part apart ({mark: {part:
+// n}}, as vfFar() gives them), added up: closer,
+// as a part's marks are not mixed with another's
+function readTimes(byMark) {
+  const parts = {};
+  for (const [m, by] of Object.entries(byMark)) {
+    for (const [p, n] of Object.entries(by)) {
+      parts[p] = parts[p] || {};
+      parts[p][m] = n;
+    }
+  }
+  return Object.values(parts).map(readTime)
+    .reduce(([a, n], [b, k]) => [a + b, n + k],
+      [0, 0]);
 }
 
 // a card of the time read: in all and the mean
-// for a reader of a book
-function readTimeSec(marks) {
-  const [all, n] = readTime(marks);
+// for a reader of a part; got: readTime()
+function readTimeSec([all, n]) {
   const hm = (m) => t("vs.hm", Math.floor(m / 60),
     Math.round(m % 60));
   return h("section", { class: "vs-sec" },
@@ -215,7 +234,7 @@ async function visitsPage() {
           ([m, n]) => [t("vs.min", m), n]), pct, "first"),
         termRows(Object.entries(P.depth || {}).map(
           ([p, n]) => [t("vs.pct", p), n]), pct, "first")),
-      readTimeSec(P.minutes),
+      readTimeSec(readTime(P.minutes)),
       sec(t("vs.langs"),
         termRows(Object.entries(P.langs || {}).map(
           ([l, n]) => [LANG_FULL[l] || l, n]), pct)),
