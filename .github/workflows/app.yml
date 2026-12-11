@@ -83,8 +83,16 @@ jobs:
         if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
+        # a release made on GitHub's page first (it
+        # makes the tag too) gets the APK added
         run: |
-          gh release create "$GITHUB_REF_NAME" \
-            "app/nxgir-$NXGIR_VERSION.apk" \
-            --title "nxGir app $NXGIR_VERSION" \
-            --notes "The Android app of nxGir."
+          apk=app/nxgir-$NXGIR_VERSION.apk
+          tag=$GITHUB_REF_NAME
+          if gh release view "$tag" >/dev/null 2>&1
+          then
+            gh release upload "$tag" "$apk" --clobber
+          else
+            gh release create "$tag" "$apk" \
+              --title "nxGir app $NXGIR_VERSION" \
+              --notes "The Android app of nxGir."
+          fi
