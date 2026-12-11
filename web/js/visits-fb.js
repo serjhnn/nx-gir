@@ -16,9 +16,33 @@
 const VF_DAYS = 30;
 const VF_TOP = 15;
 const VF_MAPS = ["p", "e", "v", "c", "r", "s"];
-// the days of both counters shown (unfolded), kept
-// in this browser
+// the cards folded or not, kept in this browser
+// ("1" open, "0" folded): the days of both
+// counters, the reader's settings
 const VF_OPEN = "nxgir-vf-both";
+const VF_SET = "nxgir-vf-set";
+
+// a card that folds: its heading (head, the kids
+// of a summary) shows, the rest on a tap of it or
+// its chevron; kept as left under key, else open
+// or not as open says
+function vfFold(key, open, head, ...kids) {
+  const fold = h("details", { class: "vs-sec vs-fold" },
+    h("summary", { class: "term-head" }, ...head,
+      icon(ICONS.down, "chev")),
+    ...kids);
+  let kept = null;
+  try {
+    kept = localStorage.getItem(key);
+  } catch (e) {}
+  fold.open = kept === null ? open : kept === "1";
+  fold.addEventListener("toggle", () => {
+    try {
+      localStorage.setItem(key, fold.open ? "1" : "0");
+    } catch (e) {}
+  });
+  return fold;
+}
 
 // the last n days, as stat() names them, oldest
 // first
@@ -189,8 +213,9 @@ async function vfViews(days) {
     VIEW_MAPS);
   const n = vfTotal(all.s);
   if (!n) return null;
-  return h("section", { class: "vs-sec" },
-    termHead(t("vf.view"), t("vf.viewn", n)),
+  return vfFold(VF_SET, true,
+    [h("h2", {}, t("vf.view")),
+      h("span", {}, t("vf.viewn", n))],
     ...VIEW_MAPS.filter((m) => vfTotal(all[m]))
       .flatMap((m) => [
         h("h3", {}, t("vf.set." + m)),
@@ -264,29 +289,17 @@ async function vfCards(days, goat, tsv) {
     const gc = both.reduce((s, x) => s + g.get(x[0]),
       0);
     const max = Math.max(0, ...both.map((x) => x[1]));
-    // folded: its heading (with the share) shows,
-    // the days on a tap; kept as left
-    const fold = h("details", { class: "vs-sec vs-fold" },
-      h("summary", { class: "term-head" },
-        h("h2", {}, t("vf.both")),
+    // folded at first
+    const fold = vfFold(VF_OPEN, false,
+      [h("h2", {}, t("vf.both")),
         fb ? h("span", {}, t("vf.share",
-          Math.round(100 * gc / fb))) : null,
-        icon(ICONS.down, "chev")),
+          Math.round(100 * gc / fb))) : null],
       h("div", { class: "term-rows bars" },
         ...both.slice().reverse().flatMap(([d, n]) => [
           h("span", {}, day(d)),
           termBar(n, max),
           h("span", { class: "term-n" },
             n + " / " + g.get(d))])));
-    try {
-      fold.open = localStorage.getItem(VF_OPEN) === "1";
-    } catch (e) {}
-    fold.addEventListener("toggle", () => {
-      try {
-        if (fold.open) localStorage.setItem(VF_OPEN, "1");
-        else localStorage.removeItem(VF_OPEN);
-      } catch (e) {}
-    });
     cards.push(fold);
   }
   const far = vfFar(all.e);
