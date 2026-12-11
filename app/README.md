@@ -157,6 +157,8 @@ the Releases page.
   key made by Google. Then the APKs of the Releases
   page and the Play version install over each
   other.
+- **Minimum**: Android 7 (`minSdkVersion` 24),
+  what Play's automatic protection needs.
 - **Target**: new apps and updates must target the
   Android of the year before (`targetSdkVersion`
   in `android/variables.gradle`: 36, Android 16,
