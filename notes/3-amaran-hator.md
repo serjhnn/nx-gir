@@ -22,7 +22,7 @@ closing prayer with the doxology.
 
 ## How to do the next part
 
-Parts 1–19 are done. To do part N (20 next):
+Parts 1–20 are done. To do part N (21 next):
 
 1. Split the Grabar into sentences in place (the
    file from Digilib has long paragraphs):
@@ -1571,6 +1571,70 @@ lists ՃԾԸ twice.
   the young die (old in soul, the builder,
   "he hastened from among the wicked").
 
+## Part 20 · ԳԼՈՒԽ ՃԿԱ-ՃԿԵ and ՃԿԶ-ՃՀ (sermons 161–170)
+
+Two chapter groups, 1,393 lines: the last three
+numbered sermons of consolation, the Antichrist,
+a long collected sermon on the resurrection,
+two on the Second Coming, two on the day of
+judgement and one on the saints. One `։` lacked
+a space after it. ՃԿԶ, ՃԿԹ and ՃՀ are headed
+«Յայմէ / Յայլմէ քարոզ».
+
+- ՃԿԱ (line 5): Luke 2:29, the death of the
+  old; why God takes some as children and leaves
+  others to old age; ten reasons the elect die.
+- ՃԿԲ (line 39): the three freedoms Christ gave;
+  how the world chases the runaway servant; six
+  pledges of eternal life.
+- ՃԿԳ (line 73): the grain of wheat (John 12:24);
+  the phoenix and the hoopoe; Elijah and the
+  widow's son read as the resurrection; Jonah.
+- ՃԿԴ (line 119): the Antichrist, 2 Thess 2:3.
+  Ten afflictions of mankind; six questions:
+  who he is, why he comes last, why God allows
+  him, how he deceives, his four forerunners
+  (Jews, persecutors, other nations, heretics),
+  four helps (Enoch and Elijah, the days cut
+  short, 1,275 days, the forty or forty-five
+  days).
+- ՃԿԵ (line 266): a collected sermon on the
+  resurrection, 1 Cor 15, in ten questions
+  (lines 271–657): whether it is, what it is,
+  why it is late, the body eaten by fish, how
+  the soul knows its body (the mark, the
+  quicksilver), with what body (seven
+  adornments), why immortal, with all limbs (the
+  four orders at the judgement), at thirty, which
+  bodies remain; twenty proofs that the souls
+  wait for the judgement.
+- ՃԿԶ (line 660): the Second Coming like
+  lightning (Matt 24:27); five things: the day
+  unknown, the Antichrist, the signs, the
+  trumpet (the king who never laughed), the
+  judgement in the valley of Jehoshaphat; six
+  thunders and six lightnings of the sentence.
+- ՃԿԷ (line 795): the same verse; the private
+  and the common judgement; the six betrayers of
+  the sinner (the thief's son who bit off his
+  father's nose; heaven and the four elements),
+  the three witnesses, the last fire, the judge,
+  the game of dice.
+- ՃԿԸ (line 956): Deut 32:22, "a fire is
+  kindled in my anger": Sodom, the flood, Egypt,
+  Korah, Elijah, Babylon, the devils, the
+  persecutors, the judgement, the three levels
+  of hell, the fiery worms.
+- ՃԿԹ (line 1130): Isa 13:6; the fifteen signs
+  of the fifteen days (from "the books of the
+  Jews"), why they come; twelve reasons to fear
+  the judgement.
+- ՃՀ (line 1248): the saints, Ps 83:5. The womb
+  that bore Christ; what blessedness is not
+  (pleasure, riches, honour, power, health);
+  the joy of the saints from six sides; the
+  144,000.
+
 ## Notes on the text
 
 - The Digilib text has many misprints; repeated
@@ -2006,3 +2070,34 @@ lists ՃԾԸ twice.
   (Pope Gregory), 415 «գաղգաղայ» (Gilgal), 715
   «Բեռնարատոս» (Bernard). Ezekiel's stones at
   377 keep their names (գրճազմ, մելեսիկ).
+- Part 20 misprints, translated as the word
+  meant: line 975 «սասան» (սաստ), 593 «ասցին»
+  (to shine) and «իթափօրակն» (Tabor), 754 and
+  1182 «սիրեցէքն» (Wisdom), 991 «կորխ եւ դադար
+  եւ Տբիրօն» (Korah, Dathan, Abiram), 996
+  «Նաբաթ» (Nadab), 1002 «Բելբեգովր»
+  (Baal-Peor), 1079 «զահակի» (a mirror), 1160
+  «կարծեն» (կրծեն), 1186 «զԱքարիա» (Zechariah),
+  1210 «ծեծութիւն» (մեծութիւն), 1362 «քեզ»
+  (քան).
+- Part 20 garbled lines, translated by the
+  sense: 94–95 (the widow as the four elements,
+  «զհայիլն» as the image), 1265 (Eccl 10:17,
+  «թագաւոր քո շարիք», as "temperate"). Lines
+  941–944 «սաթրինճ» are thrown from the hand
+  into a cup: translated as dice (զառ). Line 983
+  «իսհաշ» is read as «իսպառ».
+- Part 20 kept as it stands: line 86 «ի մեռեալ
+  ի մեռեալն»; 346 «մեղեալք ի Քրիստոս» (for
+  մեռեալք); 326 and 581 repeat a clause; 702
+  announces three ways and gives four; 925 a
+  broken repeat («Չորրորդ՝ եւ ոչ է ստեղծեալ»);
+  1169 numbers the eighth day «յոթներորդ»; 644
+  numbers the fifteenth proof «Հինգերորդ»;
+  99/100 is one sentence cut by a `։`.
+- Part 20 quotations: 266/267 (the heading), 611,
+  826, 930, 994 and 1392 open one closed later
+  or never; 645, 1252 and 1253 end in a `)` with
+  no opening; kept.
+- Part 20 abbreviations written out: line 264
+  «յաւ», 793 «յաւի».
