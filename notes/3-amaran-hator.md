@@ -22,7 +22,7 @@ closing prayer with the doxology.
 
 ## How to do the next part
 
-Parts 1–20 are done. To do part N (21 next):
+Parts 1–21 are done. To do part N (22 next):
 
 1. Split the Grabar into sentences in place (the
    file from Digilib has long paragraphs):
@@ -1635,6 +1635,50 @@ a space after it. ՃԿԶ, ՃԿԹ and ՃՀ are headed
   the joy of the saints from six sides; the
   144,000.
 
+## Part 21 · ԳԼՈՒԽ ՃՀԱ-ՃՀԵ (sermons 171–175)
+
+One chapter group, 851 lines: the last sermons
+of the volume, on the Kingdom and on the feasts
+before Christmas (the Armenian Christmas is on
+6 January). No `։` lacked a space after it.
+Only ՃՀԱ, ՃՀԳ and ՃՀԵ have a `(Գլուխ X)` line;
+the calendar note (line 193) and the sermon on
+Ps 151 (line 429) have none, so the Contents
+lists three sermons (contents() not changed:
+the two have no number in the text).
+
+- ՃՀԱ (line 5): «Յայլմէ քարոզ», the glory of
+  the Kingdom, Matt 25:21. Ten parts of
+  blessedness, five of the body (beauty,
+  lightness, strength, health, eternity) and
+  five of the soul (wisdom, love, honour, freedom
+  from care, joy); the Kingdom as a city (the
+  twelve gates, the tribes' names explained), a
+  house (seven pillars: seven ranks of saints)
+  and a garden (the five senses); holiness.
+- Line 193: the cause of the conception of John
+  the Baptist, kept on 10 October: a reckoning
+  with the Hebrew and Roman calendars (Tishri,
+  the feasts of atonement and tabernacles) and
+  four reasons for a Saturday.
+- ՃՀԳ (line 243): the four feasts before
+  Christmas (David and James, Stephen, Peter and
+  Paul, John and James): what a feast and its
+  eve are, why eight days; why four (the throne
+  of Ezekiel, the rivers of Eden, the elements,
+  the virtues); why seven saints (Artemon, the
+  seven shepherds of Micah 5:5).
+- Line 429: Ps 151:1, "I was small among my
+  brothers": the psalm "outside the number";
+  David, mankind and the Word incarnate; why the
+  firstborn were passed over; the harp.
+- ՃՀԵ (line 641): Ps 131:11, the oath to David;
+  why Christmas is on 6 January and not 25
+  December (fifteen proofs, Artemon, Makar of
+  Jerusalem); the fruit of the womb; David
+  compared with Christ in ten ways; ten honours
+  of James, his death from the temple tower.
+
 ## Notes on the text
 
 - The Digilib text has many misprints; repeated
@@ -2101,3 +2145,43 @@ a space after it. ՃԿԶ, ՃԿԹ and ՃՀ are headed
   no opening; kept.
 - Part 20 abbreviations written out: line 264
   «յաւ», 793 «յաւի».
+- Part 21 misprints, translated as the word
+  meant: line 123 «տասն այս» (տանս, this
+  house), 154 «Սիրաք» (սիրտք), 205 and 696
+  «որթաքաւութեան» (the atonement for the calf,
+  as 708 explains), 262 «անօրէնութեան»
+  (տնօրէնութեան), 291 «յերեան ի խազալ», 407
+  «նագայլ» (նա գայլ), 502 «վասն մար» (մեր),
+  738 «Մետասաներորդ» (eleventh), 783
+  «անմահացաք» ("we died" by the fruit, as the
+  sentence needs).
+- Part 21 lines where a word is missing,
+  translated by the sense: 72 («զոր ոք ունի»:
+  "no one has"), 274 («աղաչեցեալ» read as
+  "killed"), 534 «Եւ նա» (as "first").
+- Part 21 garbled lines, translated as they
+  stand or by the sense: 196 and 197 «Եւ
+  հոռոմոցն մահը» (twice; read as the number
+  ՄԱՀԸ of the Roman year), 211–212 (the day of
+  the week from the «կրկնակ» and the
+  «եօթներեակ»), 233 «ի սեպտեմբերի Իսրայէլէ»
+  (kept as "in September, from Israel"), 307
+  (the fifth reason for feasts), 324, 400 (the
+  four smiths and four horns of Zech 1), 424,
+  613 «Այնչափ, մինչ», 689 «զԻփիանոսէ» (kept as
+  a name, Զիփիանոս), 796 (Ps 112:5–6), 834
+  (after Joseph saw the baptism).
+- Part 21 kept as it stands: line 223 gives
+  Tishri 23 where 219 has 24; 516 counts four
+  strings as the four elements and three
+  virtues; 642 gives the verse as «Սաղ. 131.
+  111»; 702 gives Tishri 21 where 214 has 22;
+  816 has Christ rise at thirty-four; 241 ends
+  in a stray «եւ»; 830 and 831 have James say
+  the first liturgy at Vardavar.
+- Part 21 quotations: 83/84, 299/300, 340/341,
+  564/565 and 604/605 close on the next line;
+  96, 156 and 407 never close; 341 and 645 end
+  in a `)` with no opening; kept. Lines 84,
+  300, 341, 633, 777, 779 and 834 start with a
+  small letter; kept.
