@@ -22,7 +22,7 @@ closing prayer with the doxology.
 
 ## How to do the next part
 
-Parts 1–15 are done. To do part N (16 next):
+Parts 1–16 are done. To do part N (17 next):
 
 1. Split the Grabar into sentences in place (the
    file from Digilib has long paragraphs):
@@ -1222,6 +1222,86 @@ on the ark of the covenant.
   feast is kept now (after Pentecost, before
   Vardavar); the fast of Navakatik and meat.
 
+## Part 16 · ԳԼՈՒԽ ՃԻԶ-ՃԼ (sermons 126–130)
+
+One chapter group, 1,056 lines: three sermons
+for Vardavar (the Transfiguration), one on gifts
+to God, and one on the Dormition of the Mother
+of God. One `։` had no space after it.
+
+- ՃԻԶ (line 5): for the day of Vardavar, on the
+  blessing of salt and on gifts and offerings,
+  Prov 3:9 "honour the Lord with thy
+  substance". Glory (with the mind) and honour
+  (with the body and goods); alms to the poor
+  and gifts to God compared in eight ways
+  (Abel and Cain, Jacob's tithe, Malachi on
+  robbing God); gifts go to the church and the
+  priests; "thy own, just, labour"; four cases
+  of a worthy or unworthy giver and gift (the
+  martyrs, Judas); ten proofs that goods grow
+  when given (the manna, the widow of
+  Zarephath, the loaves, the Dalmatians who
+  tithe and the Armenians who do not, the
+  widow's oil, a spring); the first fruits
+  taken to the monasteries in autumn.
+- ՃԻԷ (line 127): Vardavar, Matt 17:1, in ten
+  heads: six days or eight (Matthew and Luke);
+  why three disciples; why Moses and Elijah;
+  how the disciples knew them; why He was
+  transfigured; "it is good for us to be
+  here"; the three tabernacles; the cloud; why
+  they fell at the voice; why the feast is
+  called Vardavar (ten likenesses of the rose);
+  why it is kept after Easter though it came
+  forty days before the Cross; the glory of the
+  saints to come.
+- ՃԻԸ (line 294): Vardavar again, the same
+  verse, in ten questions: the six and eight
+  days and the ages of the world; the three
+  disciples as the three highest ranks of
+  angels; which mountain (Tabor, not Sion,
+  Sinai or Eden); the four gifts of the risen
+  body; ten reasons for Moses and Elijah; what
+  they said (Elijah pleading for the angels and
+  the living, Moses for the dead, the
+  patriarchs and John the Baptist); Peter's
+  answer; the Father's words in seven parts;
+  why "tell no man"; forty or forty-five days
+  to the resurrection.
+- ՃԻԹ (line 550): the Transfiguration, Matt
+  16:28 "some standing here shall not taste of
+  death". Why promised first; why on a
+  mountain; a real change, not in appearance;
+  ten reasons for Moses and Elijah, how they
+  were known; their witness; the types of the
+  Cross (the tree of life, Isaac's ram, Jacob's
+  ladder, the Passover lamb, Noah's ark, Moses'
+  rod, the tabernacle, the brazen serpent); the
+  cloud; the Father's voice; why "tell no man";
+  the three fifty-day fasts; why Jacob and
+  Cyril left the feast out of the lectionary;
+  the name read as վարդ, արդ աւար ("now
+  booty") and վարդապետ; the pagan feast of
+  Aphrodite and the rose.
+- ՃԼ (line 814): the Dormition (Փոխումն) of the
+  Mother of God, Prov 31:29 (given as «Սաղ.»).
+  Her life (Joachim and Anna, the temple at
+  three, Joseph at fourteen, sixty years in
+  all); her plea at the Ascension; the Jews'
+  attacks; Gabriel with the palm (բրաբիոն);
+  her words on the two angels at death and
+  the places of the souls; the apostles
+  brought on clouds; the image John painted on
+  cypress wood, blessed by her; her death and
+  burial in Gethsemane, the priest Sophonias;
+  Bartholomew late, the empty tomb, the image
+  taken to Persia and Armenia. Three
+  questions: body and soul taken up together
+  (six reasons); one, three or nine days of
+  the feast; why it is kept on a Sunday (five
+  reasons). A closing prayer to the Virgin.
+
 ## Notes on the text
 
 - The Digilib text has many misprints; repeated
@@ -1471,3 +1551,48 @@ on the ark of the covenant.
   «Ոզիան».
 - Part 15 line 727 carries two sentences without
   a `։` («...մուկն. Չորրորդ՝...»); kept.
+- Part 16 line 101 garbles 2 Kings 4:1 («որոյ
+  այրն զբազում մարգարէս եւ ասէ»); translated by
+  the sense. Line 97 names the «դաղմատացիք»
+  (Dalmatians), a western nation that tithes.
+- Part 16 numbered lists: line 165 goes from
+  «Երկրորդ» to «Չորրորդ»; line 617 reads
+  «Երորորդ» for the second (translated
+  «Երկրորդ»); lines 745–747 have two
+  «Երկրորդ»; lines 797–808 give one meaning of
+  the name for each number, Չորրորդ to
+  Վեցերորդ. Kept as numbered.
+- Part 16 lines 249 and 507 «լոյսն սեռն» are
+  read as "strong light"; line 335 «աղեալ» as
+  «եղեալ»; line 588 «Արդ ամպ» as «Անդ»; line 619
+  «ի վասն ալեաց» as «ի վերայ ալեաց»; line 731
+  «ծնէղս» as «ծնօղս»; line 841 «հին էր» as «էր»;
+  line 843 «յերկիս» as «յերկինս».
+- Part 16 lines 353 and 372: «արտեւան» /
+  «յարատեւան լերինն», where Christ showed He
+  did not suffer; kept as a name, «Արտևան լեռ».
+- Part 16 line 596 «առ աչօք» (in appearance
+  only) is translated «առերևույթ».
+- Part 16 lines 797–802 play on the name:
+  without the վ, «վարդավառ» reads «արդաւար»,
+  "now booty"; kept as «արդավար», «արդ՝ ավար».
+  Lines 803–807 play on վարդապետ, վարժապետ.
+- Part 16 repeats words at lines 395, 441, 760,
+  775, 915 and 1010, and line 1055 is a broken
+  repeat of line 1056; kept and translated as
+  they stand.
+- Part 16 line 816 gives Prov 31:29 as «Սաղ. 31.
+  29»; line 819 starts with a stray «ճ»; lines
+  281, 801, 857 and 1020 start with a small
+  letter. Kept.
+- Part 16 lines 564–566 put the comment on
+  «ճաշակել» inside parentheses; lines 55–57,
+  70–71, 101–102 close a quotation on a later
+  line, and 753 and 763 never close theirs.
+  Kept as in the Grabar.
+- Part 16 lines 823–824 and 943 are garbled
+  (the opening of the Dormition sermon; John's
+  cypress wood and the image); translated by
+  the sense. Words added in parentheses where a
+  verb is missing: lines 277, 376, 378, 485,
+  511, 921.
