@@ -379,9 +379,11 @@ static site.
   in only (`signedIn()`; the rules check the uid).
   From the reader's error report (`reportError()`,
   its first button, the text of `reportText()`;
-  the hint under the boxes `r.sitehow`, or, not
-  signed in, `r.signhow`, which tells how to sign
-  in). A form Write
+  the hint under the boxes `r.sitehow`; not
+  signed in, only `r.signhow`, how to sign in).
+  The only way a report goes: no GitHub issue or
+  e-mail any more; no report button where there
+  is no `ACCOUNTS` (the app, the offline copy). A form Write
   to us on `/about` was made and left out
   (`messageForm()`, in the history). Read on `/admin`
   (`adminInbox()`: the newest first, who sent each

@@ -77,7 +77,7 @@ Under the 3D map is a list of monasteries and castles rebuilt in 3D from old pho
 
 ## Report an error
 
-See a mistake in the Grabar text or in a translation? Tap the word, press Report an error, and write what the sentence should say. A new issue opens on GitHub, filled in with the book, the line and the sentence, for you to look over and send. No GitHub account? Send the same report by email.
+See a mistake in the Grabar text or in a translation? Tap the word, press Report an error, write what the sentence should say, and press Send from the site: the book, the line and the sentence go with it straight to the site's author. Sign in first (the person button at the top); only the author reads the reports.
 
 ## Text settings
 
@@ -156,7 +156,3 @@ Tap the search box and your saved searches open under it, then the recent ones, 
 ## Privacy policy
 
 The Privacy page, linked from the footer and the About page, says in plain words what the site and the Android app keep about you, and how to delete it: the app sends nothing anywhere, and the site keeps your notes only if you sign in.
-
-## Errors sent from the site
-
-In a book, Report an error now has Send from the site: it sends the line, its place and your correction straight to the site's author, with no account and no mail program, beside the ways by GitHub and by email.

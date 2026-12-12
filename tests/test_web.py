@@ -1299,8 +1299,9 @@ def test_part_title():
     assert web.part_title([]) == ""
 
 
-def test_report_url(tmp_path):
-    """reportUrl() in web/js/reader.js builds the issue."""
+def test_report_text(tmp_path):
+    """reportText() in web/js/reader.js: the text
+    of an error report sent from the site."""
     node = shutil.which("node")
     if not node:
         pytest.skip("no node")
@@ -1311,20 +1312,14 @@ def test_report_url(tmp_path):
         )
     ]
     js = (
-        'const ISSUES = "https://x/issues/new";\n'
-        'const CONTACT = ["a", "b.c"];\n'
-        + code
-        + "\nconst a = reportUrl({name:"
+        code + "\nconst a = reportText({name:"
         ' "ashkharhabar/b/01.txt", par: "grabar/b/01.txt",'
         ' line: 3, quote: "ab\\ncd", fix: "x y",'
         ' comment: "", link: "https://x/hy/r"});\n'
-        "const b = reportUrl({name: 'grabar/b/01.txt',"
+        "const b = reportText({name: 'grabar/b/01.txt',"
         " line: 4, quote: 'q'.repeat(900), fix: '',"
         " comment: 'c', link: 'l'});\n"
-        "const c = reportMail({name: 'grabar/b/01.txt',"
-        " line: 4, quote: 'q w', fix: 'x&y', comment: '',"
-        " link: 'l'});\n"
-        "console.log(JSON.stringify([a, b, c]));"
+        "console.log(JSON.stringify([a, b]));"
     )
     f = tmp_path / "t.js"
     f.write_text(js, encoding="utf-8")
@@ -1333,24 +1328,16 @@ def test_report_url(tmp_path):
     )
     assert out.returncode == 0, out.stderr
     import json
-    from urllib.parse import parse_qs, urlparse
 
-    a, b, mail = json.loads(out.stdout)
-    a, b = (parse_qs(urlparse(u).query) for u in (a, b))
-    m = urlparse(mail)
-    assert m.scheme == "mailto" and m.path == "a@b.c"
-    mq = parse_qs(m.query)
-    assert "line 4" in mq["subject"][0]
-    assert "x&y" in mq["body"][0]
-    assert a["labels"] == ["translation"]
-    assert "line 3" in a["title"][0]
-    assert "> ab cd" in a["body"][0]
-    assert "CC BY-SA" in a["body"][0]
-    assert "x y" in a["body"][0]
-    assert b["labels"] == ["grabar-text"]
-    assert "CC BY-SA" not in b["body"][0]
-    assert "q" * 601 not in b["body"][0]
-    assert "**Comment:**" in b["body"][0]
+    a, b = json.loads(out.stdout)
+    assert a["tr"] and not b["tr"]
+    assert "line 3" in a["title"]
+    assert "> ab cd" in a["body"]
+    assert "CC BY-SA" in a["body"]
+    assert "x y" in a["body"]
+    assert "CC BY-SA" not in b["body"]
+    assert "q" * 601 not in b["body"]
+    assert "**Comment:**" in b["body"]
 
 
 def test_status_leaves_out_short_shirakatsi_works(tmp_path):

@@ -234,7 +234,7 @@ const UI = {
     "msg.sending": "Ուղարկվում է…",
     "msg.thanks": "Շնորհակալություն։ Հաղորդումն ուղարկված է։",
     "msg.empty": "Նախ գրեք ուղղումը կամ մեկնաբանություն։",
-    "msg.fail": "Չհաջողվեց ուղարկել։ Փորձեք կրկին կամ գրեք ",
+    "msg.fail": "Չհաջողվեց ուղարկել։ Փորձեք կրկին։",
     "post.author": "Սերգեյ Օհանյան",
     "ab.author.t":
       "Նախագիրը ստեղծում են Սերգեյ Օհանյանը և "
@@ -711,22 +711,11 @@ const UI = {
     "r.link": "Հղում տողին",
     "r.fix": "Ճիշտ տեքստը",
     "r.comment": "Մեկնաբանություն",
-    "r.gh": "Ուղարկել GitHub-ով",
-    "r.mail": "Ուղարկել էլ. փոստով",
     "r.report": "Հաղորդել սխալի մասին",
+    "r.sitehow": "Ուղարկվում է ձեր հաշվով, կարդում է միայն կայքի հեղինակը։",
+    "r.signhow": "Սխալի մասին հաղորդելու համար մուտք գործեք (անձի կոճակը վերևում)։ Կարդում է միայն կայքի հեղինակը։",
     "r.should": "Ինչպես պետք է լինի",
     "r.note": "Մեկնաբանություն, աղբյուր (ըստ ցանկության)",
-    "r.sitehow": "«Ուղարկել կայքով»՝ ձեր հաշվով, կարդում"
-      + " է միայն կայքի հեղինակը։ GitHub-ը բացում է նոր"
-      + " issue, որը կարող եք կարդալ և ուղարկել (պետք է"
-      + " հաշիվ)։",
-    "r.signhow": "Մուտք գործեք (անձի կոճակը վերևում),"
-      + " որպեսզի ուղարկեք անմիջապես կայքով։ GitHub-ը"
-      + " բացում է նոր issue (պետք է հաշիվ), կամ"
-      + " ուղարկեք էլ. փոստով։",
-    "r.ghhow": "GitHub-ը բացում է նոր issue, որը կարող եք"
-      + " կարդալ և ուղարկել (պետք է հաշիվ)։ Առանց հաշվի՝"
-      + " ուղարկեք էլ. փոստով։",
     "r.marked": "Էջանշված է",
     "r.mark": "Էջանիշ",
     "r.addnote": "Նշում",
@@ -1046,7 +1035,7 @@ const UI = {
     "msg.sending": "Sending…",
     "msg.thanks": "Thank you! Your report has been sent.",
     "msg.empty": "Write the correction or a comment first.",
-    "msg.fail": "Could not send it. Try again, or write to ",
+    "msg.fail": "Could not send it. Try again.",
     "post.author": "Sergey Ohanyan",
     "ab.author.t":
       "nxGir is made by Sergey Ohanyan together "
@@ -1531,22 +1520,11 @@ const UI = {
     "r.link": "Link to line",
     "r.fix": "The correct text",
     "r.comment": "Comment",
-    "r.gh": "Send on GitHub",
-    "r.mail": "Send by email",
     "r.report": "Report an error",
+    "r.sitehow": "It is sent with your account, and only the site's author reads it.",
+    "r.signhow": "Sign in (the person button at the top) to report an error. Only the site's author reads it.",
     "r.should": "What it should say",
     "r.note": "Comment, source (optional)",
-    "r.sitehow": "Send from the site sends it with your"
-      + " account, and only the site's author reads it. GitHub"
-      + " opens a new issue for you to read and send"
-      + " (an account is needed).",
-    "r.signhow": "Sign in (the person button at the"
-      + " top) to send it straight from the site."
-      + " GitHub opens a new issue (an account is"
-      + " needed), or send it by email.",
-    "r.ghhow": "GitHub opens a new issue for you to read"
-      + " and send (an account is needed). With no"
-      + " account, send it by email.",
     "r.marked": "Bookmarked",
     "r.mark": "Bookmark",
     "r.addnote": "Add note",
@@ -1866,7 +1844,7 @@ const UI = {
     "msg.sending": "Отправка…",
     "msg.thanks": "Спасибо! Сообщение об ошибке отправлено.",
     "msg.empty": "Сначала напишите исправление или комментарий.",
-    "msg.fail": "Не удалось отправить. Попробуйте ещё раз или напишите на ",
+    "msg.fail": "Не удалось отправить. Попробуйте ещё раз.",
     "post.author": "Сергей Оганян",
     "ab.author.t":
       "nxGir делают Сергей Оганян и Claude — "
@@ -2358,22 +2336,11 @@ const UI = {
     "r.link": "Ссылка на строку",
     "r.fix": "Правильный текст",
     "r.comment": "Комментарий",
-    "r.gh": "Отправить через GitHub",
-    "r.mail": "Отправить по почте",
     "r.report": "Сообщить об ошибке",
+    "r.sitehow": "Отправляется от вашего аккаунта, читает только автор сайта.",
+    "r.signhow": "Чтобы сообщить об ошибке, войдите (кнопка с человеком вверху). Читает только автор сайта.",
     "r.should": "Как должно быть",
     "r.note": "Комментарий, источник (необязательно)",
-    "r.sitehow": "«Отправить через сайт» отправит от"
-      + " вашего аккаунта, и читает это только автор сайта."
-      + " GitHub откроет новый issue, который вы"
-      + " прочтёте и отправите (нужен аккаунт).",
-    "r.signhow": "Войдите (кнопка с человеком вверху),"
-      + " чтобы отправить прямо через сайт. GitHub"
-      + " откроет новый issue (нужен аккаунт), или"
-      + " отправьте по почте.",
-    "r.ghhow": "GitHub откроет новый issue, который вы"
-      + " прочтёте и отправите (нужен аккаунт). Без"
-      + " аккаунта отправьте по почте.",
     "r.marked": "В закладках",
     "r.mark": "Закладка",
     "r.addnote": "Заметка",

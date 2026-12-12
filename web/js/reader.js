@@ -316,15 +316,12 @@ function linkButton() {
 }
 
 // -- reporting an error --
-// No server to send it to: the report opens as a
-// new issue on GitHub, filled in, for the reader
-// to look over and send
+// A reader signed in sends it from the site to its
+// author (sendMessage() in js/core.js; read on
+// /admin); on the published site only (ACCOUNTS).
 
-const ISSUES = "https://github.com/serjhnn/nx-gir"
-  + "/issues/new";
-
-// the address of the issue; info: {name, par, line,
-// quote, fix, comment, link}
+// the report's title and text; info: {name, par,
+// line, quote, fix, comment, link}
 // REPORT-START
 function reportText(info) {
   const tr = info.name.startsWith("ashkharhabar/");
@@ -353,110 +350,81 @@ function reportText(info) {
   };
 }
 
-function reportUrl(info) {
-  const r = reportText(info);
-  const q = new URLSearchParams({
-    title: r.title, body: r.body,
-    labels: r.tr ? "translation" : "grabar-text",
-  });
-  return ISSUES + "?" + q;
-}
-
-// the same report as an email, for those with no
-// GitHub account
-function reportMail(info) {
-  const r = reportText(info);
-  const at = CONTACT.join(String.fromCharCode(64));
-  return "mailto:" + at + "?subject="
-    + encodeURIComponent(r.title) + "&body="
-    + encodeURIComponent(r.body.slice(0, 1500));
-}
 // REPORT-END
 
-// the panel for an error in the chosen sentence
+// the panel for an error in the chosen sentence:
+// signed in, boxes for the correction and a
+// comment, and Send; else how to sign in
 function reportError() {
   const at = R.sel;
   mark(false);
   sentence(true, at);
   const [lo, hi] = lit;
   const quote = wordsOf(lo, hi);
+  const cancel = btn(t("cancel"), () => {
+    sentence(false);
+    choose(at);
+  });
+  const shown = quoteEl("p",
+    "«" + (quote.length > 120
+      ? quote.slice(0, 119) + "…" : quote) + "»");
+  if (!signedIn()) {
+    openPanel(t("r.report"), LANG, shown,
+      h("p", { class: "none" }, t("r.signhow")),
+      h("div", { class: "actions" }, cancel));
+    reveal(spanOf(at));
+    return;
+  }
   const fix = h("textarea", { rows: "4",
     "aria-label": t("r.fix") });
   const note = h("textarea", { rows: "3",
     "aria-label": t("r.comment") });
-  // signed in: straight from here (sendMessage()
-  // in js/core.js), the first choice; else GitHub
-  const here = signedIn() ? h("button", { type: "button",
-    class: "icon-btn primary" }, t("r.send")) : null;
-  const send = h("a", { class: here ? "icon-btn"
-    : "icon-btn primary",
-  target: "_blank", rel: "noopener" },
-  t("r.gh"));
-  const mail = h("a", { class: "icon-btn",
-    rel: "noopener" }, t("r.mail"));
+  const send = h("button", { type: "button",
+    class: "icon-btn primary" }, t("r.send"));
   const said = h("p", { class: "msg-said",
     role: "status" });
-  let info = null;
-  const refresh = () => {
-    info = {
+  send.addEventListener("click", async () => {
+    const info = {
       name: R.name, par: R.par ? R.par.name : "",
       line: R.wpos[at][0] + 1, quote,
       fix: fix.value.trim(),
       comment: note.value.trim(),
       link: lineLink(at) };
-    send.href = reportUrl(info);
-    mail.href = reportMail(info);
-  };
-  if (here) {
-    here.addEventListener("click", async () => {
-      if (!info.fix && !info.comment) {
-        said.textContent = t("msg.empty");
-        fix.focus();
-        return;
-      }
-      const r = reportText(info);
-      here.disabled = true;
-      said.textContent = t("msg.sending");
-      const ok = await sendMessage({ kind: "error",
-        text: r.title + "\n\n" + r.body,
-        page: info.link });
-      here.disabled = false;
-      said.textContent = ok ? t("msg.thanks")
-        : t("msg.fail") + CONTACT.join(
-          String.fromCharCode(64)) + t("dot");
-      if (ok) {
-        fix.value = "";
-        note.value = "";
-        refresh();
-      }
-    });
-  }
-  fix.addEventListener("input", refresh);
-  note.addEventListener("input", refresh);
-  refresh();
-  const cancel = btn(t("cancel"), () => {
-    sentence(false);
-    choose(at);
+    if (!info.fix && !info.comment) {
+      said.textContent = t("msg.empty");
+      fix.focus();
+      return;
+    }
+    const r = reportText(info);
+    send.disabled = true;
+    said.textContent = t("msg.sending");
+    const ok = await sendMessage({ kind: "error",
+      text: r.title + "\n\n" + r.body,
+      page: info.link });
+    send.disabled = false;
+    said.textContent = ok ? t("msg.thanks")
+      : t("msg.fail");
+    if (ok) {
+      fix.value = "";
+      note.value = "";
+    }
   });
-  openPanel(t("r.report"), LANG,
-    quoteEl("p",
-      "«" + (quote.length > 120
-        ? quote.slice(0, 119) + "…" : quote) + "»"),
+  openPanel(t("r.report"), LANG, shown,
     h("label", { class: "rep-label" },
       t("r.should"), fix),
     h("label", { class: "rep-label" },
       t("r.note"), note),
-    h("p", { class: "none" },
-      t(here ? "r.sitehow" : ACCOUNTS ? "r.signhow"
-        : "r.ghhow")),
-    h("div", { class: "actions" }, here, send, mail,
-      cancel),
+    h("p", { class: "none" }, t("r.sitehow")),
+    h("div", { class: "actions" }, send, cancel),
     said);
   reveal(spanOf(at));
   fix.focus({ preventScroll: true });
 }
 
+// on the published site only: elsewhere a report
+// has nowhere to go
 function reportButton() {
+  if (!ACCOUNTS) return null;
   return btn([icon(ICONS.flag), t("r.report")],
     reportError);
 }
