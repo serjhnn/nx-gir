@@ -1,12 +1,11 @@
-"""Reading aloud (notes/tts.md): the Ashkharhabar
-text of a part as the sounds Piper's Armenian voice
-reads (eSpeak NG's phonemes), sentence by sentence.
-The browser turns them into sound with the voice
-itself (web/tts-worker.js), so it needs no eSpeak.
-
-The phonemes are made here with piper-tts
-(pip install piper-tts); without it there is no
-reading aloud, and tts() says so.
+"""Reading aloud (notes/tts.md): the reference for
+the browser. The page turns a line into the sounds
+Piper's Armenian voice reads (eSpeak NG's
+phonemes) with eSpeak built for WebAssembly
+(web/tts-phonemes.js, web/vendor/espeak/); this
+does the same with piper-tts (pip install
+piper-tts), and tests/test_tts.py checks that both
+give the same. spoken() is ttsSpoken() in JS.
 """
 
 import re
@@ -16,9 +15,6 @@ import threading
 # by scripts/fetch-tts.py)
 VOICE = "hy_AM-gor-medium"
 ESPEAK = "hy"
-# only the translations are read: the voice does not
-# know Grabar
-SHELF = "ashkharhabar/"
 # " · 2/24" at the end of a part's first line
 PART_TAIL = re.compile(r"\s*·\s*\d+/\d+\s*$")
 # a note mark, [1] or [12a]

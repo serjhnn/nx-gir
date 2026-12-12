@@ -17,23 +17,30 @@ for Grabar, even respelled).
   Model card: `web/tts/VOICE.md` (its dataset,
   `davit312/piper-TTS-Armenian`, is GPL 2.0).
 - Text to sounds (phonemes): eSpeak NG's Armenian
-  rules, run in Python by `piper-tts`
-  (`scripts/nxgir_tts.py`): no eSpeak in the
-  browser (it would add about 18 MB).
-- Sounds to audio: the voice, in the browser, by
-  ONNX Runtime Web 1.22.0 (WebAssembly, one
-  thread) in a worker, `web/tts-worker.js`. No GPU,
-  no server.
+  rules, in the browser: eSpeak NG built for
+  WebAssembly with only the Armenian data
+  (`web/vendor/espeak/`, 1 MB, 0.5 MB compressed;
+  `scripts/build-espeak.sh`, the commit piper-tts
+  pins, so the sounds are the ones the voice was
+  made for). `web/tts-phonemes.js` reads its
+  clauses as piper-tts does; `scripts/nxgir_tts.py`
+  does the same in Python, and
+  `tests/test_tts.py` checks both give the same
+  (every 15th line of every Ashkharhabar book).
+  About 1 million characters a second.
+- Sounds to audio: the voice, by ONNX Runtime Web
+  1.22.0 (WebAssembly, one thread). No GPU, no
+  server: both run in a worker,
+  `web/tts-worker.js`.
 - `web/tts/` is not in git: `python3
   scripts/fetch-tts.py` fills it (the voice, its
   config, ONNX Runtime's 3 files: about 75 MB).
 
 ```
-nxgir_tts.py            /api/tts?name=ashkharhabar/…
-  line → spoken() → eSpeak → [[line, phonemes]…]
-                               │
-js/tts.js (page)  ── phonemes ─▶ tts-worker.js
-  plays, lights  ◀── PCM ─────  ONNX Runtime + voice
+js/tts.js (page)
+  the translation's lines ──▶ tts-worker.js
+                               eSpeak → phonemes
+  plays, lights  ◀── PCM ───  voice (ONNX Runtime)
   the line
 ```
 
@@ -43,7 +50,11 @@ js/tts.js (page)  ── phonemes ─▶ tts-worker.js
   `view.tts` is on; `ttsMount()` draws the bar if
   the part, or the version beside it, is under
   `ashkharhabar/` (`ttsName()`).
-- Listen: reads from the line at the top of the
+- Listen: the translation's lines (the part's
+  own, or the version beside it, `ttsLines()`) go
+  to the worker, which gives back the sentences'
+  phonemes (`ttsSplit()`). It reads from the line
+  at the top of the
   screen (`ttsFrom()`), sentence by sentence;
   `TTS_AHEAD` (2) sentences are made ahead while
   one plays. The line heard is lit (`.tts-now`),
@@ -69,34 +80,30 @@ faster than it is spoken.
 ## Plan
 
 1. [x] Engine and player in `nxgir web` (this).
-2. [ ] The published site:
-   - `build-site.py` writes
-     `data/tts/<part>.json` for every
-     `ashkharhabar/` part (`staticApi()` route
-     `tts`); `pages.yml` installs `piper-tts` and
-     runs `fetch-tts.py`, and the site gets
-     `tts/`.
-   - `tts/` out of `offline.json` and the
-     zip (`NOT_SAVED`, `NOT_OFFLINE`): the worker
-     keeps it itself.
-   - GitHub Pages: no CSP header there, nothing to
-     change; files up to 100 MB are fine.
-   - Measure on a real phone: download, the first
-     sentence, a page of reading, battery.
-3. [ ] The Android app (`app/`): the voice
+2. [x] eSpeak in the page: no server, no files
+   made by the build; any text can be read.
+3. [ ] The published site: `pages.yml` runs
+   `fetch-tts.py` so the site gets `tts/`; `tts/`
+   out of `offline.json` and the zip
+   (`NOT_SAVED`, `NOT_OFFLINE`): the worker keeps
+   it itself. GitHub Pages: no CSP header there;
+   files up to 100 MB are fine. Then measure on a
+   real phone: download, the first sentence, a
+   page of reading, battery.
+4. [ ] The Android app (`app/`): the voice
    downloaded on first Listen, not in the APK.
-4. [ ] Smaller: the voice in int8 (about 16 MB);
+5. [ ] Smaller: the voice in int8 (about 16 MB);
    only if it still sounds as good.
-5. [ ] Better listening: lock-screen controls
+6. [ ] Better listening: lock-screen controls
    (Media Session), on to the next part at the
    end, the speed kept, reading on with the screen
    off (phones may stop an AudioContext: then an
    `<audio>` element per sentence).
-6. [ ] Count it: `tt` in `viewFields()`,
+7. [ ] Count it: `tt` in `viewFields()`,
    `VIEW_MAPS` and the rules.
-7. [ ] Features page: move
+8. [ ] Features page: move
    `features/drafts/read-aloud.*.md` up once it is
    on the site.
-8. [ ] Grabar: our own voice (a few hours of
+9. [ ] Grabar: our own voice (a few hours of
    Grabar read by one reader, fine-tuned once on a
    free GPU, then CPU only), or recordings.

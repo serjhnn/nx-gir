@@ -82,7 +82,6 @@ import nxgir_map as place_map
 import nxgir_search as srch
 import nxgir_timeline as tl
 import nxgir_translations as tr
-import nxgir_tts as tts
 from nxgir_browse import (
     folder_count,
     folder_exists,
@@ -1593,19 +1592,6 @@ def lines(app, name, k):
     return {"lines": srch.chunk(text, int(k))}
 
 
-def read_aloud(app, name):
-    """The sounds of a translation's sentences, for
-    reading aloud (nxgir_tts.py): 404 without
-    piper-tts, 400 for a part not under
-    ashkharhabar/."""
-    if not name.startswith(tts.SHELF):
-        raise ApiError(400, "only ashkharhabar/")
-    if not tts.ready():
-        raise ApiError(404, "no piper-tts")
-    text = book_text(app, name)
-    return tts.tts(text.splitlines())
-
-
 def get(app, route, query):
     """Answer a GET /api/... request."""
 
@@ -1616,8 +1602,6 @@ def get(app, route, query):
         return shelf(app, arg("folder"))
     if route == "/api/book":
         return book(app, arg("name"))
-    if route == "/api/tts":
-        return read_aloud(app, arg("name"))
     if route == "/api/word":
         return word(arg("w"), arg("lang", "en"))
     if route == "/api/source":

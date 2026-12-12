@@ -5,10 +5,10 @@
 // The translation is read sentence by sentence from
 // the line at the top of the screen; the line read
 // is lit (.tts-now), its page turned to and kept in
-// view. The sounds of the sentences come from
-// /api/tts (nxgir_tts.py); the voice runs in
-// web/tts-worker.js. Loaded by need("tts") from
-// book() in js/part.js.
+// view. The text is turned into sounds and the
+// sounds into speech in the browser, by
+// web/tts-worker.js (eSpeak NG and the voice).
+// Loaded by need("tts") from book() in js/part.js.
 
 // the speeds the speed button goes through
 const TTS_SPEEDS = [1, 1.25, 1.5, 0.8];
@@ -18,7 +18,8 @@ const T = {
   bar: null, // the bar at the bottom
   label: null, // its words: where, or loading
   name: "", // the translation read
-  s: null, // [[line, phonemes]] from /api/tts
+  s: null, // [[line, phonemes]] from the worker
+  split: null, // {id, ok, fail} of the split asked
   at: 0, // the sentence heard
   open: false, // the player shown, not Listen
   on: false, // playing (not paused)
@@ -160,6 +161,11 @@ function ttsWorker() {
       T.ready = true;
       T.rate = m.rate;
       ttsLabel();
+    } else if (m.kind === "split") {
+      if (T.split && T.split.id === m.id) {
+        T.split.ok(m.s);
+        T.split = null;
+      }
     } else if (m.kind === "sound") {
       if (m.key !== T.key) return;
       T.asked.delete(m.k);
@@ -170,10 +176,42 @@ function ttsWorker() {
         T.worker = null;
         w.terminate();
       }
+      T.split?.fail(new Error(m.msg));
+      T.split = null;
       ttsFail();
     }
   };
+  // its scripts could not be read
+  w.onerror = () => {
+    if (T.worker === w) T.worker = null;
+    w.terminate();
+    T.split?.fail(new Error("worker"));
+    T.split = null;
+    ttsFail();
+  };
   w.postMessage({ kind: "load" });
+}
+
+// the lines of the translation read, [[line,
+// text]]: the part's own, or those of the version
+// beside it (fetched if not shown)
+async function ttsLines() {
+  const of = (lines) => lines.map((parts, i) =>
+    [i, parts.join("")]);
+  if (T.name === R.opening) return of(R.src);
+  await loadPar();
+  if (!R.par || !R.par.lines) throw new Error("par");
+  return of(R.par.lines);
+}
+
+// the sentences' phonemes, made by the worker
+function ttsSplit(lines) {
+  return new Promise((ok, fail) => {
+    const id = (T.split ? T.split.id : 0) + 1;
+    T.split = { id, ok, fail };
+    T.worker.postMessage({ kind: "split", id,
+      lines });
+  });
 }
 
 // the first sentence of the line at the top of the
@@ -200,16 +238,15 @@ async function ttsPlay() {
   ttsWorker();
   if (!T.s) {
     const name = T.name;
-    let d;
+    let s;
     try {
-      d = await api("tts?name="
-        + encodeURIComponent(name));
+      s = await ttsSplit(await ttsLines());
     } catch (e) {
       if (T.name === name) ttsFail();
       return;
     }
     if (T.name !== name) return;
-    T.s = d.s;
+    T.s = s;
     T.at = ttsFrom();
   }
   if (!T.node) ttsNext();

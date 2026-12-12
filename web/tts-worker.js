@@ -1,22 +1,28 @@
-// Reading aloud (notes/tts.md): Piper's Armenian
-// voice run by ONNX Runtime Web, away from the
-// page so scrolling stays smooth. The page
-// (js/tts.js) sends the phonemes of a sentence
-// (made by nxgir_tts.py) and gets its sound back.
-// The files (web/tts/, scripts/fetch-tts.py) are
-// fetched once and kept in the cache TTS_CACHE.
+// Reading aloud (notes/tts.md), away from the page
+// so scrolling stays smooth: eSpeak NG turns the
+// text into phonemes (tts-phonemes.js), and Piper's
+// Armenian voice, run by ONNX Runtime Web, turns
+// them into sound. The voice's files (web/tts/,
+// scripts/fetch-tts.py) are fetched once and kept
+// in the cache TTS_CACHE.
 //
-// Messages in: {kind: "load"}, {kind: "say", k,
-// key, ph, speed}. Out: {kind: "progress", got,
-// of}, {kind: "ready", rate}, {kind: "sound", k,
-// key, pcm}, {kind: "error", msg}. Sentences are
-// made one at a time, in the order asked.
+// Messages in: {kind: "load"}, {kind: "split", id,
+// lines: [[line, text]]}, {kind: "say", k, key, ph,
+// speed}. Out: {kind: "progress", got, of},
+// {kind: "ready", rate}, {kind: "split", id, s:
+// [[line, phonemes]]}, {kind: "sound", k, key,
+// pcm}, {kind: "error", msg}. Sentences are made
+// one at a time, in the order asked; a split does
+// not wait for the voice.
 "use strict";
 
 const DIR = new URL("tts/", self.location).href;
 const VOICE = "hy_AM-gor-medium";
 const TTS_CACHE = "nxgir-tts-1";
-importScripts(DIR + "ort.wasm.min.js");
+const ESPEAK = new URL("vendor/espeak/",
+  self.location).href;
+importScripts(DIR + "ort.wasm.min.js",
+  ESPEAK + "espeak.js", "tts-phonemes.js");
 
 let config = null;
 let session = null;
@@ -114,9 +120,33 @@ async function say(m) {
     key: m.key, pcm }, [pcm.buffer]);
 }
 
+// the lines of a part as sentences of phonemes
+let espeak = null;
+async function split(m) {
+  espeak = espeak || ttsEspeak(createEspeak, ESPEAK);
+  const mod = await espeak;
+  const s = [];
+  for (const [line, text] of m.lines) {
+    const t = ttsSpoken(text);
+    if (!t) continue;
+    for (const ph of ttsSentences(mod, t)) {
+      s.push([line, ph]);
+    }
+  }
+  postMessage({ kind: "split", id: m.id, s });
+}
+
 let queue = Promise.resolve();
 onmessage = (e) => {
   const m = e.data;
+  if (m.kind === "split") {
+    split(m).catch((err) => {
+      espeak = null;
+      postMessage({ kind: "error",
+        msg: String(err && err.message || err) });
+    });
+    return;
+  }
   queue = queue.then(async () => {
     if (m.kind === "load") {
       loading = loading || load();
