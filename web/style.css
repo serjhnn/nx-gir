@@ -9159,3 +9159,59 @@ body.kbd .tts {
   flex-wrap: wrap;
   gap: 0.3rem 1.2rem;
 }
+
+/* Read aloud on or off (ttsRow() in
+   js/reader.js): in the tool row of a wide screen
+   a round button, its icon in the accent when on
+   (no wider, or the row would fold sooner); in the
+   card a row with its name and a switch, as in
+   Settings */
+.tts-row {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.tts-row svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.tts-row .set-name,
+.tts-row .set-switch {
+  display: none;
+}
+.tts-row[aria-checked="true"] {
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+}
+.tools.collapsed.open .view .tts-row,
+.tools.collapsed.open .view
+  .tts-row[aria-checked="true"] {
+  width: 100%;
+  height: auto;
+  min-height: 2.6rem;
+  gap: 0.7rem;
+  padding: 0.4rem 0.8rem;
+  border-color: var(--panel-rule);
+  color: var(--text);
+}
+.tools.collapsed.open .view .tts-row .set-name {
+  display: block;
+  flex: 1;
+  text-align: left;
+}
+.tools.collapsed.open .view .tts-row .set-switch {
+  display: block;
+}
