@@ -22,7 +22,7 @@ closing prayer with the doxology.
 
 ## How to do the next part
 
-Parts 1–18 are done. To do part N (19 next):
+Parts 1–19 are done. To do part N (20 next):
 
 1. Split the Grabar into sentences in place (the
    file from Digilib has long paragraphs):
@@ -1486,6 +1486,91 @@ headed «Յայլմէ քարոզ», "from another".
   virtues, the evangelists, the Virgin, the
   Cross).
 
+## Part 19 · ԳԼՈՒԽ ՃԽԶ-ՃԾ, ՃԾԱ-ՃԾԵ and ՃԾԶ-ՃԿ (sermons 146–160)
+
+Three chapter groups, 1,195 lines: a sermon on
+angels and devils, one on the archangels, four
+on death, three on the dead (the last of them
+on consolation) and seven short ones of
+consolation. One `։` lacked a space
+after it. Sermon ՃԽԷ is headed «Յայլմէ քարոզ»,
+and so are ՃԽԹ and ՃԾԲ («Յայլէ», «Յայլմէ»).
+The Digilib text numbers two sermons ՃԾԸ
+(lines 1072 and 1107); kept, so the Contents
+lists ՃԾԸ twice.
+
+- ՃԽԶ (line 5): angels, devils and the elect,
+  Prov 17:2. The nine ranks in three triads and
+  two orders of the light coming down; the
+  tabernacle as heaven (the holy of holies, the
+  holy place, the court); Adam made lord of the
+  earth; four meanings of "die the death"; ten
+  questions on the devils (lines 71–240: where
+  Satan came from, which rank fell, why no new
+  angels and no salvation for them, why their
+  sin is not forgiven, why Satan hates man, the
+  princes of the air, nymphs and քաջք, the
+  fiery dragon, its seven heads and ten horns,
+  its tail, the three falls of Satan), then two
+  more questions; the wise servant is man, the
+  brothers are the angels, ten ways they are
+  elder; four honours of man above the angels.
+- ՃԽԷ (line 339): the archangels, Rev 12:7.
+  Jacob's ladder as the Virgin; six reasons the
+  war in heaven frightens us; when the angels
+  fell (Monday); Ezekiel's twelve stones on
+  Satan; Michael; guardian angels; Daniel's
+  prince of Persia (Pope Gregory); four common
+  and twelve particular helps of the angels;
+  what to learn from each rank; five faults of
+  singers; the devil's letter to lazy abbots.
+- ՃԽԸ (line 454): Ps 115:15, the death of the
+  saints. The most honoured of each kind; what
+  death is; five kinds of death; good and bad
+  death; four kinds of servants.
+- ՃԽԹ (line 571): Sir 41:1 (given as 41:3),
+  "how bitter".
+  Four reasons: the soul parts from the body,
+  death is bound to come (the prince who left
+  for the desert), its hour, place and manner
+  are unknown, all evils gather then.
+- ՃԾ (line 639): Sir 41:3, "good is your
+  judgement". God's agents in heaven, on earth
+  and in hell; death just, without bribes,
+  measure for measure; Alexander's stone; the
+  peacock; the woman who was the world.
+- ՃԾԱ (line 700): Sir 7:36 (given as 7:40). The memory of death
+  teaches humility, contempt of the world (Saul
+  on Gilboa), chastity (the monk and the
+  harlot), almsgiving, repentance (Hezekiah,
+  Nineveh). Ends without a doxology.
+- ՃԾԲ (line 738): the dead, Job 19:21. True and
+  false friends; why to preach on the dead;
+  nine reasons to pray for them (levirate law as
+  repentance, the two priests); how they are
+  freed (prayer, alms, priests, gifts to the
+  temple); the dead man at the monastery.
+- ՃԾԳ (line 829): Sir 38:22 (given as 38:23).
+  Seven sermons the dead preach; the king's
+  shroud on a pole; Nebuchadnezzar's statue;
+  the gate of death; the 24 hours as enemies;
+  Christ's five wonders at His death, read for
+  the sinner's death.
+- ՃԾԴ (line 931): consolation, Sir 22:11
+  ("weep a little"). Ten reasons not to mourn
+  without measure (Job, the ship, the stone
+  falling home, sleep, the garden).
+- ՃԾԵ–ՃԿ (lines 988–1195): seven numbered
+  sermons of consolation: four reasons to mourn
+  a loss, answered; the house of mourning and
+  the house of drinking (who may drink wine);
+  six kinds of mourning; Hezekiah's fifteen
+  years, why lives are long or short; why the
+  wicked die early; why little children die
+  (seven reasons, children of adultery); why
+  the young die (old in soul, the builder,
+  "he hastened from among the wicked").
+
 ## Notes on the text
 
 - The Digilib text has many misprints; repeated
@@ -1857,3 +1942,67 @@ headed «Յայլմէ քարոզ», "from another".
   closes it once; 1159 closes one it never
   opened; 656/657 (Matt 5:4–5) is split by the
   sentence cut; kept.
+- Part 19 misprints, translated as the word
+  meant: line 87 «գտակ» (գտիչ, inventor), 141
+  «խոստացեալ» (հաստատեալ), 435 «պահեհ»
+  (պատեհ), 451 «զդիրն» (զգիրն), 543 «չարիւք»
+  (չորիւք), 553 «տապան» (տապար, axe), 572
+  «գտան» (դառն), 634 «ով հագի» (ով հոգի), 648
+  «Ղուկամ» (Luke), 708 «ի միաբերել» (ի միտ
+  բերել), 711 «օդ տակար», 736 «զիջաւ» (նստաւ),
+  756 «աստոցէ», 800 «կատես» (կարես), 802
+  «տիաթիկս» (a will), 875 «Ով մխիր» (ով մոխիր)
+  and «մեզօք» (մեղօք), 921 «վարդագոյն տաճարին»
+  (the temple veil), 941 «Տէր եւ եւ» (Տէր ետ),
+  972 «զի մասունս» (զիմաստունս), 1037 «Նաբաթ»
+  (Nadab), 1044 «ընդ երկոյս» (ընդ երեկոյս),
+  1057 «նա խահարքն», 1059 «թաբաթսն» (weeks),
+  1109 «վաղամարդ» (վաղամահ), 1129
+  «նախահոգակ» (նախախնամ). Lines 1041–1045
+  read «չափ սուրբ» for «չափ սգոյ».
+- Part 19 lines where a word is missing or
+  wrong, translated by the sense: 110 «Քրիստոս
+  զնոսա փրկեաց» (did not save them, as the
+  question in 105 asks), 272 «երկու քաղաք»
+  (the second city), 326 «երկրաւորք եւ
+  երկրաւորք» (heavenly and earthly), 410
+  «այլ բռնադատեն» (but do not force), 722 «առ
+  ի նշանակելոյ զաշխարհս» (to despise the
+  world). Words added in parentheses: lines
+  152, 162, 193, 240, 295, 330, 400, 418, 598.
+- Part 19 garbled lines, translated by the
+  sense: 92 (Isa 14:13–14), 121 and 129
+  «տրտընջականն» (the murmuring conscience),
+  162 «այլ կոչին» (the Al demons of
+  childbirth), 645 and 673 «սիրեցէքն» (as the
+  book of Wisdom), 683 «տիելերական» (as
+  Macedonian), 701 and 830 (the verse, «ի միտ
+  Աստուած» for «ի միտ ած»), 716, 726 «որպէս
+  ասէ եզակի» (as "one says"), 730, 772 (Eccl
+  9:10), 822, 834 (kept as it stands), 839
+  «բարառնաբար» (as "without voice"), 1036 (Isa
+  5:11–12), 1050 «անխայ» (as "forbidden"),
+  1055, 1143, 1173, 1182 («չորք ոմանք» as
+  "some"). Line 602 «հնգեկաւ» is read as "by
+  inheritance", 783 «կոնդին» as the maimed,
+  and «անդարձ» (791 ff.) as a bequest.
+- Part 19 kept as it stands: line 89 calls
+  Satan «մայր» where 87 has «հայր»; 269 «ծառայ
+  չար» for the verse's «իմաստուն»; 367 "ten
+  heads and seven horns"; 629 "three causes"
+  after four; 227 a repeated clause; 277 a
+  repeat of the end of 276; 337 a repeated
+  phrase in the doxology; 868 lacks «ուր»;
+  1171 a stray «այլք»; 901 and 906 go on
+  "sixth", "seventh" after a sub-list under
+  "second". Line 111/112 is one sentence cut
+  by a `։` («որպէս։ / մարդն ...»).
+- Part 19 quotations: 344 ends in a `)` with no
+  opening; 953 and 1047 open one never closed
+  (1047 opens twice); 278/279, 333/334 and
+  377/378 close theirs on the next line; kept.
+- Part 19 names: 86 «մեդոթ» (Methodius), 214
+  «յուսախանոս» (Justin), 399 «Գրիգոր պահն»
+  (Pope Gregory), 415 «գաղգաղայ» (Gilgal), 715
+  «Բեռնարատոս» (Bernard). Ezekiel's stones at
+  377 keep their names (գրճազմ, մելեսիկ).

@@ -164,7 +164,7 @@ How the files are made:
   have no text of their own.
 - Some paragraphs are very long (a whole sermon in the
   summer volume can be one paragraph), as on Digilib.
-- `3-amaran-hator/01.txt` to `18.txt` are cut
+- `3-amaran-hator/01.txt` to `19.txt` are cut
   further: one sentence per line (a sentence ends
   at `։`, as the reader counts them), with a blank
   line where a Digilib paragraph ended, to be read
@@ -175,7 +175,8 @@ How the files are made:
   6, 11 in part 7, none in parts 8 and 9, 1 in
   part 10, none in part 11, 2 in part 12, none
   in part 13, 3 in part 14, none in part 15,
-  1 in part 16, none in parts 17 and 18),
+  1 in part 16, none in parts 17 and 18, 1
+  in part 19),
   the line break now stands there.
 - `2-dzmeran-hator/01.txt` is cut the same way
   (no `։` without a space after it).
@@ -223,10 +224,10 @@ How the files are made:
 
 ## ashkharhabar/grigor-tatevatsi/3-amaran-hator/
 
-`01.txt` to `18.txt`: a translation into modern
+`01.txt` to `19.txt`: a translation into modern
 Eastern Armenian of the same files in
 `grabar/grigor-tatevatsi/3-amaran-hator/` (parts 1
-to 18 of 24 of Ամառան հատոր: the sermons on Psalm
+to 19 of 24 of Ամառան հատոր: the sermons on Psalm
 118:35 and on the Ten Commandments, Գլուխ Ա–Ե; on
 visions and dreams, on Deuteronomy 15:9, on the Holy
 Trinity and on the Lord's Prayer, Գլուխ Զ–ԺԱ; on
@@ -268,7 +269,12 @@ ship, a garden and a spring, on her Dormition
 and on her Nativity, Գլուխ ՃԼԱ–ՃԼԵ; on the Holy
 Cross, on the Church and on Jacob's ladder, Գլուխ
 ՃԼԶ–ՃԽ; on the martyrs and Saint George, on All
-Saints and on the archangels, Գլուխ ՃԽԱ–ՃԽԵ),
+Saints and on the archangels, Գլուխ ՃԽԱ–ՃԽԵ;
+on angels and devils, on the archangels and on
+death, Գլուխ ՃԽԶ–ՃԾ; on death, on the dead and
+on consolation, Գլուխ ՃԾԱ–ՃԾԵ; on consolation
+and on the death of children and the young,
+Գլուխ ՃԾԶ–ՃԿ),
 made by Claude
 (Anthropic's AI model) on 2026-11-06,
 2026-11-07, 2026-11-09 and 2026-12-12 at the
