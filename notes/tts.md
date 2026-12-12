@@ -46,6 +46,11 @@ js/tts.js (page)
 
 ## The player (`web/js/tts.js`)
 
+- Turned on in Settings, or by the tile Listen in
+  the reader's ⚙ panel (`ttsCan()`, `ttsToggle()`
+  in `js/reader.js`): the same `view.tts`. The
+  tile is there only where reading aloud can read.
+
 - Loaded by `need("tts")` from `book()` when
   `view.tts` is on; `ttsMount()` draws the bar if
   the part, or the version beside it, is under

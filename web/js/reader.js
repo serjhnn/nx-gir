@@ -1060,6 +1060,25 @@ function tile(k) {
     "data-short": t("r.tile." + k) };
 }
 
+// reading aloud can be turned on here too (the
+// tile Listen) where it can read: the part, or the
+// version beside it, is a translation and the voice
+// is there (TTS_ON). js/tts.js draws the player.
+function ttsCan() {
+  const tr = "ashkharhabar/";
+  const par = R.par && R.par.name;
+  return TTS_ON && Boolean(R.opening)
+    && (R.opening.startsWith(tr)
+      || Boolean(par && par.startsWith(tr)));
+}
+
+function ttsToggle() {
+  setView({ tts: !view.tts });
+  if (view.tts) {
+    need("tts").then(() => ttsMount(), () => {});
+  } else if (window.ttsStop) window.ttsStop();
+}
+
 function viewTools() {
   const n = view.size;
   return h("div", { class: "view",
@@ -1099,6 +1118,11 @@ function viewTools() {
     "aria-pressed": String(view.sentences),
     title: view.sentences ? t("r.apart")
       : t("r.written") }),
+  ttsCan() ? btn(icon(ICONS.horn), ttsToggle, {
+    ...tile("tts"),
+    "aria-label": t("set.tts"),
+    "aria-pressed": String(view.tts),
+    title: t("set.tts") }) : null,
   btn(icon(ICONS.width),
     () => setView({ full: !view.full }), {
       ...tile("width"),

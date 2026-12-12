@@ -821,6 +821,7 @@ const UI = {
     "tts.at": (k, n) => k + " / " + n,
     "tts.err": "Չհաջողվեց կարդալ",
     "r.bars": "Թաքցնել վերևի և ներքևի վահանակները ոլորելիս",
+    "r.tile.tts": "Լսել",
     "r.tile.layout": "Իրար տակ",
     "r.saved": "Էջանիշներ և նշումներ",
     "r.paper": "Էջի թուղթը",
@@ -1653,6 +1654,7 @@ const UI = {
     "tts.err": "Could not read aloud",
     "r.bars": "Hide the top and bottom bars while"
       + " scrolling",
+    "r.tile.tts": "Listen",
     "r.tile.layout": "Stacked",
     "r.saved": "Bookmarks and notes",
     "r.paper": "Paper of the page",
@@ -2492,6 +2494,7 @@ const UI = {
     "tts.err": "Не удалось прочитать вслух",
     "r.bars": "Скрывать верхнюю и нижнюю панели при"
       + " прокрутке",
+    "r.tile.tts": "Слушать",
     "r.tile.layout": "Стопкой",
     "r.saved": "Закладки и заметки",
     "r.paper": "Бумага страницы",
