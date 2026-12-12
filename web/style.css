@@ -9136,9 +9136,11 @@ button.cta-main {
   box-shadow: 0 0 0 4px color-mix(in srgb,
     var(--accent) 16%, transparent);
 }
-/* not over a selection's search, the word panel or
-   the keyboard */
+/* not over a selection's search, the More menu,
+   the word panel or the keyboard (reading goes
+   on) */
 body:has(.sel-search:not([hidden])) .tts,
+body:has(.more-sheet:not([hidden])) .tts,
 body.panel-open .tts,
 body.kbd .tts {
   display: none;
