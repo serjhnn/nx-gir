@@ -164,7 +164,7 @@ How the files are made:
   have no text of their own.
 - Some paragraphs are very long (a whole sermon in the
   summer volume can be one paragraph), as on Digilib.
-- `3-amaran-hator/01.txt` to `21.txt` are cut
+- `3-amaran-hator/01.txt` to `22.txt` are cut
   further: one sentence per line (a sentence ends
   at `։`, as the reader counts them), with a blank
   line where a Digilib paragraph ended, to be read
@@ -176,8 +176,8 @@ How the files are made:
   part 10, none in part 11, 2 in part 12, none
   in part 13, 3 in part 14, none in part 15,
   1 in part 16, none in parts 17 and 18, 1
-  in part 19, 1 in part 20, none in part
-  21),
+  in part 19, 1 in part 20, none in parts
+  21 and 22),
   the line break now stands there.
 - `2-dzmeran-hator/01.txt` is cut the same way
   (no `։` without a space after it).
@@ -225,10 +225,10 @@ How the files are made:
 
 ## ashkharhabar/grigor-tatevatsi/3-amaran-hator/
 
-`01.txt` to `21.txt`: a translation into modern
+`01.txt` to `22.txt`: a translation into modern
 Eastern Armenian of the same files in
 `grabar/grigor-tatevatsi/3-amaran-hator/` (parts 1
-to 21 of 24 of Ամառան հատոր: the sermons on Psalm
+to 22 of 24 of Ամառան հատոր: the sermons on Psalm
 118:35 and on the Ten Commandments, Գլուխ Ա–Ե; on
 visions and dreams, on Deuteronomy 15:9, on the Holy
 Trinity and on the Lord's Prayer, Գլուխ Զ–ԺԱ; on
@@ -282,7 +282,8 @@ Coming, the day of judgement and the saints,
 Գլուխ ՃԿԶ–ՃՀ; on the glory of the Kingdom,
 on the feasts of David, James and the apostles
 before Christmas, and on Psalm 151, Գլուխ
-ՃՀԱ–ՃՀԵ),
+ՃՀԱ–ՃՀԵ; on Saint Stephen, on Peter and Paul
+and on Paul, Գլուխ ՃՀԶ–ՃՁ),
 made by Claude
 (Anthropic's AI model) on 2026-11-06,
 2026-11-07, 2026-11-09 and 2026-12-12 at the

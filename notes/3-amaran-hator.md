@@ -22,7 +22,7 @@ closing prayer with the doxology.
 
 ## How to do the next part
 
-Parts 1–21 are done. To do part N (22 next):
+Parts 1–22 are done. To do part N (23 next):
 
 1. Split the Grabar into sentences in place (the
    file from Digilib has long paragraphs):
@@ -1679,6 +1679,63 @@ the two have no number in the text).
   compared with Christ in ten ways; ten honours
   of James, his death from the temple tower.
 
+## Part 22 · ԳԼՈՒԽ ՃՀԶ-ՃՁ (sermons 176–180)
+
+One chapter group, 857 lines: the feasts after
+Christmas, on Saint Stephen and on the apostles
+Peter and Paul. No `։` lacked a space after it.
+Every sermon has its `(Գլուխ X)` line, so the
+Contents lists all five.
+
+- ՃՀԶ (line 5): Stephen, Acts 6:8, in four
+  heads: the name (Stephen means crown, six
+  kinds of crown), his kin (of Judah, a young
+  servant of Caiaphas who spread his cloak
+  before the Lord, baptized by Peter and John
+  under a crown of light), the seven deacons;
+  "a man": the image of God in ten ways, the
+  natural good sown in us for twelve reasons,
+  the manly deed (Stephen against Peter and
+  John); "full of grace and power" (ten ways);
+  "signs and wonders" (six differences); the
+  false witnesses, the stoning, Saul.
+- ՃՀԷ (line 213): Acts 7:55, "I see the heavens
+  opened": twenty honours of the firstborn;
+  twelve reasons his face shone like an
+  angel's; Stephen saw more than the patriarchs,
+  prophets and apostles; ten reasons the
+  heavens opened; why the Son stands and does
+  not sit (ten); twelve reasons for the
+  stoning; love of enemies.
+- ՃՀԸ (line 401): Peter and Paul, John 21:15:
+  the third feast after Christmas (the numbers
+  three and two); the two great lights: Peter
+  the sun (Christ's four properties given to
+  him, four degrees of light, Judah's blessing,
+  the three Roman kings who will not bow to the
+  Antichrist, five signs of love), Paul the
+  moon (ten likenesses).
+- ՃՀԹ (line 524): the same verse: the meal by
+  the sea (the fire, bread, fish and honeycomb;
+  the boat; six reasons for fishing at night;
+  the 153 fish); why love is asked, of Peter
+  alone, three times, and why he did not say
+  "more than these"; the lambs and the sheep;
+  "when you are old": Peter crucified head
+  down, right and left at the liturgy, the
+  meaning of the cross; Peter and Paul
+  together; Rome.
+- ՃՁ (line 674): Paul, Rom 1:1: ten honours;
+  whether he is of the twelve; why fourteen
+  letters; why the apostles, not the prophets,
+  put their names; his name (mouth of a
+  trumpet, chosen and wonderful, calm, small);
+  seven kinds of service; God's four calls
+  (Samuel); six kinds of sending and ten works;
+  "set apart", "the gospel of God"; the love of
+  the two apostles; gold, wings, the ivory
+  throne, a spring.
+
 ## Notes on the text
 
 - The Digilib text has many misprints; repeated
@@ -2185,3 +2242,33 @@ the two have no number in the text).
   in a `)` with no opening; kept. Lines 84,
   300, 341, 633, 777, 779 and 834 start with a
   small letter; kept.
+- Part 22 misprints, translated as the word
+  meant: line 61 «այլ ա զգ» (այլ ազգ), 66
+  «Յողովտոս» (Azotus), 67 «Նիկանո վրա»
+  (Nikanor) and «եկն անտի ոքացի» (a proselyte
+  of Antioch), 76 «զբական» (զբնական), 344
+  «երեց որդին» (the elder son), 385 «որոյ էր
+  կենաց» read as an ear (հասկ) of life,
+  threshed with stones, 551 «այդ» (այգ,
+  morning), 682 «Լուրիկէ» (Illyricum), 840
+  «փոքր ոգի» (light).
+- Part 22 lines where a word is missing, added
+  in `( )`: 40 (պսակ), 335 (Քրիստոս), 385
+  (հասկ), 456 (դարձան) and (Պողոսին) (the
+  line is garbled: eight thousand turned at
+  Peter's two sermons), 518 (լուսինը), 669
+  (թողնի), 734 (Տիրոջ), 854 (բարձրանում են).
+- Part 22 kept as it stands: line 538 is a
+  false start of 539; 560 sums 1 to 17 as
+  ՃԾԴ (154, not 153) and has «ԺԷ ԺԷ»; 401 is
+  garbled («որք ստացան զաշխարհ եւ զքեզ
+  գթասցիս ի նա», translated word for word);
+  496 says the Romans took their flaw on the
+  incarnation at Chalcedon and will be one
+  with us after the Antichrist.
+- Part 22 quotations: 103/104 and 493/494
+  close on the next line; 266, 278, 383, 692
+  and 704 never close; 394 opens twice and 397
+  ends in a `)` with no opening; kept. Lines
+  61, 104, 271, 384, 418, 494, 612, 723 and
+  831 start with a small letter; kept.
