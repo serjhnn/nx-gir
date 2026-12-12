@@ -1015,6 +1015,7 @@ function readerWait() {
 }
 
 async function book(name, line, found) {
+  if (window.ttsStop) window.ttsStop();
   // slow: the reader in grey meanwhile
   const page = pageNow();
   const wait = setTimeout(() => {
@@ -1183,6 +1184,12 @@ async function book(name, line, found) {
   }
   stir();
   savePos();
+  // the Listen button (js/tts.js)
+  if (view.tts) {
+    need("tts").then(() => {
+      if (R.name === name) ttsMount();
+    }, () => {});
+  }
 }
 
 // -- editing interpretations --
@@ -1349,6 +1356,7 @@ async function newText(lang) {
 // -- pages --
 
 function clearReading() {
+  if (window.ttsStop) window.ttsStop();
   document.body.classList.remove("reading",
     "parallel", "full");
   document.documentElement.classList.remove(

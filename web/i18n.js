@@ -795,6 +795,21 @@ const UI = {
     "set.barsnote": "Ներքև ոլորելիս վերևի գործիքները և"
       + " ներքևի ներդիրները հեռանում են, վերև ոլորելիս՝"
       + " վերադառնում",
+    "set.tts": "Կարդալ բարձրաձայն",
+    "set.ttsnote": "Լսել կոճակը ներքևում՝ աշխարհաբար"
+      + " թարգմանություն ունեցող գրքերի համար։ Ձայնը"
+      + " (մոտ 75 ՄԲ) բեռնվում է մեկ անգամ",
+    "tts.h": "Բարձրաձայն ընթերցում",
+    "tts.listen": "Լսել",
+    "tts.pause": "Դադար",
+    "tts.prev": "Նախորդ նախադասությունը",
+    "tts.next": "Հաջորդ նախադասությունը",
+    "tts.speed": "Արագություն",
+    "tts.close": "Փակել",
+    "tts.load": (p) => "Ձայնը՝ " + p + "%",
+    "tts.wait": "Պատրաստվում է…",
+    "tts.at": (k, n) => k + " / " + n,
+    "tts.err": "Չհաջողվեց կարդալ",
     "r.bars": "Թաքցնել վերևի և ներքևի վահանակները ոլորելիս",
     "r.tile.layout": "Իրար տակ",
     "r.saved": "Էջանիշներ և նշումներ",
@@ -1602,6 +1617,21 @@ const UI = {
     "set.barsnote": "Scrolling down, the tools at the top"
       + " and the tabs at the bottom step aside; scrolling"
       + " up brings them back",
+    "set.tts": "Read aloud",
+    "set.ttsnote": "A Listen button at the bottom, for"
+      + " books with an Ashkharhabar translation. The"
+      + " voice (about 75 MB) is downloaded once",
+    "tts.h": "Reading aloud",
+    "tts.listen": "Listen",
+    "tts.pause": "Pause",
+    "tts.prev": "Previous sentence",
+    "tts.next": "Next sentence",
+    "tts.speed": "Speed",
+    "tts.close": "Close",
+    "tts.load": (p) => "Voice: " + p + "%",
+    "tts.wait": "Getting ready…",
+    "tts.at": (k, n) => k + " / " + n,
+    "tts.err": "Could not read aloud",
     "r.bars": "Hide the top and bottom bars while"
       + " scrolling",
     "r.tile.layout": "Stacked",
@@ -2417,6 +2447,21 @@ const UI = {
     "set.barsnote": "При прокрутке вниз инструменты сверху"
       + " и вкладки снизу убираются, при прокрутке вверх"
       + " возвращаются",
+    "set.tts": "Читать вслух",
+    "set.ttsnote": "Кнопка «Слушать» внизу — для книг с"
+      + " переводом на ашхарабар. Голос (около 75 МБ)"
+      + " загружается один раз",
+    "tts.h": "Чтение вслух",
+    "tts.listen": "Слушать",
+    "tts.pause": "Пауза",
+    "tts.prev": "Предыдущее предложение",
+    "tts.next": "Следующее предложение",
+    "tts.speed": "Скорость",
+    "tts.close": "Закрыть",
+    "tts.load": (p) => "Голос: " + p + "%",
+    "tts.wait": "Подготовка…",
+    "tts.at": (k, n) => k + " / " + n,
+    "tts.err": "Не удалось прочитать вслух",
     "r.bars": "Скрывать верхнюю и нижнюю панели при"
       + " прокрутке",
     "r.tile.layout": "Стопкой",

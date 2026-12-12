@@ -9048,3 +9048,106 @@ button.cta-main {
   color: var(--muted);
   font-size: 0.8rem;
 }
+
+/* -- reading aloud (js/tts.js): the Listen button
+   at the bottom, centred; above the tab bar while
+   it is shown; the player once it plays; the line
+   read lit -- */
+.tts {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + var(--safe-bottom));
+  z-index: 26;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  max-width: calc(100vw - 32px);
+  padding: 0.3rem;
+  border: 1px solid var(--panel-line, var(--rule));
+  border-radius: 999px;
+  background: var(--panel-bg, var(--bg));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--panel-glow,
+    0 4px 16px var(--shadow));
+  transform: translateX(-50%);
+  transition: bottom 0.2s;
+}
+.tts .icon-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+.tts svg {
+  width: 20px;
+  height: 20px;
+}
+/* the first look: one button in the accent */
+.tts:not(.open) {
+  padding: 0;
+  border-color: transparent;
+  background: var(--accent-ink);
+}
+.tts .tts-listen {
+  width: auto;
+  gap: 0.45rem;
+  padding: 0 1.15rem 0 0.95rem;
+  border-radius: 999px;
+  color: var(--on-accent);
+  font-size: 0.95rem;
+}
+.tts .tts-listen svg {
+  fill: currentColor;
+}
+.tts .tts-main {
+  color: var(--on-accent);
+  background: var(--accent-ink);
+}
+.tts .tts-main svg {
+  fill: currentColor;
+}
+.tts .tts-speed {
+  width: auto;
+  min-width: 40px;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.tts-at {
+  width: 6.5rem;
+  padding: 0 0.4rem;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.text p.tts-now {
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent)
+    16%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb,
+    var(--accent) 16%, transparent);
+}
+/* not over a selection's search, the word panel or
+   the keyboard */
+body:has(.sel-search:not([hidden])) .tts,
+body.panel-open .tts,
+body.kbd .tts {
+  display: none;
+}
+@media (max-width: 59.9375rem) {
+  .tts {
+    bottom: calc(16px + var(--safe-bottom));
+  }
+  body.reading:is(.peek, .bars-fixed) .tts {
+    bottom: calc(var(--tabbar) + 12px);
+  }
+}

@@ -808,7 +808,9 @@ const view = { size: SIZE, ui: UI_SIZE,
   // the reader's toolbar and the phone's tab bar
   // slide away on scrolling down; by default they
   // stay (/settings)
-  hideBars: false };
+  hideBars: false,
+  // reading aloud: the Listen button (js/tts.js)
+  tts: false };
 try {
   const v = JSON.parse(
     localStorage.getItem("nxgir-view") || "{}");
@@ -836,6 +838,7 @@ try {
   // kept as bars: "hide"; an old hideBars was
   // saved without being chosen, so it is left
   view.hideBars = v.bars === "hide";
+  view.tts = v.tts === true;
 } catch (e) {}
 
 // The paper's texture is noise from SVG filters in
@@ -1018,7 +1021,8 @@ function saveView() {
         full: view.full,
         stacked: view.stacked,
         paged: view.paged,
-        bars: view.hideBars ? "hide" : "fixed" }));
+        bars: view.hideBars ? "hide" : "fixed",
+        tts: view.tts }));
   } catch (e) {}
 }
 

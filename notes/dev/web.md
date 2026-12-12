@@ -53,7 +53,8 @@ static site.
   pages, contents, place, side by side, editing,
   the reader in grey while a book's data comes
   (slower than `LIB_WAIT`, `readerWait()`);
-  `offline.js`; lazy: `search.js`, `map.js`,
+  `offline.js`; lazy: `tts.js` (reading aloud,
+  `notes/tts.md`), `search.js`, `map.js`,
   `blog.js` blog, comics, features (the words and
   dates it shares with the map and announcements,
   `BLOG`, `longDay()`, in `news.js`), `stats.js`

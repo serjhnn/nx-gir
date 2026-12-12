@@ -391,6 +391,12 @@ const ICONS = {
   fold: ["M9 6l6 6l-6 6"],
   // arrow heads to the sides: a shelf of covers
   // scrolled (coverRow())
+  // reading aloud (js/tts.js): play, pause, a
+  // sentence back and on
+  play: ["M8 5.5v13l10.5-6.5z"],
+  pause: ["M9 6v12", "M15 6v12"],
+  skipback: ["M17 6l-8 6l8 6z", "M7 6v12"],
+  skipnext: ["M7 6l8 6l-8 6z", "M17 6v12"],
   prev: ["M15 6l-6 6l6 6"],
   next: ["M9 6l6 6l-6 6"],
   // up and down: the found one before, after
@@ -458,6 +464,7 @@ const LAZY = {
   stats: "js/stats.js",
   admin: "js/admin.js",
   visitsfb: "js/visits-fb.js",
+  tts: "js/tts.js",
 };
 const lazyLoads = {};
 function need(name) {
