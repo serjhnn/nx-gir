@@ -1126,6 +1126,12 @@ async function book(name, line, found) {
       .concat(data.label || title);
   R.who = h("div", { class: "readwho", lang: "hy" },
     trail.join(" · "));
+  // what the lock screen shows while it is read
+  // aloud (js/tts.js)
+  R.media = {
+    title: pt ? pt.book + " · " + pt.n + "/" + pt.total
+      : trail[trail.length - 1],
+    artist: trail.length > 1 ? trail[0] : "" };
   // the tab: the book (and the part, if there are
   // more), then its author (or the Bible's part
   // and the Bible)

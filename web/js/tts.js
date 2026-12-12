@@ -35,6 +35,8 @@ const T = {
   asked: new Set(), // sentences being made
   speed: 0, // in TTS_SPEEDS
   key: 0, // raised when what was made is dropped
+  keep: null, // the silent loop (ttsSession())
+  meta: "", // the part the lock screen names
 };
 
 // the translation read for the part open, or ""
@@ -66,6 +68,7 @@ function ttsStop() {
     name: "", s: null, at: 0, open: false,
     failed: false, wait: false });
   ttsDrop();
+  ttsSession();
 }
 
 // what was made goes (another speed, another part)
@@ -88,6 +91,7 @@ function ttsHalt() {
 }
 
 function ttsDraw() {
+  ttsSession();
   const b = T.bar;
   if (!b) return;
   b.lang = LANG;
@@ -125,6 +129,62 @@ function ttsDraw() {
       "aria-label": t("tts.close"),
       title: t("tts.close") }));
   ttsLabel();
+}
+
+// The lock screen and the notification (Media
+// Session): the part read, its author, and ⏮ ⏸ ⏭
+// (a sentence back, pause, a sentence on), while
+// the player is open. The sound is Web Audio, which
+// a phone does not count as media: a silent loop
+// in an <audio> (TTS_SILENCE) plays along so that
+// it shows the controls. Called by ttsDraw().
+const TTS_SILENCE = "tts-silence.wav";
+const TTS_ACTIONS = ["play", "pause",
+  "previoustrack", "nexttrack", "stop"];
+function ttsSession() {
+  const ms = navigator.mediaSession;
+  if (T.open && T.on) {
+    if (!T.keep) {
+      T.keep = new Audio(TTS_SILENCE);
+      T.keep.loop = true;
+    }
+    T.keep.play().catch(() => {});
+  } else if (T.keep) T.keep.pause();
+  if (!ms) return;
+  if (!T.open) {
+    ms.metadata = null;
+    ms.playbackState = "none";
+    T.meta = "";
+    ttsActions(null);
+    return;
+  }
+  if (T.meta !== T.name && window.MediaMetadata) {
+    const m = R.media || {};
+    T.meta = T.name;
+    ms.metadata = new MediaMetadata({
+      title: m.title || "", artist: m.artist || "",
+      album: NAME,
+      artwork: [192, 512].map((n) => ({
+        src: "icon-" + n + ".png",
+        sizes: n + "x" + n, type: "image/png" })),
+    });
+  }
+  ms.playbackState = T.on ? "playing" : "paused";
+  ttsActions({ play: ttsPlay, pause: ttsPause,
+    previoustrack: () => ttsSkip(-1),
+    nexttrack: () => ttsSkip(1), stop: ttsClose });
+}
+
+// the lock screen's buttons (none: null)
+function ttsActions(fns) {
+  for (const a of TTS_ACTIONS) {
+    try {
+      navigator.mediaSession.setActionHandler(a,
+        fns ? fns[a] : null);
+    } catch (e) {
+      // a button this browser does not have
+    }
+  }
 }
 
 // the words in the bar: the voice loading, the

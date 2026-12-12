@@ -100,11 +100,19 @@ faster than it is spoken.
    downloaded on first Listen, not in the APK.
 5. [ ] Smaller: the voice in int8 (about 16 MB);
    only if it still sounds as good.
-6. [ ] Better listening: lock-screen controls
-   (Media Session), on to the next part at the
-   end, the speed kept, reading on with the screen
-   off (phones may stop an AudioContext: then an
-   `<audio>` element per sentence).
+6. Better listening:
+   - [x] Reading on with the screen off (seen on
+     a phone, 2026-12-12).
+   - [x] Lock-screen and notification controls
+     (Media Session, `ttsSession()`): the part,
+     its author, ⏮ ⏸ ⏭, stop. Web Audio is not
+     media to a phone, so a silent loop
+     (`web/tts-silence.wav`, 6 s, 48 KB) plays in
+     an `<audio>` while reading. If a phone still
+     shows nothing: play each sentence through an
+     `<audio>` instead of Web Audio.
+   - [ ] On to the next part at the end; the speed
+     kept.
 7. [ ] Count it: `tt` in `viewFields()`,
    `VIEW_MAPS` and the rules.
 8. [x] Features page: "Read aloud".
