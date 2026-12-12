@@ -186,7 +186,8 @@ const UI = {
       + " ջնջում է ամբողջը։ Այցելությունները հաշվվում"
       + " են առանց cookie-ների և առանց այցելուի մասին"
       + " որևէ տվյալի։ Կայքով ուղարկված սխալի"
-      + " հաղորդումը պահվում է Google Firebase-ում,"
+      + " հաղորդումը պահվում է Google Firebase-ում՝"
+      + " ձեր հաշվի հետ,"
       + " որպեսզի կայքի հեղինակը կարդա այն։",
     "nav.privacy": "Գաղտնիություն",
     "pv.title": "Գաղտնիության քաղաքականություն",
@@ -715,10 +716,14 @@ const UI = {
     "r.report": "Հաղորդել սխալի մասին",
     "r.should": "Ինչպես պետք է լինի",
     "r.note": "Մեկնաբանություն, աղբյուր (ըստ ցանկության)",
-    "r.sitehow": "«Ուղարկել կայքով»՝ առանց հաշվի, կարդում"
+    "r.sitehow": "«Ուղարկել կայքով»՝ ձեր հաշվով, կարդում"
       + " է միայն կայքի հեղինակը։ GitHub-ը բացում է նոր"
       + " issue, որը կարող եք կարդալ և ուղարկել (պետք է"
       + " հաշիվ)։",
+    "r.signhow": "Մուտք գործեք (անձի կոճակը վերևում),"
+      + " որպեսզի ուղարկեք անմիջապես կայքով։ GitHub-ը"
+      + " բացում է նոր issue (պետք է հաշիվ), կամ"
+      + " ուղարկեք էլ. փոստով։",
     "r.ghhow": "GitHub-ը բացում է նոր issue, որը կարող եք"
       + " կարդալ և ուղարկել (պետք է հաշիվ)։ Առանց հաշվի՝"
       + " ուղարկեք էլ. փոստով։",
@@ -998,7 +1003,8 @@ const UI = {
       + "all of it. Visits are counted with no "
       + "cookies and nothing about the visitor. An "
       + "error report sent from the site is kept in "
-      + "Google Firebase for the site's author to "
+      + "Google Firebase, with your account, for the "
+      + "site's author to "
       + "read.",
     "nav.privacy": "Privacy",
     "pv.title": "Privacy policy",
@@ -1530,10 +1536,14 @@ const UI = {
     "r.report": "Report an error",
     "r.should": "What it should say",
     "r.note": "Comment, source (optional)",
-    "r.sitehow": "Send from the site needs no account,"
-      + " and only the site's author reads it. GitHub"
+    "r.sitehow": "Send from the site sends it with your"
+      + " account, and only the site's author reads it. GitHub"
       + " opens a new issue for you to read and send"
       + " (an account is needed).",
+    "r.signhow": "Sign in (the person button at the"
+      + " top) to send it straight from the site."
+      + " GitHub opens a new issue (an account is"
+      + " needed), or send it by email.",
     "r.ghhow": "GitHub opens a new issue for you to read"
       + " and send (an account is needed). With no"
       + " account, send it by email.",
@@ -1813,7 +1823,7 @@ const UI = {
       + "считаются без cookie и без каких-либо данных"
       + " о посетителе. Сообщение об ошибке,"
       + " отправленное через сайт, хранится в Google "
-      + "Firebase, чтобы автор сайта его прочёл.",
+      + "Firebase вместе с вашим аккаунтом, чтобы автор сайта его прочёл.",
     "nav.privacy": "Конфиденциальность",
     "pv.title": "Политика конфиденциальности",
     "pv.sub":
@@ -2353,10 +2363,14 @@ const UI = {
     "r.report": "Сообщить об ошибке",
     "r.should": "Как должно быть",
     "r.note": "Комментарий, источник (необязательно)",
-    "r.sitehow": "«Отправить через сайт» не требует"
-      + " аккаунта, и читает это только автор сайта."
+    "r.sitehow": "«Отправить через сайт» отправит от"
+      + " вашего аккаунта, и читает это только автор сайта."
       + " GitHub откроет новый issue, который вы"
       + " прочтёте и отправите (нужен аккаунт).",
+    "r.signhow": "Войдите (кнопка с человеком вверху),"
+      + " чтобы отправить прямо через сайт. GitHub"
+      + " откроет новый issue (нужен аккаунт), или"
+      + " отправьте по почте.",
     "r.ghhow": "GitHub откроет новый issue, который вы"
       + " прочтёте и отправите (нужен аккаунт). Без"
       + " аккаунта отправьте по почте.",

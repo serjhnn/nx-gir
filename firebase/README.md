@@ -22,10 +22,12 @@ project `nxgir-b55d0`.
   `web/js/part.js`), raised by 1 to 10.
 - `messages/<id>`: the error reports readers
   send from the site (`sendMessage()` in
-  `web/js/core.js`): anyone may create one, of
-  known fields and lengths (`message()`, as
-  `MSG_MAX`), its time the server's; only the
-  admin reads and deletes them (on `/admin`).
+  `web/js/core.js`): a reader signed in may
+  create one, with their own uid, of known fields
+  and lengths (`message()`, as `MSG_MAX`), its
+  time the server's; only the admin reads and
+  deletes them (on `/admin`, with the sender's
+  profile).
 - `firebase.json`, `.firebaserc`: for the Firebase
   CLI.
 

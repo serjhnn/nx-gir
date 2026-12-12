@@ -373,15 +373,19 @@ static site.
   `msgBody()`, `MSG_MAX` in `js/core.js`; the
   rules' `message()` in `firebase/firestore.rules`,
   equal lengths): a new document
-  `messages/<id>` by `documents:commit`, no
-  account, the time set by the server; on the
-  published site only (`ACCOUNTS`). From the
-  reader's error report (`reportError()`, its
-  first button, the text of `reportText()`; the
-  hint under the boxes `r.sitehow`). A form Write
+  `messages/<id>` by `documents:commit` (`call()`
+  in `js/account.js`), the time set by the
+  server, the sender's `uid`: for a reader signed
+  in only (`signedIn()`; the rules check the uid).
+  From the reader's error report (`reportError()`,
+  its first button, the text of `reportText()`;
+  the hint under the boxes `r.sitehow`, or, not
+  signed in, `r.signhow`, which tells how to sign
+  in). A form Write
   to us on `/about` was made and left out
   (`messageForm()`, in the history). Read on `/admin`
-  (`adminInbox()`: the newest first, those newer
+  (`adminInbox()`: the newest first, who sent each
+  from their profile (`adminSender()`), those newer
   than the last look in this browser marked,
   `AD_SEEN`; each can be deleted). Tested in
   `tests/test_stats.py` (the rules in the

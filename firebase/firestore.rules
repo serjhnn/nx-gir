@@ -57,8 +57,9 @@ service cloud.firestore {
     }
 
     // a message to the site's author (sendMessage()
-    // in web/js/core.js): anyone may write a new
-    // one, only the admin reads or deletes them
+    // in web/js/core.js): a reader signed in may
+    // write a new one, as themself (uid); only the
+    // admin reads or deletes them
     match /messages/{id} {
       allow get, list, delete: if admin();
       allow create: if message(request.resource.data);
@@ -155,12 +156,12 @@ service cloud.firestore {
 
     // MSG_MAX in web/js/core.js: the same lengths
     function message(d) {
-      return d.keys().hasOnly(['text', 'name',
-          'reply', 'page', 'lang', 'kind', 't'])
+      return request.auth != null
+        && d.keys().hasOnly(['text', 'page', 'lang',
+          'kind', 't', 'uid'])
+        && d.uid == request.auth.uid
         && d.text is string && d.text.size() > 0
         && d.text.size() <= 5000
-        && short(d, 'name', 100)
-        && short(d, 'reply', 200)
         && short(d, 'page', 500)
         && short(d, 'lang', 8)
         && d.kind in ['msg', 'error']

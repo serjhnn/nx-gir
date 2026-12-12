@@ -173,7 +173,7 @@ async function adminUsers(list) {
 const AD_SEEN = "nxgir-ad-seen";
 
 // every message, the newest first: [{id, text,
-// name, reply, page, lang, kind, t}]
+// page, lang, kind, uid, t}]
 async function adminMessages() {
   await need("account");
   const out = [];
@@ -198,29 +198,29 @@ function adminMessage(doc) {
   const s = (k) => (f[k] && f[k].stringValue) || "";
   const at = f.t && f.t.timestampValue;
   return { id: doc.name.split("/").pop(),
-    text: s("text"), name: s("name"),
-    reply: s("reply"), page: s("page"),
+    text: s("text"), page: s("page"),
     lang: s("lang"), kind: s("kind") || "msg",
+    uid: s("uid"),
     t: at ? Date.parse(at) : 0 };
 }
 
-// a reply address as a link: an e-mail, a web
-// address, else the text
-function adminReply(r) {
-  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(r)) {
-    return h("a", { href: "mailto:" + r }, r);
-  }
-  if (/^https?:\/\/\S+$/.test(r)) {
-    return h("a", { href: r, target: "_blank",
-      rel: "noopener" }, r);
-  }
-  return r;
+// who sent a message: their name and e-mail (a
+// link to write back), else their uid
+function adminSender(uid, p) {
+  if (!uid) return null;
+  return h("p", { class: "ad-who" },
+    p && p.name ? h("b", {}, p.name) : null,
+    p && p.name && p.email ? " · " : null,
+    p && p.email ? h("a", { href: "mailto:"
+      + p.email }, p.email) : null,
+    !p ? h("code", {}, uid) : null);
 }
 
 // the messages' card: the new ones marked, each
-// with who, when, where from, and a button that
-// deletes it
-async function adminInbox(list) {
+// with who (their profile, by uid: people, a list
+// of adminProfiles(), or an error), when, where
+// from, and a button that deletes it
+async function adminInbox(list, people) {
   await need("visits");
   let seen = 0;
   try {
@@ -228,6 +228,8 @@ async function adminInbox(list) {
     localStorage.setItem(AD_SEEN, String(Date.now()));
   } catch (e) {}
   const fresh = list.filter((m) => m.t > seen).length;
+  const who = new Map(Array.isArray(people)
+    ? people.map((p) => [p.uid, p]) : []);
   const ol = h("ol", { class: "ad-msgs" });
   const item = (m) => {
     const del = h("button", { type: "button",
@@ -241,10 +243,7 @@ async function adminInbox(list) {
         + (m.t ? new Date(m.t).toTimeString()
           .slice(0, 5) : "")
         + (m.lang ? " · " + m.lang : ""))),
-    m.name || m.reply ? h("p", { class: "ad-who" },
-      m.name ? h("b", {}, m.name) : null,
-      m.name && m.reply ? " · " : null,
-      m.reply ? adminReply(m.reply) : null) : null,
+    adminSender(m.uid, who.get(m.uid)),
     h("p", { class: "ad-msg-text" }, m.text),
     m.page ? h("p", {}, h("small", {},
       m.page.startsWith("http")
@@ -356,7 +355,7 @@ async function adminPage() {
         h("div", { class: "term-head" },
           h("h2", {}, t("ad.msgs"))),
         note(t("ad.fail", msgs.message)))
-      : await adminInbox(msgs),
+      : await adminInbox(msgs, list),
     await adminVisits(v),
     list instanceof Error
       ? h("section", { class: "vs-sec" },

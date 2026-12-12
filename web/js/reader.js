@@ -384,10 +384,9 @@ function reportError() {
     "aria-label": t("r.fix") });
   const note = h("textarea", { rows: "3",
     "aria-label": t("r.comment") });
-  // on the published site: straight from here
-  // (sendMessage() in js/core.js), the first
-  // choice; else GitHub
-  const here = ACCOUNTS ? h("button", { type: "button",
+  // signed in: straight from here (sendMessage()
+  // in js/core.js), the first choice; else GitHub
+  const here = signedIn() ? h("button", { type: "button",
     class: "icon-btn primary" }, t("r.send")) : null;
   const send = h("a", { class: here ? "icon-btn"
     : "icon-btn primary",
@@ -448,7 +447,8 @@ function reportError() {
     h("label", { class: "rep-label" },
       t("r.note"), note),
     h("p", { class: "none" },
-      t(here ? "r.sitehow" : "r.ghhow")),
+      t(here ? "r.sitehow" : ACCOUNTS ? "r.signhow"
+        : "r.ghhow")),
     h("div", { class: "actions" }, here, send, mail,
       cancel),
     said);

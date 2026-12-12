@@ -703,18 +703,20 @@ function statSend(body) {
 // report of the reader, sent from the site
 // (reportError() in js/reader.js). A new document
 // of messages/ in Firestore, its time set by the
-// server; anyone may write one, only the admin
-// reads them (/admin; firestore.rules, message()).
-// The longest each field may be, as in the rules:
-const MSG_MAX = { text: 5000, name: 100,
-  reply: 200, page: 500, lang: 8 };
+// server, with the uid of the reader who sent it:
+// only a reader signed in may write one, only the
+// admin reads them (/admin; firestore.rules,
+// message()). The longest each field may be, as
+// in the rules:
+const MSG_MAX = { text: 5000, page: 500, lang: 8 };
 
 // the request (documents:commit) that saves m
-// ({text, name, reply, page, kind}) as
-// messages/<id>; only a new one (exists: false)
-function msgBody(m, id) {
+// ({text, page, kind}) as messages/<id>, sent by
+// uid; only a new one (exists: false)
+function msgBody(m, id, uid) {
   const fields = { kind: { stringValue:
-    m.kind === "error" ? "error" : "msg" } };
+    m.kind === "error" ? "error" : "msg" },
+  uid: { stringValue: uid } };
   for (const [k, most] of Object.entries(MSG_MAX)) {
     const v = String(m[k] || "").trim()
       .slice(0, most);
@@ -738,15 +740,18 @@ function msgId() {
     .join("");
 }
 
-// send m; true once it is saved
+// send m as the reader signed in (call() in
+// js/account.js); true once it is saved
 async function sendMessage(m) {
-  if (!ACCOUNTS) return false;
+  if (!signedIn()) return false;
   try {
-    const r = await fetch(STAT_URL, { method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(msgBody({ lang: LANG,
-        ...m }, msgId())) });
-    return r.ok;
+    await need("account");
+    await accountReady();
+    const user = acc.auth.currentUser;
+    if (!user) return false;
+    await call("POST", ":commit", msgBody({
+      lang: LANG, ...m }, msgId(), user.uid));
+    return true;
   } catch (e) {
     return false;
   }
