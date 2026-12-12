@@ -447,7 +447,8 @@ function reportError() {
       t("r.should"), fix),
     h("label", { class: "rep-label" },
       t("r.note"), note),
-    h("p", { class: "none" }, t("r.ghhow")),
+    h("p", { class: "none" },
+      t(here ? "r.sitehow" : "r.ghhow")),
     h("div", { class: "actions" }, here, send, mail,
       cancel),
     said);

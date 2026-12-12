@@ -157,6 +157,6 @@ Tap the search box and your saved searches open under it, then the recent ones, 
 
 The Privacy page, linked from the footer and the About page, says in plain words what the site and the Android app keep about you, and how to delete it: the app sends nothing anywhere, and the site keeps your notes only if you sign in.
 
-## Write to us
+## Errors sent from the site
 
-The About page has a form, Write to us: type a question, an idea or a mistake you found, add your name and how to answer you if you like, and press Send. No account and no mail program are needed, and only the site's author reads it. In a book, Report an error has the same: Send from the site sends the line, its place and your correction, beside the ways by GitHub and by email.
+In a book, Report an error now has Send from the site: it sends the line, its place and your correction straight to the site's author, with no account and no mail program, beside the ways by GitHub and by email.

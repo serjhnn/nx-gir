@@ -699,9 +699,8 @@ function statSend(body) {
   } catch (e) {}
 }
 
-// A message to the site's author: the form Write
-// to us (/about/contacts, messageForm() in
-// js/news.js) and the error report of the reader
+// A message to the site's author: the error
+// report of the reader, sent from the site
 // (reportError() in js/reader.js). A new document
 // of messages/ in Firestore, its time set by the
 // server; anyone may write one, only the admin

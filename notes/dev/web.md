@@ -375,13 +375,12 @@ static site.
   equal lengths): a new document
   `messages/<id>` by `documents:commit`, no
   account, the time set by the server; on the
-  published site only (`ACCOUNTS`). From Write to
-  us under the contacts of `/about`
-  (`messageForm()` in `js/news.js`; a hidden
-  field, `.msg-hp`, catches programs: told it
-  went, nothing sent) and from the reader's error
-  report (`reportError()`, its first button, the
-  text of `reportText()`). Read on `/admin`
+  published site only (`ACCOUNTS`). From the
+  reader's error report (`reportError()`, its
+  first button, the text of `reportText()`; the
+  hint under the boxes `r.sitehow`). A form Write
+  to us on `/about` was made and left out
+  (`messageForm()`, in the history). Read on `/admin`
   (`adminInbox()`: the newest first, those newer
   than the last look in this browser marked,
   `AD_SEEN`; each can be deleted). Tested in
