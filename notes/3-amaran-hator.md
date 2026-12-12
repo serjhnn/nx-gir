@@ -22,7 +22,7 @@ closing prayer with the doxology.
 
 ## How to do the next part
 
-Parts 1–16 are done. To do part N (17 next):
+Parts 1–17 are done. To do part N (18 next):
 
 1. Split the Grabar into sentences in place (the
    file from Digilib has long paragraphs):
@@ -1302,6 +1302,79 @@ of God. One `։` had no space after it.
   the feast; why it is kept on a Sunday (five
   reasons). A closing prayer to the Virgin.
 
+## Part 17 · ԳԼՈՒԽ ՃԼԱ-ՃԼԵ (sermons 131–135)
+
+One chapter group, 914 lines: five sermons on
+the Mother of God (three headed «Յայլմէ
+քարոզ», "from another", two «Նորին»). No `։`
+lacked a space after it.
+
+- ՃԼԱ (line 5): Prov 31:14, "she is like the
+  merchants' ships". The Virgin as the rainbow
+  (five reasons: seen in cloud, not in drought;
+  three colours; the sign of peace with Noah;
+  the bow turned up, the string toward us); then
+  as a ship in ten reasons: a merchant ship, not
+  a warship; shut below, open above (Noah's
+  ark); sails on bitter water, not sweet; the
+  dragon that hunts the sail; Solomon's ships of
+  Tarshish with gold, silver, ivory, peacocks
+  and apes; dry light wood, a mast and a sail;
+  six perils of the sea; four anchors (Paul's
+  ship); the mast of humility and the siren
+  (a sea beast, woman above, eagle's claws
+  below); the castle in the stern, the
+  pilgrims' ship to Jerusalem, the small boat
+  tied to the great one.
+- ՃԼԲ (line 154): the Dormition and the
+  Annunciation, Song 4:12 (given as «Մտի ի
+  պարտէզ իմ»). The Virgin as Eden (the third
+  day; above the flood); the king's garden in
+  three parts; the lost thing sought where it
+  was lost; five things a royal garden needs
+  (a double wall, a sealed spring, herbs, sweet
+  air, flowers: violet, rose, narcissus, lily);
+  its three properties: birds (eight prophets
+  who sang of her), fruits, mild air; the
+  Virgin as the spring of gardens in three
+  reasons; the silver cord and the golden bowl
+  (Eccl 12:6).
+- ՃԼԳ (line 344): the Dormition, Rev 12:1, the
+  woman clothed with the sun. David bringing the
+  ark; the queen's throne, footstool, robe and
+  crown; six proofs she is in heaven body and
+  soul (vapours, the Lord's honour to His mother,
+  John, the measure, Eden, the cloth); twelve
+  stars, twelve glories; Abimelech and the
+  millstone; the fishermen's golden table and
+  the seven sages; the Queen of the South. Then
+  a long litany of her titles and a prayer
+  (lines 424–516).
+- ՃԼԴ (line 518): the Dormition, Song 4:12,
+  "a garden enclosed, a spring sealed". Adam's
+  twelve gifts, lost by Eve, given back by the
+  Virgin; the Church above Adam and the angels
+  (four ways each); the verse read six ways;
+  the door of Ezekiel; the north and south winds
+  (six works each); her life (the temple at
+  three, Joseph at fourteen, sixty years), the
+  rule of 36 and 60 prostrations a day, the
+  burial in Gethsemane and the third day. A
+  prayer for the world.
+- ՃԼԵ (line 716): her Nativity (8 September),
+  Luke 1:35, and Prov 11:30 "the tree of life".
+  Ten reasons for the tree; her parents
+  (Joachim of David's line, Anna daughter of
+  the priest Matthan, her sisters Mary and
+  Sovie); the story (Abiathar turns Joachim
+  away, the angel, seven steps at six months,
+  the temple at three, the rods and Joseph);
+  the two cleansings by the Spirit (in the
+  womb, and at fourteen), free of original sin
+  from her ensoulment; why a daughter, better
+  than sons (four reasons); four joys. A
+  closing greeting with Gabriel.
+
 ## Notes on the text
 
 - The Digilib text has many misprints; repeated
@@ -1596,3 +1669,35 @@ of God. One `։` had no space after it.
   the sense. Words added in parentheses where a
   verb is missing: lines 277, 376, 378, 485,
   511, 921.
+- Part 17 has many misprints, translated as the
+  word meant: line 13 «ալ» (այլ), line 55
+  «հատի» (հոտի, as in line 54), 85 «բարկութեամբ»
+  (բարութեամբ), 142 «նման» (մնան), 204
+  «ուրրգազանք լկարեն» (ուր գազանք ոչ կարեն),
+  238 «կոտն» (հոտն), 383 «տտամբն» (tail), 627
+  «եկիրս» (երկիրս), 630 «ախեալ» (փակեալ), 723
+  «մազ» (մեզ), 739 «եւ ն» (կոյսն).
+- Part 17 line 59 reads «հաշտութիւն աշխարհիս»
+  (peace with the world) where «հեշտութիւն»
+  (pleasure) may be meant; translated as it
+  stands.
+- Part 17 garbled lines, translated by the
+  sense: 72 «զցաք ոսկւով» (as "covered with
+  gold"), 104 «երբէք հոգայ» (as "was never
+  wrecked"), 194 «ի քնիշտ ջհտնոյն» (as "sought
+  elsewhere", after line 193), 218 «մատնէ
+  հարեն» (as "seal with a ring"), 225, 283
+  ("three ranks; three of the bishops", kept as
+  it stands), 304 «Եւ սուրբք են անպտուղ» (as
+  "these are fruitless"), 500, 547, 558, 885
+  («ճշմարիտ տօր»), 901 «մեցուցեալ» (as
+  "nurtured").
+- Part 17 repeats a clause at line 101 and a
+  whole line at 296–297; line 163 repeats
+  «պահեաց»; kept. Line 349 closes a quotation
+  it never opened; kept.
+- Part 17 line 780 has Rebekah bear Joseph
+  (Rachel is meant); translated as it stands.
+- Part 17 line 762 tells Salome the midwife
+  apart from the mother of Zebedee's sons:
+  «զԵբեթեայ» is read as Zebedee.
