@@ -11,16 +11,6 @@
 // the blocks of a day's bar, low to high
 const SPARK = "▁▂▃▄▅▆▇█";
 
-// a bar of n out of max, drawn by the style sheet
-// from --w (the share of the longest, 0 to 1)
-function termBar(n, max) {
-  // none: an empty track, no sliver
-  const el = h("span", { class: n ? "term-bar"
-    : "term-bar none", "aria-hidden": "true" });
-  el.style.setProperty("--w", max ? n / max : 0);
-  return el;
-}
-
 // a day as one block, its height its count
 function spark(days) {
   const max = Math.max(0, ...days.map((d) => d[1]));
@@ -28,12 +18,6 @@ function spark(days) {
     ? SPARK[Math.min(SPARK.length - 1,
       Math.floor(n / max * SPARK.length))]
     : " ").join("");
-}
-
-// n of all as a share: "65%", "<1%"
-function share(n, all) {
-  const p = all ? Math.round(100 * n / all) : 0;
-  return p || !n ? p + "%" : "<1%";
 }
 
 // the choices of the switches at the top (counts
@@ -53,25 +37,6 @@ function termKeep(name, on) {
     if (on) localStorage.setItem(TERM_KEYS[name], "1");
     else localStorage.removeItem(TERM_KEYS[name]);
   } catch (e) {}
-}
-
-// rows of label, bar and number, aligned; with
-// pct, each number as a percentage: of the first
-// row (of, "first": how many of those who began
-// got so far) or of them all
-function termRows(rows, pct, of) {
-  const max = Math.max(0, ...rows.map((r) => r[1]));
-  const all = of === "first" ? (rows[0] || [0, 0])[1]
-    : rows.reduce((s, r) => s + r[1], 0);
-  return h("div", { class: "term-rows bars" },
-    ...rows.flatMap(([label, n]) => [
-      // a long one cut by the style sheet, whole
-      // in its title
-      h("span", { class: "term-label", title: label },
-        label),
-      termBar(n, max),
-      h("span", { class: "term-n" },
-        pct ? share(n, all) : String(n))]));
 }
 
 // The time read, at least, from the marks of

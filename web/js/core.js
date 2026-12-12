@@ -46,6 +46,44 @@ function h(tag, attrs, ...kids) {
   return el;
 }
 
+// the bars of the pages of numbers (/visits,
+// /visits-firebase, /admin; .term in style.css)
+
+// a bar of n out of max, drawn by the style sheet
+// from --w (the share of the longest, 0 to 1)
+function termBar(n, max) {
+  // none: an empty track, no sliver
+  const el = h("span", { class: n ? "term-bar"
+    : "term-bar none", "aria-hidden": "true" });
+  el.style.setProperty("--w", max ? n / max : 0);
+  return el;
+}
+
+// n of all as a share: "65%", "<1%"
+function share(n, all) {
+  const p = all ? Math.round(100 * n / all) : 0;
+  return p || !n ? p + "%" : "<1%";
+}
+
+// rows of label, bar and number, aligned; with
+// pct, each number as a percentage: of the first
+// row (of, "first": how many of those who began
+// got so far) or of them all
+function termRows(rows, pct, of) {
+  const max = Math.max(0, ...rows.map((r) => r[1]));
+  const all = of === "first" ? (rows[0] || [0, 0])[1]
+    : rows.reduce((s, r) => s + r[1], 0);
+  return h("div", { class: "term-rows bars" },
+    ...rows.flatMap(([label, n]) => [
+      // a long one cut by the style sheet, whole
+      // in its title
+      h("span", { class: "term-label", title: label },
+        label),
+      termBar(n, max),
+      h("span", { class: "term-n" },
+        pct ? share(n, all) : String(n))]));
+}
+
 // -- addresses --
 // A page is a path under its language (i18n.js):
 // /hy/library, /en/read/<book>?line=3. The code
