@@ -498,6 +498,9 @@ const STATIC = window.NXGIR_STATIC === true;
 // only, not in the app or a copy read offline
 const ACCOUNTS = STATIC
   && window.NXGIR_ACCOUNTS === true;
+// reading aloud (js/tts.js): where the voice is,
+// the published site (not the app) and nxgir web
+const TTS_ON = !STATIC || window.NXGIR_TTS === true;
 // this build of the published copy: after each
 // file's address, so that a browser never mixes
 // this app.js with data of another build

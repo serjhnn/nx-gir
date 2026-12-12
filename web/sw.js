@@ -15,6 +15,12 @@ const META = "nxgir-meta";
 // not kept: these must always come from the network
 const FRESH = ["sw.js", "offline.json", "download.json",
   "nxgir-site.zip"];
+// reading aloud (web/tts-worker.js) keeps the
+// voice in a cache of its own (nxgir-tts-...), kept
+// from build to build; its files (tts/, 75 MB) are
+// not kept here a second time
+const TTS = "nxgir-tts-";
+const TTS_DIR = "tts/";
 // opened at once: what the first screen needs
 // the app's scripts, those loaded later too (kept at
 // once, so search opens with no network): the build
@@ -116,7 +122,8 @@ async function warm(cache) {
   for (const k of await caches.keys()) {
     if (k === NAME || k === META
       || !k.startsWith("nxgir-")
-      || k.startsWith("nxgir-covers-")) continue;
+      || k.startsWith("nxgir-covers-")
+      || k.startsWith(TTS)) continue;
     for (const req of await (await caches.open(k))
       .keys()) {
       if (!req.url.includes("/data/book/")) {
@@ -157,7 +164,8 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil((async () => {
     for (const k of await caches.keys()) {
-      if (k !== NAME && k !== META) {
+      if (k !== NAME && k !== META
+        && !k.startsWith(TTS)) {
         await caches.delete(k);
       }
     }
@@ -277,5 +285,7 @@ self.addEventListener("fetch", (e) => {
   if (url.origin !== location.origin) return;
   const file = url.pathname.split("/").pop();
   if (FRESH.includes(file)) return;
+  const tts = new URL(TTS_DIR, self.registration.scope);
+  if (url.pathname.startsWith(tts.pathname)) return;
   e.respondWith(answer(req));
 });

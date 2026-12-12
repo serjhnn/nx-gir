@@ -347,6 +347,18 @@ function contactTable() {
     h("ul", {}, contactRows().map(tile)));
 }
 
+// reading aloud (notes/tts.md): where the voice and
+// eSpeak NG come from; names, not words to translate
+const VOICE_LINKS = [
+  ["davit312/piper-TTS-Armenian",
+    "https://huggingface.co/davit312/piper-TTS-Armenian"],
+  ["Piper: hy_AM-gor-medium",
+    "https://huggingface.co/rhasspy/piper-voices/"
+    + "tree/main/hy/hy_AM/gor/medium"],
+  ["eSpeak NG",
+    "https://github.com/espeak-ng/espeak-ng"],
+];
+
 function aboutPage(at) {
   document.title = t("ab.title") + " · " + NAME;
   const contacts = contactTable();
@@ -360,7 +372,12 @@ function aboutPage(at) {
     h("p", {}, named(t("ab." + k + ".t"))),
     k === "privacy" ? h("p", {},
       h("a", { href: "/privacy" },
-        t("ab.privacy.more"))) : null);
+        t("ab.privacy.more"))) : null,
+    // the voice's and eSpeak's sources (their
+    // licenses ask for them)
+    k === "voice" ? h("p", { class: "ab-links" },
+      ...VOICE_LINKS.map(([name, href]) =>
+        h("a", { href, lang: "en" }, name))) : null);
   show(
     h("p", { class: "crumbs" },
       h("a", { href: "/" }, t("home"))),
@@ -370,7 +387,8 @@ function aboutPage(at) {
     devBanner(),
     h("ul", { class: "features" },
       ["what", "name", "do", "open",
-        "privacy"].map(part)),
+        TTS_ON ? "voice" : "", "privacy"]
+        .filter(Boolean).map(part)),
     h("p", { class: "cta" },
       h("a", { class: "cta-main", href: "/contribute" },
         t("foot.join")),

@@ -296,9 +296,9 @@ function settingsPage() {
         sw(t("r.bars"), view.hideBars,
           () => set({ hideBars: !view.hideBars }),
           t("set.barsnote")),
-        sw(t("set.tts"), view.tts,
+        TTS_ON ? sw(t("set.tts"), view.tts,
           () => set({ tts: !view.tts }),
-          t("set.ttsnote"))),
+          t("set.ttsnote")) : null),
       // the site's numbers: its own page
       part(t("set.site"),
         h("a", { class: "set-row",

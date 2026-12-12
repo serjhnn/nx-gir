@@ -1185,7 +1185,7 @@ async function book(name, line, found) {
   stir();
   savePos();
   // the Listen button (js/tts.js)
-  if (view.tts) {
+  if (TTS_ON && view.tts) {
     need("tts").then(() => {
       if (R.name === name) ttsMount();
     }, () => {});

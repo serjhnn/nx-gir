@@ -206,6 +206,8 @@ STATIC_JS = (
     "// the published copy: app.js reads data/\n"
     "window.NXGIR_STATIC = true;\n"
 )
+# the voice of reading aloud (scripts/fetch-tts.py)
+TTS_VOICE = "hy_AM-gor-medium.onnx"
 # the offline copy: a zip of the site (offline_zip())
 ZIP = "nxgir-site.zip"
 # the languages of the pages (LANGS in web/i18n.js),
@@ -220,6 +222,9 @@ NOT_OFFLINE = tuple(f"{x}/" for x in LANGS) + (
     "offline.json",
     # the sign-in (js/account.js) needs the network
     "vendor/firebase/",
+    # reading aloud: the voice, 75 MB, fetched when
+    # first asked for (web/tts-worker.js)
+    "tts/",
 )
 # not saved by "Save for offline" either (sw.js)
 NOT_SAVED = NOT_OFFLINE + (
@@ -274,6 +279,13 @@ def pages(
         # sign in (js/account.js): not in a copy read
         # with no network (offline_static())
         + "window.NXGIR_ACCOUNTS = true;\n"
+        # reading aloud, when the voice is there
+        # (scripts/fetch-tts.py; not in the app)
+        + (
+            "window.NXGIR_TTS = true;\n"
+            if (out / "tts" / TTS_VOICE).is_file()
+            else ""
+        )
         + lazy_versions(out)
         + count,
         encoding="utf-8",

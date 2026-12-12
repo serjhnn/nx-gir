@@ -39,7 +39,7 @@ const T = {
 
 // the translation read for the part open, or ""
 function ttsName() {
-  if (!view.tts || !R.opening) return "";
+  if (!TTS_ON || !view.tts || !R.opening) return "";
   const tr = "ashkharhabar/";
   if (R.opening.startsWith(tr)) return R.opening;
   const p = R.par && R.par.name;

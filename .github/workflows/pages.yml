@@ -44,6 +44,13 @@ jobs:
             playwright@1.55.0
           scripts/node_modules/.bin/playwright install \
             --with-deps chromium
+      # reading aloud: the voice and ONNX Runtime
+      # Web (75 MB, not in git), kept between runs
+      - uses: actions/cache@v4
+        with:
+          path: web/tts
+          key: tts-${{ hashFiles('scripts/fetch-tts.py') }}
+      - run: python3 scripts/fetch-tts.py
       # the token reads the visit counter's numbers
       # (repository secret); without it the build
       # keeps the list published last

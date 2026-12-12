@@ -9151,3 +9151,9 @@ body.kbd .tts {
     bottom: calc(var(--tabbar) + 12px);
   }
 }
+/* the About page's links to the voice's sources */
+.ab-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+}

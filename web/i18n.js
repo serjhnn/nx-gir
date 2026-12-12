@@ -169,6 +169,16 @@ const UI = {
       + "մեքենայական սևագրեր. դրանք նշված են, մինչև "
       + "մարդը վերանայի։ Կոդը և տեքստերը GitHub-ում "
       + "են, և ցանկացողը կարող է օգնել։",
+    "ab.voice.h": "Բարձրաձայն ընթերցման ձայնը",
+    "ab.voice.t":
+      "Ձայնը davit312-ի piper-TTS-Armenian-ն է "
+      + "(GPL 2.0), որը Piper-ում կոչվում է "
+      + "hy_AM-gor-medium։ Տեքստը հնչյունների է "
+      + "վերածում eSpeak NG-ն (GPL 3)՝ միայն իր հայերեն "
+      + "տվյալներով, զննարկչի համար կառուցված "
+      + "(կառուցման ձևը մեր կոդում է)։ Երկուսն էլ "
+      + "աշխատում են ձեր զննարկչում՝ իրենց "
+      + "լիցենզիաներով, ձայնը՝ անփոփոխ։",
     "ab.privacy.h": "Ձեր տվյալները",
     "ab.privacy.t":
       "Առանց հաշվի ձեր էջանիշները, նշումները, "
@@ -991,6 +1001,15 @@ const UI = {
       + "such until a person reviews them. The code "
       + "and the texts are on GitHub, and anyone can "
       + "help.",
+    "ab.voice.h": "The voice that reads aloud",
+    "ab.voice.t":
+      "The voice is davit312's piper-TTS-Armenian "
+      + "(GPL 2.0), named hy_AM-gor-medium in Piper. "
+      + "eSpeak NG (GPL 3) turns the text into "
+      + "sounds, built for the browser with only its "
+      + "Armenian data (how is in our code). Both run "
+      + "in your browser under their own licenses; "
+      + "the voice is shared unchanged.",
     "ab.privacy.h": "Your data",
     "ab.privacy.t":
       "Without an account, your bookmarks, notes, "
@@ -1814,6 +1833,15 @@ const UI = {
       + "черновики; они помечены, пока их не "
       + "проверит человек. Код и тексты лежат на "
       + "GitHub, помочь может каждый.",
+    "ab.voice.h": "Голос для чтения вслух",
+    "ab.voice.t":
+      "Голос — piper-TTS-Armenian от davit312 "
+      + "(GPL 2.0), в Piper он называется "
+      + "hy_AM-gor-medium. Текст в звуки превращает "
+      + "eSpeak NG (GPL 3), собранный для браузера "
+      + "только с армянскими данными (как — в нашем "
+      + "коде). Оба работают в вашем браузере под "
+      + "своими лицензиями; голос — без изменений.",
     "ab.privacy.h": "Ваши данные",
     "ab.privacy.t":
       "Без аккаунта ваши закладки, заметки, "

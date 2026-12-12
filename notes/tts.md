@@ -82,14 +82,20 @@ faster than it is spoken.
 1. [x] Engine and player in `nxgir web` (this).
 2. [x] eSpeak in the page: no server, no files
    made by the build; any text can be read.
-3. [ ] The published site: `pages.yml` runs
-   `fetch-tts.py` so the site gets `tts/`; `tts/`
-   out of `offline.json` and the zip
-   (`NOT_SAVED`, `NOT_OFFLINE`): the worker keeps
-   it itself. GitHub Pages: no CSP header there;
-   files up to 100 MB are fine. Then measure on a
-   real phone: download, the first sentence, a
-   page of reading, battery.
+3. [x] The published site: `pages.yml` runs
+   `fetch-tts.py` (kept by actions/cache), so the
+   site gets `tts/`, and `static.js` gets
+   `NXGIR_TTS` (`TTS_ON` in `js/core.js`: the
+   switch and the button only where the voice is).
+   `tts/` is out of `offline.json`, the zip and
+   the app (`NOT_OFFLINE`). `sw.js` neither keeps
+   `tts/` nor drops the cache `nxgir-tts-...` of
+   the worker on a new build. Credits on the About
+   page (`ab.voice.*`, `VOICE_LINKS` in
+   `js/news.js`). Tested on a built copy with
+   `scripts/serve-pages.js`. Still to do: measure
+   on a real phone (download, the first sentence,
+   a page of reading, battery).
 4. [ ] The Android app (`app/`): the voice
    downloaded on first Listen, not in the APK.
 5. [ ] Smaller: the voice in int8 (about 16 MB);
@@ -101,9 +107,7 @@ faster than it is spoken.
    `<audio>` element per sentence).
 7. [ ] Count it: `tt` in `viewFields()`,
    `VIEW_MAPS` and the rules.
-8. [ ] Features page: move
-   `features/drafts/read-aloud.*.md` up once it is
-   on the site.
+8. [x] Features page: "Read aloud".
 9. [ ] Grabar: our own voice (a few hours of
    Grabar read by one reader, fine-tuned once on a
    free GPU, then CPU only), or recordings.
