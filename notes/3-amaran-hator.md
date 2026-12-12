@@ -22,7 +22,7 @@ closing prayer with the doxology.
 
 ## How to do the next part
 
-Parts 1–17 are done. To do part N (18 next):
+Parts 1–18 are done. To do part N (19 next):
 
 1. Split the Grabar into sentences in place (the
    file from Digilib has long paragraphs):
@@ -1375,6 +1375,117 @@ lacked a space after it.
   than sons (four reasons); four joys. A
   closing greeting with Gabriel.
 
+## Part 18 · ԳԼՈՒԽ ՃԼԶ-ՃԽ and ՃԽԱ-ՃԽԵ (sermons 136–145)
+
+Two chapter groups, 1,402 lines: five sermons on
+the Holy Cross and the Church, four on the
+martyrs and All Saints, one on the archangels.
+No `։` lacked a space after it. Sermon ՃԽԴ is
+headed «Յայլմէ քարոզ», "from another".
+
+- ՃԼԶ (line 5): the Exaltation of the Cross,
+  Prov 3:18, "a tree of life". Wisdom, power
+  and immortality (the Trisagion); "as the
+  Lord"; the four words of 1 Cor 1:30
+  (wisdom, justice, salvation, holiness) from
+  the power, matter, shape and use of the
+  cross. Then the feast (lines 99–125): the
+  lame boy, the Jews hide the cross,
+  Patronike wife of Claudius, the relic
+  passed to Hripsime and Gayane, the cross of
+  Varag, Helena and Judas-Cyril, 14 September,
+  Khachverats.
+- ՃԼԷ (line 127): John 3:14. Moses' rod that
+  became a snake, read ten ways; the bronze
+  snake, ten ways; ten questions on the cross
+  (why other materials, the four woods,
+  blessing and anointing, worship of the
+  matter, the blood stays on it, the wood or
+  the shape at the Second Coming); ten proofs
+  that the cross is incorruptible.
+- ՃԼԸ (line 268): 1 Cor 1:18. The cross folly
+  to unbelievers; strength shown through trial
+  (the three youths, Jonah); the cross a sign
+  of contradiction in four ways; why God
+  became man (Satan's charge); "condemned sin
+  in the flesh" five ways; "the likeness of
+  sinful flesh" ten ways; six salvations; what
+  "cross" means; ten reasons for four arms; a
+  litany «Խաչն՝ ...» (lines 382–404).
+- ՃԼԹ (line 408): on the Church, Zech 3:9, the
+  stone with seven eyes. Zerubbabel as the
+  Branch and his seven helpers; Christ the
+  Branch, rising in ten ways; the stone three
+  ways (Christ and the seven gifts, the seven
+  sacraments, the fourteen articles of faith);
+  the lampstand and two olive trees; Zech
+  3:1–2, Joshua and Satan at his right hand
+  (Sadayel), the double rebuke.
+- ՃԽ (line 522): Gen 28:12, Jacob's ladder.
+  The stone at Bethel as the stone cut without
+  hands, the rock in the desert, Moses' stone
+  against Amalek, Joshua's stone; the
+  foundation of the earth, the Church and the
+  faith (the hundredfold of the saints); the
+  ladder as virtues, as the spheres, as the
+  Cross; three descents (to Syria, Egypt,
+  Babylon); "the house of God and the gate of
+  heaven" four ways; the stone anointed, later
+  the lid of Christ's tomb.
+- ՃԽԱ (line 595): the martyrs and St George,
+  Matt 5:10. Witness of heart, tongue and
+  blood; what blessedness is (the Stoics, the
+  Peripatetics, Epicurus; created and
+  uncreated blessedness; three blessed
+  natures); why the poor, the almsgiver and
+  the persecuted have one reward; ten goods of
+  persecution; twelve reasons the martyrs
+  suffered gladly; blessings and woes; the
+  kingdom on earth (freedom from sin) and in
+  heaven; the pearl and the three marks of a
+  sale.
+- ՃԽԲ (line 779): the martyrs, Jas 1:17,
+  opening with «Շնորհք եւ բարեկամութիւնք
+  ազատք են». Gift as genus, grace and reward
+  as species; gift, loan and wage; the true
+  friend; why God tries His friends, and the
+  order of trials (exile, Job, the prophets,
+  the martyrs); the threefold wonder of the
+  martyrs' offering; why they endured long (the
+  Illuminator on the gibbet, Hadrian); why
+  their sufferings do not equal Christ's; why
+  we groan at their feast.
+- ՃԽԳ (line 885): the martyrs, Jas 4:4. Six
+  enemies of the soul; ten reasons the sinless
+  saints are tried (Dionysius); bodily and
+  spiritual adultery (idols, Muslims and
+  Chalcedonians); love of the world
+  (Chrysostom); suffering borne in vain, the
+  wise and the foolish sufferer; Heb 12, the
+  cloud of witnesses, the son and the bastard;
+  Rom 8:30.
+- ՃԽԴ (line 1022): All Saints, Phil 4:22
+  (given as 4:23). Why the feast (the Pantheon
+  in Rome); seven ranks of saints, each like
+  fire: angels as fiery stones, virgins as the
+  burning bush (Bernard), patriarchs and
+  prophets as rivers of fire, apostles as a
+  mountain, martyrs as chariots and horses,
+  teachers as fiery words (Seneca), confessors
+  as fiery eyes (Ambrose); seven ways love is
+  quenched like fire (Anselm, Nilus).
+- ՃԽԵ (line 1129): the archangels, Dan 7:9,
+  "the Ancient of Days". God's darkness (in
+  the manner of Dionysius); the old man and the
+  child (Philo); "sat" and the four kinds of
+  speech about God; the nine ranks in three
+  triads and their work, the Church's nine
+  orders and the catholicos as tenth; the four
+  faces of Ezekiel's throne (the angels, the
+  soul's reason, anger and desire, the monk's
+  virtues, the evangelists, the Virgin, the
+  Cross).
+
 ## Notes on the text
 
 - The Digilib text has many misprints; repeated
@@ -1701,3 +1812,48 @@ lacked a space after it.
 - Part 17 line 762 tells Salome the midwife
   apart from the mother of Zebedee's sons:
   «զԵբեթեայ» is read as Zebedee.
+- Part 18 misprints, translated as the word
+  meant: line 103 «ուրուկ» (a leper), 160
+  «եպատ առնուլ» (the snake's skin), 253
+  «եկոտասան» (երկոտասան, twelve streams), 312
+  «դաւ եմու» (դատ եմուտ), 390 «միաստութեան»
+  (իմաստութեան), 533 «ի մանալին» (իմանալին),
+  694 «ընտելոց» (ընտրելոց), 726 «սրկութիւն»
+  (փրկութիւն, so "salvation" twice), 871
+  «ԶԱստուած Աբան» (Աստուածատես), 879
+  «յորդւոց հանեմք» (յոգւոց, sigh), 1114
+  «բիրով» (սիրով), 1116–1117 «շրջանի»
+  (շիջանի), 1126 «Երկնութիւն» (երկայնութիւն),
+  1277 «Երորորդ» (the second).
+- Part 18 line 88 starts with a stray «տ»;
+  left out. Line 261 lacks «ոչ» («երկնչէին ի
+  սմանէ դեւք», where the sense needs "would
+  not fear"); translated by the sense.
+- Part 18 garbled lines, translated by the
+  sense: 99 «զի մերոյ, եւ վերանալոյն» (as
+  "after our Lord's ascension"), 110 and 248
+  «մեծեալ արեամբ» (as "honoured with blood"),
+  114 «ի Խորափտի» (a deep pit), 137 «եւ եղեւ
+  անօէ թագաւորական» (as "became a royal
+  rod"), 369 («եւ ակն խաչին ...», kept as it
+  stands), 959 «յաղցաւոր» (extreme poverty),
+  960 «վասն որդւոյ իւրոյ» (as "for Him").
+  Line 119 «յողորգոմեանն» is unclear; written
+  «Ողորմյան».
+- Part 18 repeats: line 93 a clause, 168 a
+  broken start of 169, 400–401 again at
+  402–403 (the litany), 464 a broken start of
+  465, 997 a clause, 1117 «յինքեանց», 1288 a
+  whole line, 1252 a quotation; kept.
+- Part 18 numbered lists: line 447 goes from
+  the second to the fourth; 1078–1079 repeat
+  «Երկրորդ»; kept. The four woods of the
+  cross differ: line 171 has a crossbeam of
+  «նոճի» and a base of palm, lines 225 and
+  1399 a base of «նոճի» and a crossbeam of
+  palm; 227–229 and 1400 give
+  meanings for three woods only. Kept.
+- Part 18 line 527 opens a quotation twice and
+  closes it once; 1159 closes one it never
+  opened; 656/657 (Matt 5:4–5) is split by the
+  sentence cut; kept.
