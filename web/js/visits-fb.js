@@ -445,6 +445,7 @@ async function vfCards(days, goat, tsv) {
       openRows(farRows(far, "min", "vs.min")),
       openRows(farRows(far, "%", "vs.pct"))),
     readTimeSec(readTimes(far.books.min)),
+    await vfBooksSec(far.books.min),
     sec(t("vs.countries"), t("vf.tz"),
       termRows(vfCountries(all.c, tsv).map(
         ([c, n]) => [vfCountryName(c), n]), false)),
@@ -461,6 +462,44 @@ async function vfCards(days, goat, tsv) {
   const set = await vfViews(days);
   if (set) cards.push(set);
   return cards;
+}
+
+// the card of the books read longest (the time
+// at least, as bookTimes() counts it), each a
+// link to its book; null if none was read
+async function vfBooksSec(byMark) {
+  await need("visits");
+  const lib = await api("library").catch(() => null);
+  const books = new Map();
+  for (const b of lib ? libraryBooks(lib) : []) {
+    books.set(b.id, b);
+  }
+  const of = (p) => {
+    const b = lib && bookOfPart(lib, p);
+    return b ? b.id : null;
+  };
+  const rows = bookTimes(byMark, of)
+    .slice(0, VF_TOP);
+  if (!rows.length) return null;
+  const hm = (m) => t("vs.hm", Math.floor(m / 60),
+    Math.round(m % 60));
+  return h("section", { class: "vs-sec" },
+    termHead(t("vf.books"), t("vs.least")),
+    h("ol", { class: "vs-top" },
+      ...rows.map(([id, m]) => {
+        const b = books.get(id);
+        const name = b
+          ? [h("span", { class: "vs-book" }, b.name),
+            h("span", { class: "vs-author" },
+              " · " + b.author)]
+          : [h("span", { class: "vs-book" }, id)];
+        return h("li", {},
+          b ? h("a", { href: libraryHref(b),
+            lang: "hy" }, ...name)
+            : h("span", { class: "vs-path" },
+              ...name),
+          h("span", { class: "term-n" }, hm(m)));
+      })));
 }
 
 async function visitsFbPage() {

@@ -113,6 +113,31 @@ function readTimes(byMark) {
       [0, 0]);
 }
 
+// the time read, book by book: readTime() of each
+// part ({mark: {part: n}}, as vfFar() in
+// js/visits-fb.js gives them), a book of many
+// parts their sum; of(part) names its book
+// (null: the part's own path).
+// [[book, minutes]], the most first
+function bookTimes(byMark, of) {
+  const parts = {};
+  for (const [m, by] of Object.entries(byMark)) {
+    for (const [p, n] of Object.entries(by)) {
+      parts[p] = parts[p] || {};
+      parts[p][m] = n;
+    }
+  }
+  const books = {};
+  for (const [p, marks] of Object.entries(parts)) {
+    const b = of(p) || p;
+    books[b] = (books[b] || 0) + readTime(marks)[0];
+  }
+  return Object.entries(books)
+    .filter(([, n]) => n > 0)
+    .sort((a, b) => b[1] - a[1]
+      || (a[0] < b[0] ? -1 : 1));
+}
+
 // a card of the time read: in all and the mean
 // for a reader of a part; got: readTime()
 function readTimeSec([all, n]) {

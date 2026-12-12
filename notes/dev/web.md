@@ -466,7 +466,10 @@ static site.
   each adding the minutes from the mark before
   (`readTime()`; on `/visits-firebase` part by
   part, `readTimes()`), in all and a reader a
-  part.
+  part. On `/visits-firebase` also the books
+  read longest (`vfBooksSec()`): each part's
+  time, a book of many parts their sum
+  (`bookTimes()`, the book by `bookOfPart()`).
   Most
   read, the second shelf of the home page
   (`popularRow()` in `js/home.js`), is

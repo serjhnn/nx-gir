@@ -503,6 +503,7 @@ const UI = {
     "vf.share": (p) => "GoatCounter-ը հաշվել է "
       + p + "%-ը",
     "vf.pages": "Էջեր",
+    "vf.books": "Ամենաշատ կարդացված գրքերը, ըստ ժամանակի",
     "vf.tz": "ըստ ժամային գոտու",
     "vf.who": "Նոր և վերադարձող",
     "vf.isnew": "նոր",
@@ -1298,6 +1299,7 @@ const UI = {
     "vf.share": (p) => "GoatCounter counted " + p
       + "%",
     "vf.pages": "Pages",
+    "vf.books": "Most read books, by time",
     "vf.tz": "by time zone",
     "vf.who": "New and returning",
     "vf.isnew": "new",
@@ -2101,6 +2103,7 @@ const UI = {
     "vf.share": (p) => "GoatCounter насчитал " + p
       + "%",
     "vf.pages": "Страницы",
+    "vf.books": "Самые читаемые книги, по времени",
     "vf.tz": "по часовому поясу",
     "vf.who": "Новые и вернувшиеся",
     "vf.isnew": "новые",

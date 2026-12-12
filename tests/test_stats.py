@@ -214,6 +214,27 @@ console.log(JSON.stringify({
     assert got["parts"] == [155, 4]
 
 
+def test_book_times():
+    # the time read a book: its parts' times added
+    # up, each part's marks apart (readTime())
+    js = web_js()
+    src = (
+        fn(js, "readTime")
+        + fn(js, "bookTimes")
+        + r"""
+const of = (p) => p.startsWith("x/") ? "x"
+  : p === "y" ? "y" : null;
+console.log(JSON.stringify(bookTimes({
+  1: { "x/1": 1, "x/2": 1, y: 2, z: 1 },
+  5: { "x/1": 1, "x/2": 1, y: 1 },
+  15: { "x/2": 1 } }, of)));
+"""
+    )
+    got = json.loads(node(src))
+    # x/1: 5; x/2: 15; y: 2 + 4; z: 1
+    assert got == [["x", 20], ["y", 6], ["z", 1]]
+
+
 def load_zones():
     spec = importlib.util.spec_from_file_location(
         "make_zones", ROOT / "scripts" / "make-zones.py"

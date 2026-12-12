@@ -8668,7 +8668,8 @@ button.cta-main {
   content: counter(vs);
   color: var(--muted);
 }
-.vs-top a {
+.vs-top a,
+.vs-top .vs-path {
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
