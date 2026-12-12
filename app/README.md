@@ -151,12 +151,25 @@ a tag build keeps `nxgir-<version>.aab` with the
 run (Artifacts, a zip), and only the APK goes on
 the Releases page.
 
-- **Signing**: at the first release choose to
-  sign with your own key and upload `nxgir.jks`
-  (Play App Signing, "Use a different key"), not a
-  key made by Google. Then the APKs of the Releases
-  page and the Play version install over each
-  other.
+- **Signing**: Play App Signing, with Google's own
+  app signing key (Play made it at the first
+  upload). `nxgir.jks` is the **upload key**: every
+  bundle sent to Play must be signed with it. Its
+  certificate's SHA-256 (as Play shows it, Protected
+  with Play, Play app signing):
+  `0D:63:A6:E1:93:83:9E:1B:4E:89:28:1B:EC:02:55:D9`
+  `:B0:DC:D3:EF:53:F5:B6:4C:8A:25:6E:4E:77:E2:CF:43`.
+  So the APKs of the Releases page (signed with
+  `nxgir.jks`) and the Play version do not install
+  over each other: remove one to install the other.
+  If the upload key is lost, Google can reset it
+  (Play app signing, Request upload key reset).
+- **Automatic protection** (on, a Play
+  "enhancement"): Play adds a check to the app, and
+  a copy not installed from the Play Store (an APK
+  downloaded from Play Console) shows "Get this app
+  from Play" and does not open. A GitHub APK has no
+  such check.
 - **Minimum**: Android 7 (`minSdkVersion` 24),
   what Play's automatic protection needs.
 - **Target**: new apps and updates must target the
@@ -171,7 +184,32 @@ the Releases page.
   (accounts and the visit counter are on the web
   site only, `offline_static()`); Auto Backup is
   Android's, to the user's own Drive.
-- **The listing**: `store/` (its README).
+- **The listing**: `store/` (its README; the
+  feature graphic is there too).
+- **Version code**: the run's number (above); Play
+  refuses a code it has seen, even for a bundle
+  never released. A bundle once uploaded stays in
+  Play's library: Add from library in a release,
+  not a new upload.
+- **Releasing**: publish a release `app-v<version>`
+  on GitHub's Releases page (or push the tag); the
+  workflow adds the APK to it. Download the `.aab`
+  from the run's Artifacts, then in Play Console
+  Test and release, a track, Create release.
+- **Tracks**: a new personal developer account must
+  run a **closed test** with at least 12 testers,
+  opted in for 14 days in a row, before it can ask
+  for production (internal testing does not
+  count). The closed track (Alpha) is for Armenia
+  only so far: add the testers' countries.
+- **The forms** (App content), as answered: app
+  access, all without special access; ads, no;
+  advertising ID, no (the app asks only for
+  `INTERNET`); financial features, none; data
+  safety, no data collected; government, health,
+  news, no.
+- **History**: 2026-12-11, 1.0.1 (version code 7)
+  sent for review for the closed test.
 
 ## Test the backup
 

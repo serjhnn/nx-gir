@@ -59,6 +59,8 @@ shown.
 
 ## Other
 
-- Play Store: `app/README.md`, Google Play. The
-  privacy page (`/privacy`) and the bundle are
-  done; the store texts: `app/store/`
+- Play Store: `app/README.md`, Google Play. 1.0.1
+  in review for the closed test (2026-12-11). To
+  do: 12 testers for 14 days, phone screenshots,
+  the Armenian and Russian listings (`app/store/`),
+  then production
