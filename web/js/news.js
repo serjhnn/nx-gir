@@ -347,6 +347,83 @@ function contactTable() {
     h("ul", {}, contactRows().map(tile)));
 }
 
+// Write to us: a message straight from the page
+// (sendMessage() in js/core.js), with no account
+// and no mail program; on the published site only
+// (ACCOUNTS), else null. The field "website" is
+// hidden from people (.msg-hp): a program that
+// fills every field fills it, and is told its
+// message went, though it did not.
+function messageForm() {
+  if (!ACCOUNTS) return null;
+  const text = h("textarea", { rows: "5",
+    maxlength: String(MSG_MAX.text), required: "" });
+  const name = h("input", { type: "text",
+    maxlength: String(MSG_MAX.name),
+    autocomplete: "name" });
+  const reply = h("input", { type: "text",
+    maxlength: String(MSG_MAX.reply),
+    autocomplete: "email" });
+  const trap = h("input", { type: "text",
+    name: "website", tabindex: "-1",
+    autocomplete: "off" });
+  const send = h("button", { type: "submit",
+    class: "cta-main" }, t("msg.send"));
+  const said = h("p", { class: "msg-said",
+    role: "status" });
+  const label = (key, el) => h("label",
+    { class: "rep-label" }, t(key), el);
+  const form = h("form", { class: "msg-form" },
+    label("msg.text", text),
+    label("msg.name", name),
+    label("msg.reply", reply),
+    h("label", { class: "msg-hp",
+      "aria-hidden": "true" }, "website", trap),
+    h("p", { class: "cta" }, send),
+    said);
+  const box = h("section", { class: "msg" },
+    h("h2", {}, t("msg.h")),
+    h("p", {}, t("msg.sub")),
+    form);
+  const done = () => {
+    const again = h("button", { type: "button",
+      class: "icon-btn" }, t("msg.again"));
+    again.addEventListener("click", () => {
+      text.value = "";
+      said.replaceChildren();
+      box.replaceChild(form, thanks);
+      text.focus();
+    });
+    const thanks = h("div", { class: "msg-done",
+      role: "status" },
+    h("p", {}, t("msg.thanks")), again);
+    box.replaceChild(thanks, form);
+  };
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!text.value.trim()) {
+      said.textContent = t("msg.empty");
+      text.focus();
+      return;
+    }
+    if (trap.value) {
+      done();
+      return;
+    }
+    send.disabled = true;
+    said.textContent = t("msg.sending");
+    const ok = await sendMessage({
+      text: text.value, name: name.value,
+      reply: reply.value, kind: "msg",
+      page: location.pathname });
+    send.disabled = false;
+    if (ok) done();
+    else said.replaceChildren(t("msg.fail"), mail(),
+      t("dot"));
+  });
+  return box;
+}
+
 function aboutPage(at) {
   document.title = t("ab.title") + " · " + NAME;
   const contacts = contactTable();
@@ -375,7 +452,8 @@ function aboutPage(at) {
       h("a", { class: "cta-main", href: "/contribute" },
         t("foot.join")),
       h("a", { href: REPO }, t("co.gh"))),
-    contacts);
+    contacts,
+    messageForm());
   // from the footer: straight to the contacts
   if (at === "contacts") contacts.scrollIntoView();
 }

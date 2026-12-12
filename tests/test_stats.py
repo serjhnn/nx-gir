@@ -734,3 +734,131 @@ def test_view_rules(emulator):
     assert got["all"] == got["again"] == 200
     for k in ["map", "two", "p", "old", "read"]:
         assert got[k] == 403, k
+
+
+# -- messages (sendMessage() in web/js/core.js) --
+
+
+def msg_src():
+    js = web_js()
+    return (
+        stat_src()
+        + const(js, "ADMIN")
+        + const(js, "MSG_MAX")
+        + fn(js, "msgBody")
+    )
+
+
+def test_message_body():
+    src = (
+        msg_src()
+        + r"""
+const long = "x".repeat(6000);
+console.log(JSON.stringify([
+  msgBody({ text: " hi ", name: "", kind: "msg",
+    lang: "en" }, "a1"),
+  msgBody({ text: long, kind: "spam" }, "a2"),
+]));
+"""
+    )
+    a, b = json.loads(node(src))
+    w = a["writes"][0]
+    assert w["update"]["name"].endswith(
+        "/documents/messages/a1"
+    )
+    # trimmed; an empty field left out
+    assert w["update"]["fields"] == {
+        "kind": {"stringValue": "msg"},
+        "text": {"stringValue": "hi"},
+        "lang": {"stringValue": "en"},
+    }
+    assert w["currentDocument"] == {"exists": False}
+    assert w["updateTransforms"] == [
+        {
+            "fieldPath": "t",
+            "setToServerValue": "REQUEST_TIME",
+        }
+    ]
+    f = b["writes"][0]["update"]["fields"]
+    # a kind not known is a message; cut to fit
+    assert f["kind"] == {"stringValue": "msg"}
+    assert len(f["text"]["stringValue"]) == 5000
+
+
+MSG_JS = r"""
+const B = process.argv[1] + "/v1/" + STAT_DOCS;
+async function commit(b) {
+  const r = await fetch(B + ":commit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(b) });
+  return r.status;
+}
+function jwt(uid) {
+  const e = (o) => Buffer.from(JSON.stringify(o))
+    .toString("base64url");
+  return "Bearer " + e({ alg: "none" }) + "."
+    + e({ sub: uid, user_id: uid, iat: 1,
+      exp: 9e9, aud: FB_PROJECT,
+      iss: "https://securetoken.google.com/"
+        + FB_PROJECT }) + ".";
+}
+async function get(path, uid, method = "GET") {
+  const r = await fetch(B + "/" + path, { method,
+    headers: uid ? { Authorization: jwt(uid) }
+      : {} });
+  return r.status;
+}
+const m = { text: "hello", name: "Ann",
+  reply: "ann@example.com", page: "/en/about",
+  lang: "en", kind: "msg" };
+(async () => {
+  const out = {};
+  out.ok = await commit(msgBody(m, "m1"));
+  out.error = await commit(msgBody({ ...m,
+    kind: "error" }, "m2"));
+  // the same id again: not over another
+  out.again = await commit(msgBody(m, "m1"));
+  const empty = msgBody({ kind: "msg" }, "m3");
+  out.empty = await commit(empty);
+  const big = msgBody(m, "m4");
+  big.writes[0].update.fields.text.stringValue =
+    "x".repeat(5001);
+  out.big = await commit(big);
+  const extra = msgBody(m, "m5");
+  extra.writes[0].update.fields.seen =
+    { stringValue: "1" };
+  out.extra = await commit(extra);
+  const when = msgBody(m, "m6");
+  when.writes[0].updateTransforms = [];
+  when.writes[0].update.fields.t =
+    { timestampValue: "2020-01-01T00:00:00Z" };
+  out.when = await commit(when);
+  const kind = msgBody(m, "m7");
+  kind.writes[0].update.fields.kind.stringValue =
+    "x";
+  out.kind = await commit(kind);
+  out.anon = await get("messages/m1", "");
+  out.other = await get("messages/m1", "someone");
+  out.list = await get("messages", "someone");
+  out.admin = await get("messages/m1", ADMIN);
+  out.alist = await get("messages", ADMIN);
+  out.odel = await get("messages/m2", "someone",
+    "DELETE");
+  out.adel = await get("messages/m2", ADMIN,
+    "DELETE");
+  console.log(JSON.stringify(out));
+})();
+"""
+
+
+def test_message_rules(emulator):
+    got = json.loads(
+        node(msg_src() + MSG_JS, None, emulator)
+    )
+    for k in ["ok", "error", "admin", "alist", "adel"]:
+        assert got[k] == 200, k
+    bad = ["again", "empty", "big", "extra", "when"]
+    bad += ["kind", "anon", "other", "list", "odel"]
+    for k in bad:
+        assert got[k] in (403, 409), k

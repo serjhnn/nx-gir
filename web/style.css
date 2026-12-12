@@ -8183,6 +8183,70 @@ body.home .search-wrap {
 .contact a {
   font: 500 1.05rem/1.3 var(--serif);
 }
+/* /about: Write to us (messageForm()) */
+.msg {
+  margin: 2rem 0 1rem;
+  padding: 1.1rem 1.2rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.msg h2 {
+  margin: 0 0 0.4rem;
+  font: 500 1.15rem/1.3 var(--serif);
+  color: var(--accent-ink);
+}
+.msg > p {
+  margin: 0 0 0.9rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.msg-form input {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0.25rem 0 0.75rem;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.5 var(--sans);
+}
+.msg-form input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+.msg-form textarea {
+  box-sizing: border-box;
+}
+.msg-form .cta {
+  margin: 0.25rem 0 0.5rem;
+}
+.msg-form button[disabled] {
+  opacity: 0.6;
+}
+/* the field for programs only: out of sight */
+.msg-hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.msg-said {
+  min-height: 1.5em;
+  margin: 0 0 0.6rem;
+  color: var(--muted);
+}
+.msg-done {
+  padding: 0.2rem 0 0.8rem;
+}
+.msg-done p {
+  margin: 0 0 0.8rem;
+  font: 500 1.05rem/1.4 var(--serif);
+}
+
 @media (max-width: 520px) {
   .contact ul {
     grid-template-columns: 1fr;
@@ -8977,6 +9041,47 @@ button.cta-main {
   color: var(--text);
   font: inherit;
 }
+/* /admin: the messages (adminInbox()) */
+.ad-msgs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ad-msgs li {
+  padding: 0.8rem 0 0.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+.ad-msgs li:last-child {
+  border-bottom: 0;
+}
+.ad-msgs p {
+  margin: 0 0 0.4rem;
+}
+.ad-msg-head {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  color: var(--muted);
+}
+.ad-kind {
+  font: 0.75rem/1.2 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.ad-msgs .is-new .ad-kind {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.ad-msg-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.ad-who a,
+.ad-msgs small a {
+  overflow-wrap: anywhere;
+}
+
 .ad-users {
   margin: 0;
   padding: 0;

@@ -56,6 +56,14 @@ service cloud.firestore {
           resource == null ? {} : resource.data);
     }
 
+    // a message to the site's author (sendMessage()
+    // in web/js/core.js): anyone may write a new
+    // one, only the admin reads or deletes them
+    match /messages/{id} {
+      allow get, list, delete: if admin();
+      allow create: if message(request.resource.data);
+    }
+
     function statDay(day) {
       let p = day.split('-');
       let d = timestamp.date(int(p[0]), int(p[1]),
@@ -143,6 +151,27 @@ service cloud.firestore {
         && d.lang is string && d.lang.size() < 8
         && d.first is int && d.last is int
         && d.days is int;
+    }
+
+    // MSG_MAX in web/js/core.js: the same lengths
+    function message(d) {
+      return d.keys().hasOnly(['text', 'name',
+          'reply', 'page', 'lang', 'kind', 't'])
+        && d.text is string && d.text.size() > 0
+        && d.text.size() <= 5000
+        && short(d, 'name', 100)
+        && short(d, 'reply', 200)
+        && short(d, 'page', 500)
+        && short(d, 'lang', 8)
+        && d.kind in ['msg', 'error']
+        && d.t == request.time;
+    }
+
+    // a field of d left out, or text no longer
+    // than most
+    function short(d, k, most) {
+      return !(k in d) || (d[k] is string
+        && d[k].size() <= most);
     }
 
     function own(uid) {

@@ -369,6 +369,24 @@ static site.
   `localGet()`, `starsHere()`; `redraw()`).
   Tested in `tests/test_account.py`
   (Node, a made-up localStorage and Firestore)
+- Messages to the author (`sendMessage()`,
+  `msgBody()`, `MSG_MAX` in `js/core.js`; the
+  rules' `message()` in `firebase/firestore.rules`,
+  equal lengths): a new document
+  `messages/<id>` by `documents:commit`, no
+  account, the time set by the server; on the
+  published site only (`ACCOUNTS`). From Write to
+  us under the contacts of `/about`
+  (`messageForm()` in `js/news.js`; a hidden
+  field, `.msg-hp`, catches programs: told it
+  went, nothing sent) and from the reader's error
+  report (`reportError()`, its first button, the
+  text of `reportText()`). Read on `/admin`
+  (`adminInbox()`: the newest first, those newer
+  than the last look in this browser marked,
+  `AD_SEEN`; each can be deleted). Tested in
+  `tests/test_stats.py` (the rules in the
+  emulator)
 - The admin's page (`/admin`, `js/admin.js`,
   loaded when it opens; it loads `account.js` and
   `visits.js`): for `ADMIN` only (a uid, in

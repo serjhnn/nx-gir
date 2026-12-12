@@ -384,13 +384,22 @@ function reportError() {
     "aria-label": t("r.fix") });
   const note = h("textarea", { rows: "3",
     "aria-label": t("r.comment") });
-  const send = h("a", { class: "icon-btn primary",
-    target: "_blank", rel: "noopener" },
+  // on the published site: straight from here
+  // (sendMessage() in js/core.js), the first
+  // choice; else GitHub
+  const here = ACCOUNTS ? h("button", { type: "button",
+    class: "icon-btn primary" }, t("r.send")) : null;
+  const send = h("a", { class: here ? "icon-btn"
+    : "icon-btn primary",
+  target: "_blank", rel: "noopener" },
   t("r.gh"));
   const mail = h("a", { class: "icon-btn",
     rel: "noopener" }, t("r.mail"));
+  const said = h("p", { class: "msg-said",
+    role: "status" });
+  let info = null;
   const refresh = () => {
-    const info = {
+    info = {
       name: R.name, par: R.par ? R.par.name : "",
       line: R.wpos[at][0] + 1, quote,
       fix: fix.value.trim(),
@@ -399,6 +408,30 @@ function reportError() {
     send.href = reportUrl(info);
     mail.href = reportMail(info);
   };
+  if (here) {
+    here.addEventListener("click", async () => {
+      if (!info.fix && !info.comment) {
+        said.textContent = t("msg.empty");
+        fix.focus();
+        return;
+      }
+      const r = reportText(info);
+      here.disabled = true;
+      said.textContent = t("msg.sending");
+      const ok = await sendMessage({ kind: "error",
+        text: r.title + "\n\n" + r.body,
+        page: info.link });
+      here.disabled = false;
+      said.textContent = ok ? t("msg.thanks")
+        : t("msg.fail") + CONTACT.join(
+          String.fromCharCode(64)) + t("dot");
+      if (ok) {
+        fix.value = "";
+        note.value = "";
+        refresh();
+      }
+    });
+  }
   fix.addEventListener("input", refresh);
   note.addEventListener("input", refresh);
   refresh();
@@ -415,8 +448,9 @@ function reportError() {
     h("label", { class: "rep-label" },
       t("r.note"), note),
     h("p", { class: "none" }, t("r.ghhow")),
-    h("div", { class: "actions" }, send, mail,
-      cancel));
+    h("div", { class: "actions" }, here, send, mail,
+      cancel),
+    said);
   reveal(spanOf(at));
   fix.focus({ preventScroll: true });
 }

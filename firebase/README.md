@@ -20,6 +20,13 @@ project `nxgir-b55d0`.
   minutes read of each part (`readStat()` in
   `web/js/core.js`, `readFlush()` in
   `web/js/part.js`), raised by 1 to 10.
+- `messages/<id>`: what readers send from the
+  site (Write to us on `/about/contacts` and
+  the reader's error report: `sendMessage()` in
+  `web/js/core.js`): anyone may create one, of
+  known fields and lengths (`message()`, as
+  `MSG_MAX`), its time the server's; only the
+  admin reads and deletes them (on `/admin`).
 - `firebase.json`, `.firebaserc`: for the Firebase
   CLI.
 

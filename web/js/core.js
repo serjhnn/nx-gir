@@ -699,6 +699,60 @@ function statSend(body) {
   } catch (e) {}
 }
 
+// A message to the site's author: the form Write
+// to us (/about/contacts, messageForm() in
+// js/news.js) and the error report of the reader
+// (reportError() in js/reader.js). A new document
+// of messages/ in Firestore, its time set by the
+// server; anyone may write one, only the admin
+// reads them (/admin; firestore.rules, message()).
+// The longest each field may be, as in the rules:
+const MSG_MAX = { text: 5000, name: 100,
+  reply: 200, page: 500, lang: 8 };
+
+// the request (documents:commit) that saves m
+// ({text, name, reply, page, kind}) as
+// messages/<id>; only a new one (exists: false)
+function msgBody(m, id) {
+  const fields = { kind: { stringValue:
+    m.kind === "error" ? "error" : "msg" } };
+  for (const [k, most] of Object.entries(MSG_MAX)) {
+    const v = String(m[k] || "").trim()
+      .slice(0, most);
+    if (v) fields[k] = { stringValue: v };
+  }
+  return { writes: [{
+    update: { name: STAT_DOCS + "/messages/" + id,
+      fields },
+    currentDocument: { exists: false },
+    updateTransforms: [{ fieldPath: "t",
+      setToServerValue: "REQUEST_TIME" }],
+  }] };
+}
+
+// a new document's id: 20 letters and digits
+function msgId() {
+  const abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    + "abcdefghijklmnopqrstuvwxyz0123456789";
+  const r = crypto.getRandomValues(new Uint8Array(20));
+  return Array.from(r, (x) => abc[x % abc.length])
+    .join("");
+}
+
+// send m; true once it is saved
+async function sendMessage(m) {
+  if (!ACCOUNTS) return false;
+  try {
+    const r = await fetch(STAT_URL, { method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(msgBody({ lang: LANG,
+        ...m }, msgId())) });
+    return r.ok;
+  } catch (e) {
+    return false;
+  }
+}
+
 // The site's own people are not counted: the
 // admin's page (/admin, js/admin.js) has a switch
 // that stops the counting in this browser (kept in

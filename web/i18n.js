@@ -185,7 +185,10 @@ const UI = {
       + "փոխանցում։ Հաշվի ցանկի «Ջնջել հաշիվը» կոճակը"
       + " ջնջում է ամբողջը։ Այցելությունները հաշվվում"
       + " են առանց cookie-ների և առանց այցելուի մասին"
-      + " որևէ տվյալի։",
+      + " որևէ տվյալի։ «Գրեք մեզ» ձևով ուղարկված"
+      + " նամակը պահվում է Google Firebase-ում՝"
+      + " ձեր տված անվան և կապի հետ, որպեսզի"
+      + " կայքի հեղինակը կարդա և պատասխանի։",
     "nav.privacy": "Գաղտնիություն",
     "pv.title": "Գաղտնիության քաղաքականություն",
     "pv.sub":
@@ -228,6 +231,17 @@ const UI = {
       + "11։",
     "ab.privacy.more": "Գաղտնիության քաղաքականությունը →",
     "ab.author.h": "Հեղինակը",
+    "msg.h": "Գրեք մեզ",
+    "msg.sub": "Հարց, առաջարկ կամ սխալ. կարդում է միայն կայքի հեղինակը։ Հաշիվ պետք չէ։",
+    "msg.text": "Ձեր նամակը",
+    "msg.name": "Անուն (ըստ ցանկության)",
+    "msg.reply": "Էլ. փոստ կամ այլ կապ՝ պատասխանի համար (ըստ ցանկության)",
+    "msg.send": "Ուղարկել",
+    "msg.sending": "Ուղարկվում է…",
+    "msg.thanks": "Շնորհակալություն։ Նամակն ուղարկված է։",
+    "msg.again": "Գրել ևս մեկը",
+    "msg.empty": "Նախ գրեք նամակը։",
+    "msg.fail": "Չհաջողվեց ուղարկել։ Փորձեք կրկին կամ գրեք ",
     "post.author": "Սերգեյ Օհանյան",
     "ab.author.t":
       "Նախագիրը ստեղծում են Սերգեյ Օհանյանը և "
@@ -474,6 +488,12 @@ const UI = {
     "ad.vsnote": "Բոլոր թվերը, GoatCounter-ից",
     "ad.goat": "Հաշվիչի վահանակը",
     "ad.users": "Գրանցված օգտատերեր",
+    "ad.msgs": "Նամակներ",
+    "ad.nomsgs": "Նամակներ դեռ չկան։",
+    "ad.newmsgs": (n) => n + " նոր",
+    "ad.kind.error": "սխալ",
+    "ad.kind.msg": "նամակ",
+    "r.send": "Ուղարկել կայքով",
     "ad.total": "ընդամենը",
     "ad.new": (n) => "նոր · " + n + " օր",
     "ad.active": (n) => "ակտիվ · " + n + " օր",
@@ -980,7 +1000,11 @@ const UI = {
       + "working, and never shares them with anyone. "
       + "Delete account in the account menu removes "
       + "all of it. Visits are counted with no "
-      + "cookies and nothing about the visitor.",
+      + "cookies and nothing about the visitor. A "
+      + "message sent with the Write to us form is "
+      + "kept in Google Firebase, with the name and "
+      + "contact you give, for the site's author to "
+      + "read and answer.",
     "nav.privacy": "Privacy",
     "pv.title": "Privacy policy",
     "pv.sub":
@@ -1018,6 +1042,17 @@ const UI = {
       + "Last changed: 11 December 2026.",
     "ab.privacy.more": "The privacy policy →",
     "ab.author.h": "The author",
+    "msg.h": "Write to us",
+    "msg.sub": "A question, an idea or a mistake: only the site's author reads it. No account needed.",
+    "msg.text": "Your message",
+    "msg.name": "Name (optional)",
+    "msg.reply": "Email or other contact for a reply (optional)",
+    "msg.send": "Send",
+    "msg.sending": "Sending…",
+    "msg.thanks": "Thank you! Your message has been sent.",
+    "msg.again": "Write another",
+    "msg.empty": "Write your message first.",
+    "msg.fail": "Could not send it. Try again, or write to ",
     "post.author": "Sergey Ohanyan",
     "ab.author.t":
       "nxGir is made by Sergey Ohanyan together "
@@ -1269,6 +1304,12 @@ const UI = {
     "ad.vsnote": "All the numbers, from GoatCounter",
     "ad.goat": "The counter's dashboard",
     "ad.users": "Registered readers",
+    "ad.msgs": "Messages",
+    "ad.nomsgs": "No messages yet.",
+    "ad.newmsgs": (n) => n + " new",
+    "ad.kind.error": "error",
+    "ad.kind.msg": "message",
+    "r.send": "Send from the site",
     "ad.total": "in all",
     "ad.new": (n) => "new · " + n + " days",
     "ad.active": (n) => "active · " + n + " days",
@@ -1778,7 +1819,11 @@ const UI = {
       + "никому их не передаёт. «Удалить аккаунт» в "
       + "меню аккаунта удаляет всё. Посещения "
       + "считаются без cookie и без каких-либо данных"
-      + " о посетителе.",
+      + " о посетителе. Сообщение, отправленное через"
+      + " форму «Напишите нам», хранится в Google "
+      + "Firebase вместе с указанными вами именем и "
+      + "контактом, чтобы автор сайта прочёл его и "
+      + "ответил.",
     "nav.privacy": "Конфиденциальность",
     "pv.title": "Политика конфиденциальности",
     "pv.sub":
@@ -1818,6 +1863,17 @@ const UI = {
       + "датой. Последнее изменение: 11 декабря 2026 г.",
     "ab.privacy.more": "Политика конфиденциальности →",
     "ab.author.h": "Автор",
+    "msg.h": "Напишите нам",
+    "msg.sub": "Вопрос, идея или ошибка: читает только автор сайта. Аккаунт не нужен.",
+    "msg.text": "Ваше сообщение",
+    "msg.name": "Имя (необязательно)",
+    "msg.reply": "Email или другой контакт для ответа (необязательно)",
+    "msg.send": "Отправить",
+    "msg.sending": "Отправка…",
+    "msg.thanks": "Спасибо! Сообщение отправлено.",
+    "msg.again": "Написать ещё",
+    "msg.empty": "Сначала напишите сообщение.",
+    "msg.fail": "Не удалось отправить. Попробуйте ещё раз или напишите на ",
     "post.author": "Сергей Оганян",
     "ab.author.t":
       "nxGir делают Сергей Оганян и Claude — "
@@ -2073,6 +2129,12 @@ const UI = {
     "ad.vsnote": "Все цифры, из GoatCounter",
     "ad.goat": "Панель счётчика",
     "ad.users": "Зарегистрированные читатели",
+    "ad.msgs": "Сообщения",
+    "ad.nomsgs": "Сообщений пока нет.",
+    "ad.newmsgs": (n) => n + " новых",
+    "ad.kind.error": "ошибка",
+    "ad.kind.msg": "сообщение",
+    "r.send": "Отправить через сайт",
     "ad.total": "всего",
     "ad.new": (n) => "новых · " + n + " дн.",
     "ad.active": (n) => "активных · " + n + " дн.",
