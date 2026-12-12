@@ -81,10 +81,11 @@ function readTimes(byMark) {
 // the time read, book by book: readTime() of each
 // part ({mark: {part: n}}, as vfFar() in
 // js/visits-fb.js gives them), a book of many
-// parts their sum; of(part) names its book
-// (null: the part's own path).
+// parts their sum, and the minutes of exact
+// ({part: minutes}) added; of(part) names its
+// book (null: the part's own path).
 // [[book, minutes]], the most first
-function bookTimes(byMark, of) {
+function bookTimes(byMark, of, exact = {}) {
   const parts = {};
   for (const [m, by] of Object.entries(byMark)) {
     for (const [p, n] of Object.entries(by)) {
@@ -96,6 +97,10 @@ function bookTimes(byMark, of) {
   for (const [p, marks] of Object.entries(parts)) {
     const b = of(p) || p;
     books[b] = (books[b] || 0) + readTime(marks)[0];
+  }
+  for (const [p, n] of Object.entries(exact)) {
+    const b = of(p) || p;
+    books[b] = (books[b] || 0) + n;
   }
   return Object.entries(books)
     .filter(([, n]) => n > 0)

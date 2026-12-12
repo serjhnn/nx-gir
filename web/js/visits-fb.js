@@ -162,7 +162,8 @@ async function vfZones() {
 }
 
 // the days, from Firestore: [{day, p, e, ...,
-// view: {s, th, ...}}]
+// t (the minutes read: readStat()), view: {s,
+// th, ...}}]
 async function vfLoad(days) {
   await need("account");
   const docs = days.flatMap((d) => [
@@ -186,6 +187,7 @@ async function vfLoad(days) {
       "views/" + d + "-" + m), ["n"]).n]));
   return days.map((d) => ({ day: d,
     ...vfRead(by.get("stats/" + d)),
+    t: vfRead(by.get("stats/" + d), ["t"]).t,
     view: view(d) }));
 }
 
@@ -445,7 +447,7 @@ async function vfCards(days, goat, tsv) {
       openRows(farRows(far, "min", "vs.min")),
       openRows(farRows(far, "%", "vs.pct"))),
     readTimeSec(readTimes(far.books.min)),
-    await vfBooksSec(far.books.min),
+    await vfBooksSec(days),
     sec(t("vs.countries"), t("vf.tz"),
       termRows(vfCountries(all.c, tsv).map(
         ([c, n]) => [vfCountryName(c), n]), false)),
@@ -464,11 +466,18 @@ async function vfCards(days, goat, tsv) {
   return cards;
 }
 
-// the card of the books read longest (the time
-// at least, as bookTimes() counts it), each a
-// link to its book; null if none was read
-async function vfBooksSec(byMark) {
+// the card of the books read longest, each a
+// link to its book; null if none was read. The
+// minutes sent (t) on the days that have them;
+// on the days before them, the time at least from
+// the marks (bookTimes()), as then marked
+async function vfBooksSec(days) {
   await need("visits");
+  const timed = days.filter((d) => d.t
+    && vfTotal(d.t));
+  const old = days.filter((d) => !timed.includes(d));
+  const byMark = vfFar(vfSum(old, ["e"]).e).books.min;
+  const exact = vfSum(timed, ["t"]).t;
   const lib = await api("library").catch(() => null);
   const books = new Map();
   for (const b of lib ? libraryBooks(lib) : []) {
@@ -478,13 +487,14 @@ async function vfBooksSec(byMark) {
     const b = lib && bookOfPart(lib, p);
     return b ? b.id : null;
   };
-  const rows = bookTimes(byMark, of)
+  const rows = bookTimes(byMark, of, exact)
     .slice(0, VF_TOP);
   if (!rows.length) return null;
   const hm = (m) => t("vs.hm", Math.floor(m / 60),
     Math.round(m % 60));
   return h("section", { class: "vs-sec" },
-    termHead(t("vf.books"), t("vs.least")),
+    termHead(t("vf.books"), Object.keys(byMark)
+      .length ? t("vs.least") : null),
     h("ol", { class: "vs-top" },
       ...rows.map(([id, m]) => {
         const b = books.get(id);

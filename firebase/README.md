@@ -16,7 +16,10 @@ project `nxgir-b55d0`.
 - `stats/<YYYY-MM-DD>`: the second visit counter
   (`stat()` in `web/js/core.js`): anyone may raise
   a count by one, only the admin reads
-  (`/visits-firebase`).
+  (`/visits-firebase`); in its map `t` the
+  minutes read of each part (`readStat()` in
+  `web/js/core.js`, `readFlush()` in
+  `web/js/part.js`), raised by 1 to 10.
 - `firebase.json`, `.firebaserc`: for the Firebase
   CLI.
 

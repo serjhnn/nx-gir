@@ -75,6 +75,8 @@ console.log(JSON.stringify({
     { back: true, tz: "", w: 1500, ref: "" }),
   day: statDay(Date.UTC(2026, 11, 9, 21, 0)),
   body: statBody([["p", "/en/a b"]], "2026-12-09"),
+  time: statBody([["t", "a/01.txt", 7]],
+    "2026-12-09"),
 }));
 """
     )
@@ -109,6 +111,50 @@ console.log(JSON.stringify({
             "increment": {"integerValue": "1"},
         }
     ]
+    w = got["time"]["writes"][0]
+    assert w["updateTransforms"] == [
+        {
+            "fieldPath": "t.`a%2F01.txt`",
+            "increment": {"integerValue": "7"},
+        }
+    ]
+
+
+def test_read_flush():
+    # the minutes read sent: every READ_SEND, the
+    # rest (a whole minute) when left
+    js = web_js()
+    src = (
+        const(js, "READ_SEND")
+        + "let unsent = { name: '', sec: 0 };\n"
+        + "const sent = [];\n"
+        + "const readStat = (p, m) => sent.push([p, m]);\n"
+        + fn(js, "readFlush")
+        + r"""
+const out = {};
+unsent = { name: "a", sec: 590 };
+readFlush(false);
+out.early = sent.length;
+unsent.sec = 610;
+readFlush(false);
+out.ten = sent.slice();
+out.left = unsent.sec;
+unsent.sec = 130;
+readFlush(true);
+unsent.sec += 30;
+readFlush(true);
+out.all = sent.slice(1);
+out.rest = unsent.sec;
+console.log(JSON.stringify(out));
+"""
+    )
+    got = json.loads(node(src))
+    assert got["early"] == 0
+    assert got["ten"] == [["a", 10]]
+    assert got["left"] == 10
+    # 130 s: 2 min sent, 10 s kept; +30: 40 s, kept
+    assert got["all"] == [["a", 2]]
+    assert got["rest"] == 40
 
 
 def test_same_project_and_maps():
@@ -227,12 +273,24 @@ const of = (p) => p.startsWith("x/") ? "x"
 console.log(JSON.stringify(bookTimes({
   1: { "x/1": 1, "x/2": 1, y: 2, z: 1 },
   5: { "x/1": 1, "x/2": 1, y: 1 },
-  15: { "x/2": 1 } }, of)));
+  15: { "x/2": 1 } }, of)),
+  JSON.stringify(bookTimes({}, of,
+    { "x/1": 30, "x/3": 4, y: 50, w: 2 })));
 """
     )
-    got = json.loads(node(src))
+    marks, exact = node(src).split()
     # x/1: 5; x/2: 15; y: 2 + 4; z: 1
-    assert got == [["x", 20], ["y", 6], ["z", 1]]
+    assert json.loads(marks) == [
+        ["x", 20],
+        ["y", 6],
+        ["z", 1],
+    ]
+    # the minutes sent, added up by book
+    assert json.loads(exact) == [
+        ["y", 50],
+        ["x", 34],
+        ["w", 2],
+    ]
 
 
 def load_zones():
@@ -365,6 +423,17 @@ async function read(uid) {
   out.old = await commit(body([["p", "/a"]],
     "2020-01-01"));
   out.lie = await commit(lie);
+  const part = "grabar/a/01.txt";
+  out.t10 = await commit(statBody([["t", part, 10]],
+    today));
+  out.t3 = await commit(statBody([["t", part, 3]],
+    today));
+  out.t11 = await commit(statBody([["t", part, 11]],
+    today));
+  out.tneg = await commit(statBody([["t", part, -1]],
+    today));
+  out.t2 = await commit(statBody([["t", part, 2],
+    ["t", "b", 1]], today));
   out.set = await commit({ writes: [{ update: {
     name: STAT_DOCS + "/stats/" + today,
     fields: { p: { mapValue: { fields: {} } } } } }] });
@@ -373,6 +442,7 @@ async function read(uid) {
   const [st, f] = await read(ADMIN);
   out.admin = st;
   out.p = f.p.mapValue.fields;
+  out.t = f.t.mapValue.fields;
   console.log(JSON.stringify(out));
 })();
 """
@@ -383,10 +453,15 @@ def test_rules(emulator):
     src = stat_src() + const(js, "ADMIN") + RULES_JS
     got = json.loads(node(src, None, emulator))
     ok = ["page", "again", "visit", "event", "admin"]
-    for k in ok:
+    for k in ok + ["t10", "t3"]:
         assert got[k] == 200, k
-    for k in ["by2", "two", "map", "old", "lie", "set"]:
+    bad = ["by2", "two", "map", "old", "lie", "set"]
+    for k in bad + ["t11", "tneg", "t2"]:
         assert got[k] == 403, k
+    # the minutes read: 10 and 3
+    assert got["t"] == {
+        "grabar%2Fa%2F01.txt": {"integerValue": "13"}
+    }
     assert got["anon"] == got["other"] == 403
     assert got["p"] == {
         "%2Fen%2Fx": {"integerValue": "2"},

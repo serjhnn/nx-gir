@@ -466,10 +466,21 @@ static site.
   each adding the minutes from the mark before
   (`readTime()`; on `/visits-firebase` part by
   part, `readTimes()`), in all and a reader a
-  part. On `/visits-firebase` also the books
-  read longest (`vfBooksSec()`): each part's
-  time, a book of many parts their sum
-  (`bookTimes()`, the book by `bookOfPart()`).
+  part. The time read exactly, to Firestore
+  only (GoatCounter's plan counts events): the
+  minutes of a part in the map `t` of
+  `stats/<day>` (`readStat()` in `js/core.js`),
+  sent every `READ_SEND` (10) minutes read and
+  the rest, a whole minute, when the page is
+  hidden or left or another part opened
+  (`readFlush()` in `js/part.js`, counted by
+  `tick()`); the rules take 1 to 10 a write. On
+  `/visits-firebase` the books read longest
+  (`vfBooksSec()`): a book of many parts their
+  sum (`bookTimes()`, the book by
+  `bookOfPart()`), the minutes of `t` on the
+  days that have them, else the time at least
+  from the marks.
   Most
   read, the second shelf of the home page
   (`popularRow()` in `js/home.js`), is

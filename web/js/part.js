@@ -289,9 +289,36 @@ for (const ev of ["scroll", "pointerdown",
   window.addEventListener(ev, stir,
     { passive: true });
 }
+// The same time, exactly, to Firestore alone
+// (readStat() in js/core.js): every READ_SEND
+// minutes read, those minutes; what is left (a
+// minute or more) when the page is hidden or left,
+// or another part is opened. Less than a minute
+// left is kept for the next. In minutes:
+const READ_SEND = 10;
+let unsent = { name: "", sec: 0 };
+// all: send what is left, else only READ_SEND
+function readFlush(all) {
+  const min = Math.floor(unsent.sec / 60);
+  if (!unsent.name || !min) return;
+  if (!all && min < READ_SEND) return;
+  readStat(unsent.name, min);
+  unsent.sec -= min * 60;
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) readFlush(true);
+});
+window.addEventListener("pagehide",
+  () => readFlush(true));
 function tick() {
   if (!R.name || document.hidden) return;
   if (Date.now() - alive > IDLE * 1000) return;
+  if (unsent.name !== R.name) {
+    readFlush(true);
+    unsent = { name: R.name, sec: 0 };
+  }
+  unsent.sec += TICK;
+  readFlush(false);
   const key = "nxgir-time:" + R.name;
   let was = 0;
   try {

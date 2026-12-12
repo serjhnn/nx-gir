@@ -33,7 +33,9 @@ service cloud.firestore {
     // on a day near today; only the admin reads.
     // Each write names in k the count it raises
     // in each map (k.p: the page's), as the rules
-    // cannot take a name out of a set.
+    // cannot take a name out of a set. t, the
+    // minutes read of a part (readStat()), is
+    // raised by 1 to 10.
     match /stats/{day} {
       allow get, list: if admin();
       allow create, update: if statDay(day)
@@ -65,13 +67,14 @@ service cloud.firestore {
 
     function stats(n, o) {
       return n.keys().hasOnly(
-          ['k', 'p', 'e', 'v', 'c', 'r', 's'])
+          ['k', 'p', 'e', 'v', 'c', 'r', 's', 't'])
         && n.k is map
         && n.k.keys().hasOnly(
-          ['p', 'e', 'v', 'c', 'r', 's'])
+          ['p', 'e', 'v', 'c', 'r', 's', 't'])
         && one(n, o, 'p') && one(n, o, 'e')
         && one(n, o, 'v') && one(n, o, 'c')
-        && one(n, o, 'r') && one(n, o, 's');
+        && one(n, o, 'r') && one(n, o, 's')
+        && upTo(n, o, 't', 10);
     }
 
     // <day>-<map>, the maps VIEW_MAPS in
@@ -99,6 +102,23 @@ service cloud.firestore {
       let ks = a.diff(b).affectedKeys();
       return ks.size() == 0 || (ks.size() == 1
         && plusOne(a, b, ks, n.k.get(m, '')));
+    }
+
+    // as one(), the count raised by 1 to most
+    function upTo(n, o, m, most) {
+      let a = n.get(m, {});
+      let b = o.get(m, {});
+      let ks = a.diff(b).affectedKeys();
+      return ks.size() == 0 || (ks.size() == 1
+        && plusAtMost(a, b, ks, n.k.get(m, ''),
+          most));
+    }
+
+    function plusAtMost(a, b, ks, k, most) {
+      return k is string && k.size() < 700
+        && ks.hasOnly([k])
+        && a.get(k, 0) > b.get(k, 0)
+        && a.get(k, 0) <= b.get(k, 0) + most;
     }
 
     function plusOne(a, b, ks, k) {

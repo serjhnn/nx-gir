@@ -652,7 +652,9 @@ function statEnv() {
 // a day (documents:commit, by Firestore's REST
 // API); k names the count raised in each map, for
 // firestore.rules; coll: stats, or views (day
-// then <day>-<map>: viewBody() in js/part.js)
+// then <day>-<map>: viewBody() in js/part.js).
+// fields: [[map, name]], each raised by one, or
+// [[map, name, by]] (the minutes of t: readStat())
 function statBody(fields, day, coll = "stats") {
   const k = {};
   for (const [m, name] of fields) {
@@ -663,17 +665,32 @@ function statBody(fields, day, coll = "stats") {
       + day,
       fields: { k: { mapValue: { fields: k } } } },
     updateMask: { fieldPaths: ["k"] },
-    updateTransforms: fields.map(([m, k]) => ({
+    updateTransforms: fields.map(([m, k, by]) => ({
       fieldPath: m + ".`" + statKey(k) + "`",
-      increment: { integerValue: "1" } })),
+      increment: { integerValue: String(by || 1) } })),
   }] };
 }
 
 function stat(q, first) {
   if (!ACCOUNTS) return;
   const env = first ? statEnv() : null;
-  const body = statBody(statFields(q, env),
-    statDay(Date.now()));
+  statSend(statBody(statFields(q, env),
+    statDay(Date.now())));
+}
+
+// The time read, to Firestore only (not
+// GoatCounter: its plan counts each event): min
+// minutes of the part read, added to its count in
+// the map t of stats/<day> (READ_SEND in
+// js/part.js; firestore.rules takes 1 to 10)
+function readStat(part, min) {
+  if (!ACCOUNTS || !STATIC || navigator.webdriver
+    || notCounted()) return;
+  statSend(statBody([["t", part, min]],
+    statDay(Date.now())));
+}
+
+function statSend(body) {
   try {
     fetch(STAT_URL, { method: "POST",
       headers: { "Content-Type": "application/json" },
