@@ -99,12 +99,14 @@ draws no frame to shoot).
 
 # The Read aloud reel
 
-A 50-second Reel (1080x1920, 30 fps) of Read aloud,
-its first step: the switch in ⚙, Listen, the voice
-coming once, a translation of Anania Shirakatsi
-(the moon's signs of the weather) read with its
-line lit. With the voice's own sound. Not kept in
-git.
+A Reel of about 40 seconds (1080x1920, 30 fps) of
+Read aloud, its first step: the switch in ⚙, the
+part scrolled to the line to start from, Listen,
+the voice coming once, then about 16 s of Anania
+Shirakatsi on his own life (`LINE` 7 to `LAST` 8:
+he longs for numbers; no one in Armenia knew
+philosophy), its line lit. With the voice's own
+sound. Not kept in git.
 
     sh reel/tts.sh [out-dir]
     PAPER=plain sh reel/tts.sh [out-dir]
@@ -135,6 +137,10 @@ Playwright, ffmpeg; about a minute.
 - The dot's moves end on their target even when
   late shots skip frames (a slow start once made a
   tap miss ⚙).
+- It ends as the line after `LAST` is lit (the
+  page then turns to the next line, which names
+  Christ: CLAUDE.md, Examples), the voice faded
+  out over its last 0.4 s.
 - The captions are `story()` in `reel/tts.js`;
   look at frames after the player changes
   (`.tts-listen`, `.tts-row`, `.tts-at`).

@@ -24,10 +24,18 @@ const { spawn } = require("child_process");
 
 const [BASE, OUT] = process.argv.slice(2);
 // a part with a translation, no sacred words in
-// what is read (CLAUDE.md, Examples): signs of the
-// weather in the moon
+// what is read (CLAUDE.md, Examples): Anania
+// Shirakatsi on his own life, from LINE (counted
+// from 0: the 8th line of the file), where he
+// longs for numbers (the lines above it name
+// Scripture); two sentences, about 16 s
 const PART = "/en/read/ashkharhabar/anania-shirakatsi/"
-  + "2-ampoc-nshanac/01.txt";
+  + "6-kenac-iuroc/01.txt";
+const LINE = 7;
+// the last line read: the reel ends as the line
+// after it is lit (the page then turns to the next
+// line, which names Christ)
+const LAST = 8;
 // a paper of the site (PAPERS in js/reader.js):
 // the Old book by default; PAPER=plain for none
 const PAPER = process.env.PAPER || "parchment";
@@ -173,6 +181,19 @@ async function story(p, cdp, out) {
   };
   // the dot to the right edge, then hidden (no
   // mouse events come from off the page)
+  // scroll by dy in ms, eased at both ends
+  const scroll = async (dy, ms) => {
+    const y0 = await p.evaluate(() => scrollY);
+    const k0 = n;
+    const end = n + Math.round(ms * FPS / 1000);
+    while (n < end) {
+      const e = ease((n - k0 + 1) / (end - k0));
+      await p.evaluate((y) => scrollTo(0, y),
+        Math.round(y0 + dy * e));
+      await shot();
+    }
+    await p.evaluate((y) => scrollTo(0, y), y0 + dy);
+  };
   const rest = async () => {
     await move(W - 4, 420, 500);
     await p.evaluate(() => {
@@ -181,19 +202,18 @@ async function story(p, cdp, out) {
     });
   };
   // wait (shooting) until the page says so
-  const until = async (fn, ms = 20000) => {
+  const until = async (fn, ms = 20000, arg) => {
     const end = n + ms * FPS / 1000;
-    while (n < end && !(await p.evaluate(fn))) {
+    while (n < end && !(await p.evaluate(fn, arg))) {
       await shot();
     }
   };
-  const at1 = () => /^\d+ \/ /.test(document
-    .querySelector(".tts-at")?.textContent || "");
+  // the first sentence heard
+  const at1 = () => window.__clips.length > 0;
 
-  await cap("nxGir reads aloud now");
-  await hold(2200);
-  await cap("A first step, and a simple one");
-  await hold(2400);
+  await cap("nxGir reads aloud now: a first, "
+    + "simple step");
+  await hold(2600);
   await cap("Turn on Read aloud in ⚙", 3200);
   await tap(p.locator(".icon-btn.more"));
   await hold(700);
@@ -201,28 +221,50 @@ async function story(p, cdp, out) {
   await hold(900);
   await tap(p.locator(".icon-btn.more"));
   await hold(400);
-  await cap("Then tap Listen", 1800);
+  // the line to start from, just under the tools
+  // (measured with the tools stuck at the top,
+  // then scrolled back)
+  const dy = await p.evaluate((l) => {
+    const el = document.querySelector(
+      "p[data-l='" + l + "']");
+    const y0 = scrollY;
+    const at = () => el.getBoundingClientRect().top
+      + scrollY;
+    scrollTo(0, at() - 200);
+    const bar = document.querySelector(".tools")
+      .getBoundingClientRect().bottom;
+    const y = at() - bar - 10;
+    scrollTo(0, y0);
+    return y - y0;
+  }, LINE);
+  await cap("It reads from the line at the top", 2600);
+  await rest();
+  await scroll(dy, 1800);
+  await hold(700);
+  await cap("Tap Listen", 1600);
   await tap(p.locator(".tts-listen"));
   await rest();
   await cap("The voice comes once, 75 MB", 0);
   await until(at1);
   await setCap("");
   hideAt = -1;
-  await hold(4500);
-  await cap("It reads the modern Armenian "
-    + "translation, sentence by sentence", 3400);
-  await hold(6500);
-  await cap("One voice, made in your browser: "
-    + "no server", 3200);
-  await hold(6000);
-  await cap("It reads on with the screen locked",
-    3000);
-  await hold(5500);
-  await cap("Not Grabar yet: that needs a voice "
-    + "of its own", 3400);
-  await hold(5000);
-  await cap("nxgir.am · Նախագիր", 0);
+  // the captions in turn, the last one to the end
+  await hold(1500);
+  await cap("The modern Armenian translation, "
+    + "sentence by sentence", 3000);
   await hold(3500);
+  await cap("One voice, made in your browser: "
+    + "no server", 3000);
+  await hold(3500);
+  await cap("Not Grabar yet: that needs a voice "
+    + "of its own", 3000);
+  await hold(3500);
+  await cap("nxgir.am · Նախագիր", 0);
+  await until((last) => {
+    const e = document.querySelector(".tts-now");
+    const l = e && e.closest("[data-l]");
+    return l && +l.dataset.l > last;
+  }, 25000, LAST);
   return { n, t0 };
 }
 
@@ -325,7 +367,9 @@ function run(args) {
   await run(["-y", "-loglevel", "error", "-i", video,
     "-f", "f32le", "-ar", String(rate), "-ac", "1",
     "-i", raw, "-af",
-    "aresample=44100,pan=stereo|c0=c0|c1=c0",
+    "aresample=44100,pan=stereo|c0=c0|c1=c0,"
+    + "afade=t=out:st=" + (n / FPS - 0.4).toFixed(2)
+    + ":d=0.4",
     "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
     "-shortest", "-movflags", "+faststart", mp4]);
   fs.rmSync(video);
