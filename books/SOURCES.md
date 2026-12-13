@@ -223,6 +223,12 @@ How the files are made:
   are cut the same way (no `։` without a space after
   it in any of them; `03.txt` went from 1,344 to
   3,513 lines).
+- `1-girk-harcmanc/04.txt` went from 1,585 to 3,962
+  lines. Four `։` have no space after them, and
+  stay on their line: `։՝` (Digilib line 210),
+  `։.` (629, 653) and `։՞` (678). A run `։։` at the
+  end of a paragraph (733) also stays whole.
+  Line 348 is a bare `207`, as on Digilib.
 
 ## ashkharhabar/grigor-tatevatsi/3-amaran-hator/
 
