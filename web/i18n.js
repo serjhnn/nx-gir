@@ -199,7 +199,7 @@ const UI = {
       + " հաղորդումը պահվում է Google Firebase-ում՝"
       + " ձեր հաշվի հետ,"
       + " որպեսզի կայքի հեղինակը կարդա այն։ Գլխավոր"
-      + " էջից ուղարկված գրքի խնդրանքը պահվում է"
+      + " էջից ուղարկված գրքի հայտը պահվում է"
       + " նույն տեղում՝ ձեր տված էլ. փոստով, եթե"
       + " տվել եք, միայն որպեսզի ձեզ գրենք, երբ"
       + " գիրքը լինի․ գրեք հեղինակին, և այն"
@@ -511,8 +511,8 @@ const UI = {
     "wish.send": "Ուղարկել",
     "wish.empty": "Նախ գրեք, թե որ գիրքն եք ուզում։",
     "wish.bad": "Էլ. փոստի հասցեն սխալ է։",
-    "wish.thanks": "Շնորհակալություն։ Ձեր խնդրանքն ուղարկված է։",
-    "ad.kind.wish": "խնդրանք",
+    "wish.thanks": "Շնորհակալություն։ Ձեր հայտն ուղարկված է։",
+    "ad.kind.wish": "հայտ",
     "r.send": "Ուղարկել կայքով",
     "ad.total": "ընդամենը",
     "ad.new": (n) => "նոր · " + n + " օր",
@@ -1047,7 +1047,7 @@ const UI = {
       + "error report sent from the site is kept in "
       + "Google Firebase, with your account, for the "
       + "site's author to "
-      + "read. A request for a book sent from the "
+      + "read. A book suggestion sent from the "
       + "home page is kept there too, with the "
       + "e-mail you give, if any, only to tell you "
       + "when the book is here; write to the author "
@@ -1359,8 +1359,8 @@ const UI = {
     "wish.send": "Send",
     "wish.empty": "Write which book you want first.",
     "wish.bad": "The e-mail address is not valid.",
-    "wish.thanks": "Thank you! Your request has been sent.",
-    "ad.kind.wish": "request",
+    "wish.thanks": "Thank you! Your suggestion has been sent.",
+    "ad.kind.wish": "suggestion",
     "r.send": "Send from the site",
     "ad.total": "in all",
     "ad.new": (n) => "new · " + n + " days",
@@ -1897,7 +1897,7 @@ const UI = {
       + " о посетителе. Сообщение об ошибке,"
       + " отправленное через сайт, хранится в Google "
       + "Firebase вместе с вашим аккаунтом, чтобы автор сайта его прочёл."
-      + " Просьба о книге с главной страницы "
+      + " Заявка на книгу с главной страницы "
       + "хранится там же, с e-mail, если вы его "
       + "указали, только чтобы сообщить вам, когда "
       + "книга появится; напишите автору, и она "
@@ -2215,8 +2215,8 @@ const UI = {
     "wish.send": "Отправить",
     "wish.empty": "Сначала напишите, какую книгу вы хотите.",
     "wish.bad": "Неверный адрес e-mail.",
-    "wish.thanks": "Спасибо! Ваша просьба отправлена.",
-    "ad.kind.wish": "просьба",
+    "wish.thanks": "Спасибо! Ваша заявка отправлена.",
+    "ad.kind.wish": "заявка",
     "r.send": "Отправить через сайт",
     "ad.total": "всего",
     "ad.new": (n) => "новых · " + n + " дн.",
