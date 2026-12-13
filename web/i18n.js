@@ -468,6 +468,14 @@ const UI = {
     "st.words": "տարբեր բառ",
     "st.tr": "թարգմանված",
     "st.tr.title": "Թարգմանության ընթացքը",
+    "st.tts.title": "Կարդալ բարձրաձայն",
+    "st.tts.sub": "Որքան կարելի է լսել՝ աշխարհաբար"
+      + " տեքստերը, 1× արագությամբ։",
+    "st.tts.parts": "մաս",
+    "st.tts.words": "բառ",
+    "st.tts.hours": "ժամ լսելու",
+    "st.tts.voice": (s) => "Ձայնը բեռնվում է մեկ"
+      + " անգամ՝ " + s + "։",
     "st.tr.sub": "Գրաբարի գրքերի քանի մասն է արդեն"
       + " թարգմանված (առանց Աստվածաշնչի)։",
     "st.tr.all": "Բոլորը",
@@ -1300,6 +1308,14 @@ const UI = {
     "st.words": "different words",
     "st.tr": "translated",
     "st.tr.title": "Translation progress",
+    "st.tts.title": "Read aloud",
+    "st.tts.sub": "How much can be listened to: the"
+      + " modern Armenian texts, at 1× speed.",
+    "st.tts.parts": "parts",
+    "st.tts.words": "words",
+    "st.tts.hours": "hours of listening",
+    "st.tts.voice": (s) => "The voice is downloaded"
+      + " once: " + s + ".",
     "st.tr.sub": "How much of the Grabar books is"
       + " translated (the Bible left out).",
     "st.tr.all": "All books",
@@ -2138,6 +2154,14 @@ const UI = {
     "st.words": "разных слов",
     "st.tr": "переведено",
     "st.tr.title": "Ход перевода",
+    "st.tts.title": "Чтение вслух",
+    "st.tts.sub": "Сколько можно прослушать: тексты"
+      + " на ашхарабаре, на скорости 1×.",
+    "st.tts.parts": "частей",
+    "st.tts.words": "слов",
+    "st.tts.hours": "часов прослушивания",
+    "st.tts.voice": (s) => "Голос загружается один"
+      + " раз: " + s + ".",
     "st.tr.sub": "Какая часть книг на грабаре уже"
       + " переведена (без Библии).",
     "st.tr.all": "Все книги",

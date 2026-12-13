@@ -44,6 +44,10 @@ app.
   size there is the last in `notes/limits.tsv`). The
   limits, a dated state and a to-do list are in
   `notes/limits.md`.
+  The page also shows what can be read aloud
+  (`tts()`: the parts of `books/ashkharhabar/`,
+  their words, the hours at `TTS_WPM`, the size of
+  `web/tts/`; `ttsBlock()` in `js/stats.js`).
   After a new book or a few translated parts, run it
   with `--site --record` (adds a line to
   `notes/limits.tsv`) and update the notes.
