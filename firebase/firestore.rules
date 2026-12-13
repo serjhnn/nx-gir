@@ -34,8 +34,9 @@ service cloud.firestore {
     // Each write names in k the count it raises
     // in each map (k.p: the page's), as the rules
     // cannot take a name out of a set. t, the
-    // minutes read of a part (readStat()), is
-    // raised by 1 to 10.
+    // minutes read of a part (readStat()), and
+    // a, the minutes heard read aloud, are raised
+    // by 1 to 10.
     match /stats/{day} {
       allow get, list: if admin();
       allow create, update: if statDay(day)
@@ -76,14 +77,16 @@ service cloud.firestore {
 
     function stats(n, o) {
       return n.keys().hasOnly(
-          ['k', 'p', 'e', 'v', 'c', 'r', 's', 't'])
+          ['k', 'p', 'e', 'v', 'c', 'r', 's', 't',
+            'a'])
         && n.k is map
         && n.k.keys().hasOnly(
-          ['p', 'e', 'v', 'c', 'r', 's', 't'])
+          ['p', 'e', 'v', 'c', 'r', 's', 't', 'a'])
         && one(n, o, 'p') && one(n, o, 'e')
         && one(n, o, 'v') && one(n, o, 'c')
         && one(n, o, 'r') && one(n, o, 's')
-        && upTo(n, o, 't', 10);
+        && upTo(n, o, 't', 10)
+        && upTo(n, o, 'a', 10);
     }
 
     // <day>-<map>, the maps VIEW_MAPS in

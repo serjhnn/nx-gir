@@ -437,7 +437,10 @@ static site.
   set). Read by `/visits-firebase`
   (`js/visits-fb.js`, the admin only, linked from
   `/admin`): the last 30 days by `:batchGet`,
-  GoatCounter's day by day beside them
+  GoatCounter's day by day beside them; the
+  minutes read (`t`) and heard read aloud (`a`,
+  `js/tts.js`, `notes/tts.md`), book by book
+  (`vfBooksSec()`);
   (`data/visits.json`), countries from time zones
   (`zones.tsv`, `scripts/make-zones.py`). Tested
   in `tests/test_stats.py`, the rules in

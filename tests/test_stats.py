@@ -157,6 +157,59 @@ console.log(JSON.stringify(out));
     assert got["rest"] == 40
 
 
+def test_tts_heard():
+    # the seconds of voice played, per part, sent
+    # as the minutes read are, in the map a
+    js = web_js()
+    src = (
+        const(js, "READ_SEND")
+        + "let heard = { name: '', sec: 0 };\n"
+        + "const sent = [];\n"
+        + "const readStat = (p, m, k) =>"
+        + " sent.push([p, m, k]);\n"
+        + "const T = { name: 'a', ctx:"
+        + " { currentTime: 0 } };\n"
+        + fn(js, "ttsHeard")
+        + fn(js, "ttsFlush")
+        + r"""
+const out = {};
+const src = (len, t0) => ({ buffer:
+  { duration: len }, t0 });
+// a sentence of 8 s played whole, ended late
+T.ctx.currentTime = 9;
+ttsHeard(src(8, 0));
+// one of 5 s stopped after 2 s
+T.ctx.currentTime = 11;
+ttsHeard(src(5, 9));
+out.sec = heard.sec;
+// 9 min 59 s: not yet; past 10 min: sent
+heard.sec = 599;
+ttsFlush(false);
+out.early = sent.length;
+T.ctx.currentTime = 20;
+ttsHeard(src(4, 16));
+out.ten = sent.slice();
+// another part: the first's rest is sent
+heard.sec = 70;
+T.name = "b";
+ttsHeard(src(3, 17));
+out.other = sent.slice(1);
+out.now = [heard.name, heard.sec];
+// a stop before it began counts nothing
+ttsHeard(src(3, 20));
+out.none = heard.sec;
+console.log(JSON.stringify(out));
+"""
+    )
+    got = json.loads(node(src))
+    assert got["sec"] == 10
+    assert got["early"] == 0
+    assert got["ten"] == [["a", 10, "a"]]
+    assert got["other"] == [["a", 1, "a"]]
+    assert got["now"] == ["b", 3]
+    assert got["none"] == 3
+
+
 def test_same_project_and_maps():
     js = web_js()
     m = re.search(r'projectId: "([^"]+)"', js)
@@ -434,6 +487,11 @@ async function read(uid) {
     today));
   out.t2 = await commit(statBody([["t", part, 2],
     ["t", "b", 1]], today));
+  // the minutes heard (read aloud): as t
+  out.a5 = await commit(statBody([["a", part, 5]],
+    today));
+  out.a11 = await commit(statBody([["a", part, 11]],
+    today));
   out.set = await commit({ writes: [{ update: {
     name: STAT_DOCS + "/stats/" + today,
     fields: { p: { mapValue: { fields: {} } } } } }] });
@@ -443,6 +501,7 @@ async function read(uid) {
   out.admin = st;
   out.p = f.p.mapValue.fields;
   out.t = f.t.mapValue.fields;
+  out.a = f.a.mapValue.fields;
   console.log(JSON.stringify(out));
 })();
 """
@@ -453,14 +512,17 @@ def test_rules(emulator):
     src = stat_src() + const(js, "ADMIN") + RULES_JS
     got = json.loads(node(src, None, emulator))
     ok = ["page", "again", "visit", "event", "admin"]
-    for k in ok + ["t10", "t3"]:
+    for k in ok + ["t10", "t3", "a5"]:
         assert got[k] == 200, k
     bad = ["by2", "two", "map", "old", "lie", "set"]
-    for k in bad + ["t11", "tneg", "t2"]:
+    for k in bad + ["t11", "tneg", "t2", "a11"]:
         assert got[k] == 403, k
     # the minutes read: 10 and 3
     assert got["t"] == {
         "grabar%2Fa%2F01.txt": {"integerValue": "13"}
+    }
+    assert got["a"] == {
+        "grabar%2Fa%2F01.txt": {"integerValue": "5"}
     }
     assert got["anon"] == got["other"] == 403
     assert got["p"] == {

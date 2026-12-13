@@ -664,7 +664,8 @@ function statEnv() {
 // firestore.rules; coll: stats, or views (day
 // then <day>-<map>: viewBody() in js/part.js).
 // fields: [[map, name]], each raised by one, or
-// [[map, name, by]] (the minutes of t: readStat())
+// [[map, name, by]] (the minutes of t and a:
+// readStat())
 function statBody(fields, day, coll = "stats") {
   const k = {};
   for (const [m, name] of fields) {
@@ -692,11 +693,13 @@ function stat(q, first) {
 // GoatCounter: its plan counts each event): min
 // minutes of the part read, added to its count in
 // the map t of stats/<day> (READ_SEND in
-// js/part.js; firestore.rules takes 1 to 10)
-function readStat(part, min) {
+// js/part.js; firestore.rules takes 1 to 10).
+// m "a": the minutes heard, read aloud, in the
+// map a (ttsFlush() in js/tts.js)
+function readStat(part, min, m = "t") {
   if (!ACCOUNTS || !STATIC || navigator.webdriver
     || notCounted()) return;
-  statSend(statBody([["t", part, min]],
+  statSend(statBody([[m, part, min]],
     statDay(Date.now())));
 }
 

@@ -62,6 +62,7 @@ function ttsMount() {
 // stops; the voice stays loaded
 function ttsStop() {
   ttsHalt();
+  ttsFlush(true);
   ttsLight(-1);
   T.bar?.remove();
   Object.assign(T, { bar: null, label: null,
@@ -84,6 +85,7 @@ function ttsHalt() {
   const n = T.node;
   T.node = null;
   if (n) {
+    ttsHeard(n);
     try {
       n.stop();
     } catch (e) {}
@@ -315,6 +317,7 @@ async function ttsPlay() {
 function ttsPause() {
   T.on = false;
   T.ctx?.suspend();
+  ttsFlush(true);
   ttsDraw();
 }
 
@@ -342,14 +345,55 @@ function ttsNext() {
   src.connect(T.ctx.destination);
   src.onended = () => {
     if (T.node !== src) return;
+    ttsHeard(src);
     T.node = null;
     T.sounds.delete(T.at);
     T.at++;
     ttsNext();
   };
   T.node = src;
+  src.t0 = T.ctx.currentTime;
   src.start();
 }
+
+// How long readers listen: the seconds of voice
+// played (not paused, not made and waited for),
+// per translation read, sent to Firestore as the
+// time read is (readFlush() in js/part.js), in
+// the map a (readStat() in js/core.js): every
+// READ_SEND minutes, and what is left (a minute
+// or more) on pause, close, another part, the
+// page hidden or left.
+let heard = { name: "", sec: 0 };
+
+// src (a sentence, started at src.t0) ended or
+// stopped: the time it played
+function ttsHeard(src) {
+  if (!T.name || !T.ctx) return;
+  const sec = Math.min(src.buffer.duration,
+    T.ctx.currentTime - src.t0);
+  if (!(sec > 0)) return;
+  if (heard.name !== T.name) {
+    ttsFlush(true);
+    heard = { name: T.name, sec: 0 };
+  }
+  heard.sec += sec;
+  ttsFlush(false);
+}
+
+// all: send what is left, else only READ_SEND
+function ttsFlush(all) {
+  const min = Math.floor(heard.sec / 60);
+  if (!heard.name || !min) return;
+  if (!all && min < READ_SEND) return;
+  readStat(heard.name, min, "a");
+  heard.sec -= min * 60;
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) ttsFlush(true);
+});
+window.addEventListener("pagehide",
+  () => ttsFlush(true));
 
 function ttsAsk(k) {
   if (T.sounds.has(k) || T.asked.has(k)) return;
@@ -387,6 +431,7 @@ function ttsSpeed() {
 // back to the Listen button
 function ttsClose() {
   ttsHalt();
+  ttsFlush(true);
   T.open = false;
   T.wait = false;
   ttsLight(-1);

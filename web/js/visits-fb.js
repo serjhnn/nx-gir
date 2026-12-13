@@ -162,7 +162,8 @@ async function vfZones() {
 }
 
 // the days, from Firestore: [{day, p, e, ...,
-// t (the minutes read: readStat()), view: {s,
+// t (the minutes read: readStat()), a (the
+// minutes heard read aloud), view: {s,
 // th, ...}}]
 async function vfLoad(days) {
   await need("account");
@@ -187,7 +188,7 @@ async function vfLoad(days) {
       "views/" + d + "-" + m), ["n"]).n]));
   return days.map((d) => ({ day: d,
     ...vfRead(by.get("stats/" + d)),
-    t: vfRead(by.get("stats/" + d), ["t"]).t,
+    ...vfRead(by.get("stats/" + d), ["t", "a"]),
     view: view(d) }));
 }
 
@@ -448,6 +449,7 @@ async function vfCards(days, goat, tsv) {
       openRows(farRows(far, "%", "vs.pct"))),
     readTimeSec(readTimes(far.books.min)),
     await vfBooksSec(days),
+    await vfBooksSec(days, "a"),
     sec(t("vs.countries"), t("vf.tz"),
       termRows(vfCountries(all.c, tsv).map(
         ([c, n]) => [vfCountryName(c), n]), false)),
@@ -471,13 +473,17 @@ async function vfCards(days, goat, tsv) {
 // minutes sent (t) on the days that have them;
 // on the days before them, the time at least from
 // the marks (bookTimes()), as then marked
-async function vfBooksSec(days) {
+// m "a": the books listened to longest (read
+// aloud), the minutes heard, in all beside it
+async function vfBooksSec(days, m = "t") {
   await need("visits");
-  const timed = days.filter((d) => d.t
-    && vfTotal(d.t));
-  const old = days.filter((d) => !timed.includes(d));
+  const timed = days.filter((d) => d[m]
+    && vfTotal(d[m]));
+  // the time heard has no marks of time
+  const old = m === "t"
+    ? days.filter((d) => !timed.includes(d)) : [];
   const byMark = vfFar(vfSum(old, ["e"]).e).books.min;
-  const exact = vfSum(timed, ["t"]).t;
+  const exact = vfSum(timed, [m])[m];
   const lib = await api("library").catch(() => null);
   const books = new Map();
   for (const b of lib ? libraryBooks(lib) : []) {
@@ -492,9 +498,14 @@ async function vfBooksSec(days) {
   if (!rows.length) return null;
   const hm = (m) => t("vs.hm", Math.floor(m / 60),
     Math.round(m % 60));
+  // heard: the time in all beside the title
+  const side = m === "a"
+    ? t("vf.heardall", hm(vfTotal(exact)))
+    : Object.keys(byMark).length ? t("vs.least")
+      : null;
   return h("section", { class: "vs-sec" },
-    termHead(t("vf.books"), Object.keys(byMark)
-      .length ? t("vs.least") : null),
+    termHead(t(m === "a" ? "vf.heard"
+      : "vf.books"), side),
     h("ol", { class: "vs-top" },
       ...rows.map(([id, m]) => {
         const b = books.get(id);

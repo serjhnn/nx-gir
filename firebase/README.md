@@ -19,7 +19,9 @@ project `nxgir-b55d0`.
   (`/visits-firebase`); in its map `t` the
   minutes read of each part (`readStat()` in
   `web/js/core.js`, `readFlush()` in
-  `web/js/part.js`), raised by 1 to 10.
+  `web/js/part.js`), raised by 1 to 10; in `a`
+  the minutes heard read aloud (`ttsFlush()` in
+  `web/js/tts.js`), the same.
 - `messages/<id>`: the error reports readers
   send from the site (`sendMessage()` in
   `web/js/core.js`): a reader signed in may

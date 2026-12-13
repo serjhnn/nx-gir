@@ -40,6 +40,17 @@ changing any of it.
   "useless" for Grabar, as written and even
   respelled by hand into the traditional reading.
 
+- How long readers listen is counted (for the
+  admin only): the seconds of voice played, per
+  translation, sent to Firestore as minutes in
+  the map `a` of `stats/<day>`, as the time read
+  is (`t`): `ttsHeard()`, `ttsFlush()` in
+  `js/tts.js`, `readStat(part, min, "a")` in
+  `js/core.js`. Shown on `/visits-firebase` as
+  "Most listened books", with the time in all.
+  Paused or waiting for a sentence is not
+  counted.
+
 ## Why it is built this way
 
 Decisions taken with the user, 2026-12-12:
