@@ -436,12 +436,16 @@ html {
    cover, edge_to_edge() in build-site.py); in a
    browser env(), mostly 0: the site does not draw
    under the bars (Chrome on Android would put the
-   tab bar behind the gesture bar) */
+   tab bar behind the gesture bar). At the bottom
+   no env() at all: padding and heights made of
+   safe-area-inset-bottom make Chrome on Android
+   stop sliding its bottom bar away while the
+   page has made room for it, so the tab bar went
+   under Chrome's bar while scrolling */
 :root {
   --safe-top: var(--app-top,
     env(safe-area-inset-top, 0px));
-  --safe-bottom: var(--app-bottom,
-    env(safe-area-inset-bottom, 0px));
+  --safe-bottom: var(--app-bottom, 0px);
 }
 
 body {
