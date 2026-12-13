@@ -19,6 +19,11 @@ ESPEAK = "hy"
 PART_TAIL = re.compile(r"\s*·\s*\d+/\d+\s*$")
 # a note mark, [1] or [12a]
 NOTE = re.compile(r"\[[^\]]{0,6}\]")
+# a reference, [Եզեկ. Գ 17] or [Ա Կոր. Զ 1]
+REF = re.compile(
+    r"\s*\[[^\][]*\.\s*[Ա-Ֆ]{1,4}\s+"
+    r"\d[\d\s,.;–-]*\]"
+)
 ARMENIAN = re.compile(r"[Ա-և]")
 
 _lock = threading.Lock()
@@ -48,9 +53,11 @@ def phonemizer():
 
 def spoken(line):
     """What of a line is read: no note marks, no
+    references ([Եզեկ. Գ 17]), no
     "· n/N" of a part's title; "" for a line with no
     Armenian word (a number, a mark)."""
     text = NOTE.sub("", PART_TAIL.sub("", line))
+    text = REF.sub("", text)
     text = " ".join(text.split())
     return text if ARMENIAN.search(text) else ""
 

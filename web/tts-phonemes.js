@@ -6,12 +6,20 @@
 // nxgir_tts.sentences() gives (tests/test_tts.py).
 "use strict";
 
+// a reference, [Եզեկ. Գ 17] or [Ա Կոր. Զ 1]:
+// not read (REF in nxgir_tts.py)
+const TTS_REF = new RegExp(
+  String.raw`\s*\[[^\][]*\.\s*[Ա-Ֆ]{1,4}\s+`
+  + String.raw`\d[\d\s,.;–-]*\]`, "g");
+
 // What of a line is read: no note marks, no
-// "· n/N" of a part's title; "" for a line with no
-// Armenian word. Equal to spoken() in nxgir_tts.py.
+// references, no "· n/N" of a part's title; ""
+// for a line with no Armenian word. Equal to
+// spoken() in nxgir_tts.py.
 function ttsSpoken(line) {
   const text = line.replace(/\s*·\s*\d+\/\d+\s*$/, "")
     .replace(/\[[^\]]{0,6}\]/g, "")
+    .replace(TTS_REF, "")
     .split(/\s+/).filter(Boolean).join(" ");
   return /[\u0531-\u0587]/.test(text) ? text : "";
 }

@@ -42,6 +42,13 @@ def test_spoken():
     assert s("Երբ[1] լուսինը  երևում է") == (
         "Երբ լուսինը երևում է"
     )
+    # a reference is not read; other words in
+    # brackets are
+    assert s("ասաց [Եզեկ. Գ 17]։ Եվ") == "ասաց։ Եվ"
+    assert s("[Ա Կոր. Զ 1] Եվ [Բ Տիմ. Դ 3-4]") == ("Եվ")
+    assert s("[ովքեր դատում են ինձ]") == (
+        "[ովքեր դատում են ինձ]"
+    )
     # nothing Armenian to read
     assert s("[1]") == ""
     assert s("12") == ""
@@ -64,6 +71,8 @@ def test_spoken_in_js():
     lines = sample(40) + [
         "Գլուխ · 2/24",
         "Երբ[1] լուսինը  երևում է",
+        "ասաց [Եզեկ. Գ 17]։ Եվ",
+        "[Ա Կոր. Զ 1] Եվ [Բ Տիմ. Դ 3-4]",
         "[1]",
         "12",
     ]
