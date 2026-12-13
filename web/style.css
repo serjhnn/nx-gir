@@ -950,6 +950,16 @@ h1 {
 .lib-go-arrow {
   margin-left: auto;
 }
+/* the site's Instagram (instaLink()): above the
+   welcome, the handle in grey */
+.ig-go {
+  margin: 1.2rem 0 0.6rem;
+}
+.ig-go .lib-go-arrow {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.92rem;
+}
 
 /* the shelf of one kind at a time: its switches
    (kindShelf()) */

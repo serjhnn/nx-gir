@@ -158,6 +158,19 @@ function homeFind() {
   return [go, searchBox("")];
 }
 
+// the site's Instagram, a tile as the Library's
+// above the welcome
+const NXGIR_INSTAGRAM =
+  "https://www.instagram.com/nxgir.am";
+
+function instaLink() {
+  return h("a", { class: "lib-go ig-go",
+    href: NXGIR_INSTAGRAM, rel: "noopener me" },
+  icon(ICONS.camera),
+  h("span", {}, t("home.insta")),
+  h("span", { class: "lib-go-arrow" }, "@nxgir.am"));
+}
+
 // one shelf, the books of one kind: a switch for
 // each kind of HOME_SWITCH that has books, the one
 // picked last kept in the browser; the translated
@@ -602,13 +615,14 @@ async function shelf(folder) {
     // picture), the book being read, the search
     // box and the Library (homeFind()), the
     // shelves of covers, the banners as books,
-    // then the welcome
+    // the Instagram, then the welcome
     folder ? null : boardBanner(books)
       || topBanner(),
     folder ? null : going,
     ...(folder ? [] : homeFind()),
     ...rows,
     folder ? null : bannerShelf(books),
+    folder ? null : instaLink(),
     folder ? null : intro(data.news),
     // the top page has no list of folders: it is
     // at the bottom of /stats

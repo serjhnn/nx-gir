@@ -320,6 +320,7 @@ const UI = {
     "home.new": "Նոր թարգմանություններ",
     "home.kinds": "Ըստ բնագավառի",
     "home.tolib": "Գնալ Գրադարան",
+    "home.insta": "Նախագիրը Instagram-ում",
     "home.popular": "Ամենաընթերցվածները",
     "home.all": "Բոլորը →",
     "home.part": (n, of, pct) => "Մաս " + n + "/" + of
@@ -1150,6 +1151,7 @@ const UI = {
     "home.new": "New translations",
     "home.kinds": "By subject",
     "home.tolib": "Go to the Library",
+    "home.insta": "nxGir on Instagram",
     "home.popular": "Most read",
     "home.all": "All →",
     "home.part": (n, of, pct) => "Part " + n + "/" + of
@@ -1990,6 +1992,7 @@ const UI = {
     "home.new": "Новые переводы",
     "home.kinds": "По темам",
     "home.tolib": "Перейти в Библиотеку",
+    "home.insta": "nxGir в Instagram",
     "home.popular": "Самые читаемые",
     "home.all": "Все →",
     "home.part": (n, of, pct) => "Часть " + n + "/" + of
