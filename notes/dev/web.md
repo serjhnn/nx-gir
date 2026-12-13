@@ -26,8 +26,12 @@ static site.
   page (a map of all the covers to move and
   zoom, floating, with snow in winter,
   `boardBanner()`, `panZoom()`, `boardSnow()`,
-  else the picture, `topBanner()`; under it the
-  book read last, `continueCard()`;
+  else the picture, `topBanner()`; under it a
+  box to ask for a book or translation not in the
+  Library, with an e-mail if the reader gives one,
+  `wishBox()` (on the published site only:
+  `ACCOUNTS`; the book read last, `continueCard()`,
+  was here and is in the history);
   a link to the Library above the search box,
   `homeFind()`; shelves of covers to swipe,
   `coverRows()`: the `HOME_NEW` newest translations
@@ -378,6 +382,11 @@ static site.
   in `js/account.js`), the time set by the
   server, the sender's `uid`: for a reader signed
   in only (`signedIn()`; the rules check the uid).
+  A wish (`kind: wish`, `sendWish()`, from the
+  home page's `wishBox()`) may come from a guest
+  too, with no uid and no auth, and an `email`
+  (a wish only); shown on `/admin` as a mailto
+  link. Changing the rules: deploy them.
   From the reader's error report (`reportError()`,
   its first button, the text of `reportText()`;
   the hint under the boxes `r.sitehow`; not

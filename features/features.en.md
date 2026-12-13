@@ -40,11 +40,11 @@ Tapping a word also highlights the whole sentence it belongs to, so long Grabar 
 
 ## Where you stopped
 
-The site remembers where you stopped reading each book, in this browser. The home page opens on the book you read last, with its cover, how far you got and a Continue button; open a book and it starts where you left it. All your readings are on the Readings page.
+The site remembers where you stopped reading each book, in this browser. Open a book and it starts where you left it. All your readings are on the Readings page.
 
 ## A home page of covers
 
-The home page is laid out like an e-reader. At the top is a board of every cover in the Library, floating as if in space, with snow falling over it in winter: side by side, close, no two of one colour touching: move it like a map with a drag, zoom it with a pinch, ctrl + the mouse wheel or the + and − buttons (⌂ shows it whole), and tap a cover to open its book (the ones not yet translated are dimmer). Under it is the book you read last, its cover large, with the part and how far you got and a button to go on; then a link to the Library and the search box, then shelves of covers to swipe: the seven newest translations, the most read books, and a shelf of one kind at a time, with switches above it for Science, History, Law and Theology (the site remembers the one you picked; the translated books come first, in a new order at each visit); under each cover its name and author are written in plain letters, readable on a phone. Further down, the News shelf has the newest announcements, Join and the Map as cards the size of a book: the picture in colour fills the card, its name over a shade at the bottom and a line under it; the card of new translations shows the covers of the new books. Tap a cover to open the book; on a computer the arrows at the sides scroll a shelf, and All opens the Library.
+The home page is laid out like an e-reader. At the top is a board of every cover in the Library, floating as if in space, with snow falling over it in winter: side by side, close, no two of one colour touching: move it like a map with a drag, zoom it with a pinch, ctrl + the mouse wheel or the + and − buttons (⌂ shows it whole), and tap a cover to open its book (the ones not yet translated are dimmer). Under it is a box to ask for a book you could not find; then a link to the Library and the search box, then shelves of covers to swipe: the seven newest translations, the most read books, and a shelf of one kind at a time, with switches above it for Science, History, Law and Theology (the site remembers the one you picked; the translated books come first, in a new order at each visit); under each cover its name and author are written in plain letters, readable on a phone. Further down, the News shelf has the newest announcements, Join and the Map as cards the size of a book: the picture in colour fills the card, its name over a shade at the bottom and a line under it; the card of new translations shows the covers of the new books. Tap a cover to open the book; on a computer the arrows at the sides scroll a shelf, and All opens the Library.
 ## The most read books
 
 A shelf of the home page, after the new translations, shows the books readers spend the most time with, most read first. It is counted each time the site is published, from the last 30 days of the site's anonymous visit counter: a book counts when someone read a part of it for a minute or got a quarter of the way through. Only books that several people read are shown.
@@ -74,6 +74,10 @@ The Map page shows the Armenian Highland on a painted map, with a pin on each pl
 The 3D map lays the painted map on a relief: the mountains rise, the lakes lie flat, and the same pins and panels are on it. Drag to move it; with two fingers (or the right button) turn and tilt it; the buttons zoom, turn and look from above or from the side. It has its own page, reached from the 3D badge on the Map card of the home page and from the Map page, and it loads only when you open it.
 
 Under the 3D map is a list of monasteries and castles rebuilt in 3D from old photographs and plans. The first is Glakavank, the monastery of Karapet above Mush, as H. F. B. Lynch photographed it in 1893: the walls, the hall church, the two chapels with their cones and the belfry over the porch. Its buildings are a model made in Blender, with stone from photographs. Turn round it, tap a name to go closer, and read how it was made and from which sources. The sizes are estimates; the page says so.
+
+## Ask for a book
+
+Can't find the book or the translation you want? Write which one in the box at the top of the home page, and, if you like, your e-mail: we will write to you when it is in the Library. You don't need to sign in; only the site's author reads it.
 
 ## Report an error
 

@@ -198,7 +198,12 @@ const UI = {
       + " որևէ տվյալի։ Կայքով ուղարկված սխալի"
       + " հաղորդումը պահվում է Google Firebase-ում՝"
       + " ձեր հաշվի հետ,"
-      + " որպեսզի կայքի հեղինակը կարդա այն։",
+      + " որպեսզի կայքի հեղինակը կարդա այն։ Գլխավոր"
+      + " էջից ուղարկված գրքի խնդրանքը պահվում է"
+      + " նույն տեղում՝ ձեր տված էլ. փոստով, եթե"
+      + " տվել եք, միայն որպեսզի ձեզ գրենք, երբ"
+      + " գիրքը լինի․ գրեք հեղինակին, և այն"
+      + " կջնջվի։",
     "nav.privacy": "Գաղտնիություն",
     "pv.title": "Գաղտնիության քաղաքականություն",
     "pv.sub":
@@ -238,7 +243,7 @@ const UI = {
     "pv.change.t":
       "Ցանկացած փոփոխություն արվում է այս էջում՝ իր "
       + "ամսաթվով։ Վերջին փոփոխությունը՝ 2026 թ. դեկտեմբերի "
-      + "11։",
+      + "13։",
     "ab.privacy.more": "Գաղտնիության քաղաքականությունը →",
     "ab.author.h": "Հեղինակը",
     "msg.sending": "Ուղարկվում է…",
@@ -315,7 +320,6 @@ const UI = {
     "forget.q": "Հեռացնե՞լ ցանկից",
     "forget.note": "Գիրքը չի ջնջվի։ Որտեղ կանգ եք առել՝"
       + " կմնա, և նորից բացելիս այն կվերադառնա ցանկ։",
-    "recent.go": "Շարունակել կարդալ",
     "recent.all": "Բոլոր ընթերցումները →",
     "home.new": "Նոր թարգմանություններ",
     "home.kinds": "Ըստ բնագավառի",
@@ -497,6 +501,18 @@ const UI = {
     "ad.newmsgs": (n) => n + " նոր",
     "ad.kind.error": "սխալ",
     "ad.kind.msg": "նամակ",
+    "wish.title": "Չե՞ք գտնում ձեր գիրքը",
+    "wish.how": "Գրեք, թե որ գիրքը կամ որ թարգմանությունն եք ուզում տեսնել գրադարանում։",
+    "wish.text": "Ո՞ր գիրքը կամ թարգմանությունը",
+    "wish.textph": "Գրքի անունը, հեղինակը, լեզուն…",
+    "wish.email": "Ձեր էլ. փոստը (ըստ ցանկության)",
+    "wish.emailph": "name@example.com",
+    "wish.note": "Կգրենք ձեզ, երբ գիրքը լինի գրադարանում։ Նամակը կարդում է միայն կայքի հեղինակը։",
+    "wish.send": "Ուղարկել",
+    "wish.empty": "Նախ գրեք, թե որ գիրքն եք ուզում։",
+    "wish.bad": "Էլ. փոստի հասցեն սխալ է։",
+    "wish.thanks": "Շնորհակալություն։ Ձեր խնդրանքն ուղարկված է։",
+    "ad.kind.wish": "խնդրանք",
     "r.send": "Ուղարկել կայքով",
     "ad.total": "ընդամենը",
     "ad.new": (n) => "նոր · " + n + " օր",
@@ -1031,7 +1047,11 @@ const UI = {
       + "error report sent from the site is kept in "
       + "Google Firebase, with your account, for the "
       + "site's author to "
-      + "read.",
+      + "read. A request for a book sent from the "
+      + "home page is kept there too, with the "
+      + "e-mail you give, if any, only to tell you "
+      + "when the book is here; write to the author "
+      + "and it will be deleted.",
     "nav.privacy": "Privacy",
     "pv.title": "Privacy policy",
     "pv.sub":
@@ -1066,7 +1086,7 @@ const UI = {
     "pv.change.h": "Changes",
     "pv.change.t":
       "Any change is made on this page, with its date. "
-      + "Last changed: 11 December 2026.",
+      + "Last changed: 13 December 2026.",
     "ab.privacy.more": "The privacy policy →",
     "ab.author.h": "The author",
     "msg.sending": "Sending…",
@@ -1146,7 +1166,6 @@ const UI = {
     "forget.note": "The book is not deleted. Where you"
       + " stopped is kept, and opening it again brings it"
       + " back to the list.",
-    "recent.go": "Continue reading",
     "recent.all": "All readings →",
     "home.new": "New translations",
     "home.kinds": "By subject",
@@ -1330,6 +1349,18 @@ const UI = {
     "ad.newmsgs": (n) => n + " new",
     "ad.kind.error": "error",
     "ad.kind.msg": "message",
+    "wish.title": "Can't find your book?",
+    "wish.how": "Tell us which book or translation you would like to see in the Library.",
+    "wish.text": "Which book or translation",
+    "wish.textph": "The title, the author, the language…",
+    "wish.email": "Your e-mail (optional)",
+    "wish.emailph": "name@example.com",
+    "wish.note": "We will write to you when the book is in the Library. Only the site's author reads it.",
+    "wish.send": "Send",
+    "wish.empty": "Write which book you want first.",
+    "wish.bad": "The e-mail address is not valid.",
+    "wish.thanks": "Thank you! Your request has been sent.",
+    "ad.kind.wish": "request",
     "r.send": "Send from the site",
     "ad.total": "in all",
     "ad.new": (n) => "new · " + n + " days",
@@ -1865,7 +1896,12 @@ const UI = {
       + "считаются без cookie и без каких-либо данных"
       + " о посетителе. Сообщение об ошибке,"
       + " отправленное через сайт, хранится в Google "
-      + "Firebase вместе с вашим аккаунтом, чтобы автор сайта его прочёл.",
+      + "Firebase вместе с вашим аккаунтом, чтобы автор сайта его прочёл."
+      + " Просьба о книге с главной страницы "
+      + "хранится там же, с e-mail, если вы его "
+      + "указали, только чтобы сообщить вам, когда "
+      + "книга появится; напишите автору, и она "
+      + "будет удалена.",
     "nav.privacy": "Конфиденциальность",
     "pv.title": "Политика конфиденциальности",
     "pv.sub":
@@ -1902,7 +1938,7 @@ const UI = {
     "pv.change.h": "Изменения",
     "pv.change.t":
       "Любые изменения вносятся на этой странице, с "
-      + "датой. Последнее изменение: 11 декабря 2026 г.",
+      + "датой. Последнее изменение: 13 декабря 2026 г.",
     "ab.privacy.more": "Политика конфиденциальности →",
     "ab.author.h": "Автор",
     "msg.sending": "Отправка…",
@@ -1987,7 +2023,6 @@ const UI = {
     "forget.note": "Книга не удаляется. Место, где вы"
       + " остановились, сохранится, и книга вернётся в"
       + " список, когда вы откроете её снова.",
-    "recent.go": "Продолжить чтение",
     "recent.all": "Всё чтение →",
     "home.new": "Новые переводы",
     "home.kinds": "По темам",
@@ -2170,6 +2205,18 @@ const UI = {
     "ad.newmsgs": (n) => n + " новых",
     "ad.kind.error": "ошибка",
     "ad.kind.msg": "сообщение",
+    "wish.title": "Не нашли свою книгу?",
+    "wish.how": "Напишите, какую книгу или какой перевод вы хотели бы видеть в библиотеке.",
+    "wish.text": "Какая книга или перевод",
+    "wish.textph": "Название, автор, язык…",
+    "wish.email": "Ваш e-mail (по желанию)",
+    "wish.emailph": "name@example.com",
+    "wish.note": "Мы напишем вам, когда книга появится в библиотеке. Читает только автор сайта.",
+    "wish.send": "Отправить",
+    "wish.empty": "Сначала напишите, какую книгу вы хотите.",
+    "wish.bad": "Неверный адрес e-mail.",
+    "wish.thanks": "Спасибо! Ваша просьба отправлена.",
+    "ad.kind.wish": "просьба",
     "r.send": "Отправить через сайт",
     "ad.total": "всего",
     "ad.new": (n) => "новых · " + n + " дн.",

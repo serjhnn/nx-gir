@@ -807,6 +807,7 @@ def msg_src():
         stat_src()
         + const(js, "ADMIN")
         + const(js, "MSG_MAX")
+        + const(js, "MSG_KINDS")
         + fn(js, "msgBody")
     )
 
@@ -820,10 +821,14 @@ console.log(JSON.stringify([
   msgBody({ text: " hi ", page: "", kind: "msg",
     lang: "en", name: "x" }, "a1", "u1"),
   msgBody({ text: long, kind: "spam" }, "a2", "u1"),
+  msgBody({ text: "a book", kind: "wish",
+    email: " a@b.c " }, "a3", ""),
+  msgBody({ text: "x", email: "a@b.c" }, "a4",
+    "u1"),
 ]));
 """
     )
-    a, b = json.loads(node(src))
+    a, b, c, d = json.loads(node(src))
     w = a["writes"][0]
     assert w["update"]["name"].endswith(
         "/documents/messages/a1"
@@ -847,6 +852,15 @@ console.log(JSON.stringify([
     # a kind not known is a message; cut to fit
     assert f["kind"] == {"stringValue": "msg"}
     assert len(f["text"]["stringValue"]) == 5000
+    # a guest's wish: no uid, the e-mail given
+    assert c["writes"][0]["update"]["fields"] == {
+        "kind": {"stringValue": "wish"},
+        "text": {"stringValue": "a book"},
+        "email": {"stringValue": "a@b.c"},
+    }
+    # an e-mail with a wish only
+    f = d["writes"][0]["update"]["fields"]
+    assert "email" not in f
 
 
 MSG_JS = r"""
@@ -906,6 +920,26 @@ const body = (id, uid = "ann") => msgBody(m, id, uid);
   kind.writes[0].update.fields.kind.stringValue =
     "x";
   out.kind = await commit(kind);
+  // a wish: from a guest, with an e-mail or not;
+  // signed in, as themself only
+  const w = { text: "a book", kind: "wish",
+    email: "a@b.c" };
+  out.wish = await commit(msgBody(w, "w1", ""),
+    "");
+  out.wish2 = await commit(msgBody({ ...w,
+    email: "" }, "w2", ""), "");
+  out.wishme = await commit(msgBody(w, "w3",
+    "ann"));
+  out.wishas = await commit(msgBody(w, "w4",
+    "bob"));
+  const long = msgBody(w, "w5", "");
+  long.writes[0].update.fields.email.stringValue =
+    "x".repeat(201);
+  out.wishbig = await commit(long, "");
+  const mail = body("w6");
+  mail.writes[0].update.fields.email =
+    { stringValue: "a@b.c" };
+  out.mail = await commit(mail);
   out.anon = await get("messages/m1", "");
   out.own = await get("messages/m1", "ann");
   out.list = await get("messages", "ann");
@@ -924,9 +958,12 @@ def test_message_rules(emulator):
     got = json.loads(
         node(msg_src() + MSG_JS, None, emulator)
     )
-    for k in ["ok", "msg", "admin", "alist", "adel"]:
+    good = ["ok", "msg", "admin", "alist", "adel"]
+    good += ["wish", "wish2", "wishme"]
+    for k in good:
         assert got[k] == 200, k
     bad = ["guest", "as", "again", "empty", "big"]
+    bad += ["wishas", "wishbig", "mail"]
     bad += ["extra", "when", "kind", "anon", "own"]
     bad += ["list", "odel"]
     for k in bad:

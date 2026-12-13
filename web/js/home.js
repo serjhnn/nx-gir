@@ -41,55 +41,65 @@ function folderRow(item) {
     plural(item.size, item.unit || "book")));
 }
 
-// the top of the home page, as on an e-reader: the
-// book read last, with its cover, where it stopped
-// and a button to go on; null when nothing of the
-// Library was read (items: /api/recent, books:
-// libraryBooks()). A translation is found by its
-// classical text's file
-function continueCard(items, books) {
-  let r = null;
-  let b = null;
-  for (const it of items) {
-    const name = it.name.replace(/^ashkharhabar\//,
-      "grabar/");
-    b = books.find((x) => x.first === name
-      || name.startsWith("grabar/" + x.id + "/"));
-    if (b) {
-      r = it;
-      break;
-    }
-  }
-  if (!r) return null;
-  const pct = r.progress || 0;
-  // a part of a book: "Title · 3/4"
-  const m = / · (\d+)\/(\d+)$/.exec(r.title);
-  const n = m ? +m[1] : 1;
-  const of = m ? +m[2] : 1;
-  const fill = h("span");
-  fill.style.width = Math.round(
-    ((n - 1) * 100 + pct) / of) + "%";
-  const to = "/read/" + enc(r.name);
-  return h("section", { class: "going",
+// the top of the home page: a box to ask for a
+// book or a translation not in the Library, with
+// an e-mail to be told when it comes, if the
+// reader gives one (sendWish() in js/core.js;
+// read on /admin); none where nothing can be
+// sent (no ACCOUNTS: the app, the offline copy)
+function wishBox() {
+  if (!ACCOUNTS) return null;
+  const text = h("textarea", { rows: "3",
+    maxlength: String(MSG_MAX.text),
+    "aria-label": t("wish.text"),
+    placeholder: t("wish.textph") });
+  const mail = h("input", { type: "email",
+    autocomplete: "email",
+    maxlength: String(MSG_MAX.email),
+    "aria-label": t("wish.email"),
+    placeholder: t("wish.emailph") });
+  const send = h("button", { type: "submit",
+    class: "icon-btn primary" }, t("wish.send"));
+  const said = h("p", { class: "msg-said",
+    role: "status" });
+  const form = h("form", { class: "wish",
     lang: LANG },
-  h("a", { class: "going-cover", href: to,
-    tabindex: "-1", "aria-hidden": "true" },
-  bookCover(b)),
-  h("div", { class: "going-text" },
-    h("h2", {}, t("recent.go")),
-    h("p", { class: "going-name", lang: "hy" },
-      b.name),
-    h("p", { class: "going-by", lang: "hy" },
-      b.author || ""),
-    h("span", { class: "progress", role: "img",
-      "aria-label": t("pct.read", pct) }, fill),
-    h("p", { class: "going-at" }, m
-      ? t("home.part", n, of, pct) : pct + "%"),
-    h("p", { class: "going-go" },
-      h("a", { class: "go-btn", href: to },
-        t("nav.continue")),
-      h("a", { href: "/recent" },
-        t("recent.all")))));
+  h("h2", {}, t("wish.title")),
+  h("p", { class: "wish-how" }, t("wish.how")),
+  h("label", { class: "rep-label" },
+    t("wish.text"), text),
+  h("label", { class: "rep-label" },
+    t("wish.email"), mail),
+  h("p", { class: "wish-note" }, t("wish.note")),
+  h("div", { class: "actions" }, send),
+  said);
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = text.value.trim();
+    if (!msg) {
+      said.textContent = t("wish.empty");
+      text.focus();
+      return;
+    }
+    if (!mail.checkValidity()) {
+      said.textContent = t("wish.bad");
+      mail.focus();
+      return;
+    }
+    send.disabled = true;
+    said.textContent = t("msg.sending");
+    const ok = await sendWish({ text: msg,
+      email: mail.value.trim(),
+      page: location.pathname });
+    send.disabled = false;
+    said.textContent = ok ? t("wish.thanks")
+      : t("msg.fail");
+    if (ok) {
+      text.value = "";
+      mail.value = "";
+    }
+  });
+  return form;
 }
 
 // how many kinds have a shelf of their own on the
@@ -566,24 +576,17 @@ async function shelf(folder) {
     return;
   }
   const q = encodeURIComponent(folder);
-  const recent = folder ? null
-    : api("recent?n=" + RECENT).catch(() => null);
   // the top page, slow: shown with grey shelves
   // meanwhile (homeWait())
-  let read = null;
-  if (recent) recent.then((r) => { read = r; });
   const want = pageNow();
   const wait = folder ? 0 : setTimeout(() => {
-    if (pageNow() === want) {
-      homeWait(read && read.items.length);
-    }
+    if (pageNow() === want) homeWait();
   }, LIB_WAIT);
   // the most read: only the published copy counts
-  let data, last, lib, most;
+  let data, lib, most;
   try {
-    [data, last, lib, most] = await Promise.all([
+    [data, lib, most] = await Promise.all([
       api("shelf?folder=" + q),
-      recent,
       folder ? null : api("library")
         .catch(() => null),
       folder || !STATIC ? null : api("popular")
@@ -592,8 +595,6 @@ async function shelf(folder) {
     clearTimeout(wait);
   }
   const books = lib ? libraryBooks(lib) : [];
-  const going = folder ? null
-    : continueCard(last ? last.items : [], books);
   const rows = folder ? [] : coverRows(books, most);
   // the top page: its top bar is pinned (CSS)
   document.body.classList.toggle("home", !folder);
@@ -612,13 +613,14 @@ async function shelf(folder) {
       "nxGir · ", h("span", { lang: "hy" },
         "Նախագիր")),
     // at the top: the map of the books (else the
-    // picture), the book being read, the search
-    // box and the Library (homeFind()), the
-    // shelves of covers, the banners as books,
-    // the Instagram, then the welcome
+    // picture), the box to ask for a book
+    // (wishBox()), the search box and the Library
+    // (homeFind()), the shelves of covers, the
+    // banners as books, the Instagram, then the
+    // welcome
     folder ? null : boardBanner(books)
       || topBanner(),
-    folder ? null : going,
+    folder ? null : wishBox(),
     ...(folder ? [] : homeFind()),
     ...rows,
     folder ? null : bannerShelf(books),
@@ -641,11 +643,10 @@ async function shelf(folder) {
 }
 
 // the top page while its data comes (shelf()):
-// the board's box, or the book being read in grey
-// (reading: there is one), the Library and the
-// search box, then shelves of grey covers under
-// their headings, as they will be
-function homeWait(reading) {
+// the board's box, the Library and the search
+// box, then shelves of grey covers under their
+// headings, as they will be
+function homeWait() {
   const tile = () => h("li", {}, h("a", {},
     h("span", { class: "cover sk" }),
     skBar("sk-tile"), skBar("sk-by")));
@@ -653,13 +654,6 @@ function homeWait(reading) {
     { class: "row-wrap" }, h("ul",
     { class: "cover-row" },
     Array.from({ length: 7 }, tile)));
-  const going = h("section", { class: "going" },
-    h("span", { class: "going-cover" },
-      h("span", { class: "cover sk" })),
-    h("div", { class: "going-text" },
-      h("h2", {}, t("recent.go")),
-      skBar("sk-gname"), skBar("sk-by"),
-      skBar("sk-bar"), skBar("sk-btn")));
   const shelves = h("div", {},
     h("section", { class: "shelf-row",
       lang: LANG },
@@ -673,14 +667,12 @@ function homeWait(reading) {
   shelves.setAttribute("aria-busy", "true");
   shelves.setAttribute("aria-label",
     t("home.loading"));
-  going.inert = true;
   document.body.classList.add("home");
   show(h("h1", { class: "sr-only" },
     "nxGir · ", h("span", { lang: "hy" },
       "Նախագիր")),
   // the board's dark box, empty (boardBanner())
   h("div", { class: "top-banner board-banner" }),
-  reading ? going : null,
   ...homeFind(), shelves);
 }
 

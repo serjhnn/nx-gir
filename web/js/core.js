@@ -719,17 +719,24 @@ function statSend(body) {
 // server, with the uid of the reader who sent it:
 // only a reader signed in may write one, only the
 // admin reads them (/admin; firestore.rules,
-// message()). The longest each field may be, as
-// in the rules:
-const MSG_MAX = { text: 5000, page: 500, lang: 8 };
+// message()). A wish (a book or translation a
+// reader asks for, wishBox() in js/home.js) may
+// come from a guest too, with no uid, and an
+// e-mail to write back to. The longest each field
+// may be, as in the rules:
+const MSG_MAX = { text: 5000, page: 500, lang: 8,
+  email: 200 };
+const MSG_KINDS = ["msg", "error", "wish"];
 
 // the request (documents:commit) that saves m
-// ({text, page, kind}) as messages/<id>, sent by
-// uid; only a new one (exists: false)
+// ({text, page, kind, email}) as messages/<id>,
+// sent by uid (none: a guest); only a new one
+// (exists: false); an e-mail with a wish only
 function msgBody(m, id, uid) {
   const fields = { kind: { stringValue:
-    m.kind === "error" ? "error" : "msg" },
-  uid: { stringValue: uid } };
+    MSG_KINDS.includes(m.kind) ? m.kind : "msg" } };
+  if (uid) fields.uid = { stringValue: uid };
+  if (m.kind !== "wish") m = { ...m, email: "" };
   for (const [k, most] of Object.entries(MSG_MAX)) {
     const v = String(m[k] || "").trim()
       .slice(0, most);
@@ -765,6 +772,25 @@ async function sendMessage(m) {
     await call("POST", ":commit", msgBody({
       lang: LANG, ...m }, msgId(), user.uid));
     return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+// send a wish: as the reader signed in, else as a
+// guest (no account, no uid); true once saved
+async function sendWish(m) {
+  if (!ACCOUNTS) return false;
+  m = { ...m, kind: "wish" };
+  if (signedIn()) return sendMessage(m);
+  try {
+    const r = await fetch(STAT_URL, {
+      method: "POST",
+      headers: { "Content-Type":
+        "application/json" },
+      body: JSON.stringify(msgBody({ lang: LANG,
+        ...m }, msgId(), "")) });
+    return r.ok;
   } catch (e) {
     return false;
   }

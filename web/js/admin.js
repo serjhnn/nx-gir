@@ -200,14 +200,20 @@ function adminMessage(doc) {
   return { id: doc.name.split("/").pop(),
     text: s("text"), page: s("page"),
     lang: s("lang"), kind: s("kind") || "msg",
-    uid: s("uid"),
+    uid: s("uid"), email: s("email"),
     t: at ? Date.parse(at) : 0 };
 }
 
 // who sent a message: their name and e-mail (a
-// link to write back), else their uid
-function adminSender(uid, p) {
-  if (!uid) return null;
+// link to write back), else their uid; a guest's
+// wish: the e-mail they gave, if any
+function adminSender(uid, p, email) {
+  const mail = (e) => h("a", { href: "mailto:"
+    + e }, e);
+  if (!uid) {
+    return email ? h("p", { class: "ad-who" },
+      mail(email)) : null;
+  }
   return h("p", { class: "ad-who" },
     p && p.name ? h("b", {}, p.name) : null,
     p && p.name && p.email ? " · " : null,
@@ -243,7 +249,10 @@ async function adminInbox(list, people) {
         + (m.t ? new Date(m.t).toTimeString()
           .slice(0, 5) : "")
         + (m.lang ? " · " + m.lang : ""))),
-    adminSender(m.uid, who.get(m.uid)),
+    adminSender(m.uid, who.get(m.uid), m.email),
+    m.uid && m.email ? h("p", { class: "ad-who" },
+      h("a", { href: "mailto:" + m.email },
+        m.email)) : null,
     h("p", { class: "ad-msg-text" }, m.text),
     m.page ? h("p", {}, h("small", {},
       m.page.startsWith("http")
