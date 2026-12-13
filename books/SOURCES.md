@@ -1351,3 +1351,31 @@ an abrupt unfinished phrase (“but angels and”) in the source;
 it is retained as transmitted before the next numbered question.
 Translation choices and uncertainties:
 `notes/grigor-lusavorich-kanonk.md`.
+
+
+## Nerses Shnorhali, Թուղթ ընդհանրական (2026-12-13)
+
+`nerses-shnorhali/1-tught-yndhanrakan/01.txt` (Digilib
+299) was split from its long paragraphs into one
+sentence per line, cut after Digilib's `:` (its
+Armenian full stop), with a blank line where a
+paragraph ended: 805 lines with the title, the ten
+section lines `[Ա]`–`[Ժ]` and the blank lines. Only
+line breaks changed. No `:` lacked a following
+space. Source oddities, kept as they are:
+
+- The closing quotation mark `»` is printed as the
+  letter `ե` (`... իմե [Յովհ. ԻԱ 17]`), about 90 times;
+  the translation restores `»`.
+- Line 480 ends with a comma and the sentence goes on
+  after a blank line, at line 482.
+- Line 547 quotes Ephesians 4:26 under the reference
+  `[Յովհ. ԺԳ 35]` of the line before; line 328 quotes
+  Matthew 5:16 as `[Մատթ. Ե 10]`.
+- Line 759 has its words out of order.
+
+The machine translation is
+`ashkharhabar/nerses-shnorhali/1-tught-yndhanrakan/01.txt`,
+line for line, not yet reviewed by a person.
+Translation choices and doubts:
+`notes/nerses-shnorhali-tught-yndhanrakan.md`.
