@@ -446,6 +446,9 @@ html {
   --safe-top: var(--app-top,
     env(safe-area-inset-top, 0px));
   --safe-bottom: var(--app-bottom, 0px);
+  /* for the floating tab bar only (style below) */
+  --bar-bottom: var(--app-bottom,
+    env(safe-area-inset-bottom, 0px));
 }
 
 body {
@@ -7258,7 +7261,7 @@ body.home .search-wrap {
    lifted shadow and a line (--panel-line) */
 @media (max-width: 59.9375rem) {
   :root {
-    --tabbar: calc(64px + var(--safe-bottom));
+    --tabbar: calc(68px + var(--safe-bottom));
     --panel-line: color-mix(in srgb,
       var(--text) 30%, transparent);
     --panel-bg: color-mix(in srgb, var(--bg) 94%,
@@ -7339,7 +7342,12 @@ body.home .search-wrap {
     right: 8px;
     max-width: calc(44rem - 16px);
     margin-inline: auto;
-    bottom: calc(8px + var(--safe-bottom));
+    /* above the gesture bar, which Chrome draws
+       the page under once its own bottom bar has
+       slid away: the inset only in bottom, which
+       Chrome moves cheaply, never in padding
+       (--safe-bottom) */
+    bottom: calc(12px + var(--bar-bottom));
     height: 56px;
     padding-bottom: 0;
   }
@@ -7350,7 +7358,7 @@ body.home .search-wrap {
   }
   body.reading:not(.peek):not(.bars-fixed) .tabbar {
     transform: translateY(
-      calc(100% + 16px + var(--safe-bottom)));
+      calc(100% + 16px + var(--bar-bottom)));
   }
   .tools .readbar {
     right: 16px;
