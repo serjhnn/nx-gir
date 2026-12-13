@@ -53,3 +53,36 @@ Set up once in the console:
   referrers `https://nxgir.am/*`,
   `https://nxgir-b55d0.firebaseapp.com/*` and
   `http://localhost/*`.
+
+## Mail on each new message
+
+`apps-script/`: a Google Apps Script that mails
+the admin the new documents of `messages/`, every
+10 minutes, from and to the Google account that
+runs it (no password, no key, no address in the
+repository). Free, no Blaze plan. Set up once, in
+the account that owns the Firebase project:
+
+1. script.google.com, New project; name it
+   `nxgir-mail`.
+2. Project Settings (⚙): tick "Show
+   appsscript.json manifest file in editor".
+3. Editor: paste `apps-script/Code.gs` into
+   `Code.gs`, `apps-script/appsscript.json` into
+   `appsscript.json`; Save.
+4. Choose `setup` in the function list, Run,
+   allow the access it asks for ("Google hasn't
+   verified this app": Advanced, Go to
+   nxgir-mail). It starts the 10-minute timer,
+   from now on.
+5. To try: send a message from the site, choose
+   `check`, Run; the mail comes in a minute.
+
+If `check` fails with "Cloud Firestore API has
+not been used in project …": Project Settings,
+Google Cloud Platform (GCP) Project, Change
+project, the project number of `nxgir-b55d0`
+(Firebase console, Project settings).
+
+Errors: Executions (☰ on the left). After a change
+to `Code.gs` here, paste it again.
