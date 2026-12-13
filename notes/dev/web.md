@@ -26,7 +26,10 @@ static site.
   page (a map of all the covers to move and
   zoom, floating, with snow in winter,
   `boardBanner()`, `panZoom()`, `boardSnow()`,
-  else the picture, `topBanner()`; under it a
+  else the picture, `topBanner()`: both off
+  for now, `BOARD_ON`, as the board made
+  Chrome on a phone drop the tab bar while
+  scrolling; under it a
   box to ask for a book or translation not in the
   Library, with an e-mail if the reader gives one,
   `wishBox()` (on the published site only:

@@ -613,14 +613,14 @@ async function shelf(folder) {
     folder ? null : h("h1", { class: "sr-only" },
       "nxGir · ", h("span", { lang: "hy" },
         "Նախագիր")),
-    // at the top: the map of the books (else the
-    // picture), the box to ask for a book
+    // at the top: the map of the books (off for
+    // now: BOARD_ON), the box to ask for a book
     // (wishBox()), the search box and the Library
     // (homeFind()), the shelves of covers, the
     // banners as books, the Instagram, then the
     // welcome
-    folder ? null : boardBanner(books)
-      || topBanner(),
+    folder || !BOARD_ON ? null
+      : boardBanner(books) || topBanner(),
     folder ? null : wishBox(),
     ...(folder ? [] : homeFind()),
     ...rows,
@@ -673,7 +673,8 @@ function homeWait() {
     "nxGir · ", h("span", { lang: "hy" },
       "Նախագիր")),
   // the board's dark box, empty (boardBanner())
-  h("div", { class: "top-banner board-banner" }),
+  BOARD_ON ? h("div",
+    { class: "top-banner board-banner" }) : null,
   ...homeFind(), shelves);
 }
 
@@ -1177,6 +1178,10 @@ function topBanner() {
 // (homeFind()); null with no books (books:
 // libraryBooks()), then the picture (topBanner())
 const BOARD_MAX = 2.5;
+// the board is off for now: too heavy for a
+// phone (Chrome drops the tab bar while it
+// scrolls); kept to come back later
+const BOARD_ON = false;
 function boardBanner(books) {
   if (!books.length) return null;
   // about twice as wide as high: a cover is 2:3

@@ -918,6 +918,11 @@ h1 {
   font-size: 1.02rem;
   font-weight: 600;
 }
+/* first on the top page (no board, no wish
+   box): the room the board had above it */
+main > .sr-only:first-child + .lib-go {
+  margin-top: 0.5rem;
+}
 .lib-go:hover,
 .lib-go:focus-visible {
   border-color: var(--accent);
