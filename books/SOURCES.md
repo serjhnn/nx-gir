@@ -471,6 +471,18 @@ and the months), made by Claude (Opus 5.5) on
 passages are marked with a trailing `*` (46 lines).
 Machine translation, not human-reviewed.
 
+`04.txt`: the same for part 4 of 12 (3,962 lines: the
+end of the fourth volume, on the elements, the
+weather, water, earth, plants, animals and Paradise,
+and the fifth volume's table of contents and its
+first questions, on man's body, soul, conception,
+ages, dreams and wisdom, and man as the image of
+God), made by Claude on 2026-12-13 at the user's
+request, in chunks of about 200 lines, each checked.
+Uncertain or damaged passages are marked with a
+trailing `*` (133 lines). Machine translation, not
+human-reviewed.
+
 ## ashkharhabar/hovhan-mamikonean/1-patmutiun-taronoy/
 
 `01.txt`: a translation into modern Eastern Armenian

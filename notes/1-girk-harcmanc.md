@@ -8,35 +8,43 @@ method is in `TRANSLATION_GUIDE.md`.
 
 ## How to do the next part
 
-Parts 1 to 3 are done. To do part 4 (of 12):
+Parts 1 to 4 are done. To do part 5 (of 12):
 
-1. The Grabar of part 4 is still in Digilib
-   paragraphs (1,585 lines). Cut it into sentences
+1. The Grabar of part 5 is still in Digilib
+   paragraphs (1,597 lines). Cut it into sentences
    with the script in step 1 of
    `notes/3-amaran-hator.md`, commit the split on its
-   own, and count the `։` without a space after it
-   (none in parts 1 to 3).
-2. Translate in chunks of 150–250 lines into
-   `books/ashkharhabar/.../04.txt`; the title line is
-   `Հարցումների գիրք · 4/12`. Check each chunk with
-   the check of `TRANSLATION_GUIDE.md`. Part 3 ends
-   with `Գլուխ ԺԳ։` and the heading of what follows
-   (on each of the elements): part 4 goes on from
-   there, under the table of contents at lines
-   1060–1188 of part 3 (questions 35 to 60).
+   own, and count the `։` without a space after it.
+   Then look for lines that begin with `՝`, `՞`, `.`
+   or are only `։`: the script cuts after a `։` that
+   another mark follows (`։՝`, `։.`), and splits a
+   run `։։` at the end of a paragraph. In part 4 such
+   bits were joined back to the line before (see
+   `books/SOURCES.md`).
+2. Translate in chunks of about 200 lines into
+   `books/ashkharhabar/.../05.txt`; the title line is
+   `Հարցումների գիրք · 5/12`. Check each chunk with
+   the check of `TRANSLATION_GUIDE.md`. Part 4 ends
+   in the fifth volume (on man), with the thirty ways
+   man is the image of God (Պրակ ԻԸ); part 5 goes on
+   with (Պրակ ԻԹ), the image and the likeness, under
+   the table of contents at lines 1711-1813 of
+   part 4.
 3. Keep every `(Պրակ X)` line as it is (the letter in
    a capital, `(Պրակ բ)` becomes `(Պրակ Բ)`) and
    translate its topic: the Contents lists these
    headings with their topics, and the check of the
    guide compares the two lists. A `Գլուխ X` line is
-   copied as it is. (In part 1, one `(Տետր Ա)` was
-   changed back to `(Պրակ Ա)`.)
+   copied as it is (`Գլուխ ԺԴ ի մեծ ցանկէն` too).
 4. Doubtful lines get a trailing ` *`, as in parts 1
-   to 3; every other line of a sentence ends with
+   to 4; every other line of a sentence ends with
    `։`. A line that is a heading with a full stop
    in the Grabar (`Հարցումն առաջին.`) may end with
    `։`.
-5. Records: this file, `books/SOURCES.md`,
+5. Watch for `թէպէտ` standing alone where a number
+   is meant: in part 4 it is the letter Թ (nine) read
+   as a word by the OCR.
+6. Records: this file, `books/SOURCES.md`,
    `books/TRANSLATIONS.tsv`, `timeline.tsv`.
 
 ## Part 1
@@ -235,3 +243,134 @@ Notes on the text and choices:
 - 46 lines end with ` *` (find them with
   `grep -n ' \*$'`); the check counts them as
   `no_end`, without them it is 0.
+
+## Part 4
+
+Translated 2026-12-13 by Claude, status `machine`.
+The Grabar was cut into sentences first (1,585
+Digilib lines became 3,962; four `։` without a space,
+see `books/SOURCES.md`). 3,962 lines on both sides,
+blank lines in the same places, `Contents` identical
+(57 entries, with `Գլուխ ԺԴ`, `ԺԶ`, `Ժէ`). The title
+line is `Հարցումների գիրք · 4/12`.
+
+What it covers (line numbers in both files):
+
+- 3-363 (Պրակ ԼԵ-Խ): the elements: forty-one
+  properties of fire, thirty of air; the rainbow,
+  the halo, comets, shooting stars, lightning,
+  thunder; clouds, rain, snow, hail; the twelve
+  winds with their Greek names; whirlwinds and
+  earthquakes; the cloud likened to sin and to the
+  Virgin; lightning likened to the Holy Spirit.
+- 365-752 (Պրակ ԽԱ-ԽԵ): water (thirty properties,
+  why the sea is salt, hot springs, springs in the
+  mountains, twelve meanings with verses); the earth
+  (its name, six meanings, its properties, the
+  mountains).
+- 753-947 (Պրակ ԽԶ-ԽԷ): plants and trees: their
+  uses, why green, flower and fruit, four kinds of
+  fruit, taste and smell, the names ծառ and փայտ.
+- 948-1372 (Պրակ ԽԸ-ԾԴ): animals: made of the four
+  elements, fish and birds, why fish are dumb, the
+  kings of the animals, their clothing and weapons,
+  why man has none, why harmful beasts were made,
+  the serpent's wisdom and why its head is crushed,
+  Adam's naming of the animals, his rule over them.
+- 1373-1707 (`Գլուխ ԺԴ`, Պրակ ԾԵ-ԾԹ): Paradise: the
+  third heaven, its light, that it is incorruptible,
+  the tree of knowledge and the fruit Adam ate, that
+  its fruit does not decay, that there was no
+  begetting in it; the chief creatures and the six
+  days. 1707: the end of the fourth volume.
+- 1709-1813: the fifth volume, on man: its table of
+  contents (forty questions).
+- 1815-2214 (Պրակ Ա-Զ): why man was made of earth and
+  last, man as a world, his upright shape, the face,
+  the place of the senses, why faces are unlike.
+- 2215-2630 (Պրակ Է-ԺԳ): the eyes, the head and the
+  hair, the four winds and four waters in man, the
+  twelve members and the seven chief ones (with the
+  planets), the stomach, saliva, the bones (248),
+  the joints (365), the veins and sinews; the beard;
+  the colours of the skin.
+- 2631-2779 (Պրակ ԺԴ): physiognomy: what the hair,
+  head, brow, eyes, ears, nose, mouth, voice, neck,
+  hands, feet and colour show.
+- 2782-3074 (Պրակ ԺԵ-ԺԹ): the powers and parts of
+  the soul, the knowing of a man, how the mind rises
+  to God, why children learn more easily.
+- 3076-3475 (`Գլուխ ԺԶ`, Պրակ Ի-ԻԱ): the soul: neither
+  before nor after the body, the seed, providence
+  and creation, one soul with three powers; when
+  the three powers begin to work in the womb.
+- 3476-3707 (Պրակ ԻԲ-ԻԵ): why nine months (a long
+  play of numbers), the ages of man by sevens, why a
+  child does not stand at once, no offspring of man
+  and beast, why there is conception.
+- 3708-3852 (Պրակ ԻԶ-ԻԷ): dreams; wisdom, the
+  philosopher, the sophist and the wise; genius,
+  wisdom and knowledge.
+- 3854-3962 (`Գլուխ Ժէ`, Պրակ ԻԸ): the whole man:
+  thirty ways he is the image of God (part 5 goes
+  on with Պրակ ԻԹ).
+
+Notes on the text and choices:
+
+- The numbering of the questions has gaps and
+  repeats: no `Պրակ ԼԷ` (ԼԶ is followed by ԼԸ; the
+  heading at 110 ends with `(Պրակ ԼԵ)`); `(Պրակ ԾԱ)`
+  twice (1168 and 1183, the same question, after an
+  empty `Պատասխան` at 1166); empty `Հարց` and
+  `Պատասխան` at 950-952; in the table of contents
+  `Քսաներորդ` comes again after `Երեսուն` (1783).
+- Numbers in letters are given in words: 248 bones
+  (`ԲՃԽԸ`, `մխը`), 365 joints (`յկե`), 128, 238 and
+  366 veins (`ճիը`, `մլը`, `յկզ`), forty or eighty
+  days (`Խ`, `Ձ`), the ages 7 to 112. The sums do not
+  all add up (2493-2578); translated as they stand.
+  `թէպէտ` alone where a number belongs is read as
+  nine (Թ: 2505, 3540, 3554, 3556, 3559). Kept as
+  letters, marked `*`: `գճխը` (2577), `դժզ` (3612),
+  `Զ քառասուն` (2525).
+- Kept as the text has them, marked `*`: `Յետն`
+  mountain (489), `ապավառ` and `եփենոս` (1129),
+  `քարց` (1741, 2599), `ծղին` (2510), the veins
+  `մեճաս`, `քալասիկ`, `ասայիկ`, `կաթոլիկ`
+  (2562-2568), `նանիր` grass (3510), the planets'
+  Persian names (2384-2392, as in part 3).
+- Word plays on names, translated with a `*`:
+  երկիր and երկի՛ր (594-596, 1837), աշխարհ (596),
+  ծառ, ծեր, փայտ (938-945), սողուն, անասուն, գազան
+  (1046-1050), կատու, խոզ, եզ, առյուծ (1330-1333).
+- Readings of words broken in the OCR: `գղթոր` as
+  acorn (866), `ամշք` as clouds (1683), `ՉՈրսէ` as
+  four (1733), `հող մահուն` as the wind of death
+  (1835), `Մարմինն հողմոյ` as earth (1942), `սեւեռումն`
+  as genus (2107), `յորս` as four (2304), `Բ.ժան` as
+  twelve (2336), `պատրանոց` as neck (2893), `եր(ի`
+  (3042), `ՆՌ ինքն` as `առ ինքն` (3473), `շունք` as
+  colours (3867), `ա անձինք` as three persons (3913).
+  At 1514 and 3237 a `։` stands inside a word
+  (`զի՞նչ`, `ընդէ՞ր`) and the split cut the word in
+  two; the translation follows the two lines.
+- Slips in the Grabar, translated as they stand:
+  three colours named, four listed (819); the head
+  called the last part of the body (1961); five
+  powers each, four listed (2806); obedient and
+  disobedient to reason muddled (2866-2867); a
+  phrase written twice (3120, 3171); five ways with
+  the second not numbered (3127-3143).
+- 2135 is an editor's line on Digilib, `բացթողում՝ էջ
+  236 (աջ սիւնեակ)`: a column of the printed book is
+  missing, and 2137 begins mid-sentence.
+- Line 348 is a bare `207` (a page number), copied.
+- `մանկութիւն` is `պատանեկություն` (to fourteen) and
+  `տղայութիւն` is `մանկություն` in the ages of man
+  (3601-3637).
+- 133 lines end with ` *` (find them with
+  `grep -n ' \*$'`); the check counts them as
+  `no_end`, with the headings and the few lines that
+  end with `.`, `,` or nothing, as in the Grabar
+  (1066, 1224, 1267, 1617, 2386, 3013, 3322, 3533,
+  3789, 3865).
