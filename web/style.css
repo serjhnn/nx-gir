@@ -7151,7 +7151,8 @@ body.home .search-wrap {
     left: auto;
     right: max(8px, calc((100% - 44rem + 16px) / 2));
     min-width: min(12.5rem, calc(100vw - 16px));
-    bottom: calc(var(--tabbar) + 8px);
+    bottom: calc(var(--bar-top, var(--tabbar))
+      + 8px);
     z-index: 24;
     display: block;
     padding: 0.4rem;
@@ -7229,7 +7230,8 @@ body.home .search-wrap {
     display: none;
   }
   body.reading:is(.peek, .bars-fixed) .sel-search {
-    bottom: calc(var(--tabbar) + 16px);
+    bottom: calc(var(--bar-top, var(--tabbar))
+      + 16px);
   }
   /* room under the footer: the bar comes in at
      the very bottom (atEnd() in js/home.js) */
@@ -7261,7 +7263,12 @@ body.home .search-wrap {
    lifted shadow and a line (--panel-line) */
 @media (max-width: 59.9375rem) {
   :root {
-    --tabbar: calc(68px + var(--safe-bottom));
+    --tabbar: calc(64px + var(--safe-bottom));
+    /* the top of the floating tab bar from the
+       bottom of the screen, with the gesture bar
+       (--bar-bottom): for what sits above it,
+       only in bottom */
+    --bar-top: calc(60px + var(--bar-bottom));
     --panel-line: color-mix(in srgb,
       var(--text) 30%, transparent);
     --panel-bg: color-mix(in srgb, var(--bg) 94%,
@@ -7347,7 +7354,7 @@ body.home .search-wrap {
        slid away: the inset only in bottom, which
        Chrome moves cheaply, never in padding
        (--safe-bottom) */
-    bottom: calc(12px + var(--bar-bottom));
+    bottom: calc(4px + var(--bar-bottom));
     height: 56px;
     padding-bottom: 0;
   }
@@ -9140,7 +9147,8 @@ body.kbd .tts {
     bottom: calc(16px + var(--safe-bottom));
   }
   body.reading:is(.peek, .bars-fixed) .tts {
-    bottom: calc(var(--tabbar) + 12px);
+    bottom: calc(var(--bar-top, var(--tabbar))
+      + 12px);
   }
 }
 /* the About page's links to the voice's sources */
