@@ -870,6 +870,9 @@ h1 {
 .wish .actions {
   margin: 0;
 }
+.wish .msg-said:empty {
+  display: none;
+}
 
 /* the shelves of covers on the home page (coverRow()
    in js/home.js): a line to swipe; ‹ › on a wide
@@ -2019,7 +2022,7 @@ body.home .bar::before,
    the covers, side by side, to move and zoom
    (boardBanner()); the untranslated dimmer */
 .board-banner {
-  height: 17rem;
+  height: 11rem;
   background: #0a0705;
 }
 /* a window onto the books in space: they fade
