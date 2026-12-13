@@ -66,8 +66,9 @@ function wishBox() {
     lang: LANG },
   h("h2", {}, t("wish.title")),
   h("p", { class: "wish-how" }, t("wish.how")),
-  h("label", { class: "rep-label" },
-    t("wish.text"), text),
+  // no label seen: the box's aria-label and
+  // placeholder say what goes in it
+  text,
   h("label", { class: "rep-label" },
     t("wish.email"), mail),
   h("p", { class: "wish-note" }, t("wish.note")),
