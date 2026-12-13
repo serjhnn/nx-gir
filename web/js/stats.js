@@ -112,25 +112,6 @@ function translationBlock(tr) {
             tr.words.toLocaleString("en")))))));
 }
 
-// what can be read aloud (notes/tts.md): the
-// parts with a modern Armenian text, their words,
-// the hours they take at 1x, the voice's download
-function ttsBlock(x) {
-  const stat = (n, label) => h("div", {},
-    h("b", {}, n), h("span", {}, label));
-  return h("section", {},
-    h("h2", { class: "tl-next" }, t("st.tts.title")),
-    h("p", { class: "sub" }, t("st.tts.sub")),
-    h("div", { class: "stats" },
-      stat(String(x.parts), t("st.tts.parts")),
-      stat(x.words.toLocaleString("en"),
-        t("st.tts.words")),
-      stat(Math.round(x.minutes / 60)
-        .toLocaleString("en"), t("st.tts.hours"))),
-    x.voice ? h("p", { class: "sub" },
-      t("st.tts.voice", size(x.voice))) : null);
-}
-
 async function statsPage() {
   const data = await api("stats");
   document.title = t("nav.stats") + " · " + NAME;
@@ -170,8 +151,6 @@ async function statsPage() {
           t("st.tr"))),
     data.translation
       ? translationBlock(data.translation) : null,
-    data.tts && data.tts.parts
-      ? ttsBlock(data.tts) : null,
     near ? h("p", { class: "verdict",
         "data-level": near.level },
       t("st.closest"), h("b", { lang: "en" },

@@ -104,30 +104,6 @@ def translation(root=BOOKS):
     return out
 
 
-# words a minute the voice of Read aloud reads at
-# 1x: measured with piper-tts on lines of
-# books/ashkharhabar/, 2026-12-13 (notes/tts.md)
-TTS_WPM = 140
-
-
-def tts(root=BOOKS, voice=ROOT / "web" / "tts"):
-    """What can be read aloud (notes/tts.md): the
-    parts of books/ashkharhabar/, their words, the
-    minutes they take at 1x, and the bytes of the
-    voice a reader downloads (0 when web/tts/ is
-    not filled)."""
-    parts = sorted((root / "ashkharhabar").rglob("*.txt"))
-    words = sum(
-        len(p.read_text("utf-8").split()) for p in parts
-    )
-    return {
-        "parts": len(parts),
-        "words": words,
-        "minutes": round(words / TTS_WPM),
-        "voice": folder_size(voice),
-    }
-
-
 def git(*args, root=ROOT):
     return subprocess.run(
         ["git", *args],
@@ -198,7 +174,6 @@ def measure(root=ROOT):
         "grabar_words": tr["words"],
         "folders": by_folder(root / "books"),
         "translation": tr,
-        "tts": tts(root / "books", root / "web" / "tts"),
     }
 
 
@@ -383,7 +358,6 @@ def stats(m, past=(), words=None):
         "folders": m.get("folders", {}),
         "words": words,
         "translation": m.get("translation"),
-        "tts": m.get("tts"),
         "limits": limits,
         "closest": near["key"],
         "history": [

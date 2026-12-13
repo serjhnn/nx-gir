@@ -50,13 +50,6 @@ changing any of it.
   "Most listened books", with the time in all.
   Paused or waiting for a sentence is not
   counted.
-- The Statistics page (`/stats`) has a Read
-  aloud block: the parts that can be heard, their
-  words, the hours at 1x (`TTS_WPM` = 140 words a
-  minute, measured with piper-tts on 8 samples,
-  2026-12-13) and the voice's download
-  (`tts()` in `nxgir_limits.py`, `ttsBlock()` in
-  `js/stats.js`).
 
 ## Why it is built this way
 

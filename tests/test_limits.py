@@ -30,30 +30,6 @@ def test_translation(tmp_path):
     assert (t["words"], t["done_words"]) == (6, 3)
 
 
-def test_tts(tmp_path):
-    # every modern Armenian part can be heard, the
-    # Bible's too; the time at TTS_WPM words a
-    # minute; the voice's bytes
-    words = " ".join(["w"] * cl.TTS_WPM)
-    for rel in ("a/1.txt", "bible/2.txt"):
-        f = tmp_path / "ashkharhabar" / rel
-        f.parent.mkdir(parents=True)
-        f.write_text(words + "\n" + words)
-    (tmp_path / "grabar").mkdir()
-    (tmp_path / "grabar" / "x.txt").write_text("g")
-    voice = tmp_path / "tts"
-    voice.mkdir()
-    (voice / "v.onnx").write_bytes(b"12345")
-    got = cl.tts(tmp_path, voice)
-    assert got == {
-        "parts": 2,
-        "words": 4 * cl.TTS_WPM,
-        "minutes": 4,
-        "voice": 5,
-    }
-    assert cl.tts(tmp_path, tmp_path / "no")["voice"] == 0
-
-
 def test_human():
     assert cl.human(12) == "12 B"
     assert cl.human(1536) == "1.5 KB"
