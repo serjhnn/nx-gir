@@ -96,3 +96,36 @@ draws no frame to shoot).
   the selectors (`.kind-drop`, `#tab-starred`,
   `.lib-view`) break with the UI.
 - No sacred words in the books shown or starred.
+
+# The Read aloud reel
+
+A 45-second Reel (1080x1920, 30 fps) of Read aloud,
+its first step: the switch in ⚙, Listen, the voice
+coming once, a translation of Anania Shirakatsi
+(the moon's signs of the weather) read with its
+line lit. With the voice's own sound. Not kept in
+git.
+
+    sh reel/tts.sh [out-dir]
+
+Needs the voice in `web/tts/`
+(`python3 scripts/fetch-tts.py`), Node with
+Playwright, ffmpeg; about a minute.
+
+- The frames keep to the clock, not to the shots
+  as in the Library reel: the voice plays in real
+  time, so frame i is shot at i/30 s and a late
+  shot is written again (a few doubled frames
+  while the voice is made).
+- The sound: `AudioBufferSourceNode.start` and
+  `stop` are wrapped in an init script, which keeps
+  each sentence's PCM with the time it started and
+  stopped; after the recording they are laid on
+  the video's time line and muxed in.
+- The page is 432x660 points (1080x1650) at the
+  top of the frame, so the player is above
+  Instagram's caption; the band below is filled
+  with the page's paper.
+- The captions are `story()` in `reel/tts.js`;
+  look at frames after the player changes
+  (`.tts-listen`, `.tts-row`, `.tts-at`).
