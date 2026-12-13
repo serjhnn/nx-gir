@@ -127,16 +127,19 @@ Playwright, ffmpeg; about a minute.
   each sentence's PCM with the time it started and
   stopped; after the recording they are laid on
   the video's time line and muxed in.
-- The page is 432x660 points (1080x1650) at the
-  top of the frame, so the player is above
-  Instagram's caption; the band below is the
-  paper alone, shot from a page of its own at a
-  phone's full height with the page's content
-  hidden (a flat colour did not match the Old
-  book's texture).
+- The page fills the frame (432x768 points), as
+  in the Library reel, so the player is low, where
+  Instagram's caption may cover it. (A shorter page
+  with the paper below it kept the player clear,
+  but the user saw the band as empty space.)
 - The dot's moves end on their target even when
   late shots skip frames (a slow start once made a
   tap miss ⚙).
+- The text is in nxGir Dzeragir at the default
+  size (one size bigger was too large); being
+  large, it keeps the paragraph after `LAST` below
+  the screen (in Arian Grqi a row of it showed
+  under the tab bar).
 - It ends as the line after `LAST` is lit (the
   page then turns to the next line, which names
   Christ: CLAUDE.md, Examples), the voice faded

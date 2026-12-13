@@ -12,11 +12,12 @@
 // the page's own: every sentence given to Web Audio
 // (AudioBufferSourceNode.start) is kept with the
 // time it started (and stopped), then laid on the
-// video's time line. The page is 432x660 points (at
-// 2.5: 1080x1650) on top of the frame, so the player
-// sits above Instagram's caption; the band below is
-// the paper, shot alone. PAPER: the paper (the Old
-// book by default). Read reel/README.md.
+// video's time line. The page fills the frame
+// (432x768 points at 2.5). PAPER: the paper (the
+// Old book by default). The text in nxGir
+// Dzeragir (the site's own font): large, it keeps
+// the paragraph after LAST, which names Christ,
+// below the screen. Read reel/README.md.
 const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
@@ -40,7 +41,7 @@ const LAST = 8;
 // the Old book by default; PAPER=plain for none
 const PAPER = process.env.PAPER || "parchment";
 const W = 432;
-const H = 660;
+const H = 768;
 const SCALE = 2.5;
 const FPS = 30;
 
@@ -318,26 +319,10 @@ function run(args) {
   await ctx.addInitScript((paper) => {
     try {
       localStorage.setItem("nxgir-view",
-        JSON.stringify({ paper }));
+        JSON.stringify({ paper,
+          font: "dzeragir" }));
     } catch (e) {}
   }, PAPER);
-  // the paper alone, a phone's full height, from
-  // a page of its own: the ground the page is laid
-  // on (the band below it)
-  const ground = path.join(OUT, "paper.png");
-  const g = await ctx.newPage();
-  await g.setViewportSize({ width: W,
-    height: 1920 / SCALE });
-  await g.goto(BASE + PART);
-  await g.waitForSelector(".icon-btn.more");
-  await g.evaluate(() => {
-    for (const el of document.body.children) {
-      el.style.visibility = "hidden";
-    }
-  });
-  await g.waitForTimeout(1500);
-  await g.screenshot({ path: ground });
-  await g.close();
   const p = await ctx.newPage();
   await p.goto(BASE + PART);
   await p.waitForSelector(".icon-btn.more");
@@ -346,11 +331,8 @@ function run(args) {
   const video = path.join(OUT, "video.mp4");
   const ff = spawn("ffmpeg", ["-y", "-loglevel",
     "error", "-f", "image2pipe", "-framerate",
-    String(FPS), "-i", "-", "-loop", "1", "-i",
-    ground, "-filter_complex",
-    "[0:v]scale=1080:" + H * SCALE + "[v];"
-    + "[1:v]scale=1080:1920[g];"
-    + "[g][v]overlay=0:0:shortest=1,format=yuv420p",
+    String(FPS), "-i", "-", "-vf",
+    "scale=1080:1920,format=yuv420p",
     "-c:v", "libx264", "-preset", "slow", "-crf",
     "20", video],
   { stdio: ["pipe", "inherit", "inherit"] });
@@ -373,7 +355,6 @@ function run(args) {
     "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
     "-shortest", "-movflags", "+faststart", mp4]);
   fs.rmSync(video);
-  fs.rmSync(ground);
   fs.rmSync(raw);
   console.log(mp4, n, "frames,", clips.length,
     "sentences");
