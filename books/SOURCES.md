@@ -219,9 +219,10 @@ How the files are made:
   sentence-level lines, with blank lines at paragraph
   breaks; one `։` lacked a following space before
   the split (original Digilib line 20, before `եւ`).
-- `1-girk-harcmanc/01.txt` and `02.txt` are cut the
-  same way (no `։` without a space after it in
-  either).
+- `1-girk-harcmanc/01.txt`, `02.txt` and `03.txt`
+  are cut the same way (no `։` without a space after
+  it in any of them; `03.txt` went from 1,344 to
+  3,513 lines).
 
 ## ashkharhabar/grigor-tatevatsi/3-amaran-hator/
 
@@ -451,6 +452,17 @@ made by Claude (Sonnet 5.5) on 2026-11-13 at the
 user's request. Passages that are uncertain or
 damaged in the source (the Digilib text has broken
 words) are marked with a trailing `*` (63 lines).
+Machine translation, not human-reviewed.
+
+`03.txt`: the same for part 3 of 12 (3,513 lines: the
+end of the third volume, on the orders of angels and
+on the demons, and the fourth volume's table of
+contents and its first questions, on God's work, the
+elements, the heavens, the luminaries, the calendar
+and the months), made by Claude (Opus 5.5) on
+2026-12-13 at the user's request, in chunks of
+190–250 lines, each checked. Uncertain or damaged
+passages are marked with a trailing `*` (46 lines).
 Machine translation, not human-reviewed.
 
 ## ashkharhabar/hovhan-mamikonean/1-patmutiun-taronoy/

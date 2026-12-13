@@ -8,26 +8,31 @@ method is in `TRANSLATION_GUIDE.md`.
 
 ## How to do the next part
 
-Parts 1 and 2 are done. To do part 3 (of 12):
+Parts 1 to 3 are done. To do part 4 (of 12):
 
-1. The Grabar of part 3 is still in Digilib
-   paragraphs (1,344 lines). Cut it into sentences
+1. The Grabar of part 4 is still in Digilib
+   paragraphs (1,585 lines). Cut it into sentences
    with the script in step 1 of
    `notes/3-amaran-hator.md`, commit the split on its
    own, and count the `։` without a space after it
-   (none in parts 1 and 2).
-2. Translate in chunks of 150–200 lines into
-   `books/ashkharhabar/.../03.txt`; the title line is
-   `Հարցումների գիրք · 3/12`. Check each chunk with
-   the check of `TRANSLATION_GUIDE.md`.
+   (none in parts 1 to 3).
+2. Translate in chunks of 150–250 lines into
+   `books/ashkharhabar/.../04.txt`; the title line is
+   `Հարցումների գիրք · 4/12`. Check each chunk with
+   the check of `TRANSLATION_GUIDE.md`. Part 3 ends
+   with `Գլուխ ԺԳ։` and the heading of what follows
+   (on each of the elements): part 4 goes on from
+   there, under the table of contents at lines
+   1060–1188 of part 3 (questions 35 to 60).
 3. Keep every `(Պրակ X)` line as it is (the letter in
    a capital, `(Պրակ բ)` becomes `(Պրակ Բ)`) and
    translate its topic: the Contents lists these
    headings with their topics, and the check of the
-   guide compares the two lists. (In part 1, one
-   `(Տետր Ա)` was changed back to `(Պրակ Ա)`.)
+   guide compares the two lists. A `Գլուխ X` line is
+   copied as it is. (In part 1, one `(Տետր Ա)` was
+   changed back to `(Պրակ Ա)`.)
 4. Doubtful lines get a trailing ` *`, as in parts 1
-   and 2; every other line of a sentence ends with
+   to 3; every other line of a sentence ends with
    `։`. A line that is a heading with a full stop
    in the Grabar (`Հարցումն առաջին.`) may end with
    `։`.
@@ -133,3 +138,100 @@ Notes on the text and choices:
 - Words broken by the OCR (`Երկ րորդ`, `ո ՛ր`) were
   read as the words they should be.
 
+## Part 3
+
+Translated 2026-12-13 by Claude (Opus 5.5), status
+`machine`. The Grabar was cut into sentences first
+(1,344 Digilib lines became 3,513; no `։` without a
+space). 3,513 lines on both sides, blank lines in
+the same places, `Contents` identical (60 entries,
+with `Գլուխ ԺԱ`, `ԺԲ`, `ԺԳ`). The title line is
+`Հարցումների գիրք · 3/12`.
+
+What it covers (line numbers in both files):
+
+- 3–588 (Պրակ Է–ԺԹ): the angels, end of the third
+  volume: the order of the nine choirs, their names,
+  what is common and proper to them, hierarchy,
+  grace, angel and soul, their number, their motion,
+  why man needs writing (ԺԵ), love, the names of
+  nine archangels, their hymns, how angels speak.
+- 590–1056 (Պրակ Ա–Է): the demons: their fall,
+  Satan's sin and the choir he fell from, the
+  four living creatures of Ezekiel, nymphs and
+  `քաջք`, how spirits appear, the fiery dragon
+  (seven heads, ten horns, the tail), the threefold
+  fall of Satan. 1058: the end of the third volume.
+- 1060–1188: the fourth volume begins: its table of
+  contents (sixty questions, on the six days).
+- 1190–1438 (Պրակ Ա–Գ): God's work and man's,
+  creation and providence, why the just are tempted.
+- 1440–1677 (Պրակ Դ): that the world cannot be made
+  not to be, and that a fallen virgin cannot become
+  a virgin; why such a priest is not restored.
+- 1679–2068 (Պրակ Ե–ԺԲ): power and act in God, no
+  accident in God, the ten categories said of God
+  (1816–1906), being from nothing, God acts by nature
+  and by will, essence, person and place, God's
+  simplicity and matter (against two natures,
+  2040–2066).
+- 2070–2343 (`Գլուխ ԺԱ`, Պրակ ԺԳ–ԺԶ): why God
+  speaks by writing, the letter Ա (2110–2189),
+  Genesis as `Ծնունդ` and `Արարած`, the making of
+  the world (the Queen of Sheba's question, 2245),
+  the four elements.
+- 2345–2740 (Պրակ ԺԷ–ԻԲ): the earth unmoved, the
+  shape and number of the heavens (twenty), their
+  properties, light, the sun, the stars, the moon.
+- 2742–3068 (`Գլուխ ԺԲ`, Պրակ ԻԳ–ԻԷ): the
+  luminaries, the zodiac and the planets (with
+  their Persian names), day, month, year, the week
+  and the planet-gods, hours, the epact, the old
+  Roman, Armenian and Hebrew reckonings of the first
+  day, minutes, the six days, one day, Sunday, the
+  last day.
+- 3070–3510 (Պրակ ԻԸ–ԼԴ): the beginning of the
+  day, fifteen meanings of "day", morning, noon,
+  evening, night, the four seasons, seeds, time,
+  the New Year and the names of the months
+  (Armenian, Hebrew, Albanian, Georgian, Greek,
+  Roman). 3512: `Գլուխ ԺԳ։` and the heading of the
+  next chapter (on each of the elements).
+
+Notes on the text and choices:
+
+- The choirs are capitalised as names: Աթոռներ,
+  Քերովբեներ, Սերովբեներ, Տերություններ,
+  Զորություններ, Իշխանություններ, Պետություններ,
+  Հրեշտակապետներ, Հրեշտակներ.
+- Numbers written with letters are given in words
+  where the sum is clear (Ժ, Ճ, Ռ in 349–360,
+  the calendar in 2843–2977, the planets'
+  periods). Kept as letters, marked `*`: `ԺՃՌ`
+  (359), `ՍԲՃ` (2956), `ՑՊԽ` (2967).
+- Kept as the text has them: `ալք`, `քաջք`,
+  `հավերժահարս`; the planets' Persian names
+  (`զոհալ`, `մուշթարի`, `մարեխ`, `շամս`, `զոհրա`,
+  `օտարիտ`, `կամի` *); `Մեդոթ` (691; Methodius at
+  989), `Սատիել` (991), `Հոմերոն` (2223),
+  `Կրիտես` (2291), the Georgian and Albanian month
+  names (3493–3495).
+- Readings of words broken in the OCR: `ժամ` read as
+  `տասն` (1818, the ten categories); `ի դ տարին`
+  (2909, four years); `լուսնի` read as light (2545);
+  `բաժան կենդանակերպ` read as twelve (2794 on);
+  `զինուայ` as `զի նուազ` (3253); `քձ` as Christ
+  (2755).
+- Slips in the Grabar, translated as they stand:
+  the numbering skips the third point (333–339);
+  `մայր` after `հայր` (692–693); `ի չարութեան`
+  twice (1037); `(Պրակ ԻԵ)` twice (2843, 3018; the
+  second should be ԻԷ); the tenth and eleventh
+  meanings of "day" both `ժամանակեան` (3148–3150);
+  `Պրակ Դ` and `Պրակ Ե` twice (813/855, 869/909).
+- Word plays on names, translated with a `*`: night
+  `գիշեր` (2855, 3258), summer, autumn, winter,
+  spring (3297–3344), the months (3460–3489).
+- 46 lines end with ` *` (find them with
+  `grep -n ' \*$'`); the check counts them as
+  `no_end`, without them it is 0.
