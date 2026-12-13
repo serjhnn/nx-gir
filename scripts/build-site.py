@@ -642,6 +642,25 @@ def app_copy(out, dest):
     (dest / "static.js").write_text(
         offline_static(out), "utf-8"
     )
+    for p in dest.rglob("*.html"):
+        p.write_text(
+            edge_to_edge(p.read_text("utf-8")),
+            "utf-8",
+        )
+
+
+def edge_to_edge(html):
+    """A page of the app: drawn under the status bar
+    and the gesture bar (viewport-fit=cover), whose
+    heights MainActivity gives (--app-top,
+    --app-bottom). Not on the site: Chrome on Android
+    would draw it under the gesture bar from the
+    first load, the tab bar behind it."""
+    return html.replace(
+        "initial-scale=1,",
+        "initial-scale=1, viewport-fit=cover,",
+        1,
+    )
 
 
 def page_path(name):

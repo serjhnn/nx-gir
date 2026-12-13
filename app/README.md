@@ -32,7 +32,10 @@ no network. GitHub builds it
 
 - `MainActivity.java`, the screen's edges: the app
   draws under the status bar and the gesture bar
-  (edge to edge, on every Android), so the paper
+  (edge to edge, on every Android; the pages of
+  `www/` say `viewport-fit=cover`, which the site
+  leaves out: `edge_to_edge()` in
+  `build-site.py`), so the paper
   runs to the top of the screen. It gives the page
   their heights as `--app-top` and `--app-bottom`
   (CSS pixels), which `style.css` takes as

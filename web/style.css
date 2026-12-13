@@ -432,8 +432,11 @@ html {
 /* the screen's edges under the phone's status bar
    and the gesture bar: in the Android app (which
    draws under them) set by MainActivity.java as
-   --app-top and --app-bottom, in a browser (an
-   iPhone's notch) env(); else 0 */
+   --app-top and --app-bottom (and viewport-fit=
+   cover, edge_to_edge() in build-site.py); in a
+   browser env(), mostly 0: the site does not draw
+   under the bars (Chrome on Android would put the
+   tab bar behind the gesture bar) */
 :root {
   --safe-top: var(--app-top,
     env(safe-area-inset-top, 0px));

@@ -984,6 +984,11 @@ def test_app_copy(tmp_path, built):
         assert not (app / n).exists()
     for x in bs.LANGS:
         assert not (app / x).exists()
+    # edge to edge in the app only
+    page = (app / "index.html").read_text("utf-8")
+    assert "viewport-fit=cover" in page
+    site = (out / "index.html").read_text("utf-8")
+    assert "viewport-fit=cover" not in site
     js = (app / "static.js").read_text("utf-8")
     assert "NXGIR_STATIC = true" in js
     assert "NXGIR_BUILD" in js
