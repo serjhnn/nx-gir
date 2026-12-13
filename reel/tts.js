@@ -15,7 +15,8 @@
 // video's time line. The page is 432x660 points (at
 // 2.5: 1080x1650) on top of the frame, so the player
 // sits above Instagram's caption; the band below is
-// the page's paper. Read reel/README.md.
+// the paper, shot alone. PAPER: the paper (the Old
+// book by default). Read reel/README.md.
 const { chromium } = require("playwright");
 const fs = require("fs");
 const path = require("path");
@@ -27,6 +28,9 @@ const [BASE, OUT] = process.argv.slice(2);
 // weather in the moon
 const PART = "/en/read/ashkharhabar/anania-shirakatsi/"
   + "2-ampoc-nshanac/01.txt";
+// a paper of the site (PAPERS in js/reader.js):
+// the Old book by default; PAPER=plain for none
+const PAPER = process.env.PAPER || "parchment";
 const W = 432;
 const H = 660;
 const SCALE = 2.5;
@@ -154,6 +158,8 @@ async function story(p, cdp, out) {
         from.y + (y - from.y) * e);
       await shot();
     }
+    // late shots can skip the last step
+    await p.mouse.move(x, y);
     at = { x, y };
   };
   const tap = async (loc) => {
@@ -267,23 +273,42 @@ function run(args) {
     colorScheme: "light",
   });
   await ctx.addInitScript(INIT);
+  await ctx.addInitScript((paper) => {
+    try {
+      localStorage.setItem("nxgir-view",
+        JSON.stringify({ paper }));
+    } catch (e) {}
+  }, PAPER);
+  // the paper alone, a phone's full height, from
+  // a page of its own: the ground the page is laid
+  // on (the band below it)
+  const ground = path.join(OUT, "paper.png");
+  const g = await ctx.newPage();
+  await g.setViewportSize({ width: W,
+    height: 1920 / SCALE });
+  await g.goto(BASE + PART);
+  await g.waitForSelector(".icon-btn.more");
+  await g.evaluate(() => {
+    for (const el of document.body.children) {
+      el.style.visibility = "hidden";
+    }
+  });
+  await g.waitForTimeout(1500);
+  await g.screenshot({ path: ground });
+  await g.close();
   const p = await ctx.newPage();
   await p.goto(BASE + PART);
   await p.waitForSelector(".icon-btn.more");
   await p.waitForTimeout(2000);
-  const paper = await p.evaluate(() => {
-    const c = getComputedStyle(document.body)
-      .backgroundColor.match(/\d+/g).slice(0, 3);
-    return "0x" + c.map((x) => (+x).toString(16)
-      .padStart(2, "0")).join("");
-  });
   const cdp = await ctx.newCDPSession(p);
   const video = path.join(OUT, "video.mp4");
   const ff = spawn("ffmpeg", ["-y", "-loglevel",
     "error", "-f", "image2pipe", "-framerate",
-    String(FPS), "-i", "-", "-vf",
-    "scale=1080:" + H * SCALE + ",pad=1080:1920:0:0:"
-    + paper + ",format=yuv420p",
+    String(FPS), "-i", "-", "-loop", "1", "-i",
+    ground, "-filter_complex",
+    "[0:v]scale=1080:" + H * SCALE + "[v];"
+    + "[1:v]scale=1080:1920[g];"
+    + "[g][v]overlay=0:0:shortest=1,format=yuv420p",
     "-c:v", "libx264", "-preset", "slow", "-crf",
     "20", video],
   { stdio: ["pipe", "inherit", "inherit"] });
@@ -304,6 +329,7 @@ function run(args) {
     "-c:v", "copy", "-c:a", "aac", "-b:a", "160k",
     "-shortest", "-movflags", "+faststart", mp4]);
   fs.rmSync(video);
+  fs.rmSync(ground);
   fs.rmSync(raw);
   console.log(mp4, n, "frames,", clips.length,
     "sentences");

@@ -99,7 +99,7 @@ draws no frame to shoot).
 
 # The Read aloud reel
 
-A 45-second Reel (1080x1920, 30 fps) of Read aloud,
+A 50-second Reel (1080x1920, 30 fps) of Read aloud,
 its first step: the switch in ⚙, Listen, the voice
 coming once, a translation of Anania Shirakatsi
 (the moon's signs of the weather) read with its
@@ -107,8 +107,11 @@ line lit. With the voice's own sound. Not kept in
 git.
 
     sh reel/tts.sh [out-dir]
+    PAPER=plain sh reel/tts.sh [out-dir]
 
-Needs the voice in `web/tts/`
+(`PAPER`: a paper of the site, `PAPERS` in
+`js/reader.js`; the Old book, `parchment`, by
+default.) Needs the voice in `web/tts/`
 (`python3 scripts/fetch-tts.py`), Node with
 Playwright, ffmpeg; about a minute.
 
@@ -124,8 +127,14 @@ Playwright, ffmpeg; about a minute.
   the video's time line and muxed in.
 - The page is 432x660 points (1080x1650) at the
   top of the frame, so the player is above
-  Instagram's caption; the band below is filled
-  with the page's paper.
+  Instagram's caption; the band below is the
+  paper alone, shot from a page of its own at a
+  phone's full height with the page's content
+  hidden (a flat colour did not match the Old
+  book's texture).
+- The dot's moves end on their target even when
+  late shots skip frames (a slow start once made a
+  tap miss ⚙).
 - The captions are `story()` in `reel/tts.js`;
   look at frames after the player changes
   (`.tts-listen`, `.tts-row`, `.tts-at`).
