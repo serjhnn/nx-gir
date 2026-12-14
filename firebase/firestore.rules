@@ -36,7 +36,8 @@ service cloud.firestore {
     // cannot take a name out of a set. t, the
     // minutes read of a part (readStat()), and
     // a, the minutes heard read aloud, are raised
-    // by 1 to 10.
+    // by 1 to 10. b: crawlers, by kind (botKind()),
+    // not counted in the others.
     match /stats/{day} {
       allow get, list: if admin();
       allow create, update: if statDay(day)
@@ -79,11 +80,13 @@ service cloud.firestore {
     function stats(n, o) {
       return n.keys().hasOnly(
           ['k', 'p', 'e', 'v', 'c', 'r', 's', 't',
-            'a'])
+            'a', 'b'])
         && n.k is map
         && n.k.keys().hasOnly(
-          ['p', 'e', 'v', 'c', 'r', 's', 't', 'a'])
+          ['p', 'e', 'v', 'c', 'r', 's', 't', 'a',
+            'b'])
         && one(n, o, 'p') && one(n, o, 'e')
+        && one(n, o, 'b')
         && one(n, o, 'v') && one(n, o, 'c')
         && one(n, o, 'r') && one(n, o, 's')
         && upTo(n, o, 't', 10)

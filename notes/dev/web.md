@@ -454,7 +454,14 @@ static site.
   `js/tts.js`, `notes/tts.md`), book by book
   (`vfBooksSec()`);
   (`data/visits.json`), countries from time zones
-  (`zones.tsv`, `scripts/make-zones.py`). Tested
+  (`zones.tsv`, `scripts/make-zones.py`; UTC,
+  GMT and `Etc/` apart, `vfUtc()`). Crawlers
+  (`botKind()` in `js/core.js`, by the user
+  agent, `BOTS`, or `navigator.webdriver`) are
+  not counted, in GoatCounter nor Firestore; only
+  their first page, by kind, in the map `b`
+  (`botStat()`), shown in the card of crawlers.
+  Tested
   in `tests/test_stats.py`, the rules in
   Firestore's emulator when it is installed
   (`npx firebase-tools setup:emulators:firestore`;

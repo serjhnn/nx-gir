@@ -368,7 +368,7 @@ function viewBody(fields, day) {
 }
 
 function viewStat() {
-  if (!ACCOUNTS || !STATIC || navigator.webdriver
+  if (!ACCOUNTS || !STATIC || isBot()
     || notCounted()) return;
   const day = statDay(Date.now());
   try {

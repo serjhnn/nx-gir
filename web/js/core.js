@@ -558,10 +558,66 @@ addEventListener("pagehide", () => visitSend(""));
 // q: GoatCounter's fields (p, t, r, e); first:
 // the first page of this load
 function beacon(q, first) {
-  if (!STATIC || navigator.webdriver) return;
-  if (notCounted()) return;
+  if (!STATIC || notCounted()) return;
+  const bot = botKind(navigator.userAgent,
+    navigator.webdriver);
+  if (bot) {
+    if (first) botStat(bot);
+    return;
+  }
   goat(q);
   stat(q, first);
+}
+
+// Crawlers that run the page's scripts (Google's,
+// Bing's, link previews, headless browsers): a
+// short name for one, from its user agent (ua)
+// and navigator.webdriver (wd); "" for a reader.
+// Counted apart, in the map b (botStat()), not as
+// visits. BOTS: [kind, the words of its user
+// agent]; the last, any other robot.
+const BOTS = [
+  ["google", "googlebot google-inspectiontool"
+    + " adsbot google-"],
+  ["bing", "bingbot bingpreview msnbot"],
+  ["yandex", "yandex"],
+  ["baidu", "baiduspider"],
+  ["duckduckgo", "duckduckbot duckassistbot"],
+  ["apple", "applebot"],
+  ["meta", "facebookexternalhit facebot meta-"],
+  ["preview", "telegrambot whatsapp discordbot"
+    + " slackbot twitterbot linkedinbot"
+    + " skypeuripreview vkshare"],
+  ["ai", "gptbot chatgpt oai-search claudebot"
+    + " claude- anthropic perplexity ccbot"
+    + " bytespider amazonbot petalbot"],
+  ["test", "lighthouse pagespeed gtmetrix"
+    + " pingdom uptime"],
+  ["headless", "headlesschrome phantomjs"
+    + " puppeteer playwright selenium"],
+  ["other", "bot/ bot; bot) crawl spider slurp"
+    + " scrap fetch"],
+].map(([kind, words]) => [kind, words.split(" ")]);
+function botKind(ua, wd) {
+  const u = String(ua || "").toLowerCase();
+  for (const [kind, words] of BOTS) {
+    if (words.some((w) => u.includes(w))) {
+      return kind;
+    }
+  }
+  return wd ? "headless" : "";
+}
+
+function isBot() {
+  return !!botKind(navigator.userAgent,
+    navigator.webdriver);
+}
+
+// a crawler's visit: one in b, by its kind
+function botStat(kind) {
+  if (!ACCOUNTS) return;
+  statSend(statBody([["b", kind]],
+    statDay(Date.now())));
 }
 
 function goat(q) {
@@ -697,7 +753,7 @@ function stat(q, first) {
 // m "a": the minutes heard, read aloud, in the
 // map a (ttsFlush() in js/tts.js)
 function readStat(part, min, m = "t") {
-  if (!ACCOUNTS || !STATIC || navigator.webdriver
+  if (!ACCOUNTS || !STATIC || isBot()
     || notCounted()) return;
   statSend(statBody([[m, part, min]],
     statDay(Date.now())));

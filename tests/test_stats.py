@@ -216,10 +216,10 @@ def test_same_project_and_maps():
     assert m and f'FB_PROJECT = "{m[1]}"' in js
     rules = RULES.read_text("utf-8")
     maps = re.search(
-        r"const VF_MAPS = \[(.*?)\];", js
+        r"const VF_MAPS = \[(.*?)\];", js, re.S
     ).group(1)
     maps = re.findall(r'"(\w)"', maps)
-    assert maps == ["p", "e", "v", "c", "r", "s"]
+    assert maps == ["p", "e", "v", "c", "r", "s", "b"]
     part = rules.split("function stats(n, o)")[1]
     part = part.split("function one(")[0]
     for x in maps:
@@ -232,7 +232,7 @@ def test_page_sums():
     js = web_js()
     src = (
         "const VF_MAPS = "
-        '["p", "e", "v", "c", "r", "s"];\n'
+        '["p", "e", "v", "c", "r", "s", "b"];\n'
         + "".join(
             fn(js, n)
             for n in [
@@ -241,6 +241,7 @@ def test_page_sums():
                 "vfTotal",
                 "vfTop",
                 "vfFar",
+                "vfUtc",
                 "vfCountries",
             ]
         )
@@ -255,7 +256,8 @@ const doc = { fields: {
     "%2Fread%2Fa%2F5min": n(4) } } },
   c: { mapValue: { fields: {
     "Asia%2FYerevan": n(5), "Europe%2FKiev": n(1),
-    "Mars%2FBase": n(2) } } },
+    "Mars%2FBase": n(2), "Etc%2FUTC": n(3),
+    "UTC": n(1) } } },
   k: { mapValue: { fields: {} } } } };
 const a = vfRead(doc);
 const sum = vfSum([a, vfRead(null), a]);
@@ -279,7 +281,12 @@ console.log(JSON.stringify({ a, sum,
             "min": {"5": {"a": 8}},
         },
     }
-    assert got["cc"] == [["AM", 10], ["", 4], ["UA", 2]]
+    assert got["cc"] == [
+        ["AM", 10],
+        ["UTC", 8],
+        ["", 4],
+        ["UA", 2],
+    ]
 
 
 def test_read_time():
@@ -492,6 +499,8 @@ async function read(uid) {
     today));
   out.a11 = await commit(statBody([["a", part, 11]],
     today));
+  // a crawler, by its kind
+  out.bot = await commit(body([["b", "google"]]));
   out.set = await commit({ writes: [{ update: {
     name: STAT_DOCS + "/stats/" + today,
     fields: { p: { mapValue: { fields: {} } } } } }] });
@@ -511,7 +520,7 @@ def test_rules(emulator):
     js = web_js()
     src = stat_src() + const(js, "ADMIN") + RULES_JS
     got = json.loads(node(src, None, emulator))
-    ok = ["page", "again", "visit", "event", "admin"]
+    ok = ["page", "again", "visit", "event", "admin", "bot"]
     for k in ok + ["t10", "t3", "a5"]:
         assert got[k] == 200, k
     bad = ["by2", "two", "map", "old", "lie", "set"]
@@ -529,6 +538,63 @@ def test_rules(emulator):
         "%2Fen%2Fx": {"integerValue": "2"},
         "%2Fhy%2F": {"integerValue": "1"},
     }
+
+
+def test_bot_kind():
+    # crawlers by their user agent, counted apart
+    js = web_js()
+    src = (
+        const(js, "BOTS")
+        + fn(js, "botKind")
+        + r"""
+const chrome = "Mozilla/5.0 (Linux; Android 14)"
+  + " AppleWebKit/537.36 (KHTML, like Gecko)"
+  + " Chrome/131.0 Mobile Safari/537.36";
+console.log(JSON.stringify([
+  botKind(chrome, false),
+  botKind("Mozilla/5.0 (Windows NT 10.0)"
+    + " Firefox/133.0", undefined),
+  botKind(chrome, true),
+  botKind("Mozilla/5.0 (compatible;"
+    + " Googlebot/2.1; +http://www.google.com/"
+    + "bot.html)", false),
+  botKind(chrome.replace("Chrome",
+    "HeadlessChrome"), false),
+  botKind("Mozilla/5.0 (compatible;"
+    + " YandexBot/3.0)", false),
+  botKind("TelegramBot (like TwitterBot)", false),
+  botKind("Mozilla/5.0 AppleWebKit/537.36;"
+    + " compatible; GPTBot/1.2", false),
+  botKind("SomeCrawler/1.0", false),
+  botKind("", false),
+]));
+"""
+    )
+    assert json.loads(node(src)) == [
+        "",
+        "",
+        "headless",
+        "google",
+        "headless",
+        "yandex",
+        "preview",
+        "ai",
+        "other",
+        "",
+    ]
+
+
+def test_bot_keys():
+    js = web_js()
+    ui = (ROOT / "web" / "i18n.js").read_text("utf-8")
+    kinds = re.findall(
+        r'^  \["(\w+)", "', const(js, "BOTS"), re.M
+    )
+    assert "google" in kinds and "other" in kinds
+    keys = ["vf.bots", "vf.utc"]
+    keys += ["vf.bot." + k for k in kinds]
+    for key in keys:
+        assert ui.count(f'"{key}":') == 3, key
 
 
 def test_visit_counted_once_drawn_or_left():

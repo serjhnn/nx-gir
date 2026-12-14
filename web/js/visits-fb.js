@@ -15,7 +15,8 @@
 
 const VF_DAYS = 30;
 const VF_TOP = 15;
-const VF_MAPS = ["p", "e", "v", "c", "r", "s"];
+const VF_MAPS = ["p", "e", "v", "c", "r", "s",
+  "b"];
 // the cards folded or not, kept in this browser
 // ("1" open, "0" folded): the days of both
 // counters, the reader's settings
@@ -134,14 +135,21 @@ function vfCountries(zones, tsv) {
   }
   const out = {};
   for (const [z, n] of Object.entries(zones)) {
-    const c = cc.get(z) || "";
+    const c = cc.get(z) || (vfUtc(z) ? "UTC" : "");
     out[c] = (out[c] || 0) + n;
   }
   return vfTop(out, Infinity);
 }
 
+// a zone of no country: UTC, GMT, Etc/...
+function vfUtc(z) {
+  return /^(Etc\/|UTC$|GMT$|UCT$|Universal$|Zulu$)/
+    .test(z);
+}
+
 function vfCountryName(code) {
   if (!code) return t("vs.size.unknown");
+  if (code === "UTC") return t("vf.utc");
   try {
     const names = new Intl.DisplayNames([LANG],
       { type: "region" });
@@ -462,7 +470,10 @@ async function vfCards(days, goat, tsv) {
     sec(t("vs.refs"), null,
       termRows([...vfTop(all.r, VF_TOP),
         [t("vs.direct"), Math.max(0,
-          visits - vfTotal(all.r))]], false)));
+          visits - vfTotal(all.r))]], false)),
+    sec(t("vf.bots"), null,
+      termRows(vfTop(all.b, Infinity).map(
+        ([b, n]) => [t("vf.bot." + b), n]), false)));
   const set = await vfViews(days);
   if (set) cards.push(set);
   return cards;
