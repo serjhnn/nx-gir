@@ -21,9 +21,8 @@ a quarter of it, whichever is more (both events
 are sent once per browser and part: tick() in
 web/js/part.js, depth() in web/js/core.js). Ties
 go to the book with more reads, then more page
-views. Only books with at least LEAST reads are
-listed (one long reader is not a shelf), TOP at
-most.
+views. Books with at least LEAST reads are
+listed (a single reader counts), TOP at most.
 """
 
 import datetime as dt
@@ -36,7 +35,7 @@ import urllib.request
 
 DAYS = 30
 TOP = 10
-LEAST = 3
+LEAST = 1
 # the pages asked for at once, and at most
 PAGE = 200
 PAGES = 20

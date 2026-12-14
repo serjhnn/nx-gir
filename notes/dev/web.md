@@ -535,7 +535,7 @@ static site.
   `rank()`: the minutes read at least, from the
   minute marks, part by part, `read_time()`, as
   `readTime()`; ties by the readers, then page
-  views; at least `LEAST` readers; tested in
+  views; `LEAST` (1) reader enough; tested in
   `tests/test_popular.py`; `/visits` shows the
   minutes):
   counted from GoatCounter's API when the Pages

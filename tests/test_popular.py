@@ -51,7 +51,7 @@ def test_rank():
         ("/en/read/grabar/tatev/one.txt", False, 1),
         ("/hy/b/grabar/tatev/3-winter", False, 5),
         ("/read/grabar/gosh/2-fables/01.txt", False, 50),
-        # too few
+        # few readers count too
         ("read/grabar/gosh/2-fables/01.txt/1min", True, 2),
         # not a book
         ("/library", False, 99),
@@ -65,9 +65,10 @@ def test_rank():
             "reads": 3,
         },
         {"id": "tatev/one", "minutes": 3, "reads": 3},
+        {"id": "gosh/2-fables", "minutes": 2, "reads": 2},
     ]
     assert len(pop.rank(found, IDS, top=1)) == 1
-    assert len(pop.rank(found, IDS, least=1)) == 4
+    assert len(pop.rank(found, IDS, least=3)) == 3
 
 
 def test_rank_time():
