@@ -344,25 +344,10 @@ const UI = {
     "vol.start": "Սկսել կարդալ →",
     "new.text": "+ Նոր տեքստ",
     "no.books": "Այստեղ գրքեր չկան։",
-    // the welcome on the top page
-    "intro.hi": "Ողջույն",
-    "intro.q1": "Ինչի՞ համար է կայքը։",
-    "intro.a1": "Այստեղ կարող եք կարդալ գրաբարով՝ դասական"
-      + " հայերենով գրված գրքեր։",
-    "intro.q2": "Ինչպե՞ս իմանալ բառի իմաստը։",
-    "intro.a2": "Սեղմեք բառի վրա, և կտեսնեք դրա իմաստը,"
-      + " բառարանային ձևը և այն մյուս տեղերը, որտեղ բառը"
-      + " հանդիպում է գրքում։",
+    // the timeline on the top page
     "intro.q3": "Ի՞նչ փոփոխություններ կան կայքում։",
     "intro.all": "Բոլոր իրադարձությունները →"
       + " Թարմացումներ",
-    "intro.q4": "Ո՞վ է թարգմանել։",
-    "intro.a4": "Թարգմանությունը մեքենայական է և դեռ"
-      + " ստուգված չէ մասնագետի կողմից։",
-    "intro.q5": "Ինչպե՞ս կապվել։",
-    "intro.a5": "Հարցերի, առաջարկների կամ սխալների մասին"
-      + " գրեք նախագծի հեղինակին՝ ",
-    "intro.contacts": "Բոլոր կոնտակտները →",
     "tip.label": "Հուշում",
     // the Library
     "lib.done": "թարգմանված",
@@ -1204,24 +1189,9 @@ const UI = {
     "vol.start": "Start reading →",
     "new.text": "+ New text",
     "no.books": "No books here.",
-    // the welcome on the top page
-    "intro.hi": "Welcome",
-    "intro.q1": "What is the site for?",
-    "intro.a1": "Here you can read books written in"
-      + " Grabar, Classical Armenian.",
-    "intro.q2": "How do I find what a word means?",
-    "intro.a2": "Tap a word to see its meaning, its"
-      + " dictionary form and the other places in the book"
-      + " where it is found.",
+    // the timeline on the top page
     "intro.q3": "What is new on the site?",
     "intro.all": "All events → Timeline",
-    "intro.q4": "Who translated the books?",
-    "intro.a4": "The translations are made by machine and"
-      + " not yet checked by a specialist.",
-    "intro.q5": "How can I get in touch?",
-    "intro.a5": "Write to the author of the project with"
-      + " questions, ideas or mistakes found: ",
-    "intro.contacts": "All contacts →",
     "tip.label": "Tip",
     // the Library
     "lib.done": "translated",
@@ -2075,24 +2045,9 @@ const UI = {
     "vol.start": "Начать чтение →",
     "new.text": "+ Новый текст",
     "no.books": "Здесь нет книг.",
-    // the welcome on the top page
-    "intro.hi": "Добро пожаловать",
-    "intro.q1": "Для чего этот сайт?",
-    "intro.a1": "Здесь можно читать книги, написанные на"
-      + " грабаре — классическом армянском языке.",
-    "intro.q2": "Как узнать значение слова?",
-    "intro.a2": "Нажмите на слово, и вы увидите его"
-      + " значение, словарную форму и другие места в"
-      + " книге, где оно встречается.",
+    // the timeline on the top page
     "intro.q3": "Что нового на сайте?",
     "intro.all": "Все события → Хронология",
-    "intro.q4": "Кто перевёл книги?",
-    "intro.a4": "Переводы машинные и ещё не проверены"
-      + " специалистом.",
-    "intro.q5": "Как связаться?",
-    "intro.a5": "С вопросами, предложениями или найденными"
-      + " ошибками пишите автору проекта: ",
-    "intro.contacts": "Все контакты →",
     "tip.label": "Совет",
     // the Library
     "lib.done": "переведено",

@@ -489,26 +489,16 @@ function menuLink([href, ic, label]) {
     icon(ICONS[ic]), t(label));
 }
 
-// the welcome above the library: questions a
-// first-time visitor may ask
+// above the library: the newest steps of the
+// timeline, with a link to all of them
 function intro(news) {
-  const qa = (q, ...a) => [h("h3", {}, t(q)),
-    h("p", {}, ...a)];
+  if (!news || !news.length) return null;
   return h("section", { class: "intro" },
-    h("h2", {}, t("intro.hi")),
-    qa("intro.q1", t("intro.a1")),
-    qa("intro.q2", t("intro.a2")),
-    news && news.length ? [
-      h("h3", {}, t("intro.q3")),
-      newsList(news),
-      h("p", { class: "more" },
-        h("a", { href: "/timeline" },
-          t("intro.all")))] : null,
-    qa("intro.q4", t("intro.a4")),
-    qa("intro.q5", t("intro.a5"), mail(), t("dot")),
+    h("h3", {}, t("intro.q3")),
+    newsList(news),
     h("p", { class: "more" },
-      h("a", { href: "/about/contacts" },
-        t("intro.contacts"))));
+      h("a", { href: "/timeline" },
+        t("intro.all"))));
 }
 
 // a tip: a framed note with its label in a pill on
@@ -618,7 +608,7 @@ async function shelf(folder) {
     // (wishBox()), the search box and the Library
     // (homeFind()), the shelves of covers, the
     // banners as books, the Instagram, then the
-    // welcome
+    // newest steps of the timeline
     folder || !BOARD_ON ? null
       : boardBanner(books) || topBanner(),
     folder ? null : wishBox(),

@@ -629,7 +629,7 @@ h1 {
   font-size: 0.9rem;
 }
 
-/* the welcome on the library page */
+/* the timeline box on the top page */
 .intro {
   margin: 0 0 1.75rem;
   padding: 1rem 1.25rem;
@@ -649,6 +649,10 @@ h1 {
   margin: 1rem 0 0.2rem;
   font: 500 0.92rem/1.4 var(--serif);
   color: var(--accent-ink);
+}
+
+.intro h3:first-child {
+  margin-top: 0;
 }
 
 .intro p {
