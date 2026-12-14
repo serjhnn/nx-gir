@@ -946,8 +946,8 @@ main > .sr-only:first-child + .lib-go {
 .lib-go-arrow {
   margin-left: auto;
 }
-/* the site's Instagram (instaLink()): above the
-   welcome, the handle in grey */
+/* the site's Instagram (instaLink()): at the end
+   of the top page, the handle in grey */
 .ig-go {
   margin: 1.2rem 0 0.6rem;
 }

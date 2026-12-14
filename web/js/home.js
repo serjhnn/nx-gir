@@ -170,7 +170,7 @@ function homeFind() {
 }
 
 // the site's Instagram, a tile as the Library's
-// above the welcome
+// at the end of the top page
 const NXGIR_INSTAGRAM =
   "https://www.instagram.com/nxgir.am";
 
@@ -607,16 +607,16 @@ async function shelf(folder) {
     // now: BOARD_ON), the box to ask for a book
     // (wishBox()), the search box and the Library
     // (homeFind()), the shelves of covers, the
-    // banners as books, the Instagram, then the
-    // newest steps of the timeline
+    // banners as books, the newest steps of the
+    // timeline, then the Instagram
     folder || !BOARD_ON ? null
       : boardBanner(books) || topBanner(),
     folder ? null : wishBox(),
     ...(folder ? [] : homeFind()),
     ...rows,
     folder ? null : bannerShelf(books),
-    folder ? null : instaLink(),
     folder ? null : intro(data.news),
+    folder ? null : instaLink(),
     // the top page has no list of folders: it is
     // at the bottom of /stats
     folder ? h("h1", { lang: data.title
