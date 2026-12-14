@@ -532,7 +532,12 @@ static site.
   (`popularRow()` in `js/home.js`), is
   `data/popular.json`, written by `build-site.py`
   with `scripts/nxgir_popular.py` (the score,
-  `rank()`; tested in `tests/test_popular.py`):
+  `rank()`: the minutes read at least, from the
+  minute marks, part by part, `read_time()`, as
+  `readTime()`; ties by the readers, then page
+  views; at least `LEAST` readers; tested in
+  `tests/test_popular.py`; `/visits` shows the
+  minutes):
   counted from GoatCounter's API when the Pages
   workflow (on push or by hand) has the
   `GOATCOUNTER_TOKEN` secret, else the list the

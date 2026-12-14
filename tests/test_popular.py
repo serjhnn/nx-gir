@@ -37,7 +37,8 @@ def test_rank():
         ("read/grabar/gosh/1-law/01.txt/25%", True, 2),
         # another part adds to it
         ("read/grabar/gosh/1-law/02.txt/25%", True, 1),
-        # longer reads count no more
+        # longer reads count no more readers,
+        # but more time: 9 readers 5 min
         ("read/grabar/gosh/1-law/01.txt/5min", True, 9),
         # the translation is the same book
         (
@@ -46,7 +47,7 @@ def test_rank():
             3,
         ),
         ("read/grabar/tatev/3-winter/01.txt/1min", True, 3),
-        # page views only break ties
+        # page views break ties of time and reads
         ("/en/read/grabar/tatev/one.txt", False, 1),
         ("/hy/b/grabar/tatev/3-winter", False, 5),
         ("/read/grabar/gosh/2-fables/01.txt", False, 50),
@@ -57,12 +58,45 @@ def test_rank():
         ("read/grabar/gone/01.txt/1min", True, 9),
     ]
     assert pop.rank(found, IDS) == [
-        {"id": "gosh/1-law", "reads": 5},
-        {"id": "tatev/3-winter", "reads": 3},
-        {"id": "tatev/one", "reads": 3},
+        {"id": "gosh/1-law", "minutes": 45, "reads": 5},
+        {
+            "id": "tatev/3-winter",
+            "minutes": 3,
+            "reads": 3,
+        },
+        {"id": "tatev/one", "minutes": 3, "reads": 3},
     ]
     assert len(pop.rank(found, IDS, top=1)) == 1
     assert len(pop.rank(found, IDS, least=1)) == 4
+
+
+def test_rank_time():
+    # fewer readers who read longer come first
+    found = [
+        ("read/grabar/gosh/1-law/01.txt/1min", True, 9),
+        ("read/grabar/tatev/one.txt/1min", True, 3),
+        ("read/grabar/tatev/one.txt/30min", True, 3),
+        # a quarter seen: a read, but no time
+        ("read/grabar/tatev/3-winter/01.txt/25%", True, 20),
+    ]
+    assert pop.rank(found, IDS) == [
+        {"id": "tatev/one", "minutes": 90, "reads": 3},
+        {"id": "gosh/1-law", "minutes": 9, "reads": 9},
+        {
+            "id": "tatev/3-winter",
+            "minutes": 0,
+            "reads": 20,
+        },
+    ]
+
+
+def test_read_time():
+    f = pop.read_time
+    assert f({}) == 0
+    # 2 read 1 min, 1 of them 5
+    assert f({1: 2, 5: 1}) == 2 + 4
+    # an early mark before the days counted
+    assert f({1: 0, 15: 2}) == 2 + 2 * 14
 
 
 def test_rank_paths():
@@ -76,7 +110,7 @@ def test_rank_paths():
         ),
     ]
     assert pop.rank(found, IDS) == [
-        {"id": "tatev/one", "reads": 3}
+        {"id": "tatev/one", "minutes": 3, "reads": 3}
     ]
 
 
@@ -196,7 +230,9 @@ def test_counted():
     assert got["popular"] == {
         "fetched": "2026-12-05",
         "days": pop.DAYS,
-        "books": [{"id": "tatev/one", "reads": 3}],
+        "books": [
+            {"id": "tatev/one", "minutes": 11, "reads": 3}
+        ],
     }
     got["visits"].pop("day")  # test_counted_day()
     assert got["visits"] == {
@@ -247,7 +283,9 @@ def test_counted_day():
     assert day["hourly"] == [10] + [0] * 23
     assert day["views"] == 23 and day["events"] == 7
     # a book read once is listed for the hours
-    assert day["books"] == [{"id": "tatev/one", "reads": 3}]
+    assert day["books"] == [
+        {"id": "tatev/one", "minutes": 11, "reads": 3}
+    ]
     span = "start=2026-12-03T20%3A00%3A00Z"
     span += "&end=2026-12-04T19%3A59%3A59Z"
     assert any(span in u for u in asked if "/hits" in u)

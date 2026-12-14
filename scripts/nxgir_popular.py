@@ -12,13 +12,17 @@ it keeps the list the site published last
 (previous()), so the shelf stays; the page hides
 a list older than its limit (POPULAR_AGE).
 
-A book's score is its reads: for each of its
-parts, the browsers that read it a minute or saw
+A book's score is the time it was read: for
+each of its parts, the minutes at least from
+the minute marks (read_time(), as readTime() in
+web/js/visits.js), added up. Its reads: for each
+part, the browsers that read it a minute or saw
 a quarter of it, whichever is more (both events
 are sent once per browser and part: tick() in
 web/js/part.js, depth() in web/js/core.js). Ties
-go to the book with more page views. Only books
-with at least LEAST reads are listed, TOP at
+go to the book with more reads, then more page
+views. Only books with at least LEAST reads are
+listed (one long reader is not a shelf), TOP at
 most.
 """
 
@@ -185,11 +189,29 @@ def book_of(rest, ids):
     return None
 
 
+def read_time(marks):
+    """The minutes at least that readers spent on a
+    part, from {minute: browsers} of its marks: the
+    readers at a mark at least those at any later
+    one, each adding the minutes from the mark
+    before (readTime() in web/js/visits.js)."""
+    ms = sorted(marks)
+    at = [marks[m] for m in ms]
+    for i in range(len(at) - 2, -1, -1):
+        at[i] = max(at[i], at[i + 1])
+    total, last = 0, 0
+    for m, n in zip(ms, at):
+        total += n * (m - last)
+        last = m
+    return total
+
+
 def rank(found, ids, top=TOP, least=LEAST):
     """The most read books of found [(path, event,
-    count)]: [{"id", "reads"}], most first; ids,
-    the books of the Library."""
-    events = {}  # (file, kind) -> count
+    count)]: [{"id", "minutes", "reads"}], the
+    longest read first; ids, the books of the
+    Library."""
+    events = {}  # (book, file, kind) -> count
     views = {}
     for path, event, n in found:
         path = urllib.parse.unquote(path.split("?")[0])
@@ -201,25 +223,41 @@ def rank(found, ids, top=TOP, least=LEAST):
         if not book:
             continue
         if event:
-            if kind in READ and what == "read":
+            if kind and what == "read":
                 key = (book, rest, kind)
                 events[key] = events.get(key, 0) + n
         elif not kind:
             views[book] = views.get(book, 0) + n
     files = {}  # (book, file) -> reads
+    marks = {}  # (book, file) -> {minute: count}
     for (book, rest, kind), n in events.items():
         key = (book, rest)
-        files[key] = max(files.get(key, 0), n)
-    reads = {}
+        if kind in READ:
+            files[key] = max(files.get(key, 0), n)
+        if kind.endswith("min"):
+            marks.setdefault(key, {})[int(kind[:-3])] = n
+    reads, minutes = {}, {}
     for (book, _), n in files.items():
         reads[book] = reads.get(book, 0) + n
+    for (book, _), by in marks.items():
+        minutes[book] = minutes.get(book, 0) + read_time(by)
     best = sorted(
         (b for b in reads if reads[b] >= least),
-        key=lambda b: (-reads[b], -views.get(b, 0), b),
+        key=lambda b: (
+            -minutes.get(b, 0),
+            -reads[b],
+            -views.get(b, 0),
+            b,
+        ),
     )
-    return [{"id": b, "reads": reads[b]} for b in best][
-        :top
-    ]
+    return [
+        {
+            "id": b,
+            "minutes": minutes.get(b, 0),
+            "reads": reads[b],
+        }
+        for b in best
+    ][:top]
 
 
 def previous(site, name="popular", key="books", fetch=get):

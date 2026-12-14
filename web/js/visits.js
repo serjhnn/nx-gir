@@ -110,9 +110,13 @@ function bookTimes(byMark, of, exact = {}) {
 
 // a card of the time read: in all and the mean
 // for a reader of a part; got: readTime()
-function readTimeSec([all, n]) {
-  const hm = (m) => t("vs.hm", Math.floor(m / 60),
+// minutes as hours and minutes
+function hm(m) {
+  return t("vs.hm", Math.floor(m / 60),
     Math.round(m % 60));
+}
+
+function readTimeSec([all, n]) {
   return h("section", { class: "vs-sec" },
     termHead(t("vs.time"), t("vs.least")),
     h("div", { class: "vs-tiles" },
@@ -180,7 +184,12 @@ async function visitsPage() {
     const P = one ? v.day : v;
     const read = ((one ? P.books : most && most.books)
       || []).filter((x) => books.has(x.id));
-    const reads = read.reduce((s, x) => s + x.reads, 0);
+    // by the time read; a list counted before
+    // that (no minutes), by the readers
+    const timed = read.every((x) => x.minutes != null);
+    const score = (x) => timed ? x.minutes : x.reads;
+    const reads = read.reduce((s, x) => s + score(x),
+      0);
     const bars = one
       ? (P.hourly || []).map((n, i) => [i, n])
       : v.daily || [];
@@ -221,8 +230,9 @@ async function visitsPage() {
                 h("span", { class: "vs-author" },
                   " · " + b.author)),
               h("span", { class: "term-n" },
-                pct ? share(x.reads, reads)
-                  : String(x.reads)));
+                pct ? share(score(x), reads)
+                  : timed ? hm(x.minutes)
+                    : String(x.reads)));
           }))) : null,
       sec(t("vs.far"),
         termRows(Object.entries(P.minutes || {}).map(
