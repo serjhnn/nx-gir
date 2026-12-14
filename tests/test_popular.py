@@ -90,6 +90,37 @@ def test_rank_time():
     ]
 
 
+def test_rank_parts():
+    # a book of many parts: the time of each part,
+    # added up (parts of a folder of the book too)
+    found = [
+        ("read/grabar/gosh/1-law/01.txt/1min", True, 3),
+        ("read/grabar/gosh/1-law/01.txt/5min", True, 1),
+        ("read/grabar/gosh/1-law/02.txt/1min", True, 2),
+        ("read/grabar/gosh/1-law/02.txt/15min", True, 2),
+        (
+            "read/grabar/tatev/3-winter/a/01.txt/1min",
+            True,
+            3,
+        ),
+        (
+            "read/grabar/tatev/3-winter/b/02.txt/30min",
+            True,
+            1,
+        ),
+    ]
+    assert pop.rank(found, IDS, least=1) == [
+        # 3 + 1*4, and 2*15
+        {"id": "gosh/1-law", "minutes": 37, "reads": 5},
+        # 3, and 1*30 (no 1 min mark: from 0)
+        {
+            "id": "tatev/3-winter",
+            "minutes": 33,
+            "reads": 3,
+        },
+    ]
+
+
 def test_read_time():
     f = pop.read_time
     assert f({}) == 0
