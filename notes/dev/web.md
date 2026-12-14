@@ -336,7 +336,13 @@ static site.
   deploy them). Each write of such a
   key calls `changed(key)` (core.js), so add it
   with any new one. `sync()` takes what changed in
-  the account, puts together a key changed on both
+  the account (each document taken is a read of
+  Firestore's daily limit: all of them,
+  `takeAll()`, only at the first sync and once a
+  day, `FULL_EVERY`, which also finds keys gone
+  from it; in between a query for `t` after the
+  newest seen, `seen` in `nxgir-sync`, less `SKEW`
+  for a clock behind, `takeChanged()`), puts together a key changed on both
   sides (`mergeValue()`: bookmarks, notes, stars
   and saved searches (one of each address)
   joined, the later reading place), and sends what
@@ -480,7 +486,11 @@ static site.
   (`firestore.rules` cannot take a name out of a
   set). Read by `/visits-firebase`
   (`js/visits-fb.js`, the admin only, linked from
-  `/admin`): the last 30 days by `:batchGet`,
+  `/admin`): the last 30 days by `:batchGet`
+  (18 documents a day, each a read: the days
+  before yesterday kept in the browser,
+  `nxgir-vf-kept`, so only yesterday and today are
+  read again),
   GoatCounter's day by day beside them; the
   minutes read (`t`) and heard read aloud (`a`,
   `js/tts.js`, `notes/tts.md`), book by book

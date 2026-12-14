@@ -1034,3 +1034,60 @@ def test_message_rules(emulator):
     bad += ["list", "odel"]
     for k in bad:
         assert got[k] in (403, 409), k
+
+
+def test_finished_days_kept_in_the_browser():
+    from test_account import consts, functions
+
+    js = web_js()
+    src = (
+        r"""
+const store = new Map();
+const localStorage = {
+  getItem: (k) => store.has(k) ? store.get(k) : null,
+  setItem: (k, v) => store.set(k, String(v)),
+};
+const asked = [];
+const need = async () => {};
+async function call(method, path, body) {
+  asked.push(...body.documents);
+  return body.documents.map((name) =>
+    name.includes("stats/") ? { found: { name,
+      fields: { p: { mapValue: { fields: {
+        "%2F": { integerValue: "3" } } } } } } }
+      : { missing: name });
+}
+"""
+        + consts(js, "YEREVAN", "VIEW_MAPS", "VF_MAPS")
+        + "const DOCS = 'D/';\n"
+        + "const VF_KEPT = 'nxgir-vf-kept';\n"
+        + functions(js, "statDay", "vfRead", "vfLoad")
+        + r"""
+(async () => {
+  const day = (n) => statDay(Date.now() - n * 864e5);
+  const days = [day(5), day(4), day(1), day(0)];
+  const one = await vfLoad(days);
+  const first = asked.length;
+  asked.length = 0;
+  const two = await vfLoad(days);
+  console.log(JSON.stringify({ first,
+    second: asked.length,
+    same: JSON.stringify(one) === JSON.stringify(two),
+    p: two[0].p }));
+})();
+"""
+    )
+    got = json.loads(node(src))
+    per = 1 + len(
+        re.findall(
+            r'"\w+"',
+            re.search(
+                r"const VIEW_MAPS = \[(.*?)\]", js, re.S
+            ).group(1),
+        )
+    )
+    assert got["first"] == 4 * per
+    # yesterday and today only
+    assert got["second"] == 2 * per
+    assert got["same"] is True
+    assert got["p"] == {"/": 3}

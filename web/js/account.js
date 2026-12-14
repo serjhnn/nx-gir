@@ -41,6 +41,13 @@ const SEND_AFTER = 2000;
 // taken again from the account when the page is
 // shown, at most this often
 const TAKE_EVERY = 30000;
+// every document of the account taken at most this
+// often (and at the first sync), which also finds
+// those gone from it; in between only those
+// changed since the newest seen (seen), less SKEW
+// for a device whose clock is a little behind
+const FULL_EVERY = 86400000;
+const SKEW = 600000;
 
 const acc = {
   auth: null, // firebase.auth(), once loaded
@@ -300,7 +307,20 @@ async function call(method, path, body, keep) {
   return r.json();
 }
 
-// every document of the account: [{k, v, t}]
+// a document of the account as {k, v, t, id}, or
+// null
+function docOf(doc) {
+  const f = (doc && doc.fields) || {};
+  if (!f.k || !f.v || !f.t) return null;
+  return { k: f.k.stringValue, v: f.v.stringValue,
+    t: Number(f.t.integerValue),
+    id: doc.name.split("/").pop() };
+}
+
+// every document of the account: [{k, v, t}].
+// Each one is a read (Firestore's limits): so only
+// at the first sync and once a day (FULL_EVERY);
+// in between, takeChanged()
 async function takeAll(uid) {
   const out = [];
   let page = "";
@@ -310,16 +330,27 @@ async function takeAll(uid) {
       + (page ? "&pageToken="
         + encodeURIComponent(page) : ""));
     for (const doc of d.documents || []) {
-      const f = doc.fields || {};
-      if (!f.k || !f.v || !f.t) continue;
-      out.push({ k: f.k.stringValue,
-        v: f.v.stringValue,
-        t: Number(f.t.integerValue),
-        id: doc.name.split("/").pop() });
+      const x = docOf(doc);
+      if (x) out.push(x);
     }
     page = d.nextPageToken || "";
   } while (page);
   return out;
+}
+
+// the documents changed after since (t, ms): a
+// read each, and one if none
+async function takeChanged(uid, since) {
+  const rows = await call("POST", "users/" + uid
+    + ":runQuery", { structuredQuery: {
+    from: [{ collectionId: "data" }],
+    where: { fieldFilter: {
+      field: { fieldPath: "t" },
+      op: "GREATER_THAN",
+      value: { integerValue: String(since) } } },
+  } });
+  return (Array.isArray(rows) ? rows : [])
+    .map((r) => docOf(r.document)).filter(Boolean);
 }
 
 // Two values of key k, here and in the account,
@@ -408,9 +439,12 @@ async function sync() {
   if (!user || !s0 || s0.uid !== user.uid) return;
   acc.taken = Date.now();
   setAccState("busy");
+  const full = !s0.full || !s0.seen
+    || Date.now() - s0.full > FULL_EVERY;
   let docs;
   try {
-    docs = await takeAll(user.uid);
+    docs = full ? await takeAll(user.uid)
+      : await takeChanged(user.uid, s0.seen - SKEW);
   } catch (e) {
     setAccState("fail");
     return;
@@ -429,6 +463,7 @@ async function sync() {
   for (const d of docs) {
     if (!isSynced(d.k)) continue;
     there.add(d.k);
+    s.seen = Math.max(s.seen || 0, d.t);
     if (d.t === s.up[d.k]) continue;
     let here = null;
     try {
@@ -447,11 +482,16 @@ async function sync() {
     s.t[d.k] = v === d.v ? d.t
       : Math.max(Date.now(), d.t + 1);
   }
-  // kept here and not in the account: sent
-  for (const k of syncedHere()) {
-    if (there.has(k)) continue;
-    delete s.up[k];
-    if (!s.t[k]) s.t[k] = Date.now();
+  // kept here and not in the account: sent (known
+  // only from all of it)
+  if (full) {
+    for (const k of syncedHere()) {
+      if (there.has(k)) continue;
+      delete s.up[k];
+      if (!s.t[k]) s.t[k] = Date.now();
+    }
+    s.full = Date.now();
+    if (!s.seen) s.seen = 1;
   }
   saveState(s);
   if (touched.length) redraw(touched);

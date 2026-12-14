@@ -173,12 +173,34 @@ async function vfZones() {
 // t (the minutes read: readStat()), a (the
 // minutes heard read aloud), view: {s,
 // th, ...}}]
+// Each document asked for is a read (Firestore's
+// limits), found or not: so the days before
+// yesterday, which no longer change, are kept in
+// this browser (VF_KEPT: {day: {name: fields}}),
+// and only yesterday and today, or a day not yet
+// kept, are read.
+const VF_KEPT = "nxgir-vf-kept";
 async function vfLoad(days) {
   await need("account");
-  const docs = days.flatMap((d) => [
-    "stats/" + d,
-    ...VIEW_MAPS.map((m) => "views/" + d + "-" + m)]);
+  const names = (d) => ["stats/" + d,
+    ...VIEW_MAPS.map((m) => "views/" + d + "-" + m)];
+  const done = statDay(Date.now() - 86400000);
+  let kept = {};
+  try {
+    kept = JSON.parse(
+      localStorage.getItem(VF_KEPT) || "{}") || {};
+  } catch (e) {}
   const by = new Map();
+  const docs = [];
+  for (const d of days) {
+    if (d < done && kept[d]) {
+      for (const [n, f] of Object.entries(kept[d])) {
+        by.set(n, { fields: f });
+      }
+    } else {
+      docs.push(...names(d));
+    }
+  }
   // a few hundred: in batches
   for (let i = 0; i < docs.length; i += 100) {
     const got = await call("POST", ":batchGet", {
@@ -191,6 +213,18 @@ async function vfLoad(days) {
       }
     }
   }
+  const keep = {};
+  for (const d of days) {
+    if (d >= done) continue;
+    keep[d] = {};
+    for (const n of names(d)) {
+      if (by.has(n)) keep[d][n] = by.get(n).fields;
+    }
+  }
+  try {
+    localStorage.setItem(VF_KEPT,
+      JSON.stringify(keep));
+  } catch (e) {}
   const view = (d) => Object.fromEntries(
     VIEW_MAPS.map((m) => [m, vfRead(by.get(
       "views/" + d + "-" + m), ["n"]).n]));

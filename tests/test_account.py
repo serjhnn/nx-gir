@@ -27,6 +27,16 @@ async function fetch(url, o) {
   const path = url.split("/documents/")[1];
   const ok = (body) => ({ ok: true,
     json: async () => body });
+  if (url.endsWith(":runQuery")) {
+    const q = JSON.parse(o.body).structuredQuery;
+    const since = Number(
+      q.where.fieldFilter.value.integerValue);
+    return ok([...cloud.entries()]
+      .filter(([, f]) => Number(f.t.integerValue)
+        > since)
+      .map(([id, f]) => ({ document: {
+        name: "x/" + id, fields: f } })));
+  }
   if (url.endsWith("/documents:commit")) {
     for (const w of JSON.parse(o.body).writes) {
       const name = w.update ? w.update.name
@@ -116,6 +126,8 @@ def run(steps):
             "BATCH",
             "KEEP_MAX",
             "SEND_AFTER",
+            "FULL_EVERY",
+            "SKEW",
             "acc",
         )
         + functions(
@@ -132,7 +144,9 @@ def run(steps):
             "userChanged",
             "docId",
             "call",
+            "docOf",
             "takeAll",
+            "takeChanged",
             "mergeValue",
             "logJoin",
             "sync",
@@ -420,3 +434,37 @@ console.log(JSON.stringify([
         "b": {"1": {"8": {"q": 60}}},
         "c": {"2": {"9": {"p": 1}}},
     }
+
+
+def test_only_changes_taken_between_full_ones():
+    got = run(r"""
+saveState({ uid: "u", t: {}, up: {} });
+afterChange = () => {};
+const old = Date.now() - 5 * SKEW;
+for (let i = 0; i < 5; i++) {
+  put("nxgir-read:p" + i + ".txt", { at: i }, old + i);
+}
+calls.length = 0;
+await sync();
+const first = calls.slice();
+const seen = syncState().seen;
+// another device changes one: only that one taken
+put("nxgir-read:p1.txt", { at: 9 }, Date.now());
+calls.length = 0;
+await sync();
+const second = calls.slice();
+const taken = J("nxgir-read:p1.txt");
+// a day later: all of it again
+const s = syncState();
+s.full -= FULL_EVERY + 1;
+saveState(s);
+calls.length = 0;
+await sync();
+console.log(JSON.stringify({ first, seen,
+  old: old + 4, second, taken, third: calls }));
+""")
+    assert got["first"] == ["GET data?pageSize=300"]
+    assert got["seen"] == got["old"]
+    assert got["second"] == ["POST u:runQuery"]
+    assert got["taken"] == {"at": 9}
+    assert got["third"] == ["GET data?pageSize=300"]
