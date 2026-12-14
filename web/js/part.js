@@ -306,10 +306,14 @@ function readFlush(all) {
   unsent.sec -= min * 60;
 }
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden) readFlush(true);
+  if (!document.hidden) return;
+  readFlush(true);
+  logFlush();
 });
-window.addEventListener("pagehide",
-  () => readFlush(true));
+window.addEventListener("pagehide", () => {
+  readFlush(true);
+  logFlush();
+});
 function tick() {
   if (!R.name || document.hidden) return;
   if (Date.now() - alive > IDLE * 1000) return;
@@ -319,6 +323,7 @@ function tick() {
   }
   unsent.sec += TICK;
   readFlush(false);
+  logRead(R.name, TICK);
   const key = "nxgir-time:" + R.name;
   let was = 0;
   try {

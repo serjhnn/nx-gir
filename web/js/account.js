@@ -359,6 +359,11 @@ function mergeValue(k, here, there) {
       Array.isArray(a) ? a : [],
       Array.isArray(b) ? b : []));
   }
+  // the log (logRead() in js/core.js): each
+  // count the larger, as counts only grow
+  if (k.startsWith("nxgir-log:")) {
+    return JSON.stringify(logJoin(a, b));
+  }
   // saved searches: both, one of each address
   // (this browser's, if renamed), the newest first
   if (k === "nxgir-searches") {
@@ -374,6 +379,23 @@ function mergeValue(k, here, there) {
       .sort((x, y) => (y.t || 0) - (x.t || 0)));
   }
   return (a?.t || 0) >= (b?.t || 0) ? here : there;
+}
+
+// two copies of a month's log joined: each count
+// the larger of the two (the counts only grow)
+function logJoin(a, b) {
+  const num = (x) => typeof x === "number";
+  if (num(a) || num(b)) {
+    return Math.max(num(a) ? a : 0, num(b) ? b : 0);
+  }
+  const obj = (x) => x && typeof x === "object"
+    && !Array.isArray(x) ? x : {};
+  const out = {};
+  for (const k of new Set([...Object.keys(obj(a)),
+    ...Object.keys(obj(b))])) {
+    out[k] = logJoin(obj(a)[k], obj(b)[k]);
+  }
+  return out;
 }
 
 // Take what changed in the account, put together
@@ -661,6 +683,12 @@ function drawAccountIn(box) {
     { class: "link-btn" });
   const del = btn(t("acc.del"), deleteAccount,
     { class: "link-btn danger" });
+  const me = h("a", { href: "/me",
+    class: "set-row acc-me" },
+  h("span", { class: "set-name" }, t("nav.me"),
+    h("small", {}, t("me.why"))),
+  h("span", { "aria-hidden": "true" }, "›"));
+  me.addEventListener("click", () => menuOpen(false));
   box.replaceChildren(
     h("div", { class: "set-line acc-who" },
       h("span", { class: "set-name" },
@@ -668,6 +696,7 @@ function drawAccountIn(box) {
         h("small", {}, user.email || "")),
       h("small", { class: "acc-state",
         "aria-live": "polite" }, stateText())),
+    me,
     h("p", { class: "acc-note" }, t("acc.kept")),
     h("div", { class: "acc-btns" }, out, del));
 }

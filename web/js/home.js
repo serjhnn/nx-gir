@@ -735,6 +735,7 @@ const MORE = [
   [
     ["/recent", "clock", "nav.recent"],
     ["/notes", "note", "nav.notes"],
+    ["/me", "chart", "nav.me"],
     ["/reference", "cards", "nav.reference"],
     ["/blog", "pen", "nav.blog"],
     ["/comics", "panels", "nav.comics"],

@@ -134,6 +134,7 @@ def run(steps):
             "call",
             "takeAll",
             "mergeValue",
+            "logJoin",
             "sync",
             "sendSoon",
             "inBatches",
@@ -393,3 +394,29 @@ console.log(JSON.stringify([
         },
         {"q": "b", "href": "/search?q=b", "t": 1},
     ]
+
+
+def test_logs_joined_by_the_larger_count():
+    got = run(r"""
+const k = "nxgir-log:2026-12";
+const here = { a: { 14: { 21: { p: 600 } } },
+  b: { 1: { 8: { q: 60 } } } };
+const there = { a: { 14: { 21: { p: 300, r: 10 },
+  22: { p: 5 } } }, c: { 2: { 9: { p: 1 } } } };
+console.log(JSON.stringify([
+  isSynced(k),
+  JSON.parse(mergeValue(k, JSON.stringify(here),
+    JSON.stringify(there))),
+]));
+""")
+    assert got[0] is True
+    assert got[1] == {
+        "a": {
+            "14": {
+                "21": {"p": 600, "r": 10},
+                "22": {"p": 5},
+            }
+        },
+        "b": {"1": {"8": {"q": 60}}},
+        "c": {"2": {"9": {"p": 1}}},
+    }

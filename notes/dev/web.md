@@ -327,7 +327,7 @@ static site.
   are in localStorage `nxgir-sync` (`syncState()`
   in `js/core.js`). The keys of `SYNCED`
   (`nxgir-marks:`, `nxgir-read:`, `nxgir-stars`,
-  `nxgir-searches`)
+  `nxgir-searches`, `nxgir-log:`)
   go to Firestore by its REST API, one document
   each, `users/<uid>/data/<docId(key)>` =
   `{k, v, t}`; the rules are
@@ -377,6 +377,38 @@ static site.
   `localGet()`, `starsHere()`; `redraw()`).
   Tested in `tests/test_account.py`
   (Node, a made-up localStorage and Firestore)
+- My reading (`/me`, `js/me.js`, loaded by
+  `need()`): the reader's own time read. The log:
+  `tick()` in `js/part.js` calls `logRead()`
+  (`js/core.js`), which adds the seconds to a key
+  a month, `nxgir-log:2026-12` = `{device: {day:
+  {hour: {part: sec}}}}`, in the reader's own
+  time; the device is `nxgir-device` (this
+  browser's, not synced), so each browser adds to
+  its own counts only, and two copies are joined
+  by the larger of each count (`logJoin()` in
+  `mergeValue()`). `changed()` only every
+  `LOG_SEND` seconds read and when the page is
+  hidden (`logFlush()`), not on every tick. The
+  page: a switch Day / Week / Month / Year / All
+  (kept, `nxgir-me-span`) with ‹ › to the spans
+  before (`meSpan()`; the comparison with the span
+  before only as far into it, `spanBefore()`),
+  four tiles (time, days, days in a row
+  `meStreak()`, books), then cards: the span's
+  chart (hours, days, weeks or months), the books
+  (covers, time, how much read from `nxgir-read:`,
+  `meProgress()`), the last 12 weeks (day, week,
+  month), hours of the day, days of the week and
+  the days by the hours (month, year, all). Charts
+  are SVG (`meBars()`, `meHeat()`), drawn at the
+  card's width again on resize, a `<title>` on
+  each bar. Signed out on the site: a card to sign
+  in (`accountPart()`); with no `ACCOUNTS` (the
+  app, `nxgir web`) this browser's own log. Linked
+  from the account box (`.acc-me`) and More.
+  Tested in `tests/test_me.py` and
+  `test_account.py`
 - Messages to the author (`sendMessage()`,
   `msgBody()`, `MSG_MAX` in `js/core.js`; the
   rules' `message()` in `firebase/firestore.rules`,

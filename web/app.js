@@ -722,6 +722,9 @@ async function route() {
     } else if (hash === "visits") {
       await need("visits");
       await visitsPage();
+    } else if (hash === "me") {
+      await need("me");
+      await mePage();
     } else if (hash === "recent") {
       await recentPage();
     } else if (hash === "notes"

@@ -182,8 +182,9 @@ const UI = {
     "ab.privacy.h": "Ձեր տվյալները",
     "ab.privacy.t":
       "Առանց հաշվի ձեր էջանիշները, նշումները, "
-      + "ընտրված գրքերը, պահված որոնումները և որտեղ "
-      + "եք կանգնել մնում են "
+      + "ընտրված գրքերը, պահված որոնումները, որտեղ "
+      + "եք կանգնել և երբ ու որքան եք կարդացել "
+      + "մնում են "
       + "միայն ձեր զննարկչում։ Եթե մուտք գործեք "
       + "Google-ով, դրանք պահվում են նաև Google "
       + "Firebase-ում՝ ձեր անվան և էլ. հասցեի հետ, "
@@ -803,9 +804,9 @@ const UI = {
     "set.kept": "Կարգավորումները պահվում են այս զննարկչում։",
     "acc.h": "Հաշիվ",
     "acc.in": "Մուտք գործել Google-ով",
-    "acc.why": "Էջանիշները, նշումները, ընտրված գրքերը, պահված որոնումները և որտեղ եք կանգնել ամեն գրքում՝ ձեր բոլոր սարքերում։",
+    "acc.why": "Էջանիշները, նշումները, ընտրված գրքերը, պահված որոնումները, որտեղ եք կանգնել ամեն գրքում և որքան եք կարդացել՝ ձեր բոլոր սարքերում։",
     "acc.note": "Այլ ընթերցողները չեն տեսնում ձեր հաշվում պահվածը։ Մուտքը Google-ի միջոցով է (Firebase)։",
-    "acc.kept": "Էջանիշները, նշումները, ընտրված գրքերը, պահված որոնումները և որտեղ եք կանգնել պահվում են այս զննարկչում և ձեր հաշվում։",
+    "acc.kept": "Էջանիշները, նշումները, ընտրված գրքերը, պահված որոնումները, որտեղ եք կանգնել և երբ ու որքան եք կարդացել պահվում են այս զննարկչում և ձեր հաշվում։",
     "acc.out": "Դուրս գալ",
     "acc.del": "Ջնջել հաշիվը",
     "acc.delq": "Ջնջե՞լ հաշիվը",
@@ -861,6 +862,67 @@ const UI = {
       + " ապա՝ ☆ Էջանիշ։",
     "r.nonotes": "Նշումներ դեռ չկան։ Սեղմեք բառի վրա,"
       + " ապա՝ ✎ Նշում։",
+    // the reader's own reading (/me, js/me.js)
+    "nav.me": "Իմ ընթերցանությունը",
+    "me.h": "Իմ ընթերցանությունը",
+    "me.why": "Որքան, ինչ և երբ եք կարդացել",
+    "me.signin": "Մուտք գործեք՝ տեսնելու, թե որքան,"
+      + " ինչ և երբ եք կարդացել՝ ձեր բոլոր սարքերում։",
+    "me.synced": "ձեր բոլոր սարքերից",
+    "me.local": "Այս զննարկչում։",
+    "me.none": "Դեռ ոչինչ։ Բացեք մի գիրք, և ձեր"
+      + " ընթերցանության ժամանակը կերևա այստեղ։",
+    "me.nothing": "Այս ընթացքում ոչինչ չեք կարդացել։",
+    "me.span": "Ժամանակահատված",
+    "me.day": (d, m) => d == null ? "Օր" : d + " " + [
+      "հնվ", "փտվ", "մրտ", "ապր", "մյս", "հնս",
+      "հլս", "օգս", "սպտ", "հկտ", "նյմ", "դկտ"][m],
+    "me.week": "Շաբաթ",
+    "me.month": (m) => m == null ? "Ամիս" : [
+      "Հունվար", "Փետրվար", "Մարտ", "Ապրիլ",
+      "Մայիս", "Հունիս", "Հուլիս", "Օգոստոս",
+      "Սեպտեմբեր", "Հոկտեմբեր", "Նոյեմբեր",
+      "Դեկտեմբեր"][m],
+    "me.year": "Տարի",
+    "me.all": "Ամբողջը",
+    "me.mon": (m) => ["հնվ", "փտվ", "մրտ", "ապր",
+      "մյս", "հնս", "հլս", "օգս", "սպտ", "հկտ",
+      "նյմ", "դկտ"][m],
+    "me.wd": (d) => ["Երկ", "Երք", "Չրք", "Հնգ",
+      "Ուր", "Շբթ", "Կիր"][d],
+    "me.today": "Այսօր",
+    "me.yesterday": "Երեկ",
+    "me.thisweek": "Այս շաբաթ",
+    "me.since": (m, y) => y + " թ. "
+      + m.toLowerCase() + "ից",
+    "me.older": "Ավելի վաղ",
+    "me.newer": "Ավելի ուշ",
+    "me.read": "կարդացել եք",
+    "me.same": "որքան նախորդում",
+    "me.more": (x) => "▲ " + x + " ավելի, քան նախորդում",
+    "me.less": (x) => "▼ " + x + " պակաս, քան նախորդում",
+    "me.days": () => "օր՝ կարդալով",
+    "me.streak": () => "օր անընդմեջ",
+    "me.books": () => "գիրք",
+    "me.byhour": "Ըստ ժամերի",
+    "me.byday": "Օր առ օր",
+    "me.byweek": "Շաբաթ առ շաբաթ",
+    "me.bymonth": "Ամիս առ ամիս",
+    "me.avg": (x) => "միջինը՝ " + x + " օրը",
+    "me.avgw": (x) => "միջինը՝ " + x + " շաբաթը",
+    "me.avgm": (x) => "միջինը՝ " + x + " ամիսը",
+    "me.bookh": "Գրքեր",
+    "me.bytime": "ըստ ժամանակի",
+    "me.pct": (p) => "կարդացված է " + p + "%",
+    "me.weeks": "Շաբաթ առ շաբաթ",
+    "me.last12": "վերջին 12 շաբաթը",
+    "me.hours": "Օրվա ժամերը",
+    "me.most": (x) => "ամենաշատը՝ " + x,
+    "me.wdays": "Շաբաթվա օրերը",
+    "me.mostday": (d) => "ամենաշատը՝ " + ["երկուշաբթի",
+      "երեքշաբթի", "չորեքշաբթի", "հինգշաբթի",
+      "ուրբաթ", "շաբաթ", "կիրակի"][d],
+    "me.heat": "Օրերն ըստ ժամերի",
     "nt.find": "Գտնել նշումներում…",
     "nt.findm": "Գտնել էջանիշներում…",
     "nt.sort": "Դասավորել",
@@ -1031,8 +1093,9 @@ const UI = {
     "ab.privacy.h": "Your data",
     "ab.privacy.t":
       "Without an account, your bookmarks, notes, "
-      + "starred books, saved searches and where you "
-      + "stopped stay in "
+      + "starred books, saved searches, where you "
+      + "stopped and when and how long you read "
+      + "stay in "
       + "your browser only. If you sign in with "
       + "Google, they are also kept in Google "
       + "Firebase, with your name and email, only so "
@@ -1650,9 +1713,9 @@ const UI = {
     "set.kept": "The settings are kept in this browser.",
     "acc.h": "Account",
     "acc.in": "Sign in with Google",
-    "acc.why": "Your bookmarks, notes, starred books, saved searches and where you stopped in each book, on all your devices.",
+    "acc.why": "Your bookmarks, notes, starred books, saved searches, where you stopped in each book and how long you read, on all your devices.",
     "acc.note": "Other readers can't see what is kept in your account. Sign-in is by Google (Firebase).",
-    "acc.kept": "Bookmarks, notes, starred books, saved searches and where you stopped are kept in this browser and in your account.",
+    "acc.kept": "Bookmarks, notes, starred books, saved searches, where you stopped and when and how long you read are kept in this browser and in your account.",
     "acc.out": "Sign out",
     "acc.del": "Delete account",
     "acc.delq": "Delete the account?",
@@ -1710,6 +1773,68 @@ const UI = {
       + " Bookmark.",
     "r.nonotes": "No notes yet. Tap a word, then ✎ Add"
       + " note.",
+    // the reader's own reading (/me, js/me.js)
+    "nav.me": "My reading",
+    "me.h": "My reading",
+    "me.why": "How much, what and when you read",
+    "me.signin": "Sign in to see how much, what and"
+      + " when you read, on all your devices.",
+    "me.synced": "from all your devices",
+    "me.local": "In this browser.",
+    "me.none": "Nothing yet. Open a book, and the time"
+      + " you read shows here.",
+    "me.nothing": "You read nothing in this time.",
+    "me.span": "Time span",
+    "me.day": (d, m) => d == null ? "Day" : [
+      "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m]
+      + " " + d,
+    "me.week": "Week",
+    "me.month": (m) => m == null ? "Month" : [
+      "January", "February", "March", "April",
+      "May", "June", "July", "August", "September",
+      "October", "November", "December"][m],
+    "me.year": "Year",
+    "me.all": "All",
+    "me.mon": (m) => ["Jan", "Feb", "Mar", "Apr",
+      "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+      "Nov", "Dec"][m],
+    "me.wd": (d) => ["Mon", "Tue", "Wed", "Thu",
+      "Fri", "Sat", "Sun"][d],
+    "me.today": "Today",
+    "me.yesterday": "Yesterday",
+    "me.thisweek": "This week",
+    "me.since": (m, y) => "since " + m + " " + y,
+    "me.older": "Earlier",
+    "me.newer": "Later",
+    "me.read": "read",
+    "me.same": "as much as before",
+    "me.more": (x) => "▲ " + x + " more than before",
+    "me.less": (x) => "▼ " + x + " less than before",
+    "me.days": (n) => enN(n, "day of reading",
+      "days of reading"),
+    "me.streak": (n) => enN(n, "day in a row",
+      "days in a row"),
+    "me.books": (n) => enN(n, "book", "books"),
+    "me.byhour": "Hour by hour",
+    "me.byday": "Day by day",
+    "me.byweek": "Week by week",
+    "me.bymonth": "Month by month",
+    "me.avg": (x) => x + " a day on average",
+    "me.avgw": (x) => x + " a week on average",
+    "me.avgm": (x) => x + " a month on average",
+    "me.bookh": "Books",
+    "me.bytime": "by time read",
+    "me.pct": (p) => p + "% read",
+    "me.weeks": "Week by week",
+    "me.last12": "the last 12 weeks",
+    "me.hours": "Hours of the day",
+    "me.most": (x) => "most at " + x,
+    "me.wdays": "Days of the week",
+    "me.mostday": (d) => "most on " + ["Monday",
+      "Tuesday", "Wednesday", "Thursday", "Friday",
+      "Saturday", "Sunday"][d],
+    "me.heat": "Days by the hours",
     "nt.find": "Find in your notes…",
     "nt.findm": "Find in your bookmarks…",
     "nt.sort": "Order",
@@ -1880,9 +2005,9 @@ const UI = {
     "ab.privacy.h": "Ваши данные",
     "ab.privacy.t":
       "Без аккаунта ваши закладки, заметки, "
-      + "избранные книги, сохранённые поиски и место, "
-      + "где вы "
-      + "остановились, хранятся только в вашем "
+      + "избранные книги, сохранённые поиски, место, "
+      + "где вы остановились, и когда и сколько вы "
+      + "читали, хранятся только в вашем "
       + "браузере. Если вы войдёте через Google, они "
       + "хранятся также в Google Firebase, вместе с "
       + "вашим именем и почтой, только чтобы они были"
@@ -2508,9 +2633,9 @@ const UI = {
     "set.kept": "Настройки хранятся в этом браузере.",
     "acc.h": "Аккаунт",
     "acc.in": "Войти через Google",
-    "acc.why": "Закладки, заметки, избранные книги, сохранённые поиски и место, где вы остановились в каждой книге, — на всех ваших устройствах.",
+    "acc.why": "Закладки, заметки, избранные книги, сохранённые поиски, место, где вы остановились в каждой книге, и сколько вы читали — на всех ваших устройствах.",
     "acc.note": "Другие читатели не видят то, что хранится в вашем аккаунте. Вход через Google (Firebase).",
-    "acc.kept": "Закладки, заметки, избранные книги, сохранённые поиски и место, где вы остановились, хранятся в этом браузере и в вашем аккаунте.",
+    "acc.kept": "Закладки, заметки, избранные книги, сохранённые поиски, место, где вы остановились, и когда и сколько вы читали хранятся в этом браузере и в вашем аккаунте.",
     "acc.out": "Выйти",
     "acc.del": "Удалить аккаунт",
     "acc.delq": "Удалить аккаунт?",
@@ -2567,6 +2692,72 @@ const UI = {
       + " затем ☆ Закладка.",
     "r.nonotes": "Заметок пока нет. Нажмите на слово,"
       + " затем ✎ Заметка.",
+    // the reader's own reading (/me, js/me.js)
+    "nav.me": "Моё чтение",
+    "me.h": "Моё чтение",
+    "me.why": "Сколько, что и когда вы читали",
+    "me.signin": "Войдите, чтобы видеть, сколько, что"
+      + " и когда вы читали, на всех ваших"
+      + " устройствах.",
+    "me.synced": "со всех ваших устройств",
+    "me.local": "В этом браузере.",
+    "me.none": "Пока ничего. Откройте книгу, и время"
+      + " чтения появится здесь.",
+    "me.nothing": "В это время вы ничего не читали.",
+    "me.span": "Период",
+    "me.day": (d, m) => d == null ? "День" : d + " "
+      + ["янв", "фев", "мар", "апр", "мая", "июн",
+        "июл", "авг", "сен", "окт", "ноя", "дек"][m],
+    "me.week": "Неделя",
+    "me.month": (m) => m == null ? "Месяц" : [
+      "Январь", "Февраль", "Март", "Апрель", "Май",
+      "Июнь", "Июль", "Август", "Сентябрь",
+      "Октябрь", "Ноябрь", "Декабрь"][m],
+    "me.year": "Год",
+    "me.all": "Всё",
+    "me.mon": (m) => ["янв", "фев", "мар", "апр",
+      "май", "июн", "июл", "авг", "сен", "окт",
+      "ноя", "дек"][m],
+    "me.wd": (d) => ["Пн", "Вт", "Ср", "Чт", "Пт",
+      "Сб", "Вс"][d],
+    "me.today": "Сегодня",
+    "me.yesterday": "Вчера",
+    "me.thisweek": "Эта неделя",
+    "me.since": (m, y) => "с " + m.toLowerCase()
+      + " " + y,
+    "me.older": "Раньше",
+    "me.newer": "Позже",
+    "me.read": "прочитано",
+    "me.same": "столько же, сколько прежде",
+    "me.more": (x) => "▲ на " + x + " больше, чем"
+      + " прежде",
+    "me.less": (x) => "▼ на " + x + " меньше, чем"
+      + " прежде",
+    "me.days": (n) => ruN(n, "день чтения",
+      "дня чтения", "дней чтения"),
+    "me.streak": (n) => ruN(n, "день подряд",
+      "дня подряд", "дней подряд"),
+    "me.books": (n) => ruN(n, "книга", "книги",
+      "книг"),
+    "me.byhour": "По часам",
+    "me.byday": "По дням",
+    "me.byweek": "По неделям",
+    "me.bymonth": "По месяцам",
+    "me.avg": (x) => "в среднем " + x + " в день",
+    "me.avgw": (x) => "в среднем " + x + " в неделю",
+    "me.avgm": (x) => "в среднем " + x + " в месяц",
+    "me.bookh": "Книги",
+    "me.bytime": "по времени чтения",
+    "me.pct": (p) => "прочитано " + p + "%",
+    "me.weeks": "По неделям",
+    "me.last12": "последние 12 недель",
+    "me.hours": "Часы дня",
+    "me.most": (x) => "чаще всего в " + x,
+    "me.wdays": "Дни недели",
+    "me.mostday": (d) => "чаще всего: " + ["понедельник",
+      "вторник", "среда", "четверг", "пятница",
+      "суббота", "воскресенье"][d],
+    "me.heat": "Дни по часам",
     "nt.find": "Найти в заметках…",
     "nt.findm": "Найти в закладках…",
     "nt.sort": "Порядок",

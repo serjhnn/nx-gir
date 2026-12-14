@@ -238,6 +238,8 @@ const ICONS = {
       + "c2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z",
     "M12 6v14",
   ],
+  // bars rising: the reader's own reading (/me)
+  chart: ["M4 20h16", "M7 16v-3M12 16V7M17 16v-6"],
   // a clock: the readings
   clock: [
     "M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18z",
@@ -465,6 +467,7 @@ const LAZY = {
   admin: "js/admin.js",
   visitsfb: "js/visits-fb.js",
   tts: "js/tts.js",
+  me: "js/me.js",
 };
 const lazyLoads = {};
 function need(name) {
@@ -998,7 +1001,7 @@ function localPut(name, d) {
 // key was changed here (t) and last sent or taken
 // (up), times in ms.
 const SYNCED = ["nxgir-marks:", "nxgir-read:",
-  "nxgir-stars", "nxgir-searches"];
+  "nxgir-stars", "nxgir-searches", "nxgir-log:"];
 const SYNC_KEY = "nxgir-sync";
 
 function syncState() {
@@ -1055,6 +1058,65 @@ function changed(key) {
       JSON.stringify(s));
   } catch (e) {}
   if (afterChange) afterChange();
+}
+
+// -- the reader's own log (/me, js/me.js) --
+// The time read (tick() in js/part.js), by the
+// reader's own day and hour and by part, a key a
+// month: nxgir-log:2026-12 = {device: {day: {hour:
+// {part: seconds}}}}. Each browser adds to its own
+// device only (DEVICE_KEY, kept here, not synced),
+// so the counts only grow and two copies are
+// joined by the larger of each (mergeValue() in
+// js/account.js). Sent every LOG_SEND seconds read
+// and when the page is hidden (logFlush()).
+const LOG_PRE = "nxgir-log:";
+const DEVICE_KEY = "nxgir-device";
+const LOG_SEND = 300;
+const logUnsent = new Set();
+let logSec = 0;
+
+function deviceId() {
+  let id = localStorage.getItem(DEVICE_KEY);
+  if (!id) {
+    id = Math.random().toString(36).slice(2, 10);
+    localStorage.setItem(DEVICE_KEY, id);
+  }
+  return id;
+}
+
+// "2026-12": the month of a Date, in the
+// reader's own time
+function logMonth(d) {
+  return d.getFullYear() + "-"
+    + String(d.getMonth() + 1).padStart(2, "0");
+}
+
+function logRead(part, sec, now = new Date()) {
+  const key = LOG_PRE + logMonth(now);
+  try {
+    const all = JSON.parse(
+      localStorage.getItem(key) || "{}");
+    const dev = deviceId();
+    const days = all[dev] || (all[dev] = {});
+    const d = now.getDate();
+    const hours = days[d] || (days[d] = {});
+    const hr = now.getHours();
+    const parts = hours[hr] || (hours[hr] = {});
+    parts[part] = (parts[part] || 0) + sec;
+    localStorage.setItem(key, JSON.stringify(all));
+  } catch (e) {
+    return; // nowhere to keep it
+  }
+  logUnsent.add(key);
+  logSec += sec;
+  if (logSec >= LOG_SEND) logFlush();
+}
+
+function logFlush() {
+  for (const k of logUnsent) changed(k);
+  logUnsent.clear();
+  logSec = 0;
 }
 
 // {marks, notes} of the open book, each with "at":
