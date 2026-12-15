@@ -3970,11 +3970,12 @@ ht='100%' filter='url(%23n)'/></svg>");
 }
 /* the tabs of the pages that share one link of
    the menus (HUBS, withHub() in js/home.js) */
+/* the tabs of a hub: pills, the page's filled */
 .hub-tabs {
   display: flex;
-  gap: 1rem;
+  gap: 0.5rem;
   margin: 0 0 1.2rem;
-  border-bottom: 1px solid var(--rule);
+  padding: 2px 0;
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -3982,20 +3983,24 @@ ht='100%' filter='url(%23n)'/></svg>");
   display: none;
 }
 .hub-tabs a {
-  margin-bottom: -1px;
-  padding: 0.45rem 0 0.5rem;
+  flex: none;
+  padding: 0.4rem 0.95rem;
   font-size: 0.9rem;
-  color: var(--muted);
+  color: var(--text);
   white-space: nowrap;
   text-decoration: none;
-  border-bottom: 2px solid transparent;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
 }
 .hub-tabs a:hover {
-  color: var(--text);
+  border-color: var(--accent);
 }
 .hub-tabs a[aria-current="page"] {
-  color: var(--text);
-  border-bottom-color: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
 }
 /* seen by screen readers and search engines only */
 .sr-only {
