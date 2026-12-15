@@ -993,7 +993,7 @@ function readerWait() {
   };
   const tool = (cls) => skBar("sk-tool" + cls);
   const tools = h("div",
-    { class: "tools collapsed compact" },
+    { class: "tools collapsed compact sk-tools" },
   h("div", { class: "readwho" }, skBar("sk-who")),
   tool(""), tool(" wide"), tool(""), tool(" wide"),
   tool(""), h("div", { class: "sk-tools-end" },
