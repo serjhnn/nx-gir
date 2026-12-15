@@ -3968,6 +3968,35 @@ ht='100%' filter='url(%23n)'/></svg>");
   background: var(--accent);
   border-color: var(--accent);
 }
+/* the tabs of the pages that share one link of
+   the menus (HUBS, withHub() in js/home.js) */
+.hub-tabs {
+  display: flex;
+  gap: 1rem;
+  margin: 0 0 1.2rem;
+  border-bottom: 1px solid var(--rule);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.hub-tabs::-webkit-scrollbar {
+  display: none;
+}
+.hub-tabs a {
+  margin-bottom: -1px;
+  padding: 0.45rem 0 0.5rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  white-space: nowrap;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.hub-tabs a:hover {
+  color: var(--text);
+}
+.hub-tabs a[aria-current="page"] {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
 /* seen by screen readers and search engines only */
 .sr-only {
   position: absolute;

@@ -865,6 +865,7 @@ const UI = {
     // the reader's own reading (/me, js/me.js)
     "nav.me": "Իմ ընթերցանությունը",
     "me.h": "Իմ ընթերցանությունը",
+    "hub.me": "Ժամանակ",
     "me.why": "Որքան, ինչ և երբ եք կարդացել",
     "me.signin": "Մուտք գործեք՝ տեսնելու, թե որքան,"
       + " ինչ և երբ եք կարդացել՝ ձեր բոլոր սարքերում։",
@@ -1776,6 +1777,7 @@ const UI = {
     // the reader's own reading (/me, js/me.js)
     "nav.me": "My reading",
     "me.h": "My reading",
+    "hub.me": "Time read",
     "me.why": "How much, what and when you read",
     "me.signin": "Sign in to see how much, what and"
       + " when you read, on all your devices.",
@@ -2695,6 +2697,7 @@ const UI = {
     // the reader's own reading (/me, js/me.js)
     "nav.me": "Моё чтение",
     "me.h": "Моё чтение",
+    "hub.me": "Время чтения",
     "me.why": "Сколько, что и когда вы читали",
     "me.signin": "Войдите, чтобы видеть, сколько, что"
       + " и когда вы читали, на всех ваших"

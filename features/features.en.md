@@ -51,7 +51,7 @@ A shelf of the home page, after the new translations, shows the books readers sp
 
 ## Tabs at the bottom of a phone or tablet
 
-On a phone or a tablet, a bar at the bottom of every page leads to the Home page, the Library, the book you read last (Continue) and the Reference; More opens the other pages (your Readings, the Blog, the Map, Comics, Features, Timeline and more). In the reader it stays too; on the Settings page you can have it step aside while you scroll down, to leave the room to the text, and come back when you scroll up. Each tab remembers where you were in it, and a second tap scrolls it to the top.
+On a phone or a tablet, a bar at the bottom of every page leads to the Home page, the Library, the book you read last (Continue) and the Reference; More opens seven others in two groups: My reading, the Reference, the Map and the Blog; News, About and Settings. Pages of a kind share one link and are tabs at the top of its page: My reading has your Readings and Notes, News has the Announcements and the Timeline, the Blog has Comics, and About has Features and Join. In the reader it stays too; on the Settings page you can have it step aside while you scroll down, to leave the room to the text, and come back when you scroll up. Each tab remembers where you were in it, and a second tap scrolls it to the top.
 
 ## Contents
 
@@ -63,7 +63,7 @@ Every long book has a page of its own: open it from the Library to see all its p
 
 ## Comics
 
-Comics, in the menu (on a phone under More), opens a page of comic series made from the books of the Library: each page of a series is a picture with a note under it giving the line of the book it retells, and below are a short explanation of the story and where to read it. The first series, Vasak and the Seven Wolves, is from Smbat Sparapet's Taregirk.
+Comics, a tab of the Blog, opens a page of comic series made from the books of the Library: each page of a series is a picture with a note under it giving the line of the book it retells, and below are a short explanation of the story and where to read it. The first series, Vasak and the Seven Wolves, is from Smbat Sparapet's Taregirk.
 
 ## Map
 
@@ -123,15 +123,15 @@ The Blog tells what is new, in themes: about the site, about authors and about b
 
 ## Offline copy
 
-Offline at the bottom of every page leads to two ways to read with no network: install the site as an app on the phone, and save all the books in the browser (about 75 MB; it updates itself when the site changes).
+Offline at the bottom of every page, and in Settings, leads to two ways to read with no network: install the site as an app on the phone, and save all the books in the browser (about 75 MB; it updates itself when the site changes).
 
 ## Become a contributor
 
-The Join card on the home page, with the reader under the tree, and Join in the menu, open a page on how to help: make first drafts of translations with AI, read them beside the Grabar to correct them, or bring texts and words.
+The Join card on the home page, with the reader under the tree, and Join, a tab of About, open a page on how to help: make first drafts of translations with AI, read them beside the Grabar to correct them, or bring texts and words.
 
 ## Announcements
 
-The announcement cards on the home page and Announcements in the menu open a page on what is new on the shelf, with a picture, a story and links to the books; the first is on Smbat Sparapet and his two books, the Datastanagirk and the Taregirk.
+The announcement cards on the home page and News in the menu open a page on what is new on the shelf, with a picture, a story and links to the books; the first is on Smbat Sparapet and his two books, the Datastanagirk and the Taregirk.
 
 ## Armenian, English or Russian
 
@@ -143,11 +143,11 @@ The About page, linked from the footer and from the author's name there, says wh
 
 ## A menu at the left on a computer
 
-On a wide screen in desktop mode, a menu with every page stands at the left, the current page marked. The pages are in sections (Read, News, Project). The ☰ button in the upper left corner switches the menu between the full list and a narrow rail of icons, and the site remembers your choice. In the reader it is always the rail, so the text has more room; on a phone the tab bar is used instead.
+On a wide screen in desktop mode, a menu with every page stands at the left, the current page marked. The pages are in sections (Read, Project), the same as under More on a phone. The ☰ button in the upper left corner switches the menu between the full list and a narrow rail of icons, and the site remembers your choice. In the reader it is always the rail, so the text has more room; on a phone the tab bar is used instead.
 
 ## All your notes and bookmarks
 
-Notes in the menu opens one page with every note and bookmark you made, book by book: Notes and Bookmarks are two tabs. Find a word in them, show the notes by book or the newest first, edit or delete a note there, remove a bookmark, or tap one to open the book at its line. Download all saves them as a text file. The bookmarks and notes panel of a book links to it.
+Notes, a tab of My reading, opens one page with every note and bookmark you made, book by book: Notes and Bookmarks are two tabs. Find a word in them, show the notes by book or the newest first, edit or delete a note there, remove a bookmark, or tap one to open the book at its line. Download all saves them as a text file. The bookmarks and notes panel of a book links to it.
 
 ## An account for your notes
 

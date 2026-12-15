@@ -266,7 +266,8 @@ static site.
   with `scripts/offline/`: `serve.py` and `README.txt`;
   the Offline page shows it when `static.js` has
   `NXGIR_DOWNLOAD`). The Offline page (`/offline`,
-  footer link `offlineLink()` in `js/core.js`,
+  footer link `offlineLink()` in `js/core.js`, a
+  row of Settings,
   `offlinePage()` in `js/offline.js`) offers the
   install and the saved copy. The site is also an
   installable app: `manifest.webmanifest`
@@ -292,9 +293,22 @@ static site.
   the place kept for it in the browser. A worker
   from before (no `proto` in `nxgir-meta`) cannot
   ask: the new one takes over at once
+- The menus (the phone's More sheet, the ☰ list,
+  the side menu; `js/home.js`) show `MORE`: seven
+  links in two groups, to read (My reading,
+  Reference, Map, Blog) and the project (News,
+  About, Settings). Pages of a kind share one
+  link, the first of its group in `HUBS`; the
+  others are its tabs, a row under the links up
+  (`.hub-tabs`, added by `withHub()` in `show()`
+  on the top page of each, not on a post or an
+  announcement): My reading · Readings · Notes;
+  Announcements · Timeline; Blog · Comics;
+  About · Features · Join. The side menu marks the
+  hub's link on any of them. Offline and Admin are
+  rows of Settings, not in the menus
 - The Notes page (`/notes`, `js/notes.js`, loaded
-  by `need("notes")`; in `MORE` after Readings, so
-  in the side menu and the phone's More): every
+  by `need("notes")`; a tab of My reading): every
   note and bookmark of every book, and the saved
   searches (`searchesKept()`), from
   `/api/saved` (`saved_all()` in `nxgir_web.py`;
@@ -458,10 +472,8 @@ static site.
   `visits.js`): for `ADMIN` only (a uid, in
   `js/core.js` and `firebase/firestore.rules`,
   equal: `tests/test_admin.py`; `isAdmin()`), linked
-  from Settings and, at the end of the menus (the
-  More sheet, ☰, the side menu: `moreGroups()`,
-  `onAdmin()` in `js/home.js`), for the admin
-  only; anyone else signed
+  from Settings, for the admin only; anyone else
+  signed
   in sees their own uid. On it: the visits'
   totals and a link to `/visits`, `/stats`,
   GoatCounter; the readers who signed in

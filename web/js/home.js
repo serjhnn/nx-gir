@@ -685,16 +685,13 @@ function headerMenu() {
     panel.replaceChildren(
       ...[["/library", "book", "nav.library"],
         ["/search", "search", "nav.search"],
-        ...moreGroups().flat()].map(menuLink),
-      ...[sheetLinks()].filter(Boolean));
+        ...MORE.flat()].map(menuLink));
     more.title = t("nav.menu");
     more.setAttribute("aria-label", t("nav.menu"));
   };
   draw();
   window.addEventListener("langchange", draw);
-  const admin = onAdmin(draw);
   const open = (on) => {
-    if (on) admin();
     panel.hidden = !on;
     more.setAttribute("aria-expanded", String(on));
   };
@@ -729,52 +726,74 @@ const TABS = [
   ["/recent", "resume", "nav.continue", "continue"],
   ["/search", "search", "nav.search", "search"],
 ];
-// the pages the More tab opens, in groups: what to
-// read, what is new, the project and its people
+// the pages the More tab opens, in two groups:
+// what to read, and the project. Pages of a kind
+// share one link: the others are tabs of its page
+// (HUBS)
 const MORE = [
   [
-    ["/recent", "clock", "nav.recent"],
-    ["/notes", "note", "nav.notes"],
     ["/me", "chart", "nav.me"],
     ["/reference", "cards", "nav.reference"],
-    ["/blog", "pen", "nav.blog"],
-    ["/comics", "panels", "nav.comics"],
     ["/map", "map", "nav.map"],
+    ["/blog", "pen", "nav.blog"],
   ],
   [
-    ["/news", "horn", "nav.news"],
-    ["/timeline", "scroll", "nav.timeline"],
-    ["/features", "tick", "nav.features"],
-  ],
-  [
+    ["/news", "horn", "side.news"],
     ["/about", "info", "nav.about"],
-    ["/contribute", "join", "nav.contribute"],
     ["/settings", "gear", "nav.settings"],
   ],
 ];
 
-// MORE with the admin's page at the end of the
-// last group, for the admin only (isAdmin(); the
-// page itself checks again, js/admin.js)
-function moreGroups() {
-  if (!isAdmin()) return MORE;
-  return [...MORE.slice(0, -1), [...MORE.at(-1),
-    ["/admin", "shield", "ad.h1"]]];
+// the pages that share a link of MORE (the first),
+// shown with a row of tabs at the top (withHub())
+const HUBS = [
+  [["/me", "hub.me"], ["/recent", "nav.recent"],
+    ["/notes", "nav.notes"]],
+  [["/news", "nav.news"],
+    ["/timeline", "nav.timeline"]],
+  [["/blog", "nav.blog"], ["/comics", "nav.comics"]],
+  [["/about", "nav.about"],
+    ["/features", "nav.features"],
+    ["/contribute", "nav.contribute"]],
+];
+
+// the page of a path ("notes?tab=x": "notes")
+function hubPage(path) {
+  return path.replace(/^\//, "").split(/[/?]/)[0];
 }
 
-// draw() again when the admin signs in or out
-// here or in another tab; check() is also called
-// before a menu opens
-function onAdmin(draw) {
-  let was = isAdmin();
-  const check = () => {
-    if (isAdmin() === was) return;
-    was = isAdmin();
-    draw();
-  };
-  window.addEventListener("navigate", check);
-  window.addEventListener("storage", check);
-  return check;
+// the hub of a page, if it is one of its tabs: a
+// book of the blog, an announcement (/news/x) are not
+function hubOf(path) {
+  const p = path.replace(/^\//, "");
+  const top = hubPage(p);
+  if (p.split("?")[0] !== top
+    && p !== "about/contacts") return null;
+  return HUBS.find((g) => g.some(
+    ([href]) => href === "/" + top)) || null;
+}
+
+// a page's parts with its hub's tabs, after the
+// links up (else first); in show()
+function withHub(kids) {
+  const hub = hubOf(pageNow());
+  if (!hub) return kids;
+  const top = "/" + hubPage(pageNow());
+  const tabs = h("nav", { class: "hub-tabs",
+    "aria-label": t(MORE.flat().find(
+      ([href]) => href === hub[0][0])[2]) },
+  hub.map(([href, label]) => h("a", { href,
+    "aria-current": href === top ? "page" : null },
+  t(label))));
+  const out = kids.filter((k) => k != null);
+  const up = out.findIndex((k) => k.classList
+    && k.classList.contains("crumbs"));
+  const first = out.findIndex((k) => k.tagName
+    === "H1");
+  const at = up >= 0 ? up + 1
+    : first >= 0 ? first : 0;
+  out.splice(at, 0, tabs);
+  return out;
 }
 
 // which tab a page belongs to: a TABS key, "more",
@@ -888,16 +907,6 @@ function logoMark() {
   return mark.cloneNode(true);
 }
 
-// the end of the More sheet: Offline, the
-// footer's link, which phones do not show
-// (style.css; the license and credits stay)
-function sheetLinks() {
-  if (!hasWorker()) return null;
-  return h("a", { class: "icon-btn",
-    href: "/offline" }, icon(ICONS.save),
-  t("nav.offline"));
-}
-
 function tabBar() {
   const link = ([href, ic, label, key]) => h("a",
     { href, "data-tab": key },
@@ -914,12 +923,10 @@ function tabBar() {
   const draw = () => {
     sheet.lang = LANG;
     sheet.setAttribute("aria-label", t("nav.more"));
-    const groups = moreGroups();
-    sheet.replaceChildren(...groups.map((g, i) =>
+    const groups = MORE;
+    sheet.replaceChildren(...groups.map((g) =>
       h("div", { class: "more-group",
-        role: "group" }, g.map(menuLink),
-      i === groups.length - 1 ? sheetLinks()
-        : null)));
+        role: "group" }, g.map(menuLink))));
     more.replaceChildren(icon(ICONS.menu),
       t("nav.more"));
     bar.lang = LANG;
@@ -930,9 +937,7 @@ function tabBar() {
   draw();
   window.addEventListener("langchange", draw);
   bar.addEventListener("click", tabClick);
-  const admin = onAdmin(draw);
   const open = (on) => {
-    if (on) admin();
     sheet.hidden = !on;
     more.setAttribute("aria-expanded", String(on));
   };
@@ -971,7 +976,7 @@ let tabs = null;
 // or a rail of icons (.side-rail); it is never
 // hidden. The ☰ button in the upper left corner
 // switches between them
-const SIDE_HEADS = ["", "side.read", "side.news",
+const SIDE_HEADS = ["", "side.read",
   "side.project"];
 function sideNav() {
   const html = document.documentElement;
@@ -1011,7 +1016,11 @@ function sideNav() {
     return a;
   };
   const mark = () => {
-    const top = pageNow().split(/[/?]/)[1];
+    // a tab of a hub (and its pages): the hub's link
+    const page = hubPage(pageNow());
+    const hub = HUBS.find((g) => g.some(
+      ([href]) => href === "/" + page));
+    const top = hub ? hub[0][0].slice(1) : page;
     // runs before route(): its tab worked out here
     const now = pageTab(
       pageNow().replace(/^\//, ""));
@@ -1038,7 +1047,7 @@ function sideNav() {
         ["/recent", "resume", "nav.continue",
           "continue"],
         ["/search", "search", "nav.search"]],
-      ...moreGroups()].map((g, i) => h("div",
+      ...MORE].map((g, i) => h("div",
         { class: "side-group" },
         SIDE_HEADS[i] ? h("div", { class: "side-sec" },
           t(SIDE_HEADS[i])) : null,
@@ -1055,7 +1064,6 @@ function sideNav() {
   });
   window.addEventListener("langchange", draw);
   window.addEventListener("navigate", mark);
-  onAdmin(draw);
   document.body.append(nav, toggle);
 }
 

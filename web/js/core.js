@@ -1433,14 +1433,15 @@ function enc(name) {
 function show(...kids) {
   // (replaceChildren would write null as "null")
   main.replaceChildren(
-    ...withSearch(kids), siteFooter());
+    ...withHub(withSearch(kids)), siteFooter());
   window.scrollTo(0, 0);
 }
 
 // a page without the footer (the Library: its
 // lists go on to the bottom of the screen)
 function showBare(...kids) {
-  main.replaceChildren(...withSearch(kids));
+  main.replaceChildren(
+    ...withHub(withSearch(kids)));
   window.scrollTo(0, 0);
 }
 
