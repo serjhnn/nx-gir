@@ -38,6 +38,17 @@ const BATCH = 500;
 const KEEP_MAX = 60000;
 // a change is sent this long after the last one
 const SEND_AFTER = 2000;
+// Keys of the reading itself (where each book was
+// left, the log of /me) change all the time while
+// a book is read: not sent on each change, but at
+// most every LAZY_EVERY, and when the page is
+// hidden if HIDE_GAP has passed since the last
+// send (a change of any other key sends them
+// too). Each document written counts in
+// Firestore's daily limit.
+const SEND_LAZY = ["nxgir-read:", "nxgir-log:"];
+const LAZY_EVERY = 600000;
+const HIDE_GAP = 120000;
 // taken again from the account when the page is
 // shown, at most this often
 const TAKE_EVERY = 30000;
@@ -54,6 +65,8 @@ const acc = {
   ready: null, // its promise
   state: "", // "busy", "ok", "fail"
   timer: 0,
+  lazy: 0, // the timer of the keys of SEND_LAZY
+  sent: 0, // when last sent
   started: false, // accountStart() done
   taken: 0, // when last taken from the account
   box: null, // the part of Settings shown
@@ -535,10 +548,31 @@ function docName(uid, k) {
     + docId(k);
 }
 
+function isLazy(k) {
+  return SEND_LAZY.some((p) => k.startsWith(p));
+}
+
+// only keys of SEND_LAZY changed: sent now (due), or
+// later, by the timer acc.lazy
+function lazyDue(keep, force) {
+  const gap = Date.now() - acc.sent;
+  if (force || gap >= (keep ? HIDE_GAP : LAZY_EVERY)) {
+    return true;
+  }
+  if (!acc.lazy) {
+    acc.lazy = setTimeout(() => {
+      acc.lazy = 0;
+      sendNow(false, true);
+    }, LAZY_EVERY - gap);
+  }
+  return false;
+}
+
 // send each key changed here since it was last in
 // the account, all in one request (or a few:
-// inBatches()); keep: the page is being left
-async function sendNow(keep) {
+// inBatches()); keep: the page is being left;
+// force: the keys of SEND_LAZY too, however soon
+async function sendNow(keep, force) {
   clearTimeout(acc.timer);
   const user = acc.auth && acc.auth.currentUser;
   const s = syncState();
@@ -556,6 +590,13 @@ async function sendNow(keep) {
     setAccState("ok");
     return;
   }
+  if (out.every((w) => isLazy(w.k))
+    && !lazyDue(keep, force)) {
+    return;
+  }
+  clearTimeout(acc.lazy);
+  acc.lazy = 0;
+  acc.sent = Date.now();
   setAccState("busy");
   let failed = false;
   let gone = false;
@@ -589,8 +630,8 @@ async function sendNow(keep) {
   if (gone) return;
   setAccState(failed ? "fail" : "ok");
   if (failed && !keep) {
-    acc.timer = setTimeout(() => sendNow(false),
-      30000);
+    acc.timer = setTimeout(
+      () => sendNow(false, true), 30000);
   }
 }
 

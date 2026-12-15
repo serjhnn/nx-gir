@@ -126,6 +126,9 @@ def run(steps):
             "BATCH",
             "KEEP_MAX",
             "SEND_AFTER",
+            "SEND_LAZY",
+            "LAZY_EVERY",
+            "HIDE_GAP",
             "FULL_EVERY",
             "SKEW",
             "acc",
@@ -151,6 +154,8 @@ def run(steps):
             "logJoin",
             "sync",
             "sendSoon",
+            "isLazy",
+            "lazyDue",
             "inBatches",
             "docName",
             "sendNow",
@@ -468,3 +473,59 @@ console.log(JSON.stringify({ first, seen,
     assert got["second"] == ["POST u:runQuery"]
     assert got["taken"] == {"at": 9}
     assert got["third"] == ["GET data?pageSize=300"]
+
+
+def test_reading_sent_seldom():
+    got = run(r"""
+saveState({ uid: "u", t: {}, up: {} });
+const at = (k, v) => {
+  localStorage.setItem(k, JSON.stringify(v));
+  changed(k);
+};
+// the first send: at once
+at("nxgir-read:a", { at: 1 });
+await sendNow(false);
+const first = sent.length;
+// the place again, soon after: kept, a timer set
+at("nxgir-read:a", { at: 2 });
+await sendNow(false);
+const soon = sent.length;
+const timer = acc.lazy !== 0;
+// hidden less than HIDE_GAP after: kept
+await sendNow(true);
+const hidden = sent.length;
+// hidden later: sent
+acc.sent -= HIDE_GAP;
+await sendNow(true);
+const later = sent.length;
+const cleared = acc.lazy === 0;
+// a bookmark sends the place with it
+at("nxgir-read:a", { at: 3 });
+at("nxgir-marks:a", { marks: [], notes: [] });
+await sendNow(false);
+const withMark = sent.slice(later);
+// the timer's send: however soon
+at("nxgir-log:2026-12", { d: 1 });
+await sendNow(false);
+const kept = sent.length;
+await sendNow(false, true);
+clearTimeout(acc.lazy);
+console.log(JSON.stringify({ first, soon, timer,
+  hidden, later, cleared, withMark: withMark.sort(),
+  kept: kept - later, forced: sent.length - later,
+  lazy: [isLazy("nxgir-log:x"),
+    isLazy("nxgir-stars")] }));
+""")
+    assert got["first"] == 1
+    assert got["soon"] == 1
+    assert got["timer"] is True
+    assert got["hidden"] == 1
+    assert got["later"] == 2
+    assert got["cleared"] is True
+    assert got["withMark"] == [
+        "nxgir-marks:a",
+        "nxgir-read:a",
+    ]
+    assert got["kept"] == 2
+    assert got["forced"] == 3
+    assert got["lazy"] == [True, False]

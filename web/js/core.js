@@ -1068,8 +1068,10 @@ function changed(key) {
 // device only (DEVICE_KEY, kept here, not synced),
 // so the counts only grow and two copies are
 // joined by the larger of each (mergeValue() in
-// js/account.js). Sent every LOG_SEND seconds read
-// and when the page is hidden (logFlush()).
+// js/account.js). Marked changed every LOG_SEND
+// seconds read and when the page is hidden
+// (logFlush()); sent seldom (SEND_LAZY in
+// js/account.js).
 const LOG_PRE = "nxgir-log:";
 const DEVICE_KEY = "nxgir-device";
 const LOG_SEND = 300;

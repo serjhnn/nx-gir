@@ -348,7 +348,17 @@ static site.
   joined, the later reading place), and sends what
   changed here (`sendNow()`, also when the page is
   hidden: all in one `documents:commit`, split by
-  `inBatches()`, under 64 KB for keepalive). The
+  `inBatches()`, under 64 KB for keepalive).
+  Each document written counts in Firestore's
+  daily limit, so the keys of the reading itself
+  (`SEND_LAZY`: `nxgir-read:`, `nxgir-log:`,
+  changed all the time while a book is read) are
+  not sent 2 s after each change (`SEND_AFTER`)
+  but at most every `LAZY_EVERY` (10 min, the
+  timer `acc.lazy`), and on hiding the page only
+  if `HIDE_GAP` (2 min) passed since the last
+  send (`lazyDue()`); a change of any other key
+  sends them along. The
   account and the browser are kept apart: on
   signing in, the keys of `SYNCED` here are set
   aside in `nxgir-guest` (`toAccount()`) and the
@@ -395,8 +405,8 @@ static site.
   by the larger of each count (`logJoin()` in
   `mergeValue()`). `changed()` only every
   `LOG_SEND` seconds read and when the page is
-  hidden (`logFlush()`), not on every tick. The
-  page: a switch Day / Week / Month / Year / All
+  hidden (`logFlush()`), not on every tick; sent
+  seldom, a key of `SEND_LAZY`. The page: a switch Day / Week / Month / Year / All
   (kept, `nxgir-me-span`) with ‹ › to the spans
   before (`meSpan()`; the comparison with the span
   before only as far into it, `spanBefore()`),
