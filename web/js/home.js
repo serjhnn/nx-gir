@@ -748,7 +748,9 @@ const MORE = [
 // shown with a row of tabs at the top (withHub())
 const HUBS = [
   [["/me", "hub.me"], ["/recent", "nav.recent"],
-    ["/notes", "nav.notes"]],
+    ["/notes", "nav.notes"],
+    ["/bookmarks", "r.marks"],
+    ["/searches", "nt.searches"]],
   [["/news", "nav.news"],
     ["/timeline", "nav.timeline"]],
   [["/blog", "nav.blog"], ["/comics", "nav.comics"]],
@@ -793,7 +795,21 @@ function withHub(kids) {
   const at = up >= 0 ? up + 1
     : first >= 0 ? first : 0;
   out.splice(at, 0, tabs);
+  // a row wider than a phone: the page's tab in
+  // sight, in the middle when it can be
+  requestAnimationFrame(() => tabInSight(tabs));
   return out;
+}
+
+function tabInSight(tabs) {
+  const now = tabs.querySelector("[aria-current]");
+  if (!now || tabs.scrollWidth <= tabs.clientWidth) {
+    return;
+  }
+  const a = now.getBoundingClientRect();
+  const row = tabs.getBoundingClientRect();
+  tabs.scrollLeft += a.left - row.left
+    - (row.width - a.width) / 2;
 }
 
 // which tab a page belongs to: a TABS key, "more",

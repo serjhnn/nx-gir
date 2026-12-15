@@ -51,7 +51,7 @@ A shelf of the home page, after the new translations, shows the books readers sp
 
 ## Tabs at the bottom of a phone or tablet
 
-On a phone or a tablet, a bar at the bottom of every page leads to the Home page, the Library, the book you read last (Continue) and the Reference; More opens seven others in two groups: My reading, the Reference, the Map and the Blog; News, About and Settings. Pages of a kind share one link and are tabs at the top of its page: My reading has your Readings and Notes, News has the Announcements and the Timeline, the Blog has Comics, and About has Features and Join. In the reader it stays too; on the Settings page you can have it step aside while you scroll down, to leave the room to the text, and come back when you scroll up. Each tab remembers where you were in it, and a second tap scrolls it to the top.
+On a phone or a tablet, a bar at the bottom of every page leads to the Home page, the Library, the book you read last (Continue) and the Reference; More opens seven others in two groups: My reading, the Reference, the Map and the Blog; News, About and Settings. Pages of a kind share one link and are tabs at the top of its page: My reading has your Readings, Notes, Bookmarks and Searches, News has the Announcements and the Timeline, the Blog has Comics, and About has Features and Join. In the reader it stays too; on the Settings page you can have it step aside while you scroll down, to leave the room to the text, and come back when you scroll up. Each tab remembers where you were in it, and a second tap scrolls it to the top.
 
 ## Contents
 
@@ -147,7 +147,7 @@ On a wide screen in desktop mode, a menu with every page stands at the left, the
 
 ## All your notes and bookmarks
 
-Notes, a tab of My reading, opens one page with every note and bookmark you made, book by book: Notes and Bookmarks are two tabs. Find a word in them, show the notes by book or the newest first, edit or delete a note there, remove a bookmark, or tap one to open the book at its line. Download all saves them as a text file. The bookmarks and notes panel of a book links to it.
+Notes and Bookmarks, tabs of My reading, show every note and every bookmark you made, book by book. Find a word in them, show the notes by book or the newest first, edit or delete a note there, remove a bookmark, or tap one to open the book at its line. Download all saves them as a text file. The bookmarks and notes panel of a book links to them.
 
 ## An account for your notes
 
@@ -155,7 +155,7 @@ Press the person button at the top of any page (or go to Settings) and sign in w
 
 ## Saved and recent searches
 
-Tap the search box and your saved searches open under it, then the recent ones, each with its filters (which texts, with or without word forms, which spelling), just as you left it. As you type, the list keeps only the searches with those words. ☆ Save search above the results keeps a search with its filters; a recent search can be saved from the list with its ☆ too. The saved ones are in the Searches tab of the Notes page, where you can open, rename or remove them, and they are in the file Download all saves. Signed in, the saved searches are kept in your account too; the recent ones stay in this browser only.
+Tap the search box and your saved searches open under it, then the recent ones, each with its filters (which texts, with or without word forms, which spelling), just as you left it. As you type, the list keeps only the searches with those words. ☆ Save search above the results keeps a search with its filters; a recent search can be saved from the list with its ☆ too. The saved ones are in the Searches tab of My reading, where you can open, rename or remove them, and they are in the file Download all saves. Signed in, the saved searches are kept in your account too; the recent ones stay in this browser only.
 
 ## Privacy policy
 

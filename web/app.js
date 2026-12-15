@@ -226,7 +226,7 @@ function searchList(input) {
       }, { class: "link-btn" }) : null;
     const more = saved.length > SAVED_SHOWN
       || (saved.length && !typed)
-      ? h("a", { href: "/notes?tab=searches" },
+      ? h("a", { href: "/searches" },
         t("s.allsaved")) : null;
     if (more) more.addEventListener("click", hide);
     list.replaceChildren(
@@ -727,10 +727,18 @@ async function route() {
       await mePage();
     } else if (hash === "recent") {
       await recentPage();
-    } else if (hash === "notes"
-      || hash.startsWith("notes?")) {
+    } else if (hash.startsWith("notes?")) {
+      // the address before the tabs were pages
+      const tab = new URLSearchParams(hash.slice(6))
+        .get("tab");
+      goTo({ marks: "/bookmarks",
+        searches: "/searches" }[tab] || "/notes",
+      true);
+    } else if (["notes", "bookmarks", "searches"]
+      .includes(hash)) {
       await need("notes");
-      await notesPage(hash.slice(6));
+      await notesPage(hash === "bookmarks" ? "marks"
+        : hash);
     } else if (hash === "library"
       || hash.startsWith("library/")) {
       await libraryPage(decodeURIComponent(

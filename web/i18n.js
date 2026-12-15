@@ -933,6 +933,7 @@ const UI = {
     "nt.down": "Ներբեռնել բոլորը (.txt)",
     "nt.signin": "Մուտք գործեք՝ դրանք բոլոր սարքերում ունենալու համար",
     "nt.all": "Բոլոր նշումները",
+    "nt.allmarks": "Բոլոր էջանիշները",
     "nt.searches": "Որոնումներ",
     "nt.finds": "Գտնել որոնումներում…",
     "nt.nosearch": "Պահված որոնումներ դեռ չկան։ Որոնեք,"
@@ -1846,6 +1847,7 @@ const UI = {
     "nt.down": "Download all (.txt)",
     "nt.signin": "Sign in to keep them on all your devices",
     "nt.all": "All notes",
+    "nt.allmarks": "All bookmarks",
     "nt.searches": "Searches",
     "nt.finds": "Find in searches…",
     "nt.nosearch": "No saved searches yet. Search,"
@@ -2770,6 +2772,7 @@ const UI = {
     "nt.down": "Скачать всё (.txt)",
     "nt.signin": "Войдите, чтобы они были на всех устройствах",
     "nt.all": "Все заметки",
+    "nt.allmarks": "Все закладки",
     "nt.searches": "Поиски",
     "nt.finds": "Найти в поисках…",
     "nt.nosearch": "Сохранённых поисков пока нет."

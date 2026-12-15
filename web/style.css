@@ -3970,12 +3970,13 @@ ht='100%' filter='url(%23n)'/></svg>");
 }
 /* the tabs of the pages that share one link of
    the menus (HUBS, withHub() in js/home.js) */
-/* the tabs of a hub: pills, the page's filled */
+/* the tabs of a hub: the page's in the accent,
+   bold, a thick line under it */
 .hub-tabs {
   display: flex;
-  gap: 0.5rem;
+  gap: 1.2rem;
   margin: 0 0 1.2rem;
-  padding: 2px 0;
+  border-bottom: 1px solid var(--rule);
   overflow-x: auto;
   scrollbar-width: none;
 }
@@ -3984,23 +3985,21 @@ ht='100%' filter='url(%23n)'/></svg>");
 }
 .hub-tabs a {
   flex: none;
-  padding: 0.4rem 0.95rem;
+  margin-bottom: -1px;
+  padding: 0.5rem 0;
   font-size: 0.9rem;
   color: var(--text);
   white-space: nowrap;
   text-decoration: none;
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: 999px;
+  border-bottom: 3px solid transparent;
 }
 .hub-tabs a:hover {
-  border-color: var(--accent);
+  border-bottom-color: var(--rule);
 }
 .hub-tabs a[aria-current="page"] {
-  color: var(--on-accent);
+  color: var(--accent-ink);
   font-weight: 600;
-  background: var(--accent-ink);
-  border-color: var(--accent-ink);
+  border-bottom-color: var(--accent);
 }
 /* seen by screen readers and search engines only */
 .sr-only {
@@ -8959,31 +8958,9 @@ a.acc-me {
   --bar: #c99a52;
 }
 
-/* -- the page /notes (js/notes.js): every note and
-   bookmark, book by book -- */
-.nt-tabs {
-  margin: 1rem 0 0.4rem;
-}
-
-.nt-tabs .seg button {
-  padding: 5px 14px;
-  font-size: 0.9rem;
-}
-
-.nt-tabs .seg button {
-  white-space: nowrap;
-}
-
-/* three tabs on a phone: no icons, on one line */
-@media (max-width: 480px) {
-  .nt-tabs .seg button {
-    padding: 5px 10px;
-  }
-  .nt-tabs .seg svg {
-    display: none;
-  }
-}
-
+/* -- the pages /notes, /bookmarks, /searches
+   (js/notes.js): every note, bookmark or saved
+   search -- */
 .nt-tools {
   display: flex;
   flex-wrap: wrap;

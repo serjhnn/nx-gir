@@ -302,27 +302,30 @@ static site.
   others are its tabs, a row under the links up
   (`.hub-tabs`, added by `withHub()` in `show()`
   on the top page of each, not on a post or an
-  announcement): My reading · Readings · Notes;
+  announcement): My reading · Readings · Notes ·
+  Bookmarks · Searches;
   Announcements · Timeline; Blog · Comics;
   About · Features · Join. The side menu marks the
   hub's link on any of them. Offline and Admin are
   rows of Settings, not in the menus
-- The Notes page (`/notes`, `js/notes.js`, loaded
-  by `need("notes")`; a tab of My reading): every
-  note and bookmark of every book, and the saved
-  searches (`searchesKept()`), from
-  `/api/saved` (`saved_all()` in `nxgir_web.py`;
-  on the published copy `localSaved()` in
-  `js/core.js`, from this browser). Two tabs
-  (notes, bookmarks, searches; `/notes?tab=` opens
-  one), a find box (`notesMatch()`),
-  notes by book or the newest first, a note edited
-  or deleted and a bookmark removed in place (the
-  same `/api/note` and `/api/mark`; `localSend()`
-  works with no book open), all of them as a .txt
-  (`notesText()`). The reader's bookmarks and notes
-  panel links to it (`.saved-all`). Tested in
-  `tests/test_notes_page.py` and `test_web.py`
+- The pages Notes, Bookmarks and Searches
+  (`/notes`, `/bookmarks`, `/searches`,
+  `js/notes.js`, loaded by `need("notes")`; tabs
+  of My reading, `notesPage(tab)`): every note or
+  bookmark of every book, or the saved searches
+  (`searchesKept()`), from `/api/saved`
+  (`saved_all()` in `nxgir_web.py`; on the
+  published copy `localSaved()` in `js/core.js`,
+  from this browser). The old `/notes?tab=marks`
+  and `?tab=searches` go to the new pages. A find
+  box (`notesMatch()`), notes by book or the newest
+  first, a note edited or deleted and a bookmark
+  removed in place (the same `/api/note` and
+  `/api/mark`; `localSend()` works with no book
+  open), all of them as a .txt (`notesText()`).
+  The reader's bookmarks and notes panel links to
+  `/bookmarks` or `/notes` (`.saved-all`). Tested
+  in `tests/test_notes_page.py` and `test_web.py`
 - Accounts (`js/account.js`, loaded by `need()`;
   `firebase/README.md`): on the published site
   only (`ACCOUNTS`: `NXGIR_ACCOUNTS` in

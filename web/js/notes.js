@@ -1,17 +1,16 @@
-// nx-gir web: the page /notes, every note and
-// bookmark of every book (/api/saved: the saved
-// state on the local server, this browser on the
-// published copy, kept in step with the account by
-// js/account.js), and the saved searches (app.js).
-// Three tabs: notes, bookmarks, searches (?tab=
-// opens one); a box that finds; notes by book or
-// the newest first; a note edited or deleted in
-// place, a bookmark removed, a search renamed or
-// removed; all of them as one .txt file.
+// nx-gir web: the pages /notes, /bookmarks and
+// /searches, tabs of My reading (HUBS in
+// js/home.js): every note or bookmark of every
+// book (/api/saved: the saved state on the local
+// server, this browser on the published copy, kept
+// in step with the account by js/account.js), or
+// the saved searches (app.js). A box that finds;
+// notes by book or the newest first; a note edited
+// or deleted in place, a bookmark removed, a search
+// renamed or removed; all of them as one .txt file.
 // Loaded when it opens (need("notes")).
 "use strict";
 
-const NOTES_TAB = "nxgir-notes-tab";
 const NOTES_SORT = "nxgir-notes-sort";
 
 function keptPick(key, all) {
@@ -84,15 +83,19 @@ function notesDownload(books, searches) {
   a.remove();
 }
 
-async function notesPage(query) {
+// the pages, by tab: [address, title]
+const NOTES_PAGES = {
+  notes: ["/notes", "nav.notes"],
+  marks: ["/bookmarks", "r.marks"],
+  searches: ["/searches", "nt.searches"],
+};
+
+// tab: notes, marks or searches
+async function notesPage(tab) {
   const data = await api("saved");
-  document.title = t("nav.notes") + " · " + NAME;
+  const title = t(NOTES_PAGES[tab][1]);
+  document.title = title + " · " + NAME;
   const books = data.books;
-  const TABS = ["notes", "marks", "searches"];
-  const asked = new URLSearchParams(query || "")
-    .get("tab");
-  let tab = TABS.includes(asked) ? asked
-    : keptPick(NOTES_TAB, TABS);
   // the saved searches: drawn again when the
   // account brings others (SY.used)
   SY.used = true;
@@ -112,8 +115,7 @@ async function notesPage(query) {
     q = find.value.trim();
     draw();
   });
-  // a switch of two or three, as on the reader's
-  // panel
+  // a switch of two, as on the reader's panel
   const seg = (label, opts, now, pick) => {
     const box = h("div", { class: "seg nt-seg",
       role: "group", "aria-label": label });
@@ -123,39 +125,25 @@ async function notesPage(query) {
     }
     return box;
   };
-  const tabs = h("div", { class: "nt-tabs" });
   const sorts = h("div", { class: "nt-sorts" });
   const tools = h("div", { class: "nt-tools" },
     find, sorts);
-  const drawTabs = () => {
-    tabs.replaceChildren(seg(t("nav.notes"), [
-      ["notes", [icon(ICONS.note),
-        t("r.notes") + " · " + nNotes]],
-      ["marks", [icon(ICONS.star),
-        t("r.marks") + " · " + nMarks]],
-      ["searches", [icon(ICONS.search),
-        t("nt.searches") + " · " + searches.length]],
-    ], tab, (k) => {
-      tab = k;
-      keepPick(NOTES_TAB, k);
-      drawTabs();
-      draw();
-    }));
-    // the newest first: notes only (bookmarks have
-    // no date)
+  // the newest first: notes only (bookmarks have
+  // no date)
+  const drawSorts = () => {
     sorts.replaceChildren(...(tab === "notes"
       ? [seg(t("nt.sort"), [["book", t("nt.bybook")],
         ["new", t("nt.newest")]], sort, (k) => {
         sort = k;
         keepPick(NOTES_SORT, k);
-        drawTabs();
+        drawSorts();
         draw();
       })] : []));
-    const ph = t({ notes: "nt.find", marks: "nt.findm",
-      searches: "nt.finds" }[tab]);
-    find.placeholder = ph;
-    find.setAttribute("aria-label", ph);
   };
+  const ph = t({ notes: "nt.find", marks: "nt.findm",
+    searches: "nt.finds" }[tab]);
+  find.placeholder = ph;
+  find.setAttribute("aria-label", ph);
   // the saved state again, after a change
   const reload = async () => {
     const d = await api("saved");
@@ -238,7 +226,6 @@ async function notesPage(query) {
     const li = h("li", { class: "nt-item" });
     const again = () => {
       searches = searchesKept(SAVED_SEARCHES);
-      drawTabs();
       draw();
     };
     const show = () => {
@@ -353,13 +340,13 @@ async function notesPage(query) {
   const down = btn("⤓ " + t("nt.down"),
     () => notesDownload(books, searches),
     { class: "link-btn nt-down" });
-  drawTabs();
+  drawSorts();
   draw();
   show(
     h("p", { class: "crumbs" },
       h("a", { href: "/" }, t("home"))),
-    h("h1", {}, t("nav.notes")),
-    sub, hint, tabs, tools, list,
+    h("h1", {}, title),
+    sub, hint, tools, list,
     nNotes + nMarks + searches.length
       ? h("p", {}, down) : null);
 }
