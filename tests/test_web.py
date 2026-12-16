@@ -1300,8 +1300,8 @@ def test_part_title():
 
 
 def test_report_text(tmp_path):
-    """reportText() in web/js/reader.js: the text
-    of an error report sent from the site."""
+    """reportText() in web/js/reader.js: the chat
+    an error report starts from the reader."""
     node = shutil.which("node")
     if not node:
         pytest.skip("no node")
@@ -1313,12 +1313,14 @@ def test_report_text(tmp_path):
     ]
     js = (
         code + "\nconst a = reportText({name:"
-        ' "ashkharhabar/b/01.txt", par: "grabar/b/01.txt",'
-        ' line: 3, quote: "ab\\ncd", fix: "x y",'
-        ' comment: "", link: "https://x/hy/r"});\n'
+        ' "ashkharhabar/b/01.txt", book: "B",'
+        ' line: 3, where: "line 3",'
+        ' quote: "ab\\ncd", fix: "x y",'
+        ' comment: "", cc: "CC BY-SA"});\n'
         "const b = reportText({name: 'grabar/b/01.txt',"
-        " line: 4, quote: 'q'.repeat(900), fix: '',"
-        " comment: 'c', link: 'l'});\n"
+        " line: 4, where: 'line 4',"
+        " quote: 'q'.repeat(900), fix: '',"
+        " comment: 'c', cc: 'CC BY-SA'});\n"
         "console.log(JSON.stringify([a, b]));"
     )
     f = tmp_path / "t.js"
@@ -1331,13 +1333,17 @@ def test_report_text(tmp_path):
 
     a, b = json.loads(out.stdout)
     assert a["tr"] and not b["tr"]
-    assert "line 3" in a["title"]
-    assert "> ab cd" in a["body"]
-    assert "CC BY-SA" in a["body"]
-    assert "x y" in a["body"]
-    assert "CC BY-SA" not in b["body"]
-    assert "q" * 601 not in b["body"]
-    assert "**Comment:**" in b["body"]
+    assert a["title"] == "B, line 3"
+    # no book's name: its file
+    assert b["title"] == "grabar/b/01.txt, line 4"
+    assert a["text"].startswith("«ab cd»")
+    assert "→ x y" in a["text"]
+    assert "books/ashkharhabar/b/01.txt:3" in a["text"]
+    assert "CC BY-SA" in a["text"]
+    assert "CC BY-SA" not in b["text"]
+    assert "q" * 601 not in b["text"]
+    assert "\n\nc\n\n" in b["text"]
+    assert "→" not in b["text"]
 
 
 def test_status_leaves_out_short_shirakatsi_works(tmp_path):
@@ -1376,6 +1382,7 @@ def test_app_scripts():
         "js/visits-fb.js",
         "js/tts.js",
         "js/me.js",
+        "js/chat.js",
     ]
     for n in lazy:
         assert web.static_file("/" + n), n

@@ -207,6 +207,10 @@ const ICONS = {
   // contacts: an envelope, a branch (GitHub),
   // a camera (Instagram)
   mail: ["M4 6h16v12H4z", "M4 7l8 6 8-6"],
+  // a speech bubble: the chat (/chat)
+  chat: ["M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8"
+    + "l-4 3v-3H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z",
+  "M8 9.5h8M8 12.5h5"],
   branch: ["M7 4v12", "M17 8v1a4 4 0 0 1-4 4H9",
     "M7 20a2 2 0 1 0 0-.01", "M17 4a2 2 0 1 0 0 .01"],
   camera: [
@@ -468,6 +472,7 @@ const LAZY = {
   visitsfb: "js/visits-fb.js",
   tts: "js/tts.js",
   me: "js/me.js",
+  chat: "js/chat.js",
 };
 const lazyLoads = {};
 function need(name) {
@@ -1017,6 +1022,45 @@ function syncState() {
 
 function signedIn() {
   return ACCOUNTS && syncState() !== null;
+}
+
+// The chat's dot (js/chat.js): how many messages
+// are new to the reader (to the admin: in every
+// chat), kept in the browser as CHAT_KEY = {uid,
+// at, has, u: {id: n}}. Looked for again, by a
+// query (a read for each chat), at most every
+// CHAT_EVERY when the reader has chats (has),
+// else once a day (chatDue(), at each page)
+const CHAT_KEY = "nxgir-chats";
+const CHAT_EVERY = 600000;
+const CHAT_DAY = 86400000;
+
+// the reader's, or a new one; null signed out
+function chatState() {
+  const s = ACCOUNTS ? syncState() : null;
+  if (!s) return null;
+  try {
+    const c = JSON.parse(
+      localStorage.getItem(CHAT_KEY) || "null");
+    if (c && c.uid === s.uid) return { u: {}, ...c };
+  } catch (e) {}
+  return { uid: s.uid, at: 0, has: false, u: {} };
+}
+
+function chatCount(s) {
+  return s ? Object.values(s.u)
+    .reduce((a, n) => a + n, 0) : 0;
+}
+
+// the dot on More and on the links to /chat
+function chatDot() {
+  document.documentElement.classList.toggle(
+    "chat-new", chatCount(chatState()) > 0);
+}
+
+function chatDue(s, now) {
+  return !!s && now - (s.at || 0)
+    >= (s.has ? CHAT_EVERY : CHAT_DAY);
 }
 
 // what js/account.js does after a change: sent

@@ -3,7 +3,8 @@
 // keeps the readers' profiles to the admin is
 // firebase/firestore.rules (the same uid there);
 // this page only hides itself from others. On it:
-// the messages sent from the site (messages/),
+// the readers' chats (chats/, js/chat.js), the
+// messages sent from the site (messages/),
 // the visit counter's totals (data/visits.json),
 // the readers who signed in (profiles/<uid>,
 // written by profileSend() in js/account.js) and
@@ -358,7 +359,9 @@ async function adminPage() {
     api("visits").catch(() => null),
     adminProfiles().catch((e) => e),
     adminMessages().catch((e) => e)]);
+  await need("chat");
   show(...head, h("div", { class: "term ad" },
+    await adminChats(list),
     msgs instanceof Error
       ? h("section", { class: "vs-sec" },
         h("div", { class: "term-head" },

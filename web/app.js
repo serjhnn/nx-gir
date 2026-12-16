@@ -722,6 +722,10 @@ async function route() {
     } else if (hash === "visits") {
       await need("visits");
       await visitsPage();
+    } else if (hash === "chat"
+      || hash.startsWith("chat/")) {
+      await need("chat");
+      await chatPage(hash.slice(5));
     } else if (hash === "me") {
       await need("me");
       await mePage();
@@ -757,6 +761,13 @@ async function route() {
   }
   // counted when drawn, or failed (core.js)
   visit(counting);
+  // the chat's dot, and new messages looked for
+  // when it is time (js/chat.js)
+  chatDot();
+  if (chatDue(chatState(), Date.now())) {
+    whenIdle(() => need("chat").then(
+      () => chatPoll(), () => {}));
+  }
 }
 
 // Back (the phone's back button too) returns to the

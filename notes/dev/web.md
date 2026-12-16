@@ -294,10 +294,11 @@ static site.
   from before (no `proto` in `nxgir-meta`) cannot
   ask: the new one takes over at once
 - The menus (the phone's More sheet, the ☰ list,
-  the side menu; `js/home.js`) show `MORE`: seven
+  the side menu; `js/home.js`) show `MORE`: eight
   links in two groups, to read (My reading,
   Reference, Map, Blog) and the project (News,
-  About, Settings). Pages of a kind share one
+  Chat, About, Settings; Chat on the published
+  site only, `ACCOUNTS`, so seven elsewhere). Pages of a kind share one
   link, the first of its group in `HUBS`; the
   others are its tabs, a row under the links up
   (`.hub-tabs`, added by `withHub()` in `show()`
@@ -451,16 +452,19 @@ static site.
   server, the sender's `uid`: for a reader signed
   in only (`signedIn()`; the rules check the uid).
   A wish (`kind: wish`, `sendWish()`, from the
-  home page's `wishBox()`) may come from a guest
-  too, with no uid and no auth, and an `email`
-  (a wish only); shown on `/admin` as a mailto
-  link. Changing the rules: deploy them.
-  From the reader's error report (`reportError()`,
-  its first button, the text of `reportText()`;
-  the hint under the boxes `r.sitehow`; not
-  signed in, only `r.signhow`, how to sign in).
-  The only way a report goes: no GitHub issue or
-  e-mail any more; no report button where there
+  home page's `wishBox()`) comes from a guest,
+  with no uid and no auth, and an `email` (a wish
+  only); shown on `/admin` as a mailto link. A
+  reader signed in starts a chat instead (no
+  e-mail box; `chatStart()`, kind `book`). The
+  reader's error report (`reportError()`, the
+  text of `reportText()`; the hint under the boxes
+  `r.sitehow`; not signed in, only `r.signhow`,
+  how to sign in) starts a chat too (kind `fix`,
+  its page the line), and says where to open it;
+  older reports are in `messages/` (kind `error`).
+  Changing the rules: deploy them. No GitHub issue
+  or e-mail any more; no report button where there
   is no `ACCOUNTS` (the app, the offline copy). A form Write
   to us on `/about` was made and left out
   (`messageForm()`, in the history). Read on `/admin`
@@ -470,6 +474,59 @@ static site.
   `AD_SEEN`; each can be deleted). Tested in
   `tests/test_stats.py` (the rules in the
   emulator)
+- The chat (`/chat`, `js/chat.js`, loaded by
+  `need("chat")`; on the published site only,
+  `ACCOUNTS`): a reader signed in asks for a
+  correction, a new book, a translation or other
+  (`CHAT_KINDS`) and is answered there. Signed
+  out: why to sign in, `accountPart()`, and the
+  guest's `wishBox()`. `/chat` the reader's
+  conversations (`chatMine()`: a query on `uid`,
+  sorted here, so no index), `/chat/new?kind=`
+  (also `title`, `text`, `page` from the
+  address), `/chat/<id>` one. A conversation is
+  one document, `chats/<id>` = `{uid, kind,
+  title, page, lang, status, t, last, posts,
+  seenUser, seenAdmin}`, its messages in `posts`
+  (`{by, name, text, t}`; `by`: `user`, `site`
+  (shown as nxGir), `admin` (with the admin's
+  Google name, an ADMIN badge) or `bot` (nxBot,
+  a BOT badge; the bot itself comes later): one
+  read for a whole conversation. A message is
+  added at the end by `appendMissingElements`
+  (`chatAddBody()`), so two writers do not undo
+  each other; its `t` is the sender's clock, `last`
+  the server's. `seenUser`/`seenAdmin`: how many
+  messages each has seen (`chatUnread()`, the
+  dot). Status `open` (a reader's message opens
+  it again), `answered` (the admin's reply, when
+  open), `done`. The rules (`chatNew()`, `post()`,
+  `added()`, `chatUser()`, `chatAdmin()` in
+  `firebase/firestore.rules`; `CHAT_MAX`,
+  `CHAT_KINDS` the same, a test checks): the
+  reader creates and adds as `user` only; only
+  `ADMIN` reads every chat, writes as `site`,
+  `admin` or `bot`, sets the status, deletes; no
+  message is changed. The admin answers on the
+  same page (`chatAdminBar()`, the switch Write as
+  in `chatReply()`, kept as `nxgir-chat-as`); every
+  chat is listed on `/admin` (`adminChats()`).
+  Changing the rules: deploy them. The dot on
+  More and on the links to `/chat` (`chatDot()`,
+  `html.chat-new`): the new messages of each chat
+  kept in the browser (`CHAT_KEY` in
+  `js/core.js`, `chatSave()`), looked for again
+  by `route()` when due (`chatDue()`, `chatPoll()`:
+  a query, a read a chat; every `CHAT_EVERY` with
+  chats, else once a day; the admin's counts every
+  chat), set from the list and cleared by reading
+  one (`chatSeenHere()`). Started from another page:
+  `chatStart()` (the error report, the wish box).
+  The Apps Script mails the admin a reader's new
+  messages (`firebase/README.md`). Tested in
+  `tests/test_chat.py` (the bodies and the dot in
+  Node, the rules in the emulator) and
+  `tests/test_mail_script.py`
 - The admin's page (`/admin`, `js/admin.js`,
   loaded when it opens; it loads `account.js` and
   `visits.js`): for `ADMIN` only (a uid, in

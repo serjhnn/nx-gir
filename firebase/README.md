@@ -22,8 +22,15 @@ project `nxgir-b55d0`.
   `web/js/part.js`), raised by 1 to 10; in `a`
   the minutes heard read aloud (`ttsFlush()` in
   `web/js/tts.js`), the same.
-- `messages/<id>`: the error reports readers
-  send from the site (`sendMessage()` in
+- `chats/<id>`: the chat (`web/js/chat.js`), a
+  conversation of a reader signed in, its
+  messages in `posts`; the reader adds their own,
+  the admin reads all and writes as the site, by
+  name or as nxBot (`chatNew()`, `chatUser()`,
+  `chatAdmin()`).
+- `messages/<id>`: the older error reports and
+  the guests' wishes for a book
+  (`sendMessage()`, `sendWish()` in
   `web/js/core.js`): a reader signed in may
   create one, with their own uid, of known fields
   and lengths (`message()`, as `MSG_MAX`), its
@@ -57,8 +64,10 @@ Set up once in the console:
 ## Mail on each new message
 
 `apps-script/`: a Google Apps Script that mails
-the admin the new documents of `messages/`, every
-10 minutes, from and to the Google account that
+the admin the new documents of `messages/` and the
+readers' new messages in `chats/` (those the
+admin has not read there yet, each with its
+link), every 10 minutes, from and to the Google account that
 runs it (no password, no key, no address in the
 repository). Free, no Blaze plan. Set up once, in
 the account that owns the Firebase project:
@@ -85,4 +94,7 @@ project, the project number of `nxgir-b55d0`
 (Firebase console, Project settings).
 
 Errors: Executions (☰ on the left). After a change
-to `Code.gs` here, paste it again.
+to `Code.gs` here, paste it again (no need to run
+`setup` again: chats are looked for from the last
+message mailed). Tested in
+`tests/test_mail_script.py`.
