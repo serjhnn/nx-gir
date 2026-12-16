@@ -1052,10 +1052,23 @@ function chatCount(s) {
     .reduce((a, n) => a + n, 0) : 0;
 }
 
+// the welcome (chatWelcome() in js/chat.js), read
+// in this browser: until then, the dot for
+// everyone, signed in or not
+const CHAT_HI = "nxgir-chat-hi";
+function chatHiSeen() {
+  try {
+    return localStorage.getItem(CHAT_HI) === "1";
+  } catch (e) {
+    return true;
+  }
+}
+
 // the dot on More and on the links to /chat
 function chatDot() {
   document.documentElement.classList.toggle(
-    "chat-new", chatCount(chatState()) > 0);
+    "chat-new", ACCOUNTS && (!chatHiSeen()
+      || chatCount(chatState()) > 0));
 }
 
 function chatDue(s, now) {

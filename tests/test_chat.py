@@ -362,6 +362,13 @@ const c = (id, uid, posts, seenUser, seenAdmin) =>
   ({ id, uid, posts: posts.map((by) => ({ by })),
     seenUser, seenAdmin });
 const out = {};
+// the welcome not yet read: the dot, with no
+// message; read, none
+chatDot();
+out.hi = dot;
+store.set(CHAT_HI, "1");
+chatDot();
+out.hiRead = dot;
 const s0 = chatState();
 out.fresh = [s0.at, s0.has, chatDue(s0, Date.now())];
 chatSave("ann", [
@@ -395,12 +402,18 @@ def test_the_dot():
     src = (
         "".join(
             const(js, n)
-            for n in ["CHAT_KEY", "CHAT_EVERY", "CHAT_DAY"]
+            for n in [
+                "CHAT_KEY",
+                "CHAT_EVERY",
+                "CHAT_DAY",
+                "CHAT_HI",
+            ]
         )
         + "".join(
             fn(js, n)
             for n in [
                 "chatState",
+                "chatHiSeen",
                 "chatCount",
                 "chatDot",
                 "chatDue",
@@ -432,3 +445,5 @@ def test_the_dot():
     # no chats: once a day
     assert got["empty"] == [False, True]
     assert got["other"] == 0
+    assert got["hi"] is True
+    assert got["hiRead"] is False

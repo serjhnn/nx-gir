@@ -365,6 +365,8 @@ async function chatPage(rest) {
   if (path === "new") {
     chatNewPage(user,
       new URLSearchParams(query || ""));
+  } else if (path === CHAT_HI_ID) {
+    chatWelcome();
   } else if (path) {
     await chatThread(user, path);
   } else {
@@ -372,16 +374,74 @@ async function chatPage(rest) {
   }
 }
 
-// signed out: why to sign in, the button, and the
-// wish for a book a guest may still send
+// The welcome: a message of nxBot to everyone who
+// opens the chat, not kept in Firestore (it costs
+// nothing). Read once in this browser (CHAT_HI in
+// js/core.js), the dot is gone. Signed in, the
+// last of the list (the oldest), /chat/welcome;
+// signed out, over the button to sign in
+const CHAT_HI_ID = "welcome";
+
+function chatHiRead() {
+  try {
+    localStorage.setItem(CHAT_HI, "1");
+  } catch (e) {}
+  chatDot();
+}
+
+// the welcome as nxBot's message
+function chatHiMsg() {
+  return h("div", { class: "chat-msgs chat-hi" },
+    h("div", { class: "chat-msg them bot" },
+      h("p", { class: "chat-who" },
+        ...chatWho({ by: "bot" })),
+      h("p", { class: "chat-text" },
+        t("chat.hi.text"))));
+}
+
+// /chat/welcome
+function chatWelcome() {
+  document.title = t("chat.hi.title") + " · " + NAME;
+  show(...chatHead(h("a", { href: "/chat" },
+    t("chat.h"))),
+  h("h1", {}, t("chat.hi.title")), chatHiMsg(),
+  h("div", { class: "actions" },
+    h("a", { class: "icon-btn primary",
+      href: "/chat/new" }, t("chat.newh"))));
+  chatHiRead();
+}
+
+// the welcome in the list: new until read
+function chatHiRow() {
+  const fresh = !chatHiSeen();
+  return h("li", { class: fresh ? "is-new" : null },
+    h("a", { href: "/chat/" + CHAT_HI_ID },
+      h("span", { class: "chat-ico" },
+        icon(ICONS.chat)),
+      h("span", { class: "chat-body" },
+        h("span", { class: "chat-row" },
+          h("b", { class: "chat-title" },
+            t("chat.hi.title"))),
+        h("span", { class: "chat-last" },
+          h("b", {}, CHAT_BOT + ": "),
+          t("chat.hi.text"))),
+      fresh ? h("span", { class: "chat-dot",
+        title: t("chat.unread", 1) }) : null));
+}
+
+// signed out: the welcome, why to sign in, the
+// button, and the wish for a book a guest may
+// still send
 function chatSignIn(head) {
   const box = h("div", { class: "acc-box" });
   show(...head, h("h1", {}, t("chat.h")),
     h("p", { class: "sub" }, t("chat.how")),
+    chatHiMsg(),
     h("section", { class: "vs-sec chat-sign" },
       h("p", {}, t("chat.signin")), box),
     wishBox());
   SY.used = true;
+  chatHiRead();
   need("account").then(() => accountPart(box),
     () => {});
 }
@@ -407,16 +467,16 @@ async function chatList(user, home) {
     h("p", { class: "sub" }, t("chat.how")),
     isAdmin() ? h("p", {}, h("a",
       { href: "/admin" }, t("chat.all"))) : null,
-    list.length ? chatRows(list, true)
-      : h("p", { class: "empty" }, t("chat.none")));
+    chatRows(list, true, null, chatHiRow()));
 }
 
 // a list of conversations, each a link to it;
 // mine: the reader's (else the admin's, with who
-// wrote each: names, by uid)
-function chatRows(list, mine, names) {
+// wrote each: names, by uid); last: a row after
+// them (the welcome)
+function chatRows(list, mine, names, last) {
   return h("ul", { class: "chat-list" },
-    list.map((c) => {
+    ...list.map((c) => {
       const p = c.posts[c.posts.length - 1];
       const n = chatUnread(c, mine);
       const who = !p ? "" : p.by === "user"
@@ -442,7 +502,7 @@ function chatRows(list, mine, names) {
               + c.status }, t("chat.st." + c.status))),
           n ? h("span", { class: "chat-dot",
             title: t("chat.unread", n) }) : null));
-    }));
+    }), last);
 }
 
 // a new conversation: what about (CHAT_KINDS),

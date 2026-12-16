@@ -520,7 +520,13 @@ static site.
   a query, a read a chat; every `CHAT_EVERY` with
   chats, else once a day; the admin's counts every
   chat), set from the list and cleared by reading
-  one (`chatSeenHere()`). Started from another page:
+  one (`chatSeenHere()`). The welcome
+  (`chatWelcome()`, `/chat/welcome`, `chat.hi.*`):
+  nxBot's message to everyone, not in Firestore;
+  the last row of the list, over the sign-in card
+  signed out; the dot until it is read in this
+  browser (`CHAT_HI`, `chatHiSeen()`,
+  `chatHiRead()`). Started from another page:
   `chatStart()` (the error report, the wish box).
   The Apps Script mails the admin a reader's new
   messages (`firebase/README.md`). Tested in
