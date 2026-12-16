@@ -1427,3 +1427,33 @@ The machine translation is
 line for line, not yet reviewed by a person.
 Translation choices and doubts:
 `notes/nerses-shnorhali-tught-yndhanrakan.md`.
+
+
+## Ghazar Parpetsi, Թուղթ (2026-12-16)
+
+`ghazar-parpetsi/2-tught/01.txt` (Digilib 1592) was
+split from its long paragraphs into one sentence per
+line, cut after `։`, before its translation: 67 lines
+became 200 with the title, the headings and the
+blank lines. The nine lines of the title and the
+headings are as they were. A line that starts with
+`*` (where Digilib lost a verse number, and often
+text before it) goes on the paragraph above it, with
+no blank line; a blank line stands only where a
+numbered paragraph starts. Two lines start with
+`* ։` and keep it, with the next sentence, on one
+line (46, 93). Only line breaks changed. The part
+has 184 `։`; none lacked a following space.
+
+Source oddities, kept as they are: verse numbers
+start the lines and skip where text is lost (48 `*`
+lines); words broken by a space (`ա սէ`, `մարգա
+րէէն`); a `*` inside a line,
+a footnote mark (27, 46, 110); `՛...՛`
+around words in line 77; `.....` and `....` where
+text is cut (122, 183); `…` at the start of 185.
+
+The machine translation is
+`ashkharhabar/ghazar-parpetsi/2-tught/01.txt`, line
+for line, not yet reviewed by a person. Translation
+choices and doubts: `notes/ghazar-parpetsi-tught.md`.
