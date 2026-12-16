@@ -729,7 +729,8 @@ const TABS = [
 // the pages the More tab opens, in two groups:
 // what to read, and the project. Pages of a kind
 // share one link: the others are tabs of its page
-// (HUBS)
+// (HUBS). The chat only where readers sign in
+// (ACCOUNTS: the published site)
 const MORE = [
   [
     ["/me", "chart", "nav.me"],
@@ -739,6 +740,8 @@ const MORE = [
   ],
   [
     ["/news", "horn", "side.news"],
+    ...(ACCOUNTS ? [["/chat", "chat", "nav.chat"]]
+      : []),
     ["/about", "info", "nav.about"],
     ["/settings", "gear", "nav.settings"],
   ],

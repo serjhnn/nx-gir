@@ -68,6 +68,25 @@ service cloud.firestore {
       allow create: if message(request.resource.data);
     }
 
+    // the chat (web/js/chat.js): a conversation of
+    // a reader signed in with the site, one
+    // document, its messages in posts. The reader
+    // starts it and adds their own (by: user); the
+    // admin reads all of them and writes as the
+    // site (site), as themself (admin, with their
+    // name) or as nxBot (bot). A message is only
+    // ever added at the end
+    match /chats/{id} {
+      allow get, list: if admin()
+        || own(resource.data.uid);
+      allow delete: if admin();
+      allow create: if chatNew(request.resource.data);
+      allow update: if chatUser(
+          request.resource.data, resource.data)
+        || (admin() && chatAdmin(
+          request.resource.data, resource.data));
+    }
+
     function statDay(day) {
       let p = day.split('-');
       let d = timestamp.date(int(p[0]), int(p[1]),
@@ -175,6 +194,91 @@ service cloud.firestore {
         && short(d, 'email', 200)
         && d.kind in ['msg', 'error', 'wish']
         && d.t == request.time;
+    }
+
+    // CHAT_MAX, CHAT_KINDS in web/js/chat.js: the
+    // same lengths and kinds
+    function chatNew(d) {
+      return d.keys().hasOnly(['uid', 'kind',
+          'title', 'page', 'lang', 'status', 't',
+          'last', 'posts', 'seenUser', 'seenAdmin'])
+        && d.keys().hasAll(['uid', 'kind', 'title',
+          'status', 't', 'last', 'posts',
+          'seenUser', 'seenAdmin'])
+        && own(d.uid)
+        && d.kind in ['fix', 'book', 'tr', 'other']
+        && d.title is string && d.title.size() > 0
+        && d.title.size() <= 200
+        && short(d, 'page', 500)
+        && short(d, 'lang', 8)
+        && d.status == 'open'
+        && d.t == request.time
+        && d.last == request.time
+        && d.posts is list && d.posts.size() == 1
+        && post(d.posts[0], ['user'])
+        && d.seenUser == 1 && d.seenAdmin == 0;
+    }
+
+    // a message: who wrote it (an admin with
+    // their name), its text, when (ms, the
+    // sender's clock, near the server's)
+    function post(p, bys) {
+      let now = request.time.toMillis();
+      return p is map
+        && p.keys().hasOnly(['by', 'name', 'text',
+          't'])
+        && p.keys().hasAll(['by', 'text', 't'])
+        && p.by in bys
+        && (p.by == 'admin'
+          ? (p.name is string && p.name.size() > 0
+            && p.name.size() <= 60)
+          : !('name' in p))
+        && p.text is string && p.text.size() > 0
+        && p.text.size() <= 2000
+        && p.t is int && p.t > now - 600000
+        && p.t < now + 600000;
+    }
+
+    // one message added at the end, by one of bys;
+    // the old ones as they were
+    function added(n, o, bys) {
+      let k = o.posts.size();
+      return n.posts is list
+        && n.posts.size() == k + 1
+        && n.posts.size() <= 200
+        && n.posts[0:k] == o.posts
+        && post(n.posts[k], bys)
+        && n.last == request.time;
+    }
+
+    // how many messages someone has seen
+    function seen(v, n) {
+      return v is int && v >= 0
+        && v <= n.posts.size();
+    }
+
+    // the reader: a message of their own (the chat
+    // open again), or how far they have read
+    function chatUser(n, o) {
+      return own(o.uid)
+        && n.diff(o).affectedKeys().hasOnly(['posts',
+          'last', 'status', 'seenUser'])
+        && (n.posts == o.posts
+          ? (n.last == o.last && n.status == o.status)
+          : (added(n, o, ['user'])
+            && n.status == 'open'))
+        && seen(n.seenUser, n);
+    }
+
+    // the admin: a message as the site, themself
+    // or the bot, the status, how far they read
+    function chatAdmin(n, o) {
+      return n.diff(o).affectedKeys().hasOnly(['posts',
+          'last', 'status', 'seenAdmin'])
+        && n.status in ['open', 'answered', 'done']
+        && (n.posts == o.posts ? n.last == o.last
+          : added(n, o, ['site', 'admin', 'bot']))
+        && seen(n.seenAdmin, n);
     }
 
     // a field of d left out, or text no longer

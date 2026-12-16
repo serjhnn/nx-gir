@@ -294,10 +294,11 @@ static site.
   from before (no `proto` in `nxgir-meta`) cannot
   ask: the new one takes over at once
 - The menus (the phone's More sheet, the ☰ list,
-  the side menu; `js/home.js`) show `MORE`: seven
+  the side menu; `js/home.js`) show `MORE`: eight
   links in two groups, to read (My reading,
   Reference, Map, Blog) and the project (News,
-  About, Settings). Pages of a kind share one
+  Chat, About, Settings; Chat on the published
+  site only, `ACCOUNTS`, so seven elsewhere). Pages of a kind share one
   link, the first of its group in `HUBS`; the
   others are its tabs, a row under the links up
   (`.hub-tabs`, added by `withHub()` in `show()`
@@ -470,6 +471,46 @@ static site.
   `AD_SEEN`; each can be deleted). Tested in
   `tests/test_stats.py` (the rules in the
   emulator)
+- The chat (`/chat`, `js/chat.js`, loaded by
+  `need("chat")`; on the published site only,
+  `ACCOUNTS`): a reader signed in asks for a
+  correction, a new book, a translation or other
+  (`CHAT_KINDS`) and is answered there. Signed
+  out: why to sign in, `accountPart()`, and the
+  guest's `wishBox()`. `/chat` the reader's
+  conversations (`chatMine()`: a query on `uid`,
+  sorted here, so no index), `/chat/new?kind=`
+  (also `title`, `text`, `page` from the
+  address), `/chat/<id>` one. A conversation is
+  one document, `chats/<id>` = `{uid, kind,
+  title, page, lang, status, t, last, posts,
+  seenUser, seenAdmin}`, its messages in `posts`
+  (`{by, name, text, t}`; `by`: `user`, `site`
+  (shown as nxGir), `admin` (with the admin's
+  Google name, an ADMIN badge) or `bot` (nxBot,
+  a BOT badge; the bot itself comes later): one
+  read for a whole conversation. A message is
+  added at the end by `appendMissingElements`
+  (`chatAddBody()`), so two writers do not undo
+  each other; its `t` is the sender's clock, `last`
+  the server's. `seenUser`/`seenAdmin`: how many
+  messages each has seen (`chatUnread()`, the
+  dot). Status `open` (a reader's message opens
+  it again), `answered` (the admin's reply, when
+  open), `done`. The rules (`chatNew()`, `post()`,
+  `added()`, `chatUser()`, `chatAdmin()` in
+  `firebase/firestore.rules`; `CHAT_MAX`,
+  `CHAT_KINDS` the same, a test checks): the
+  reader creates and adds as `user` only; only
+  `ADMIN` reads every chat, writes as `site`,
+  `admin` or `bot`, sets the status, deletes; no
+  message is changed. The admin answers on the
+  same page (`chatAdminBar()`, the switch Write as
+  in `chatReply()`, kept as `nxgir-chat-as`); every
+  chat is listed on `/admin` (`adminChats()`).
+  Changing the rules: deploy them. Tested in
+  `tests/test_chat.py` (the bodies in Node, the
+  rules in the emulator)
 - The admin's page (`/admin`, `js/admin.js`,
   loaded when it opens; it loads `account.js` and
   `visits.js`): for `ADMIN` only (a uid, in

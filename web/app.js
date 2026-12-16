@@ -722,6 +722,10 @@ async function route() {
     } else if (hash === "visits") {
       await need("visits");
       await visitsPage();
+    } else if (hash === "chat"
+      || hash.startsWith("chat/")) {
+      await need("chat");
+      await chatPage(hash.slice(5));
     } else if (hash === "me") {
       await need("me");
       await mePage();

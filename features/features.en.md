@@ -168,3 +168,7 @@ Turn on Read aloud in Settings, or with its switch in the book's ⚙ panel, and 
 ## My reading
 
 Signed in, My reading (in the account menu, in Settings and under More) shows how long you read, from all your devices together: in a day, a week, a month, a year or in all, with ‹ › to go back to the ones before. Four numbers come first: the time read (and how much more or less than at the same point of the span before), the days you read, how many days in a row, and the books. Then the time day by day (hour by hour for a day, week by week for a year, month by month for all), the books you read with their covers, the time spent on each and how much of each is read, the last twelve weeks, the hours of the day you read most, the days of the week, and a grid of the days by the hours. The time counts only while a book is open in front of you and you read it, as it is counted for the site's own statistics; it is kept in the browser and, signed in, in your account, which no other reader can see.
+
+## Chat
+
+Signed in, Chat (under More) is where you ask for a correction, a new book or a translation, or anything else, and get the answer on the same page. Pick what it is about, write a subject and your message, and the conversation stays in your list, with a dot when something new has come. Answers come from nxGir, from the people who run the site by name (marked Admin), or from nxBot, the site's helper (marked Bot). Only you and the site's admin can read your chats. Not signed in, you can still ask for a book on the home page.

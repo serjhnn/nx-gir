@@ -207,6 +207,10 @@ const ICONS = {
   // contacts: an envelope, a branch (GitHub),
   // a camera (Instagram)
   mail: ["M4 6h16v12H4z", "M4 7l8 6 8-6"],
+  // a speech bubble: the chat (/chat)
+  chat: ["M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8"
+    + "l-4 3v-3H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z",
+  "M8 9.5h8M8 12.5h5"],
   branch: ["M7 4v12", "M17 8v1a4 4 0 0 1-4 4H9",
     "M7 20a2 2 0 1 0 0-.01", "M17 4a2 2 0 1 0 0 .01"],
   camera: [
@@ -468,6 +472,7 @@ const LAZY = {
   visitsfb: "js/visits-fb.js",
   tts: "js/tts.js",
   me: "js/me.js",
+  chat: "js/chat.js",
 };
 const lazyLoads = {};
 function need(name) {
