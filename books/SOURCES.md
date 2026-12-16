@@ -1127,6 +1127,16 @@ it. Digilib writes some quotation marks as `Ç` and
 verse numbers (`1`, `2`, ...) start the lines; both
 are kept.
 
+`grigoris-arsharuni/1-meknutiun/01.txt` was cut into
+sentences on 2026-12-16, before its translation (a
+line after each `։` or `:` followed by a space; a
+blank line where a Digilib paragraph ended; the
+footnote lines `[1] ...` kept whole): 261 lines
+became 789; only line breaks changed. The part uses
+ASCII `:` (303) more often than `։` (232); no mark
+had a missing space after it. The Grabar `.` inside
+sentences is not a cut.
+
 ## grabar/grigor-magistros/, vardan-areveltsi/
 
 Four works from Digilib (digilib.am), fetched with
