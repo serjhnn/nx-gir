@@ -1137,6 +1137,14 @@ ASCII `:` (303) more often than `։` (232); no mark
 had a missing space after it. The Grabar `.` inside
 sentences is not a cut.
 
+`grigoris-arsharuni/1-meknutiun/02.txt` was cut the
+same way on 2026-12-16: 61 lines became 149; only
+line breaks changed. The list of bishops at its end
+keeps its lines; only its first line, prose, is cut
+at its `:`. The part has 94 ASCII `:` and 2 `։`;
+no mark had a missing space after it. One Latin
+letter is in the text (`ամս միn`, line 134).
+
 ## grabar/grigor-magistros/, vardan-areveltsi/
 
 Four works from Digilib (digilib.am), fetched with

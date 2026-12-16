@@ -78,11 +78,73 @@ What the lines cover:
 - 736: the count of the fifteen vigil psalms (7
   and 8, three times five) is rendered literally.
 
+## Part 2
+
+- Grabar: `books/grabar/grigoris-arsharuni/1-meknutiun/02.txt`
+- Translation: `books/ashkharhabar/grigoris-arsharuni/1-meknutiun/02.txt`
+- 149 lines after the split, chapters ԼԲ–ԼԴ, a
+  letter and the list of bishops, made 2026-12-16,
+  `machine`. The work is now translated whole.
+
+What the lines cover:
+
+| Lines | Chapters | Content |
+|------:|----------|---------|
+| 1–45 | ԼԲ | the Easter vigil (Ճրագալույց): the church dressed as a bride, the psalms, the twelve readings one by one, each matched to a step of salvation and to the Lenten readings it completes |
+| 47–64 | ԼԳ | Նոր կիրակի, the dedication: the three steps of Lent as the three stages of learning (letters, syllables, the full word) |
+| 66–107 | ԼԴ | a letter to Vahan Kamsarakan: his visit, his hospitality and dress, his retreat to the south; the book as the payment for bread eaten; an Easter meal of figures (birds, calves, rams, lambs, bread, wine) |
+| 109–114 | | `Նորին առ նոյն`, a short letter to the same: why ask the weak about great things; fables of the proud |
+| 116–145 | | the bishops of the Kamsarakan house, with years, to ՃԾԵ (706) and Shushan Kamsarakan's martyrdom at Harran |
+| 146–149 | | the edition's colophon and two footnotes |
+
+### Choices
+
+- The first line: `Ընթերցվածքների մեկնություն · 2/2`.
+- The Grabar opens the readings with `Առաջինն`,
+  `Երրորդն` … and a backtick; the translation says `Առաջինը … է`,
+  not `Առաջինը՝`, since the reader takes lines that
+  start with an ordinal and `՝` for headings (the
+  Grabar has none, so neither may the translation).
+- No reading is named by its Grabar first words in
+  this part: the choice in part 1 is still open.
+- The list of bishops keeps its lines as they are
+  (name and years, then the lone letter `ա.`, `բ.`
+  …, which numbers the name above it, one off);
+  `ամս ԽԶ` is `ԽԶ տարի`, the numbers in letters.
+  Only its first line, prose, is cut in two (119).
+- The colophon keeps the book title `Յիշատակարանք
+  ձեռագրաց` as printed; footnote [2] keeps the
+  quoted manuscript reading.
+
+### Doubtful places, for review
+
+- 31: the Grabar has `փառաւովնի`, read as
+  `փարաւոնի` (Pharaoh).
+- 62: `ղուղակաց`, in a list of creatures between
+  plants and birds, is not identified; kept as
+  `ղուղակները`.
+- 76–79: the dress of goat hair: `ուլովք չափ` (77)
+  is rendered literally (`ուլերի չափ`); `ուլենեաւ
+  գշտի` (78) is read as a girdle of goat skin
+  (Elijah, 2 Kings 1:8); `թաւըրծի` as `թավամազ`.
+- 81: `ուստի Աստուած գոլ ասի`, read with Hab 3:3
+  (God comes from the south).
+- 82–83: `Սեղով` is Shiloh (`Սելով`);
+  `զբնականալդ` is read as `զբնակարանդ`.
+- 99: `որթք թռուցեալք յօդս` (calves flown into the
+  air) is rendered literally.
+- 105: `պատրուճակաց` is not identified; kept.
+- 112: the fables are obscure: `գրթի քարանց` is
+  read as a slope of stones, `ակքան` (an animal?)
+  is kept, `ըմպէ ի կուշտ գան` as drinking blows
+  to the full.
+- 119: the Grabar has `Արշայունեաց` for
+  `Արշարունեաց`.
+- 134: the Grabar has `միn`, with a Latin `n`
+  (Digilib's slip), read as `մի`, one year.
+
 ## How to do the next part
 
-Part 2 (`02.txt`, 61 lines) is the rest of the
-commentary. Split it the same way (after `։` or `:`
-followed by a space, footnote lines whole, a blank
-line between paragraphs), translate in chunks of
-about 75 lines, keep the headings and footnotes as
-in part 1, and decide the reading names above first.
+The work is translated whole (parts 1 and 2). What
+is left is review: the doubtful places above, and
+the choice of the reading names in part 1.
