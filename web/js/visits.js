@@ -11,16 +11,6 @@
 // the blocks of a day's bar, low to high
 const SPARK = "▁▂▃▄▅▆▇█";
 
-// a bar of n out of max, drawn by the style sheet
-// from --w (the share of the longest, 0 to 1)
-function termBar(n, max) {
-  // none: an empty track, no sliver
-  const el = h("span", { class: n ? "term-bar"
-    : "term-bar none", "aria-hidden": "true" });
-  el.style.setProperty("--w", max ? n / max : 0);
-  return el;
-}
-
 // a day as one block, its height its count
 function spark(days) {
   const max = Math.max(0, ...days.map((d) => d[1]));
@@ -28,12 +18,6 @@ function spark(days) {
     ? SPARK[Math.min(SPARK.length - 1,
       Math.floor(n / max * SPARK.length))]
     : " ").join("");
-}
-
-// n of all as a share: "65%", "<1%"
-function share(n, all) {
-  const p = all ? Math.round(100 * n / all) : 0;
-  return p || !n ? p + "%" : "<1%";
 }
 
 // the choices of the switches at the top (counts
@@ -53,25 +37,6 @@ function termKeep(name, on) {
     if (on) localStorage.setItem(TERM_KEYS[name], "1");
     else localStorage.removeItem(TERM_KEYS[name]);
   } catch (e) {}
-}
-
-// rows of label, bar and number, aligned; with
-// pct, each number as a percentage: of the first
-// row (of, "first": how many of those who began
-// got so far) or of them all
-function termRows(rows, pct, of) {
-  const max = Math.max(0, ...rows.map((r) => r[1]));
-  const all = of === "first" ? (rows[0] || [0, 0])[1]
-    : rows.reduce((s, r) => s + r[1], 0);
-  return h("div", { class: "term-rows bars" },
-    ...rows.flatMap(([label, n]) => [
-      // a long one cut by the style sheet, whole
-      // in its title
-      h("span", { class: "term-label", title: label },
-        label),
-      termBar(n, max),
-      h("span", { class: "term-n" },
-        pct ? share(n, all) : String(n))]));
 }
 
 // The time read, at least, from the marks of
@@ -113,11 +78,45 @@ function readTimes(byMark) {
       [0, 0]);
 }
 
+// the time read, book by book: readTime() of each
+// part ({mark: {part: n}}, as vfFar() in
+// js/visits-fb.js gives them), a book of many
+// parts their sum, and the minutes of exact
+// ({part: minutes}) added; of(part) names its
+// book (null: the part's own path).
+// [[book, minutes]], the most first
+function bookTimes(byMark, of, exact = {}) {
+  const parts = {};
+  for (const [m, by] of Object.entries(byMark)) {
+    for (const [p, n] of Object.entries(by)) {
+      parts[p] = parts[p] || {};
+      parts[p][m] = n;
+    }
+  }
+  const books = {};
+  for (const [p, marks] of Object.entries(parts)) {
+    const b = of(p) || p;
+    books[b] = (books[b] || 0) + readTime(marks)[0];
+  }
+  for (const [p, n] of Object.entries(exact)) {
+    const b = of(p) || p;
+    books[b] = (books[b] || 0) + n;
+  }
+  return Object.entries(books)
+    .filter(([, n]) => n > 0)
+    .sort((a, b) => b[1] - a[1]
+      || (a[0] < b[0] ? -1 : 1));
+}
+
 // a card of the time read: in all and the mean
 // for a reader of a part; got: readTime()
-function readTimeSec([all, n]) {
-  const hm = (m) => t("vs.hm", Math.floor(m / 60),
+// minutes as hours and minutes
+function hm(m) {
+  return t("vs.hm", Math.floor(m / 60),
     Math.round(m % 60));
+}
+
+function readTimeSec([all, n]) {
   return h("section", { class: "vs-sec" },
     termHead(t("vs.time"), t("vs.least")),
     h("div", { class: "vs-tiles" },
@@ -185,7 +184,12 @@ async function visitsPage() {
     const P = one ? v.day : v;
     const read = ((one ? P.books : most && most.books)
       || []).filter((x) => books.has(x.id));
-    const reads = read.reduce((s, x) => s + x.reads, 0);
+    // by the time read; a list counted before
+    // that (no minutes), by the readers
+    const timed = read.every((x) => x.minutes != null);
+    const score = (x) => timed ? x.minutes : x.reads;
+    const reads = read.reduce((s, x) => s + score(x),
+      0);
     const bars = one
       ? (P.hourly || []).map((n, i) => [i, n])
       : v.daily || [];
@@ -226,8 +230,9 @@ async function visitsPage() {
                 h("span", { class: "vs-author" },
                   " · " + b.author)),
               h("span", { class: "term-n" },
-                pct ? share(x.reads, reads)
-                  : String(x.reads)));
+                pct ? share(score(x), reads)
+                  : timed ? hm(x.minutes)
+                    : String(x.reads)));
           }))) : null,
       sec(t("vs.far"),
         termRows(Object.entries(P.minutes || {}).map(

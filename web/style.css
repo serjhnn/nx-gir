@@ -432,12 +432,22 @@ html {
 /* the screen's edges under the phone's status bar
    and the gesture bar: in the Android app (which
    draws under them) set by MainActivity.java as
-   --app-top and --app-bottom, in a browser (an
-   iPhone's notch) env(); else 0 */
+   --app-top and --app-bottom (and viewport-fit=
+   cover, edge_to_edge() in build-site.py); in a
+   browser env(), mostly 0: the site does not draw
+   under the bars (Chrome on Android would put the
+   tab bar behind the gesture bar). At the bottom
+   no env() at all: padding and heights made of
+   safe-area-inset-bottom make Chrome on Android
+   stop sliding its bottom bar away while the
+   page has made room for it, so the tab bar went
+   under Chrome's bar while scrolling */
 :root {
   --safe-top: var(--app-top,
     env(safe-area-inset-top, 0px));
-  --safe-bottom: var(--app-bottom,
+  --safe-bottom: var(--app-bottom, 0px);
+  /* for the floating tab bar only (style below) */
+  --bar-bottom: var(--app-bottom,
     env(safe-area-inset-bottom, 0px));
 }
 
@@ -619,7 +629,7 @@ h1 {
   font-size: 0.9rem;
 }
 
-/* the welcome on the library page */
+/* the timeline box on the top page */
 .intro {
   margin: 0 0 1.75rem;
   padding: 1rem 1.25rem;
@@ -639,6 +649,10 @@ h1 {
   margin: 1rem 0 0.2rem;
   font: 500 0.92rem/1.4 var(--serif);
   color: var(--accent-ink);
+}
+
+.intro h3:first-child {
+  margin-top: 0;
 }
 
 .intro p {
@@ -830,68 +844,45 @@ h1 {
   text-decoration: none;
 }
 
-/* the top of the home page (continueCard() in
-   js/home.js): the book read last, its cover large */
-.going {
-  display: flex;
-  align-items: center;
-  gap: 1.1rem;
+/* the top of the home page (wishBox() in
+   js/home.js): a box to ask for a book */
+.wish {
   margin: 0.5rem 0 1.25rem;
   padding: 1rem;
   background: var(--surface);
   border: 1px solid var(--rule);
   border-radius: 14px;
 }
-.going-cover {
-  flex: none;
-}
-.going-cover .cover {
-  width: 7.4rem;
-}
-.going-text {
-  flex: 1;
-  min-width: 0;
-}
-.going h2 {
+.wish h2 {
   margin: 0;
-  font: 500 0.8rem/1.3 var(--sans);
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--muted);
+  font: 600 1.15rem/1.3 var(--serif);
 }
-.going-name {
-  margin: 0.2rem 0 0;
-  font: 600 1.25rem/1.25 var(--serif);
-}
-.going-by,
-.going-at {
-  margin: 0.15rem 0 0;
+.wish-how,
+.wish-note {
+  margin: 0.3rem 0 0.75rem;
   color: var(--muted);
   font-size: 0.9rem;
 }
-.going .progress {
+.wish input[type="email"] {
+  display: block;
   width: 100%;
-  max-width: 16rem;
-  margin: 0.7rem 0 0.2rem;
+  margin: 0.25rem 0 0.25rem;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.5 var(--sans);
 }
-.going-go {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.4rem 1rem;
-  margin: 0.7rem 0 0;
-  font-size: 0.9rem;
+.wish input[type="email"]:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
 }
-.going-go a {
-  color: var(--accent-ink);
-  text-decoration: none;
+.wish .actions {
+  margin: 0;
 }
-.going-go .go-btn {
-  padding: 0.45rem 1.1rem;
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-weight: 600;
+.wish .msg-said:empty {
+  display: none;
 }
 
 /* the shelves of covers on the home page (coverRow()
@@ -938,6 +929,11 @@ h1 {
   font-size: 1.02rem;
   font-weight: 600;
 }
+/* first on the top page (no board, no wish
+   box): the room the board had above it */
+main > .sr-only:first-child + .lib-go {
+  margin-top: 0.5rem;
+}
 .lib-go:hover,
 .lib-go:focus-visible {
   border-color: var(--accent);
@@ -949,6 +945,16 @@ h1 {
 }
 .lib-go-arrow {
   margin-left: auto;
+}
+/* the site's Instagram (instaLink()): at the end
+   of the top page, the handle in grey */
+.ig-go {
+  margin: 1.2rem 0 0.6rem;
+}
+.ig-go .lib-go-arrow {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.92rem;
 }
 
 /* the shelf of one kind at a time: its switches
@@ -2032,7 +2038,7 @@ body.home .bar::before,
    the covers, side by side, to move and zoom
    (boardBanner()); the untranslated dimmer */
 .board-banner {
-  height: 17rem;
+  height: 11rem;
   background: #0a0705;
 }
 /* a window onto the books in space: they fade
@@ -3255,8 +3261,7 @@ ht='100%' filter='url(%23n)'/></svg>");
   height: 0.7rem;
   vertical-align: middle;
 }
-.cover-row .cover.sk,
-.going-cover .cover.sk {
+.cover-row .cover.sk {
   box-shadow: none;
 }
 .sk-tile {
@@ -3268,22 +3273,6 @@ ht='100%' filter='url(%23n)'/></svg>");
   width: 55%;
   height: 0.65rem;
   margin-top: 0.35rem;
-}
-.sk-gname {
-  width: 70%;
-  height: 1.2rem;
-  margin-top: 0.4rem;
-}
-.sk-bar {
-  max-width: 16rem;
-  height: 0.4rem;
-  margin: 0.9rem 0 0.4rem;
-}
-.sk-btn {
-  width: 6.5rem;
-  height: 2rem;
-  margin-top: 0.9rem;
-  border-radius: 999px;
 }
 .sk-kind {
   flex: none;
@@ -3327,6 +3316,13 @@ ht='100%' filter='url(%23n)'/></svg>");
 .sk-tool.small {
   width: 2.2rem;
   height: 2.2rem;
+}
+/* none on a phone (the bottom bar's width): the
+   card of grey buttons was more than the page */
+@media (max-width: 59.9375rem) {
+  .tools.sk-tools {
+    display: none;
+  }
 }
 .sk-tools-end {
   display: flex;
@@ -3978,6 +3974,39 @@ ht='100%' filter='url(%23n)'/></svg>");
   color: var(--on-accent);
   background: var(--accent);
   border-color: var(--accent);
+}
+/* the tabs of the pages that share one link of
+   the menus (HUBS, withHub() in js/home.js) */
+/* the tabs of a hub: the page's in the accent,
+   bold, a thick line under it */
+.hub-tabs {
+  display: flex;
+  gap: 1.2rem;
+  margin: 0 0 1.2rem;
+  border-bottom: 1px solid var(--rule);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.hub-tabs::-webkit-scrollbar {
+  display: none;
+}
+.hub-tabs a {
+  flex: none;
+  margin-bottom: -1px;
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+  color: var(--text);
+  white-space: nowrap;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.hub-tabs a:hover {
+  border-bottom-color: var(--rule);
+}
+.hub-tabs a[aria-current="page"] {
+  color: var(--accent-ink);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
 }
 /* seen by screen readers and search engines only */
 .sr-only {
@@ -7166,7 +7195,8 @@ body.home .search-wrap {
     left: auto;
     right: max(8px, calc((100% - 44rem + 16px) / 2));
     min-width: min(12.5rem, calc(100vw - 16px));
-    bottom: calc(var(--tabbar) + 8px);
+    bottom: calc(var(--bar-top, var(--tabbar))
+      + 8px);
     z-index: 24;
     display: block;
     padding: 0.4rem;
@@ -7244,7 +7274,8 @@ body.home .search-wrap {
     display: none;
   }
   body.reading:is(.peek, .bars-fixed) .sel-search {
-    bottom: calc(var(--tabbar) + 16px);
+    bottom: calc(var(--bar-top, var(--tabbar))
+      + 16px);
   }
   /* room under the footer: the bar comes in at
      the very bottom (atEnd() in js/home.js) */
@@ -7277,6 +7308,11 @@ body.home .search-wrap {
 @media (max-width: 59.9375rem) {
   :root {
     --tabbar: calc(64px + var(--safe-bottom));
+    /* the top of the floating tab bar from the
+       bottom of the screen, with the gesture bar
+       (--bar-bottom): for what sits above it,
+       only in bottom */
+    --bar-top: calc(60px + var(--bar-bottom));
     --panel-line: color-mix(in srgb,
       var(--text) 30%, transparent);
     --panel-bg: color-mix(in srgb, var(--bg) 94%,
@@ -7357,7 +7393,12 @@ body.home .search-wrap {
     right: 8px;
     max-width: calc(44rem - 16px);
     margin-inline: auto;
-    bottom: calc(8px + var(--safe-bottom));
+    /* above the gesture bar, which Chrome draws
+       the page under once its own bottom bar has
+       slid away: the inset only in bottom, which
+       Chrome moves cheaply, never in padding
+       (--safe-bottom) */
+    bottom: calc(4px + var(--bar-bottom));
     height: 56px;
     padding-bottom: 0;
   }
@@ -7368,7 +7409,7 @@ body.home .search-wrap {
   }
   body.reading:not(.peek):not(.bars-fixed) .tabbar {
     transform: translateY(
-      calc(100% + 16px + var(--safe-bottom)));
+      calc(100% + 16px + var(--bar-bottom)));
   }
   .tools .readbar {
     right: 16px;
@@ -8183,6 +8224,14 @@ body.home .search-wrap {
 .contact a {
   font: 500 1.05rem/1.3 var(--serif);
 }
+/* the line under the error report's buttons
+   (reportError()): sending, sent, not sent */
+.msg-said {
+  min-height: 1.5em;
+  margin: 0 0 0.6rem;
+  color: var(--muted);
+}
+
 @media (max-width: 520px) {
   .contact ul {
     grid-template-columns: 1fr;
@@ -8668,7 +8717,8 @@ button.cta-main {
   content: counter(vs);
   color: var(--muted);
 }
-.vs-top a {
+.vs-top a,
+.vs-top .vs-path {
   min-width: 0;
   overflow: hidden;
   white-space: nowrap;
@@ -8743,6 +8793,132 @@ button.cta-main {
 .term-bar.none::after {
   content: none;
 }
+
+/* the reader's own reading, /me (js/me.js): the
+   switch of spans, the span between ‹ ›, numbers
+   on tiles, and charts drawn in SVG on cards */
+.me {
+  margin-top: 0.6rem;
+}
+.me-seg {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.me-seg button {
+  padding: 5px 12px;
+  font-size: 0.85rem;
+}
+.me-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.7rem 0;
+}
+.me-nav b {
+  font-weight: 600;
+  text-align: center;
+}
+.me-nav button[disabled] {
+  visibility: hidden;
+}
+.me-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+@media (min-width: 700px) {
+  .wide .me-tiles {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.me-tile {
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.me-tile b {
+  display: block;
+  color: var(--accent-ink, var(--accent));
+  font-size: 1.3rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.me-tile span {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+.me-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.me-grid {
+  stroke: var(--rule);
+}
+.me-bar {
+  fill: var(--bar);
+  opacity: 0.5;
+}
+.me-bar.hi {
+  opacity: 1;
+}
+.me-avg {
+  stroke: var(--text);
+  stroke-dasharray: 4 3;
+  opacity: 0.45;
+}
+.me-cell {
+  fill: var(--bar);
+}
+.me-cell.none {
+  fill: var(--rule);
+  opacity: 0.5;
+}
+.me-lab {
+  fill: var(--muted);
+  font: 10px var(--sans);
+  text-anchor: middle;
+}
+.me-lab.start {
+  text-anchor: start;
+}
+.me-row {
+  --cw: 92px;
+}
+.me-time {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--accent-ink, var(--accent));
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.me-pct {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+.me-pct .term-bar {
+  flex: 1;
+  height: 5px;
+}
+.me-pct small {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.7rem;
+}
+a.acc-me {
+  text-decoration: none;
+}
 /* counts or percentages (termSwitch()) */
 .term-switch {
   display: flex;
@@ -8789,31 +8965,9 @@ button.cta-main {
   --bar: #c99a52;
 }
 
-/* -- the page /notes (js/notes.js): every note and
-   bookmark, book by book -- */
-.nt-tabs {
-  margin: 1rem 0 0.4rem;
-}
-
-.nt-tabs .seg button {
-  padding: 5px 14px;
-  font-size: 0.9rem;
-}
-
-.nt-tabs .seg button {
-  white-space: nowrap;
-}
-
-/* three tabs on a phone: no icons, on one line */
-@media (max-width: 480px) {
-  .nt-tabs .seg button {
-    padding: 5px 10px;
-  }
-  .nt-tabs .seg svg {
-    display: none;
-  }
-}
-
+/* -- the pages /notes, /bookmarks, /searches
+   (js/notes.js): every note, bookmark or saved
+   search -- */
 .nt-tools {
   display: flex;
   flex-wrap: wrap;
@@ -8976,6 +9130,47 @@ button.cta-main {
   color: var(--text);
   font: inherit;
 }
+/* /admin: the messages (adminInbox()) */
+.ad-msgs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ad-msgs li {
+  padding: 0.8rem 0 0.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+.ad-msgs li:last-child {
+  border-bottom: 0;
+}
+.ad-msgs p {
+  margin: 0 0 0.4rem;
+}
+.ad-msg-head {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  color: var(--muted);
+}
+.ad-kind {
+  font: 0.75rem/1.2 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.ad-msgs .is-new .ad-kind {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.ad-msg-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.ad-who a,
+.ad-msgs small a {
+  overflow-wrap: anywhere;
+}
+
 .ad-users {
   margin: 0;
   padding: 0;
@@ -8997,4 +9192,172 @@ button.cta-main {
 .ad-when {
   color: var(--muted);
   font-size: 0.8rem;
+}
+
+/* -- reading aloud (js/tts.js): the Listen button
+   at the bottom, centred; above the tab bar while
+   it is shown; the player once it plays; the line
+   read lit -- */
+.tts {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + var(--safe-bottom));
+  z-index: 26;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  max-width: calc(100vw - 32px);
+  padding: 0.3rem;
+  border: 1px solid var(--panel-line, var(--rule));
+  border-radius: 999px;
+  background: var(--panel-bg, var(--bg));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--panel-glow,
+    0 4px 16px var(--shadow));
+  transform: translateX(-50%);
+  transition: bottom 0.2s;
+}
+.tts .icon-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+.tts svg {
+  width: 20px;
+  height: 20px;
+}
+/* the first look: one button in the accent */
+.tts:not(.open) {
+  padding: 0;
+  border-color: transparent;
+  background: var(--accent-ink);
+}
+.tts .tts-listen {
+  width: auto;
+  gap: 0.45rem;
+  padding: 0 1.15rem 0 0.95rem;
+  border-radius: 999px;
+  color: var(--on-accent);
+  font-size: 0.95rem;
+}
+.tts .tts-listen svg {
+  fill: currentColor;
+}
+.tts .tts-main {
+  color: var(--on-accent);
+  background: var(--accent-ink);
+}
+.tts .tts-main svg {
+  fill: currentColor;
+}
+.tts .tts-speed {
+  width: auto;
+  min-width: 40px;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.tts-at {
+  width: 6.5rem;
+  padding: 0 0.4rem;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.text p.tts-now {
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent)
+    16%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb,
+    var(--accent) 16%, transparent);
+}
+/* not over a selection's search, the More menu,
+   the word panel or the keyboard (reading goes
+   on) */
+body:has(.sel-search:not([hidden])) .tts,
+body:has(.more-sheet:not([hidden])) .tts,
+body.panel-open .tts,
+body.kbd .tts {
+  display: none;
+}
+@media (max-width: 59.9375rem) {
+  .tts {
+    bottom: calc(16px + var(--safe-bottom));
+  }
+  body.reading:is(.peek, .bars-fixed) .tts {
+    bottom: calc(var(--bar-top, var(--tabbar))
+      + 12px);
+  }
+}
+/* the About page's links to the voice's sources */
+.ab-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+}
+
+/* Read aloud on or off (ttsRow() in
+   js/reader.js): in the tool row of a wide screen
+   a round button, its icon in the accent when on
+   (no wider, or the row would fold sooner); in the
+   card a row with its name and a switch, as in
+   Settings */
+.tts-row {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.tts-row svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.tts-row .set-name,
+.tts-row .set-switch {
+  display: none;
+}
+.tts-row[aria-checked="true"] {
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+}
+.tools.collapsed.open .view .tts-row,
+.tools.collapsed.open .view
+  .tts-row[aria-checked="true"] {
+  width: 100%;
+  height: auto;
+  min-height: 2.6rem;
+  gap: 0.7rem;
+  padding: 0.4rem 0.8rem;
+  border-color: var(--panel-rule);
+  color: var(--text);
+}
+.tools.collapsed.open .view .tts-row .set-name {
+  display: block;
+  flex: 1;
+  text-align: left;
+}
+.tools.collapsed.open .view .tts-row .set-switch {
+  display: block;
 }

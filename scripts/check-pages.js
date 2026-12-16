@@ -25,8 +25,8 @@ const PAGES = process.argv.length > 3
     "search?q=թագաւոր", "reference", "timeline",
     "blog", "blog/welcome", "comics",
     "map", "map/bjni", "map3d", "3d/glakavank",
-    "features", "about", "contribute", "news",
-    "stats", "offline", "settings", "recent",
+    "features", "about", "privacy", "contribute",
+    "news", "stats", "offline", "settings", "recent",
     "visits", "nocount", "admin", "notes"];
 // opened from another page (goTo() in js/core.js): a
 // script loaded when needed (need()) loads then
@@ -47,7 +47,7 @@ const LANGS = ["hy", "en", "ru"];
 const ROUTES = ["", "read", "edit", "new", "search",
   "timeline", "blog", "comics", "3d", "map3d", "map",
   "features", "reference", "contribute", "about",
-  "news", "stats", "offline", "settings", "recent",
+  "privacy", "news", "stats", "offline", "settings", "recent",
   "library", "b", "f", "nocount", "visits", "admin",
   "notes"];
 // clicked, not opened: [page, a link on it]; the
@@ -57,7 +57,8 @@ const CLICKS = [["", "library"],
     "b/grabar/agathangelos/1-patmutiun-hayots"],
   ["about", "timeline"],
   ["blog/glakavank-3d", "3d/glakavank"],
-  ["blog", "blog/welcome"], ["about", "contribute"]];
+  ["blog", "blog/welcome"], ["about", "contribute"],
+  ["about", "privacy"]];
 const SCREENS = {
   phone: { ...devices["Pixel 7"] },
   tablet: { ...devices["iPad Mini"] },

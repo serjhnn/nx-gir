@@ -103,3 +103,35 @@ def test_text_file_has_saved_searches():
         "https://nxgir.am/search?q=y",
         "",
     ]
+
+
+def test_my_reading_tabs_have_pages():
+    """Every tab of My reading (HUBS in
+    js/home.js) is a page route() opens; notes,
+    bookmarks and searches each a page of its own,
+    the old /notes?tab= sent on to them."""
+    js = web_js()
+    m = re.search(
+        r'\[\["/me", "hub\.me"\](.*?)\]\],', js, re.S
+    )
+    assert m
+    tabs = re.findall(r'"/(\w+)"', m.group(0))
+    assert tabs == [
+        "me",
+        "recent",
+        "notes",
+        "bookmarks",
+        "searches",
+    ]
+    for tab in ["me", "recent"]:
+        assert f'hash === "{tab}"' in js
+    assert (
+        '["notes", "bookmarks", "searches"]\n'
+        "      .includes(hash)" in js
+    )
+    assert 'marks: "/bookmarks",' in js
+    assert 'searches: "/searches" }[tab]' in js
+    for key in ["notes", "marks", "searches"]:
+        assert f"  {key}: [" in js
+    assert "nt-tabs" not in js
+    assert "nxgir-notes-tab" not in js

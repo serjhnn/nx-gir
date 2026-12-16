@@ -91,6 +91,11 @@
   (and `ocr/README.md`), limits, render and
   record scripts, fonts, reel, the Android app
   (and `app/README.md`).
+- `notes/tts.md`: reading aloud (the voice,
+  eSpeak in the page, the player, the lock
+  screen): why, where, how to test, what is open.
+  `web/tts/` (the voice, 75 MB) is not in git:
+  `python3 scripts/fetch-tts.py` fills it.
 
 Rules that are easy to break:
 

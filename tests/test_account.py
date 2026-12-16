@@ -27,6 +27,16 @@ async function fetch(url, o) {
   const path = url.split("/documents/")[1];
   const ok = (body) => ({ ok: true,
     json: async () => body });
+  if (url.endsWith(":runQuery")) {
+    const q = JSON.parse(o.body).structuredQuery;
+    const since = Number(
+      q.where.fieldFilter.value.integerValue);
+    return ok([...cloud.entries()]
+      .filter(([, f]) => Number(f.t.integerValue)
+        > since)
+      .map(([id, f]) => ({ document: {
+        name: "x/" + id, fields: f } })));
+  }
   if (url.endsWith("/documents:commit")) {
     for (const w of JSON.parse(o.body).writes) {
       const name = w.update ? w.update.name
@@ -116,6 +126,11 @@ def run(steps):
             "BATCH",
             "KEEP_MAX",
             "SEND_AFTER",
+            "SEND_LAZY",
+            "LAZY_EVERY",
+            "HIDE_GAP",
+            "FULL_EVERY",
+            "SKEW",
             "acc",
         )
         + functions(
@@ -132,10 +147,15 @@ def run(steps):
             "userChanged",
             "docId",
             "call",
+            "docOf",
             "takeAll",
+            "takeChanged",
             "mergeValue",
+            "logJoin",
             "sync",
             "sendSoon",
+            "isLazy",
+            "lazyDue",
             "inBatches",
             "docName",
             "sendNow",
@@ -393,3 +413,119 @@ console.log(JSON.stringify([
         },
         {"q": "b", "href": "/search?q=b", "t": 1},
     ]
+
+
+def test_logs_joined_by_the_larger_count():
+    got = run(r"""
+const k = "nxgir-log:2026-12";
+const here = { a: { 14: { 21: { p: 600 } } },
+  b: { 1: { 8: { q: 60 } } } };
+const there = { a: { 14: { 21: { p: 300, r: 10 },
+  22: { p: 5 } } }, c: { 2: { 9: { p: 1 } } } };
+console.log(JSON.stringify([
+  isSynced(k),
+  JSON.parse(mergeValue(k, JSON.stringify(here),
+    JSON.stringify(there))),
+]));
+""")
+    assert got[0] is True
+    assert got[1] == {
+        "a": {
+            "14": {
+                "21": {"p": 600, "r": 10},
+                "22": {"p": 5},
+            }
+        },
+        "b": {"1": {"8": {"q": 60}}},
+        "c": {"2": {"9": {"p": 1}}},
+    }
+
+
+def test_only_changes_taken_between_full_ones():
+    got = run(r"""
+saveState({ uid: "u", t: {}, up: {} });
+afterChange = () => {};
+const old = Date.now() - 5 * SKEW;
+for (let i = 0; i < 5; i++) {
+  put("nxgir-read:p" + i + ".txt", { at: i }, old + i);
+}
+calls.length = 0;
+await sync();
+const first = calls.slice();
+const seen = syncState().seen;
+// another device changes one: only that one taken
+put("nxgir-read:p1.txt", { at: 9 }, Date.now());
+calls.length = 0;
+await sync();
+const second = calls.slice();
+const taken = J("nxgir-read:p1.txt");
+// a day later: all of it again
+const s = syncState();
+s.full -= FULL_EVERY + 1;
+saveState(s);
+calls.length = 0;
+await sync();
+console.log(JSON.stringify({ first, seen,
+  old: old + 4, second, taken, third: calls }));
+""")
+    assert got["first"] == ["GET data?pageSize=300"]
+    assert got["seen"] == got["old"]
+    assert got["second"] == ["POST u:runQuery"]
+    assert got["taken"] == {"at": 9}
+    assert got["third"] == ["GET data?pageSize=300"]
+
+
+def test_reading_sent_seldom():
+    got = run(r"""
+saveState({ uid: "u", t: {}, up: {} });
+const at = (k, v) => {
+  localStorage.setItem(k, JSON.stringify(v));
+  changed(k);
+};
+// the first send: at once
+at("nxgir-read:a", { at: 1 });
+await sendNow(false);
+const first = sent.length;
+// the place again, soon after: kept, a timer set
+at("nxgir-read:a", { at: 2 });
+await sendNow(false);
+const soon = sent.length;
+const timer = acc.lazy !== 0;
+// hidden less than HIDE_GAP after: kept
+await sendNow(true);
+const hidden = sent.length;
+// hidden later: sent
+acc.sent -= HIDE_GAP;
+await sendNow(true);
+const later = sent.length;
+const cleared = acc.lazy === 0;
+// a bookmark sends the place with it
+at("nxgir-read:a", { at: 3 });
+at("nxgir-marks:a", { marks: [], notes: [] });
+await sendNow(false);
+const withMark = sent.slice(later);
+// the timer's send: however soon
+at("nxgir-log:2026-12", { d: 1 });
+await sendNow(false);
+const kept = sent.length;
+await sendNow(false, true);
+clearTimeout(acc.lazy);
+console.log(JSON.stringify({ first, soon, timer,
+  hidden, later, cleared, withMark: withMark.sort(),
+  kept: kept - later, forced: sent.length - later,
+  lazy: [isLazy("nxgir-log:x"),
+    isLazy("nxgir-stars")] }));
+""")
+    assert got["first"] == 1
+    assert got["soon"] == 1
+    assert got["timer"] is True
+    assert got["hidden"] == 1
+    assert got["later"] == 2
+    assert got["cleared"] is True
+    assert got["withMark"] == [
+        "nxgir-marks:a",
+        "nxgir-read:a",
+    ]
+    assert got["kept"] == 2
+    assert got["forced"] == 3
+    assert got["lazy"] == [True, False]

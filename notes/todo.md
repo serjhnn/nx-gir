@@ -5,9 +5,14 @@
 As soon as possible: a text-to-speech engine, so the
 reader can read a part aloud.
 
-- [ ] Pick an engine (offline first; Grabar and
-  Armenian voices) and note the choice here.
-- [ ] A first working version in the reader.
+- [x] Pick an engine: Piper's Armenian voice,
+  run in the browser (`notes/tts.md`). OhanTTS was
+  looked at: 3.3 GB, needs a GPU, non-commercial.
+- [x] A first working version in the reader
+  (`nxgir web`; Ashkharhabar only).
+- [ ] The published site and the app: the plan in
+  `notes/tts.md`.
+- [ ] Grabar: no voice reads it yet.
 
 ## About page
 

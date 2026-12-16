@@ -8,3 +8,7 @@ blender/out/
 
 # Playwright for the covers (pages.yml)
 scripts/node_modules/
+
+# reading aloud: the voice and ONNX Runtime Web,
+# fetched by scripts/fetch-tts.py
+web/tts/

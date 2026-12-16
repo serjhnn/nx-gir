@@ -26,8 +26,15 @@ static site.
   page (a map of all the covers to move and
   zoom, floating, with snow in winter,
   `boardBanner()`, `panZoom()`, `boardSnow()`,
-  else the picture, `topBanner()`; under it the
-  book read last, `continueCard()`;
+  else the picture, `topBanner()`: both off
+  for now, `BOARD_ON`, as the board made
+  Chrome on a phone drop the tab bar while
+  scrolling; under it a
+  box to ask for a book or translation not in the
+  Library, with an e-mail if the reader gives one,
+  `wishBox()` (on the published site only:
+  `ACCOUNTS`; the book read last, `continueCard()`,
+  was here and is in the history);
   a link to the Library above the search box,
   `homeFind()`; shelves of covers to swipe,
   `coverRows()`: the `HOME_NEW` newest translations
@@ -44,13 +51,17 @@ static site.
   menu, banners;
   `library.js` readings, a book's page, Library;
   `covers.js`; `news.js` timeline, contribute,
-  about, announcements; `cards.js` author and book
+  about, privacy (`/privacy`, `pv.*`, the page
+  Google Play links; its site part is the About
+  page's `ab.privacy.t`: change them together),
+  announcements; `cards.js` author and book
   cards, Reference; `reader.js` the reader, word
   panel, reports, bookmarks, text look; `part.js`
   pages, contents, place, side by side, editing,
   the reader in grey while a book's data comes
   (slower than `LIB_WAIT`, `readerWait()`);
-  `offline.js`; lazy: `search.js`, `map.js`,
+  `offline.js`; lazy: `tts.js` (reading aloud,
+  `notes/tts.md`), `search.js`, `map.js`,
   `blog.js` blog, comics, features (the words and
   dates it shares with the map and announcements,
   `BLOG`, `longDay()`, in `news.js`), `stats.js`
@@ -255,7 +266,8 @@ static site.
   with `scripts/offline/`: `serve.py` and `README.txt`;
   the Offline page shows it when `static.js` has
   `NXGIR_DOWNLOAD`). The Offline page (`/offline`,
-  footer link `offlineLink()` in `js/core.js`,
+  footer link `offlineLink()` in `js/core.js`, a
+  row of Settings,
   `offlinePage()` in `js/offline.js`) offers the
   install and the saved copy. The site is also an
   installable app: `manifest.webmanifest`
@@ -281,23 +293,39 @@ static site.
   the place kept for it in the browser. A worker
   from before (no `proto` in `nxgir-meta`) cannot
   ask: the new one takes over at once
-- The Notes page (`/notes`, `js/notes.js`, loaded
-  by `need("notes")`; in `MORE` after Readings, so
-  in the side menu and the phone's More): every
-  note and bookmark of every book, and the saved
-  searches (`searchesKept()`), from
-  `/api/saved` (`saved_all()` in `nxgir_web.py`;
-  on the published copy `localSaved()` in
-  `js/core.js`, from this browser). Two tabs
-  (notes, bookmarks, searches; `/notes?tab=` opens
-  one), a find box (`notesMatch()`),
-  notes by book or the newest first, a note edited
-  or deleted and a bookmark removed in place (the
-  same `/api/note` and `/api/mark`; `localSend()`
-  works with no book open), all of them as a .txt
-  (`notesText()`). The reader's bookmarks and notes
-  panel links to it (`.saved-all`). Tested in
-  `tests/test_notes_page.py` and `test_web.py`
+- The menus (the phone's More sheet, the ☰ list,
+  the side menu; `js/home.js`) show `MORE`: seven
+  links in two groups, to read (My reading,
+  Reference, Map, Blog) and the project (News,
+  About, Settings). Pages of a kind share one
+  link, the first of its group in `HUBS`; the
+  others are its tabs, a row under the links up
+  (`.hub-tabs`, added by `withHub()` in `show()`
+  on the top page of each, not on a post or an
+  announcement): My reading · Readings · Notes ·
+  Bookmarks · Searches;
+  Announcements · Timeline; Blog · Comics;
+  About · Features · Join. The side menu marks the
+  hub's link on any of them. Offline and Admin are
+  rows of Settings, not in the menus
+- The pages Notes, Bookmarks and Searches
+  (`/notes`, `/bookmarks`, `/searches`,
+  `js/notes.js`, loaded by `need("notes")`; tabs
+  of My reading, `notesPage(tab)`): every note or
+  bookmark of every book, or the saved searches
+  (`searchesKept()`), from `/api/saved`
+  (`saved_all()` in `nxgir_web.py`; on the
+  published copy `localSaved()` in `js/core.js`,
+  from this browser). The old `/notes?tab=marks`
+  and `?tab=searches` go to the new pages. A find
+  box (`notesMatch()`), notes by book or the newest
+  first, a note edited or deleted and a bookmark
+  removed in place (the same `/api/note` and
+  `/api/mark`; `localSend()` works with no book
+  open), all of them as a .txt (`notesText()`).
+  The reader's bookmarks and notes panel links to
+  `/bookmarks` or `/notes` (`.saved-all`). Tested
+  in `tests/test_notes_page.py` and `test_web.py`
 - Accounts (`js/account.js`, loaded by `need()`;
   `firebase/README.md`): on the published site
   only (`ACCOUNTS`: `NXGIR_ACCOUNTS` in
@@ -316,7 +344,7 @@ static site.
   are in localStorage `nxgir-sync` (`syncState()`
   in `js/core.js`). The keys of `SYNCED`
   (`nxgir-marks:`, `nxgir-read:`, `nxgir-stars`,
-  `nxgir-searches`)
+  `nxgir-searches`, `nxgir-log:`)
   go to Firestore by its REST API, one document
   each, `users/<uid>/data/<docId(key)>` =
   `{k, v, t}`; the rules are
@@ -325,13 +353,29 @@ static site.
   deploy them). Each write of such a
   key calls `changed(key)` (core.js), so add it
   with any new one. `sync()` takes what changed in
-  the account, puts together a key changed on both
+  the account (each document taken is a read of
+  Firestore's daily limit: all of them,
+  `takeAll()`, only at the first sync and once a
+  day, `FULL_EVERY`, which also finds keys gone
+  from it; in between a query for `t` after the
+  newest seen, `seen` in `nxgir-sync`, less `SKEW`
+  for a clock behind, `takeChanged()`), puts together a key changed on both
   sides (`mergeValue()`: bookmarks, notes, stars
   and saved searches (one of each address)
   joined, the later reading place), and sends what
   changed here (`sendNow()`, also when the page is
   hidden: all in one `documents:commit`, split by
-  `inBatches()`, under 64 KB for keepalive). The
+  `inBatches()`, under 64 KB for keepalive).
+  Each document written counts in Firestore's
+  daily limit, so the keys of the reading itself
+  (`SEND_LAZY`: `nxgir-read:`, `nxgir-log:`,
+  changed all the time while a book is read) are
+  not sent 2 s after each change (`SEND_AFTER`)
+  but at most every `LAZY_EVERY` (10 min, the
+  timer `acc.lazy`), and on hiding the page only
+  if `HIDE_GAP` (2 min) passed since the last
+  send (`lazyDue()`); a change of any other key
+  sends them along. The
   account and the browser are kept apart: on
   signing in, the keys of `SYNCED` here are set
   aside in `nxgir-guest` (`toAccount()`) and the
@@ -366,15 +410,73 @@ static site.
   `localGet()`, `starsHere()`; `redraw()`).
   Tested in `tests/test_account.py`
   (Node, a made-up localStorage and Firestore)
+- My reading (`/me`, `js/me.js`, loaded by
+  `need()`): the reader's own time read. The log:
+  `tick()` in `js/part.js` calls `logRead()`
+  (`js/core.js`), which adds the seconds to a key
+  a month, `nxgir-log:2026-12` = `{device: {day:
+  {hour: {part: sec}}}}`, in the reader's own
+  time; the device is `nxgir-device` (this
+  browser's, not synced), so each browser adds to
+  its own counts only, and two copies are joined
+  by the larger of each count (`logJoin()` in
+  `mergeValue()`). `changed()` only every
+  `LOG_SEND` seconds read and when the page is
+  hidden (`logFlush()`), not on every tick; sent
+  seldom, a key of `SEND_LAZY`. The page: a switch Day / Week / Month / Year / All
+  (kept, `nxgir-me-span`) with ‹ › to the spans
+  before (`meSpan()`; the comparison with the span
+  before only as far into it, `spanBefore()`),
+  four tiles (time, days, days in a row
+  `meStreak()`, books), then cards: the span's
+  chart (hours, days, weeks or months), the books
+  (covers, time, how much read from `nxgir-read:`,
+  `meProgress()`), the last 12 weeks (day, week,
+  month), hours of the day, days of the week and
+  the days by the hours (month, year, all). Charts
+  are SVG (`meBars()`, `meHeat()`), drawn at the
+  card's width again on resize, a `<title>` on
+  each bar. Signed out on the site: a card to sign
+  in (`accountPart()`); with no `ACCOUNTS` (the
+  app, `nxgir web`) this browser's own log. Linked
+  from the account box (`.acc-me`) and More.
+  Tested in `tests/test_me.py` and
+  `test_account.py`
+- Messages to the author (`sendMessage()`,
+  `msgBody()`, `MSG_MAX` in `js/core.js`; the
+  rules' `message()` in `firebase/firestore.rules`,
+  equal lengths): a new document
+  `messages/<id>` by `documents:commit` (`call()`
+  in `js/account.js`), the time set by the
+  server, the sender's `uid`: for a reader signed
+  in only (`signedIn()`; the rules check the uid).
+  A wish (`kind: wish`, `sendWish()`, from the
+  home page's `wishBox()`) may come from a guest
+  too, with no uid and no auth, and an `email`
+  (a wish only); shown on `/admin` as a mailto
+  link. Changing the rules: deploy them.
+  From the reader's error report (`reportError()`,
+  its first button, the text of `reportText()`;
+  the hint under the boxes `r.sitehow`; not
+  signed in, only `r.signhow`, how to sign in).
+  The only way a report goes: no GitHub issue or
+  e-mail any more; no report button where there
+  is no `ACCOUNTS` (the app, the offline copy). A form Write
+  to us on `/about` was made and left out
+  (`messageForm()`, in the history). Read on `/admin`
+  (`adminInbox()`: the newest first, who sent each
+  from their profile (`adminSender()`), those newer
+  than the last look in this browser marked,
+  `AD_SEEN`; each can be deleted). Tested in
+  `tests/test_stats.py` (the rules in the
+  emulator)
 - The admin's page (`/admin`, `js/admin.js`,
   loaded when it opens; it loads `account.js` and
   `visits.js`): for `ADMIN` only (a uid, in
   `js/core.js` and `firebase/firestore.rules`,
   equal: `tests/test_admin.py`; `isAdmin()`), linked
-  from Settings and, at the end of the menus (the
-  More sheet, ☰, the side menu: `moreGroups()`,
-  `onAdmin()` in `js/home.js`), for the admin
-  only; anyone else signed
+  from Settings, for the admin only; anyone else
+  signed
   in sees their own uid. On it: the visits'
   totals and a link to `/visits`, `/stats`,
   GoatCounter; the readers who signed in
@@ -409,10 +511,24 @@ static site.
   (`firestore.rules` cannot take a name out of a
   set). Read by `/visits-firebase`
   (`js/visits-fb.js`, the admin only, linked from
-  `/admin`): the last 30 days by `:batchGet`,
-  GoatCounter's day by day beside them
+  `/admin`): the last 30 days by `:batchGet`
+  (18 documents a day, each a read: the days
+  before yesterday kept in the browser,
+  `nxgir-vf-kept`, so only yesterday and today are
+  read again),
+  GoatCounter's day by day beside them; the
+  minutes read (`t`) and heard read aloud (`a`,
+  `js/tts.js`, `notes/tts.md`), book by book
+  (`vfBooksSec()`);
   (`data/visits.json`), countries from time zones
-  (`zones.tsv`, `scripts/make-zones.py`). Tested
+  (`zones.tsv`, `scripts/make-zones.py`; UTC,
+  GMT and `Etc/` apart, `vfUtc()`). Crawlers
+  (`botKind()` in `js/core.js`, by the user
+  agent, `BOTS`, or `navigator.webdriver`) are
+  not counted, in GoatCounter nor Firestore; only
+  their first page, by kind, in the map `b`
+  (`botStat()`), shown in the card of crawlers.
+  Tested
   in `tests/test_stats.py`, the rules in
   Firestore's emulator when it is installed
   (`npx firebase-tools setup:emulators:firestore`;
@@ -463,13 +579,32 @@ static site.
   each adding the minutes from the mark before
   (`readTime()`; on `/visits-firebase` part by
   part, `readTimes()`), in all and a reader a
-  part.
+  part. The time read exactly, to Firestore
+  only (GoatCounter's plan counts events): the
+  minutes of a part in the map `t` of
+  `stats/<day>` (`readStat()` in `js/core.js`),
+  sent every `READ_SEND` (10) minutes read and
+  the rest, a whole minute, when the page is
+  hidden or left or another part opened
+  (`readFlush()` in `js/part.js`, counted by
+  `tick()`); the rules take 1 to 10 a write. On
+  `/visits-firebase` the books read longest
+  (`vfBooksSec()`): a book of many parts their
+  sum (`bookTimes()`, the book by
+  `bookOfPart()`), the minutes of `t` on the
+  days that have them, else the time at least
+  from the marks.
   Most
   read, the second shelf of the home page
   (`popularRow()` in `js/home.js`), is
   `data/popular.json`, written by `build-site.py`
   with `scripts/nxgir_popular.py` (the score,
-  `rank()`; tested in `tests/test_popular.py`):
+  `rank()`: the minutes read at least, from the
+  minute marks, part by part, `read_time()`, as
+  `readTime()`; ties by the readers, then page
+  views; `LEAST` (1) reader enough; tested in
+  `tests/test_popular.py`; `/visits` shows the
+  minutes):
   counted from GoatCounter's API when the Pages
   workflow (on push or by hand) has the
   `GOATCOUNTER_TOKEN` secret, else the list the

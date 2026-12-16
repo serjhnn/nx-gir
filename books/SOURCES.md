@@ -164,7 +164,7 @@ How the files are made:
   have no text of their own.
 - Some paragraphs are very long (a whole sermon in the
   summer volume can be one paragraph), as on Digilib.
-- `3-amaran-hator/01.txt` to `15.txt` are cut
+- `3-amaran-hator/01.txt` to `22.txt` are cut
   further: one sentence per line (a sentence ends
   at `։`, as the reader counts them), with a blank
   line where a Digilib paragraph ended, to be read
@@ -174,7 +174,10 @@ How the files are made:
   part 3, 6 in part 4, 9 in part 5, 4 in part
   6, 11 in part 7, none in parts 8 and 9, 1 in
   part 10, none in part 11, 2 in part 12, none
-  in part 13, 3 in part 14, none in part 15),
+  in part 13, 3 in part 14, none in part 15,
+  1 in part 16, none in parts 17 and 18, 1
+  in part 19, 1 in part 20, none in parts
+  21 and 22),
   the line break now stands there.
 - `2-dzmeran-hator/01.txt` is cut the same way
   (no `։` without a space after it).
@@ -216,16 +219,23 @@ How the files are made:
   sentence-level lines, with blank lines at paragraph
   breaks; one `։` lacked a following space before
   the split (original Digilib line 20, before `եւ`).
-- `1-girk-harcmanc/01.txt` and `02.txt` are cut the
-  same way (no `։` without a space after it in
-  either).
+- `1-girk-harcmanc/01.txt`, `02.txt` and `03.txt`
+  are cut the same way (no `։` without a space after
+  it in any of them; `03.txt` went from 1,344 to
+  3,513 lines).
+- `1-girk-harcmanc/04.txt` went from 1,585 to 3,962
+  lines. Four `։` have no space after them, and
+  stay on their line: `։՝` (Digilib line 210),
+  `։.` (629, 653) and `։՞` (678). A run `։։` at the
+  end of a paragraph (733) also stays whole.
+  Line 348 is a bare `207`, as on Digilib.
 
 ## ashkharhabar/grigor-tatevatsi/3-amaran-hator/
 
-`01.txt` to `15.txt`: a translation into modern
+`01.txt` to `22.txt`: a translation into modern
 Eastern Armenian of the same files in
 `grabar/grigor-tatevatsi/3-amaran-hator/` (parts 1
-to 15 of 24 of Ամառան հատոր: the sermons on Psalm
+to 22 of 24 of Ամառան հատոր: the sermons on Psalm
 118:35 and on the Ten Commandments, Գլուխ Ա–Ե; on
 visions and dreams, on Deuteronomy 15:9, on the Holy
 Trinity and on the Lord's Prayer, Գլուխ Զ–ԺԱ; on
@@ -259,10 +269,32 @@ the young and the discipline of children,
 Գլուխ ՃԺԶ–ՃԻ; on judges, on the twelve
 apostles and the seventy-two disciples, on
 Saint Bartholomew, and on the ark of the
-covenant, Գլուխ ՃԻԱ–ՃԻԵ), made by Claude
+covenant, Գլուխ ՃԻԱ–ՃԻԵ; on gifts to God and
+to the priests, on the Transfiguration
+(Vardavar) and on the Dormition of the Mother
+of God, Գլուխ ՃԻԶ–ՃԼ; on the Mother of God as a
+ship, a garden and a spring, on her Dormition
+and on her Nativity, Գլուխ ՃԼԱ–ՃԼԵ; on the Holy
+Cross, on the Church and on Jacob's ladder, Գլուխ
+ՃԼԶ–ՃԽ; on the martyrs and Saint George, on All
+Saints and on the archangels, Գլուխ ՃԽԱ–ՃԽԵ;
+on angels and devils, on the archangels and on
+death, Գլուխ ՃԽԶ–ՃԾ; on death, on the dead and
+on consolation, Գլուխ ՃԾԱ–ՃԾԵ; on consolation
+and on the death of children and the young,
+Գլուխ ՃԾԶ–ՃԿ; on the death of the old, on
+consolation, on the Antichrist and on the
+resurrection, Գլուխ ՃԿԱ–ՃԿԵ; on the Second
+Coming, the day of judgement and the saints,
+Գլուխ ՃԿԶ–ՃՀ; on the glory of the Kingdom,
+on the feasts of David, James and the apostles
+before Christmas, and on Psalm 151, Գլուխ
+ՃՀԱ–ՃՀԵ; on Saint Stephen, on Peter and Paul
+and on Paul, Գլուխ ՃՀԶ–ՃՁ),
+made by Claude
 (Anthropic's AI model) on 2026-11-06,
-2026-11-07 and 2026-11-09 at the user's
-request. It is a machine translation, not a
+2026-11-07, 2026-11-09 and 2026-12-12 at the
+user's request. It is a machine translation, not a
 published or reviewed one: read it as a help to
 the Grabar, not in its place.
 
@@ -427,6 +459,29 @@ user's request. Passages that are uncertain or
 damaged in the source (the Digilib text has broken
 words) are marked with a trailing `*` (63 lines).
 Machine translation, not human-reviewed.
+
+`03.txt`: the same for part 3 of 12 (3,513 lines: the
+end of the third volume, on the orders of angels and
+on the demons, and the fourth volume's table of
+contents and its first questions, on God's work, the
+elements, the heavens, the luminaries, the calendar
+and the months), made by Claude (Opus 5.5) on
+2026-12-13 at the user's request, in chunks of
+190–250 lines, each checked. Uncertain or damaged
+passages are marked with a trailing `*` (46 lines).
+Machine translation, not human-reviewed.
+
+`04.txt`: the same for part 4 of 12 (3,962 lines: the
+end of the fourth volume, on the elements, the
+weather, water, earth, plants, animals and Paradise,
+and the fifth volume's table of contents and its
+first questions, on man's body, soul, conception,
+ages, dreams and wisdom, and man as the image of
+God), made by Claude on 2026-12-13 at the user's
+request, in chunks of about 200 lines, each checked.
+Uncertain or damaged passages are marked with a
+trailing `*` (133 lines). Machine translation, not
+human-reviewed.
 
 ## ashkharhabar/hovhan-mamikonean/1-patmutiun-taronoy/
 
@@ -1072,6 +1127,24 @@ it. Digilib writes some quotation marks as `Ç` and
 verse numbers (`1`, `2`, ...) start the lines; both
 are kept.
 
+`grigoris-arsharuni/1-meknutiun/01.txt` was cut into
+sentences on 2026-12-16, before its translation (a
+line after each `։` or `:` followed by a space; a
+blank line where a Digilib paragraph ended; the
+footnote lines `[1] ...` kept whole): 261 lines
+became 789; only line breaks changed. The part uses
+ASCII `:` (303) more often than `։` (232); no mark
+had a missing space after it. The Grabar `.` inside
+sentences is not a cut.
+
+`grigoris-arsharuni/1-meknutiun/02.txt` was cut the
+same way on 2026-12-16: 61 lines became 149; only
+line breaks changed. The list of bishops at its end
+keeps its lines; only its first line, prose, is cut
+at its `:`. The part has 94 ASCII `:` and 2 `։`;
+no mark had a missing space after it. One Latin
+letter is in the text (`ամս միn`, line 134).
+
 ## grabar/grigor-magistros/, vardan-areveltsi/
 
 Four works from Digilib (digilib.am), fetched with
@@ -1326,6 +1399,64 @@ an abrupt unfinished phrase (“but angels and”) in the source;
 it is retained as transmitted before the next numbered question.
 Translation choices and uncertainties:
 `notes/grigor-lusavorich-kanonk.md`.
+
+
+## Nerses Shnorhali, Թուղթ ընդհանրական (2026-12-13)
+
+`nerses-shnorhali/1-tught-yndhanrakan/01.txt` (Digilib
+299) was split from its long paragraphs into one
+sentence per line, cut after Digilib's `:` (its
+Armenian full stop), with a blank line where a
+paragraph ended: 805 lines with the title, the ten
+section lines `[Ա]`–`[Ժ]` and the blank lines. Only
+line breaks changed. No `:` lacked a following
+space. Source oddities, kept as they are:
+
+- The closing quotation mark `»` is printed as the
+  letter `ե` (`... իմե [Յովհ. ԻԱ 17]`), about 90 times;
+  the translation restores `»`.
+- Line 480 ends with a comma and the sentence goes on
+  after a blank line, at line 482.
+- Line 547 quotes Ephesians 4:26 under the reference
+  `[Յովհ. ԺԳ 35]` of the line before; line 328 quotes
+  Matthew 5:16 as `[Մատթ. Ե 10]`.
+- Line 759 has its words out of order.
+
+The machine translation is
+`ashkharhabar/nerses-shnorhali/1-tught-yndhanrakan/01.txt`,
+line for line, not yet reviewed by a person.
+Translation choices and doubts:
+`notes/nerses-shnorhali-tught-yndhanrakan.md`.
+
+
+## Ghazar Parpetsi, Թուղթ (2026-12-16)
+
+`ghazar-parpetsi/2-tught/01.txt` (Digilib 1592) was
+split from its long paragraphs into one sentence per
+line, cut after `։`, before its translation: 67 lines
+became 200 with the title, the headings and the
+blank lines. The nine lines of the title and the
+headings are as they were. A line that starts with
+`*` (where Digilib lost a verse number, and often
+text before it) goes on the paragraph above it, with
+no blank line; a blank line stands only where a
+numbered paragraph starts. Two lines start with
+`* ։` and keep it, with the next sentence, on one
+line (46, 93). Only line breaks changed. The part
+has 184 `։`; none lacked a following space.
+
+Source oddities, kept as they are: verse numbers
+start the lines and skip where text is lost (48 `*`
+lines); words broken by a space (`ա սէ`, `մարգա
+րէէն`); a `*` inside a line,
+a footnote mark (27, 46, 110); `՛...՛`
+around words in line 77; `.....` and `....` where
+text is cut (122, 183); `…` at the start of 185.
+
+The machine translation is
+`ashkharhabar/ghazar-parpetsi/2-tught/01.txt`, line
+for line, not yet reviewed by a person. Translation
+choices and doubts: `notes/ghazar-parpetsi-tught.md`.
 
 ## Tovma Metsopetsi, Պատմագրութիւն (2026-12-16)
 

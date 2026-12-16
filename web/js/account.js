@@ -38,15 +38,35 @@ const BATCH = 500;
 const KEEP_MAX = 60000;
 // a change is sent this long after the last one
 const SEND_AFTER = 2000;
+// Keys of the reading itself (where each book was
+// left, the log of /me) change all the time while
+// a book is read: not sent on each change, but at
+// most every LAZY_EVERY, and when the page is
+// hidden if HIDE_GAP has passed since the last
+// send (a change of any other key sends them
+// too). Each document written counts in
+// Firestore's daily limit.
+const SEND_LAZY = ["nxgir-read:", "nxgir-log:"];
+const LAZY_EVERY = 600000;
+const HIDE_GAP = 120000;
 // taken again from the account when the page is
 // shown, at most this often
 const TAKE_EVERY = 30000;
+// every document of the account taken at most this
+// often (and at the first sync), which also finds
+// those gone from it; in between only those
+// changed since the newest seen (seen), less SKEW
+// for a device whose clock is a little behind
+const FULL_EVERY = 86400000;
+const SKEW = 600000;
 
 const acc = {
   auth: null, // firebase.auth(), once loaded
   ready: null, // its promise
   state: "", // "busy", "ok", "fail"
   timer: 0,
+  lazy: 0, // the timer of the keys of SEND_LAZY
+  sent: 0, // when last sent
   started: false, // accountStart() done
   taken: 0, // when last taken from the account
   box: null, // the part of Settings shown
@@ -300,7 +320,20 @@ async function call(method, path, body, keep) {
   return r.json();
 }
 
-// every document of the account: [{k, v, t}]
+// a document of the account as {k, v, t, id}, or
+// null
+function docOf(doc) {
+  const f = (doc && doc.fields) || {};
+  if (!f.k || !f.v || !f.t) return null;
+  return { k: f.k.stringValue, v: f.v.stringValue,
+    t: Number(f.t.integerValue),
+    id: doc.name.split("/").pop() };
+}
+
+// every document of the account: [{k, v, t}].
+// Each one is a read (Firestore's limits): so only
+// at the first sync and once a day (FULL_EVERY);
+// in between, takeChanged()
 async function takeAll(uid) {
   const out = [];
   let page = "";
@@ -310,16 +343,27 @@ async function takeAll(uid) {
       + (page ? "&pageToken="
         + encodeURIComponent(page) : ""));
     for (const doc of d.documents || []) {
-      const f = doc.fields || {};
-      if (!f.k || !f.v || !f.t) continue;
-      out.push({ k: f.k.stringValue,
-        v: f.v.stringValue,
-        t: Number(f.t.integerValue),
-        id: doc.name.split("/").pop() });
+      const x = docOf(doc);
+      if (x) out.push(x);
     }
     page = d.nextPageToken || "";
   } while (page);
   return out;
+}
+
+// the documents changed after since (t, ms): a
+// read each, and one if none
+async function takeChanged(uid, since) {
+  const rows = await call("POST", "users/" + uid
+    + ":runQuery", { structuredQuery: {
+    from: [{ collectionId: "data" }],
+    where: { fieldFilter: {
+      field: { fieldPath: "t" },
+      op: "GREATER_THAN",
+      value: { integerValue: String(since) } } },
+  } });
+  return (Array.isArray(rows) ? rows : [])
+    .map((r) => docOf(r.document)).filter(Boolean);
 }
 
 // Two values of key k, here and in the account,
@@ -359,6 +403,11 @@ function mergeValue(k, here, there) {
       Array.isArray(a) ? a : [],
       Array.isArray(b) ? b : []));
   }
+  // the log (logRead() in js/core.js): each
+  // count the larger, as counts only grow
+  if (k.startsWith("nxgir-log:")) {
+    return JSON.stringify(logJoin(a, b));
+  }
   // saved searches: both, one of each address
   // (this browser's, if renamed), the newest first
   if (k === "nxgir-searches") {
@@ -376,6 +425,23 @@ function mergeValue(k, here, there) {
   return (a?.t || 0) >= (b?.t || 0) ? here : there;
 }
 
+// two copies of a month's log joined: each count
+// the larger of the two (the counts only grow)
+function logJoin(a, b) {
+  const num = (x) => typeof x === "number";
+  if (num(a) || num(b)) {
+    return Math.max(num(a) ? a : 0, num(b) ? b : 0);
+  }
+  const obj = (x) => x && typeof x === "object"
+    && !Array.isArray(x) ? x : {};
+  const out = {};
+  for (const k of new Set([...Object.keys(obj(a)),
+    ...Object.keys(obj(b))])) {
+    out[k] = logJoin(obj(a)[k], obj(b)[k]);
+  }
+  return out;
+}
+
 // Take what changed in the account, put together
 // what changed on both sides, then send what
 // changed here. Each key: t, changed here; up, as
@@ -386,9 +452,12 @@ async function sync() {
   if (!user || !s0 || s0.uid !== user.uid) return;
   acc.taken = Date.now();
   setAccState("busy");
+  const full = !s0.full || !s0.seen
+    || Date.now() - s0.full > FULL_EVERY;
   let docs;
   try {
-    docs = await takeAll(user.uid);
+    docs = full ? await takeAll(user.uid)
+      : await takeChanged(user.uid, s0.seen - SKEW);
   } catch (e) {
     setAccState("fail");
     return;
@@ -407,6 +476,7 @@ async function sync() {
   for (const d of docs) {
     if (!isSynced(d.k)) continue;
     there.add(d.k);
+    s.seen = Math.max(s.seen || 0, d.t);
     if (d.t === s.up[d.k]) continue;
     let here = null;
     try {
@@ -425,11 +495,16 @@ async function sync() {
     s.t[d.k] = v === d.v ? d.t
       : Math.max(Date.now(), d.t + 1);
   }
-  // kept here and not in the account: sent
-  for (const k of syncedHere()) {
-    if (there.has(k)) continue;
-    delete s.up[k];
-    if (!s.t[k]) s.t[k] = Date.now();
+  // kept here and not in the account: sent (known
+  // only from all of it)
+  if (full) {
+    for (const k of syncedHere()) {
+      if (there.has(k)) continue;
+      delete s.up[k];
+      if (!s.t[k]) s.t[k] = Date.now();
+    }
+    s.full = Date.now();
+    if (!s.seen) s.seen = 1;
   }
   saveState(s);
   if (touched.length) redraw(touched);
@@ -473,10 +548,31 @@ function docName(uid, k) {
     + docId(k);
 }
 
+function isLazy(k) {
+  return SEND_LAZY.some((p) => k.startsWith(p));
+}
+
+// only keys of SEND_LAZY changed: sent now (due), or
+// later, by the timer acc.lazy
+function lazyDue(keep, force) {
+  const gap = Date.now() - acc.sent;
+  if (force || gap >= (keep ? HIDE_GAP : LAZY_EVERY)) {
+    return true;
+  }
+  if (!acc.lazy) {
+    acc.lazy = setTimeout(() => {
+      acc.lazy = 0;
+      sendNow(false, true);
+    }, LAZY_EVERY - gap);
+  }
+  return false;
+}
+
 // send each key changed here since it was last in
 // the account, all in one request (or a few:
-// inBatches()); keep: the page is being left
-async function sendNow(keep) {
+// inBatches()); keep: the page is being left;
+// force: the keys of SEND_LAZY too, however soon
+async function sendNow(keep, force) {
   clearTimeout(acc.timer);
   const user = acc.auth && acc.auth.currentUser;
   const s = syncState();
@@ -494,6 +590,13 @@ async function sendNow(keep) {
     setAccState("ok");
     return;
   }
+  if (out.every((w) => isLazy(w.k))
+    && !lazyDue(keep, force)) {
+    return;
+  }
+  clearTimeout(acc.lazy);
+  acc.lazy = 0;
+  acc.sent = Date.now();
   setAccState("busy");
   let failed = false;
   let gone = false;
@@ -527,8 +630,8 @@ async function sendNow(keep) {
   if (gone) return;
   setAccState(failed ? "fail" : "ok");
   if (failed && !keep) {
-    acc.timer = setTimeout(() => sendNow(false),
-      30000);
+    acc.timer = setTimeout(
+      () => sendNow(false, true), 30000);
   }
 }
 
@@ -661,6 +764,12 @@ function drawAccountIn(box) {
     { class: "link-btn" });
   const del = btn(t("acc.del"), deleteAccount,
     { class: "link-btn danger" });
+  const me = h("a", { href: "/me",
+    class: "set-row acc-me" },
+  h("span", { class: "set-name" }, t("nav.me"),
+    h("small", {}, t("me.why"))),
+  h("span", { "aria-hidden": "true" }, "›"));
+  me.addEventListener("click", () => menuOpen(false));
   box.replaceChildren(
     h("div", { class: "set-line acc-who" },
       h("span", { class: "set-name" },
@@ -668,6 +777,7 @@ function drawAccountIn(box) {
         h("small", {}, user.email || "")),
       h("small", { class: "acc-state",
         "aria-live": "polite" }, stateText())),
+    me,
     h("p", { class: "acc-note" }, t("acc.kept")),
     h("div", { class: "acc-btns" }, out, del));
 }

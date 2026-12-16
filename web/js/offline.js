@@ -295,7 +295,10 @@ function settingsPage() {
       part(t("set.reading"),
         sw(t("r.bars"), view.hideBars,
           () => set({ hideBars: !view.hideBars }),
-          t("set.barsnote"))),
+          t("set.barsnote")),
+        TTS_ON ? sw(t("set.tts"), view.tts,
+          () => set({ tts: !view.tts }),
+          t("set.ttsnote")) : null),
       // the site's numbers: its own page
       part(t("set.site"),
         h("a", { class: "set-row",
@@ -304,6 +307,15 @@ function settingsPage() {
           t("nav.stats"),
           h("small", {}, t("set.statsnote"))),
         h("span", { "aria-hidden": "true" }, "›")),
+        // books kept for reading offline, where the
+        // browser can (not in the menus)
+        hasWorker() ? h("a", { class: "set-row",
+          href: "/offline" },
+        h("span", { class: "set-name" },
+          t("nav.offline"),
+          h("small", {}, t("off.save"))),
+        h("span", { "aria-hidden": "true" }, "›"))
+          : null,
         // the admin's page, for the admin only
         // (isAdmin(), js/admin.js)
         isAdmin() ? h("a", { class: "set-row",

@@ -46,6 +46,44 @@ function h(tag, attrs, ...kids) {
   return el;
 }
 
+// the bars of the pages of numbers (/visits,
+// /visits-firebase, /admin; .term in style.css)
+
+// a bar of n out of max, drawn by the style sheet
+// from --w (the share of the longest, 0 to 1)
+function termBar(n, max) {
+  // none: an empty track, no sliver
+  const el = h("span", { class: n ? "term-bar"
+    : "term-bar none", "aria-hidden": "true" });
+  el.style.setProperty("--w", max ? n / max : 0);
+  return el;
+}
+
+// n of all as a share: "65%", "<1%"
+function share(n, all) {
+  const p = all ? Math.round(100 * n / all) : 0;
+  return p || !n ? p + "%" : "<1%";
+}
+
+// rows of label, bar and number, aligned; with
+// pct, each number as a percentage: of the first
+// row (of, "first": how many of those who began
+// got so far) or of them all
+function termRows(rows, pct, of) {
+  const max = Math.max(0, ...rows.map((r) => r[1]));
+  const all = of === "first" ? (rows[0] || [0, 0])[1]
+    : rows.reduce((s, r) => s + r[1], 0);
+  return h("div", { class: "term-rows bars" },
+    ...rows.flatMap(([label, n]) => [
+      // a long one cut by the style sheet, whole
+      // in its title
+      h("span", { class: "term-label", title: label },
+        label),
+      termBar(n, max),
+      h("span", { class: "term-n" },
+        pct ? share(n, all) : String(n))]));
+}
+
 // -- addresses --
 // A page is a path under its language (i18n.js):
 // /hy/library, /en/read/<book>?line=3. The code
@@ -200,6 +238,8 @@ const ICONS = {
       + "c2-1.5 5-2 8-2V4c-3 0-6 .5-8 2z",
     "M12 6v14",
   ],
+  // bars rising: the reader's own reading (/me)
+  chart: ["M4 20h16", "M7 16v-3M12 16V7M17 16v-6"],
   // a clock: the readings
   clock: [
     "M12 21a9 9 0 1 0 0-18a9 9 0 0 0 0 18z",
@@ -353,6 +393,12 @@ const ICONS = {
   fold: ["M9 6l6 6l-6 6"],
   // arrow heads to the sides: a shelf of covers
   // scrolled (coverRow())
+  // reading aloud (js/tts.js): play, pause, a
+  // sentence back and on
+  play: ["M8 5.5v13l10.5-6.5z"],
+  pause: ["M9 6v12", "M15 6v12"],
+  skipback: ["M17 6l-8 6l8 6z", "M7 6v12"],
+  skipnext: ["M7 6l8 6l-8 6z", "M17 6v12"],
   prev: ["M15 6l-6 6l6 6"],
   next: ["M9 6l6 6l-6 6"],
   // up and down: the found one before, after
@@ -420,6 +466,8 @@ const LAZY = {
   stats: "js/stats.js",
   admin: "js/admin.js",
   visitsfb: "js/visits-fb.js",
+  tts: "js/tts.js",
+  me: "js/me.js",
 };
 const lazyLoads = {};
 function need(name) {
@@ -453,6 +501,9 @@ const STATIC = window.NXGIR_STATIC === true;
 // only, not in the app or a copy read offline
 const ACCOUNTS = STATIC
   && window.NXGIR_ACCOUNTS === true;
+// reading aloud (js/tts.js): where the voice is,
+// the published site (not the app) and nxgir web
+const TTS_ON = !STATIC || window.NXGIR_TTS === true;
 // this build of the published copy: after each
 // file's address, so that a browser never mixes
 // this app.js with data of another build
@@ -510,10 +561,66 @@ addEventListener("pagehide", () => visitSend(""));
 // q: GoatCounter's fields (p, t, r, e); first:
 // the first page of this load
 function beacon(q, first) {
-  if (!STATIC || navigator.webdriver) return;
-  if (notCounted()) return;
+  if (!STATIC || notCounted()) return;
+  const bot = botKind(navigator.userAgent,
+    navigator.webdriver);
+  if (bot) {
+    if (first) botStat(bot);
+    return;
+  }
   goat(q);
   stat(q, first);
+}
+
+// Crawlers that run the page's scripts (Google's,
+// Bing's, link previews, headless browsers): a
+// short name for one, from its user agent (ua)
+// and navigator.webdriver (wd); "" for a reader.
+// Counted apart, in the map b (botStat()), not as
+// visits. BOTS: [kind, the words of its user
+// agent]; the last, any other robot.
+const BOTS = [
+  ["google", "googlebot google-inspectiontool"
+    + " adsbot google-"],
+  ["bing", "bingbot bingpreview msnbot"],
+  ["yandex", "yandex"],
+  ["baidu", "baiduspider"],
+  ["duckduckgo", "duckduckbot duckassistbot"],
+  ["apple", "applebot"],
+  ["meta", "facebookexternalhit facebot meta-"],
+  ["preview", "telegrambot whatsapp discordbot"
+    + " slackbot twitterbot linkedinbot"
+    + " skypeuripreview vkshare"],
+  ["ai", "gptbot chatgpt oai-search claudebot"
+    + " claude- anthropic perplexity ccbot"
+    + " bytespider amazonbot petalbot"],
+  ["test", "lighthouse pagespeed gtmetrix"
+    + " pingdom uptime"],
+  ["headless", "headlesschrome phantomjs"
+    + " puppeteer playwright selenium"],
+  ["other", "bot/ bot; bot) crawl spider slurp"
+    + " scrap fetch"],
+].map(([kind, words]) => [kind, words.split(" ")]);
+function botKind(ua, wd) {
+  const u = String(ua || "").toLowerCase();
+  for (const [kind, words] of BOTS) {
+    if (words.some((w) => u.includes(w))) {
+      return kind;
+    }
+  }
+  return wd ? "headless" : "";
+}
+
+function isBot() {
+  return !!botKind(navigator.userAgent,
+    navigator.webdriver);
+}
+
+// a crawler's visit: one in b, by its kind
+function botStat(kind) {
+  if (!ACCOUNTS) return;
+  statSend(statBody([["b", kind]],
+    statDay(Date.now())));
 }
 
 function goat(q) {
@@ -614,7 +721,10 @@ function statEnv() {
 // a day (documents:commit, by Firestore's REST
 // API); k names the count raised in each map, for
 // firestore.rules; coll: stats, or views (day
-// then <day>-<map>: viewBody() in js/part.js)
+// then <day>-<map>: viewBody() in js/part.js).
+// fields: [[map, name]], each raised by one, or
+// [[map, name, by]] (the minutes of t and a:
+// readStat())
 function statBody(fields, day, coll = "stats") {
   const k = {};
   for (const [m, name] of fields) {
@@ -625,23 +735,124 @@ function statBody(fields, day, coll = "stats") {
       + day,
       fields: { k: { mapValue: { fields: k } } } },
     updateMask: { fieldPaths: ["k"] },
-    updateTransforms: fields.map(([m, k]) => ({
+    updateTransforms: fields.map(([m, k, by]) => ({
       fieldPath: m + ".`" + statKey(k) + "`",
-      increment: { integerValue: "1" } })),
+      increment: { integerValue: String(by || 1) } })),
   }] };
 }
 
 function stat(q, first) {
   if (!ACCOUNTS) return;
   const env = first ? statEnv() : null;
-  const body = statBody(statFields(q, env),
-    statDay(Date.now()));
+  statSend(statBody(statFields(q, env),
+    statDay(Date.now())));
+}
+
+// The time read, to Firestore only (not
+// GoatCounter: its plan counts each event): min
+// minutes of the part read, added to its count in
+// the map t of stats/<day> (READ_SEND in
+// js/part.js; firestore.rules takes 1 to 10).
+// m "a": the minutes heard, read aloud, in the
+// map a (ttsFlush() in js/tts.js)
+function readStat(part, min, m = "t") {
+  if (!ACCOUNTS || !STATIC || isBot()
+    || notCounted()) return;
+  statSend(statBody([[m, part, min]],
+    statDay(Date.now())));
+}
+
+function statSend(body) {
   try {
     fetch(STAT_URL, { method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
       keepalive: true }).catch(() => {});
   } catch (e) {}
+}
+
+// A message to the site's author: the error
+// report of the reader, sent from the site
+// (reportError() in js/reader.js). A new document
+// of messages/ in Firestore, its time set by the
+// server, with the uid of the reader who sent it:
+// only a reader signed in may write one, only the
+// admin reads them (/admin; firestore.rules,
+// message()). A wish (a book or translation a
+// reader asks for, wishBox() in js/home.js) may
+// come from a guest too, with no uid, and an
+// e-mail to write back to. The longest each field
+// may be, as in the rules:
+const MSG_MAX = { text: 5000, page: 500, lang: 8,
+  email: 200 };
+const MSG_KINDS = ["msg", "error", "wish"];
+
+// the request (documents:commit) that saves m
+// ({text, page, kind, email}) as messages/<id>,
+// sent by uid (none: a guest); only a new one
+// (exists: false); an e-mail with a wish only
+function msgBody(m, id, uid) {
+  const fields = { kind: { stringValue:
+    MSG_KINDS.includes(m.kind) ? m.kind : "msg" } };
+  if (uid) fields.uid = { stringValue: uid };
+  if (m.kind !== "wish") m = { ...m, email: "" };
+  for (const [k, most] of Object.entries(MSG_MAX)) {
+    const v = String(m[k] || "").trim()
+      .slice(0, most);
+    if (v) fields[k] = { stringValue: v };
+  }
+  return { writes: [{
+    update: { name: STAT_DOCS + "/messages/" + id,
+      fields },
+    currentDocument: { exists: false },
+    updateTransforms: [{ fieldPath: "t",
+      setToServerValue: "REQUEST_TIME" }],
+  }] };
+}
+
+// a new document's id: 20 letters and digits
+function msgId() {
+  const abc = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+    + "abcdefghijklmnopqrstuvwxyz0123456789";
+  const r = crypto.getRandomValues(new Uint8Array(20));
+  return Array.from(r, (x) => abc[x % abc.length])
+    .join("");
+}
+
+// send m as the reader signed in (call() in
+// js/account.js); true once it is saved
+async function sendMessage(m) {
+  if (!signedIn()) return false;
+  try {
+    await need("account");
+    await accountReady();
+    const user = acc.auth.currentUser;
+    if (!user) return false;
+    await call("POST", ":commit", msgBody({
+      lang: LANG, ...m }, msgId(), user.uid));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+// send a wish: as the reader signed in, else as a
+// guest (no account, no uid); true once saved
+async function sendWish(m) {
+  if (!ACCOUNTS) return false;
+  m = { ...m, kind: "wish" };
+  if (signedIn()) return sendMessage(m);
+  try {
+    const r = await fetch(STAT_URL, {
+      method: "POST",
+      headers: { "Content-Type":
+        "application/json" },
+      body: JSON.stringify(msgBody({ lang: LANG,
+        ...m }, msgId(), "")) });
+    return r.ok;
+  } catch (e) {
+    return false;
+  }
 }
 
 // The site's own people are not counted: the
@@ -790,7 +1001,7 @@ function localPut(name, d) {
 // key was changed here (t) and last sent or taken
 // (up), times in ms.
 const SYNCED = ["nxgir-marks:", "nxgir-read:",
-  "nxgir-stars", "nxgir-searches"];
+  "nxgir-stars", "nxgir-searches", "nxgir-log:"];
 const SYNC_KEY = "nxgir-sync";
 
 function syncState() {
@@ -847,6 +1058,67 @@ function changed(key) {
       JSON.stringify(s));
   } catch (e) {}
   if (afterChange) afterChange();
+}
+
+// -- the reader's own log (/me, js/me.js) --
+// The time read (tick() in js/part.js), by the
+// reader's own day and hour and by part, a key a
+// month: nxgir-log:2026-12 = {device: {day: {hour:
+// {part: seconds}}}}. Each browser adds to its own
+// device only (DEVICE_KEY, kept here, not synced),
+// so the counts only grow and two copies are
+// joined by the larger of each (mergeValue() in
+// js/account.js). Marked changed every LOG_SEND
+// seconds read and when the page is hidden
+// (logFlush()); sent seldom (SEND_LAZY in
+// js/account.js).
+const LOG_PRE = "nxgir-log:";
+const DEVICE_KEY = "nxgir-device";
+const LOG_SEND = 300;
+const logUnsent = new Set();
+let logSec = 0;
+
+function deviceId() {
+  let id = localStorage.getItem(DEVICE_KEY);
+  if (!id) {
+    id = Math.random().toString(36).slice(2, 10);
+    localStorage.setItem(DEVICE_KEY, id);
+  }
+  return id;
+}
+
+// "2026-12": the month of a Date, in the
+// reader's own time
+function logMonth(d) {
+  return d.getFullYear() + "-"
+    + String(d.getMonth() + 1).padStart(2, "0");
+}
+
+function logRead(part, sec, now = new Date()) {
+  const key = LOG_PRE + logMonth(now);
+  try {
+    const all = JSON.parse(
+      localStorage.getItem(key) || "{}");
+    const dev = deviceId();
+    const days = all[dev] || (all[dev] = {});
+    const d = now.getDate();
+    const hours = days[d] || (days[d] = {});
+    const hr = now.getHours();
+    const parts = hours[hr] || (hours[hr] = {});
+    parts[part] = (parts[part] || 0) + sec;
+    localStorage.setItem(key, JSON.stringify(all));
+  } catch (e) {
+    return; // nowhere to keep it
+  }
+  logUnsent.add(key);
+  logSec += sec;
+  if (logSec >= LOG_SEND) logFlush();
+}
+
+function logFlush() {
+  for (const k of logUnsent) changed(k);
+  logUnsent.clear();
+  logSec = 0;
 }
 
 // {marks, notes} of the open book, each with "at":
@@ -1161,14 +1433,15 @@ function enc(name) {
 function show(...kids) {
   // (replaceChildren would write null as "null")
   main.replaceChildren(
-    ...withSearch(kids), siteFooter());
+    ...withHub(withSearch(kids)), siteFooter());
   window.scrollTo(0, 0);
 }
 
 // a page without the footer (the Library: its
 // lists go on to the bottom of the screen)
 function showBare(...kids) {
-  main.replaceChildren(...withSearch(kids));
+  main.replaceChildren(
+    ...withHub(withSearch(kids)));
   window.scrollTo(0, 0);
 }
 
@@ -1201,6 +1474,8 @@ function siteFooter() {
         t("foot.join")),
       " · ",
       h("a", { href: "/news" }, t("nav.news")),
+      " · ",
+      h("a", { href: "/privacy" }, t("nav.privacy")),
       " · ",
       h("a", { href: REPO }, "GitHub"),
       offlineLink()),

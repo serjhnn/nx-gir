@@ -347,6 +347,18 @@ function contactTable() {
     h("ul", {}, contactRows().map(tile)));
 }
 
+// reading aloud (notes/tts.md): where the voice and
+// eSpeak NG come from; names, not words to translate
+const VOICE_LINKS = [
+  ["davit312/piper-TTS-Armenian",
+    "https://huggingface.co/davit312/piper-TTS-Armenian"],
+  ["Piper: hy_AM-gor-medium",
+    "https://huggingface.co/rhasspy/piper-voices/"
+    + "tree/main/hy/hy_AM/gor/medium"],
+  ["eSpeak NG",
+    "https://github.com/espeak-ng/espeak-ng"],
+];
+
 function aboutPage(at) {
   document.title = t("ab.title") + " · " + NAME;
   const contacts = contactTable();
@@ -357,7 +369,15 @@ function aboutPage(at) {
       { behavior: "smooth", block: "start" }));
   const part = (k) => h("li", {},
     h("h2", {}, t("ab." + k + ".h")),
-    h("p", {}, named(t("ab." + k + ".t"))));
+    h("p", {}, named(t("ab." + k + ".t"))),
+    k === "privacy" ? h("p", {},
+      h("a", { href: "/privacy" },
+        t("ab.privacy.more"))) : null,
+    // the voice's and eSpeak's sources (their
+    // licenses ask for them)
+    k === "voice" ? h("p", { class: "ab-links" },
+      ...VOICE_LINKS.map(([name, href]) =>
+        h("a", { href, lang: "en" }, name))) : null);
   show(
     h("p", { class: "crumbs" },
       h("a", { href: "/" }, t("home"))),
@@ -367,7 +387,8 @@ function aboutPage(at) {
     devBanner(),
     h("ul", { class: "features" },
       ["what", "name", "do", "open",
-        "privacy"].map(part)),
+        TTS_ON ? "voice" : "", "privacy"]
+        .filter(Boolean).map(part)),
     h("p", { class: "cta" },
       h("a", { class: "cta-main", href: "/contribute" },
         t("foot.join")),
@@ -375,6 +396,27 @@ function aboutPage(at) {
     contacts);
   // from the footer: straight to the contacts
   if (at === "contacts") contacts.scrollIntoView();
+}
+
+// /privacy: what the site and the app keep about
+// the reader (Google Play asks for this page); the
+// site's part is the About page's "Your data"
+function privacyPage() {
+  document.title = t("pv.title") + " · " + NAME;
+  const text = (k) => k === "site"
+    ? t("ab.privacy.t") : t("pv." + k + ".t");
+  const part = (k) => h("li", {},
+    h("h2", {}, t("pv." + k + ".h")),
+    h("p", {}, named(text(k))));
+  show(
+    h("p", { class: "crumbs" },
+      h("a", { href: "/" }, t("home"))),
+    h("h1", {}, t("pv.title")),
+    h("p", { class: "sub" }, named(t("pv.sub"))),
+    h("ul", { class: "features" },
+      ["app", "site", "other", "delete",
+        "change"].map(part)),
+    contactTable());
 }
 
 // -- announcements --

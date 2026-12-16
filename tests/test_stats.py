@@ -75,6 +75,8 @@ console.log(JSON.stringify({
     { back: true, tz: "", w: 1500, ref: "" }),
   day: statDay(Date.UTC(2026, 11, 9, 21, 0)),
   body: statBody([["p", "/en/a b"]], "2026-12-09"),
+  time: statBody([["t", "a/01.txt", 7]],
+    "2026-12-09"),
 }));
 """
     )
@@ -109,6 +111,103 @@ console.log(JSON.stringify({
             "increment": {"integerValue": "1"},
         }
     ]
+    w = got["time"]["writes"][0]
+    assert w["updateTransforms"] == [
+        {
+            "fieldPath": "t.`a%2F01.txt`",
+            "increment": {"integerValue": "7"},
+        }
+    ]
+
+
+def test_read_flush():
+    # the minutes read sent: every READ_SEND, the
+    # rest (a whole minute) when left
+    js = web_js()
+    src = (
+        const(js, "READ_SEND")
+        + "let unsent = { name: '', sec: 0 };\n"
+        + "const sent = [];\n"
+        + "const readStat = (p, m) => sent.push([p, m]);\n"
+        + fn(js, "readFlush")
+        + r"""
+const out = {};
+unsent = { name: "a", sec: 590 };
+readFlush(false);
+out.early = sent.length;
+unsent.sec = 610;
+readFlush(false);
+out.ten = sent.slice();
+out.left = unsent.sec;
+unsent.sec = 130;
+readFlush(true);
+unsent.sec += 30;
+readFlush(true);
+out.all = sent.slice(1);
+out.rest = unsent.sec;
+console.log(JSON.stringify(out));
+"""
+    )
+    got = json.loads(node(src))
+    assert got["early"] == 0
+    assert got["ten"] == [["a", 10]]
+    assert got["left"] == 10
+    # 130 s: 2 min sent, 10 s kept; +30: 40 s, kept
+    assert got["all"] == [["a", 2]]
+    assert got["rest"] == 40
+
+
+def test_tts_heard():
+    # the seconds of voice played, per part, sent
+    # as the minutes read are, in the map a
+    js = web_js()
+    src = (
+        const(js, "READ_SEND")
+        + "let heard = { name: '', sec: 0 };\n"
+        + "const sent = [];\n"
+        + "const readStat = (p, m, k) =>"
+        + " sent.push([p, m, k]);\n"
+        + "const T = { name: 'a', ctx:"
+        + " { currentTime: 0 } };\n"
+        + fn(js, "ttsHeard")
+        + fn(js, "ttsFlush")
+        + r"""
+const out = {};
+const src = (len, t0) => ({ buffer:
+  { duration: len }, t0 });
+// a sentence of 8 s played whole, ended late
+T.ctx.currentTime = 9;
+ttsHeard(src(8, 0));
+// one of 5 s stopped after 2 s
+T.ctx.currentTime = 11;
+ttsHeard(src(5, 9));
+out.sec = heard.sec;
+// 9 min 59 s: not yet; past 10 min: sent
+heard.sec = 599;
+ttsFlush(false);
+out.early = sent.length;
+T.ctx.currentTime = 20;
+ttsHeard(src(4, 16));
+out.ten = sent.slice();
+// another part: the first's rest is sent
+heard.sec = 70;
+T.name = "b";
+ttsHeard(src(3, 17));
+out.other = sent.slice(1);
+out.now = [heard.name, heard.sec];
+// a stop before it began counts nothing
+ttsHeard(src(3, 20));
+out.none = heard.sec;
+console.log(JSON.stringify(out));
+"""
+    )
+    got = json.loads(node(src))
+    assert got["sec"] == 10
+    assert got["early"] == 0
+    assert got["ten"] == [["a", 10, "a"]]
+    assert got["other"] == [["a", 1, "a"]]
+    assert got["now"] == ["b", 3]
+    assert got["none"] == 3
 
 
 def test_same_project_and_maps():
@@ -117,10 +216,10 @@ def test_same_project_and_maps():
     assert m and f'FB_PROJECT = "{m[1]}"' in js
     rules = RULES.read_text("utf-8")
     maps = re.search(
-        r"const VF_MAPS = \[(.*?)\];", js
+        r"const VF_MAPS = \[(.*?)\];", js, re.S
     ).group(1)
     maps = re.findall(r'"(\w)"', maps)
-    assert maps == ["p", "e", "v", "c", "r", "s"]
+    assert maps == ["p", "e", "v", "c", "r", "s", "b"]
     part = rules.split("function stats(n, o)")[1]
     part = part.split("function one(")[0]
     for x in maps:
@@ -133,7 +232,7 @@ def test_page_sums():
     js = web_js()
     src = (
         "const VF_MAPS = "
-        '["p", "e", "v", "c", "r", "s"];\n'
+        '["p", "e", "v", "c", "r", "s", "b"];\n'
         + "".join(
             fn(js, n)
             for n in [
@@ -142,6 +241,7 @@ def test_page_sums():
                 "vfTotal",
                 "vfTop",
                 "vfFar",
+                "vfUtc",
                 "vfCountries",
             ]
         )
@@ -156,7 +256,8 @@ const doc = { fields: {
     "%2Fread%2Fa%2F5min": n(4) } } },
   c: { mapValue: { fields: {
     "Asia%2FYerevan": n(5), "Europe%2FKiev": n(1),
-    "Mars%2FBase": n(2) } } },
+    "Mars%2FBase": n(2), "Etc%2FUTC": n(3),
+    "UTC": n(1) } } },
   k: { mapValue: { fields: {} } } } };
 const a = vfRead(doc);
 const sum = vfSum([a, vfRead(null), a]);
@@ -180,7 +281,12 @@ console.log(JSON.stringify({ a, sum,
             "min": {"5": {"a": 8}},
         },
     }
-    assert got["cc"] == [["AM", 10], ["", 4], ["UA", 2]]
+    assert got["cc"] == [
+        ["AM", 10],
+        ["UTC", 8],
+        ["", 4],
+        ["UA", 2],
+    ]
 
 
 def test_read_time():
@@ -212,6 +318,39 @@ console.log(JSON.stringify({
     assert got["none"] == [0, 0]
     # a, b: 60; c: 30; d: 5
     assert got["parts"] == [155, 4]
+
+
+def test_book_times():
+    # the time read a book: its parts' times added
+    # up, each part's marks apart (readTime())
+    js = web_js()
+    src = (
+        fn(js, "readTime")
+        + fn(js, "bookTimes")
+        + r"""
+const of = (p) => p.startsWith("x/") ? "x"
+  : p === "y" ? "y" : null;
+console.log(JSON.stringify(bookTimes({
+  1: { "x/1": 1, "x/2": 1, y: 2, z: 1 },
+  5: { "x/1": 1, "x/2": 1, y: 1 },
+  15: { "x/2": 1 } }, of)),
+  JSON.stringify(bookTimes({}, of,
+    { "x/1": 30, "x/3": 4, y: 50, w: 2 })));
+"""
+    )
+    marks, exact = node(src).split()
+    # x/1: 5; x/2: 15; y: 2 + 4; z: 1
+    assert json.loads(marks) == [
+        ["x", 20],
+        ["y", 6],
+        ["z", 1],
+    ]
+    # the minutes sent, added up by book
+    assert json.loads(exact) == [
+        ["y", 50],
+        ["x", 34],
+        ["w", 2],
+    ]
 
 
 def load_zones():
@@ -344,6 +483,24 @@ async function read(uid) {
   out.old = await commit(body([["p", "/a"]],
     "2020-01-01"));
   out.lie = await commit(lie);
+  const part = "grabar/a/01.txt";
+  out.t10 = await commit(statBody([["t", part, 10]],
+    today));
+  out.t3 = await commit(statBody([["t", part, 3]],
+    today));
+  out.t11 = await commit(statBody([["t", part, 11]],
+    today));
+  out.tneg = await commit(statBody([["t", part, -1]],
+    today));
+  out.t2 = await commit(statBody([["t", part, 2],
+    ["t", "b", 1]], today));
+  // the minutes heard (read aloud): as t
+  out.a5 = await commit(statBody([["a", part, 5]],
+    today));
+  out.a11 = await commit(statBody([["a", part, 11]],
+    today));
+  // a crawler, by its kind
+  out.bot = await commit(body([["b", "google"]]));
   out.set = await commit({ writes: [{ update: {
     name: STAT_DOCS + "/stats/" + today,
     fields: { p: { mapValue: { fields: {} } } } } }] });
@@ -352,6 +509,8 @@ async function read(uid) {
   const [st, f] = await read(ADMIN);
   out.admin = st;
   out.p = f.p.mapValue.fields;
+  out.t = f.t.mapValue.fields;
+  out.a = f.a.mapValue.fields;
   console.log(JSON.stringify(out));
 })();
 """
@@ -361,16 +520,81 @@ def test_rules(emulator):
     js = web_js()
     src = stat_src() + const(js, "ADMIN") + RULES_JS
     got = json.loads(node(src, None, emulator))
-    ok = ["page", "again", "visit", "event", "admin"]
-    for k in ok:
+    ok = ["page", "again", "visit", "event", "admin", "bot"]
+    for k in ok + ["t10", "t3", "a5"]:
         assert got[k] == 200, k
-    for k in ["by2", "two", "map", "old", "lie", "set"]:
+    bad = ["by2", "two", "map", "old", "lie", "set"]
+    for k in bad + ["t11", "tneg", "t2", "a11"]:
         assert got[k] == 403, k
+    # the minutes read: 10 and 3
+    assert got["t"] == {
+        "grabar%2Fa%2F01.txt": {"integerValue": "13"}
+    }
+    assert got["a"] == {
+        "grabar%2Fa%2F01.txt": {"integerValue": "5"}
+    }
     assert got["anon"] == got["other"] == 403
     assert got["p"] == {
         "%2Fen%2Fx": {"integerValue": "2"},
         "%2Fhy%2F": {"integerValue": "1"},
     }
+
+
+def test_bot_kind():
+    # crawlers by their user agent, counted apart
+    js = web_js()
+    src = (
+        const(js, "BOTS")
+        + fn(js, "botKind")
+        + r"""
+const chrome = "Mozilla/5.0 (Linux; Android 14)"
+  + " AppleWebKit/537.36 (KHTML, like Gecko)"
+  + " Chrome/131.0 Mobile Safari/537.36";
+console.log(JSON.stringify([
+  botKind(chrome, false),
+  botKind("Mozilla/5.0 (Windows NT 10.0)"
+    + " Firefox/133.0", undefined),
+  botKind(chrome, true),
+  botKind("Mozilla/5.0 (compatible;"
+    + " Googlebot/2.1; +http://www.google.com/"
+    + "bot.html)", false),
+  botKind(chrome.replace("Chrome",
+    "HeadlessChrome"), false),
+  botKind("Mozilla/5.0 (compatible;"
+    + " YandexBot/3.0)", false),
+  botKind("TelegramBot (like TwitterBot)", false),
+  botKind("Mozilla/5.0 AppleWebKit/537.36;"
+    + " compatible; GPTBot/1.2", false),
+  botKind("SomeCrawler/1.0", false),
+  botKind("", false),
+]));
+"""
+    )
+    assert json.loads(node(src)) == [
+        "",
+        "",
+        "headless",
+        "google",
+        "headless",
+        "yandex",
+        "preview",
+        "ai",
+        "other",
+        "",
+    ]
+
+
+def test_bot_keys():
+    js = web_js()
+    ui = (ROOT / "web" / "i18n.js").read_text("utf-8")
+    kinds = re.findall(
+        r'^  \["(\w+)", "', const(js, "BOTS"), re.M
+    )
+    assert "google" in kinds and "other" in kinds
+    keys = ["vf.bots", "vf.utc"]
+    keys += ["vf.bot." + k for k in kinds]
+    for key in keys:
+        assert ui.count(f'"{key}":') == 3, key
 
 
 def test_visit_counted_once_drawn_or_left():
@@ -638,3 +862,232 @@ def test_view_rules(emulator):
     assert got["all"] == got["again"] == 200
     for k in ["map", "two", "p", "old", "read"]:
         assert got[k] == 403, k
+
+
+# -- messages (sendMessage() in web/js/core.js) --
+
+
+def msg_src():
+    js = web_js()
+    return (
+        stat_src()
+        + const(js, "ADMIN")
+        + const(js, "MSG_MAX")
+        + const(js, "MSG_KINDS")
+        + fn(js, "msgBody")
+    )
+
+
+def test_message_body():
+    src = (
+        msg_src()
+        + r"""
+const long = "x".repeat(6000);
+console.log(JSON.stringify([
+  msgBody({ text: " hi ", page: "", kind: "msg",
+    lang: "en", name: "x" }, "a1", "u1"),
+  msgBody({ text: long, kind: "spam" }, "a2", "u1"),
+  msgBody({ text: "a book", kind: "wish",
+    email: " a@b.c " }, "a3", ""),
+  msgBody({ text: "x", email: "a@b.c" }, "a4",
+    "u1"),
+]));
+"""
+    )
+    a, b, c, d = json.loads(node(src))
+    w = a["writes"][0]
+    assert w["update"]["name"].endswith(
+        "/documents/messages/a1"
+    )
+    # trimmed; an empty field or one not known
+    # left out; the sender's uid
+    assert w["update"]["fields"] == {
+        "kind": {"stringValue": "msg"},
+        "uid": {"stringValue": "u1"},
+        "text": {"stringValue": "hi"},
+        "lang": {"stringValue": "en"},
+    }
+    assert w["currentDocument"] == {"exists": False}
+    assert w["updateTransforms"] == [
+        {
+            "fieldPath": "t",
+            "setToServerValue": "REQUEST_TIME",
+        }
+    ]
+    f = b["writes"][0]["update"]["fields"]
+    # a kind not known is a message; cut to fit
+    assert f["kind"] == {"stringValue": "msg"}
+    assert len(f["text"]["stringValue"]) == 5000
+    # a guest's wish: no uid, the e-mail given
+    assert c["writes"][0]["update"]["fields"] == {
+        "kind": {"stringValue": "wish"},
+        "text": {"stringValue": "a book"},
+        "email": {"stringValue": "a@b.c"},
+    }
+    # an e-mail with a wish only
+    f = d["writes"][0]["update"]["fields"]
+    assert "email" not in f
+
+
+MSG_JS = r"""
+const B = process.argv[1] + "/v1/" + STAT_DOCS;
+function jwt(uid) {
+  const e = (o) => Buffer.from(JSON.stringify(o))
+    .toString("base64url");
+  return "Bearer " + e({ alg: "none" }) + "."
+    + e({ sub: uid, user_id: uid, iat: 1,
+      exp: 9e9, aud: FB_PROJECT,
+      iss: "https://securetoken.google.com/"
+        + FB_PROJECT }) + ".";
+}
+async function commit(b, uid = "ann") {
+  const r = await fetch(B + ":commit", {
+    method: "POST",
+    headers: { "Content-Type": "application/json",
+      ...(uid ? { Authorization: jwt(uid) } : {}) },
+    body: JSON.stringify(b) });
+  return r.status;
+}
+async function get(path, uid, method = "GET") {
+  const r = await fetch(B + "/" + path, { method,
+    headers: uid ? { Authorization: jwt(uid) }
+      : {} });
+  return r.status;
+}
+const m = { text: "hello", page: "/en/read/a",
+  lang: "en", kind: "error" };
+const body = (id, uid = "ann") => msgBody(m, id, uid);
+(async () => {
+  const out = {};
+  out.ok = await commit(body("m1"));
+  out.msg = await commit(msgBody({ ...m,
+    kind: "msg" }, "m2", "ann"));
+  // not signed in; as another reader
+  out.guest = await commit(body("m8"), "");
+  out.as = await commit(body("m9", "bob"));
+  // the same id again: not over another
+  out.again = await commit(body("m1"));
+  out.empty = await commit(msgBody({ kind: "msg" },
+    "m3", "ann"));
+  const big = body("m4");
+  big.writes[0].update.fields.text.stringValue =
+    "x".repeat(5001);
+  out.big = await commit(big);
+  const extra = body("m5");
+  extra.writes[0].update.fields.reply =
+    { stringValue: "a@b.c" };
+  out.extra = await commit(extra);
+  const when = body("m6");
+  when.writes[0].updateTransforms = [];
+  when.writes[0].update.fields.t =
+    { timestampValue: "2020-01-01T00:00:00Z" };
+  out.when = await commit(when);
+  const kind = body("m7");
+  kind.writes[0].update.fields.kind.stringValue =
+    "x";
+  out.kind = await commit(kind);
+  // a wish: from a guest, with an e-mail or not;
+  // signed in, as themself only
+  const w = { text: "a book", kind: "wish",
+    email: "a@b.c" };
+  out.wish = await commit(msgBody(w, "w1", ""),
+    "");
+  out.wish2 = await commit(msgBody({ ...w,
+    email: "" }, "w2", ""), "");
+  out.wishme = await commit(msgBody(w, "w3",
+    "ann"));
+  out.wishas = await commit(msgBody(w, "w4",
+    "bob"));
+  const long = msgBody(w, "w5", "");
+  long.writes[0].update.fields.email.stringValue =
+    "x".repeat(201);
+  out.wishbig = await commit(long, "");
+  const mail = body("w6");
+  mail.writes[0].update.fields.email =
+    { stringValue: "a@b.c" };
+  out.mail = await commit(mail);
+  out.anon = await get("messages/m1", "");
+  out.own = await get("messages/m1", "ann");
+  out.list = await get("messages", "ann");
+  out.admin = await get("messages/m1", ADMIN);
+  out.alist = await get("messages", ADMIN);
+  out.odel = await get("messages/m2", "ann",
+    "DELETE");
+  out.adel = await get("messages/m2", ADMIN,
+    "DELETE");
+  console.log(JSON.stringify(out));
+})();
+"""
+
+
+def test_message_rules(emulator):
+    got = json.loads(
+        node(msg_src() + MSG_JS, None, emulator)
+    )
+    good = ["ok", "msg", "admin", "alist", "adel"]
+    good += ["wish", "wish2", "wishme"]
+    for k in good:
+        assert got[k] == 200, k
+    bad = ["guest", "as", "again", "empty", "big"]
+    bad += ["wishas", "wishbig", "mail"]
+    bad += ["extra", "when", "kind", "anon", "own"]
+    bad += ["list", "odel"]
+    for k in bad:
+        assert got[k] in (403, 409), k
+
+
+def test_finished_days_kept_in_the_browser():
+    from test_account import consts, functions
+
+    js = web_js()
+    src = (
+        r"""
+const store = new Map();
+const localStorage = {
+  getItem: (k) => store.has(k) ? store.get(k) : null,
+  setItem: (k, v) => store.set(k, String(v)),
+};
+const asked = [];
+const need = async () => {};
+async function call(method, path, body) {
+  asked.push(...body.documents);
+  return body.documents.map((name) =>
+    name.includes("stats/") ? { found: { name,
+      fields: { p: { mapValue: { fields: {
+        "%2F": { integerValue: "3" } } } } } } }
+      : { missing: name });
+}
+"""
+        + consts(js, "YEREVAN", "VIEW_MAPS", "VF_MAPS")
+        + "const DOCS = 'D/';\n"
+        + "const VF_KEPT = 'nxgir-vf-kept';\n"
+        + functions(js, "statDay", "vfRead", "vfLoad")
+        + r"""
+(async () => {
+  const day = (n) => statDay(Date.now() - n * 864e5);
+  const days = [day(5), day(4), day(1), day(0)];
+  const one = await vfLoad(days);
+  const first = asked.length;
+  asked.length = 0;
+  const two = await vfLoad(days);
+  console.log(JSON.stringify({ first,
+    second: asked.length,
+    same: JSON.stringify(one) === JSON.stringify(two),
+    p: two[0].p }));
+})();
+"""
+    )
+    got = json.loads(node(src))
+    per = 1 + len(
+        re.findall(
+            r'"\w+"',
+            re.search(
+                r"const VIEW_MAPS = \[(.*?)\]", js, re.S
+            ).group(1),
+        )
+    )
+    assert got["first"] == 4 * per
+    # yesterday and today only
+    assert got["second"] == 2 * per
+    assert got["same"] is True
+    assert got["p"] == {"/": 3}

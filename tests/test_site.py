@@ -399,6 +399,11 @@ def test_searchable(built):
     ab = (out / "ru/about/index.html").read_text("utf-8")
     assert "Сергей Оганян" in ab
     assert f"{bs.SITE}/en/about/" in sm
+    # the privacy policy, a page Google Play links
+    for lang in ("hy", "en", "ru"):
+        pv = out / lang / "privacy/index.html"
+        assert 'hreflang="ru"' in pv.read_text("utf-8")
+    assert f"{bs.SITE}/en/privacy/" in sm
     # none of these are saved for offline
     off = json.loads((out / "offline.json").read_text())
     saved = [f[0] for f in off["files"]]
@@ -979,6 +984,11 @@ def test_app_copy(tmp_path, built):
         assert not (app / n).exists()
     for x in bs.LANGS:
         assert not (app / x).exists()
+    # edge to edge in the app only
+    page = (app / "index.html").read_text("utf-8")
+    assert "viewport-fit=cover" in page
+    site = (out / "index.html").read_text("utf-8")
+    assert "viewport-fit=cover" not in site
     js = (app / "static.js").read_text("utf-8")
     assert "NXGIR_STATIC = true" in js
     assert "NXGIR_BUILD" in js

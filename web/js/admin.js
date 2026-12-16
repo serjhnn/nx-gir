@@ -3,6 +3,7 @@
 // keeps the readers' profiles to the admin is
 // firebase/firestore.rules (the same uid there);
 // this page only hides itself from others. On it:
+// the messages sent from the site (messages/),
 // the visit counter's totals (data/visits.json),
 // the readers who signed in (profiles/<uid>,
 // written by profileSend() in js/account.js) and
@@ -164,6 +165,120 @@ async function adminUsers(list) {
     ol);
 }
 
+// -- messages --
+// Write to us and the reader's error reports
+// (sendMessage() in js/core.js): messages/<id>.
+// The time this browser last showed them is kept
+// in it, to mark the newer ones.
+const AD_SEEN = "nxgir-ad-seen";
+
+// every message, the newest first: [{id, text,
+// page, lang, kind, uid, t}]
+async function adminMessages() {
+  await need("account");
+  const out = [];
+  let page = "";
+  do {
+    const d = await call("GET",
+      "messages?pageSize=300" + (page
+        ? "&pageToken=" + encodeURIComponent(page)
+        : ""));
+    for (const doc of d.documents || []) {
+      out.push(adminMessage(doc));
+    }
+    page = d.nextPageToken || "";
+  } while (page);
+  return out.sort((a, b) => b.t - a.t);
+}
+
+// a document of messages/ as Firestore's REST API
+// gives it
+function adminMessage(doc) {
+  const f = doc.fields || {};
+  const s = (k) => (f[k] && f[k].stringValue) || "";
+  const at = f.t && f.t.timestampValue;
+  return { id: doc.name.split("/").pop(),
+    text: s("text"), page: s("page"),
+    lang: s("lang"), kind: s("kind") || "msg",
+    uid: s("uid"), email: s("email"),
+    t: at ? Date.parse(at) : 0 };
+}
+
+// who sent a message: their name and e-mail (a
+// link to write back), else their uid; a guest's
+// wish: the e-mail they gave, if any
+function adminSender(uid, p, email) {
+  const mail = (e) => h("a", { href: "mailto:"
+    + e }, e);
+  if (!uid) {
+    return email ? h("p", { class: "ad-who" },
+      mail(email)) : null;
+  }
+  return h("p", { class: "ad-who" },
+    p && p.name ? h("b", {}, p.name) : null,
+    p && p.name && p.email ? " · " : null,
+    p && p.email ? h("a", { href: "mailto:"
+      + p.email }, p.email) : null,
+    !p ? h("code", {}, uid) : null);
+}
+
+// the messages' card: the new ones marked, each
+// with who (their profile, by uid: people, a list
+// of adminProfiles(), or an error), when, where
+// from, and a button that deletes it
+async function adminInbox(list, people) {
+  await need("visits");
+  let seen = 0;
+  try {
+    seen = Number(localStorage.getItem(AD_SEEN)) || 0;
+    localStorage.setItem(AD_SEEN, String(Date.now()));
+  } catch (e) {}
+  const fresh = list.filter((m) => m.t > seen).length;
+  const who = new Map(Array.isArray(people)
+    ? people.map((p) => [p.uid, p]) : []);
+  const ol = h("ol", { class: "ad-msgs" });
+  const item = (m) => {
+    const del = h("button", { type: "button",
+      class: "icon-btn" }, t("delete"));
+    const li = h("li", { class: m.t > seen
+      ? "is-new" : null },
+    h("p", { class: "ad-msg-head" },
+      h("span", { class: "ad-kind" },
+        t("ad.kind." + m.kind)),
+      h("small", {}, adminDay(m.t) + " "
+        + (m.t ? new Date(m.t).toTimeString()
+          .slice(0, 5) : "")
+        + (m.lang ? " · " + m.lang : ""))),
+    adminSender(m.uid, who.get(m.uid), m.email),
+    m.uid && m.email ? h("p", { class: "ad-who" },
+      h("a", { href: "mailto:" + m.email },
+        m.email)) : null,
+    h("p", { class: "ad-msg-text" }, m.text),
+    m.page ? h("p", {}, h("small", {},
+      m.page.startsWith("http")
+        ? h("a", { href: m.page }, m.page)
+        : m.page)) : null,
+    h("div", { class: "actions" }, del));
+    del.addEventListener("click", async () => {
+      if (!confirm(t("delete") + "?")) return;
+      del.disabled = true;
+      try {
+        await call("DELETE", "messages/" + m.id);
+        li.remove();
+      } catch (e) {
+        del.disabled = false;
+      }
+    });
+    return li;
+  };
+  ol.append(...list.map(item));
+  return h("section", { class: "vs-sec" },
+    termHead(t("ad.msgs"), fresh
+      ? t("ad.newmsgs", fresh) : null),
+    list.length ? ol : h("p", { class: "empty" },
+      t("ad.nomsgs")));
+}
+
 // the visits' card: the totals of data/visits.json
 // and a link to all of it (/visits)
 async function adminVisits(v) {
@@ -239,10 +354,17 @@ async function adminPage() {
         h("code", {}, user.uid)) : null);
     return;
   }
-  const [v, list] = await Promise.all([
+  const [v, list, msgs] = await Promise.all([
     api("visits").catch(() => null),
-    adminProfiles().catch((e) => e)]);
+    adminProfiles().catch((e) => e),
+    adminMessages().catch((e) => e)]);
   show(...head, h("div", { class: "term ad" },
+    msgs instanceof Error
+      ? h("section", { class: "vs-sec" },
+        h("div", { class: "term-head" },
+          h("h2", {}, t("ad.msgs"))),
+        note(t("ad.fail", msgs.message)))
+      : await adminInbox(msgs, list),
     await adminVisits(v),
     list instanceof Error
       ? h("section", { class: "vs-sec" },

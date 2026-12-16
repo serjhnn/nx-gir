@@ -316,15 +316,12 @@ function linkButton() {
 }
 
 // -- reporting an error --
-// No server to send it to: the report opens as a
-// new issue on GitHub, filled in, for the reader
-// to look over and send
+// A reader signed in sends it from the site to its
+// author (sendMessage() in js/core.js; read on
+// /admin); on the published site only (ACCOUNTS).
 
-const ISSUES = "https://github.com/serjhnn/nx-gir"
-  + "/issues/new";
-
-// the address of the issue; info: {name, par, line,
-// quote, fix, comment, link}
+// the report's title and text; info: {name, par,
+// line, quote, fix, comment, link}
 // REPORT-START
 function reportText(info) {
   const tr = info.name.startsWith("ashkharhabar/");
@@ -353,75 +350,81 @@ function reportText(info) {
   };
 }
 
-function reportUrl(info) {
-  const r = reportText(info);
-  const q = new URLSearchParams({
-    title: r.title, body: r.body,
-    labels: r.tr ? "translation" : "grabar-text",
-  });
-  return ISSUES + "?" + q;
-}
-
-// the same report as an email, for those with no
-// GitHub account
-function reportMail(info) {
-  const r = reportText(info);
-  const at = CONTACT.join(String.fromCharCode(64));
-  return "mailto:" + at + "?subject="
-    + encodeURIComponent(r.title) + "&body="
-    + encodeURIComponent(r.body.slice(0, 1500));
-}
 // REPORT-END
 
-// the panel for an error in the chosen sentence
+// the panel for an error in the chosen sentence:
+// signed in, boxes for the correction and a
+// comment, and Send; else how to sign in
 function reportError() {
   const at = R.sel;
   mark(false);
   sentence(true, at);
   const [lo, hi] = lit;
   const quote = wordsOf(lo, hi);
+  const cancel = btn(t("cancel"), () => {
+    sentence(false);
+    choose(at);
+  });
+  const shown = quoteEl("p",
+    "«" + (quote.length > 120
+      ? quote.slice(0, 119) + "…" : quote) + "»");
+  if (!signedIn()) {
+    openPanel(t("r.report"), LANG, shown,
+      h("p", { class: "none" }, t("r.signhow")),
+      h("div", { class: "actions" }, cancel));
+    reveal(spanOf(at));
+    return;
+  }
   const fix = h("textarea", { rows: "4",
     "aria-label": t("r.fix") });
   const note = h("textarea", { rows: "3",
     "aria-label": t("r.comment") });
-  const send = h("a", { class: "icon-btn primary",
-    target: "_blank", rel: "noopener" },
-  t("r.gh"));
-  const mail = h("a", { class: "icon-btn",
-    rel: "noopener" }, t("r.mail"));
-  const refresh = () => {
+  const send = h("button", { type: "button",
+    class: "icon-btn primary" }, t("r.send"));
+  const said = h("p", { class: "msg-said",
+    role: "status" });
+  send.addEventListener("click", async () => {
     const info = {
       name: R.name, par: R.par ? R.par.name : "",
       line: R.wpos[at][0] + 1, quote,
       fix: fix.value.trim(),
       comment: note.value.trim(),
       link: lineLink(at) };
-    send.href = reportUrl(info);
-    mail.href = reportMail(info);
-  };
-  fix.addEventListener("input", refresh);
-  note.addEventListener("input", refresh);
-  refresh();
-  const cancel = btn(t("cancel"), () => {
-    sentence(false);
-    choose(at);
+    if (!info.fix && !info.comment) {
+      said.textContent = t("msg.empty");
+      fix.focus();
+      return;
+    }
+    const r = reportText(info);
+    send.disabled = true;
+    said.textContent = t("msg.sending");
+    const ok = await sendMessage({ kind: "error",
+      text: r.title + "\n\n" + r.body,
+      page: info.link });
+    send.disabled = false;
+    said.textContent = ok ? t("msg.thanks")
+      : t("msg.fail");
+    if (ok) {
+      fix.value = "";
+      note.value = "";
+    }
   });
-  openPanel(t("r.report"), LANG,
-    quoteEl("p",
-      "«" + (quote.length > 120
-        ? quote.slice(0, 119) + "…" : quote) + "»"),
+  openPanel(t("r.report"), LANG, shown,
     h("label", { class: "rep-label" },
       t("r.should"), fix),
     h("label", { class: "rep-label" },
       t("r.note"), note),
-    h("p", { class: "none" }, t("r.ghhow")),
-    h("div", { class: "actions" }, send, mail,
-      cancel));
+    h("p", { class: "none" }, t("r.sitehow")),
+    h("div", { class: "actions" }, send, cancel),
+    said);
   reveal(spanOf(at));
   fix.focus({ preventScroll: true });
 }
 
+// on the published site only: elsewhere a report
+// has nowhere to go
 function reportButton() {
+  if (!ACCOUNTS) return null;
   return btn([icon(ICONS.flag), t("r.report")],
     reportError);
 }
@@ -805,7 +808,9 @@ const view = { size: SIZE, ui: UI_SIZE,
   // the reader's toolbar and the phone's tab bar
   // slide away on scrolling down; by default they
   // stay (/settings)
-  hideBars: false };
+  hideBars: false,
+  // reading aloud: the Listen button (js/tts.js)
+  tts: false };
 try {
   const v = JSON.parse(
     localStorage.getItem("nxgir-view") || "{}");
@@ -833,6 +838,7 @@ try {
   // kept as bars: "hide"; an old hideBars was
   // saved without being chosen, so it is left
   view.hideBars = v.bars === "hide";
+  view.tts = v.tts === true;
 } catch (e) {}
 
 // The paper's texture is noise from SVG filters in
@@ -1015,7 +1021,8 @@ function saveView() {
         full: view.full,
         stacked: view.stacked,
         paged: view.paged,
-        bars: view.hideBars ? "hide" : "fixed" }));
+        bars: view.hideBars ? "hide" : "fixed",
+        tts: view.tts }));
   } catch (e) {}
 }
 
@@ -1051,6 +1058,39 @@ function viewFields(v, o) {
 function tile(k) {
   return { class: "icon-btn tile",
     "data-short": t("r.tile." + k) };
+}
+
+// reading aloud can be turned on here too (the
+// switch Read aloud, ttsRow()) where it can read:
+// the part, or the version beside it, is a
+// translation and the voice is there (TTS_ON).
+// js/tts.js draws the player.
+function ttsCan() {
+  const tr = "ashkharhabar/";
+  const par = R.par && R.par.name;
+  return TTS_ON && Boolean(R.opening)
+    && (R.opening.startsWith(tr)
+      || Boolean(par && par.startsWith(tr)));
+}
+
+function ttsToggle() {
+  setView({ tts: !view.tts });
+  if (view.tts) {
+    need("tts").then(() => ttsMount(), () => {});
+  } else if (window.ttsStop) window.ttsStop();
+}
+
+// Read aloud on or off, the switch of Settings: in
+// the card a row with its name, in the tool row of
+// a wide screen its icon and the switch (style.css)
+function ttsRow() {
+  return btn([icon(ICONS.horn),
+    h("span", { class: "set-name" }, t("set.tts")),
+    h("span", { class: "set-switch",
+      "aria-hidden": "true" })], ttsToggle, {
+    class: "tts-row", role: "switch",
+    "aria-checked": String(view.tts),
+    "aria-label": t("set.tts"), title: t("set.tts") });
 }
 
 function viewTools() {
@@ -1110,6 +1150,7 @@ function viewTools() {
     "aria-pressed": String(view.stacked),
     title: view.stacked ? t("r.stacked")
       : t("r.side") }) : null),
+  ttsCan() ? ttsRow() : null,
   fontPick(),
   // the theme menu joins the row while reading
   themeMenu,

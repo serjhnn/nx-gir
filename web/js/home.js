@@ -41,55 +41,66 @@ function folderRow(item) {
     plural(item.size, item.unit || "book")));
 }
 
-// the top of the home page, as on an e-reader: the
-// book read last, with its cover, where it stopped
-// and a button to go on; null when nothing of the
-// Library was read (items: /api/recent, books:
-// libraryBooks()). A translation is found by its
-// classical text's file
-function continueCard(items, books) {
-  let r = null;
-  let b = null;
-  for (const it of items) {
-    const name = it.name.replace(/^ashkharhabar\//,
-      "grabar/");
-    b = books.find((x) => x.first === name
-      || name.startsWith("grabar/" + x.id + "/"));
-    if (b) {
-      r = it;
-      break;
-    }
-  }
-  if (!r) return null;
-  const pct = r.progress || 0;
-  // a part of a book: "Title · 3/4"
-  const m = / · (\d+)\/(\d+)$/.exec(r.title);
-  const n = m ? +m[1] : 1;
-  const of = m ? +m[2] : 1;
-  const fill = h("span");
-  fill.style.width = Math.round(
-    ((n - 1) * 100 + pct) / of) + "%";
-  const to = "/read/" + enc(r.name);
-  return h("section", { class: "going",
+// the top of the home page: a box to ask for a
+// book or a translation not in the Library, with
+// an e-mail to be told when it comes, if the
+// reader gives one (sendWish() in js/core.js;
+// read on /admin); none where nothing can be
+// sent (no ACCOUNTS: the app, the offline copy)
+function wishBox() {
+  if (!ACCOUNTS) return null;
+  const text = h("textarea", { rows: "3",
+    maxlength: String(MSG_MAX.text),
+    "aria-label": t("wish.text"),
+    placeholder: t("wish.textph") });
+  const mail = h("input", { type: "email",
+    autocomplete: "email",
+    maxlength: String(MSG_MAX.email),
+    "aria-label": t("wish.email"),
+    placeholder: t("wish.emailph") });
+  const send = h("button", { type: "submit",
+    class: "icon-btn primary" }, t("wish.send"));
+  const said = h("p", { class: "msg-said",
+    role: "status" });
+  const form = h("form", { class: "wish",
     lang: LANG },
-  h("a", { class: "going-cover", href: to,
-    tabindex: "-1", "aria-hidden": "true" },
-  bookCover(b)),
-  h("div", { class: "going-text" },
-    h("h2", {}, t("recent.go")),
-    h("p", { class: "going-name", lang: "hy" },
-      b.name),
-    h("p", { class: "going-by", lang: "hy" },
-      b.author || ""),
-    h("span", { class: "progress", role: "img",
-      "aria-label": t("pct.read", pct) }, fill),
-    h("p", { class: "going-at" }, m
-      ? t("home.part", n, of, pct) : pct + "%"),
-    h("p", { class: "going-go" },
-      h("a", { class: "go-btn", href: to },
-        t("nav.continue")),
-      h("a", { href: "/recent" },
-        t("recent.all")))));
+  h("h2", {}, t("wish.title")),
+  h("p", { class: "wish-how" }, t("wish.how")),
+  // no label seen: the box's aria-label and
+  // placeholder say what goes in it
+  text,
+  h("label", { class: "rep-label" },
+    t("wish.email"), mail),
+  h("p", { class: "wish-note" }, t("wish.note")),
+  h("div", { class: "actions" }, send),
+  said);
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msg = text.value.trim();
+    if (!msg) {
+      said.textContent = t("wish.empty");
+      text.focus();
+      return;
+    }
+    if (!mail.checkValidity()) {
+      said.textContent = t("wish.bad");
+      mail.focus();
+      return;
+    }
+    send.disabled = true;
+    said.textContent = t("msg.sending");
+    const ok = await sendWish({ text: msg,
+      email: mail.value.trim(),
+      page: location.pathname });
+    send.disabled = false;
+    said.textContent = ok ? t("wish.thanks")
+      : t("msg.fail");
+    if (ok) {
+      text.value = "";
+      mail.value = "";
+    }
+  });
+  return form;
 }
 
 // how many kinds have a shelf of their own on the
@@ -156,6 +167,19 @@ function homeFind() {
   h("span", { class: "lib-go-arrow",
     "aria-hidden": "true" }, "→"));
   return [go, searchBox("")];
+}
+
+// the site's Instagram, a tile as the Library's
+// at the end of the top page
+const NXGIR_INSTAGRAM =
+  "https://www.instagram.com/nxgir.am";
+
+function instaLink() {
+  return h("a", { class: "lib-go ig-go",
+    href: NXGIR_INSTAGRAM, rel: "noopener me" },
+  icon(ICONS.camera),
+  h("span", {}, t("home.insta")),
+  h("span", { class: "lib-go-arrow" }, "@nxgir.am"));
 }
 
 // one shelf, the books of one kind: a switch for
@@ -465,26 +489,16 @@ function menuLink([href, ic, label]) {
     icon(ICONS[ic]), t(label));
 }
 
-// the welcome above the library: questions a
-// first-time visitor may ask
+// above the library: the newest steps of the
+// timeline, with a link to all of them
 function intro(news) {
-  const qa = (q, ...a) => [h("h3", {}, t(q)),
-    h("p", {}, ...a)];
+  if (!news || !news.length) return null;
   return h("section", { class: "intro" },
-    h("h2", {}, t("intro.hi")),
-    qa("intro.q1", t("intro.a1")),
-    qa("intro.q2", t("intro.a2")),
-    news && news.length ? [
-      h("h3", {}, t("intro.q3")),
-      newsList(news),
-      h("p", { class: "more" },
-        h("a", { href: "/timeline" },
-          t("intro.all")))] : null,
-    qa("intro.q4", t("intro.a4")),
-    qa("intro.q5", t("intro.a5"), mail(), t("dot")),
+    h("h3", {}, t("intro.q3")),
+    newsList(news),
     h("p", { class: "more" },
-      h("a", { href: "/about/contacts" },
-        t("intro.contacts"))));
+      h("a", { href: "/timeline" },
+        t("intro.all"))));
 }
 
 // a tip: a framed note with its label in a pill on
@@ -553,24 +567,17 @@ async function shelf(folder) {
     return;
   }
   const q = encodeURIComponent(folder);
-  const recent = folder ? null
-    : api("recent?n=" + RECENT).catch(() => null);
   // the top page, slow: shown with grey shelves
   // meanwhile (homeWait())
-  let read = null;
-  if (recent) recent.then((r) => { read = r; });
   const want = pageNow();
   const wait = folder ? 0 : setTimeout(() => {
-    if (pageNow() === want) {
-      homeWait(read && read.items.length);
-    }
+    if (pageNow() === want) homeWait();
   }, LIB_WAIT);
   // the most read: only the published copy counts
-  let data, last, lib, most;
+  let data, lib, most;
   try {
-    [data, last, lib, most] = await Promise.all([
+    [data, lib, most] = await Promise.all([
       api("shelf?folder=" + q),
-      recent,
       folder ? null : api("library")
         .catch(() => null),
       folder || !STATIC ? null : api("popular")
@@ -579,8 +586,6 @@ async function shelf(folder) {
     clearTimeout(wait);
   }
   const books = lib ? libraryBooks(lib) : [];
-  const going = folder ? null
-    : continueCard(last ? last.items : [], books);
   const rows = folder ? [] : coverRows(books, most);
   // the top page: its top bar is pinned (CSS)
   document.body.classList.toggle("home", !folder);
@@ -598,18 +603,20 @@ async function shelf(folder) {
     folder ? null : h("h1", { class: "sr-only" },
       "nxGir · ", h("span", { lang: "hy" },
         "Նախագիր")),
-    // at the top: the map of the books (else the
-    // picture), the book being read, the search
-    // box and the Library (homeFind()), the
-    // shelves of covers, the banners as books,
-    // then the welcome
-    folder ? null : boardBanner(books)
-      || topBanner(),
-    folder ? null : going,
+    // at the top: the map of the books (off for
+    // now: BOARD_ON), the box to ask for a book
+    // (wishBox()), the search box and the Library
+    // (homeFind()), the shelves of covers, the
+    // banners as books, the newest steps of the
+    // timeline, then the Instagram
+    folder || !BOARD_ON ? null
+      : boardBanner(books) || topBanner(),
+    folder ? null : wishBox(),
     ...(folder ? [] : homeFind()),
     ...rows,
     folder ? null : bannerShelf(books),
     folder ? null : intro(data.news),
+    folder ? null : instaLink(),
     // the top page has no list of folders: it is
     // at the bottom of /stats
     folder ? h("h1", { lang: data.title
@@ -627,11 +634,10 @@ async function shelf(folder) {
 }
 
 // the top page while its data comes (shelf()):
-// the board's box, or the book being read in grey
-// (reading: there is one), the Library and the
-// search box, then shelves of grey covers under
-// their headings, as they will be
-function homeWait(reading) {
+// the board's box, the Library and the search
+// box, then shelves of grey covers under their
+// headings, as they will be
+function homeWait() {
   const tile = () => h("li", {}, h("a", {},
     h("span", { class: "cover sk" }),
     skBar("sk-tile"), skBar("sk-by")));
@@ -639,13 +645,6 @@ function homeWait(reading) {
     { class: "row-wrap" }, h("ul",
     { class: "cover-row" },
     Array.from({ length: 7 }, tile)));
-  const going = h("section", { class: "going" },
-    h("span", { class: "going-cover" },
-      h("span", { class: "cover sk" })),
-    h("div", { class: "going-text" },
-      h("h2", {}, t("recent.go")),
-      skBar("sk-gname"), skBar("sk-by"),
-      skBar("sk-bar"), skBar("sk-btn")));
   const shelves = h("div", {},
     h("section", { class: "shelf-row",
       lang: LANG },
@@ -659,14 +658,13 @@ function homeWait(reading) {
   shelves.setAttribute("aria-busy", "true");
   shelves.setAttribute("aria-label",
     t("home.loading"));
-  going.inert = true;
   document.body.classList.add("home");
   show(h("h1", { class: "sr-only" },
     "nxGir · ", h("span", { lang: "hy" },
       "Նախագիր")),
   // the board's dark box, empty (boardBanner())
-  h("div", { class: "top-banner board-banner" }),
-  reading ? going : null,
+  BOARD_ON ? h("div",
+    { class: "top-banner board-banner" }) : null,
   ...homeFind(), shelves);
 }
 
@@ -687,16 +685,13 @@ function headerMenu() {
     panel.replaceChildren(
       ...[["/library", "book", "nav.library"],
         ["/search", "search", "nav.search"],
-        ...moreGroups().flat()].map(menuLink),
-      ...[sheetLinks()].filter(Boolean));
+        ...MORE.flat()].map(menuLink));
     more.title = t("nav.menu");
     more.setAttribute("aria-label", t("nav.menu"));
   };
   draw();
   window.addEventListener("langchange", draw);
-  const admin = onAdmin(draw);
   const open = (on) => {
-    if (on) admin();
     panel.hidden = !on;
     more.setAttribute("aria-expanded", String(on));
   };
@@ -731,51 +726,90 @@ const TABS = [
   ["/recent", "resume", "nav.continue", "continue"],
   ["/search", "search", "nav.search", "search"],
 ];
-// the pages the More tab opens, in groups: what to
-// read, what is new, the project and its people
+// the pages the More tab opens, in two groups:
+// what to read, and the project. Pages of a kind
+// share one link: the others are tabs of its page
+// (HUBS)
 const MORE = [
   [
-    ["/recent", "clock", "nav.recent"],
-    ["/notes", "note", "nav.notes"],
+    ["/me", "chart", "nav.me"],
     ["/reference", "cards", "nav.reference"],
-    ["/blog", "pen", "nav.blog"],
-    ["/comics", "panels", "nav.comics"],
     ["/map", "map", "nav.map"],
+    ["/blog", "pen", "nav.blog"],
   ],
   [
-    ["/news", "horn", "nav.news"],
-    ["/timeline", "scroll", "nav.timeline"],
-    ["/features", "tick", "nav.features"],
-  ],
-  [
+    ["/news", "horn", "side.news"],
     ["/about", "info", "nav.about"],
-    ["/contribute", "join", "nav.contribute"],
     ["/settings", "gear", "nav.settings"],
   ],
 ];
 
-// MORE with the admin's page at the end of the
-// last group, for the admin only (isAdmin(); the
-// page itself checks again, js/admin.js)
-function moreGroups() {
-  if (!isAdmin()) return MORE;
-  return [...MORE.slice(0, -1), [...MORE.at(-1),
-    ["/admin", "shield", "ad.h1"]]];
+// the pages that share a link of MORE (the first),
+// shown with a row of tabs at the top (withHub())
+const HUBS = [
+  [["/me", "hub.me"], ["/recent", "nav.recent"],
+    ["/notes", "nav.notes"],
+    ["/bookmarks", "r.marks"],
+    ["/searches", "nt.searches"]],
+  [["/news", "nav.news"],
+    ["/timeline", "nav.timeline"]],
+  [["/blog", "nav.blog"], ["/comics", "nav.comics"]],
+  [["/about", "nav.about"],
+    ["/features", "nav.features"],
+    ["/contribute", "nav.contribute"]],
+];
+
+// the page of a path ("notes?tab=x": "notes")
+function hubPage(path) {
+  return path.replace(/^\//, "").split(/[/?]/)[0];
 }
 
-// draw() again when the admin signs in or out
-// here or in another tab; check() is also called
-// before a menu opens
-function onAdmin(draw) {
-  let was = isAdmin();
-  const check = () => {
-    if (isAdmin() === was) return;
-    was = isAdmin();
-    draw();
-  };
-  window.addEventListener("navigate", check);
-  window.addEventListener("storage", check);
-  return check;
+// the hub of a page, if it is one of its tabs: a
+// book of the blog, an announcement (/news/x) are not
+function hubOf(path) {
+  const p = path.replace(/^\//, "");
+  const top = hubPage(p);
+  if (p.split("?")[0] !== top
+    && p !== "about/contacts") return null;
+  return HUBS.find((g) => g.some(
+    ([href]) => href === "/" + top)) || null;
+}
+
+// a page's parts with its hub's tabs, after the
+// links up (else first); in show()
+function withHub(kids) {
+  const hub = hubOf(pageNow());
+  if (!hub) return kids;
+  const top = "/" + hubPage(pageNow());
+  const tabs = h("nav", { class: "hub-tabs",
+    "aria-label": t(MORE.flat().find(
+      ([href]) => href === hub[0][0])[2]) },
+  hub.map(([href, label]) => h("a", { href,
+    "aria-current": href === top ? "page" : null },
+  t(label))));
+  const out = kids.filter((k) => k != null);
+  const up = out.findIndex((k) => k.classList
+    && k.classList.contains("crumbs"));
+  const first = out.findIndex((k) => k.tagName
+    === "H1");
+  const at = up >= 0 ? up + 1
+    : first >= 0 ? first : 0;
+  out.splice(at, 0, tabs);
+  // a row wider than a phone: the page's tab in
+  // sight, in the middle when it can be
+  requestAnimationFrame(() => tabInSight(tabs));
+  return out;
+}
+
+function tabInSight(tabs) {
+  const now = tabs.querySelector("[aria-current]");
+  if (!now || tabs.scrollWidth <= tabs.clientWidth) {
+    return;
+  }
+  const a = now.getBoundingClientRect();
+  const row = tabs.getBoundingClientRect();
+  tabs.scrollLeft += a.left - row.left
+    - (row.width - a.width) / 2;
 }
 
 // which tab a page belongs to: a TABS key, "more",
@@ -889,16 +923,6 @@ function logoMark() {
   return mark.cloneNode(true);
 }
 
-// the end of the More sheet: Offline, the
-// footer's link, which phones do not show
-// (style.css; the license and credits stay)
-function sheetLinks() {
-  if (!hasWorker()) return null;
-  return h("a", { class: "icon-btn",
-    href: "/offline" }, icon(ICONS.save),
-  t("nav.offline"));
-}
-
 function tabBar() {
   const link = ([href, ic, label, key]) => h("a",
     { href, "data-tab": key },
@@ -915,12 +939,10 @@ function tabBar() {
   const draw = () => {
     sheet.lang = LANG;
     sheet.setAttribute("aria-label", t("nav.more"));
-    const groups = moreGroups();
-    sheet.replaceChildren(...groups.map((g, i) =>
+    const groups = MORE;
+    sheet.replaceChildren(...groups.map((g) =>
       h("div", { class: "more-group",
-        role: "group" }, g.map(menuLink),
-      i === groups.length - 1 ? sheetLinks()
-        : null)));
+        role: "group" }, g.map(menuLink))));
     more.replaceChildren(icon(ICONS.menu),
       t("nav.more"));
     bar.lang = LANG;
@@ -931,9 +953,7 @@ function tabBar() {
   draw();
   window.addEventListener("langchange", draw);
   bar.addEventListener("click", tabClick);
-  const admin = onAdmin(draw);
   const open = (on) => {
-    if (on) admin();
     sheet.hidden = !on;
     more.setAttribute("aria-expanded", String(on));
   };
@@ -972,7 +992,7 @@ let tabs = null;
 // or a rail of icons (.side-rail); it is never
 // hidden. The ☰ button in the upper left corner
 // switches between them
-const SIDE_HEADS = ["", "side.read", "side.news",
+const SIDE_HEADS = ["", "side.read",
   "side.project"];
 function sideNav() {
   const html = document.documentElement;
@@ -1012,7 +1032,11 @@ function sideNav() {
     return a;
   };
   const mark = () => {
-    const top = pageNow().split(/[/?]/)[1];
+    // a tab of a hub (and its pages): the hub's link
+    const page = hubPage(pageNow());
+    const hub = HUBS.find((g) => g.some(
+      ([href]) => href === "/" + page));
+    const top = hub ? hub[0][0].slice(1) : page;
     // runs before route(): its tab worked out here
     const now = pageTab(
       pageNow().replace(/^\//, ""));
@@ -1039,7 +1063,7 @@ function sideNav() {
         ["/recent", "resume", "nav.continue",
           "continue"],
         ["/search", "search", "nav.search"]],
-      ...moreGroups()].map((g, i) => h("div",
+      ...MORE].map((g, i) => h("div",
         { class: "side-group" },
         SIDE_HEADS[i] ? h("div", { class: "side-sec" },
           t(SIDE_HEADS[i])) : null,
@@ -1056,7 +1080,6 @@ function sideNav() {
   });
   window.addEventListener("langchange", draw);
   window.addEventListener("navigate", mark);
-  onAdmin(draw);
   document.body.append(nav, toggle);
 }
 
@@ -1170,6 +1193,10 @@ function topBanner() {
 // (homeFind()); null with no books (books:
 // libraryBooks()), then the picture (topBanner())
 const BOARD_MAX = 2.5;
+// the board is off for now: too heavy for a
+// phone (Chrome drops the tab bar while it
+// scrolls); kept to come back later
+const BOARD_ON = false;
 function boardBanner(books) {
   if (!books.length) return null;
   // about twice as wide as high: a cover is 2:3

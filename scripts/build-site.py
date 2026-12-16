@@ -206,6 +206,8 @@ STATIC_JS = (
     "// the published copy: app.js reads data/\n"
     "window.NXGIR_STATIC = true;\n"
 )
+# the voice of reading aloud (scripts/fetch-tts.py)
+TTS_VOICE = "hy_AM-gor-medium.onnx"
 # the offline copy: a zip of the site (offline_zip())
 ZIP = "nxgir-site.zip"
 # the languages of the pages (LANGS in web/i18n.js),
@@ -220,6 +222,9 @@ NOT_OFFLINE = tuple(f"{x}/" for x in LANGS) + (
     "offline.json",
     # the sign-in (js/account.js) needs the network
     "vendor/firebase/",
+    # reading aloud: the voice, 75 MB, fetched when
+    # first asked for (web/tts-worker.js)
+    "tts/",
 )
 # not saved by "Save for offline" either (sw.js)
 NOT_SAVED = NOT_OFFLINE + (
@@ -274,6 +279,13 @@ def pages(
         # sign in (js/account.js): not in a copy read
         # with no network (offline_static())
         + "window.NXGIR_ACCOUNTS = true;\n"
+        # reading aloud, when the voice is there
+        # (scripts/fetch-tts.py; not in the app)
+        + (
+            "window.NXGIR_TTS = true;\n"
+            if (out / "tts" / TTS_VOICE).is_file()
+            else ""
+        )
         + lazy_versions(out)
         + count,
         encoding="utf-8",
@@ -630,6 +642,25 @@ def app_copy(out, dest):
     (dest / "static.js").write_text(
         offline_static(out), "utf-8"
     )
+    for p in dest.rglob("*.html"):
+        p.write_text(
+            edge_to_edge(p.read_text("utf-8")),
+            "utf-8",
+        )
+
+
+def edge_to_edge(html):
+    """A page of the app: drawn under the status bar
+    and the gesture bar (viewport-fit=cover), whose
+    heights MainActivity gives (--app-top,
+    --app-bottom). Not on the site: Chrome on Android
+    would draw it under the gesture bar from the
+    first load, the tab bar behind it."""
+    return html.replace(
+        "initial-scale=1,",
+        "initial-scale=1, viewport-fit=cover,",
+        1,
+    )
 
 
 def page_path(name):
@@ -736,6 +767,24 @@ LISTS = {
             "nxGir — бесплатная библиотека и читалка"
             " книг на грабаре. Автор — Сергей Оганян"
             " вместе с Claude.",
+        ),
+    },
+    # its words are pv.* in web/i18n.js
+    "privacy": {
+        "hy": (
+            "Գաղտնիության քաղաքականություն",
+            "Ինչ է պահում Նախագիրը՝ կայքը և Android"
+            " հավելվածը, ձեր մասին։",
+        ),
+        "en": (
+            "Privacy policy",
+            "What nxGir, the site and the Android"
+            " app, keeps about you.",
+        ),
+        "ru": (
+            "Политика конфиденциальности",
+            "Что nxGir — сайт и приложение для"
+            " Android — хранит о вас.",
         ),
     },
 }
@@ -1642,7 +1691,8 @@ def hub_pages(out, app, dirs):
     """The lists: hy/library/ (the authors and their
     books), hy/b/<folder>/ (volume_pages()), and in
     each language <lang>/blog/, <lang>/comics/,
-    <lang>/timeline/ and <lang>/about/. Returns
+    <lang>/timeline/, <lang>/about/ and
+    <lang>/privacy/. Returns
     [(path, title)]."""
     esc = htm.escape
     info = web.authors(app)
@@ -1749,18 +1799,19 @@ def hub_pages(out, app, dirs):
             alt=lang_alt("timeline"),
         )
         links.append((f"{lang}/timeline", title))
-    for lang in LANGS:
-        title, desc = LISTS["about"][lang]
-        route_page(
-            out,
-            f"{lang}/about",
-            lang=lang,
-            title=title,
-            desc=desc,
-            text=f"<p>{esc(desc)}</p>",
-            alt=lang_alt("about"),
-        )
-        links.append((f"{lang}/about", title))
+    for page in ("about", "privacy"):
+        for lang in LANGS:
+            title, desc = LISTS[page][lang]
+            route_page(
+                out,
+                f"{lang}/{page}",
+                lang=lang,
+                title=title,
+                desc=desc,
+                text=f"<p>{esc(desc)}</p>",
+                alt=lang_alt(page),
+            )
+            links.append((f"{lang}/{page}", title))
     return links
 
 

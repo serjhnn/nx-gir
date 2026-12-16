@@ -15,7 +15,8 @@
 
 const VF_DAYS = 30;
 const VF_TOP = 15;
-const VF_MAPS = ["p", "e", "v", "c", "r", "s"];
+const VF_MAPS = ["p", "e", "v", "c", "r", "s",
+  "b"];
 // the cards folded or not, kept in this browser
 // ("1" open, "0" folded): the days of both
 // counters, the reader's settings
@@ -134,14 +135,21 @@ function vfCountries(zones, tsv) {
   }
   const out = {};
   for (const [z, n] of Object.entries(zones)) {
-    const c = cc.get(z) || "";
+    const c = cc.get(z) || (vfUtc(z) ? "UTC" : "");
     out[c] = (out[c] || 0) + n;
   }
   return vfTop(out, Infinity);
 }
 
+// a zone of no country: UTC, GMT, Etc/...
+function vfUtc(z) {
+  return /^(Etc\/|UTC$|GMT$|UCT$|Universal$|Zulu$)/
+    .test(z);
+}
+
 function vfCountryName(code) {
   if (!code) return t("vs.size.unknown");
+  if (code === "UTC") return t("vf.utc");
   try {
     const names = new Intl.DisplayNames([LANG],
       { type: "region" });
@@ -162,13 +170,37 @@ async function vfZones() {
 }
 
 // the days, from Firestore: [{day, p, e, ...,
-// view: {s, th, ...}}]
+// t (the minutes read: readStat()), a (the
+// minutes heard read aloud), view: {s,
+// th, ...}}]
+// Each document asked for is a read (Firestore's
+// limits), found or not: so the days before
+// yesterday, which no longer change, are kept in
+// this browser (VF_KEPT: {day: {name: fields}}),
+// and only yesterday and today, or a day not yet
+// kept, are read.
+const VF_KEPT = "nxgir-vf-kept";
 async function vfLoad(days) {
   await need("account");
-  const docs = days.flatMap((d) => [
-    "stats/" + d,
-    ...VIEW_MAPS.map((m) => "views/" + d + "-" + m)]);
+  const names = (d) => ["stats/" + d,
+    ...VIEW_MAPS.map((m) => "views/" + d + "-" + m)];
+  const done = statDay(Date.now() - 86400000);
+  let kept = {};
+  try {
+    kept = JSON.parse(
+      localStorage.getItem(VF_KEPT) || "{}") || {};
+  } catch (e) {}
   const by = new Map();
+  const docs = [];
+  for (const d of days) {
+    if (d < done && kept[d]) {
+      for (const [n, f] of Object.entries(kept[d])) {
+        by.set(n, { fields: f });
+      }
+    } else {
+      docs.push(...names(d));
+    }
+  }
   // a few hundred: in batches
   for (let i = 0; i < docs.length; i += 100) {
     const got = await call("POST", ":batchGet", {
@@ -181,11 +213,24 @@ async function vfLoad(days) {
       }
     }
   }
+  const keep = {};
+  for (const d of days) {
+    if (d >= done) continue;
+    keep[d] = {};
+    for (const n of names(d)) {
+      if (by.has(n)) keep[d][n] = by.get(n).fields;
+    }
+  }
+  try {
+    localStorage.setItem(VF_KEPT,
+      JSON.stringify(keep));
+  } catch (e) {}
   const view = (d) => Object.fromEntries(
     VIEW_MAPS.map((m) => [m, vfRead(by.get(
       "views/" + d + "-" + m), ["n"]).n]));
   return days.map((d) => ({ day: d,
     ...vfRead(by.get("stats/" + d)),
+    ...vfRead(by.get("stats/" + d), ["t", "a"]),
     view: view(d) }));
 }
 
@@ -445,6 +490,8 @@ async function vfCards(days, goat, tsv) {
       openRows(farRows(far, "min", "vs.min")),
       openRows(farRows(far, "%", "vs.pct"))),
     readTimeSec(readTimes(far.books.min)),
+    await vfBooksSec(days),
+    await vfBooksSec(days, "a"),
     sec(t("vs.countries"), t("vf.tz"),
       termRows(vfCountries(all.c, tsv).map(
         ([c, n]) => [vfCountryName(c), n]), false)),
@@ -457,10 +504,68 @@ async function vfCards(days, goat, tsv) {
     sec(t("vs.refs"), null,
       termRows([...vfTop(all.r, VF_TOP),
         [t("vs.direct"), Math.max(0,
-          visits - vfTotal(all.r))]], false)));
+          visits - vfTotal(all.r))]], false)),
+    sec(t("vf.bots"), null,
+      termRows(vfTop(all.b, Infinity).map(
+        ([b, n]) => [t("vf.bot." + b), n]), false)));
   const set = await vfViews(days);
   if (set) cards.push(set);
   return cards;
+}
+
+// the card of the books read longest, each a
+// link to its book; null if none was read. The
+// minutes sent (t) on the days that have them;
+// on the days before them, the time at least from
+// the marks (bookTimes()), as then marked
+// m "a": the books listened to longest (read
+// aloud), the minutes heard, in all beside it
+async function vfBooksSec(days, m = "t") {
+  await need("visits");
+  const timed = days.filter((d) => d[m]
+    && vfTotal(d[m]));
+  // the time heard has no marks of time
+  const old = m === "t"
+    ? days.filter((d) => !timed.includes(d)) : [];
+  const byMark = vfFar(vfSum(old, ["e"]).e).books.min;
+  const exact = vfSum(timed, [m])[m];
+  const lib = await api("library").catch(() => null);
+  const books = new Map();
+  for (const b of lib ? libraryBooks(lib) : []) {
+    books.set(b.id, b);
+  }
+  const of = (p) => {
+    const b = lib && bookOfPart(lib, p);
+    return b ? b.id : null;
+  };
+  const rows = bookTimes(byMark, of, exact)
+    .slice(0, VF_TOP);
+  if (!rows.length) return null;
+  const hm = (m) => t("vs.hm", Math.floor(m / 60),
+    Math.round(m % 60));
+  // heard: the time in all beside the title
+  const side = m === "a"
+    ? t("vf.heardall", hm(vfTotal(exact)))
+    : Object.keys(byMark).length ? t("vs.least")
+      : null;
+  return h("section", { class: "vs-sec" },
+    termHead(t(m === "a" ? "vf.heard"
+      : "vf.books"), side),
+    h("ol", { class: "vs-top" },
+      ...rows.map(([id, m]) => {
+        const b = books.get(id);
+        const name = b
+          ? [h("span", { class: "vs-book" }, b.name),
+            h("span", { class: "vs-author" },
+              " · " + b.author)]
+          : [h("span", { class: "vs-book" }, id)];
+        return h("li", {},
+          b ? h("a", { href: libraryHref(b),
+            lang: "hy" }, ...name)
+            : h("span", { class: "vs-path" },
+              ...name),
+          h("span", { class: "term-n" }, hm(m)));
+      })));
 }
 
 async function visitsFbPage() {

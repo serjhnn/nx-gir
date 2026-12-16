@@ -33,7 +33,11 @@ service cloud.firestore {
     // on a day near today; only the admin reads.
     // Each write names in k the count it raises
     // in each map (k.p: the page's), as the rules
-    // cannot take a name out of a set.
+    // cannot take a name out of a set. t, the
+    // minutes read of a part (readStat()), and
+    // a, the minutes heard read aloud, are raised
+    // by 1 to 10. b: crawlers, by kind (botKind()),
+    // not counted in the others.
     match /stats/{day} {
       allow get, list: if admin();
       allow create, update: if statDay(day)
@@ -54,6 +58,16 @@ service cloud.firestore {
           resource == null ? {} : resource.data);
     }
 
+    // a message to the site's author (sendMessage()
+    // in web/js/core.js): a reader signed in may
+    // write a new one, as themself (uid); a wish
+    // for a book (sendWish()) a guest too, with no
+    // uid; only the admin reads or deletes them
+    match /messages/{id} {
+      allow get, list, delete: if admin();
+      allow create: if message(request.resource.data);
+    }
+
     function statDay(day) {
       let p = day.split('-');
       let d = timestamp.date(int(p[0]), int(p[1]),
@@ -65,13 +79,18 @@ service cloud.firestore {
 
     function stats(n, o) {
       return n.keys().hasOnly(
-          ['k', 'p', 'e', 'v', 'c', 'r', 's'])
+          ['k', 'p', 'e', 'v', 'c', 'r', 's', 't',
+            'a', 'b'])
         && n.k is map
         && n.k.keys().hasOnly(
-          ['p', 'e', 'v', 'c', 'r', 's'])
+          ['p', 'e', 'v', 'c', 'r', 's', 't', 'a',
+            'b'])
         && one(n, o, 'p') && one(n, o, 'e')
+        && one(n, o, 'b')
         && one(n, o, 'v') && one(n, o, 'c')
-        && one(n, o, 'r') && one(n, o, 's');
+        && one(n, o, 'r') && one(n, o, 's')
+        && upTo(n, o, 't', 10)
+        && upTo(n, o, 'a', 10);
     }
 
     // <day>-<map>, the maps VIEW_MAPS in
@@ -101,6 +120,23 @@ service cloud.firestore {
         && plusOne(a, b, ks, n.k.get(m, '')));
     }
 
+    // as one(), the count raised by 1 to most
+    function upTo(n, o, m, most) {
+      let a = n.get(m, {});
+      let b = o.get(m, {});
+      let ks = a.diff(b).affectedKeys();
+      return ks.size() == 0 || (ks.size() == 1
+        && plusAtMost(a, b, ks, n.k.get(m, ''),
+          most));
+    }
+
+    function plusAtMost(a, b, ks, k, most) {
+      return k is string && k.size() < 700
+        && ks.hasOnly([k])
+        && a.get(k, 0) > b.get(k, 0)
+        && a.get(k, 0) <= b.get(k, 0) + most;
+    }
+
     function plusOne(a, b, ks, k) {
       return k is string && k.size() < 700
         && ks.hasOnly([k])
@@ -125,6 +161,29 @@ service cloud.firestore {
         && d.days is int;
     }
 
+    // MSG_MAX in web/js/core.js: the same lengths
+    function message(d) {
+      return d.keys().hasOnly(['text', 'page', 'lang',
+          'kind', 't', 'uid', 'email'])
+        && (('uid' in d) ? own(d.uid)
+          : d.kind == 'wish')
+        && (!('email' in d) || d.kind == 'wish')
+        && d.text is string && d.text.size() > 0
+        && d.text.size() <= 5000
+        && short(d, 'page', 500)
+        && short(d, 'lang', 8)
+        && short(d, 'email', 200)
+        && d.kind in ['msg', 'error', 'wish']
+        && d.t == request.time;
+    }
+
+    // a field of d left out, or text no longer
+    // than most
+    function short(d, k, most) {
+      return !(k in d) || (d[k] is string
+        && d[k].size() <= most);
+    }
+
     function own(uid) {
       return request.auth != null
         && request.auth.uid == uid;
@@ -134,7 +193,7 @@ service cloud.firestore {
       return d.keys().hasOnly(['k', 'v', 't'])
         && d.k is string
         && d.k.matches(
-            'nxgir-(marks:|read:|stars|searches).*')
+          'nxgir-(marks:|read:|stars|searches|log:).*')
         && d.k.size() < 400
         && d.v is string
         && d.v.size() < 500000

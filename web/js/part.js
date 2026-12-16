@@ -137,9 +137,11 @@ function openSaved(tab, ...body) {
     b.addEventListener("click", show);
     seg.append(b);
   }
-  // every book's: the page /notes
+  // every book's: the page /bookmarks or /notes
+  const marks = tab === "marks";
   const all = h("a", { class: "saved-all",
-    href: "/notes" }, t("nt.all") + " ›");
+    href: marks ? "/bookmarks" : "/notes" },
+  t(marks ? "nt.allmarks" : "nt.all") + " ›");
   openPanel(t("r.saved"), LANG, seg, ...body, all);
   R.panel.dataset.kind = "saved";
   tocOpen(false);
@@ -289,9 +291,41 @@ for (const ev of ["scroll", "pointerdown",
   window.addEventListener(ev, stir,
     { passive: true });
 }
+// The same time, exactly, to Firestore alone
+// (readStat() in js/core.js): every READ_SEND
+// minutes read, those minutes; what is left (a
+// minute or more) when the page is hidden or left,
+// or another part is opened. Less than a minute
+// left is kept for the next. In minutes:
+const READ_SEND = 10;
+let unsent = { name: "", sec: 0 };
+// all: send what is left, else only READ_SEND
+function readFlush(all) {
+  const min = Math.floor(unsent.sec / 60);
+  if (!unsent.name || !min) return;
+  if (!all && min < READ_SEND) return;
+  readStat(unsent.name, min);
+  unsent.sec -= min * 60;
+}
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) return;
+  readFlush(true);
+  logFlush();
+});
+window.addEventListener("pagehide", () => {
+  readFlush(true);
+  logFlush();
+});
 function tick() {
   if (!R.name || document.hidden) return;
   if (Date.now() - alive > IDLE * 1000) return;
+  if (unsent.name !== R.name) {
+    readFlush(true);
+    unsent = { name: R.name, sec: 0 };
+  }
+  unsent.sec += TICK;
+  readFlush(false);
+  logRead(R.name, TICK);
   const key = "nxgir-time:" + R.name;
   let was = 0;
   try {
@@ -341,7 +375,7 @@ function viewBody(fields, day) {
 }
 
 function viewStat() {
-  if (!ACCOUNTS || !STATIC || navigator.webdriver
+  if (!ACCOUNTS || !STATIC || isBot()
     || notCounted()) return;
   const day = statDay(Date.now());
   try {
@@ -959,7 +993,7 @@ function readerWait() {
   };
   const tool = (cls) => skBar("sk-tool" + cls);
   const tools = h("div",
-    { class: "tools collapsed compact" },
+    { class: "tools collapsed compact sk-tools" },
   h("div", { class: "readwho" }, skBar("sk-who")),
   tool(""), tool(" wide"), tool(""), tool(" wide"),
   tool(""), h("div", { class: "sk-tools-end" },
@@ -988,6 +1022,7 @@ function readerWait() {
 }
 
 async function book(name, line, found) {
+  if (window.ttsStop) window.ttsStop();
   // slow: the reader in grey meanwhile
   const page = pageNow();
   const wait = setTimeout(() => {
@@ -1098,6 +1133,12 @@ async function book(name, line, found) {
       .concat(data.label || title);
   R.who = h("div", { class: "readwho", lang: "hy" },
     trail.join(" · "));
+  // what the lock screen shows while it is read
+  // aloud (js/tts.js)
+  R.media = {
+    title: pt ? pt.book + " · " + pt.n + "/" + pt.total
+      : trail[trail.length - 1],
+    artist: trail.length > 1 ? trail[0] : "" };
   // the tab: the book (and the part, if there are
   // more), then its author (or the Bible's part
   // and the Bible)
@@ -1156,6 +1197,12 @@ async function book(name, line, found) {
   }
   stir();
   savePos();
+  // the Listen button (js/tts.js)
+  if (TTS_ON && view.tts) {
+    need("tts").then(() => {
+      if (R.name === name) ttsMount();
+    }, () => {});
+  }
 }
 
 // -- editing interpretations --
@@ -1322,6 +1369,7 @@ async function newText(lang) {
 // -- pages --
 
 function clearReading() {
+  if (window.ttsStop) window.ttsStop();
   document.body.classList.remove("reading",
     "parallel", "full");
   document.documentElement.classList.remove(

@@ -40,18 +40,18 @@ Tapping a word also highlights the whole sentence it belongs to, so long Grabar 
 
 ## Where you stopped
 
-The site remembers where you stopped reading each book, in this browser. The home page opens on the book you read last, with its cover, how far you got and a Continue button; open a book and it starts where you left it. All your readings are on the Readings page.
+The site remembers where you stopped reading each book, in this browser. Open a book and it starts where you left it. All your readings are on the Readings page.
 
 ## A home page of covers
 
-The home page is laid out like an e-reader. At the top is a board of every cover in the Library, floating as if in space, with snow falling over it in winter: side by side, close, no two of one colour touching: move it like a map with a drag, zoom it with a pinch, ctrl + the mouse wheel or the + and − buttons (⌂ shows it whole), and tap a cover to open its book (the ones not yet translated are dimmer). Under it is the book you read last, its cover large, with the part and how far you got and a button to go on; then a link to the Library and the search box, then shelves of covers to swipe: the seven newest translations, the most read books, and a shelf of one kind at a time, with switches above it for Science, History, Law and Theology (the site remembers the one you picked; the translated books come first, in a new order at each visit); under each cover its name and author are written in plain letters, readable on a phone. Further down, the News shelf has the newest announcements, Join and the Map as cards the size of a book: the picture in colour fills the card, its name over a shade at the bottom and a line under it; the card of new translations shows the covers of the new books. Tap a cover to open the book; on a computer the arrows at the sides scroll a shelf, and All opens the Library.
+The home page is laid out like an e-reader. At the top is a board of every cover in the Library, floating as if in space, with snow falling over it in winter: side by side, close, no two of one colour touching: move it like a map with a drag, zoom it with a pinch, ctrl + the mouse wheel or the + and − buttons (⌂ shows it whole), and tap a cover to open its book (the ones not yet translated are dimmer). Under it is a box to ask for a book you could not find; then a link to the Library and the search box, then shelves of covers to swipe: the seven newest translations, the most read books, and a shelf of one kind at a time, with switches above it for Science, History, Law and Theology (the site remembers the one you picked; the translated books come first, in a new order at each visit); under each cover its name and author are written in plain letters, readable on a phone. Further down, the News shelf has the newest announcements, Join and the Map as cards the size of a book: the picture in colour fills the card, its name over a shade at the bottom and a line under it; the card of new translations shows the covers of the new books. Tap a cover to open the book; on a computer the arrows at the sides scroll a shelf, and All opens the Library.
 ## The most read books
 
 A shelf of the home page, after the new translations, shows the books readers spend the most time with, most read first. It is counted each time the site is published, from the last 30 days of the site's anonymous visit counter: a book counts when someone read a part of it for a minute or got a quarter of the way through. Only books that several people read are shown.
 
 ## Tabs at the bottom of a phone or tablet
 
-On a phone or a tablet, a bar at the bottom of every page leads to the Home page, the Library, the book you read last (Continue) and the Reference; More opens the other pages (your Readings, the Blog, the Map, Comics, Features, Timeline and more). In the reader it stays too; on the Settings page you can have it step aside while you scroll down, to leave the room to the text, and come back when you scroll up. Each tab remembers where you were in it, and a second tap scrolls it to the top.
+On a phone or a tablet, a bar at the bottom of every page leads to the Home page, the Library, the book you read last (Continue) and the Reference; More opens seven others in two groups: My reading, the Reference, the Map and the Blog; News, About and Settings. Pages of a kind share one link and are tabs at the top of its page: My reading has your Readings, Notes, Bookmarks and Searches, News has the Announcements and the Timeline, the Blog has Comics, and About has Features and Join. In the reader it stays too; on the Settings page you can have it step aside while you scroll down, to leave the room to the text, and come back when you scroll up. Each tab remembers where you were in it, and a second tap scrolls it to the top.
 
 ## Contents
 
@@ -63,7 +63,7 @@ Every long book has a page of its own: open it from the Library to see all its p
 
 ## Comics
 
-Comics, in the menu (on a phone under More), opens a page of comic series made from the books of the Library: each page of a series is a picture with a note under it giving the line of the book it retells, and below are a short explanation of the story and where to read it. The first series, Vasak and the Seven Wolves, is from Smbat Sparapet's Taregirk.
+Comics, a tab of the Blog, opens a page of comic series made from the books of the Library: each page of a series is a picture with a note under it giving the line of the book it retells, and below are a short explanation of the story and where to read it. The first series, Vasak and the Seven Wolves, is from Smbat Sparapet's Taregirk.
 
 ## Map
 
@@ -75,9 +75,13 @@ The 3D map lays the painted map on a relief: the mountains rise, the lakes lie f
 
 Under the 3D map is a list of monasteries and castles rebuilt in 3D from old photographs and plans. The first is Glakavank, the monastery of Karapet above Mush, as H. F. B. Lynch photographed it in 1893: the walls, the hall church, the two chapels with their cones and the belfry over the porch. Its buildings are a model made in Blender, with stone from photographs. Turn round it, tap a name to go closer, and read how it was made and from which sources. The sizes are estimates; the page says so.
 
+## Ask for a book
+
+Can't find the book or the translation you want? Write which one in the box at the top of the home page, and, if you like, your e-mail: we will write to you when it is in the Library. You don't need to sign in; only the site's author reads it.
+
 ## Report an error
 
-See a mistake in the Grabar text or in a translation? Tap the word, press Report an error, and write what the sentence should say. A new issue opens on GitHub, filled in with the book, the line and the sentence, for you to look over and send. No GitHub account? Send the same report by email.
+See a mistake in the Grabar text or in a translation? Tap the word, press Report an error, write what the sentence should say, and press Send from the site: the book, the line and the sentence go with it straight to the site's author. Sign in first (the person button at the top); only the author reads the reports.
 
 ## Text settings
 
@@ -119,15 +123,15 @@ The Blog tells what is new, in themes: about the site, about authors and about b
 
 ## Offline copy
 
-Offline at the bottom of every page leads to two ways to read with no network: install the site as an app on the phone, and save all the books in the browser (about 75 MB; it updates itself when the site changes).
+Offline at the bottom of every page, and in Settings, leads to two ways to read with no network: install the site as an app on the phone, and save all the books in the browser (about 75 MB; it updates itself when the site changes).
 
 ## Become a contributor
 
-The Join card on the home page, with the reader under the tree, and Join in the menu, open a page on how to help: make first drafts of translations with AI, read them beside the Grabar to correct them, or bring texts and words.
+The Join card on the home page, with the reader under the tree, and Join, a tab of About, open a page on how to help: make first drafts of translations with AI, read them beside the Grabar to correct them, or bring texts and words.
 
 ## Announcements
 
-The announcement cards on the home page and Announcements in the menu open a page on what is new on the shelf, with a picture, a story and links to the books; the first is on Smbat Sparapet and his two books, the Datastanagirk and the Taregirk.
+The announcement cards on the home page and News in the menu open a page on what is new on the shelf, with a picture, a story and links to the books; the first is on Smbat Sparapet and his two books, the Datastanagirk and the Taregirk.
 
 ## Armenian, English or Russian
 
@@ -139,11 +143,11 @@ The About page, linked from the footer and from the author's name there, says wh
 
 ## A menu at the left on a computer
 
-On a wide screen in desktop mode, a menu with every page stands at the left, the current page marked. The pages are in sections (Read, News, Project). The ☰ button in the upper left corner switches the menu between the full list and a narrow rail of icons, and the site remembers your choice. In the reader it is always the rail, so the text has more room; on a phone the tab bar is used instead.
+On a wide screen in desktop mode, a menu with every page stands at the left, the current page marked. The pages are in sections (Read, Project), the same as under More on a phone. The ☰ button in the upper left corner switches the menu between the full list and a narrow rail of icons, and the site remembers your choice. In the reader it is always the rail, so the text has more room; on a phone the tab bar is used instead.
 
 ## All your notes and bookmarks
 
-Notes in the menu opens one page with every note and bookmark you made, book by book: Notes and Bookmarks are two tabs. Find a word in them, show the notes by book or the newest first, edit or delete a note there, remove a bookmark, or tap one to open the book at its line. Download all saves them as a text file. The bookmarks and notes panel of a book links to it.
+Notes and Bookmarks, tabs of My reading, show every note and every bookmark you made, book by book. Find a word in them, show the notes by book or the newest first, edit or delete a note there, remove a bookmark, or tap one to open the book at its line. Download all saves them as a text file. The bookmarks and notes panel of a book links to them.
 
 ## An account for your notes
 
@@ -151,4 +155,16 @@ Press the person button at the top of any page (or go to Settings) and sign in w
 
 ## Saved and recent searches
 
-Tap the search box and your saved searches open under it, then the recent ones, each with its filters (which texts, with or without word forms, which spelling), just as you left it. As you type, the list keeps only the searches with those words. ☆ Save search above the results keeps a search with its filters; a recent search can be saved from the list with its ☆ too. The saved ones are in the Searches tab of the Notes page, where you can open, rename or remove them, and they are in the file Download all saves. Signed in, the saved searches are kept in your account too; the recent ones stay in this browser only.
+Tap the search box and your saved searches open under it, then the recent ones, each with its filters (which texts, with or without word forms, which spelling), just as you left it. As you type, the list keeps only the searches with those words. ☆ Save search above the results keeps a search with its filters; a recent search can be saved from the list with its ☆ too. The saved ones are in the Searches tab of My reading, where you can open, rename or remove them, and they are in the file Download all saves. Signed in, the saved searches are kept in your account too; the recent ones stay in this browser only.
+
+## Privacy policy
+
+The Privacy page, linked from the footer and the About page, says in plain words what the site and the Android app keep about you, and how to delete it: the app sends nothing anywhere, and the site keeps your notes only if you sign in.
+
+## Read aloud
+
+Turn on Read aloud in Settings, or with its switch in the book's ⚙ panel, and a Listen button appears at the bottom of every book that has an Ashkharhabar translation. It reads the translation aloud from the line at the top of the screen, sentence by sentence, lighting the line it reads and turning the pages with it; you can pause, go a sentence back or on, and change the speed, from the page or from the phone's lock screen and notifications, and it keeps reading with the screen off. The voice runs in your browser, with no server: it is downloaded once (about 75 MB). Grabar is not read aloud yet.
+
+## My reading
+
+Signed in, My reading (in the account menu, in Settings and under More) shows how long you read, from all your devices together: in a day, a week, a month, a year or in all, with ‹ › to go back to the ones before. Four numbers come first: the time read (and how much more or less than at the same point of the span before), the days you read, how many days in a row, and the books. Then the time day by day (hour by hour for a day, week by week for a year, month by month for all), the books you read with their covers, the time spent on each and how much of each is read, the last twelve weeks, the hours of the day you read most, the days of the week, and a grid of the days by the hours. The time counts only while a book is open in front of you and you read it, as it is counted for the site's own statistics; it is kept in the browser and, signed in, in your account, which no other reader can see.

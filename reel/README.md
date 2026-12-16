@@ -96,3 +96,54 @@ draws no frame to shoot).
   the selectors (`.kind-drop`, `#tab-starred`,
   `.lib-view`) break with the UI.
 - No sacred words in the books shown or starred.
+
+# The Read aloud reel
+
+A Reel of about 40 seconds (1080x1920, 30 fps) of
+Read aloud, its first step: the switch in ⚙, the
+part scrolled to the line to start from, Listen,
+the voice coming once, then about 16 s of Anania
+Shirakatsi on his own life (`LINE` 7 to `LAST` 8:
+he longs for numbers; no one in Armenia knew
+philosophy), its line lit. With the voice's own
+sound. Not kept in git.
+
+    sh reel/tts.sh [out-dir]
+    PAPER=plain sh reel/tts.sh [out-dir]
+
+(`PAPER`: a paper of the site, `PAPERS` in
+`js/reader.js`; the Old book, `parchment`, by
+default.) Needs the voice in `web/tts/`
+(`python3 scripts/fetch-tts.py`), Node with
+Playwright, ffmpeg; about a minute.
+
+- The frames keep to the clock, not to the shots
+  as in the Library reel: the voice plays in real
+  time, so frame i is shot at i/30 s and a late
+  shot is written again (a few doubled frames
+  while the voice is made).
+- The sound: `AudioBufferSourceNode.start` and
+  `stop` are wrapped in an init script, which keeps
+  each sentence's PCM with the time it started and
+  stopped; after the recording they are laid on
+  the video's time line and muxed in.
+- The page fills the frame (432x768 points), as
+  in the Library reel, so the player is low, where
+  Instagram's caption may cover it. (A shorter page
+  with the paper below it kept the player clear,
+  but the user saw the band as empty space.)
+- The dot's moves end on their target even when
+  late shots skip frames (a slow start once made a
+  tap miss ⚙).
+- The text is in nxGir Dzeragir at the default
+  size (one size bigger was too large); being
+  large, it keeps the paragraph after `LAST` below
+  the screen (in Arian Grqi a row of it showed
+  under the tab bar).
+- It ends as the line after `LAST` is lit (the
+  page then turns to the next line, which names
+  Christ: CLAUDE.md, Examples), the voice faded
+  out over its last 0.4 s.
+- The captions are `story()` in `reel/tts.js`;
+  look at frames after the player changes
+  (`.tts-listen`, `.tts-row`, `.tts-at`).

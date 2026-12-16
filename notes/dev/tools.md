@@ -111,7 +111,9 @@ app.
   cover the bottom and right). The Library reel
   (`reel/library.sh`, `library.js`: the real page
   recorded on a phone screen, a throwaway state)
-  is not kept in git
+  is not kept in git; nor the Read aloud reel
+  (`reel/tts.sh`, `tts.js`: the same, with the
+  voice's own sound)
 - `scripts/render-og.py`: makes
   `web/og-image.jpg`, the link preview image
   (`og:image` in `web/index.html`, for LinkedIn

@@ -138,9 +138,11 @@ NOT_COUNTED = ("grabar/bible/",) + tuple(
 # pages load only their own files: no inline scripts
 # or styles, nothing from other sites, but for a
 # YouTube video in a blog post, framed only when the
-# reader plays it
+# reader plays it; WebAssembly for reading aloud
+# (web/tts-worker.js)
 CSP = (
     "default-src 'self'; img-src 'self' data:;"
+    " script-src 'self' 'wasm-unsafe-eval';"
     " frame-src https://www.youtube-nocookie.com;"
     " frame-ancestors 'none'"
 )
