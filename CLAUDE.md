@@ -133,6 +133,10 @@ Rules that are easy to break:
   `sources/README.md`.
 - `interpretations/`: the user's texts, saved
   exactly as given.
+- Armenian: what a reader sends the site is
+  suggested, not asked: Առաջարկեք, առաջարկել,
+  առաջարկ, never Խնդրեք, խնդրել, խնդրանք
+  (`notes/i18n.md`).
 - Claude's cards in `authors/` are
   `status: machine` until the user reviews them.
 - A new feature on the site: a line in
