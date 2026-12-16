@@ -761,6 +761,13 @@ async function route() {
   }
   // counted when drawn, or failed (core.js)
   visit(counting);
+  // the chat's dot, and new messages looked for
+  // when it is time (js/chat.js)
+  chatDot();
+  if (chatDue(chatState(), Date.now())) {
+    whenIdle(() => need("chat").then(
+      () => chatPoll(), () => {}));
+  }
 }
 
 // Back (the phone's back button too) returns to the

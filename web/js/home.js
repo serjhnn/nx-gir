@@ -42,13 +42,16 @@ function folderRow(item) {
 }
 
 // the top of the home page: a box to ask for a
-// book or a translation not in the Library, with
-// an e-mail to be told when it comes, if the
-// reader gives one (sendWish() in js/core.js;
-// read on /admin); none where nothing can be
-// sent (no ACCOUNTS: the app, the offline copy)
+// book or a translation not in the Library. A
+// guest gives an e-mail to be told when it comes,
+// if they like (sendWish() in js/core.js; read on
+// /admin); a reader signed in starts a chat
+// (chatStart() in js/chat.js), answered there.
+// None where nothing can be sent (no ACCOUNTS: the
+// app, the offline copy)
 function wishBox() {
   if (!ACCOUNTS) return null;
+  const inChat = signedIn();
   const text = h("textarea", { rows: "3",
     maxlength: String(MSG_MAX.text),
     "aria-label": t("wish.text"),
@@ -69,9 +72,10 @@ function wishBox() {
   // no label seen: the box's aria-label and
   // placeholder say what goes in it
   text,
-  h("label", { class: "rep-label" },
+  inChat ? null : h("label", { class: "rep-label" },
     t("wish.email"), mail),
-  h("p", { class: "wish-note" }, t("wish.note")),
+  h("p", { class: "wish-note" },
+    t(inChat ? "wish.chatnote" : "wish.note")),
   h("div", { class: "actions" }, send),
   said);
   form.addEventListener("submit", async (e) => {
@@ -89,6 +93,22 @@ function wishBox() {
     }
     send.disabled = true;
     said.textContent = t("msg.sending");
+    if (inChat) {
+      const id = await need("chat").then(
+        () => chatStart({ kind: "book",
+          title: msg.split("\n")[0],
+          text: msg, page: location.pathname }),
+        () => "");
+      send.disabled = false;
+      said.replaceChildren(id ? t("chat.sent")
+        : t("msg.fail"));
+      if (id) {
+        said.append(" ", h("a", { href: "/chat/" + id },
+          t("chat.open")));
+        text.value = "";
+      }
+      return;
+    }
     const ok = await sendWish({ text: msg,
       email: mail.value.trim(),
       page: location.pathname });

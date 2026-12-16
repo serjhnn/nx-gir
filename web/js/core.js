@@ -1024,6 +1024,45 @@ function signedIn() {
   return ACCOUNTS && syncState() !== null;
 }
 
+// The chat's dot (js/chat.js): how many messages
+// are new to the reader (to the admin: in every
+// chat), kept in the browser as CHAT_KEY = {uid,
+// at, has, u: {id: n}}. Looked for again, by a
+// query (a read for each chat), at most every
+// CHAT_EVERY when the reader has chats (has),
+// else once a day (chatDue(), at each page)
+const CHAT_KEY = "nxgir-chats";
+const CHAT_EVERY = 600000;
+const CHAT_DAY = 86400000;
+
+// the reader's, or a new one; null signed out
+function chatState() {
+  const s = ACCOUNTS ? syncState() : null;
+  if (!s) return null;
+  try {
+    const c = JSON.parse(
+      localStorage.getItem(CHAT_KEY) || "null");
+    if (c && c.uid === s.uid) return { u: {}, ...c };
+  } catch (e) {}
+  return { uid: s.uid, at: 0, has: false, u: {} };
+}
+
+function chatCount(s) {
+  return s ? Object.values(s.u)
+    .reduce((a, n) => a + n, 0) : 0;
+}
+
+// the dot on More and on the links to /chat
+function chatDot() {
+  document.documentElement.classList.toggle(
+    "chat-new", chatCount(chatState()) > 0);
+}
+
+function chatDue(s, now) {
+  return !!s && now - (s.at || 0)
+    >= (s.has ? CHAT_EVERY : CHAT_DAY);
+}
+
 // what js/account.js does after a change: sent
 // soon (sendSoon())
 let afterChange = null;

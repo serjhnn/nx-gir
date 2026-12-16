@@ -9644,3 +9644,25 @@ body.kbd .tts {
 .chat-form .rep-label + .rep-label {
   margin-top: 12px;
 }
+/* a new message in the chat (chatDot() in
+   js/core.js): a dot on More and on the links
+   to /chat */
+html.chat-new .tabbar [data-tab="more"],
+html.chat-new a[href$="/chat"] {
+  position: relative;
+}
+html.chat-new .tabbar [data-tab="more"]::after,
+html.chat-new a[href$="/chat"]::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+html.chat-new .tabbar [data-tab="more"]::after {
+  right: calc(50% - 20px);
+}

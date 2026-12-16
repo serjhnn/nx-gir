@@ -345,3 +345,90 @@ def test_rules(emulator):
         "bot",
     ]
     assert got["final"] == ["done", 1, 5]
+
+
+DOT_JS = r"""
+const store = new Map();
+const localStorage = {
+  getItem: (k) => store.has(k) ? store.get(k) : null,
+  setItem: (k, v) => store.set(k, String(v)),
+};
+let dot = null;
+const document = { documentElement: { classList: {
+  toggle: (c, on) => { dot = on; } } } };
+const ACCOUNTS = true;
+const syncState = () => ({ uid: "ann" });
+const c = (id, uid, posts, seenUser, seenAdmin) =>
+  ({ id, uid, posts: posts.map((by) => ({ by })),
+    seenUser, seenAdmin });
+const out = {};
+const s0 = chatState();
+out.fresh = [s0.at, s0.has, chatDue(s0, Date.now())];
+chatSave("ann", [
+  c("a", "ann", ["user", "site", "bot"], 1, 0),
+  c("b", "ann", ["user"], 1, 0),
+  // another reader's: the admin's view
+  c("x", "bob", ["user", "user", "admin"], 3, 1),
+], 5000);
+out.saved = JSON.parse(store.get(CHAT_KEY));
+out.dot = dot;
+out.count = chatCount(chatState());
+out.soon = chatDue(chatState(), 5000 + CHAT_EVERY - 1);
+out.due = chatDue(chatState(), 5000 + CHAT_EVERY);
+chatSeenHere("a");
+out.after = [chatCount(chatState()), dot];
+chatSeenHere("x");
+out.none = [chatCount(chatState()), dot];
+chatSave("ann", [], 9000);
+out.empty = [chatDue(chatState(), 9000 + CHAT_EVERY),
+  chatDue(chatState(), 9000 + CHAT_DAY)];
+// another reader signed in here: not theirs
+store.set(CHAT_KEY, JSON.stringify({ uid: "bob",
+  at: 1, has: true, u: { z: 5 } }));
+out.other = chatCount(chatState());
+console.log(JSON.stringify(out));
+"""
+
+
+def test_the_dot():
+    js = web_js()
+    src = (
+        "".join(
+            const(js, n)
+            for n in ["CHAT_KEY", "CHAT_EVERY", "CHAT_DAY"]
+        )
+        + "".join(
+            fn(js, n)
+            for n in [
+                "chatState",
+                "chatCount",
+                "chatDot",
+                "chatDue",
+                "chatUnread",
+                "chatSave",
+                "chatStore",
+                "chatSeenHere",
+            ]
+        )
+        + DOT_JS
+    )
+    got = json.loads(node(src))
+    # never looked: due at once
+    assert got["fresh"] == [0, False, True]
+    # a: the site and the bot, new to the reader;
+    # x: the reader's second message, new to the
+    # admin; b: nothing new
+    assert got["saved"] == {
+        "uid": "ann",
+        "at": 5000,
+        "has": True,
+        "u": {"a": 2, "x": 1},
+    }
+    assert got["dot"] is True
+    assert got["count"] == 3
+    assert not got["soon"] and got["due"]
+    assert got["after"] == [1, True]
+    assert got["none"] == [0, False]
+    # no chats: once a day
+    assert got["empty"] == [False, True]
+    assert got["other"] == 0

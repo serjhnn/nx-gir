@@ -452,16 +452,19 @@ static site.
   server, the sender's `uid`: for a reader signed
   in only (`signedIn()`; the rules check the uid).
   A wish (`kind: wish`, `sendWish()`, from the
-  home page's `wishBox()`) may come from a guest
-  too, with no uid and no auth, and an `email`
-  (a wish only); shown on `/admin` as a mailto
-  link. Changing the rules: deploy them.
-  From the reader's error report (`reportError()`,
-  its first button, the text of `reportText()`;
-  the hint under the boxes `r.sitehow`; not
-  signed in, only `r.signhow`, how to sign in).
-  The only way a report goes: no GitHub issue or
-  e-mail any more; no report button where there
+  home page's `wishBox()`) comes from a guest,
+  with no uid and no auth, and an `email` (a wish
+  only); shown on `/admin` as a mailto link. A
+  reader signed in starts a chat instead (no
+  e-mail box; `chatStart()`, kind `book`). The
+  reader's error report (`reportError()`, the
+  text of `reportText()`; the hint under the boxes
+  `r.sitehow`; not signed in, only `r.signhow`,
+  how to sign in) starts a chat too (kind `fix`,
+  its page the line), and says where to open it;
+  older reports are in `messages/` (kind `error`).
+  Changing the rules: deploy them. No GitHub issue
+  or e-mail any more; no report button where there
   is no `ACCOUNTS` (the app, the offline copy). A form Write
   to us on `/about` was made and left out
   (`messageForm()`, in the history). Read on `/admin`
@@ -508,9 +511,22 @@ static site.
   same page (`chatAdminBar()`, the switch Write as
   in `chatReply()`, kept as `nxgir-chat-as`); every
   chat is listed on `/admin` (`adminChats()`).
-  Changing the rules: deploy them. Tested in
-  `tests/test_chat.py` (the bodies in Node, the
-  rules in the emulator)
+  Changing the rules: deploy them. The dot on
+  More and on the links to `/chat` (`chatDot()`,
+  `html.chat-new`): the new messages of each chat
+  kept in the browser (`CHAT_KEY` in
+  `js/core.js`, `chatSave()`), looked for again
+  by `route()` when due (`chatDue()`, `chatPoll()`:
+  a query, a read a chat; every `CHAT_EVERY` with
+  chats, else once a day; the admin's counts every
+  chat), set from the list and cleared by reading
+  one (`chatSeenHere()`). Started from another page:
+  `chatStart()` (the error report, the wish box).
+  The Apps Script mails the admin a reader's new
+  messages (`firebase/README.md`). Tested in
+  `tests/test_chat.py` (the bodies and the dot in
+  Node, the rules in the emulator) and
+  `tests/test_mail_script.py`
 - The admin's page (`/admin`, `js/admin.js`,
   loaded when it opens; it loads `account.js` and
   `visits.js`): for `ADMIN` only (a uid, in

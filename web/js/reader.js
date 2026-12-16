@@ -316,37 +316,33 @@ function linkButton() {
 }
 
 // -- reporting an error --
-// A reader signed in sends it from the site to its
-// author (sendMessage() in js/core.js; read on
-// /admin); on the published site only (ACCOUNTS).
+// A reader signed in sends it from the site as a
+// chat about a correction (chatStart() in
+// js/chat.js), answered on /chat/<id>; on the
+// published site only (ACCOUNTS).
 
-// the report's title and text; info: {name, par,
-// line, quote, fix, comment, link}
+// the chat's title and message; info: {name, book,
+// line, where, quote, fix, comment, cc}: book the
+// book's name as the reader shows it, where the
+// line in words, cc the licence's words (for a
+// translation)
 // REPORT-START
 function reportText(info) {
   const tr = info.name.startsWith("ashkharhabar/");
   const quote = info.quote.length > 600
     ? info.quote.slice(0, 599) + "…" : info.quote;
-  const body = [
-    "**" + (tr ? "Translation" : "Grabar text")
-      + ":** `books/" + info.name + "`, line "
-      + info.line,
-    info.par ? "**Other version:** `books/"
-      + info.par + "`" : "",
-    "**Place:** " + info.link,
-    "> " + quote.replace(/\n+/g, " "),
-    "**Correction:**\n" + (info.fix || "…"),
-    info.comment ? "**Comment:**\n" + info.comment
-      : "",
-    tr ? "_By sending this I agree that my"
-      + " correction is published under CC BY-SA"
-      + " 4.0._" : "",
+  const text = [
+    "«" + quote.replace(/\n+/g, " ") + "»",
+    info.fix ? "→ " + info.fix : "",
+    info.comment || "",
+    "books/" + info.name + ":" + info.line,
+    tr ? info.cc : "",
   ].filter(Boolean).join("\n\n");
   return {
     tr,
-    title: "Error in " + info.name + ", line "
-      + info.line,
-    body: body.slice(0, 5000),
+    title: ((info.book || info.name) + ", "
+      + info.where).slice(0, 200),
+    text: text.slice(0, 2000),
   };
 }
 
@@ -384,27 +380,34 @@ function reportError() {
   const said = h("p", { class: "msg-said",
     role: "status" });
   send.addEventListener("click", async () => {
+    const line = R.wpos[at][0] + 1;
     const info = {
-      name: R.name, par: R.par ? R.par.name : "",
-      line: R.wpos[at][0] + 1, quote,
+      name: R.name, line, quote,
+      book: (R.media && R.media.title) || "",
+      where: t("chat.line", line),
       fix: fix.value.trim(),
       comment: note.value.trim(),
-      link: lineLink(at) };
+      cc: t("r.cc") };
     if (!info.fix && !info.comment) {
       said.textContent = t("msg.empty");
       fix.focus();
       return;
     }
     const r = reportText(info);
+    const link = new URL(lineLink(at));
     send.disabled = true;
     said.textContent = t("msg.sending");
-    const ok = await sendMessage({ kind: "error",
-      text: r.title + "\n\n" + r.body,
-      page: info.link });
+    const id = await need("chat").then(
+      () => chatStart({ kind: "fix", title: r.title,
+        text: r.text,
+        page: link.pathname + link.search }),
+      () => "");
     send.disabled = false;
-    said.textContent = ok ? t("msg.thanks")
-      : t("msg.fail");
-    if (ok) {
+    said.replaceChildren(id ? t("chat.sent")
+      : t("msg.fail"));
+    if (id) {
+      said.append(" ", h("a", { href: "/chat/" + id },
+        t("chat.open")));
       fix.value = "";
       note.value = "";
     }

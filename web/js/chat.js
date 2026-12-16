@@ -159,6 +159,77 @@ function chatOf(doc) {
   return out;
 }
 
+// the dot (chatDot() in js/core.js): the new
+// messages of each chat in list, for uid (theirs
+// as a reader, the others' as the admin)
+function chatSave(uid, list, now) {
+  const u = {};
+  for (const c of list) {
+    const n = chatUnread(c, c.uid === uid);
+    if (n) u[c.id] = n;
+  }
+  chatStore({ uid, at: now || Date.now(),
+    has: list.length > 0, u });
+}
+
+function chatStore(s) {
+  try {
+    localStorage.setItem(CHAT_KEY, JSON.stringify(s));
+  } catch (e) {}
+  chatDot();
+}
+
+// chat id read here: no longer new
+function chatSeenHere(id) {
+  const s = chatState();
+  if (s && s.u[id]) {
+    delete s.u[id];
+    chatStore(s);
+  }
+}
+
+// new messages looked for (chatDue() in
+// js/core.js); failed, not again before it is
+// time
+let chatPolling = null;
+function chatPoll() {
+  if (!chatPolling) {
+    chatPolling = (async () => {
+      try {
+        const user = await chatUser();
+        if (!user) return;
+        chatSave(user.uid, isAdmin()
+          ? await chatAll() : await chatMine(user.uid));
+      } catch (e) {
+        const s = chatState();
+        if (s) chatStore({ ...s, at: Date.now() });
+      }
+    })().finally(() => {
+      chatPolling = null;
+    });
+  }
+  return chatPolling;
+}
+
+// a conversation started from another page (the
+// reader's report of an error, the wish for a
+// book): c = {kind, title, text, page}; its id,
+// or "" if it was not sent
+async function chatStart(c) {
+  try {
+    const user = await chatUser();
+    if (!user) return "";
+    const id = msgId();
+    await chatCall("POST", ":commit", chatNewBody({
+      lang: LANG, ...c }, id, user.uid));
+    const s = chatState();
+    if (s) chatStore({ ...s, has: true });
+    return id;
+  } catch (e) {
+    return "";
+  }
+}
+
 // the reader's conversations (a query on their
 // uid; sorted here, so Firestore needs no index),
 // the newest first
@@ -326,6 +397,8 @@ async function chatList(user, home) {
         t("chat.fail", e.message)));
     return;
   }
+  // the admin's dot counts every chat (adminChats)
+  if (!isAdmin()) chatSave(user.uid, list);
   const top = h("div", { class: "chat-top" },
     h("h1", {}, t("chat.h")),
     h("a", { class: "icon-btn primary",
@@ -521,6 +594,7 @@ async function chatThread(user, id) {
   // clear of the tab bar
   end.scrollIntoView({ block: "center" });
   // seen: how many messages, once
+  chatSeenHere(c.id);
   const key = admin && c.uid !== user.uid
     ? "seenAdmin" : "seenUser";
   if (c[key] < c.posts.length) {
@@ -654,8 +728,10 @@ async function adminChats(people) {
   }
   const names = new Map(Array.isArray(people)
     ? people.map((p) => [p.uid, p.name]) : []);
+  const me = (syncState() || {}).uid;
+  if (me) chatSave(me, list);
   const fresh = list.filter((c) =>
-    chatUnread(c, false)).length;
+    chatUnread(c, c.uid === me)).length;
   return h("section", { class: "vs-sec" },
     termHead(t("chat.h"), fresh
       ? t("chat.unread", fresh) : null),
