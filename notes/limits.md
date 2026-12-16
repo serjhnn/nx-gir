@@ -133,6 +133,11 @@ files, 54.5 MB of text; the site 321.3 MB (31%); git
 107.1 MB (10%); the build 74 s (12%). 80 of 236 parts
 translated, 28% of the words. The largest part is
 Knik havatoy 02 (360 KB, 35%).
+On 2026-12-16 (on 1ab1cece, with Tovma Metsopetsi's
+History in translation): 335 book files, 57.8 MB of
+text; the site 334.9 MB (33%); git 91.1 MB (9%); the
+build 94 s (16%). 93 of 236 parts translated, 35% of
+the words. The largest part is unchanged (35%).
 
 Since 2026-12-02 `limits.tsv` also records the
 translation: `tr_parts` and `tr_words`, the parts and

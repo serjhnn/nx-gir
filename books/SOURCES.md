@@ -1326,3 +1326,23 @@ an abrupt unfinished phrase (“but angels and”) in the source;
 it is retained as transmitted before the next numbered question.
 Translation choices and uncertainties:
 `notes/grigor-lusavorich-kanonk.md`.
+
+## Tovma Metsopetsi, Պատմագրութիւն (2026-12-16)
+
+`tovma-metsopetsi/1-patmagrutiun/01.txt` is the
+Digilib text, fetched 2026-11-15, in one part. On
+2026-12-16 its 372 paragraph lines were cut one
+sentence a line, split after `։` (a run `։։` and a
+closing `)` stay on the line), with a blank line
+between the source's paragraphs: 1,068 lines. The
+wording is unchanged; only line breaks changed. In
+48 places `։` had no space after it. Kept as
+printed: words run together (`ելեալգնաց`,
+`էրգերութեամբ`), quotations opened with `«` and
+closed with `ե` (a lost `»`), the section `Լ` with
+no dot and no text, empty sections ԽԴ., ԾԱ., ԿԳ.,
+ԾԷ., and the appendix headings 2.–5. without text.
+
+The translation (`ashkharhabar/`, a machine draft)
+is cut to the same lines; its choices and the
+readings to check: `notes/tovma-metsopetsi.md`.
