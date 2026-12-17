@@ -637,6 +637,15 @@ siege and later polemical passages; it is not a strict
 line-faithful rendering of every violent image and
 requires human review before scholarly use.
 
+`6-yaghags-yerkni/01.txt` is the poem Յաղագս երկնի
+եւ զարդուց նորա, as on Digilib 295 (265 lines with
+the title, one section and blank lines; 260 verse
+lines). The source was not changed. It has many
+scanning slips (`Բնուէթեամբ`, `Րոպէից`, `էաղեցաւ`,
+`թառք`); the translation reads them as the sense
+asks and lists them in
+`notes/nerses-shnorhali-yaghags-yerkni.md`.
+
 ## grabar/mkhitar-gosh/
 
 The law book of Mkhitar Gosh (Մխիթար Գոշ, about
