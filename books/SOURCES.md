@@ -656,6 +656,18 @@ The source was not changed. It has scanning slips
 reads them as the sense asks and lists them in
 `notes/nerses-shnorhali-gandzer.md`.
 
+`3-vipasanutyun/01.txt` is the poem Վիպասանութիւն,
+as on Digilib 300 (1,636 lines with titles and blank
+lines; two sections, `[Ա]` the preface and `[Բ]` the
+history, written in 570 of the Armenian era, 1121).
+The source was not changed. Line 71 holds two verses
+on one line, kept so. It has scanning slips
+(`ակզբնաւորեալ`, `աշխահի`, `էագաւորեալ`,
+`լուսաւերոալ`, `Իամստութեան`, `մեց`, `Ջարաց`, a `«`
+closed by `ե`); the translation reads them as the
+sense asks and lists them in
+`notes/nerses-shnorhali-vipasanutyun.md`.
+
 `5-tagher/01.txt` is the song book Տաղեր, as on
 Digilib 298 (3,947 lines with titles and blank
 lines; 102 sections, `[Ա]` to `[ՃԲ]`, one written
