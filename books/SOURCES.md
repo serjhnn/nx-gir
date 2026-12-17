@@ -646,6 +646,16 @@ scanning slips (`Բնուէթեամբ`, `Րոպէից`, `էաղեցաւ`,
 asks and lists them in
 `notes/nerses-shnorhali-yaghags-yerkni.md`.
 
+`4-gandzer/01.txt` is the hymn book Գանձեր, տաղեր,
+փոխեր, as on Digilib 296 (1,141 lines with titles
+and blank lines; 13 sections, `[ՃԳ]` to `[ՃԺԵ]`,
+and the group heading `- ՀԱՎԵԼՎԱԾՆԵՐ ՏԱՂԵՐ ՓՈԽԵՐ`).
+The source was not changed. It has scanning slips
+(`փալյման`, `Մարբամու`, `Հագւոյ`, `մարկան`,
+`իմաբտութեան`, `Էղեալ ... ՚ստ`); the translation
+reads them as the sense asks and lists them in
+`notes/nerses-shnorhali-gandzer.md`.
+
 `5-tagher/01.txt` is the song book Տաղեր, as on
 Digilib 298 (3,947 lines with titles and blank
 lines; 102 sections, `[Ա]` to `[ՃԲ]`, one written
