@@ -725,19 +725,17 @@ function statEnv() {
 // the request that raises the counts of a hit on
 // a day (documents:commit, by Firestore's REST
 // API); k names the count raised in each map, for
-// firestore.rules; coll: stats, or views (day
-// then <day>-<map>: viewBody() in js/part.js).
+// firestore.rules: stats/<day>.
 // fields: [[map, name]], each raised by one, or
 // [[map, name, by]] (the minutes of t and a:
 // readStat())
-function statBody(fields, day, coll = "stats") {
+function statBody(fields, day) {
   const k = {};
   for (const [m, name] of fields) {
     k[m] = { stringValue: statKey(name) };
   }
   return { writes: [{
-    update: { name: STAT_DOCS + "/" + coll + "/"
-      + day,
+    update: { name: STAT_DOCS + "/stats/" + day,
       fields: { k: { mapValue: { fields: k } } } },
     updateMask: { fieldPaths: ["k"] },
     updateTransforms: fields.map(([m, k, by]) => ({

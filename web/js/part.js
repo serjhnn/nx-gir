@@ -349,11 +349,11 @@ function tick() {
   }
 }
 // The reader's settings, once a day a browser,
-// while a book is read (tick()): a count in the
-// map n of views/<YYYY-MM-DD>-<map> in Firestore,
-// a document a setting (viewBody(), the rules in
-// firestore.rules), so
-// the admin sees which settings readers use
+// while a book is read (tick()): a count each in
+// the map n of reader_settings/<YYYY-MM-DD> in
+// Firestore, one document a day (viewBody(), the
+// rules in firestore.rules), so the admin sees
+// which settings readers use
 // (/visits-firebase). The day last sent is kept
 // in this browser.
 const VIEW_STAT = "nxgir-viewstat";
@@ -367,11 +367,26 @@ const VIEW_MAPS = ["s", "th", "la", "sz", "ui",
   "ln", "fo", "pa", "di", "ce", "pl", "se", "fu",
   "st", "pg", "hb", "sd"];
 // all the settings in one commit: [[map, value]]
-// to views/<day>-<map>, n.<value> one more
+// to reader_settings/<day>, n.<map>_<value> one
+// more each; k names the key raised for each map,
+// for the rules (they cannot split a name)
+const VIEW_COLL = "reader_settings";
 function viewBody(fields, day) {
-  return { writes: fields.flatMap(([m, v]) =>
-    statBody([["n", v]], day + "-" + m, "views")
-      .writes) };
+  const k = {};
+  const keys = fields.map(([m, v]) => {
+    const key = statKey(m + "_" + v);
+    k[m] = { stringValue: key };
+    return key;
+  });
+  return { writes: [{
+    update: { name: STAT_DOCS + "/" + VIEW_COLL
+      + "/" + day,
+      fields: { k: { mapValue: { fields: k } } } },
+    updateMask: { fieldPaths: ["k"] },
+    updateTransforms: keys.map((key) => ({
+      fieldPath: "n.`" + key + "`",
+      increment: { integerValue: "1" } })),
+  }] };
 }
 
 function viewStat() {

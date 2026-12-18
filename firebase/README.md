@@ -22,6 +22,14 @@ project `nxgir-b55d0`.
   `web/js/part.js`), raised by 1 to 10; in `a`
   the minutes heard read aloud (`ttsFlush()` in
   `web/js/tts.js`), the same.
+- `reader_settings/<YYYY-MM-DD>`: the settings
+  readers use, once a day a browser
+  (`viewStat()` in `web/js/part.js`): one map `n`
+  of counts, `<map>_<value>`; anyone may raise
+  each of the counts named in `k` by one, only
+  the admin reads. `views/<day>-<map>`: the same
+  till the end of 2026, a document a setting;
+  read only.
 - `chats/<id>`: the chat (`web/js/chat.js`), a
   conversation of a reader signed in, its
   messages in `posts`; the reader adds their own,

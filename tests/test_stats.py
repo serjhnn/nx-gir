@@ -659,7 +659,7 @@ def test_tab_event():
     assert keep < pick.index("tabEvent(")
 
 
-# -- the reader's settings: views/<day> --
+# -- the reader's settings: reader_settings/<day> --
 
 
 def view_src():
@@ -677,6 +677,7 @@ def view_src():
                 "DIM",
                 "PAPERS",
                 "VIEW_MAPS",
+                "VIEW_COLL",
             ]
         )
         + fn(js, "screenKind")
@@ -743,12 +744,23 @@ def test_view_maps():
     js = web_js()
     maps = re.findall(r'"(\w+)"', const(js, "VIEW_MAPS"))
     rules = RULES.read_text("utf-8")
-    part = rules.split("function viewId(id)")[1]
-    part = part.split("function view(")[0]
+    part = rules.split("function view(n, o)")[1]
+    part = part.split("function key(")[0]
     listed = re.search(r"let maps = \[(.*?)\];", part, re.S)
     assert re.findall(r"'(\w+)'", listed[1]) == maps
-    part = rules.split("match /views/{id}")[1]
+    # each map checked, once
+    checked = re.findall(
+        r"key\(a, b, n\.k, '(\w+)'\)", part
+    )
+    assert checked == maps
+    part = rules.split("match /reader_settings/{day}")[1]
+    part = part.split("match /")[0]
     assert "allow get, list: if admin();" in part
+    # the old views/: read only
+    part = rules.split("match /views/{id}")[1]
+    part = part.split("match /")[0]
+    assert "allow get, list: if admin();" in part
+    assert "create" not in part and "update" not in part
     # a name for each, in each language
     ui = (ROOT / "web" / "i18n.js").read_text("utf-8")
     for x in maps:
@@ -836,21 +848,45 @@ const v = { size: SIZE, ui: UI_SIZE, center: false,
   stacked: false, paged: null, hideBars: false };
 const all = viewFields(v, { w: 1500,
   theme: "dark", lang: "en", side: "open" });
+// b with the raise of its first key changed
+function bent(b, f) {
+  const w = b.writes[0];
+  w.updateTransforms = f(w.updateTransforms);
+  return b;
+}
 (async () => {
   const out = {};
   out.all = await commit(viewBody(all, today));
   out.again = await commit(viewBody(all, today));
-  // a map not known; two in one; not n
+  out.one = await commit(viewBody([["fo", "x"]],
+    today));
+  // a map not known; two in a map; a key of
+  // another map; by two; a key not named in k;
+  // an old day
   out.map = await commit(viewBody([["xx", "a"]],
     today));
-  out.two = await commit(statBody([["n", "a"],
-    ["n", "b"]], today + "-fo", "views"));
-  out.p = await commit(statBody([["p", "/a"]],
-    today + "-fo", "views"));
+  out.two = await commit(viewBody([["fo", "a"],
+    ["fo", "b"]], today));
+  const b = viewBody([["fo", "a"]], today);
+  b.writes[0].update.fields.k.mapValue.fields
+    .fo.stringValue = "th_a";
+  b.writes[0].updateTransforms[0].fieldPath =
+    "n.`th_a`";
+  out.other = await commit(b);
+  out.by2 = await commit(bent(viewBody(
+    [["fo", "a"]], today), (t) => [{ ...t[0],
+    increment: { integerValue: "2" } }]));
+  out.extra = await commit(bent(viewBody(
+    [["fo", "a"]], today), (t) => [...t,
+    { ...t[0], fieldPath: "n.`th_z`" }]));
   out.old = await commit(viewBody([["fo", "a"]],
     "2020-01-01"));
-  const r = await fetch(B + "/views/" + today + "-fo");
+  const r = await fetch(B + "/" + VIEW_COLL + "/"
+    + today);
   out.read = r.status;
+  const o = await fetch(B + "/views/" + today
+    + "-fo");
+  out.views = o.status;
   console.log(JSON.stringify(out));
 })();
 """
@@ -860,7 +896,17 @@ def test_view_rules(emulator):
     src = view_src() + stat_src() + VIEWS_JS
     got = json.loads(node(src, None, emulator))
     assert got["all"] == got["again"] == 200
-    for k in ["map", "two", "p", "old", "read"]:
+    assert got["one"] == 200
+    for k in [
+        "map",
+        "two",
+        "other",
+        "by2",
+        "extra",
+        "old",
+        "read",
+        "views",
+    ]:
         assert got[k] == 403, k
 
 
@@ -1049,16 +1095,25 @@ const localStorage = {
 };
 const asked = [];
 const need = async () => {};
+const counts = (o) => ({ mapValue: { fields:
+  Object.fromEntries(Object.entries(o).map(
+    ([k, n]) => [k, { integerValue: String(n) }])) } });
 async function call(method, path, body) {
   asked.push(...body.documents);
   return body.documents.map((name) =>
     name.includes("stats/") ? { found: { name,
-      fields: { p: { mapValue: { fields: {
-        "%2F": { integerValue: "3" } } } } } } }
-      : { missing: name });
+      fields: { p: counts({ "%2F": 3 }) } } }
+    : name.includes("reader_settings/")
+      ? { found: { name, fields: { n: counts({
+        th_dark: 2, "fo_a_b": 1, xx_y: 5 }) } } }
+    : name.endsWith("-th") ? { found: { name,
+      fields: { n: counts({ dark: 1 }) } } }
+    : { missing: name });
 }
+let VF_OLD_LAST = "2000-01-01";
 """
         + consts(js, "YEREVAN", "VIEW_MAPS", "VF_MAPS")
+        + consts(js, "VIEW_COLL")
         + "const DOCS = 'D/';\n"
         + "const VF_KEPT = 'nxgir-vf-kept';\n"
         + functions(js, "statDay", "vfRead", "vfLoad")
@@ -1070,24 +1125,36 @@ async function call(method, path, body) {
   const first = asked.length;
   asked.length = 0;
   const two = await vfLoad(days);
-  console.log(JSON.stringify({ first,
-    second: asked.length,
+  const second = asked.length;
+  // a day of the old views/ too: added
+  VF_OLD_LAST = "2999-12-31";
+  store.clear();
+  asked.length = 0;
+  const old = await vfLoad([day(0)]);
+  console.log(JSON.stringify({ first, second,
     same: JSON.stringify(one) === JSON.stringify(two),
-    p: two[0].p }));
+    p: two[0].p, view: two[0].view,
+    oldAsked: asked.length, old: old[0].view }));
 })();
 """
     )
     got = json.loads(node(src))
-    per = 1 + len(
-        re.findall(
-            r'"\w+"',
-            re.search(
-                r"const VIEW_MAPS = \[(.*?)\]", js, re.S
-            ).group(1),
-        )
+    maps = re.findall(
+        r'"(\w+)"',
+        re.search(
+            r"const VIEW_MAPS = \[(.*?)\]", js, re.S
+        ).group(1),
     )
-    assert got["first"] == 4 * per
+    # stats/ and reader_settings/ a day
+    assert got["first"] == 4 * 2
     # yesterday and today only
-    assert got["second"] == 2 * per
+    assert got["second"] == 2 * 2
     assert got["same"] is True
     assert got["p"] == {"/": 3}
+    view = got["view"]
+    assert sorted(view) == sorted(maps)
+    assert view["th"] == {"dark": 2}
+    # split at the first _ only; xx not a map
+    assert view["fo"] == {"a_b": 1}
+    assert got["oldAsked"] == 2 + len(maps)
+    assert got["old"]["th"] == {"dark": 3}

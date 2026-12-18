@@ -46,16 +46,25 @@ service cloud.firestore {
     }
 
     // the reader's settings (viewStat() in
-    // web/js/part.js): views/<YYYY-MM-DD>-<map>, a
-    // document a setting a day (all in one would
-    // take more than the 1000 expressions a rule
-    // may evaluate), n its map of counts, raised
-    // as stats/ above
-    match /views/{id} {
+    // web/js/part.js): reader_settings/<YYYY-MM-DD>,
+    // n its map of counts, named <map>_<value>.
+    // A write raises some of them by one, at most
+    // one a map; k names the one raised in each
+    // map (k.th: 'th_dark'). One map, not one a
+    // setting: 17 maps checked as stats/ above
+    // pass the 1000 expressions a rule may take
+    match /reader_settings/{day} {
       allow get, list: if admin();
-      allow create, update: if viewId(id)
+      allow create, update: if statDay(day)
         && view(request.resource.data,
           resource == null ? {} : resource.data);
+    }
+
+    // the same, till the end of 2026: a document
+    // a setting a day; only read now (VF_OLD_LAST
+    // in web/js/visits-fb.js)
+    match /views/{id} {
+      allow get, list: if admin();
     }
 
     // a message to the site's author (sendMessage()
@@ -114,19 +123,43 @@ service cloud.firestore {
 
     // <day>-<map>, the maps VIEW_MAPS in
     // web/js/part.js
-    function viewId(id) {
-      let p = id.split('-');
+    function view(n, o) {
+      let a = n.get('n', {});
+      let b = o.get('n', {});
       let maps = ['s', 'th', 'la', 'sz', 'ui', 'ln',
         'fo', 'pa', 'di', 'ce', 'pl', 'se', 'fu',
         'st', 'pg', 'hb', 'sd'];
-      return p.size() == 4 && p[3] in maps
-        && statDay(p[0] + '-' + p[1] + '-' + p[2]);
+      return n.keys().hasOnly(['k', 'n'])
+        && n.k is map && n.k.keys().hasOnly(maps)
+        && a.diff(b).affectedKeys()
+          .hasOnly(n.k.values())
+        && key(a, b, n.k, 's')
+        && key(a, b, n.k, 'th')
+        && key(a, b, n.k, 'la')
+        && key(a, b, n.k, 'sz')
+        && key(a, b, n.k, 'ui')
+        && key(a, b, n.k, 'ln')
+        && key(a, b, n.k, 'fo')
+        && key(a, b, n.k, 'pa')
+        && key(a, b, n.k, 'di')
+        && key(a, b, n.k, 'ce')
+        && key(a, b, n.k, 'pl')
+        && key(a, b, n.k, 'se')
+        && key(a, b, n.k, 'fu')
+        && key(a, b, n.k, 'st')
+        && key(a, b, n.k, 'pg')
+        && key(a, b, n.k, 'hb')
+        && key(a, b, n.k, 'sd');
     }
 
-    function view(n, o) {
-      return n.keys().hasOnly(['k', 'n'])
-        && n.k is map && n.k.keys().hasOnly(['n'])
-        && one(n, o, 'n');
+    // the count k.<m> of a: none raised in map m,
+    // or it, named <m>_..., one more than in b
+    function key(a, b, k, m) {
+      let x = k.get(m, null);
+      return x == null || (x is string
+        && x.size() < 200
+        && x.matches(m + '_.*')
+        && a.get(x, 0) == b.get(x, 0) + 1);
     }
 
     // the map m of n: as in o, or its count named

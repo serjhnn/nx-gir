@@ -599,14 +599,23 @@ static site.
   day a browser, while a book is read (`tick()`
   in `js/part.js` calls `viewStat()`; the day
   sent in localStorage `nxgir-viewstat`), each
-  setting a count in `views/<day>-<map>` (`n`, a
-  map of counts; a document a setting, as all in
-  one would pass the rules' 1000 expressions),
+  setting a count in `reader_settings/<day>`,
+  one document a day: `n`, one map of counts
+  named `<map>_<value>` (`th_dark`), and `k`, the
+  key raised in each map, for the rules
+  (`view()`, `key()`: one map, as 17 maps checked
+  as `stats/` pass the rules' 1000 expressions),
   all in one commit (`viewBody()`); the values by
   `viewFields()` in `js/reader.js`, only from its
   lists (`SIZES`, `FONTS`, ...), the maps
-  `VIEW_MAPS`, equal to `viewId()` in the rules
-  (`tests/test_stats.py`). Shown on
+  `VIEW_MAPS`, equal to `view()` in the rules
+  (`tests/test_stats.py`). Till `VF_OLD_LAST`
+  (`js/visits-fb.js`) they were in
+  `views/<day>-<map>`, a document a setting a
+  day: `vfLoad()` reads those days there too and
+  adds them; the rules only let the admin read
+  `views/`. Once that day is past the 30 days
+  shown, drop both and the old documents. Shown on
   `/visits-firebase` as shares (`vfViews()`), on
   a card: four answers first (phone, dark theme,
   text size and font changed), then who reads,

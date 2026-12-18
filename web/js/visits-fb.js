@@ -6,9 +6,10 @@
 // page opens; beside them GoatCounter's views a
 // day (data/visits.json), to see how many each
 // misses. Below them the reader's settings,
-// views/<day>-<map> (viewStat() in js/part.js),
-// the maps VIEW_MAPS. Countries from the time zone
-// (zones.tsv, scripts/make-zones.py). Loaded when
+// reader_settings/<day> (viewStat() in
+// js/part.js), the maps VIEW_MAPS. Countries
+// from the time zone (zones.tsv,
+// scripts/make-zones.py). Loaded when
 // it opens (need("visitsfb")); it loads
 // js/account.js and js/visits.js.
 "use strict";
@@ -55,7 +56,8 @@ function vfDays(n, now) {
   return out;
 }
 
-// a document of stats/ (or views/, maps ["n"])
+// a document of stats/ (or reader_settings/,
+// maps ["n"])
 // as Firestore's REST API gives it:
 // {p: {"/en/library": 3}, ...}, the names as they
 // were (statKey() undone)
@@ -180,10 +182,18 @@ async function vfZones() {
 // and only yesterday and today, or a day not yet
 // kept, are read.
 const VF_KEPT = "nxgir-vf-kept";
+// Till VF_OLD_LAST the settings were kept in
+// views/<day>-<map>, a document a setting a day:
+// read for those days too and added. Once that
+// day is VF_DAYS days back, drop it and views/
+// (and its rules).
+const VF_OLD_LAST = "2026-12-31";
 async function vfLoad(days) {
   await need("account");
+  const old = (d) => d > VF_OLD_LAST ? []
+    : VIEW_MAPS.map((m) => "views/" + d + "-" + m);
   const names = (d) => ["stats/" + d,
-    ...VIEW_MAPS.map((m) => "views/" + d + "-" + m)];
+    VIEW_COLL + "/" + d, ...old(d)];
   const done = statDay(Date.now() - 86400000);
   let kept = {};
   try {
@@ -225,16 +235,28 @@ async function vfLoad(days) {
     localStorage.setItem(VF_KEPT,
       JSON.stringify(keep));
   } catch (e) {}
-  const view = (d) => Object.fromEntries(
-    VIEW_MAPS.map((m) => [m, vfRead(by.get(
-      "views/" + d + "-" + m), ["n"]).n]));
+  const view = (d) => {
+    const out = Object.fromEntries(
+      VIEW_MAPS.map((m) => [m, vfRead(by.get(
+        "views/" + d + "-" + m), ["n"]).n]));
+    const n = vfRead(by.get(VIEW_COLL + "/" + d),
+      ["n"]).n;
+    for (const [key, c] of Object.entries(n)) {
+      const i = key.indexOf("_");
+      const m = key.slice(0, i);
+      if (!out[m]) continue;
+      const v = key.slice(i + 1);
+      out[m][v] = (out[m][v] || 0) + c;
+    }
+    return out;
+  };
   return days.map((d) => ({ day: d,
     ...vfRead(by.get("stats/" + d)),
     ...vfRead(by.get("stats/" + d), ["t", "a"]),
     view: view(d) }));
 }
 
-// a value of a map of views/ as words
+// a value of a map of the settings as words
 function vfViewLabel(m, v) {
   if (v === "on" || v === "off") {
     return t("vf." + v);
