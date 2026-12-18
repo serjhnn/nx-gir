@@ -860,6 +860,12 @@ function bent(b, f) {
   out.again = await commit(viewBody(all, today));
   out.one = await commit(viewBody([["fo", "x"]],
     today));
+  // each font the reader offers
+  out.fonts = [];
+  for (const f of FONTS) {
+    out.fonts.push(await commit(viewBody(
+      [["fo", f]], today)));
+  }
   // a map not known; two in a map; a key of
   // another map; by two; a key not named in k;
   // an old day
@@ -897,6 +903,9 @@ def test_view_rules(emulator):
     got = json.loads(node(src, None, emulator))
     assert got["all"] == got["again"] == 200
     assert got["one"] == 200
+    assert got["fonts"] == [200] * len(got["fonts"])
+    fonts = re.findall(r'"(\w+)"', const(web_js(), "FONTS"))
+    assert len(got["fonts"]) == len(fonts)
     for k in [
         "map",
         "two",
