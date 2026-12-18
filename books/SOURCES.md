@@ -514,8 +514,12 @@ made by Claude (Anthropic's AI model) on 2026-12-18
 at the user's request, in fifteen chunks of 36-80
 lines, each checked against the Grabar (section 6 of
 `TRANSLATION_GUIDE.md`). It is a machine
-translation, not yet read by a person. Choices and
-doubts: `notes/yeghishe-vasn-vardanay.md`.
+translation, not yet read by a person. `02.txt`:
+the second and last part (chapters 5-7: the battle of
+Avarayr, Vasak's fall, the martyrdom of the priests,
+the prisoners and the women), made the same way on
+2026-12-18 in twenty chunks of 55-70 lines. Choices
+and doubts: `notes/yeghishe-vasn-vardanay.md`.
 
 ## ashkharhabar/smbat-sparapet/1-datastanagirk/
 
@@ -971,6 +975,18 @@ its oddities: a space before `։` and `,`, `՟` for a
 dash (lines 163 and 365), a stray backquote (lines
 508 and 620), and a `1` glued to the heading
 `1Երրորդ յեղանակ` (line 557).
+Part 2 was cut in the same way on 2026-12-18 (a
+blank line on either side of a source line over 200
+characters, the rule that gives part 1's split):
+377 lines became 1224, only line breaks changed, and
+none of its 895 `։` lacked a following space. Its
+oddities, kept: `՟` for a dash (line 572), a stray
+backquote (lines 634 and 723), a `1` glued to
+`1Եւթներորդ յեղանակ` (line 491), `1ԱՆՈՒԱՆՔ
+ՆԱԽԱՐԱՐԱՑՆ` (line 1083) and `1ԴԱՐՁԵԱԼ ...
+ԱՇԱԿԵՐՏԱՑ2 ՆՈՑՈՒՆՑ3` (line 960), and words split by
+a space (`եթ է` at line 432, `թ է` at 867, `իբրե ւ`
+at 1131, `յիշէի ն` at 299).
 
 ## grabar/yeghishe/2-meknutiun-ararodzots/
 

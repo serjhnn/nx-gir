@@ -85,12 +85,105 @@ Contents 5 = 5.
   part) marks notes it does not give: a variant
   reading may hide behind some of them.
 
-## How to do the next part
+## Part 2 · translation
 
-Part 2 (`02.txt`, 377 lines before the split): cut
-it into sentences in the same way (`SOURCES.md`),
-then translate it with these choices. Chapters 5-7
-follow (the Persian attack, the battle of Avarayr,
-the long troubles, the prisoners and the women);
-`contents()` should find the remaining `յեղանակ`
-headings.
+`02.txt`, 1,224 lines, translated line for line on
+2026-12-18 by Claude in twenty chunks (55-70
+lines), each run through the check of
+`TRANSLATION_GUIDE.md`. A machine draft, not read by
+a person. The check on the whole part: lines,
+blank lines and locked lines match, no `եւ`, no
+Latin letters, no added marks, no lost `։`;
+Contents 4 = 4. Every line keeps the Grabar's
+leading verse number and `*` marks.
+
+| Lines | What |
+|------:|------|
+| 1-57 | Title, chapter 5 heading; the army at Artaz and the list of the nobles, Vardan's speech, gifts to the poor soldiers, the Persians in Her and Zarevand, Առանձար's raid |
+| 58-181 | Vasak's false envoys; Ղևոնդ Երեց's sermon (the Fathers, Moses, Phinehas, Elijah, David); baptism and communion in the night; the army's cry |
+| 183-262 | The Persian order of battle with the elephants and the Մատյան գունդ, Vardan's four divisions on the Տղմուտ, the battle of Avarayr, Vardan's death, the names and counts of the fallen, Mushkan's despair, Vasak's new oaths |
+| 264-363 | Chapter 6: the fort and its 213 martyrs, Joseph and Ղևոնդ taken, Բակ, the people in the strongholds, the raids from Տմորիք and Խաղտիք, Հմայակ's death, the Huns, Ատրորմիզդ marzpan, the clergy brought to the court |
+| 366-487 | The edict of tolerance, the nobles go to the court, the trial: the letters with Vasak's seal, Sahak's answer, the banquet, Vasak stripped, his death in prison, the epitaph |
+| 489-665 | Chapter 7: the war with the Kushans and Բել the Hun, the priests at Nyushapuh, the mobed's vision and conversion, his baptism, the supper and the elder Արշեն |
+| 667-959 | The mobed's exile, the khuzhik, the priests dragged in the desert, the disputes with Դենշապուհ and Մովան (the sun, fire, the physician), Արշեն's death, the martyrdom of the six, the terrors of the guards, the relics, the list of the martyrs |
+| 960-1081 | The disciples Խորեն and Աբրահամ: their trial, ears and noses cut, Shahul; Խորեն's death; Աբրահամ's return to Armenia and his life |
+| 1083-1172 | The names of the 35 nobles in prison, their nine years, Yazdegerd's death, the two sons, Peroz, the king of the Aghvank's revolt and retreat, the nobles' release delayed |
+| 1175-1224 | The women of the martyrs and prisoners; the closing prayer |
+
+### Choices
+
+- The choices of part 1 hold: names in their
+  modern form, Persian words kept, the `*` inside
+  a line left out, a leading `*` kept, Digilib's
+  stray `1` kept (`1Յոթերորդ եղանակ`, line 491;
+  `1ՆԱԽԱՐԱՐՆԵՐԻ ԱՆՈՒՆՆԵՐԸ`, line 1083).
+- Line 960, `1ԴԱՐՁԵԱԼ ... ԱՇԱԿԵՐՏԱՑ2 ՆՈՑՈՒՆՑ3`:
+  the `1` is kept, the `2` and `3` (note marks)
+  left out, like the inner `*`.
+- The `* Վեցերորդ յեղանակ` heading keeps its `*`
+  (`* Վեցերորդ եղանակ`).
+- `Մուշկան Նիսալաւուրտ` of this part is
+  Մուշկան Նյուսալավուրտ, as in part 1.
+- Kept as in the Grabar: Մատյան գունդ, հրասախ,
+  քրպիկար, համակդեն, խուժիկ (the man who saved
+  the relics), մայպետ, Մովպետան մովպետ, կեշտ,
+  the books of the mages (Համակդեն, Ամպարտքաշ,
+  Բոզպայիտ, Պահլավիկ, Պարսկադեն, Պետմոգ), դարի
+  թիր, ռատ յազել, քաշկեն, դորակ, հրոտից ամիս,
+  Կուրան, Մակուրան, Հեճմատակներ, Թավասպարներ,
+  Խիբիովան, Խայլանդուրներ.
+- Digilib's `՟` before a reply (line 572) is `-`;
+  its backquotes (lines 634, 723) are left out;
+  its words split by a space (`եթ է` 432, `թ է`
+  867, `իբրե ւ` 1131, `յիշէի ն` 299) and glued
+  (`որպէսառեր` 702) are read as one word or two.
+- Line 257: a subject the Grabar leaves out is
+  added in parentheses, `(բժիշկը)`.
+
+### Doubts, for the review
+
+- Lines 191 and 730, `յանաշխարհիկս`,
+  `զանաշխարհիկ`: read as անհայրենիք.
+- Line 222, `մնայր գազանացն Արտաշրի`: read as
+  ապավինում էր Արտաշիրի գազաններին.
+- Line 288, `յապաժոյժ`: թուլացած.
+- Lines 434 and 693, `փուրսիշ`: քննություն;
+  693 and 730, `շկաւթակ առնել`: աքսորել (a
+  guess).
+- Line 437, `կամար`: գոտի; `գումարտակ`: մանյակ.
+- Line 506, `անձուկ լաշկարաւ վատախտարակ արարեալ`:
+  given close to the words.
+- Line 580, `ապարասան`: անպարկեշտ (a guess).
+- Line 604, `ռբունայն` (a pledge): գրավական.
+- Line 690, `նածրացւոցդ`: նազովրեցիների.
+- Line 746, `թրուշայ`: ապակի (a guess).
+- Line 754, `Մովան անդերձապետ`: read as
+  հանդերձապետ.
+- Lines 823 and 828: Ղևոնդ answers about his own
+  illness (`վասն իմ`), though Դենշապուհ spoke of
+  another man (805); kept as it is.
+- Line 976, `ի դիպահոջն արքունի`: արքունի պատժի
+  տակ (a guess).
+- Line 1003, `մաւտ կտրել`: արմատից կտրել.
+- Line 1046, `միւսովս`: սրա մյուս
+  ճանապարհորդությամբ (a guess).
+- Line 1066, `չպատրի մեռեալ ի կարասի`: given word
+  for word; the sense is not clear.
+- Line 1167, `հազար երդ`: հազար ծուխ.
+- Line 1170, `ի տաճար մտանել յարքունիս`: given
+  word for word.
+- Line 1184, `փսիրայ`: խսիր; 1186, `խախամոքք`:
+  խոհարարներ (a guess); 1188, `աւշնան`:
+  անձեռոցիկ (a guess).
+- Line 1211, `ճիպռանց`: ճպուռներին (cicadas, as
+  the song shows); 1215, `բարակք`: hunting dogs.
+- Line 1216, `Բնագրաւք յիշատակեցան`: given word
+  for word.
+- Digilib's `*` (547 in this part) marks notes it
+  does not give, as in part 1.
+
+## The review
+
+Both parts are translated. What is left is a
+person's reading of the two `machine` drafts
+beside the Grabar, starting with the doubts above.
