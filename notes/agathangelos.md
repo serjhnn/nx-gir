@@ -84,3 +84,54 @@ return of the Christian faith to Armenia.
   image, Adam's naming of creation, and the creation of Eve.
 
 The translation is a machine draft, not a reviewed edition.
+
+## Part 2 · 02.txt
+
+`02.txt`, 431 lines (sections ԻԵ–ՀԱ), translated line for
+line on 2026-12-18 by Claude in 24 chunks, each run
+through the check of `TRANSLATION_GUIDE.md`. A machine
+draft, not read by a person. The check on the whole
+part: lines, blank lines and locked lines match, no
+`եւ`, no Latin letters, no added marks, no lost `։`;
+the verse numbers stand as in the Grabar; Contents
+48 = 48.
+
+This part is the body of Gregory's teaching
+(the Վարդապետութիւն):
+
+| Lines | What |
+|------:|------|
+| 1-28 | ԻԵ–ԻԶ: paradise, the fall, Cain and Abel, the patriarchs to Enoch, the corruption before the flood |
+| 29-75 | ԻԷ–ԼԱ: Noah, Babel, Abraham to Joseph, Moses and Sinai, Joshua, the judges, David, the prophets, the angels of the nations |
+| 76-129 | ԼԲ–ԼԷ: God's likeness shown to the just, Israel's idolatry and return, the law waiting for Christ, the creed of the Trinity |
+| 130-197 | ԼԸ–ԽԵ: the incarnation, the prophecies of the birth, the shepherds and the magi, the circumcision, Egypt, Nazareth, the temple at twelve |
+| 198-249 | ԽԶ–ԽԹ: John's baptism, Christ's baptism and the dove, the Word, John's priesthood handed to Christ, the bride and the bridegroom |
+| 250-298 | Ծ–ԾԵ: the apostles called, the miracles, Nicodemus, the twelve sent, the passion foretold, the last things, the cross |
+| 299-334 | ԾԶ–ԾԹ: the burial and the resurrection, the cross as a four-cornered altar, the appearances, the ascension |
+| 335-418 | Կ–ԿԹ: Pentecost, the cups of joy and of wrath, the sower, against the idols, the harvest at the resurrection, the cloud and the rain |
+| 419-431 | Հ–ՀԱ: the prophets' warnings, the martyrs as temples |
+
+### Choices
+
+- As in part 1: the verse numbers start or stand
+  inside the lines as in the Grabar; a leading `*`
+  (or `* *`, line 254) stays; the `*` inside a line
+  (Digilib's marks for notes it does not give) is
+  left out.
+- Digilib's footnote letters glued to the end of a
+  quoted verse (`աշխարհ ա`, `ծառոյնբ`, `երիկամանցգ`)
+  are left out.
+- Digilib's lone `»` (lines 13, 215) and `՟`
+  (line 287) are left out; the «» pairs the Grabar
+  has (lines 74, 165) stay. No «» added; quotations
+  follow a `.` as in the Grabar.
+- Slips kept, not corrected: verse ԻԵ 8 repeats verse 7
+  (line 8);
+  verses missing a number (ԽԳ 2, a few lines that
+  start `*` in place of a number).
+- Line 135, `Մեաւքակերպ`: unclear; read as
+  մեօք + a question (Ինչո՞վ քարոզենք մենք...).
+- `Էլի, Էլի, լամա սաբաքթանի` (line 296) stays.
+- Names in their modern form: Կայեն, Աբել, Սեթ,
+  Ենովք, Մաթուսաղա, Հեսու, Հովհաննես, Զաքարիա,
+  Միքիա, Կղեոպաս, Էմմավուս, Տաբիթա, Կոռնելիոս.
