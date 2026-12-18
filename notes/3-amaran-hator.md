@@ -22,7 +22,7 @@ closing prayer with the doxology.
 
 ## How to do the next part
 
-Parts 1–22 are done. To do part N (23 next):
+Parts 1–23 are done. To do part N (24 next):
 
 1. Split the Grabar into sentences in place (the
    file from Digilib has long paragraphs):
@@ -1736,6 +1736,73 @@ Contents lists all five.
   the two apostles; gold, wings, the ivory
   throne, a spring.
 
+## Part 23 · ԳԼՈՒԽ ՃՁԱ-ՃՁԷ (sermons 181–187)
+
+One chapter group, 833 lines. One `։` lacked a
+space after it, inside a word (line 258,
+«յորժա։մ» for յորժամ): the split cut the word
+there, so the two halves were joined again and
+the line keeps the stray `։`; the translation
+has «երբ» and no stray mark, so this is the one
+line where the `։` counts differ. Every sermon
+has its `(Գլուխ X)` line, so the Contents lists
+all seven. The last two texts are not by
+Grigor: they are about him.
+
+- ՃՁԱ (line 5): John and James, John 21:20, in
+  four heads: why their feast comes last of the
+  four (six reasons); twelve honours of John
+  (kin of Christ through Salome, daughter of
+  Joseph; virgin; the beloved disciple; the
+  breast at the supper; son of the Virgin; son
+  of thunder; Patmos; "till I come"); his
+  praise (the name, Plato, Aristotle and
+  Pythagoras, the sun, the Euphrates, fire, the
+  eagle, justice, the fourth gospel); "Peter
+  turned": the active and the contemplative
+  life, against the belief that John did not
+  die, his body taken up after three days
+  (Constantine's search); James killed by Herod.
+- ՃՁԲ (line 172): Hosea 6:4, "as the morning
+  ... as the early and late rain": Christ the
+  morning (ten reasons), the early and late
+  rain (ten), mercy and justice as light and
+  dew, the apostles as light (ten), James the
+  early rain and John the late, the evangelists
+  and the years they wrote.
+- ՃՁԳ (line 270): monks, Mark 10:29: why they
+  are called solitaries, the monozon and the
+  vested monk, the rite (the cutting of the
+  hair, the five and the four garments), seven
+  good ways and seven bad ways.
+- ՃՁԴ (line 350): the church, Ps 67:26, in
+  seven heads: why we pray in church (the
+  servant before the king, ten ways), why the
+  building and the people share one name, why
+  the church is a bride, the daughter of Zion,
+  why the upper Zion is a city, the church as
+  heaven on earth, the bema, the altar, the
+  lamps and the incense.
+- ՃՁԵ (line 526): Grigor's eulogy at the burial
+  of his teacher Hovhan Vorotnetsi: his kin
+  (Sisakan, of Vorotn), the likeness to the
+  patriarchs from Adam to Joshua, the
+  beatitudes, "second Illuminator", "second
+  Cyril"; the lament («Ո՛վ ...» twenty times,
+  lines 646–665); the dust of his feet, knees,
+  hands and head; the grave he shares with
+  Maghakia.
+- ՃՁԶ (line 718): a eulogy of Grigor by Arakel
+  vardapet, a pupil of Hovhannes Kokhik: a
+  prayer to the Holy Spirit, then Grigor's
+  virtues, his nights and days, "Gregory the
+  rabbuni" (lines 786–795).
+- ՃՁԷ (line 804): Mesrop vardapet's verses on
+  Grigor, four-line stanzas with one rhyme.
+  The first letters spell the author's name
+  and more (Ի, Մ, Ե, Ս, Ր, Ո, Պ ...): the
+  acrostic is not kept in the translation.
+
 ## Notes on the text
 
 - The Digilib text has many misprints; repeated
@@ -2272,3 +2339,19 @@ Contents lists all five.
   ends in a `)` with no opening; kept. Lines
   61, 104, 271, 384, 418, 494, 612, 723 and
   831 start with a small letter; kept.
+- Part 23 line 10 has «Պայծ առ» and «հաենդէսս»
+  (Պայծառ, հանդէսս); translated as meant.
+- Part 23 lines 28 and 30 both start
+  «Երկրորդ»: kept.
+- Part 23 lines 434 and 435 both start
+  «Երրորդ»: kept.
+- Part 23 line 431 has «դիատնոց» for դիտանոց;
+  translated so.
+- Part 23 line 450 opens a quotation (Isaiah)
+  that is never closed; kept as in the Grabar.
+- Part 23 line 577 reads «հայրն էր որ բոց ...
+  այեաց»: «որբոց» and «այրեաց» (orphans,
+  widows) are meant and translated.
+- Part 23 lines 530, 534–536, 593 and 674 (the
+  eulogy's ornate prose) are partly garbled;
+  translated by the sense.
