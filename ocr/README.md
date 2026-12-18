@@ -254,6 +254,62 @@ this book: the word-list step, a count of how many typed
 pages are enough (try 500, 1000 and 2000 lines), a larger
 sample than 30 pages.
 
+## A book of its own: Ոսկեփորիկ, Constantinople 1746
+
+Grigor Tatevatsi's Ոսկեփորիկ in its first print:
+an older typeface, many abbreviations (՟), and an
+ornament frame around every page. No typed text of it
+exists anywhere, so 20 pages were typed from the scan
+(`sources/oskeporik-1746/`: how to get the PDF, and how
+the pages are typed).
+
+`--frame` (`prep.frame_box`) cuts inside the ornament
+frame of each page (use it with `--top 0 --bottom 0`);
+without it the frame is read as letters.
+
+    P=voskeporik1746.pdf R=sources/oskeporik-1746/typed
+    python3 ocr/run.py samples $P --ref $R --pages 60-79 \
+        --out ocr/cache/osk --frame --top 0 --bottom 0 \
+        --lang hye_grabar --tessdata ocr/models
+    python3 ocr/run.py train --out ocr/cache/osk \
+        --name osk_smbat --start hye_grabar --steps 2000
+    python3 ocr/run.py eval $P --ref $R --pages 60-79 \
+        --heldout --frame --top 0 --bottom 0 \
+        --lang osk_smbat --tessdata ocr/models
+
+Pages 60-74 train (332 lines; page 72 is not placed),
+75-79 are held out (115 lines). 2000 steps, about 1.5
+minutes each on 4 CPUs. Run one training at a time: two
+at once on 4 CPUs made no progress in 30 minutes, where
+one alone does 100 steps in 5 seconds.
+
+| Model | CER | WER |
+|-------|----:|----:|
+| stock `hye` | 31.9% | 66.9% |
+| `hye_grabar` (Smbat) | 19.8% | 51.0% |
+| `osk_stock` (tuned from stock) | 10.5% | 26.9% |
+| `osk_smbat` (tuned from `hye_grabar`) | 9.3% | 24.3% |
+
+By page (`osk_smbat`): 4.3, 7.8, 7.3, 13.4, 14.5%.
+
+- 332 lines of the book's own text take the error from
+  32% to 10%; starting from the Smbat model adds one
+  more point. Aristakes had 2000 lines; more pages
+  should help, and are quicker to make now: correct the
+  tuned model's output instead of typing from nothing.
+- Pages 78-79 are worst: Tesseract's layout skips a line
+  or reads one twice (as on Aristakes), and page 78 has
+  a chapter heading and a decorated initial.
+- The typed text has slips of its own (classical
+  spellings where the print has `-իլ`), counted here
+  as OCR errors.
+- Before tuning, the known-word rate (`proxy`, 10 pages
+  over 20-580, before `--frame`) was 68% with
+  `hye_grabar` and 44% with stock.
+
+The two models are not kept (6 MB each): the commands
+above make them again.
+
 ## Other scans of Smbat Sparapet
 
 Searched on the Internet Archive for scans to test the Smbat

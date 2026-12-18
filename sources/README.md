@@ -118,6 +118,36 @@ page; check them here. The rest of the book (the
 editor's preface and notes, and Vahram Rabuni's
 history of the Rubenians) is not in the library.
 
+## oskeporik-1746/
+
+Գիրք որ կոչի Ոսկեփորիկ, by Գրիգոր Տաթեւացի,
+Constantinople 1746 (printed by Աբրահամ Թրակացի), 594
+PDF pages (83 MB, page images only), on the Pan-Armenian
+Digital Library: <https://arar.sci.am/dlibra/publication/413589/edition/382182>
+(file `voskeporik1746.pdf`, downloaded 2026-12-18). The
+PDF is not kept here (too large for git); fetch it from
+that page.
+
+`typed/p0060.txt` ... `p0079.txt`: PDF pages 60-79
+(printed pages 58-77), typed by Claude from the scan
+for the OCR (`ocr/README.md`), not yet checked by a
+person. One printed line per line, with the page
+number and catchword as the last line. How they are
+typed:
+
+- The letters as printed; the abbreviation mark ՟ is
+  left out (the OCR models have no such letter), so
+  abbreviated words stay short: ած, վս, նս, ամ, այ.
+- The ligature for եւ is typed եւ; a word broken at
+  the line end keeps its `-` where the print has one.
+- Chapter headings in small capitals and the
+  decorated initials are left out (pages 63 and 78).
+- Known slips: in places the spelling was made
+  classical where the print is not (the print has
+  `լինիլ`, `ընդունիլ` on page 79; the typed text has
+  `լինել`, `ընդունել`). Check against the scan before
+  using these pages as text for the library.
+
 ## lastivertsi-1963/
 
 `lastivertsi-grabar-1963.pdf`: Պատմութիւն Արիստակիսի

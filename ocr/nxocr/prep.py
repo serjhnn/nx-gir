@@ -23,6 +23,8 @@ class Prep:
     scale: float = 1.0
     trim: bool = False  # cut off the binding and what lies
     # beyond it (see trim_edges)
+    frame: bool = False  # cut inside a printed ornament
+    # frame (see frame_box)
 
 
 def dark_runs(share):
@@ -72,6 +74,54 @@ def trim_edges(img, dark=110, line=0.5, zone=0.4):
     if (left, top, right, bottom) == (0, 0, w, h):
         return img
     return img.crop((left, top, right, bottom))
+
+
+def _band_end(share, idx, hi, lo):
+    """Walking idx, the first place below lo after the
+    first band above hi; None if there is no band."""
+    idx = list(idx)
+    for j, i in enumerate(idx):
+        if share[i] > hi:
+            for k in idx[j:]:
+                if share[k] < lo:
+                    return k
+            return None
+    return None
+
+
+def frame_box(img, dark=110):
+    """Box inside a printed ornament frame (left, top,
+    right, bottom), in pixels.
+
+    Books like the 1746 Ոսկեփորիկ set every page in a
+    frame of small ornaments, which the engine reads as
+    letters. A frame side is a band of columns (rows)
+    much darker than text: the text is cut where the
+    band ends. The side on the binding often has text
+    close to the frame, so a little of the frame is kept
+    there rather than cut into letters. A side with no
+    band is left as it is.
+    """
+    arr = np.asarray(img.convert("L")) < dark
+    h, w = arr.shape
+    col = arr.mean(axis=0)
+    row = arr.mean(axis=1)
+    left = _band_end(col, range(int(w * 0.3)), 0.22, 0.12)
+    right = _band_end(
+        col, range(w - 1, int(w * 0.7), -1), 0.22, 0.12
+    )
+    top = _band_end(row, range(int(h * 0.15)), 0.4, 0.04)
+    bottom = _band_end(
+        row, range(h - 1, int(h * 0.85), -1), 0.4, 0.04
+    )
+    pad = int(w * 0.006)
+    keep = int(w * 0.012)
+    return (
+        left + pad if left is not None else 0,
+        top if top is not None else 0,
+        min(w, right + keep) if right is not None else w,
+        bottom if bottom is not None else h,
+    )
 
 
 def crop(img, p):
@@ -137,6 +187,8 @@ def prepare(img, p):
     img = img.convert("L")
     if p.trim:
         img = trim_edges(img)
+    if p.frame:
+        img = img.crop(frame_box(img))
     img = crop(img, p)
     if p.deskew:
         angle = skew_angle(img)
