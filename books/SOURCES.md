@@ -503,6 +503,20 @@ translation, not yet read by a person. The `Ç…È`
 quotations are `«…»` in the translation. Choices
 and doubts: `notes/hovhan-mamikonean.md`.
 
+## ashkharhabar/yeghishe/1-vasn-vardanay/
+
+`01.txt`: a translation into modern Eastern Armenian
+of `grabar/yeghishe/1-vasn-vardanay/01.txt`, the
+first of two parts (the preface and chapters 1-4:
+the time, Yazdegerd's deeds, the union of the Church
+and the revolt, Vasak's betrayal), line for line,
+made by Claude (Anthropic's AI model) on 2026-12-18
+at the user's request, in fifteen chunks of 36-80
+lines, each checked against the Grabar (section 6 of
+`TRANSLATION_GUIDE.md`). It is a machine
+translation, not yet read by a person. Choices and
+doubts: `notes/yeghishe-vasn-vardanay.md`.
+
 ## ashkharhabar/smbat-sparapet/1-datastanagirk/
 
 `01.txt`: a translation into modern Eastern
@@ -939,6 +953,24 @@ one sentence per line, with blank lines between the
 source paragraphs. No `։` lacked a following space in
 the source. Only line breaks and paragraph spacing were
 changed; the Grabar wording is unchanged.
+
+## grabar/yeghishe/1-vasn-vardanay/
+
+*Վասն Վարդանայ եւ Հայոց պատերազմին* by Yeghishe,
+from Digilib (book 150), in two parts. Part 1 was cut
+into sentences on 2026-12-18, before its translation
+(a line after each `։` followed by a space; a `»` or
+`)` right after it stays on the line; a blank line
+between Digilib's long paragraphs, none between the
+short lines of the lists): 366 lines became 1036.
+Only line breaks changed. None of its 731 `։` lacked
+a following space. Digilib's verse numbers (`1`, `2`,
+...; they start again in each chapter) and its `*`
+marks are kept, as in `hovhan-mamikonean/`; so are
+its oddities: a space before `։` and `,`, `՟` for a
+dash (lines 163 and 365), a stray backquote (lines
+508 and 620), and a `1` glued to the heading
+`1Երրորդ յեղանակ` (line 557).
 
 ## grabar/yeghishe/2-meknutiun-ararodzots/
 

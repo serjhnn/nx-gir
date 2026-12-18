@@ -43,7 +43,8 @@ headings of a part, and what to do for a new book.
   translation keeps the ՝ after each ordinal.
   Եղիշէ's `Առաջին յեղանակ՝ Ժամանակն` headings
   count too (three in a part are enough; the title
-  is the whole line).
+  is the whole line), and so do the translation's
+  `Առաջին եղանակ՝ Ժամանակը`.
   A book with `Ա. Title` lines, each followed by
   the number alone (`titled_numbers()`, at least 5)
   is read too (Գրիգոր Լուսաւորիչ), and so is an

@@ -1001,6 +1001,17 @@ def test_contents_of_modes_by_ordinals():
     assert got[1]["line"] == 4
 
 
+def test_contents_of_modes_in_modern_spelling():
+    # the translation writes եղանակ, without յ
+    names = ["Առաջին", "Երկրորդ", "Երրորդ"]
+    lines = ["Գիրք · 1/1", "", "Առաջին ՝ Ժամանակը։"]
+    for n in names:
+        lines += ["", f"{n} եղանակ՝ Ժամանակը", "Տեքստ։"]
+    got = contents(lines)
+    assert [e["line"] for e in got[1:]] == [4, 7, 10]
+    assert got[1]["title"] == "Առաջին · Ժամանակը"
+
+
 def test_contents_of_critical_edition_sections():
     lines = [
         "Գիրք · 1/1",

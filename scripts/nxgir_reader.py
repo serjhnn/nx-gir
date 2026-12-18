@@ -462,7 +462,7 @@ def is_body_below(lines, i):
 ORDINAL_RE = re.compile(
     r"((?:[^\W\d_]+\s+){0,2}?"
     r"(?:առաջին|երկրորդ|երրորդ|չորրորդ|[^\W\d_]*երորդ))"
-    r"[ըն]?(?:\s+(յեղանակ))?՝\s*(\S.*)",
+    r"[ըն]?(?:\s+(յ?եղանակ))?՝\s*(\S.*)",
     re.IGNORECASE,
 )
 # a book with at least so many of them is a list of
