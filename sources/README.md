@@ -128,10 +128,11 @@ Digital Library: <https://arar.sci.am/dlibra/publication/413589/edition/382182>
 PDF is not kept here (too large for git); fetch it from
 that page.
 
-`typed/p0060.txt` ... `p0079.txt`: PDF pages 60-79
-(printed pages 58-77), typed by Claude from the scan
+`typed/p0060.txt` ... `p0119.txt`: PDF pages 60-119
+(printed pages 58-117), typed by Claude from the scan
 for the OCR (`ocr/README.md`), not yet checked by a
-person. One printed line per line, with the page
+person. Pages 60-79 were typed from nothing; 80-119
+are the tuned model's output corrected by hand. One printed line per line, with the page
 number and catchword as the last line. How they are
 typed:
 
@@ -140,13 +141,17 @@ typed:
   abbreviated words stay short: ած, վս, նս, ամ, այ.
 - The ligature for եւ is typed եւ; a word broken at
   the line end keeps its `-` where the print has one.
+- An abbreviation keeps the letters printed: թբ for
+  -թեամբ, թն for -թիւն.
+- The apostrophe of ՚ի is left out (ի).
 - Chapter headings in small capitals and the
-  decorated initials are left out (pages 63 and 78).
-- Known slips: in places the spelling was made
-  classical where the print is not (the print has
-  `լինիլ`, `ընդունիլ` on page 79; the typed text has
-  `լինել`, `ընդունել`). Check against the scan before
-  using these pages as text for the library.
+  decorated initials are left out (pages 63, 78, 96,
+  101); plain large initials are kept as letters.
+- The signature letter at the foot (Զ, Է, Ը) is kept
+  between the page number and the catchword.
+- Some readings of the scan are guesses where it is
+  blurred (pages 96, 97, 112). Check against the scan
+  before using these pages as text for the library.
 
 ## lastivertsi-1963/
 
