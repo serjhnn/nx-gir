@@ -23,7 +23,7 @@ answers, and a closing doxology.
 
 ## How to do the next part
 
-Parts 1–14 are done. To do part N (15 next), follow
+Parts 1–15 are done. To do part N (16 next), follow
 "How to do the next part" in
 `notes/3-amaran-hator.md`, with these changes:
 
@@ -679,3 +679,92 @@ Claude (Claude Opus 5.5), 2026-12-19.
 - Lines 642, 645 and 1090 are notes to the
   preacher (expand, see the Palm Sunday sermon);
   translated as they are.
+
+## Part 15 · Գլուխ ՃԼԴ–ՃԽ (sermons 134–140)
+
+Holy Saturday and Easter. Translated by Claude
+(Claude Opus 5.5), 2026-12-19.
+
+- Lines 3–242 (ՃԼԴ): Holy Saturday, Mt 12:40
+  (Jonah); five questions: the three days and
+  nights; why Christ was buried and went down to
+  hell (one hell or four; who came out); the
+  Sabbath and the նավակատիք (fish, eggs and milk;
+  against the Franks and Georgians eating fish in
+  Lent); the hour of the resurrection (midnight)
+  and how long he lay dead (30 hours, the soul
+  33½); why the fast is broken on Saturday evening
+  (the Illuminator, the holy fire); red eggs.
+- Lines 244–380 (ՃԼԵ): Ex 15:21 «Օրհնեսցուք
+  զՏէր»; three ways of blessing (thanks, witness,
+  revealing); the crossing of the Red Sea as the
+  Passion; a closing hymn of blessings.
+- Lines 382–480 (ՃԼԶ): going up to Jerusalem, Is
+  2:3; ten praises of the holy city (Shem and the
+  bones of Adam and Eve, Abraham, the patriarchs'
+  graves, Moses who saw it from afar, the land of
+  milk and honey, the law going out from Zion, the
+  places of the Incarnation, the last judgement in
+  Jehoshaphat).
+- Lines 482–619 (ՃԼԷ): 1 Cor 5:7; the sun setting
+  and rising as the Passion; why only the Son's
+  death saves (ten reasons); why we still die (ten);
+  the Passover lamb in ten points (the tenth day,
+  the doorposts, the bitter herbs, roasted not
+  boiled, girded loins, sandals and staff).
+- Lines 621–787 (ՃԼԸ): 1 Cor 15:12; what
+  resurrection is; ten witnesses to Christ's
+  rising and ten harms of denying it; ten proofs of
+  the general resurrection (the seed, ten ways);
+  the age of thirty; ten harms of the heresy.
+- Lines 789–1050 (ՃԼԹ): Song 8:13 «Որ նստիսդ ի
+  պարտեզս»; why parables; why Christ was nailed
+  upright; six meanings of the garden; "others
+  listen to you" (six); the four gifts of the
+  risen body; the second coming on Pentecost.
+- Lines 1052–1234 (ՃԽ, by another author): Lk
+  24:34; eight appearances matched to the eight
+  Beatitudes; why Christ had to rise (six);
+  Samson at Gaza; the dialogue of Sadayel and
+  Hell, the harrowing (Ps 23); Daniel in the den.
+
+## Notes on the text · Part 15
+
+- One `։` had no space after it (Digilib line 17,
+  before `Ե`); the split is made there.
+- Lines 672 and 673 say the same thing (673 with
+  the slip `յաեանք`); both are translated.
+- Line 79: `Դրունք եւ նիգք յետոյ ... կապեաց յետոյ
+  ... յետոյ` makes no sense with յետոյ; read as
+  երկու (the two), which «զերկոսինն» then takes up.
+- Line 561 has a Latin `y` in `տyւաւ` (տուաւ);
+  kept in the Grabar, translated as տրվեց.
+- Line 409 `Ոսկեբերաց` for ոսկերաց (bones), 430
+  `զմին քան քարն` for զմին քանքարն (one talent),
+  433 `գազպէն` (read as honey), 676 `անօրէնութեան`
+  where the sense asks for տնօրէնութեան, 697
+  `չղչիկանք` (bats), 767 `օդեացն` for ոչխարաց,
+  1188 `սպանէր` for սպասէր (waited): translated
+  as meant.
+- Line 891 quotes Jn 11:25 as «որ հաւատայ յիս՝
+  մեռցի» (the «կեցցէ» is lost); translated as it
+  stands.
+- Line 1077: James vows not to eat till he sees
+  «զնոսա» (them) risen; translated as «him».
+- Line 1185: `գնաց եւ ես ըմբռնել` read as ել.
+- Lines 1038 and 1039 are both numbered
+  `Երրորդ`; kept.
+- Line 804 is numbered `Չորրորդ` after a
+  `Երկրորդ` (no third); kept.
+- Quotations: 801 and 805 close a « never opened,
+  803 opens one never closed; 933, 960 and 1074
+  never close; 1091 and 1098 close one never
+  opened; kept. Lines 168, 596, 748, 1085 and 1160
+  start with a small letter; kept.
+- Line 918 is a blank line inside a paragraph, as
+  in the Grabar.
+- Line 780 «լակոնացիքն» (Laconians) is kept as
+  լակոնացիները, though Epicureans are meant.
+- Terms: Սադայէլ → Սադայել (the prince of the
+  demons); նաւակատիք → նավակատիք; կիրակամուտ,
+  ճրագալույց, նախատոնակ kept.
