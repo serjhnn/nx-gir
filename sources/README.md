@@ -118,6 +118,41 @@ page; check them here. The rest of the book (the
 editor's preface and notes, and Vahram Rabuni's
 history of the Rubenians) is not in the library.
 
+## oskeporik-1746/
+
+Գիրք որ կոչի Ոսկեփորիկ, by Գրիգոր Տաթեւացի,
+Constantinople 1746 (printed by Աբրահամ Թրակացի), 594
+PDF pages (83 MB, page images only), on the Pan-Armenian
+Digital Library: <https://arar.sci.am/dlibra/publication/413589/edition/382182>
+(file `voskeporik1746.pdf`, downloaded 2026-12-18). The
+PDF is not kept here (too large for git); fetch it from
+that page.
+
+`typed/p0060.txt` ... `p0119.txt`: PDF pages 60-119
+(printed pages 58-117), typed by Claude from the scan
+for the OCR (`ocr/README.md`), not yet checked by a
+person. Pages 60-79 were typed from nothing; 80-119
+are the tuned model's output corrected by hand. One printed line per line, with the page
+number and catchword as the last line. How they are
+typed:
+
+- The letters as printed; the abbreviation mark ՟ is
+  left out (the OCR models have no such letter), so
+  abbreviated words stay short: ած, վս, նս, ամ, այ.
+- The ligature for եւ is typed եւ; a word broken at
+  the line end keeps its `-` where the print has one.
+- An abbreviation keeps the letters printed: թբ for
+  -թեամբ, թն for -թիւն.
+- The apostrophe of ՚ի is left out (ի).
+- Chapter headings in small capitals and the
+  decorated initials are left out (pages 63, 78, 96,
+  101); plain large initials are kept as letters.
+- The signature letter at the foot (Զ, Է, Ը) is kept
+  between the page number and the catchword.
+- Some readings of the scan are guesses where it is
+  blurred (pages 96, 97, 112). Check against the scan
+  before using these pages as text for the library.
+
 ## lastivertsi-1963/
 
 `lastivertsi-grabar-1963.pdf`: Պատմութիւն Արիստակիսի
