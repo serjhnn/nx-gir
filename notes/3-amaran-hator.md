@@ -22,7 +22,8 @@ closing prayer with the doxology.
 
 ## How to do the next part
 
-Parts 1–23 are done. To do part N (24 next):
+Parts 1–24 are done: the whole volume. The
+steps below are kept for a part done again:
 
 1. Split the Grabar into sentences in place (the
    file from Digilib has long paragraphs):
@@ -1802,6 +1803,75 @@ Grigor: they are about him.
   The first letters spell the author's name
   and more (Ի, Մ, Ե, Ս, Ր, Ո, Պ ...): the
   acrostic is not kept in the translation.
+
+## Part 24 · ՃՁԸ and the back matter
+
+The last part, 1,020 lines, no group line (the
+Digilib file has none). One `։` lacked a space
+after it: «237։՞՞՞» in the index (line 374),
+kept whole on its line. Only ՃՁԸ has a
+`(Գլուխ X)` line, so the Contents lists the
+start and ՃՁԸ, titled by its parenthesised
+heading on line 5.
+
+The split differs from the sermons: Digilib
+lines 8–887 (the list of sermons and the
+index) are one entry each and are kept one
+entry a line, with no blank line between them;
+only the prose (the colophons and the greeting)
+is cut into sentences, with a blank line around
+each paragraph.
+
+- ՃՁԸ (line 5): Grigor's colophon: written in
+  856 of the Armenian era (1407), under the
+  door of the Holy Apostles and «Ստաթէ» (kept
+  as a name, Ստաթե; perhaps a misprint); three
+  reasons for the book; the plan of the two
+  volumes (ՃԿ sermons in the winter, ՃՁԴ in
+  the summer); «նորին» and «յայլմէ» headings
+  explained; a rhymed request to be remembered
+  (lines 40–51): his teacher Hovhannes
+  Vorotnetsi («մակորոտէի», read as "surnamed
+  Vorotnetsi"), his nephew, Hakob rabbuni of
+  Goghtn, the readers and copyists.
+- Line 53: the list of the 188 texts (lines
+  54–241); titles cut short on Digilib («օրի»,
+  «եգիպ», «Պետ եւ Պօղ») are translated whole;
+  line 83 lacks its number 30, as on Digilib.
+  «Հայր մեղայի» (line 63) is kept as a title,
+  without quotation marks.
+- Line 242: the index of notable sayings, by
+  the Grabar alphabet; the letter lines (Ա, Բ,
+  ...) are copied, and the entries keep the
+  Grabar order, so the translated entries are no
+  longer alphabetical. The numbers are pages of
+  the printed book. Some letters hold entries of
+  another letter (Ձ holds Լ and Ճ entries, Ը
+  holds Թ entries), as on Digilib. Line 273
+  ends in «՞՞՞՞» with no number, kept.
+  «Ռիշտն» (line 789) is read as ժլատ;
+  «Սիրոյ մեղութիւնն» (line 818) as «Սիրո
+  մեծությունը».
+- Line 934: «Վասն ողջունի», a short treatise
+  on the greeting, Matt 10:12, in eighteen kinds
+  of greeting (Adam, Noah, Abraham, Moses, the
+  Annunciation, the apostles ...), gathered by
+  "a monk only in name, Petros" (line 984). It
+  has no `(Գլուխ X)` line. Line 970: «Տէրն
+  առան տոհմ աշակերտսն իւր» is garbled; read as
+  "the Lord to his disciples". «Եփրեմ խուրի»
+  (line 981) is kept as Եփրեմ Խուրի (Ephrem
+  the Syrian?). The Bible quotations in it are
+  long and some parentheses do not close, as on
+  Digilib.
+- Line 986: the printers' colophon: finished
+  25 October, Armenian era ՌՃՂ (1741), in
+  Constantinople, under Catholicos Ghazar and the
+  patriarchs Grigor and Hakob; the four reasons
+  for printing; the patron mahtesi Shahnazar and
+  his family, the typesetters and the corrector
+  Martiros, who made the index. «Վ Ե Ր Ջ» is the
+  last line, copied.
 
 ## Notes on the text
 
