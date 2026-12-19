@@ -417,6 +417,21 @@ translation, not a published or human-reviewed
 text: read it as a help to the Grabar, not in its
 place.
 
+`15.txt`: a translation into modern Eastern
+Armenian of
+`grabar/grigor-tatevatsi/2-dzmeran-hator/15.txt`
+(part 15 of 18 of Ձմեռան հատոր: sermons ՃԼԴ–ՃԽ
+on Holy Saturday and the descent into hell, the
+blessing of God at Easter, going up to Jerusalem,
+the paschal lamb and the resurrection; 1,234
+reader lines), made by Claude (Claude Opus 5.5)
+on 2026-12-19 at the user's request, following the
+same line-by-line method. The Grabar repeats one
+sentence (lines 672–673); see the work notes. It
+is a machine translation, not a published or
+human-reviewed text: read it as a help to the
+Grabar, not in its place.
+
 ## ashkharhabar/mkhitar-gosh/1-datastanagirk-a/
 
 `01.txt`: a translation into modern Eastern
