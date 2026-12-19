@@ -228,6 +228,10 @@ How the files are made:
   sentence-level lines, with blank lines at paragraph
   breaks; one `։` lacked a following space before
   the split (original Digilib line 20, before `եւ`).
+- `2-dzmeran-hator/14.txt` is split into 1,142
+  sentence-level lines, with blank lines at paragraph
+  breaks; one `։` lacked a following space before
+  the split (original Digilib line 26, before `Ս`).
 - `1-girk-harcmanc/01.txt`, `02.txt` and `03.txt`
   are cut the same way (no `։` without a space after
   it in any of them; `03.txt` went from 1,344 to
@@ -390,6 +394,21 @@ virgins, the anointing at Bethany, and repentance;
 1,335 reader lines), made by ChatGPT (GPT-6) on
 2026-12-10 at the user's request, following the
 same line-by-line method. It is a machine
+translation, not a published or human-reviewed
+text: read it as a help to the Grabar, not in its
+place.
+
+`14.txt`: a translation into modern Eastern
+Armenian of
+`grabar/grigor-tatevatsi/2-dzmeran-hator/14.txt`
+(part 14 of 18 of Ձմեռան հատոր: sermons ՃԻԴ–ՃԼԳ
+on the blessing of the chrism, the washing of the
+feet on Great Thursday, the font, Good Friday and
+the cross; 1,142 reader lines), made by Claude
+(Claude Opus 5.5) on 2026-12-19 at the user's
+request, following the same line-by-line method.
+The Grabar repeats two sentences (lines 243–246
+and 866–867); see the work notes. It is a machine
 translation, not a published or human-reviewed
 text: read it as a help to the Grabar, not in its
 place.

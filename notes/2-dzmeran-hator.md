@@ -23,7 +23,7 @@ answers, and a closing doxology.
 
 ## How to do the next part
 
-Parts 1–12 are done. To do part N (13 next), follow
+Parts 1–14 are done. To do part N (15 next), follow
 "How to do the next part" in
 `notes/3-amaran-hator.md`, with these changes:
 
@@ -610,3 +610,72 @@ Terms used: դահեկան and դանգ are kept as coin names; «հոգևոր
 - The Grabar's `.` inside a line is rendered `.`, as
   in parts 1–11, never `։`; only the Grabar's `։`
   ends a line.
+
+## Part 14 · Գլուխ ՃԻԴ–ՃԼԳ (sermons 124–133)
+
+Great Thursday and Good Friday. Translated by
+Claude (Claude Opus 5.5), 2026-12-19.
+
+- Lines 3–130 (ՃԻԴ): the blessing of the chrism
+  (Song 1:2); virtue hidden, whole and sincere; the
+  rite; the seraphim, the fans (քշոց) and their
+  twelve wings; the Trisagion; the alleluia.
+- Lines 131–275 (ՃԻԵ): the washing of the feet (Jn
+  13:5); Abraham's guests at Mamre on a Thursday;
+  ten reasons for the washing; Peter; why only men's
+  feet are washed and anointed.
+- Lines 276–341 (ՃԻԶ): the mystery hidden from the
+  ages; ten reasons for the washing, from the fifth
+  day of creation to humility.
+- Lines 342–457 (ՃԻԷ): the font (Ex 30:18); Jacob at
+  the well, Rachel and the three rods; the well of
+  the oath; confession; water, oil and olive oil.
+- Lines 458–538 (ՃԻԸ): seven things in Solomon's
+  temple as the seven sacraments; "you will all fall
+  away"; the angels who strengthened Christ.
+- Lines 539–646 (ՃԻԹ, by another author): a Good
+  Friday lament; ten reasons to mourn; Judas; the
+  Passion and Mary's lament at the cross.
+- Lines 647–801 (ՃԼ): Jacob's blessing of Judah (Gen
+  49:9); ten readings of "from a shoot you went up";
+  the four woods and four arms of the cross.
+- Lines 802–876 (ՃԼԱ): "between two living creatures"
+  (Hab 3:2); the eclipse, the side pierced;
+  Dionysius's account of the darkness.
+- Lines 877–1004 (ՃԼԲ): Jn 12:32; ten reasons for the
+  Incarnation; four ways of drawing others; fifteen
+  reasons for death on a cross.
+- Lines 1005–1142 (ՃԼԳ, by another author): the tree
+  of life (Gen 2:9); Daniel's tree; the four woods
+  as virtues; the seven words from the cross; the
+  legend of the wood from Seth to Golgotha.
+
+## Notes on the text · Part 14
+
+- One `։` had no space after it (Digilib line 26,
+  before `Ս`); the split is made there.
+- Terms: միւռոն → մյուռոն; քշոց kept; ոտնլուա →
+  Ոտնլվա; օրթի and պռօսխումէ (the deacon's calls)
+  kept as օրթի, պռոսխումե; սերովբէ → սերովբե.
+- Lines 243–246: two sentences are written twice
+  (244 with the slip `իւրղն`); both are translated.
+- Lines 866–867: the sentence `Եւ այսօր ըմբռնեցին
+  զնա` comes twice, the first time ending
+  `զաշխարհս`; both are translated as they stand.
+- Line 371: two sentences on one line (no `։` before
+  `Եւ թէ ոք ասիցէ`); kept on one line.
+- Line 417: `կրկին է ուրախութիւն մեր` stands where
+  the sense asks for ուրացութիւն (denial);
+  translated as ուրացում.
+- Line 503: `զիկ` (something on the lip, like the
+  priest's tonsure) could not be identified; kept as
+  զիկ.
+- Line 657 is garbled (`գրակախառն գօտէմարտեաւ ...
+  միչեգգւ`); read as Jacob wrestling till morning.
+- Line 803: the verse lacks its opening «, as in
+  the Grabar.
+- Line 1031 is numbered `Երրրորդ` and 1034 `Երրորդ`
+  (two thirds); both are translated as third.
+- Lines 642, 645 and 1090 are notes to the
+  preacher (expand, see the Palm Sunday sermon);
+  translated as they are.
