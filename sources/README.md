@@ -136,9 +136,14 @@ are the tuned model's output corrected by hand. One printed line per line, with 
 number and catchword as the last line. How they are
 typed:
 
-- The letters as printed; the abbreviation mark ՟ is
-  left out (the OCR models have no such letter), so
-  abbreviated words stay short: ած, վս, նս, ամ, այ.
+- The letters as printed, with the abbreviation mark
+  ՟ after the first letter under it: վ՟ս, ն՟ց, ո՟պ,
+  որ՟պ, and in the cut endings after թ: բնութ՟ն,
+  զօրութ՟բ, էութ՟էն. The marks were put in afterwards,
+  by rule, into every short form the typing kept (the
+  pages were first typed without ՟); a word the print
+  marks but that was typed in full (սրովն, իւրէնց on
+  page 66) has no mark yet.
 - The ligature for եւ is typed եւ; a word broken at
   the line end keeps its `-` where the print has one.
 - An abbreviation keeps the letters printed: թբ for

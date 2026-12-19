@@ -325,6 +325,61 @@ By page (the last model): 75-79: 3.5, 7.2, 5.9, 11.1,
   over 20-580, before `--frame`) was 68% with
   `hye_grabar` and 44% with stock.
 
+### Reading the abbreviation mark ՟
+
+The stock Armenian model has no ՟, so the first
+models read վ՟ս as վս and lose which words are cut
+short. The typed pages now carry the mark (put in by
+rule: `sources/README.md`), and `--add-chars` teaches
+it to the model:
+
+    python3 ocr/run.py samples $P --ref $R --pages 60-119 \
+        --out ocr/cache/osk --frame --top 0 --bottom 0 \
+        --lang osk_smbat --tessdata ocr/models \
+        --add-chars ՟
+    python3 ocr/run.py train --out ocr/cache/osk \
+        --name osk_abbr --start hye_grabar --steps 20000 \
+        --add-chars ՟
+    python3 ocr/run.py eval $P --ref $R --pages 60-119 \
+        --heldout --frame --top 0 --bottom 0 \
+        --lang osk_abbr --tessdata ocr/models --marks ՟
+
+`samples --add-chars` keeps the lines with ՟ (else
+dropped, as letters the model lacks); `train
+--add-chars` (`train.add_chars`) makes a starter model
+with the base's letters and ՟, and lstmtraining maps
+the old model onto it (`--old_traineddata`). `eval
+--marks ՟` counts the marked words: found, missed,
+and put where the typed text has none. The CER leaves
+the mark out, so it compares with the models above.
+
+Held out as above (15 pages, 290 marked words, 1051
+training lines with 779 marks):
+
+| Model | Steps | Word list | CER | Marks found | Extra |
+|-------|------:|-----------|----:|------------:|------:|
+| no ՟ (above) | 10000 | yes | 8.1% | - | - |
+| no ՟ (above) | 10000 | no | 8.4% | - | - |
+| with ՟ | 10000 | yes | 9.4% | 35% | 5 |
+| with ՟ | 10000 | no | 9.5% | 71% | 12 |
+| with ՟ | 20000 | no | 9.0% | 77% | 19 |
+
+- The model's word list (from the stock model) has no
+  word with ՟, and holds the mark back: without it
+  twice the marks are found, for 0.3 points of CER.
+  `add_chars` leaves the word list out.
+- Nine of ten marks read are right, and three of four
+  are found; the letters are half a point worse than
+  without the mark.
+- Some "extra" marks are on the print and missing in
+  the typed text: the rules miss a word typed in full
+  (սրովն, իւրէնց on page 66) and the second half of a
+  word broken at the line end (page 117). Checking the marks against the
+  scan would raise both numbers.
+- With the mark read, the short forms can be written
+  out from `grabar/abbreviations.tsv` (վ՟ս ->
+  վասն): the mark says which words to expand.
+
 The models are not kept (6 MB each): the commands
 above make them again.
 
