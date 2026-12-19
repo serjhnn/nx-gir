@@ -138,17 +138,17 @@ typed:
 
 - The letters as printed, with the abbreviation mark
   ՟ after the first letter under it: վ՟ս, ն՟ց, ո՟պ,
-  որ՟պ, and in the cut endings after թ: բնութ՟ն,
-  զօրութ՟բ, էութ՟էն. The marks were put in afterwards,
-  by rule, into every short form the typing kept (the
-  pages were first typed without ՟); a word the print
-  marks but that was typed in full (սրովն, իւրէնց on
-  page 66) has no mark yet.
-- The ligature for եւ is typed եւ; a word broken at
-  the line end keeps its `-` where the print has one.
-- An abbreviation keeps the letters printed: թբ for
-  -թեամբ, թն for -թիւն.
-- The apostrophe of ՚ի is left out (ի).
+  որ՟պ (both are printed). Every mark on pages
+  60-119 was checked against the scan.
+- The cut endings after թ:
+  թ՟ի (-թիւն, the ն not printed), թ՟ին (ն printed),
+  թ՟իք, թ՟իս; թ՟բ for -թեամբ; թ՟ե, թ՟են, թ՟եց for
+  -թեան, -թենէ, -թեանց.
+- ՚ի is kept as printed, also joined: ՚իվ՟ր.
+- The ligature for եւ is typed եւ, the capital Ե+ւ
+  sign Եւ (Իսկ where the print has Իսկ); a word
+  broken at the line end keeps its `-` where the
+  print has one.
 - Chapter headings in small capitals and the
   decorated initials are left out (pages 63, 78, 96,
   101); plain large initials are kept as letters.
