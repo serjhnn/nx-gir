@@ -402,7 +402,31 @@ list). The samples are cut with a model of this book
   often touches ի. The worst pages (96, 97, 99) have a
   decorated initial or a blurred line.
 
-The models are not kept (6 MB each): the commands
+### With pages 120-179
+
+Pages 120-179 were typed from the scan (the first
+models read them too badly to correct) and both
+models scored again, held out from all of 60-179
+(714 lines, 514 marked words, 142 with ՚):
+
+    python3 ocr/run.py samples $P --ref $R --pages 60-179 \
+        --out ocr/cache/osk5 --frame --top 0 --bottom 0 \
+        --lang osk_abbr4 --tessdata ocr/models \
+        --add-chars ՟՚
+    python3 ocr/run.py train --out ocr/cache/osk5 \
+        --name osk_abbr5 --start hye_grabar --steps 20000 \
+        --add-chars ՟՚
+
+| Model | Pages | Lines | CER | WER | ՟ found | Extra ՟ | ՚ found |
+|-------|-------|------:|----:|----:|--------:|--------:|--------:|
+| `osk_abbr4` | 60-119 | 1049 | 8.8% | 23.9% | 70% | 49 | 21% |
+| `osk_abbr5` | 60-179 | 1987 | 8.2% | 22.0% | 80% | 25 | 24% |
+
+- Twice the lines: the letters gain half a point, the
+  marks ten points, with half the false marks.
+- ՚ stays poor. The worst pages are still 96 and 97.
+
+The models are not kept (3-6 MB each): the commands
 above make them again.
 
 ## Other scans of Smbat Sparapet
