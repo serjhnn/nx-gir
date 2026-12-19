@@ -380,6 +380,28 @@ training lines with 779 marks):
   out from `grabar/abbreviations.tsv` (վ՟ս ->
   վասն): the mark says which words to expand.
 
+### After checking the typed pages against the scan
+
+All marks on pages 60-119 were then checked against
+the print (`sources/README.md`: թ՟ի, թ՟ին, թ՟բ, թ՟ե,
+՚ի kept). The models were trained again with ՚ as a
+letter too (`--add-chars ՟՚`, 20000 steps, no word
+list). The samples are cut with a model of this book
+(`--lang`): with `hye_grabar` they align worse.
+
+| Model | Samples cut with | Lines | CER | ՟ found | Extra ՟ | ՚ found |
+|-------|------------------|------:|----:|--------:|--------:|--------:|
+| `osk_abbr3` | `hye_grabar` | 1026 | 10.0% | 71% | 14 | 19% |
+| `osk_abbr4` | `osk_abbr3` | 1049 | 9.6% | 74% | 29 | 18% |
+
+- The references changed (296 marked words held out,
+  other letters in the endings), so these do not
+  compare exactly with the table above; the old model
+  was not kept to score it again.
+- ՚ is rarely read (68 words held out): it is small and
+  often touches ի. The worst pages (96, 97, 99) have a
+  decorated initial or a blurred line.
+
 The models are not kept (6 MB each): the commands
 above make them again.
 
