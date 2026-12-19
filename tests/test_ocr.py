@@ -707,3 +707,42 @@ def test_frame_box_leaves_page_without_frame():
     arr[60:340:12, 40:260] = 0
     img = Image.fromarray(arr)
     assert prep.frame_box(img) == (0, 0, 300, 400)
+
+
+def test_mark_score_counts_found_extra_missed():
+    m = "\u055f"
+    typed = (
+        f"վ{m}րդ եկն ի քաղաքն եւ թ{m}գր նստաւ"
+        " ընդ նմա եւ ժողովուրդն ուրախ էր"
+    )
+    ref = locate.Reference([typed])
+    # the mark read on վրդ, missed on թգր, and seen
+    # on քաղաքն where there is none
+    read = (
+        f"վ{m}րդ եկն ի քա{m}ղաքն եւ թգր նստաւ"
+        " ընդ նմա եւ ժողովուրդն ուրախ էր"
+    )
+    got = evaluate.mark_score(words_of(read), ref, m)
+    assert got == (1, 1, 1)
+
+
+def _has_tools():
+    import shutil
+
+    tools = ("combine_lang_model", "unicharset_extractor")
+    return all(shutil.which(t) for t in tools)
+
+
+def test_add_chars_puts_letter_in_starter(tmp_path):
+    import pytest
+
+    model = (
+        ROOT / "ocr" / "models" / "hye_grabar.traineddata"
+    )
+    if not _has_tools() or not model.exists():
+        pytest.skip("no Tesseract training tools")
+    m = "\u055f"
+    out = train.add_chars(model, m, tmp_path)
+    uni = tmp_path / "ext" / "ext.unicharset"
+    assert out.exists()
+    assert m in uni.read_text(encoding="utf8").split()

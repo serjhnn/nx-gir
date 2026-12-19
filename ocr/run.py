@@ -256,7 +256,9 @@ def cmd_samples(a):
     from concurrent.futures import ProcessPoolExecutor
 
     base = BASE / "hye.traineddata"
-    chars = lines.model_chars(base)
+    # lines with a letter the model lacks are left out,
+    # but for letters that training will add
+    chars = lines.model_chars(base) | set(a.add_chars)
     texts = [
         p.read_text()
         for p in sorted(Path(a.ref).glob("*.txt"))
@@ -317,6 +319,14 @@ def cmd_train(a):
     lstm = CACHE / f"start-{a.start or 'hye'}.lstm"
     train.extract_lstm(start, lstm)
     work = Path(a.out) / f"run-{a.name}"
+    old = None
+    if a.add_chars:
+        # a starter with the new letters; the lstm is
+        # mapped onto it from the model it came from
+        old = start
+        base = train.add_chars(
+            start, a.add_chars, work / "starter"
+        )
     prefix = train.fine_tune(
         base,
         lstm,
@@ -325,6 +335,7 @@ def cmd_train(a):
         work,
         a.steps,
         a.rate,
+        old,
     )
     MODELS.mkdir(exist_ok=True)
     target = MODELS / f"{a.name}.traineddata"
@@ -482,6 +493,8 @@ def cmd_eval(a):
         print(f"page {n:4d}  {state}", flush=True)
     s = evaluate.summary(results)
     report(s, a)
+    if a.marks:
+        report_marks(a.marks, nums, ocr, ref)
     if a.llm or a.llm_files:
         eval_llm(a, nums, ocr, ref, results)
     if not (a.post or a.context):
@@ -508,6 +521,24 @@ def cmd_eval(a):
             f"  {c.old} -> {c.new}"
             f"  ({c.cost:.1f}, {c.conf:.0f})"
         )
+
+
+def report_marks(mark, nums, ocr, ref):
+    """How many words with the mark are found."""
+    tp = fp = fn = 0
+    for n in nums:
+        got = evaluate.mark_score(ocr[n].words(), ref, mark)
+        if got:
+            tp, fp, fn = (
+                tp + got[0],
+                fp + got[1],
+                fn + got[2],
+            )
+    print(
+        f"marks {mark}: {tp} found of {tp + fn} words"
+        f" ({evaluate.metrics.rate(tp, tp + fn):.1%}),"
+        f" {fp} put where there is none"
+    )
 
 
 def tune_context(a, lex, costs, ocr, base, ref, nums):
@@ -740,6 +771,7 @@ def main(argv=None):
     e.add_argument("--half", choices=("dev", "test"))
     add_post_args(e)
     e.add_argument("--post", action="store_true")
+    e.add_argument("--marks", metavar="CHAR")
     e.add_argument("--show", type=int, default=25)
     add_prep_args(e)
     e.set_defaults(func=cmd_eval)
@@ -752,6 +784,7 @@ def main(argv=None):
     m.add_argument("--out", required=True)
     m.add_argument("--max-cer", type=float, default=0.5)
     m.add_argument("--jobs", type=int, default=4)
+    m.add_argument("--add-chars", default="")
     add_prep_args(m)
     m.set_defaults(func=cmd_samples)
     t = sub.add_parser("train")
@@ -760,6 +793,7 @@ def main(argv=None):
     t.add_argument("--steps", type=int, default=3000)
     t.add_argument("--rate", type=float, default=0.0002)
     t.add_argument("--start")
+    t.add_argument("--add-chars", default="")
     t.set_defaults(func=cmd_train)
     q = sub.add_parser("proxy")
     q.add_argument("pdf")
