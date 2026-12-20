@@ -228,6 +228,13 @@ function settingsPage() {
       lang: "hy" }, t("r.fontsample")),
     FONT_NAMES[f], view.font === i,
     () => set({ font: i }))));
+    const inks = h("div", { class: "set-grid",
+      role: "radiogroup", "aria-label": t("r.ink") },
+    INKS.map((k, i) => card(h("span", {
+      class: "font-sample ink-sample", "data-ink": k,
+      lang: "hy" }, t("r.fontsample")),
+    t("ink." + k), view.ink === i,
+    () => set({ ink: i }))));
     const picked = themePicked();
     const plain = PAPERS.indexOf("plain");
     // one list, one choice (as in the theme menu): a
@@ -291,6 +298,7 @@ function settingsPage() {
             t("set.uisize"),
             h("small", {}, t("set.uinote"))), ui)),
       part(t("r.font"), fonts),
+      part(t("r.ink"), inks),
       part(t("theme.themes"), themes),
       part(t("set.reading"),
         sw(t("r.bars"), view.hideBars,

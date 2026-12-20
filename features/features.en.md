@@ -93,6 +93,10 @@ A slider beside them dims the letters, from full strength down to 40%: easier on
 
 A long part can be read a page at a time: the text is cut into pages of a few minutes each, with ‹ Previous and Next › above and below, and ‹ 3/15 › in the tools. The reader then holds only one page, so it works on an old phone with little memory; the progress bar still shows how far you are in the whole part. This is how every long part opens; a switch on the Settings page turns it off, to read one long text.
 
+## Color of the text
+
+The letters of the book can take an ink of your choice: brown, blue, green, vordan red, violet or gray, or the page's own color. Each ink has a lighter shade for the dark themes and papers, so the text stays easy to read; the translation under each line takes a paler shade of the same ink. Only the book's text changes, not the menus. The choice is in the text settings and on the Settings page.
+
 ## Themes and papers
 
 The theme button opens a menu: a light page, a dark one, a black one for reading at night, or as your system is set. Below them, the paper behind the page: plain, papyrus, an old book, vellum, an old book by candlelight, or a dark old book, browned and worn at the edges. While reading, the menu is with the text settings.
