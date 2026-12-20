@@ -4336,8 +4336,11 @@ body.reading .bar,
    --ink-l  light pages;
    --ink-d  the dark theme (a light paper off);
    --ink-k  the black theme: dimmer, less glare;
-   --ink-w  the warm dark papers (candle, dark old
-            book): old inks, the cool ones warmed.
+   --ink-w  the dark old book: old inks, the cool
+            ones warmed;
+   --ink-c  candlelight: as a candle shows them,
+            golden: slate blue, olive green,
+            vermilion, amber, dusky rose, smoke.
    Only .text takes it, not the interface. -- */
 
 [data-ink="brown"] {
@@ -4345,6 +4348,7 @@ body.reading .bar,
   --ink-d: #ebb989;
   --ink-k: #deac7d;
   --ink-w: #e3b47d;
+  --ink-c: #eeb976;
 }
 
 [data-ink="blue"] {
@@ -4352,6 +4356,7 @@ body.reading .bar,
   --ink-d: #9ac7ff;
   --ink-k: #8ebaf4;
   --ink-w: #a1c1e4;
+  --ink-c: #9eccdf;
 }
 
 [data-ink="green"] {
@@ -4359,6 +4364,7 @@ body.reading .bar,
   --ink-d: #95d6ab;
   --ink-k: #88c99e;
   --ink-w: #b3c695;
+  --ink-c: #c5ca8d;
 }
 
 [data-ink="red"] {
@@ -4366,6 +4372,7 @@ body.reading .bar,
   --ink-d: #ffa99a;
   --ink-k: #f69c8d;
   --ink-w: #f8a78a;
+  --ink-c: #ffa883;
 }
 
 [data-ink="violet"] {
@@ -4373,6 +4380,7 @@ body.reading .bar,
   --ink-d: #d3b4f9;
   --ink-k: #c6a7eb;
   --ink-w: #ddadcc;
+  --ink-c: #e7b3c6;
 }
 
 [data-ink="gray"] {
@@ -4380,6 +4388,7 @@ body.reading .bar,
   --ink-d: #c7c4bc;
   --ink-k: #bab7af;
   --ink-w: #c6bcac;
+  --ink-c: #cfc2b1;
 }
 
 /* the shade for the page, on <html> and on each
@@ -4407,11 +4416,16 @@ body.reading .bar,
   --ink: var(--ink-k);
 }
 
-:root[data-paper]:is([data-paper="candle"],
-  [data-paper="darkbook"]),
-:root[data-paper]:is([data-paper="candle"],
-  [data-paper="darkbook"]) .ink-sample {
+:root[data-paper][data-paper="darkbook"],
+:root[data-paper][data-paper="darkbook"]
+  .ink-sample {
   --ink: var(--ink-w);
+}
+
+:root[data-paper][data-paper="candle"],
+:root[data-paper][data-paper="candle"]
+  .ink-sample {
+  --ink: var(--ink-c);
 }
 
 /* the samples in the list, in the page's shade
