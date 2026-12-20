@@ -5358,22 +5358,21 @@ body.panel-open main {
   font-size: 0.9em;
 }
 
-/* an ink picked: the other version in the ink,
-   dimmed, 75% of what the dim slider leaves, its
-   hue turned by 50 degrees (oklch) where the
-   browser has relative colors: a color near the
-   text's, not only paler */
+/* an ink picked: the other version in the ink at
+   75%, its hue turned by 50 degrees (oklch) where
+   the browser has relative colors: a color near
+   the text's, not only paler. The dim slider is
+   for the main text only. */
 :root[data-ink] .text.parallel .par:not(.par-head) {
-  color: color-mix(in srgb, var(--ink)
-    calc(var(--text-dim, 100%) * 0.75), var(--bg));
+  color: color-mix(in srgb, var(--ink) 75%,
+    var(--bg));
 }
 
 @supports (color: oklch(from red l c h)) {
   :root[data-ink] .text.parallel
     .par:not(.par-head) {
     color: color-mix(in oklch, oklch(from
-      var(--ink) l max(c, 0.07) calc(h + 50))
-      calc(var(--text-dim, 100%) * 0.75),
+      var(--ink) l max(c, 0.07) calc(h + 50)) 75%,
       var(--bg));
   }
 }
