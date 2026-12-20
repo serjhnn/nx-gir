@@ -1236,10 +1236,16 @@ function inkPick() {
 function listPick(o) {
   const name = h("span", { class: "font-name" });
   const face = h("span", { class: "font-face" });
+  // what it picks, small, over the chosen one's
+  // name: two lists look alike without it
   const pick = h("button", { class: "font-pick",
     type: "button", "aria-haspopup": "listbox",
     "aria-expanded": "false", title: o.label,
-    "aria-label": o.label }, face, name);
+    "aria-label": o.label }, face,
+  h("span", { class: "font-text",
+    "aria-hidden": "true" },
+  h("span", { class: "font-label" }, o.label),
+  name));
   const opts = o.items.map((f, i) => {
     const b = h("button", { class: "font-opt",
       type: "button", role: "option" },
