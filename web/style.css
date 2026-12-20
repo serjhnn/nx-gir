@@ -5354,15 +5354,12 @@ body.panel-open main {
   /* inline-start: on the right of a Syriac line */
   padding-inline-start: 0.75em;
   border-inline-start: 2px solid var(--rule);
-  color: var(--muted);
+  /* the text's own color (the ink, if one is
+     picked), dimmed: three quarters of what the
+     dim slider leaves */
+  color: color-mix(in srgb, var(--ink, var(--text))
+    calc(var(--text-dim, 100%) * 0.75), var(--bg));
   font-size: 0.9em;
-}
-
-/* an ink picked: the other version in a paler
-   shade of it */
-:root[data-ink] .text.parallel .par:not(.par-head) {
-  color: color-mix(in srgb, var(--ink) 70%,
-    var(--bg));
 }
 
 /* no second empty line under an empty one */
