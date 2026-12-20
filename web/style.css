@@ -5354,24 +5354,27 @@ body.panel-open main {
   /* inline-start: on the right of a Syriac line */
   padding-inline-start: 0.75em;
   border-inline-start: 2px solid var(--rule);
-  /* the text's own color (the ink, if one is
-     picked), dimmed: 60% of what the dim slider
-     leaves; below, its hue turned a little */
-  color: color-mix(in srgb, var(--ink, var(--text))
-    calc(var(--text-dim, 100%) * 0.6), var(--bg));
+  color: var(--muted);
   font-size: 0.9em;
 }
 
-/* the hue turned by 50 degrees (oklch), and a
-   little color given to a gray: the translation a
-   color near the text's, not only paler. A browser
-   without relative colors keeps the plain one. */
+/* an ink picked: the other version in the ink,
+   dimmed, 75% of what the dim slider leaves, its
+   hue turned by 50 degrees (oklch) where the
+   browser has relative colors: a color near the
+   text's, not only paler */
+:root[data-ink] .text.parallel .par:not(.par-head) {
+  color: color-mix(in srgb, var(--ink)
+    calc(var(--text-dim, 100%) * 0.75), var(--bg));
+}
+
 @supports (color: oklch(from red l c h)) {
-  .text.parallel .par:not(.par-head) {
+  :root[data-ink] .text.parallel
+    .par:not(.par-head) {
     color: color-mix(in oklch, oklch(from
-      var(--ink, var(--text)) l max(c, 0.07)
-      calc(h + 50)) calc(var(--text-dim, 100%)
-      * 0.6), var(--bg));
+      var(--ink) l max(c, 0.07) calc(h + 50))
+      calc(var(--text-dim, 100%) * 0.75),
+      var(--bg));
   }
 }
 
