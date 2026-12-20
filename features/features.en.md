@@ -95,7 +95,7 @@ A long part can be read a page at a time: the text is cut into pages of a few mi
 
 ## Color of the text
 
-The letters of the book can take an ink of your choice: brown, blue, green, vordan red, violet or gray, or the page's own color. Each ink has a lighter shade for the dark themes and papers, so the text stays easy to read; the translation under each line takes a paler shade of the same ink. Only the book's text changes, not the menus. The choice is in the text settings and on the Settings page.
+The letters of the book can take an ink of your choice: brown, blue, green, vordan red, violet or gray, or the page's own color. Each ink has a lighter shade for the dark themes and papers, so the text stays easy to read; the translation under each line is fainter, in a color near the text's, so the two versions are easy to tell apart. Only the book's text changes, not the menus. The choice is in the text settings and on the Settings page.
 
 ## Themes and papers
 

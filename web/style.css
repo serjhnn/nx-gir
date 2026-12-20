@@ -5355,11 +5355,24 @@ body.panel-open main {
   padding-inline-start: 0.75em;
   border-inline-start: 2px solid var(--rule);
   /* the text's own color (the ink, if one is
-     picked), dimmed: three quarters of what the
-     dim slider leaves */
+     picked), dimmed: 60% of what the dim slider
+     leaves; below, its hue turned a little */
   color: color-mix(in srgb, var(--ink, var(--text))
-    calc(var(--text-dim, 100%) * 0.75), var(--bg));
+    calc(var(--text-dim, 100%) * 0.6), var(--bg));
   font-size: 0.9em;
+}
+
+/* the hue turned by 50 degrees (oklch), and a
+   little color given to a gray: the translation a
+   color near the text's, not only paler. A browser
+   without relative colors keeps the plain one. */
+@supports (color: oklch(from red l c h)) {
+  .text.parallel .par:not(.par-head) {
+    color: color-mix(in oklch, oklch(from
+      var(--ink, var(--text)) l max(c, 0.07)
+      calc(h + 50)) calc(var(--text-dim, 100%)
+      * 0.6), var(--bg));
+  }
 }
 
 /* no second empty line under an empty one */
