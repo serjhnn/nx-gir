@@ -1,5 +1,6 @@
 import http.client
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -553,6 +554,31 @@ def test_dzeragir_thin_font():
 
     for ch in "աբնր":
         assert ink(thin, ch) < 0.85 * ink(reg, ch), ch
+
+
+def test_own_fonts_side_bearings():
+    """Our fonts (scripts/render-font.py, save()):
+    each glyph's lsb is its left edge, as the
+    OpenType spec asks. Browsers ignore it for CFF,
+    but other apps, and a .ttf made from the font,
+    move the glyph to sit there: with 0, a letter
+    with a tail to the left (յ, ք) ran into the one
+    before."""
+    pytest.importorskip("brotli")
+    ttlib = pytest.importorskip("fontTools.ttLib")
+    for n in ("bolorgir", "dzeragir", "dzeragirthin"):
+        f = ttlib.TTFont(
+            web.static_file(f"/fonts/{n}-400-normal.woff2")
+        )
+        top = f["CFF "].cff.topDictIndex[0]
+        cs = top.CharStrings
+        bad = []
+        for g in f.getGlyphOrder():
+            b = cs[g].calcBounds(cs)
+            want = math.floor(b[0]) if b else 0
+            if f["hmtx"][g][1] != want:
+                bad.append(g)
+        assert not bad, (n, bad[:5])
 
 
 def js_key(w):

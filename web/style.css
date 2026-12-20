@@ -4320,9 +4320,82 @@ body.reading .bar,
   font: var(--text-size, 1.15rem) /
     var(--text-line, 1.75) var(--book);
   /* the dim slider (dimSlider() in js/reader.js):
-     the letters toward the paper */
-  color: color-mix(in srgb, var(--text)
+     the letters toward the paper; the ink, if one
+     is picked, else the page's */
+  color: color-mix(in srgb, var(--ink, var(--text))
     var(--text-dim, 100%), var(--bg));
+}
+
+/* -- the inks: the color of the book's letters,
+   picked in the text settings (INKS in
+   js/reader.js, data-ink on <html>, which theme.js
+   sets early, and on the samples in the list).
+   Each has a shade for light pages (--ink-l) and
+   one for dark (--ink-d): the dark themes, unless
+   a light paper is on, and the dark papers. Only
+   .text takes it, not the interface. -- */
+
+[data-ink="brown"] {
+  --ink-l: #5a3517;
+  --ink-d: #d8b088;
+}
+
+[data-ink="blue"] {
+  --ink-l: #1d3a72;
+  --ink-d: #a8c0ee;
+}
+
+[data-ink="green"] {
+  --ink-l: #1f4d33;
+  --ink-d: #a3d1b0;
+}
+
+[data-ink="red"] {
+  --ink-l: #8c1f16;
+  --ink-d: #f0a291;
+}
+
+[data-ink="violet"] {
+  --ink-l: #4b2763;
+  --ink-d: #cdb0e6;
+}
+
+[data-ink="gray"] {
+  --ink-l: #4a4945;
+  --ink-d: #b8b6ae;
+}
+
+:root[data-ink] {
+  --ink: var(--ink-l);
+}
+
+:root[data-ink]:is([data-theme="dark"],
+  [data-theme="black"]):not([data-paper="papyrus"],
+  [data-paper="parchment"], [data-paper="vellum"]),
+:root[data-ink]:is([data-paper="candle"],
+  [data-paper="darkbook"]) {
+  --ink: var(--ink-d);
+}
+
+/* the samples in the list, in the page's shade
+   and the book's font */
+.ink-sample {
+  font-family: var(--book);
+  color: var(--text);
+}
+
+.ink-sample:not([data-ink="paper"]) {
+  color: var(--ink-l);
+}
+
+:root:is([data-theme="dark"],
+  [data-theme="black"]):not([data-paper="papyrus"],
+  [data-paper="parchment"], [data-paper="vellum"])
+  .ink-sample:not([data-ink="paper"]),
+:root:is([data-paper="candle"],
+  [data-paper="darkbook"])
+  .ink-sample:not([data-ink="paper"]) {
+  color: var(--ink-d);
 }
 
 /* A long part is 2,000 paragraphs, 125,000 nodes:
@@ -4479,8 +4552,8 @@ body.reading .bar,
   /* a long name shrinks it, not the row */
   min-width: 0;
   max-width: 12rem;
-  height: 2.1rem;
-  padding: 0 28px 0 10px;
+  min-height: 2.1rem;
+  padding: 0.15rem 28px 0.15rem 10px;
   border: 1px solid var(--rule);
   border-radius: 999px;
   background: transparent;
@@ -4498,7 +4571,26 @@ body.reading .bar,
   background-repeat: no-repeat;
 }
 
+/* the label over the name (listPick()) */
+.font-pick .font-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  line-height: 1.15;
+  text-align: start;
+}
+
+.font-pick .font-label {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.68rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 .font-pick .font-name {
+  max-width: 100%;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -5264,6 +5356,25 @@ body.panel-open main {
   border-inline-start: 2px solid var(--rule);
   color: var(--muted);
   font-size: 0.9em;
+}
+
+/* an ink picked: the other version in the ink at
+   75%, its hue turned by 50 degrees (oklch) where
+   the browser has relative colors: a color near
+   the text's, not only paler. The dim slider is
+   for the main text only. */
+:root[data-ink] .text.parallel .par:not(.par-head) {
+  color: color-mix(in srgb, var(--ink) 75%,
+    var(--bg));
+}
+
+@supports (color: oklch(from red l c h)) {
+  :root[data-ink] .text.parallel
+    .par:not(.par-head) {
+    color: color-mix(in oklch, oklch(from
+      var(--ink) l max(c, 0.07) calc(h + 50)) 75%,
+      var(--bg));
+  }
 }
 
 /* no second empty line under an empty one */

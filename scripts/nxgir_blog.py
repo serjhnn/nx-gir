@@ -56,9 +56,11 @@ NAME_RE = re.compile(
 
 # a link to a page of the site: [text](/3d/id), or
 # as written before pages were paths, (#/3d/id); the
-# page is "/3d/id" either way
+# page is "/3d/id" either way; a dot is allowed (a
+# part of a book, /read/grabar/x/01.txt), ".." not
 LINK_RE = re.compile(
-    r"\[([^\]]+)\]\(#?(/[A-Za-z0-9_-][A-Za-z0-9/_-]*)\)"
+    r"\[([^\]]+)\]\(#?(?!.*\.\.)"
+    r"(/[A-Za-z0-9_-][A-Za-z0-9/_.-]*)\)"
 )
 IMG_RE = re.compile(
     r"!\[([^\]]*)\]\(([A-Za-z0-9_-]+\.(?:jpg|png|webp))\)"

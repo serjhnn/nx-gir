@@ -796,6 +796,12 @@ const FONT_NAMES = { grqi: "Arian Grqi",
 const DIM = 40;
 const PAPERS = ["plain", "papyrus", "parchment",
   "vellum", "candle", "darkbook"];
+// the ink of the book's letters (style.css,
+// data-ink on <html>, also set early by theme.js):
+// the first is none, the paper's or theme's own;
+// each has a shade for light pages and for dark
+const INKS = ["paper", "brown", "blue", "green",
+  "red", "violet", "gray"];
 // the book's text size: A− / A+ alone, the same
 // whatever the interface's size (rem follows it)
 function textSize() {
@@ -804,7 +810,8 @@ function textSize() {
 }
 const view = { size: SIZE, ui: UI_SIZE,
   center: false, line: 0, dim: 100,
-  font: 0, paper: 0, parallel: true, sentences: false,
+  font: 0, paper: 0, ink: 0, parallel: true,
+  sentences: false,
   full: false, stacked: false,
   // read in pages: null = yes (the default)
   paged: null,
@@ -832,6 +839,7 @@ try {
   view.line = Math.max(0, LINES.indexOf(v.line));
   view.font = Math.max(0, FONTS.indexOf(v.font));
   view.paper = Math.max(0, PAPERS.indexOf(v.paper));
+  view.ink = Math.max(0, INKS.indexOf(v.ink));
   view.parallel = v.parallel !== false;
   view.sentences = v.sentences === true;
   view.full = v.full === true;
@@ -948,6 +956,9 @@ function applyView() {
   if (view.paper) {
     root.dataset.paper = PAPERS[view.paper];
   } else delete root.dataset.paper;
+  // the ink: style.css gives it to the text only
+  if (view.ink) root.dataset.ink = INKS[view.ink];
+  else delete root.dataset.ink;
   bakePaper();
   drawBanner();
   // the bars in the reader: fixed, or hiding on
@@ -1019,6 +1030,7 @@ function saveView() {
         line: LINES[view.line],
         font: FONTS[view.font],
         paper: PAPERS[view.paper],
+        ink: INKS[view.ink],
         parallel: view.parallel,
         sentences: view.sentences,
         full: view.full,
@@ -1155,6 +1167,7 @@ function viewTools() {
       : t("r.side") }) : null),
   ttsCan() ? ttsRow() : null,
   fontPick(),
+  inkPick(),
   // the theme menu joins the row while reading
   themeMenu,
   // nxgir web only: the text of the part, to edit
@@ -1202,16 +1215,37 @@ function fontPick() {
     sample: (f) => sample(f, t("r.fontsample")) });
 }
 
+// the ink of the letters: a button with two letters
+// in the ink, and a list of the inks, each with a
+// line written in it (.ink-sample in style.css)
+function inkPick() {
+  const sample = (k, text) => h("span", {
+    class: "font-sample ink-sample", "data-ink": k,
+    lang: "hy" }, text);
+  return listPick({ items: INKS, label: t("r.ink"),
+    name: (k) => t("ink." + k),
+    now: () => view.ink,
+    set: (i) => setView({ ink: i }),
+    face: (k) => sample(k, "Աա"),
+    sample: (k) => sample(k, t("r.fontsample")) });
+}
+
 // a button that opens a list to pick one from (the
-// fonts). face(item) is drawn on the
+// fonts, the inks). face(item) is drawn on the
 // button, sample(item) above the name in the list.
 function listPick(o) {
   const name = h("span", { class: "font-name" });
   const face = h("span", { class: "font-face" });
+  // what it picks, small, over the chosen one's
+  // name: two lists look alike without it
   const pick = h("button", { class: "font-pick",
     type: "button", "aria-haspopup": "listbox",
     "aria-expanded": "false", title: o.label,
-    "aria-label": o.label }, face, name);
+    "aria-label": o.label }, face,
+  h("span", { class: "font-text",
+    "aria-hidden": "true" },
+  h("span", { class: "font-label" }, o.label),
+  name));
   const opts = o.items.map((f, i) => {
     const b = h("button", { class: "font-opt",
       type: "button", role: "option" },

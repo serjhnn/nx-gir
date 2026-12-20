@@ -49,7 +49,8 @@ read by `scripts/nxgir_blog.py`. Content, not code.
 - A line `[text](/3d/glakavank)` on its own is a
   link to a page of the site: its path without the
   language, as `h()` takes it, starting `/`. The
-  old form, `(#/3d/glakavank)`, still works.
+  old form, `(#/3d/glakavank)`, still works. A part
+  of a book is `/read/ashkharhabar/<author>/<book>/01.txt`.
 - First line: `# Title`. Then paragraphs, split by
   empty lines; `## ` starts a subheading. No other
   Markdown for now: the text is shown as it is.

@@ -143,8 +143,15 @@ def test_link():
         "# T\n\n[Open](#/3d/glakavank)\n", "t"
     )
     assert blocks == [["link", "Open", "/3d/glakavank"]]
+    # a part of a book: a dot in the path
+    _, blocks = bl.parse(
+        "# T\n\n[P](/read/grabar/a/b/01.txt)\n", "t"
+    )
+    assert blocks == [
+        ["link", "P", "/read/grabar/a/b/01.txt"]
+    ]
     # not a page: another site, or no page at all
-    for href in ("//x.org/a", "/", "#/"):
+    for href in ("//x.org/a", "/", "#/", "/a/../b"):
         _, blocks = bl.parse(
             f"# T\n\n[Open]({href})\n", "t"
         )
