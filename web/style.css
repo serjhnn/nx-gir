@@ -4330,51 +4330,102 @@ body.reading .bar,
    picked in the text settings (INKS in
    js/reader.js, data-ink on <html>, which theme.js
    sets early, and on the samples in the list).
-   Each has a shade for light pages (--ink-l) and
-   one for dark (--ink-d): the dark themes, unless
-   a light paper is on, and the dark papers. Only
-   .text takes it, not the interface. -- */
+   Each has four shades, all of one lightness in
+   OKLCH within a set (so no ink stands out), at
+   least 7:1 on their page:
+   --ink-l  light pages;
+   --ink-d  the dark theme (a light paper off);
+   --ink-k  the black theme: dimmer, less glare;
+   --ink-w  the dark old book: old inks, the cool
+            ones warmed;
+   --ink-c  candlelight: as a candle shows them,
+            golden: slate blue, olive green,
+            vermilion, amber, dusky rose, smoke.
+   Only .text takes it, not the interface. -- */
 
 [data-ink="brown"] {
   --ink-l: #5a3517;
-  --ink-d: #d8b088;
+  --ink-d: #ebb989;
+  --ink-k: #deac7d;
+  --ink-w: #e3b47d;
+  --ink-c: #eeb976;
 }
 
 [data-ink="blue"] {
   --ink-l: #1d3a72;
-  --ink-d: #a8c0ee;
+  --ink-d: #9ac7ff;
+  --ink-k: #8ebaf4;
+  --ink-w: #a1c1e4;
+  --ink-c: #9eccdf;
 }
 
 [data-ink="green"] {
   --ink-l: #1f4d33;
-  --ink-d: #a3d1b0;
+  --ink-d: #95d6ab;
+  --ink-k: #88c99e;
+  --ink-w: #b3c695;
+  --ink-c: #c5ca8d;
 }
 
 [data-ink="red"] {
   --ink-l: #8c1f16;
-  --ink-d: #f0a291;
+  --ink-d: #ffa99a;
+  --ink-k: #f69c8d;
+  --ink-w: #f8a78a;
+  --ink-c: #ffa883;
 }
 
 [data-ink="violet"] {
   --ink-l: #4b2763;
-  --ink-d: #cdb0e6;
+  --ink-d: #d3b4f9;
+  --ink-k: #c6a7eb;
+  --ink-w: #ddadcc;
+  --ink-c: #e7b3c6;
 }
 
 [data-ink="gray"] {
   --ink-l: #4a4945;
-  --ink-d: #b8b6ae;
+  --ink-d: #c7c4bc;
+  --ink-k: #bab7af;
+  --ink-w: #c6bcac;
+  --ink-c: #cfc2b1;
 }
 
-:root[data-ink] {
+/* the shade for the page, on <html> and on each
+   sample in the list (its own ink); with no ink
+   picked --ink is unset and the text keeps the
+   page's color */
+:root,
+.ink-sample {
   --ink: var(--ink-l);
 }
 
-:root[data-ink]:is([data-theme="dark"],
+:root:is([data-theme="dark"],
   [data-theme="black"]):not([data-paper="papyrus"],
   [data-paper="parchment"], [data-paper="vellum"]),
-:root[data-ink]:is([data-paper="candle"],
-  [data-paper="darkbook"]) {
+:root:is([data-theme="dark"],
+  [data-theme="black"]):not([data-paper="papyrus"],
+  [data-paper="parchment"], [data-paper="vellum"])
+  .ink-sample {
   --ink: var(--ink-d);
+}
+
+:root[data-theme="black"]:not([data-paper]),
+:root[data-theme="black"]:not([data-paper])
+  .ink-sample {
+  --ink: var(--ink-k);
+}
+
+:root[data-paper][data-paper="darkbook"],
+:root[data-paper][data-paper="darkbook"]
+  .ink-sample {
+  --ink: var(--ink-w);
+}
+
+:root[data-paper][data-paper="candle"],
+:root[data-paper][data-paper="candle"]
+  .ink-sample {
+  --ink: var(--ink-c);
 }
 
 /* the samples in the list, in the page's shade
@@ -4385,17 +4436,7 @@ body.reading .bar,
 }
 
 .ink-sample:not([data-ink="paper"]) {
-  color: var(--ink-l);
-}
-
-:root:is([data-theme="dark"],
-  [data-theme="black"]):not([data-paper="papyrus"],
-  [data-paper="parchment"], [data-paper="vellum"])
-  .ink-sample:not([data-ink="paper"]),
-:root:is([data-paper="candle"],
-  [data-paper="darkbook"])
-  .ink-sample:not([data-ink="paper"]) {
-  color: var(--ink-d);
+  color: var(--ink);
 }
 
 /* A long part is 2,000 paragraphs, 125,000 nodes:
