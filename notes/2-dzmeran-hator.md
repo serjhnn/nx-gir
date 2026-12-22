@@ -23,7 +23,8 @@ answers, and a closing doxology.
 
 ## How to do the next part
 
-Parts 1–17 are done. To do part N (18 next), follow
+Parts 1–18 are done: the whole volume. The steps
+below are kept for a part done again: follow
 "How to do the next part" in
 `notes/3-amaran-hator.md`, with these changes:
 
@@ -979,3 +980,116 @@ Claude (Claude Opus 5.5), 2026-12-22.
   արյունառություն; the Grabar names of God Է and
   Գոյ kept as names; Պենտեկոստե; Ճրագալույց,
   Տյառնընդառաջ, Նոր կիրակի kept.
+
+## Part 18 · Գլուխ ՃԾԶ–ՃԿԱ (sermons 156–161)
+
+The coming of the Holy Spirit, the building of
+Tatev, the indexes and the colophon. Translated by
+Claude (Claude Opus 5.5), 2026-12-22.
+
+- Lines 3–134 (ՃԾԶ, by another author): Lk 12:49
+  «Հուր եկի արկանել յերկիր»; the seven lamps and
+  the seven gifts against the seven deadly sins;
+  how the fire is lit (flint, steel, tinder: Christ,
+  the nails, the crown of thorns) and three ways it
+  goes out; six reasons the Spirit came as fire
+  (the broken bell recast, the king who burns the
+  fortress, the old law and the new, the jubilee,
+  silver tried seven times, Abel and Cain, the two
+  travellers and the three houses).
+- Lines 136–267 (ՃԾԷ): the same verse; the farmer
+  who burns the forest; the Church as the garden
+  kept by the fiery sword (milk on the fire and the
+  flies); four signs of the fire in the heart; why
+  tongues (three cities and three tongues, Ezekiel's
+  river to the ankles, knees, loins and neck, four
+  properties of the tongue, six tongues the unclean
+  spirit loves and six the Holy Spirit loves); seven
+  properties of fire and the seven gifts.
+- Lines 269–397 (ՃԾԸ): Acts 2:3; the upper and the
+  lower fire, two loves, five differences; the old
+  coin melted down (the old law and the Pharisees'
+  additions); four ways love is like fire; gifts as
+  a sign of love, five ways the world's love is
+  false; five things the soul does for the body and
+  the Spirit for man (Ps 103:29–30).
+- Lines 399–486 (ՃԾԹ): «Երեւեցան նոցա բաժանեալ
+  լեզուք»; five signs of a full vessel; four things
+  a jar needs before it is filled; six ways the
+  apostles made ready; three times they received the
+  Spirit; the Spirit as seal, pledge and anointing
+  (four signs of oil).
+- Lines 488–689 (ՃԿ): Acts 2:4; the king's four
+  feasts; when (by day, the fiftieth day, the third
+  hour), where (Jerusalem, the house, the upper
+  room), by what signs (sound and sight, fire and
+  tongues, the dove and the breath), the tongues of
+  all nations; the seven gifts against the seven
+  sins and as guards of the soul's three powers;
+  Samson and the seven locks.
+- Lines 691–721 (ՃԿԱ): bishop Hovhannes of Syunik,
+  a poor boy from Norashen who fled to Tatev; the
+  angel's plan of the cathedral of Peter and Paul,
+  begun in the Armenian year 344 under king Smbat,
+  prince Ashot and Catholicos Gevorg Garnetsi; its
+  measures, the column of the Trinity, the buildings
+  of the monastery; the consecration with king
+  Smbat, Catholicos Hovhannes, Gagik of Vaspurakan
+  and Catholicos Simeon of Albania; the bishop's
+  dream of Peter with the key and Paul with the
+  book.
+- Lines 723–882: the list of chapters of the volume
+  (titles as printed, with their numbers).
+- Lines 883–1400: the alphabetical index of notable
+  passages, with page numbers; the single-letter
+  lines (Բ, Գ, Դ ...) stay as they are.
+- Lines 1402–1432: the colophon of the 1740
+  Constantinople edition (Armenian year ՌՃՁԹ,
+  10 December) by Mahtesi Shahnazar, his four
+  reasons for printing, the Summer volume promised,
+  the names of his family, the printer Abraham of
+  Thrace, the typesetter Tiratsu Anton, Ignatios,
+  the illuminator Barsegh, and the corrector
+  Martiros.
+
+## Notes on the text · Part 18
+
+- No `։` lacked a space after it. The two indexes
+  (Digilib lines 34–711) were not split: one entry
+  to a line, no blank lines, as in Digilib.
+- The indexes are translated entry by entry in
+  their Grabar order, so the modern entries are not
+  in alphabetical order; the page numbers are kept
+  as printed (the chapter list has 21 for the first
+  sermon and 16 for 126, and skips 28 and 157). Line
+  878 `Սուրբ Հո` is cut short in the Grabar; kept
+  as «Սուրբ Հո...». Lines 962 and 1160 open a « that
+  is never closed; line 1005 has no space before the
+  page number; kept.
+- Readings of slips: 82 `կային երկրագործէր` as
+  Cain was a farmer; 83 `ի կոյսն` as Cain; 85
+  `ի ջոյց` as իջոյց; 95 `ստանայի` as սատանայի; 185
+  `զանիւ r ծննդեան` (a Latin r in the source) as the
+  wheel of birth; 409 `ամանն Իսրայելի է` as «if the
+  vessel is full» (լի է); 429 `կա մի` as կամի; 464
+  reads «ով այս կնիքով կնքված է» as printed, though
+  the sense wants «not sealed»; 331 and 332
+  `գործելեացն`, `գործելի` read as coals
+  (ածուխների); 680 `Ղումայն Սամփսոնի Գալիլա` as
+  Samson's wife Գալիլա (Delilah), the name kept as
+  printed.
+- Repeated or odd passages kept: 355 repeats «loves
+  someone in wealth» twice; 364 says the Spirit does
+  «things» with no number (the soul does five); 405
+  announces the fourth point as «how the Spirit is
+  life», but 459 treats it as how the Spirit seals;
+  583 has the near/far contrast unfinished.
+- Unclear, kept in Armenian letters: 704
+  `Բաղսձագիկ` (a place name); 708 `Գաղատոսաշէն`
+  («գաղատոսաշեն»); 709 the two columns `Բոյսն ու
+  Յարքումը` (Jachin and Boaz) as printed; the
+  height «հարյուր կանգուն» as printed.
+- Line 1421 keeps its leading `*`.
+- Terms: Ավագ երկուշաբթի ... Ավագ ուրբաթ for the
+  days of Holy Week; Տյառնընդառաջ, Ծաղկազարդ, Նոր
+  կիրակի, Պենտեկոստե; մահտեսի, տիրացու kept.

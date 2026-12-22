@@ -244,6 +244,13 @@ How the files are made:
   sentence-level lines, with blank lines at paragraph
   breaks; one `։` lacked a following space before
   the split (original Digilib line 22, before `Ն`).
+- `2-dzmeran-hator/18.txt` is split into 1,432
+  sentence-level lines, with blank lines at paragraph
+  breaks; no `։` lacked a following space. The two
+  indexes at the end (the list of chapters and the
+  alphabetical index, Digilib lines 34–711) keep
+  their lines as they were, one entry to a line,
+  without blank lines between them.
 - `1-girk-harcmanc/01.txt`, `02.txt` and `03.txt`
   are cut the same way (no `։` without a space after
   it in any of them; `03.txt` went from 1,344 to
@@ -465,6 +472,22 @@ on the Ascension, the Holy Spirit and Pentecost;
 following the same line-by-line method. The
 Grabar repeats a few words and passages (lines
 91, 386, 814, 1159 and 1162); see the work
+notes. It is a machine translation, not a
+published or human-reviewed text: read it as a
+help to the Grabar, not in its place.
+
+`18.txt`: a translation into modern Eastern
+Armenian of
+`grabar/grigor-tatevatsi/2-dzmeran-hator/18.txt`
+(part 18 of 18 of Ձմեռան հատոր: sermons ՃԾԶ–ՃԿ
+on the coming of the Holy Spirit, chapter ՃԿԱ on
+bishop Hovhannes and the building of Tatev, the
+list of chapters, the alphabetical index and the
+colophon of the 1740 edition; 1,432 reader lines),
+made by Claude (Claude Opus 5.5) on 2026-12-22 at
+the user's request, following the same
+line-by-line method. The index entries keep their
+page numbers and their Grabar order; see the work
 notes. It is a machine translation, not a
 published or human-reviewed text: read it as a
 help to the Grabar, not in its place.
