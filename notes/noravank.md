@@ -174,6 +174,19 @@ headless scipy`, plus `ffmpeg`.
     blender -b --factory-startup -P blender/noravank.py \
         -- --glb --size=900 --views=aerial,west,east
 
+Checked on 22 December 2026, in a new container, from the
+user's files: `frames` gave 124 frames; `video` 124 of 124
+registered, 68,965 points (first run 68,798); `photos` 144
+images, 81,556 points (82,326); `locate` placed all 20
+photographs, 96 to 4964 inliers each. COLMAP is random, so
+counts and poses differ a little between runs: the cameras
+of frames f0090 and f0112 came out within about 1 m of the
+first run, in the same frame, so `noravank_align.json`
+still fits. The places, shifts and the belfry's axis in the
+code were tuned on the first run; after a rebuild lay the
+model over a few frames (step 4) and nudge them if the
+outline is off by more than a few percent.
+
 `noravank.py` writes `blender/out/` (ignored by git):
 `noravank.blend`, `noravank.glb` (Draco, a look only; the
 page needs glTF, see `blender/web.sh`) and a PNG per view.
