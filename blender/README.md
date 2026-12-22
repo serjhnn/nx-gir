@@ -39,6 +39,9 @@ model of `web/models/glakavank.js`.
     `noravank_cam_p06.json` (the camera of photo p06, solved
     on the north gable); pictures in `sources/noravank/`.
     The photographs and the video are not in git.
+  - `export/`: the finished `noravank.blend` and
+    `noravank.glb`, with two renders (its README tells how
+    they were made and when to make them again).
 - `renders/`: renders kept to compare with the old
   photographs; `renders/fixes/` the photographs and
   the model side by side, one picture per part

@@ -187,6 +187,11 @@ code were tuned on the first run; after a rebuild lay the
 model over a few frames (step 4) and nudge them if the
 outline is off by more than a few percent.
 
+The finished files are kept in git, in `blender/export/`
+(`noravank.blend` with the reference camera and wall,
+`noravank.glb`, two renders; its README says how they were
+made). `blender/out/` below is only the working folder.
+
 `noravank.py` writes `blender/out/` (ignored by git):
 `noravank.blend`, `noravank.glb` (Draco, a look only; the
 page needs glTF, see `blender/web.sh`) and a PNG per view.
