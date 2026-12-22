@@ -240,6 +240,10 @@ How the files are made:
   sentence-level lines, with blank lines at paragraph
   breaks; one `։` lacked a following space before
   the split (original Digilib line 38, before `Ե`).
+- `2-dzmeran-hator/17.txt` is split into 1,437
+  sentence-level lines, with blank lines at paragraph
+  breaks; one `։` lacked a following space before
+  the split (original Digilib line 22, before `Ն`).
 - `1-girk-harcmanc/01.txt`, `02.txt` and `03.txt`
   are cut the same way (no `։` without a space after
   it in any of them; `03.txt` went from 1,344 to
@@ -448,6 +452,20 @@ lines), made by Claude (Claude Opus 5.5) on
 same line-by-line method. The Grabar repeats a
 few words (lines 94–95, 171, 359, 363); see the
 work notes. It is a machine translation, not a
+published or human-reviewed text: read it as a
+help to the Grabar, not in its place.
+
+`17.txt`: a translation into modern Eastern
+Armenian of
+`grabar/grigor-tatevatsi/2-dzmeran-hator/17.txt`
+(part 17 of 18 of Ձմեռան հատոր: sermons ՃԽԹ–ՃԾԵ
+on the Ascension, the Holy Spirit and Pentecost;
+1,437 reader lines), made by Claude (Claude Opus
+5.5) on 2026-12-22 at the user's request,
+following the same line-by-line method. The
+Grabar repeats a few words and passages (lines
+91, 386, 814, 1159 and 1162); see the work
+notes. It is a machine translation, not a
 published or human-reviewed text: read it as a
 help to the Grabar, not in its place.
 
