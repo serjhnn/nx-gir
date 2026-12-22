@@ -23,7 +23,7 @@ answers, and a closing doxology.
 
 ## How to do the next part
 
-Parts 1–15 are done. To do part N (16 next), follow
+Parts 1–16 are done. To do part N (17 next), follow
 "How to do the next part" in
 `notes/3-amaran-hator.md`, with these changes:
 
@@ -768,3 +768,103 @@ Holy Saturday and Easter. Translated by Claude
 - Terms: Սադայէլ → Սադայել (the prince of the
   demons); նաւակատիք → նավակատիք; կիրակամուտ,
   ճրագալույց, նախատոնակ kept.
+
+## Part 16 · Գլուխ ՃԽԱ–ՃԽԸ (sermons 141–148)
+
+Easter to Pentecost. Translated by Claude
+(Claude Opus 5.5), 2026-12-22.
+
+- Lines 3–299 (ՃԽԱ, by another author): Ps
+  117:24; three properties of the day (the sun,
+  the sick, the night creatures); who has a share
+  in the feast; five questions: why the third day
+  (the phoenix, the lion's cub); the seven seals
+  opened; four kinds of seekers of Christ; why
+  the cross was needed (the firstborn of Egypt,
+  the oxen crossing a river, the high priest's
+  death, the cloud); "the Nazarene" as a flower;
+  four gains of the resurrection; fifteen and
+  nine reasons for "touch me not" (Jn 20:17),
+  with a passage of Nerses the Catholicos.
+- Lines 301–481 (ՃԽԲ): New Sunday, Jn 20:26;
+  the four kinds of names (homonym, synonym,
+  paronym, polyonym) and the names of days; why
+  New Sunday and Կրկնազատիկ; the readings of the
+  Gospels; Thomas's hands and side; Judas, Peter
+  and Thomas as three kinds of sinners; whose
+  will comes first in conversion.
+- Lines 483–587 (ՃԽԳ): the church, Ps 67:27; ten
+  likenesses of the stone church and the human
+  one; built for God, for men, for angels and
+  against demons (the lion afraid of wheels,
+  fire, the white cock and the beaten cub).
+- Lines 589–635 (ՃԽԴ): the blessing of a church;
+  the church as heaven, the world, paradise,
+  Noah's ark, Abraham's tent, Sinai, the
+  tabernacle, the temple and the upper room;
+  why it is blessed (fire on the altars).
+- Lines 637–824 (ՃԽԵ): the Ascension, Lk 24:50;
+  where Christ stayed the forty days; why forty;
+  the fifty days (Հինանց) without fasting; the
+  nine days' fast; Bethany; the hands raised as
+  an ordination; the cloud; why the apostles
+  went back with joy; the King of glory at the
+  gates.
+- Lines 826–983 (ՃԽԶ): the Second Palm Sunday
+  (Երկրորդ գալուստ), a feast of the Armenian
+  Church only: the angels of the fourth order who
+  told Gregory in the pit; ten likenesses with
+  Palm Sunday; Lk 12:35, the girdle (four
+  meanings) and the four lamps; the two
+  weddings; the nine orders of angels.
+- Lines 985–1164 (ՃԽԷ): Pentecost, Ps 67:15
+  «ձիւնասցին ի Սաղմոն»; the fifty days (ten
+  readings); Sunday as first, middle and last
+  day; why the third hour (six likenesses of the
+  Trinity); the apostles as kings; twelve
+  likenesses of the Spirit and snow.
+- Lines 1166–1316 (ՃԽԸ): the Ascension again, Eph
+  4:9 and Am 9:6; the going down, the going up
+  (the dividing wall broken: sin, idols, strife,
+  the law), the ascending (what the angels
+  learned from the Church), and the gift.
+
+## Notes on the text · Part 16
+
+- One `։` had no space after it (Digilib line 38,
+  before `Ե`); the split is made there.
+- Lines 94 and 95 both begin `Երկրորդ օր է
+  աշխարհի...` (the first ends `ի հանգստեան`, as if
+  for the third day); both are translated.
+- Repeated words, translated as they stand: 171
+  `մնան ի սէրն` twice; 359 `ներգործութեամբ ըստ
+  մարմնոյ. յորում` twice; 363 a clause on those
+  who believe at the second coming twice.
+- Line 112 quotes Rev 5:5 with «վեց է կնիք նորա»
+  (six seals) though seven are meant; kept as six.
+- Line 1001 announces the gift of the `Դ` (fourth)
+  hour, but the text then speaks of the third;
+  translated as «(երրորդ)».
+- Line 1030 `Ութներորդ յարձակեալ` is read as
+  Ութներորդ (eighth).
+- Line 419 `որպէս առնոյիւ` is read as `առ Նոյիւ`
+  (in Noah's time).
+- References kept as printed: 638 `Ղուկ. 24. 49`
+  (the verse is 24:50–51), 828 `Ղուկ. 15. 35` (it is
+  12:35).
+- Line 973 `երինոս` read as Irenaeus (Իրենիոս, as
+  at line 1256).
+- Lines 84 and 88 start with a small letter, as in
+  the Grabar.
+- Quotations: 713 has `«յորժամ վերասցի, »`; 125,
+  801, 1124, 1130, 1139, 1189 and 1260 open a «
+  never closed, 359 and 1261 open two and close
+  one; 583, 1150 and 1201 close one never opened
+  (583 twice); kept.
+- Terms: Կրկնազատիկ, Նոր կիրակի, Հինանց,
+  Երկրորդ գալուստ (the Second Palm Sunday) kept;
+  նաւակատիք → նավակատիք; կիրակմուտ → կիրակամուտ;
+  the orders of angels as աթոռներ, քերովբեներ,
+  սերովբեներ, տերություններ, զորություններ,
+  իշխանություններ, պետություններ,
+  հրեշտակապետներ, հրեշտակներ.

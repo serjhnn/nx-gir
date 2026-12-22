@@ -236,6 +236,10 @@ How the files are made:
   sentence-level lines, with blank lines at paragraph
   breaks; one `։` lacked a following space before
   the split (original Digilib line 17, before `Ե`).
+- `2-dzmeran-hator/16.txt` is split into 1,316
+  sentence-level lines, with blank lines at paragraph
+  breaks; one `։` lacked a following space before
+  the split (original Digilib line 38, before `Ե`).
 - `1-girk-harcmanc/01.txt`, `02.txt` and `03.txt`
   are cut the same way (no `։` without a space after
   it in any of them; `03.txt` went from 1,344 to
@@ -431,6 +435,21 @@ sentence (lines 672–673); see the work notes. It
 is a machine translation, not a published or
 human-reviewed text: read it as a help to the
 Grabar, not in its place.
+
+`16.txt`: a translation into modern Eastern
+Armenian of
+`grabar/grigor-tatevatsi/2-dzmeran-hator/16.txt`
+(part 16 of 18 of Ձմեռան հատոր: sermons ՃԽԱ–ՃԽԸ
+on Easter Sunday, New Sunday and Thomas, the
+church and its blessing, the Ascension, the
+Second Palm Sunday and Pentecost; 1,316 reader
+lines), made by Claude (Claude Opus 5.5) on
+2026-12-22 at the user's request, following the
+same line-by-line method. The Grabar repeats a
+few words (lines 94–95, 171, 359, 363); see the
+work notes. It is a machine translation, not a
+published or human-reviewed text: read it as a
+help to the Grabar, not in its place.
 
 ## ashkharhabar/mkhitar-gosh/1-datastanagirk-a/
 
