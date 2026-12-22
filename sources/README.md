@@ -297,3 +297,10 @@ because the pose from the combined reconstruction was 20 to 60 px
 off there. `noravank.py --refs=DIR` puts the camera with the photo
 as background, and this image on a plane at the north wall, in the
 .blend (hidden in renders).
+
+The names p00 ... p19 used in `blender/noravank.py` and
+`notes/noravank.md` are the user's 20 drone photographs
+`259.jpg` ... `278.jpg`, in that order (p00 = 259.jpg,
+p08 = 267.jpg, p19 = 278.jpg). `f0001` ... `f0124` are the
+frames of the flight video `GX010081_stabilized_001_1_1.mp4`
+at 6 a second. Neither is in the repository.

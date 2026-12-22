@@ -18,36 +18,27 @@ model of `web/models/glakavank.js`.
   above Mush, as it stood in 1893. The same sources
   and sizes as `web/models/glakavank.js` (copies in
   `sources/glakavank/`).
-- `noravank.py`: Noravank, fitted to a flight video of
-  the monastery (and 20 earlier photographs). Two churches
-  (the two-storey one with the belfry, and the older
-  cruciform one 21 m to its south), the court wall and
-  gate, ruins, and land from the video's point cloud
-  (`noravank_terrain.npz`, heights and colours). Sizes are
-  not measured: about 7.5 m per model unit, good to 15%
-  (parked cars, the footprint and the roof heights agree).
-  Views: `west aerial gorge top facade belfry older stair`.
-  `--score=pts.npy [--what=older] [--rot=D]` fits a church
-  to cloud points (turn, shift, scale; median distance);
-  the belfry church fits at 0.25-0.27 m, turned about
-  45 degrees from the older one.
-  `--cams=cams.json [--full]` renders from the video's own
-  camera poses, to lay the model over the frames and
-  correct it part by part; `--krot`, `--kx`, `--ky`,
-  `--ksxy`, `--ksz` turn, move and scale the older church
-  (fitted from triangulated points in the video: drum
-  axis (-7.4, -26.1), eave 5.8 m, 1.2 x longer, lower).
-- Photos: the 20 photographs register into the video model
-  with it (all 144 images, 82k points, 0.73 px; the lens
-  is the same, about 0.34 x the image width in focal
-  length): feed the frames and `p00..p19` to COLMAP
-  together, then `noravank_fit.py MODEL --cams=p08,...`.
-- `noravank_fit.py`: makes `cams.json` and the terrain from
-  a COLMAP sparse model of the video (pycolmap, scipy; the
-  frames at 6 per second, OPENCV camera, sequential
-  matching: 124 of 124 frames registered, 69k points,
-  0.55 px). `noravank_align.json` is the ground plane it
-  found. The video and the model are not in git.
+- Noravank (the two churches, the court and the land),
+  made from the user's drone photographs and flight video,
+  a drawing and a ground photograph. **Read
+  `notes/noravank.md` first**: the steps, the numbers, what
+  is uncertain, the traps and the commands to rebuild it.
+  - `noravank.py`: the model. Writes `out/noravank.blend`,
+    `.glb` and a PNG per view; flags and views are listed
+    in the note (section 4). Sizes are not measured: about
+    7.5 m per model unit, good to 15%.
+  - `noravank_fit.py`: poses of video frames and photos in
+    model metres, the terrain, a photo straightened onto a
+    wall (`--rectify`), the belfry unrolled (`--unroll`),
+    walls painted from photos (`--bake`: not used, the poses
+    are too loose).
+  - `noravank_sfm.py`: the photogrammetry steps (frames,
+    video, photos, locate) with COLMAP.
+  - Data: `noravank_terrain.npz` (heights and colours, 1 m),
+    `noravank_align.json` (the ground plane),
+    `noravank_cam_p06.json` (the camera of photo p06, solved
+    on the north gable); pictures in `sources/noravank/`.
+    The photographs and the video are not in git.
 - `renders/`: renders kept to compare with the old
   photographs; `renders/fixes/` the photographs and
   the model side by side, one picture per part

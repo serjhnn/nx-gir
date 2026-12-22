@@ -1,17 +1,19 @@
-"""Noravank, built from 20 drone photographs (2025).
+"""Noravank: the two-storey church with the belfry, the
+older church, the court and the land, built by script.
 
-The photographs are strongly distorted wide-angle frames;
-a sparse photogrammetry run (COLMAP) registered 19 of
-them but gave no dense surface without a GPU, so the
-buildings are modelled by script from the photographs,
-as in glakavank.py. All sizes are estimates (metres),
-good to about 10%.
+Made from the user's drone photographs (p00 ... p19) and a
+flight video, a drawing and a ground photograph. Sizes are
+not measured: about 7.5 m per model unit, good to 15%. The
+story, the numbers and the traps: notes/noravank.md.
 
     blender -b --factory-startup -P blender/noravank.py \
         -- [--no-render] [--glb] [--views=a,b] [--size=N]
 
-x east, y north, z up. The cliff is to the west, the
-gorge to the north and east.
+x east, y north, z up, in the video's frame (the court is
+flat, the cliff is west). Other flags are told in the note:
+--cams --frames --only --tag --full (render from camera
+poses, to lay the model over a photograph), --refs, --turn,
+--score, --bx --by --brot, --kx --ky --krot --ksxy --ksz.
 """
 
 import json

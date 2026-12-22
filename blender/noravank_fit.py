@@ -6,11 +6,18 @@ see blender/README.md). Not run by the Blender script.
 
     python3 blender/noravank_fit.py MODEL_DIR \\
         [--cams=f0090,f0112] [--out=blender/out]
+    python3 blender/noravank_fit.py x --loc=WORK/loc.json \\
+        --shift=2.13,1.62,1.0 [--out=blender/out]
 
 Writes in the folder of this script:
   noravank_align.json    ground plane (made once, kept)
   noravank_terrain.npz   height field + colours (kept)
 and in --out: cams.json, for `noravank.py --cams=`.
+--loc turns the photo poses of noravank_sfm.py into the same
+cams.json (--shift: the photos' frame sat that far east,
+north and up of the video's church, by the walls). The other
+modes (--rectify, --bake, --unroll) are told in
+notes/noravank.md.
 
 The frame: x, y on the ground, z up, metres; the cross
 facade of the two-storey church faces -x. SCALE is not a
@@ -179,6 +186,34 @@ def cams(rec, R, p0, names, out):
     with open(os.path.join(out, "cams.json"), "w") as f:
         json.dump(data, f)
     print(len(frames), "cameras")
+
+
+def locs(path, R, p0, out, shift):
+    """Photo poses (noravank_sfm.py locate) in model metres,
+    each with its own focal length, moved by shift."""
+    loc = json.load(open(path))
+    _, Rz = to_model(np.zeros((1, 3)), R, p0)
+    frames, intr = {}, {}
+    for n, v in loc.items():
+        Rwc = np.array(v["R"]).T
+        C = -Rwc @ np.array(v["t"])
+        pos, _ = to_model(C[None], R, p0)
+        ax = [Rz @ (R @ Rwc[:, k]) for k in range(3)]
+        M = np.eye(4)
+        M[:3, 0], M[:3, 1], M[:3, 2] = ax[0], -ax[1], -ax[2]
+        M[:3, 3] = pos[0] - np.array(shift)
+        k = n.split(".")[0]
+        frames[k] = M.tolist()
+        intr[k] = [v["w"], v["h"], v["fx"]]
+    w, h, fx = next(iter(intr.values()))
+    data = {
+        "size": [w, h], "fx": fx,
+        "frames": frames, "intr": intr,
+    }  # fmt: skip
+    os.makedirs(out, exist_ok=True)
+    with open(os.path.join(out, "cams.json"), "w") as f:
+        json.dump(data, f)
+    print(len(frames), "photo cameras")
 
 
 # the belfry, in the church's frame (see noravank.py)
@@ -470,6 +505,14 @@ def rectify(wall, cams_path, img_dir, name, out, ppm=100.0):
 
 
 def main():
+    if arg("loc"):
+        R, p0 = load_align(None)
+        shift = [
+            float(v)
+            for v in arg("shift", "0,0,0").split(",")
+        ]
+        out = arg("out", os.path.join(HERE, "out"))
+        return locs(arg("loc"), R, p0, out, shift)
     if arg("rectify"):
         return rectify(
             arg("rectify"),
