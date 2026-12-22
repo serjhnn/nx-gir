@@ -426,6 +426,17 @@ models scored again, held out from all of 60-179
   marks ten points, with half the false marks.
 - ՚ stays poor. The worst pages are still 96 and 97.
 
+Training longer did not help. `osk_abbr6` is the same
+data with the lines cut by `osk_abbr5` and 40000 steps:
+
+| Model | CER | WER | ՟ found | Extra ՟ | ՚ found | Extra ՚ |
+|-------|----:|----:|--------:|--------:|--------:|--------:|
+| `osk_abbr5` | 8.2% | 22.0% | 80% | 25 | 24% | 3 |
+| `osk_abbr6` | 8.2% | 21.5% | 77% | 26 | 25% | 6 |
+
+- The model has learned what 2000 lines can teach;
+  more typed pages are the way on, not more steps.
+
 The models are not kept (3-6 MB each): the commands
 above make them again.
 
