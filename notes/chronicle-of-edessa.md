@@ -16,7 +16,10 @@ numbers are not the manuscript's. Not yet reviewed.
   Greeks (Seleucid: 513 is 201/202 after Christ;
   the chronicle puts the birth of Christ in 309).
   The translation writes them as they are,
-  `513 թվականին`, at the start of the paragraph like
+  `513 թվականին`, then the year after Christ in
+  parentheses, era − 311 (`513 թվականին (202)`,
+  `180 թվականին (մ.թ.ա. 132)`), at the start of the
+  paragraph like
   the Syriac, so the Contents read both sides alike
   (`year_entries()` for the Armenian,
   `syriac_year_entries()` for the Syriac).

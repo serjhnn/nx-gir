@@ -182,6 +182,12 @@ What happened:
 - Do not correct slips in the Grabar (a repeated
   sentence, a wrong number): translate what is there and
   write it in the notes.
+- A year of an era (`ի թուին Հայոց ՇԺ`): keep it as
+  written and put the year after Christ in parentheses
+  after the year's word: `Հայոց ՇԺ թվականին (1061)`
+  (Armenian era + 551). Not where the edition already
+  gives it (`[424=975]`, `(=1406)`), nor for a year the
+  edition misprints (say so in the notes).
 
 **Marks and lines**
 
