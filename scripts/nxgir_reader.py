@@ -279,7 +279,8 @@ def sentence_starts(lay):
 # notes, and ՅԱՒԵԼՈՒԱԾ, an appendix, alone on a line:
 # they are groups too)
 GROUP_RE = re.compile(
-    r"ԳԼՈՒԽ\s+\S|(?:ԾԱՆՕԹԱԳՐՈՒԹԻՒՆՆԵՐ|ՅԱՒԵԼՈՒԱԾ)$"
+    r"ԳԼՈՒԽ\s+\S|(?:ԾԱՆՕԹԱԳՐՈՒԹԻՒՆՆԵՐ"
+    r"|ՅԱՒԵԼՈՒԱԾ|ԾԱՆՈԹԱԳՐՈՒԹՅՈՒՆՆԵՐ|ՀԱՎԵԼՎԱԾ)$"
 )
 NUMBER_RE = re.compile(r"\(Գլուխ\.?\s*([^\s.)]+)\.?\s*\)$")
 # (the number is Armenian letters starting with a

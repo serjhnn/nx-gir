@@ -1053,6 +1053,24 @@ def test_contents_of_notes_and_appendix_headings():
     assert got[1]["level"] == 1
 
 
+def test_contents_of_translated_notes_headings():
+    lines = [
+        "Գիրք · 3/3",
+        "",
+        "ԾԱՆՈԹԱԳՐՈՒԹՅՈՒՆՆԵՐ",
+        "Ա. 4 ...",
+        "",
+        "ՀԱՎԵԼՎԱԾ",
+        "Տեքստ։",
+    ]
+    got = contents(lines)
+    assert [e["title"] for e in got[1:]] == [
+        "ԾԱՆՈԹԱԳՐՈՒԹՅՈՒՆՆԵՐ",
+        "ՀԱՎԵԼՎԱԾ",
+    ]
+    assert got[1]["level"] == 1
+
+
 def test_contents_of_titled_numbers():
     lines = ["Գիրք · 1/1", ""]
     for n in "ԱԲԳԴԵ":

@@ -1116,9 +1116,27 @@ between the source paragraphs. Part 2 had 367 lines
 before sentence splitting and has 852 reader lines
 after it, split at `։`, with blank lines between the
 source paragraphs. Across Part 2, 757 full stops were
-found and none lacked a following space. Only line
-breaks and paragraph spacing were changed; the Grabar
-wording is unchanged.
+found and none lacked a following space. Part 3 (the
+editor's notes on the manuscripts and the appendix of
+fragments) had 313 lines before sentence splitting and
+has 978 after it, split at `։`, with blank lines
+between the source paragraphs; of its 633 full stops
+one lacked a following space. Only line breaks and
+paragraph spacing were changed; the Grabar wording is
+unchanged.
+
+## ashkharhabar/yeghishe/2-meknutiun-ararodzots/
+
+`03.txt`: a translation into modern Eastern Armenian
+of `grabar/yeghishe/2-meknutiun-ararodzots/03.txt`,
+the third and last part (the editor's notes on which
+manuscripts name Yeghishe, and the appendix of
+fragments), line for line, made by Claude (Anthropic's
+AI model) on 2026-12-23 at the user's request, in
+twelve chunks of 60-100 lines, each aligned with the
+Grabar (section 6 of `TRANSLATION_GUIDE.md`). It is a
+machine translation, not yet read by a person.
+Choices and doubts: `notes/yeghishe.md`.
 
 ## grabar/yeghishe/4-kanonk/
 
