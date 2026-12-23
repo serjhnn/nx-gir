@@ -90,6 +90,7 @@ from nxgir_browse import (
 from nxgir_reader import (
     WORD_RE,
     contents,
+    era_of,
     layout,
     markdown_line,
     note_start,
@@ -1458,7 +1459,9 @@ def book(app, name):
         "editable": app.editable(name),
         "parallel": app.parallel(name),
         "format": md_format(app, name),
-        "contents": contents(text.splitlines()),
+        "contents": contents(
+            text.splitlines(), era=era_of(name)
+        ),
         "credit": credit(app, name),
         "parts": parts(app, name),
         **places(app, name, st, lay),

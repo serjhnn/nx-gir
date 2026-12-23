@@ -55,7 +55,7 @@ On a phone or a tablet, a bar at the bottom of every page leads to the Home page
 
 ## Contents
 
-☰ Contents lists the chapters and sermons of the part you are reading and marks the one you are in. Tap one to go there; tap × or ☰ again to close the list.
+☰ Contents lists the chapters and sermons of the part you are reading and marks the one you are in. Tap one to go there; tap × or ☰ again to close the list. In a chronicle it lists the years, each with the year AD in parentheses: Year 413 (964).
 
 ## From one part to the next
 

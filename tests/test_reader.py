@@ -1,5 +1,7 @@
 import nxgir_grabar as grabar
 from nxgir_reader import (
+    ERA_ARMENIAN,
+    ERA_SELEUCID,
     MARGIN_NAMES,
     MARGINS,
     PANEL_HELPS,
@@ -9,6 +11,7 @@ from nxgir_reader import (
     WORD_RE,
     abbr_panel,
     contents,
+    era_of,
     find,
     label_only,
     layout,
@@ -33,6 +36,7 @@ from nxgir_reader import (
     vertical,
     visible_rows,
     wrap_lines,
+    year_ad,
 )
 from nxgir_ui import help_line
 
@@ -1268,6 +1272,31 @@ def test_contents_of_years():
     # nor in [1], [2] sections (Հեթում's chronicle)
     assert contents(["[1]", ""] + lines) == contents(
         ["[1]"]
+    )
+
+    # with the era, the year after Christ
+    got = contents(lines, era=ERA_ARMENIAN)
+    assert got[1]["year"]
+    assert (got[1]["n"], got[1]["ad"]) == ("410", 961)
+
+
+def test_year_ad():
+    # the Armenian era + 551, digits or letters
+    assert year_ad("410", ERA_ARMENIAN) == 961
+    assert year_ad("ՆԱ", ERA_ARMENIAN) == 952
+    assert year_ad("ՇԽ", ERA_ARMENIAN) == 1091
+    # letters out of order: a misprint, none
+    assert year_ad("ԴՃԻ", ERA_ARMENIAN) is None
+    assert year_ad("ՆՉ", ERA_ARMENIAN) is None
+    # the Seleucid era (Edessa) - 311, before
+    # Christ at 0 or less
+    assert year_ad("513", ERA_SELEUCID) == 202
+    assert year_ad("309", ERA_SELEUCID) == -2
+    edessa = "grabar/anonymous-edessa/1-x/01.txt"
+    assert era_of(edessa) == ERA_SELEUCID
+    assert (
+        era_of("grabar/smbat-sparapet/2-taregirk")
+        == ERA_ARMENIAN
     )
 
 

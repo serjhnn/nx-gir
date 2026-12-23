@@ -867,6 +867,8 @@ const UI = {
     "r.nextpage": "Հաջորդ էջը",
     "r.page": (k, n) => "Էջ " + k + " / " + n,
     "r.chapter": "Գլուխ",
+    "r.year": "Թվական",
+    "r.bc": (n) => "մ.թ.ա. " + n,
     "r.local": "Պահվում է միայն այս զննարկչում։",
     "r.nosave": "Չհաջողվեց պահել։",
     "r.nomarks": "Էջանիշներ դեռ չկան։ Սեղմեք բառի վրա,"
@@ -1848,6 +1850,8 @@ const UI = {
     "r.nextpage": "Next page",
     "r.page": (k, n) => "Page " + k + " of " + n,
     "r.chapter": "Chapter",
+    "r.year": "Year",
+    "r.bc": (n) => n + " BC",
     "r.local": "Kept in this browser only.",
     "r.nosave": "Could not save.",
     "r.nomarks": "No bookmarks yet. Tap a word, then ☆"
@@ -2837,6 +2841,8 @@ const UI = {
     "r.nextpage": "Следующая страница",
     "r.page": (k, n) => "Страница " + k + " из " + n,
     "r.chapter": "Глава",
+    "r.year": "Год",
+    "r.bc": (n) => n + " до н. э.",
     "r.local": "Хранится только в этом браузере.",
     "r.nosave": "Не удалось сохранить.",
     "r.nomarks": "Закладок пока нет. Нажмите на слово,"

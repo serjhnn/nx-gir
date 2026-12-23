@@ -82,6 +82,14 @@ headings of a part, and what to do for a new book.
   before `թուական` (`dash_year()`). Its translation
   writes `Հայոց թվագրության ՆԱ թվականին` (or `ՇԽ-ի`
   after `թվագրությունը`), read the same way.
+  These year entries (and the Syriac ones) have
+  `"year": true`; given the book's era
+  (`era_of()`: the Armenian + 551, Edessa's
+  Seleucid - 311), `contents()` adds `"ad"`, the
+  year after Christ (`year_ad()`; none for letters
+  out of order, a misprint: `ԴՃԻ`). The reader
+  shows them as `Թվական 413 (964)` (`tocLabel()`
+  in `js/part.js`, `r.year`, `r.bc`).
   Homilies headed `ՃԱՌ ՀԻՆԳԵՐՈՐԴ` (three or
   more in a part; Սեբերիանոս Եմեսացի) are entries,
   titled with the subject line below

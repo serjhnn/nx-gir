@@ -52,6 +52,19 @@ function toggleContents() {
   }
 }
 
+// the label of an entry of the Contents: "Գլուխ
+// Ա", or a chronicle's year with the year after
+// Christ, "Թվական 413 (964)"
+function tocLabel(c) {
+  if (!c.year) {
+    return (c.kind || t("r.chapter")) + " " + c.n;
+  }
+  const ad = c.ad == null ? ""
+    : " (" + (c.ad > 0 ? c.ad : t("r.bc", 1 - c.ad))
+      + ")";
+  return t("r.year") + " " + c.n + ad;
+}
+
 function showContents() {
   closePanel();
   // the heading the top of the page is under
@@ -64,7 +77,7 @@ function showContents() {
   const list = h("ul", { class: "items toc" });
   R.contents.forEach((c, k) => {
     const meta = c.level === 1 || !c.n ? ""
-      : (c.kind || t("r.chapter")) + " " + c.n + " · ";
+      : tocLabel(c) + " · ";
     const link = h("button", { type: "button",
       class: "item-main" },
     h("span", { class: "item-meta" },
