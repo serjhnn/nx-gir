@@ -1047,50 +1047,96 @@ def incipit(lines):
     return ""
 
 
-def part_title(entries, lines=()):
+# the Armenian era: its year 1 is 552 AD
+ERA = 551
+# a line that dates by it: ի թուականին, ի թուին,
+# թվին
+YEAR_WORD_RE = re.compile(r"թու|թվ", re.IGNORECASE)
+
+
+def is_year(e):
+    """True if a heading's number is a year, as in a
+    chronicle: a heading that is only a number, or
+    one that dates by the era with that number
+    (ի -ՆԱ թուականին, Ի թուին 516)."""
+    title = e["title"].strip()
+    if title.isdigit():
+        return True
+    tok = e.get("n", "")
+    if not tok or not YEAR_WORD_RE.search(title):
+        return False
+    return bool(
+        re.search(
+            rf"(?:^|[\s-]){re.escape(tok)}(?=[\s.:,՝]|$)",
+            title,
+            re.IGNORECASE,
+        )
+    )
+
+
+def part_title(entries, lines=(), modern=False):
     """What a part is named on its book's page: its
     own range heading (ԳԼՈՒԽ Ա-Ե, as in the Ամառան
     հատոր), else the range of its numbered sermons or
     chapters (ԳԼՈՒԽ Ա-Զ; ՊՐԱԿ Բ-Զ for a book of
     questions; ԳԼՈՒԽ Ժ-ԻԹ, Ա-Բ where a new book
-    starts the numbers again), else its first
-    heading, else incipit() of its lines, or ""
-    (entries: contents(); lines: the part's text)."""
+    starts the numbers again; ԹՈՒԱԿԱՆ 410-513
+    (961-1064) for the years of a chronicle), else
+    its first heading, else incipit() of its lines,
+    or "" (entries: contents(); lines: the part's
+    text; modern: a translation, ԹՎԱԿԱՆ)."""
     heads = [e for e in entries if not e.get("start")]
     if not heads:
         return incipit(lines)
     if RANGE_RE.match(heads[0]["title"]):
         return heads[0]["title"]
     kinds = [e for e in heads if e.get("kind")]
-    nums = [x for x in map(numbered, kinds or heads) if x]
-    if not nums:
+    pairs = [
+        (e, x) for e in kinds or heads if (x := numbered(e))
+    ]
+    if not pairs:
         return heads[0]["title"]
+    nums = [x for _, x in pairs]
+    # most of its numbers are years: a chronicle
+    years = 2 * sum(is_year(e) for e, _ in pairs) >= len(
+        pairs
+    )
     # a new run where the numbers start again at Ա
     # (a new book); a lower number that is not Ա is
     # a slip of the text, read on
     runs = []
     for x in nums:
-        if runs and not (x[2] == 1 < runs[-1][-1][2]):
+        new = x[2] == 1 < (runs[-1][-1][2] if runs else 0)
+        if runs and not (new and not years):
             runs[-1].append(x)
         else:
             runs.append([x])
 
-    def span(run):
+    def ends(run):
         a, b = run[0], run[-1]
         if b[2] < a[2]:
             b = max(run, key=lambda x: x[2])
-        return a[1] + (f"-{b[1]}" if b[1] != a[1] else "")
+        return a, b
 
-    word = nums[0][0]
+    def span(a, b, show=1):
+        if b[show] == a[show]:
+            return str(a[show])
+        return f"{a[show]}-{b[show]}"
+
     spans = []
-    for r in map(span, runs):
+    for a, b in map(ends, runs):
+        r = span(a, b)
+        if years:
+            ad = [(0, x[2] + ERA) for x in (a, b)]
+            r += f" ({span(*ad)})"
         # the same chapters again (another edition)
         if r not in spans:
             spans.append(r)
     text = ", ".join(spans)
-    return (
-        text if nums[0][1].isdigit() else f"{word} {text}"
-    )
+    if years:
+        word = "ԹՎԱԿԱՆ" if modern else "ԹՈՒԱԿԱՆ"
+        return f"{word} {text}"
+    return f"{nums[0][0]} {text}"
 
 
 def flat_author(app, top, who):
@@ -1157,7 +1203,11 @@ def volume(app, folder):
             book_name = book_name or m.group(1)
             lines = book_text(app, name).splitlines()
             n = int(m.group(2))
-            title = part_title(contents(lines), lines)
+            title = part_title(
+                contents(lines),
+                lines,
+                modern=top == "ashkharhabar",
+            )
         else:
             file_key = name.partition("/")[2]
             n = len(groups.get(sub, ())) + 1
@@ -1431,7 +1481,11 @@ def parts(app, name):
         return {
             "name": by_n[k],
             "n": k,
-            "title": part_title(contents(lines), lines),
+            "title": part_title(
+                contents(lines),
+                lines,
+                modern=by_n[k].startswith("ashkharhabar/"),
+            ),
         }
 
     # its short name in LIBRARY.tsv, for grabar/ and

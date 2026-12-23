@@ -1352,9 +1352,28 @@ def test_part_title_more():
     assert web.part_title(words) == "ՃԱՌ Ե-Թ"
     one = [e("ԳԼՈՒԽ ԵՐԿՐՈՐԴ", level=1)]
     assert web.part_title(one) == "ԳԼՈՒԽ Բ"
-    # years, as in a chronicle: no word
+    # years, as in a chronicle: the era and AD
     years = [e("400"), e("557")]
-    assert web.part_title(years) == "400-557"
+    assert (
+        web.part_title(years)
+        == "ԹՈՒԱԿԱՆ 400-557 (951-1108)"
+    )
+    assert (
+        web.part_title(years, modern=True)
+        == "ԹՎԱԿԱՆ 400-557 (951-1108)"
+    )
+    dated = [
+        e("Իսկ ի -ՆԱ թուականին Հայոց", "ՆԱ"),
+        e("Ի թուին ՆԸ եղեւ", "ՆԸ"),
+        e("Յաղագս սովոյ", "Շ"),
+    ]
+    assert (
+        web.part_title(dated) == "ԹՈՒԱԿԱՆ ՆԱ-Շ (952-1051)"
+    )
+    # a year now and then: still chapters
+    some = [e("Ի թուին Ա", "Ա"), e("x", "Բ")]
+    some += [e("y", "Գ")]
+    assert web.part_title(some) == "ԳԼՈՒԽ Ա-Գ"
     # a heading that only starts with a number
     assert web.part_title([e("1 Եւ")]) == "1 Եւ"
 

@@ -150,8 +150,10 @@ static site.
   a name (`part_title()`: its range heading, else
   the range of its numbered chapters, `ԳԼՈՒԽ Ժ-ԻԹ,
   Ա` where a new book starts again at Ա, `ՃԱՌ Ե-Թ`
-  from the headings' own numbers, `400-557` for
-  years; else its first heading; with none, its
+  from the headings' own numbers, `ԹՈՒԱԿԱՆ 410-513
+  (961-1064)` where most numbers are years
+  (`is_year()`: Սմբատ, Մատթէոս Ուռհայեցի; AD is the
+  era + 551, `ERA`; ԹՎԱԿԱՆ in a translation); else its first heading; with none, its
   `[1]-[29]` section marks or its first line), a ⇆
   mark and progress; a
   folder of single files (the Bible) is grouped by
