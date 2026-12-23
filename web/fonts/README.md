@@ -126,9 +126,11 @@ which he never wrote (he writes աւ), are drawn
 with a broad pen in his weight and slant, like the
 marks below. ֆ and Ֆ, which he never wrote
 either, are drawn with his own nib, as the digits
-are (below): ֆ with the stem of his փ, as tall
-above and below the line, the curl coming in from
-the left and turning down into the bowl. What else
+are (below), in the modern form: an S through
+the stem, a small loop at the top left, the bowl
+at the right on the line, a hook back to the
+left at its foot; ֆ's stem going below the line
+like his փ. What else
 he never wrote (Latin letters) is not in the font; the reader shows it
 in Noto, the next font in the stack. The punctuation he does not give (՝ ՛ ՞
 ՜ , ; « » - ֊ ( ), and : as his ։) is drawn with

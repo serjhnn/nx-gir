@@ -172,8 +172,9 @@ oval, as heavy as his letters (`marks/0585.png`,
 `0555.png`, in `marks.tsv`, at the user's asking);
 so are ֆ and Ֆ, with his own measured nib, as
 the digits (`scripts/render-scan-digits.py`,
-`marks/0586.png`, `0556.png`): ֆ with the stem of
-his փ, as tall above and below the line.
+`marks/0586.png`, `0556.png`), in the modern
+form (an S through the stem), ֆ's stem going
+below the line like his փ.
 
 The pictures in `letters/` are 120 pixels per
 x-height, the baseline at row 288, black ink on
