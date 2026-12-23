@@ -812,7 +812,7 @@ const view = { size: SIZE, ui: UI_SIZE,
   center: false, line: 0, dim: 100,
   font: 0, paper: 0, ink: 0, parallel: true,
   sentences: false,
-  full: false, stacked: false,
+  full: false, stacked: true,
   // read in pages: null = yes (the default)
   paged: null,
   // the reader's toolbar and the phone's tab bar
@@ -843,7 +843,7 @@ try {
   view.parallel = v.parallel !== false;
   view.sentences = v.sentences === true;
   view.full = v.full === true;
-  view.stacked = v.stacked === true;
+  view.stacked = v.stacked !== false;
   view.paged = typeof v.paged === "boolean"
     ? v.paged : null;
   // kept as bars: "hide"; an old hideBars was
