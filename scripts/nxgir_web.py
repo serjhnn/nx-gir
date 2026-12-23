@@ -1059,7 +1059,10 @@ def is_year(e):
     """True if a heading's number is a year, as in a
     chronicle: a heading that is only a number, or
     one that dates by the era with that number
-    (ի -ՆԱ թուականին, Ի թուին 516)."""
+    (ի -ՆԱ թուականին, Ի թուին 516), or one
+    contents() marks as a year ("year")."""
+    if e.get("year"):
+        return True
     title = e["title"].strip()
     if title.isdigit():
         return True
@@ -1124,11 +1127,21 @@ def part_title(entries, lines=(), modern=False):
             return str(a[show])
         return f"{a[show]}-{b[show]}"
 
+    # the era of its years: from the entries' "ad"
+    # (contents() given the book's era), else ERA
+    era = next(
+        (
+            e["ad"] - x[2]
+            for e, x in pairs
+            if e.get("ad") is not None
+        ),
+        ERA,
+    )
     spans = []
     for a, b in map(ends, runs):
         r = span(a, b)
         if years:
-            ad = [(0, x[2] + ERA) for x in (a, b)]
+            ad = [(0, x[2] + era) for x in (a, b)]
             r += f" ({span(*ad)})"
         # the same chapters again (another edition)
         if r not in spans:
@@ -1207,7 +1220,7 @@ def volume(app, folder):
             lines = book_text(app, name).splitlines()
             n = int(m.group(2))
             title = part_title(
-                contents(lines),
+                contents(lines, era=era_of(name)),
                 lines,
                 modern=top == "ashkharhabar",
             )
@@ -1497,7 +1510,7 @@ def parts(app, name):
             "name": by_n[k],
             "n": k,
             "title": part_title(
-                contents(lines),
+                contents(lines, era=era_of(by_n[k])),
                 lines,
                 modern=by_n[k].startswith("ashkharhabar/"),
             ),

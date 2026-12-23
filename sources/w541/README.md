@@ -155,7 +155,8 @@ eleven pages: ա դ ե զ է ը ի լ խ կ հ ձ ղ մ յ ն շ ո
    leaned like his hand (copies 0 in
    `capitals.tsv`). 35
    capitals in all; Ւ and Ֆ, which open no
-   sentence, are not; Օ is drawn, as օ (below);
+   sentence, are not; Օ and Ֆ are drawn, as օ ֆ
+   (below);
    the font keeps his small letters bigger for
    those. The pictures are as large as written
    (the ink alone); the initials are written finer
@@ -169,7 +170,11 @@ and ֆ are not in the manuscript. օ and Օ are drawn
 by Claude, with a broad nib moved along a leaning
 oval, as heavy as his letters (`marks/0585.png`,
 `0555.png`, in `marks.tsv`, at the user's asking);
-ֆ is not in the font.
+so are ֆ and Ֆ, with his own measured nib, as
+the digits (`scripts/render-scan-digits.py`,
+`marks/0586.png`, `0556.png`), in the modern
+form (an S through the stem), ֆ's stem going
+below the line like his փ.
 
 The pictures in `letters/` are 120 pixels per
 x-height, the baseline at row 288, black ink on

@@ -518,8 +518,9 @@ def test_dzeragir_font():
     assert ord("a") not in cmap
     # the scribe's և for a typed ե ւ
     assert 0x587 in cmap
-    # heavy marks of its own, not Noto's, and օ Օ
-    for ch in "՝՛՞՜,;«»-֊():։0123456789օՕ":
+    # heavy marks of its own, not Noto's, and the
+    # letters he never wrote, drawn: օ Օ ֆ Ֆ
+    for ch in "՝՛՞՜,;«»-֊():։0123456789օՕֆՖ":
         assert ord(ch) in cmap, ch
     tags = [
         r.FeatureTag
@@ -1378,6 +1379,25 @@ def test_part_title_more():
     ]
     assert (
         web.part_title(dated) == "ԹՈՒԱԿԱՆ ՆԱ-Շ (952-1051)"
+    )
+    # years contents() marks ("year"), titled by the
+    # text below (Digilib's Տարեգիրք), and the era
+    # from their "ad" (Edessa's Seleucid years)
+    marked = [
+        dict(e("Իսկ եղեւ շարժ", "400"), year=True),
+        dict(e("Մեռաւ թագաւորն", "557"), year=True),
+    ]
+    assert (
+        web.part_title(marked, modern=True)
+        == "ԹՎԱԿԱՆ 400-557 (951-1108)"
+    )
+    seleucid = [
+        dict(e("Ծնաւ", "513"), year=True, ad=202),
+        dict(e("Եղեւ", "842"), year=True, ad=531),
+    ]
+    assert (
+        web.part_title(seleucid)
+        == "ԹՈՒԱԿԱՆ 513-842 (202-531)"
     )
     # a year now and then: still chapters
     some = [e("Ի թուին Ա", "Ա"), e("x", "Բ")]

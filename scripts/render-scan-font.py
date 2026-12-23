@@ -13,7 +13,8 @@ not found yet are his small letters drawn bigger.
 Punctuation he does not give is drawn with a
 round pen of his weight, the digits with his own
 broad nib (scripts/render-scan-digits.py), in
-sources/w541/marks/. What he never wrote (Latin
+sources/w541/marks/, and so are օ ֆ, which he
+never wrote. What else he never wrote (Latin
 letters) is not in the font: the reader shows it
 in its next font.
 Typed ե and ւ become his և (liga), as he writes

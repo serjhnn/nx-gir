@@ -124,14 +124,21 @@ his ծ, written big, made smaller, as tall as
 his ն, its strokes widened a little. օ and Օ,
 which he never wrote (he writes աւ), are drawn
 with a broad pen in his weight and slant, like the
-marks below. What else he never wrote (ֆ, Latin
-letters) is not in the font; the reader shows it
+marks below. ֆ and Ֆ, which he never wrote
+either, are drawn with his own nib, as the digits
+are (below), in the modern form: an S through
+the stem, a small loop at the top left, the bowl
+at the right on the line, a hook back to the
+left at its foot; ֆ's stem going below the line
+like his փ. What else
+he never wrote (Latin letters) is not in the font; the reader shows it
 in Noto, the next font in the stack. The punctuation he does not give (՝ ՛ ՞
 ՜ , ; « » - ֊ ( ), and : as his ։) is drawn with
 a round pen of his weight and slant
 (`sources/w541/marks/`), so it is as heavy as his
 letters. The digits 0-9 are drawn with his own pen
-by `scripts/render-scan-digits.py`: a broad nib
+by `scripts/render-scan-digits.py` (and ֆ Ֆ): a
+broad nib
 of the size and angle measured on his letters
 (51 by 21 pixels at 120 per x-height, held at 12
 degrees), swept along old-style figures (0 1 2 as

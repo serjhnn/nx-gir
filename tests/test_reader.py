@@ -1301,10 +1301,14 @@ def test_contents_of_years():
 def test_contents_of_year_heads():
     # Digilib's Տարեգիրք: the year a heading of its
     # own between blank lines, "410", "642 - 643"
+    # (a long part: TITLES_PART lines at least)
+    def year(head, first):
+        return [head, "", first] + ["Եւ եղեւ։"] * 18 + [""]
+
     lines = ["Տարեգիրք · 1/2", ""]
     for y in range(410, 419):
-        lines += [str(y), "", f"Ի թուին {y} շարժ։", ""]
-    lines += ["642 - 643", "", "Ի թուին ՈԽԲ։", ""]
+        lines += year(str(y), f"Ի թուին {y} շարժ։")
+    lines += year("642 - 643", "Ի թուին ՈԽԲ։")
     got = contents(lines, era=ERA_ARMENIAN)
     years = [e for e in got if e.get("year")]
     assert len(years) == 10
@@ -1317,8 +1321,10 @@ def test_contents_of_year_heads():
         1194,
     )
     # fewer than ten: left as titles
+    few_years = lines[:156]
+    assert len(contents(few_years)) > 1
     assert not any(
-        e.get("year") for e in contents(lines[:30])
+        e.get("year") for e in contents(few_years)
     )
     # the translation: "Թվական 410 (961)", read alike
     mod = [
