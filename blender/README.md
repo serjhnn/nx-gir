@@ -18,6 +18,30 @@ model of `web/models/glakavank.js`.
   above Mush, as it stood in 1893. The same sources
   and sizes as `web/models/glakavank.js` (copies in
   `sources/glakavank/`).
+- Noravank (the two churches, the court and the land),
+  made from the user's drone photographs and flight video,
+  a drawing and a ground photograph. **Read
+  `notes/noravank.md` first**: the steps, the numbers, what
+  is uncertain, the traps and the commands to rebuild it.
+  - `noravank.py`: the model. Writes `out/noravank.blend`,
+    `.glb` and a PNG per view; flags and views are listed
+    in the note (section 4). Sizes are not measured: about
+    7.5 m per model unit, good to 15%.
+  - `noravank_fit.py`: poses of video frames and photos in
+    model metres, the terrain, a photo straightened onto a
+    wall (`--rectify`), the belfry unrolled (`--unroll`),
+    walls painted from photos (`--bake`: not used, the poses
+    are too loose).
+  - `noravank_sfm.py`: the photogrammetry steps (frames,
+    video, photos, locate) with COLMAP.
+  - Data: `noravank_terrain.npz` (heights and colours, 1 m),
+    `noravank_align.json` (the ground plane),
+    `noravank_cam_p06.json` (the camera of photo p06, solved
+    on the north gable); pictures in `sources/noravank/`.
+    The photographs and the video are not in git.
+  - `export/`: the finished `noravank.blend` and
+    `noravank.glb`, with two renders (its README tells how
+    they were made and when to make them again).
 - `renders/`: renders kept to compare with the old
   photographs; `renders/fixes/` the photographs and
   the model side by side, one picture per part

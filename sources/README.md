@@ -289,3 +289,93 @@ each zone and its country, and `links.txt`, the L
 lines of `tzdata.zi` (other names of a zone). For
 `web/zones.tsv`, the visit counter's countries
 (`scripts/make-zones.py`). Public domain.
+
+## noravank/
+
+`facade-west.jpg`: the west facade of the two-storey church at
+Noravank (Surb Astvatsatsin, 1339), straightened from one of
+our own drone photographs (`p08`, 2025) for the Blender model
+(`blender/noravank.py`). The photo was placed in a flight-video
+reconstruction (COLMAP), its camera taken from there, and the
+wall seen straight on by projecting it onto a vertical plane
+through the foot of the wall; the slight shear this leaves was
+removed using the facade's axis of symmetry. 140 pixels per
+metre (scale of the model: about 7.5 m per unit, 15%); the
+axis is at column 500 and the ground at row 1470.
+
+`belfry.jpg`: the belfry's cone of the same church, unrolled
+from eight of our drone photographs (the angle across, the
+height down; 150 px per metre, rows 9.2 to 16.4 m). Each photo's
+camera was placed in the flight-video model; the belfry's
+axis and height in the photos' own frame were found by making
+the photographs agree (the flight video places it 3 m away
+in the model's frame), so the image is a self-consistent skin
+of the cone, not a measurement of where the belfry stands.
+The sector no photo sees is filled from the arches beside it
+(the decoration repeats every 30 degrees). Only the cone is
+used; the band is plain stone in the model.
+
+Painting the long walls from the photographs
+(`blender/noravank_fit.py --bake`) was tried and not kept: with
+the photos' camera poses a few tenths of a metre off, some
+cameras paint ground and cars onto the walls. The images are
+not in the repository; the tool and `MAIN_FACES` in
+`blender/noravank.py` stay, and `baked()` is false without
+them, so the model uses its plain walls.
+
+The proportions of the two-storey church at Noravank (blender/
+noravank.py, `two_storey()`) were also checked against a hand-drawn
+elevation of its east end with a floor-plan inset, seen on
+Pinterest ("Norawank, drawing"; the maker and the terms are
+unknown, so the picture is not kept here). From it: a plan about
+1.5 times longer than wide, east and west arms equal and the
+north and south arms a third as long, the gable's eaves at about
+6.1 m and apex at 8.5 m, the arcade just above the ridge (about
+2 m high), a cone of about 4 m on a cornice at 11.3 m, and the
+two flights of steps meeting at a landing about 1 m wide. The
+scale is the 6 m width of the lower box.
+
+A ground-level photograph of the same east end (seen on
+Instagram, `hayastanov`, January 2025; not kept here, the terms
+are unknown) was used to measure, on the plane of the east wall
+(four corners known, straightened by a homography, 15% scale
+uncertainty as everywhere): the cross in the gable (centred, 5.5 to
+6.8 m, arms 1.0 m wide), the carved stepped frame round the upper
+door (2.2 m wide, to 4.5 m, a tab to 5.3 m), the arched frame
+(1.25 m wide, to 4.6 m), the upper door (0.76 m wide, sill on the
+landing at about 3.0 m), the tall blind arches at 1.3 to 1.9 m
+each side, the lower door (0.8 m wide, 1.2 m high, the arched
+frame to 1.9 m, relief figures in the arch), the flights (feet 2.3 m
+from the middle, landing 0.8 m wide), the carved stele on a block
+by the south wall and a carved panel by the north flight.
+
+The cross-arm gables (`arm_gable()` in blender/noravank.py) were
+measured on our own drone photograph p06 of the north one: a single
+rectangular window (about 0.6 x 1.25 m) in the middle in a stepped
+frame with a band below it, a cross (about 1.1 m across, 1.6 m
+tall) inside a round blind arch that follows the gable, two tall
+narrow blind arches on each side and a pilaster at each edge. The
+south gable is built the same, as the north one's window is in the
+middle and the church looks two-fold symmetric. A ground photo of the
+south gable (see above) seemed to put its window 1.5 m east of the
+middle, which came from straightening it with corners that did not
+all lie on the gable plane, so it was set aside. A rounded bay fills
+each inside corner of the crossing.
+
+`ref-N-p06.jpg`: our drone photograph p06 straightened onto the
+north wall of the two-storey church (10 x 10 m around the
+wall, 100 px per metre; `noravank_fit.py --rectify`). Only what
+lies on the wall is true to scale; the roofs and the belfry are
+smeared. The photo's camera was re-solved from five known points
+of the north gable (`blender/noravank_cam_p06.json`, error 2 to 11 px),
+because the pose from the combined reconstruction was 20 to 60 px
+off there. `noravank.py --refs=DIR` puts the camera with the photo
+as background, and this image on a plane at the north wall, in the
+.blend (hidden in renders).
+
+The names p00 ... p19 used in `blender/noravank.py` and
+`notes/noravank.md` are the user's 20 drone photographs
+`259.jpg` ... `278.jpg`, in that order (p00 = 259.jpg,
+p08 = 267.jpg, p19 = 278.jpg). `f0001` ... `f0124` are the
+frames of the flight video `GX010081_stabilized_001_1_1.mp4`
+at 6 a second. Neither is in the repository.
