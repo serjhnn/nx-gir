@@ -95,7 +95,10 @@ headings of a part, and what to do for a new book.
   its translation `Թվական 410 (961)`),
   become such entries too (`year_heads()`), titled
   by the line below; a range has `n_end`,
-  `ad_end`.
+  `ad_end`. The book page names such a part
+  `ԹՎԱԿԱՆ 400-557 (951-1108)` (`part_title()` in
+  `nxgir_web.py`, `is_year()`; the era from the
+  entries' `ad`, so Edessa's is right).
   Homilies headed `ՃԱՌ ՀԻՆԳԵՐՈՐԴ` (three or
   more in a part; Սեբերիանոս Եմեսացի) are entries,
   titled with the subject line below
