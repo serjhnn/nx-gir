@@ -274,6 +274,11 @@ How the files are made:
   (`սուզեաց։Եւ Տէր`, `…վրդեանն։Եւ այս`) and were
   cut there. No line is a stray fragment. The
   title line is `Գիրք հարցմանց · 7/12`.
+- `1-girk-harcmanc/08.txt` went from 834 to 2,810
+  lines. No `։` has no space after it. One line that
+  was only `։` (2065) was joined back to the line
+  before, which now ends `Քրիստոսի։։`. The title line
+  is `Գիրք հարցմանց · 8/12`.
 
 ## ashkharhabar/grigor-tatevatsi/3-amaran-hator/
 

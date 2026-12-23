@@ -8,9 +8,9 @@ method is in `TRANSLATION_GUIDE.md`.
 
 ## How to do the next part
 
-Parts 1 to 7 are done. To do part 8 (of 12):
+Parts 1 to 8 are done. To do part 9 (of 12):
 
-1. The Grabar of part 8 is still in Digilib
+1. The Grabar of part 9 is still in Digilib
    paragraphs. Cut it into sentences with the script
    in step 1 of `notes/3-amaran-hator.md`, commit the
    split on its own, and count the `։` without a
@@ -21,12 +21,13 @@ Parts 1 to 7 are done. To do part 8 (of 12):
    a paragraph. In part 4 such bits were joined back
    to the line before (see `books/SOURCES.md`).
 2. Translate in chunks of about 150 lines into
-   `books/ashkharhabar/.../08.txt`; the title line is
-   `Հարցումների գիրք · 8/12`. Check each chunk with
-   the check of `TRANSLATION_GUIDE.md`. Part 7 ends
-   in the eighth volume (the Incarnation), in the middle
-   of Պրակ ԺԵ (the ways of the union, the fifth way);
-   part 8 goes on from there.
+   `books/ashkharhabar/.../09.txt`; the title line is
+   `Հարցումների գիրք · 9/12`. Check each chunk with
+   the check of `TRANSLATION_GUIDE.md`. Part 8 ends
+   in the ninth volume (the New Law and the Church),
+   at the end of Պրակ Է (the councils, `Սրանք են
+   հայտնի ժողովք ազգաց`); part 9 begins with Պրակ Ը
+   (the councils of the Armenians).
 3. Keep every `(Պրակ X)` line as it is (the letter in
    a capital) and translate its topic: the Contents
    lists these headings with their topics, and the
@@ -582,3 +583,74 @@ Notes on the source and the translation:
 - Lines that end with ` *` (find them with
   `grep -n ' \*$'`): 358. The check counts them as
   `no_end`.
+
+## Part 8
+
+Translated 2026-12-23 by Claude, status `machine`.
+The Grabar was cut into sentences first (834 Digilib
+lines became 2,810; no `։` lacks a space after it,
+and one line that was only `։` was joined back, see
+`books/SOURCES.md`). 2,810 lines on both sides,
+blank lines in the same places, `Contents` identical
+(26 entries). The title line is
+`Հարցումների գիրք · 8/12`.
+
+What it covers (line numbers in both files):
+
+- 3-523 (Պրակ ԺԶ-ԻԵ): the end of the eighth volume,
+  on the Incarnation: soul and body as the likeness
+  of the union (ԺԶ), the difference, the incomplete
+  age and old age, why male (Ի, 137), the book in
+  hand and the cross on the head, Adam's handwriting,
+  the feast of the Nativity and Theophany, the
+  circumcision and baptism (ԻԵ).
+- 524-971 (Պրակ ԻԶ): the Cross.
+- 972-1155 (Պրակ ԻԷ): the incorruptible body of
+  Christ. 1156-1374 (Պրակ ԻԸ): the hells.
+  1375-1480 (Պրակ ԻԹ): Great Saturday.
+- 1481-1682 (Պրակ Լ): the resurrection.
+  1683-1789 (Պրակ ԼԱ): the ascension. 1790-1982
+  (Պրակ ԼԲ): the coming of the Holy Spirit; 1983
+  ends the eighth volume.
+- 1985-2141: the ninth volume, on the New Law and
+  the Church: the list of its fifty-six topics.
+  2142 is the locked `Գլուխ ԼԱ ի մեծ ցանկէն`.
+- 2148-2810 (Պրակ Ա-Է): the laws and the new
+  blessing (Ա), the Word of God and the many books
+  (Բ, 2193), Christ the head and the foundation of
+  the Church, the one catholic Church and its
+  members (Գ, 2267), the first servants of the Church
+  (Դ, 2397), the two powers (Ե, 2541), the canon,
+  binding and loosing (Զ, 2592), the councils up to
+  the seventh (Է, 2717; 2810 ends it).
+
+Notes on the source and the translation:
+
+- Slips in the Grabar, translated as they stand:
+  `Գ թեւ` (three arms, about line 770) and `Գ
+  կողմն` (about 787) list four items; `Երկրորդ` is
+  repeated (about 1316 and 1318); line 1143 repeats
+  the idea of 1145; the `Եօթներորդ` in the sixth
+  line of the sevens of the Holy Spirit; in the list
+  of the ninth volume the numbers `Երեքտասներորդ`,
+  `Եօթնեւ Ժ`, `Ութեւ Ծ`, `Իննեւ Ծ`, `Քսանեւ`
+  (for 24) are damaged and are read by their place;
+  `Ե երրորդ` and `Ե զատիկ` in the five Passovers.
+- Numbers written in letters are put in words
+  (`ՅԺԸ` as 318, `ՃԾ` as 150, `ԲՃ` as 200, `ՈԼԶ` as
+  636, `ԳՃԿԵ` as 365).
+- Words kept in Armenian letters, because the OCR or
+  the Grabar do not allow a reading: `Անսուաղ`,
+  `թեսըտամեռուկ`, `Գայիսոն`, `Ոչքոր`, `Ռաքոս`,
+  `Ատուր/Թատուր/Գատուր/Սատնատուր`, `Լուսինա`,
+  `Փոտինա`, `Էիա`, `Նսա`, `Փոթամոս`, `վիճիլ`,
+  `գճի`. The line `Վասն Կանանց Հարցումն` (2587)
+  is read as `Կանոնի մասին`.
+- Terms used throughout: `անգոսնելի` as
+  `արհամարհելի`, `անանգոսնելի` as `անարհամարհելի`,
+  `տուտ` as `պոչ`, `ահեակ` as `ձախ`, `պատարագ`
+  stays `պատարագ`.
+- Many lines are OCR-damaged and are translated as
+  well as they can be; they carry ` *`. Lines that
+  end with ` *` (find them with `grep -n ' \*$'`):
+  400. The check counts them as `no_end`.
