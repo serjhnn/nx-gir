@@ -8,9 +8,9 @@ method is in `TRANSLATION_GUIDE.md`.
 
 ## How to do the next part
 
-Parts 1 to 8 are done. To do part 9 (of 12):
+Parts 1 to 9 are done. To do part 10 (of 12):
 
-1. The Grabar of part 9 is still in Digilib
+1. The Grabar of part 10 is still in Digilib
    paragraphs. Cut it into sentences with the script
    in step 1 of `notes/3-amaran-hator.md`, commit the
    split on its own, and count the `։` without a
@@ -21,13 +21,12 @@ Parts 1 to 8 are done. To do part 9 (of 12):
    a paragraph. In part 4 such bits were joined back
    to the line before (see `books/SOURCES.md`).
 2. Translate in chunks of about 150 lines into
-   `books/ashkharhabar/.../09.txt`; the title line is
-   `Հարցումների գիրք · 9/12`. Check each chunk with
-   the check of `TRANSLATION_GUIDE.md`. Part 8 ends
-   in the ninth volume (the New Law and the Church),
-   at the end of Պրակ Է (the councils, `Սրանք են
-   հայտնի ժողովք ազգաց`); part 9 begins with Պրակ Ը
-   (the councils of the Armenians).
+   `books/ashkharhabar/.../10.txt`; the title line is
+   `Հարցումների գիրք · 10/12`. Check each chunk with
+   the check of `TRANSLATION_GUIDE.md`. Part 9 ends
+   in the ninth volume, at the end of Պրակ ԼԵ (marriage,
+   `Վասն պսակի`); part 10 begins with Պրակ ԼԶ (kinship,
+   `Վասն ազգականութեան`).
 3. Keep every `(Պրակ X)` line as it is (the letter in
    a capital) and translate its topic: the Contents
    lists these headings with their topics, and the
@@ -654,3 +653,73 @@ Notes on the source and the translation:
   well as they can be; they carry ` *`. Lines that
   end with ` *` (find them with `grep -n ' \*$'`):
   400. The check counts them as `no_end`.
+
+## Part 9
+
+Translated 2026-12-23 by Claude, status `machine`.
+The Grabar was cut into sentences first (904 Digilib
+lines became 2,864; no `։` lacks a space after it
+and no line is a stray fragment). 2,864 lines on
+both sides, blank lines in the same places,
+`Contents` identical (30 entries). The title line is
+`Հարցումների գիրք · 9/12`.
+
+What it covers (line numbers in both files):
+
+- 3-197 (Պրակ Ը-Թ): the councils of the Armenians,
+  and Peter as the head of the apostles.
+- 198-431 (Պրակ Ժ): why the Armenians are set apart,
+  and the comparison with the Latins, the Syrians
+  and the Greeks. 430 is the locked `Գլուխ ԼԲ ի
+  մեծն ցանկէն`.
+- 432-1073 (Պրակ ԺԲ-Ի): the sins. 1074 is the locked
+  `Գլուխ ԼԳ ի մեծ ցանկէն`.
+- 1076-1760 (Պրակ ԻԱ-ԻԶ): the virtues: faith, hope,
+  love, the four human virtues, the gifts of the
+  Spirit. 1767-2000 (Պրակ ԻԷ-ԻԸ): the beatitudes, and
+  the seven sacraments of the Church (1944 is `Գլուխ
+  ԼԴ Ի մեծ ցանկէն`, copied as it stands).
+- 2004-2203 (Պրակ ԻԹ): baptism. 2205-2235 (Պրակ Լ):
+  confirmation. 2237-2459 (Պրակ ԼԱ): the Eucharist
+  (water in the cup, the one wafer, the sop of
+  Judas, the people's communion).
+- 2461-2575 (Պրակ ԼԲ): repentance. 2577-2640 (Պրակ
+  ԼԳ): the last anointing. 2642-2801 (Պրակ ԼԴ): the
+  orders of the priesthood. 2803-2864 (Պրակ ԼԵ):
+  marriage.
+
+Notes on the source and the translation:
+
+- Slips in the Grabar, translated as they stand:
+  `Է երորդ` (line 5) is read as `յոթ`; line 627
+  says `Ի հրոյ` (fire) for the cold, earthy sadness;
+  `Երկրորդ` is repeated (1442-1443 and 1923); lines
+  1340-1362 are repeated at 1378-1400 and are
+  translated again; `Ղ են պարագայք` (893) is read as
+  six; `Ութներորդ` follows `Վեցերորդ` at 1177, so
+  the seventh is missing; line 1022 has `նախանձն`
+  twice; `Թ երանութիւնք ... ընդ են` (1769) is read
+  as `ըստ էության ութն են`; line 1096 `բարկութեամբ`
+  is put as `բարությամբ` (with `*`); `ԴԶ` (1434) as
+  forty-six; `Քանզի՞` (2324) as `Քանի՞`; the
+  repentance is said to have four parts (`Դ`, 2465)
+  and three are listed; `Վասն բացեալ Պատառին`
+  (2399) is read as `թացեալ`; the Armenian-era year
+  `ՃՀԴ` (line 25) is put as `ՃՀԴ թվականին (725)`
+  (the era plus 551).
+- Numbers written in letters are put in words.
+- Words kept in Armenian letters, because the OCR or
+  the Grabar do not allow a reading: `Գօրտոսակ`,
+  `Կիրակոսակ`, `ուրբաթազեն`, `աղուհաց`,
+  `մաստություն`, `ճիռա`, `եզով`, `Մարկարաու`,
+  `ստանձնովի` and `ձեռքբերովի` (for `յանձնառական`
+  and `մակստացական`), `մաղզմա`, `նափորտ`, `կոպար`,
+  `դորակ`, `նարոտ`, `հոմ`, `բազպան`, `մեսսեդի`.
+- The Frankish `կու` of the baptismal formula (`ես
+  կու մկրտեմ`, 2017-2023, 2213) is kept as it
+  stands. In 2019-2020, 2023 and 2028 the Grabar has
+  no « » and none are added.
+- Many lines are OCR-damaged and are translated as
+  well as they can be; they carry ` *`. Lines that
+  end with ` *` (find them with `grep -n ' \*$'`):
+  169. The check counts them as `no_end`.

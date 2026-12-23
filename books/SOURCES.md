@@ -279,6 +279,10 @@ How the files are made:
   was only `։` (2065) was joined back to the line
   before, which now ends `Քրիստոսի։։`. The title line
   is `Գիրք հարցմանց · 8/12`.
+- `1-girk-harcmanc/09.txt` went from 904 to 2,864
+  lines. No `։` has no space after it, and no line
+  is a stray fragment. The title line is
+  `Գիրք հարցմանց · 9/12`.
 
 ## ashkharhabar/grigor-tatevatsi/3-amaran-hator/
 
