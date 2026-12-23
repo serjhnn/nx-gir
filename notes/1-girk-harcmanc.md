@@ -8,9 +8,9 @@ method is in `TRANSLATION_GUIDE.md`.
 
 ## How to do the next part
 
-Parts 1 to 5 are done. To do part 6 (of 12):
+Parts 1 to 6 are done. To do part 7 (of 12):
 
-1. The Grabar of part 6 is still in Digilib
+1. The Grabar of part 7 is still in Digilib
    paragraphs. Cut it into sentences with the script
    in step 1 of `notes/3-amaran-hator.md`, commit the
    split on its own, and count the `։` without a
@@ -21,13 +21,13 @@ Parts 1 to 5 are done. To do part 6 (of 12):
    a paragraph. In part 4 such bits were joined back
    to the line before (see `books/SOURCES.md`).
 2. Translate in chunks of about 150 lines into
-   `books/ashkharhabar/.../06.txt`; the title line is
-   `Հարցումների գիրք · 6/12`. Check each chunk with
-   the check of `TRANSLATION_GUIDE.md`. Part 5 ends
+   `books/ashkharhabar/.../07.txt`; the title line is
+   `Հարցումների գիրք · 7/12`. Check each chunk with
+   the check of `TRANSLATION_GUIDE.md`. Part 6 ends
    in the sixth volume (the five books of Moses),
-   with the manna (Պրակ ԻԹ, Վասն Մանանային); part 6
-   goes on with the next (Պրակ Լ) under the same
-   volume.
+   with the question on what hangs (Պրակ ՀԶ, Վասն
+   կախեալ հարցումն); part 7 goes on with the next
+   Պրակ.
 3. Keep every `(Պրակ X)` line as it is (the letter in
    a capital) and translate its topic: the Contents
    lists these headings with their topics, and the
@@ -436,4 +436,68 @@ Notes on the source and the translation:
   translated.
 - Lines that end with ` *` (find them with
   `grep -n ' \*$'`): 89. The check counts them as
+  `no_end`.
+
+## Part 6
+
+Translated 2026-12-23 by Claude, status `machine`.
+The Grabar was cut into sentences first (1,557
+Digilib lines became 3,761; no `։` without a space
+after it, see `books/SOURCES.md`). 3,761 lines on both
+sides, blank lines in the same places, `Contents`
+identical (50 entries, with `Գլուխ ԻԱ`, `ԻԲ`, `ԻԳ`).
+The title line is `Հարցումների գիրք · 6/12`.
+
+What it covers (line numbers in both files):
+
+- 3-785 (Պրակ Լ-ԼԶ): the sixth volume goes on with
+  the ten words of the law, the tabernacle, the
+  ark, the table of the loaves and the altar of
+  incense, the names on the breastplate, the
+  tables of stone, and the shining face of Moses.
+  786 is the locked `Գլուխ ԻԱ`.
+- 788-2145 (Պրակ ԼԷ-ԾԴ): Leviticus: the offerings
+  (the fine flour `նաշիհ`, the oil, the `դորակ`
+  measure), their number and meaning, the new
+  sacrifices, the rights and the blemishes of the
+  priests, the animals, leprosy, the feasts, the
+  gifts, the silver and the plague. 2146 is the
+  locked `Գլուխ ԻԲ`.
+- 2148-3063 (Պրակ ԾԵ-ԿԵ): Numbers: the census and
+  the camp, the priests, the spies, Korah and
+  Dathan, the ashes of the heifer, the rock and the
+  water (ԿԲ), the bronze serpent (ԿԳ), Balaam
+  (ԿԴ), and the vows (ԿԵ, from 2887). 3064 is the
+  locked `Գլուխ ԻԳ`.
+- 3066-3761 (Պրակ ԿԸ-ՀԶ): the Second Law (ԿԸ), the
+  great desert, Moses seeing the land (ԿԹ), the
+  love of God (Հ), bread and the word (ՀԱ), God's
+  benefits (ՀԲ), the prophet's signs (ՀԳ), divorce
+  (ՀԴ), the Law for the Gentiles, blessing and
+  curse (ՀԵ), and what hangs on the tree (ՀԶ).
+  The spoils of war (ԿԶ, 2952) and the cities of
+  refuge (ԿԷ, 3019) come just before 3064.
+
+Notes on the source and the translation:
+
+- Numbers written in letters are put in words. The
+  doubtful ones carry a `*`: the census sums and the
+  counts of the tribes (the line with `ոծ`: the
+  literal reading of the numerals gives 603,650 and
+  not the known 603,550), the 25 nations, the 40 and
+  48 cities, the `ժ`, `իռ` and `բբռ` of the
+  senses near the end.
+- Words kept in Armenian letters, with ` *`:
+  `ապաւառ`, `իմքուֆտ`, `նուարտան`, `ցք`, `րգ`, and
+  the names of the vessels and measures that no
+  dictionary gives. The terms `դորակ` and `նաշիհ`
+  are kept as in the Grabar.
+- Slips in the Grabar, translated as they stand:
+  `Գադան` for `Դադան`; the line `Գլուխն՝ զմիտքն
+  նշանակէ։` (1144) and `Գլուխն նշանակ է մտաց`
+  (2941) are ordinary lines, not locked ones; one
+  line (3710) ends with `՝`; some letters are
+  misread by the OCR.
+- Lines that end with ` *` (find them with
+  `grep -n ' \*$'`): 182. The check counts them as
   `no_end`.

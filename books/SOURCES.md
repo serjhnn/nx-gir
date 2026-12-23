@@ -266,6 +266,9 @@ How the files are made:
   655-656 is an OCR break inside a sentence
   (`Եւ Մովսէս զի։` / `նչ էր բարձեալ.`), kept as it
   is; line 836 begins with a stray `լ `.
+- `1-girk-harcmanc/06.txt` went from 1,557 to 3,761
+  lines. No `։` has no space after it, and no line
+  is a stray fragment.
 
 ## ashkharhabar/grigor-tatevatsi/3-amaran-hator/
 
