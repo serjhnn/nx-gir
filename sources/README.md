@@ -118,6 +118,46 @@ page; check them here. The rest of the book (the
 editor's preface and notes, and Vahram Rabuni's
 history of the Rubenians) is not in the library.
 
+## oskeporik-1746/
+
+Գիրք որ կոչի Ոսկեփորիկ, by Գրիգոր Տաթեւացի,
+Constantinople 1746 (printed by Աբրահամ Թրակացի), 594
+PDF pages (83 MB, page images only), on the Pan-Armenian
+Digital Library: <https://arar.sci.am/dlibra/publication/413589/edition/382182>
+(file `voskeporik1746.pdf`, downloaded 2026-12-18). The
+PDF is not kept here (too large for git); fetch it from
+that page.
+
+`typed/p0060.txt` ... `p0119.txt`: PDF pages 60-119
+(printed pages 58-117), typed by Claude from the scan
+for the OCR (`ocr/README.md`), not yet checked by a
+person. Pages 60-79 were typed from nothing; 80-119
+are the tuned model's output corrected by hand. One printed line per line, with the page
+number and catchword as the last line. How they are
+typed:
+
+- The letters as printed, with the abbreviation mark
+  ՟ after the first letter under it: վ՟ս, ն՟ց, ո՟պ,
+  որ՟պ (both are printed). Every mark on pages
+  60-119 was checked against the scan.
+- The cut endings after թ:
+  թ՟ի (-թիւն, the ն not printed), թ՟ին (ն printed),
+  թ՟իք, թ՟իս; թ՟բ for -թեամբ; թ՟ե, թ՟են, թ՟եց for
+  -թեան, -թենէ, -թեանց.
+- ՚ի is kept as printed, also joined: ՚իվ՟ր.
+- The ligature for եւ is typed եւ, the capital Ե+ւ
+  sign Եւ (Իսկ where the print has Իսկ); a word
+  broken at the line end keeps its `-` where the
+  print has one.
+- Chapter headings in small capitals and the
+  decorated initials are left out (pages 63, 78, 96,
+  101); plain large initials are kept as letters.
+- The signature letter at the foot (Զ, Է, Ը) is kept
+  between the page number and the catchword.
+- Some readings of the scan are guesses where it is
+  blurred (pages 96, 97, 112). Check against the scan
+  before using these pages as text for the library.
+
 ## lastivertsi-1963/
 
 `lastivertsi-grabar-1963.pdf`: Պատմութիւն Արիստակիսի
@@ -201,7 +241,7 @@ tells how the letters were taken.
 | `letters.tsv` | the letters, how many copies, from which pages |
 | `capitals/<hex>.png` | each capital: the red initials, the average of their copies |
 | `capitals.tsv` | the capitals, how many copies, from which pages |
-| `marks/`, `marks.tsv` | punctuation and digits the manuscript does not give, drawn by Claude in the scribe's weight |
+| `marks/`, `marks.tsv` | punctuation and digits the manuscript does not give, drawn by Claude in the scribe's weight (the digits with his measured nib, `scripts/render-scan-digits.py`) |
 
 ## w542/
 
@@ -214,6 +254,41 @@ were found.
 | File | What it is |
 |------|------------|
 | `capitals/<hex>.png` | Ռ and Ց, one copy each, the red ink of the page |
+
+## chronicle-of-edessa/
+
+The Syriac text behind
+`books/grabar/anonymous-edessa/1-zhamanakagrutiun/`:
+the Chronicle of Edessa, as typed by the Digital
+Syriac Corpus from I. Guidi, *Chronica minora* I
+(CSCO, Scriptores Syri III.4, Paris 1903), which was
+edited from the one manuscript, Vatican Library,
+Vat. sir. 163, ff. 1r-6v (about 540).
+
+| File | What it is |
+|------|------------|
+| `chronicle-of-edessa.tei.xml` | the TEI edition of the Digital Syriac Corpus (James E. Walters; CC BY 4.0, the Syriac text public domain), from <https://gist.github.com/davidamichelson/cb639232c3b286fd6824efd73880c882>, as it came |
+
+The manuscript's pictures are at
+<https://digi.vatlib.it/view/MSS_Vat.sir.163>
+(canvases 15-26 hold the text; the other two sets of
+photographs show blank leaves). They are marked "all
+rights reserved", so they are not kept here. Guidi's
+edition is scanned at
+<https://archive.org/details/chronicaminorapa00guid>,
+Hallier's (Leipzig 1892, with a German translation)
+at <https://archive.org/details/TexteUndUntersuchungenZurGeschichte>,
+and B. H. Cowper's English (1864) is at
+<http://www.tertullian.org/fathers/chronicle_of_edessa.htm>.
+
+## tz/
+
+The time zone database (IANA tz, version 2026e, as
+installed in `/usr/share/zoneinfo/`): `zone.tab`,
+each zone and its country, and `links.txt`, the L
+lines of `tzdata.zi` (other names of a zone). For
+`web/zones.tsv`, the visit counter's countries
+(`scripts/make-zones.py`). Public domain.
 
 ## noravank/
 

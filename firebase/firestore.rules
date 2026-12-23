@@ -1,0 +1,340 @@
+rules_version = '2';
+
+// nxgir.am accounts (web/js/account.js): each reader
+// reads and writes only their own documents,
+// users/<uid>/data/<id> = {k, v, t}: a key of the
+// site's localStorage, its JSON text, when it was
+// changed (ms). profiles/<uid>: the reader's
+// name, e-mail, language, first and last seen,
+// days (profileSend() in account.js), written by
+// the reader, read only by the admin (ADMIN in
+// web/js/core.js: the same uid, a test checks
+// it). stats/<day>: the visit counter, below.
+// Deploy: firebase/README.md.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid}/data/{id} {
+      allow read, delete: if own(uid);
+      allow create, update: if own(uid)
+        && valid(request.resource.data);
+    }
+
+    match /profiles/{uid} {
+      allow get: if own(uid) || admin();
+      allow list: if admin();
+      allow delete: if own(uid) || admin();
+      allow create, update: if own(uid)
+        && profile(request.resource.data);
+    }
+
+    // the visit counter (stat() in web/js/core.js):
+    // stats/<YYYY-MM-DD>, maps of counts. Anyone
+    // may raise a count by one, in a known map,
+    // on a day near today; only the admin reads.
+    // Each write names in k the count it raises
+    // in each map (k.p: the page's), as the rules
+    // cannot take a name out of a set. t, the
+    // minutes read of a part (readStat()), and
+    // a, the minutes heard read aloud, are raised
+    // by 1 to 10. b: crawlers, by kind (botKind()),
+    // not counted in the others.
+    match /stats/{day} {
+      allow get, list: if admin();
+      allow create, update: if statDay(day)
+        && stats(request.resource.data,
+          resource == null ? {} : resource.data);
+    }
+
+    // the reader's settings (viewStat() in
+    // web/js/part.js): reader_settings/<YYYY-MM-DD>,
+    // n its map of counts, named <map>_<value>.
+    // A write raises some of them by one, at most
+    // one a map; k names the one raised in each
+    // map (k.th: 'th_dark'). One map, not one a
+    // setting: 17 maps checked as stats/ above
+    // pass the 1000 expressions a rule may take
+    match /reader_settings/{day} {
+      allow get, list: if admin();
+      allow create, update: if statDay(day)
+        && view(request.resource.data,
+          resource == null ? {} : resource.data);
+    }
+
+    // the same, till the end of 2026: a document
+    // a setting a day; only read now (VF_OLD_LAST
+    // in web/js/visits-fb.js)
+    match /views/{id} {
+      allow get, list: if admin();
+    }
+
+    // a message to the site's author (sendMessage()
+    // in web/js/core.js): a reader signed in may
+    // write a new one, as themself (uid); a wish
+    // for a book (sendWish()) a guest too, with no
+    // uid; only the admin reads or deletes them
+    match /messages/{id} {
+      allow get, list, delete: if admin();
+      allow create: if message(request.resource.data);
+    }
+
+    // the chat (web/js/chat.js): a conversation of
+    // a reader signed in with the site, one
+    // document, its messages in posts. The reader
+    // starts it and adds their own (by: user); the
+    // admin reads all of them and writes as the
+    // site (site), as themself (admin, with their
+    // name) or as nxBot (bot). A message is only
+    // ever added at the end
+    match /chats/{id} {
+      allow get, list: if admin()
+        || own(resource.data.uid);
+      allow delete: if admin();
+      allow create: if chatNew(request.resource.data);
+      allow update: if chatUser(
+          request.resource.data, resource.data)
+        || (admin() && chatAdmin(
+          request.resource.data, resource.data));
+    }
+
+    function statDay(day) {
+      let p = day.split('-');
+      let d = timestamp.date(int(p[0]), int(p[1]),
+        int(p[2]));
+      return day.matches('20[0-9]{2}-[0-9]{2}-[0-9]{2}')
+        && request.time > d - duration.value(1, 'd')
+        && request.time < d + duration.value(2, 'd');
+    }
+
+    function stats(n, o) {
+      return n.keys().hasOnly(
+          ['k', 'p', 'e', 'v', 'c', 'r', 's', 't',
+            'a', 'b'])
+        && n.k is map
+        && n.k.keys().hasOnly(
+          ['p', 'e', 'v', 'c', 'r', 's', 't', 'a',
+            'b'])
+        && one(n, o, 'p') && one(n, o, 'e')
+        && one(n, o, 'b')
+        && one(n, o, 'v') && one(n, o, 'c')
+        && one(n, o, 'r') && one(n, o, 's')
+        && upTo(n, o, 't', 10)
+        && upTo(n, o, 'a', 10);
+    }
+
+    // <day>-<map>, the maps VIEW_MAPS in
+    // web/js/part.js
+    function view(n, o) {
+      let a = n.get('n', {});
+      let b = o.get('n', {});
+      let maps = ['s', 'th', 'la', 'sz', 'ui', 'ln',
+        'fo', 'pa', 'di', 'ce', 'pl', 'se', 'fu',
+        'st', 'pg', 'hb', 'sd'];
+      return n.keys().hasOnly(['k', 'n'])
+        && n.k is map && n.k.keys().hasOnly(maps)
+        && a.diff(b).affectedKeys()
+          .hasOnly(n.k.values())
+        && key(a, b, n.k, 's')
+        && key(a, b, n.k, 'th')
+        && key(a, b, n.k, 'la')
+        && key(a, b, n.k, 'sz')
+        && key(a, b, n.k, 'ui')
+        && key(a, b, n.k, 'ln')
+        && key(a, b, n.k, 'fo')
+        && key(a, b, n.k, 'pa')
+        && key(a, b, n.k, 'di')
+        && key(a, b, n.k, 'ce')
+        && key(a, b, n.k, 'pl')
+        && key(a, b, n.k, 'se')
+        && key(a, b, n.k, 'fu')
+        && key(a, b, n.k, 'st')
+        && key(a, b, n.k, 'pg')
+        && key(a, b, n.k, 'hb')
+        && key(a, b, n.k, 'sd');
+    }
+
+    // the count k.<m> of a: none raised in map m,
+    // or it, named <m>_..., one more than in b
+    function key(a, b, k, m) {
+      let x = k.get(m, null);
+      return x == null || (x is string
+        && x.size() < 200
+        && x.matches(m + '_.*')
+        && a.get(x, 0) == b.get(x, 0) + 1);
+    }
+
+    // the map m of n: as in o, or its count named
+    // in n.k one more (a new one 1)
+    function one(n, o, m) {
+      let a = n.get(m, {});
+      let b = o.get(m, {});
+      let ks = a.diff(b).affectedKeys();
+      return ks.size() == 0 || (ks.size() == 1
+        && plusOne(a, b, ks, n.k.get(m, '')));
+    }
+
+    // as one(), the count raised by 1 to most
+    function upTo(n, o, m, most) {
+      let a = n.get(m, {});
+      let b = o.get(m, {});
+      let ks = a.diff(b).affectedKeys();
+      return ks.size() == 0 || (ks.size() == 1
+        && plusAtMost(a, b, ks, n.k.get(m, ''),
+          most));
+    }
+
+    function plusAtMost(a, b, ks, k, most) {
+      return k is string && k.size() < 700
+        && ks.hasOnly([k])
+        && a.get(k, 0) > b.get(k, 0)
+        && a.get(k, 0) <= b.get(k, 0) + most;
+    }
+
+    function plusOne(a, b, ks, k) {
+      return k is string && k.size() < 700
+        && ks.hasOnly([k])
+        && a.get(k, 0) == b.get(k, 0) + 1;
+    }
+
+    function admin() {
+      return request.auth != null
+        && request.auth.uid
+          == 'D6ruyYuQjFWTsGUIv1acZAJIrFb2';
+    }
+
+    function profile(d) {
+      return d.keys().hasOnly(['name', 'email',
+          'lang', 'first', 'last', 'days'])
+        && d.name is string && d.name.size() < 200
+        // the e-mail Google signed in with, no other
+        && d.email == request.auth.token.get(
+          'email', '')
+        && d.lang is string && d.lang.size() < 8
+        && d.first is int && d.last is int
+        && d.days is int;
+    }
+
+    // MSG_MAX in web/js/core.js: the same lengths
+    function message(d) {
+      return d.keys().hasOnly(['text', 'page', 'lang',
+          'kind', 't', 'uid', 'email'])
+        && (('uid' in d) ? own(d.uid)
+          : d.kind == 'wish')
+        && (!('email' in d) || d.kind == 'wish')
+        && d.text is string && d.text.size() > 0
+        && d.text.size() <= 5000
+        && short(d, 'page', 500)
+        && short(d, 'lang', 8)
+        && short(d, 'email', 200)
+        && d.kind in ['msg', 'error', 'wish']
+        && d.t == request.time;
+    }
+
+    // CHAT_MAX, CHAT_KINDS in web/js/chat.js: the
+    // same lengths and kinds
+    function chatNew(d) {
+      return d.keys().hasOnly(['uid', 'kind',
+          'title', 'page', 'lang', 'status', 't',
+          'last', 'posts', 'seenUser', 'seenAdmin'])
+        && d.keys().hasAll(['uid', 'kind', 'title',
+          'status', 't', 'last', 'posts',
+          'seenUser', 'seenAdmin'])
+        && own(d.uid)
+        && d.kind in ['fix', 'book', 'tr', 'other']
+        && d.title is string && d.title.size() > 0
+        && d.title.size() <= 200
+        && short(d, 'page', 500)
+        && short(d, 'lang', 8)
+        && d.status == 'open'
+        && d.t == request.time
+        && d.last == request.time
+        && d.posts is list && d.posts.size() == 1
+        && post(d.posts[0], ['user'])
+        && d.seenUser == 1 && d.seenAdmin == 0;
+    }
+
+    // a message: who wrote it (an admin with
+    // their name), its text, when (ms, the
+    // sender's clock, near the server's)
+    function post(p, bys) {
+      let now = request.time.toMillis();
+      return p is map
+        && p.keys().hasOnly(['by', 'name', 'text',
+          't'])
+        && p.keys().hasAll(['by', 'text', 't'])
+        && p.by in bys
+        && (p.by == 'admin'
+          ? (p.name is string && p.name.size() > 0
+            && p.name.size() <= 60)
+          : !('name' in p))
+        && p.text is string && p.text.size() > 0
+        && p.text.size() <= 2000
+        && p.t is int && p.t > now - 600000
+        && p.t < now + 600000;
+    }
+
+    // one message added at the end, by one of bys;
+    // the old ones as they were
+    function added(n, o, bys) {
+      let k = o.posts.size();
+      return n.posts is list
+        && n.posts.size() == k + 1
+        && n.posts.size() <= 200
+        && n.posts[0:k] == o.posts
+        && post(n.posts[k], bys)
+        && n.last == request.time;
+    }
+
+    // how many messages someone has seen
+    function seen(v, n) {
+      return v is int && v >= 0
+        && v <= n.posts.size();
+    }
+
+    // the reader: a message of their own (the chat
+    // open again), or how far they have read
+    function chatUser(n, o) {
+      return own(o.uid)
+        && n.diff(o).affectedKeys().hasOnly(['posts',
+          'last', 'status', 'seenUser'])
+        && (n.posts == o.posts
+          ? (n.last == o.last && n.status == o.status)
+          : (added(n, o, ['user'])
+            && n.status == 'open'))
+        && seen(n.seenUser, n);
+    }
+
+    // the admin: a message as the site, themself
+    // or the bot, the status, how far they read
+    function chatAdmin(n, o) {
+      return n.diff(o).affectedKeys().hasOnly(['posts',
+          'last', 'status', 'seenAdmin'])
+        && n.status in ['open', 'answered', 'done']
+        && (n.posts == o.posts ? n.last == o.last
+          : added(n, o, ['site', 'admin', 'bot']))
+        && seen(n.seenAdmin, n);
+    }
+
+    // a field of d left out, or text no longer
+    // than most
+    function short(d, k, most) {
+      return !(k in d) || (d[k] is string
+        && d[k].size() <= most);
+    }
+
+    function own(uid) {
+      return request.auth != null
+        && request.auth.uid == uid;
+    }
+
+    function valid(d) {
+      return d.keys().hasOnly(['k', 'v', 't'])
+        && d.k is string
+        && d.k.matches(
+          'nxgir-(marks:|read:|stars|searches|log:).*')
+        && d.k.size() < 400
+        && d.v is string
+        && d.v.size() < 500000
+        && d.t is int;
+    }
+  }
+}

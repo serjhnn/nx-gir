@@ -10,9 +10,10 @@ are the red initials that open his sentences
 (sources/w541/capitals/), all scaled alike; those
 not found yet are his small letters drawn bigger.
 և is his own sign, ։ two of his dots.
-Punctuation he does not give and the digits are
-drawn with a round pen of his weight
-(sources/w541/marks/). What he never wrote (Latin
+Punctuation he does not give is drawn with a
+round pen of his weight, the digits with his own
+broad nib (scripts/render-scan-digits.py), in
+sources/w541/marks/. What he never wrote (Latin
 letters) is not in the font: the reader shows it
 in its next font.
 Typed ե and ւ become his և (liga), as he writes
@@ -70,9 +71,67 @@ CAP = 1.2  # capitals not found: the small letter,
 # many x-heights tall, none outside CAP_MIN..CAP_MAX
 CAP_H = 2.3
 CAP_MIN, CAP_MAX = 1.9, 2.6
+# the initials stand upright, his small letters lean
+# right about 15 degrees: the capitals are slanted
+# this many degrees more, about their middle, so
+# they lean alike (measured: the shear that makes
+# the stems sharpest, the median of each set)
+LEAN = 17
+# small letters that lean apart from the rest
+# (about 16 degrees; the digits are drawn so,
+# scripts/render-scan-digits.py): slanted this
+# many degrees more about the middle of the x-height (the
+# average of the two measures, checked by eye;
+# letters written on a diagonal, հ ձ ճ, kept)
+SLANT = {
+    "ծ": 12,
+    "ք": 7,
+    "ը": 6,
+    "թ": 4,
+    "ջ": 4,
+    "ա": -5,
+    "տ": -5,
+    "ս": -8,
+}
 COLON = 0.55  # ։ the upper dot, in x-heights
 CORE = 3  # a thinned letter keeps this much round
 # its middle line, in pixels, so hairlines stay
+# letters set right by hand: ւ, կ, չ, շ, և, մ, ռ,
+# ե, ճ and ա written high come down to the line
+# (units; ծ, below it, goes up to the line; է,
+# ը, դ, ր, խ and ս come lower, as the user
+# asked),
+# ծ written big is made smaller, as tall as ն,
+# and բ a little (SMALLER, from the baseline; ծ's
+# strokes THICKER times as wide, not to look thin),
+# and the arms of Վ, written short, are drawn
+# longer: rows FROM..TO of its initial stretched to
+# ROWS
+LOWER = {
+    "ւ": 85,
+    "կ": 80,
+    "չ": 90,
+    "շ": 90,
+    "ծ": -170,
+    "և": 80,
+    "մ": 45,
+    "ռ": 40,
+    "ե": 38,
+    "ճ": 35,
+    "ա": 33,
+    "ը": 50,
+    "դ": 50,
+    "ր": 50,
+    "խ": 50,
+    "ս": 20,
+    "է": 50,
+}
+SMALLER = {"ծ": 0.62, "բ": 0.8}
+THICKER = {"ծ": 1.3}
+LONGER = {"Վ": (60, 120, 105)}
+# in the thin one, letters written heavier lose
+# this many pixels more a side: ջ is the darkest
+THINNER = {"ջ": 6}
 
 # the scribe writes ե and ւ as one sign, և
 FEATURES = """
@@ -177,15 +236,18 @@ def thinned(ink, px):
     return ndimage.gaussian_filter(out * 1.0, 1.2) > 0.5
 
 
-def scanned(path, thin=0, side=SIDE):
+def scanned(path, thin=0, side=SIDE, g=1.0):
     """A letter from its picture: (contours, width).
     The width is the body's, in the middle of the
     x-height: tails on the baseline and hooks on top
     reach over the neighbours, as written. thin:
     pixels taken off each side of the strokes (the
-    width stays the full letter's)."""
+    width stays the full letter's); g: the strokes
+    g times as wide."""
     ink = np.array(Image.open(path).convert("L")) < 128
     ink = no_specks(ink)
+    if g != 1.0:
+        ink = widened(np.pad(ink, 40), g)[40:-40, 40:-40]
     band = ink[BASE - int(0.9 * PX) : BASE - int(0.3 * PX)]
     xs = np.nonzero(band.any(0))[0]
     if not len(xs):
@@ -256,13 +318,31 @@ def widened(ink, g):
     return out[pad:-pad, pad:-pad] | ink
 
 
-def initial(path, k, weight, thin=0):
+def longer(im, top, bottom, rows):
+    """The picture with its rows top..bottom
+    stretched to rows rows: the strokes there drawn
+    longer."""
+    w, h = im.size
+    size = (w, h - (bottom - top) + rows)
+    out = Image.new("L", size, 255)
+    out.paste(im.crop((0, 0, w, top)), (0, 0))
+    mid = im.crop((0, top, w, bottom))
+    out.paste(
+        mid.resize((w, rows), Image.LANCZOS), (0, top)
+    )
+    out.paste(im.crop((0, bottom, w, h)), (0, top + rows))
+    return out
+
+
+def initial(ch, path, k, weight, thin=0):
     """A capital from its initial: scaled by k, on
     the baseline, the width its whole ink. The red
     initials are drawn finer than the black text;
     their strokes are widened to his weight (the
     thick strokes of the small letters)."""
     im = Image.open(path).convert("L")
+    if ch in LONGER:
+        im = longer(im, *LONGER[ch])
     w, h = im.size
     im = im.resize(
         (round(w * k), round(h * k)), Image.LANCZOS
@@ -276,7 +356,25 @@ def initial(path, k, weight, thin=0):
         thinned(ink, thin), xs[0] - SIDE / U, base
     )
     width = round((xs[-1] + 1 - xs[0]) * U + 2 * SIDE)
-    return contours, width
+    mid = (base - ys[0]) * U / 2
+    return leaned(contours, LEAN, mid), width
+
+
+def leaned(contours, deg, mid):
+    """Contours slanted deg degrees to the right,
+    the row mid (units) kept in place."""
+    t = np.tan(np.radians(deg))
+    return [
+        [
+            (s[0],)
+            + tuple(
+                (round(x + (y - mid) * t), y)
+                for x, y in s[1:]
+            )
+            for s in segs
+        ]
+        for segs in contours
+    ]
 
 
 def moved(contours, dx=0, dy=0, k=1.0):
@@ -307,7 +405,18 @@ def glyphs(thin=0):
         mark = path.parent.name == "marks"
         tight = mark and not ch.isalnum()
         side = MARK_SIDE if tight else SIDE
-        out[ord(ch)] = scanned(path, thin, side)
+        g = THICKER.get(ch, 1.0)
+        px = thin + THINNER.get(ch, 0) if thin else 0
+        cont, w = scanned(path, px, side, g)
+        if ch in LOWER:
+            cont = moved(cont, dy=-LOWER[ch])
+        if ch in SMALLER:
+            k = SMALLER[ch]
+            cont = moved(cont, dx=SIDE * (1 - k), k=k)
+            w = round((w - 2 * SIDE) * k + 2 * SIDE)
+        if ch in SLANT:
+            cont = leaned(cont, SLANT[ch], XH / 2)
+        out[ord(ch)] = (cont, w)
     pics = capitals()
     weight = float(
         np.median(
@@ -322,7 +431,9 @@ def glyphs(thin=0):
         )
     )
     for ch, k in cap_scale(pics).items():
-        out[ord(ch)] = initial(pics[ch], k, weight, thin)
+        out[ord(ch)] = initial(
+            ch, pics[ch], k, weight, thin
+        )
     for c in range(0x561, 0x587):
         if c in out and c - 0x30 not in out:
             cont, w = out[c]

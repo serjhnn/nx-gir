@@ -2,6 +2,7 @@ import nxgir_blog as bl
 import nxgir_comics as comics
 import nxgir_map as nm
 import pytest
+from conftest import web_js  # noqa: E402
 
 LINES = [
     "# a comment",
@@ -204,7 +205,7 @@ def test_api(tmp_path):
 
 
 def test_kinds_match_app():
-    js = (nm.ROOT / "web/app.js").read_text("utf-8")
+    js = web_js()
     ui = js.split("const MAP_UI = {")[1].split("};")[0]
     for lang in ("hy", "en", "ru"):
         block = ui.split(f"  {lang}: {{")[1]

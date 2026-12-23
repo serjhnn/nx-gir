@@ -1,0 +1,6 @@
+{
+  "appId": "am.nxgir.app",
+  "appName": "Նախագիր",
+  "webDir": "www",
+  "android": { "backgroundColor": "#f4ecd8" }
+}

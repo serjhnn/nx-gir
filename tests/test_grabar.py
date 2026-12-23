@@ -240,10 +240,15 @@ def test_vocabulary_ai_is_well_formed():
 
 
 def test_vocabulary_ai_only_fills_gaps():
-    # a form Wiktionary has is never glossed again
-    wikt = grabar.vocabulary()
+    # a form both Wiktionaries have is never glossed
+    # again (one may lack it: երկոտասան, no hy)
+    en = grabar.vocabulary()
+    hy = grabar.vocabulary_hy()
     for row in grabar.tsv(grabar.VOCABULARY_AI):
-        assert not grabar.lookup(row[0], wikt), row[0]
+        has = [
+            bool(grabar.lookup(row[0], v)) for v in (en, hy)
+        ]
+        assert not all(has), row[0]
 
 
 def test_define_ai(tmp_path):
@@ -263,6 +268,18 @@ def test_define_ai(tmp_path):
     vocab = grabar.vocabulary_ai("hy", words)
     out = grabar.define("յարութեան", vocab, "hy")
     assert out[:2] == ["յարութիւն · գոյական", "  հարության"]
+
+
+def test_ai_headword_serves_its_forms():
+    # հազարաց is a form of հազար in forms.tsv; the
+    # Armenian Wiktionary has neither
+    out = grabar.define("հազարաց", lang="hy")
+    assert out[:2] == ["հազար · թվական", "  հազար"]
+    assert out[-1] == grabar.SOURCE_AI
+    # a form with a line of its own shows only that
+    out = grabar.define("երկոտասանից", lang="hy")
+    assert out.count("երկոտասան · թվական") == 1
+    assert "  տասներկուսից" in out
 
 
 def test_define_falls_back_to_ai():

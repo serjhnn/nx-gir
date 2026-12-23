@@ -1,5 +1,7 @@
 # Punctuation of nxGir Dzeragir that the manuscript does not
-# give: drawn by Claude with a round pen of the scribe's weight;
+# give: drawn by Claude with a round pen of the scribe's weight
+# (the digits with his measured broad nib,
+# scripts/render-scan-digits.py);
 # օ and Օ, which he never wrote, with a broad nib (not the
 # scribe's own; see README.md). Pictures as letters/.
 # mark	file

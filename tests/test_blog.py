@@ -3,6 +3,7 @@ import json
 import nxgir_blog as bl
 import nxgir_web as web
 import pytest
+from conftest import web_js  # noqa: E402
 from nxgir_web import App
 
 POST = """# Hello
@@ -134,9 +135,27 @@ def test_video():
 
 def test_link():
     _, blocks = bl.parse(
+        "# T\n\n[Open](/3d/glakavank)\n", "t"
+    )
+    assert blocks == [["link", "Open", "/3d/glakavank"]]
+    # as written before: the same page
+    _, blocks = bl.parse(
         "# T\n\n[Open](#/3d/glakavank)\n", "t"
     )
-    assert blocks == [["link", "Open", "#/3d/glakavank"]]
+    assert blocks == [["link", "Open", "/3d/glakavank"]]
+    # a part of a book: a dot in the path
+    _, blocks = bl.parse(
+        "# T\n\n[P](/read/grabar/a/b/01.txt)\n", "t"
+    )
+    assert blocks == [
+        ["link", "P", "/read/grabar/a/b/01.txt"]
+    ]
+    # not a page: another site, or no page at all
+    for href in ("//x.org/a", "/", "#/", "/a/../b"):
+        _, blocks = bl.parse(
+            f"# T\n\n[Open]({href})\n", "t"
+        )
+        assert blocks[0][0] == "p"
     _, blocks = bl.parse(
         "# T\n\n[Open](https://x.org)\n", "t"
     )
@@ -196,7 +215,7 @@ def test_posts_have_themes():
 
 
 def test_themes_match_app():
-    js = (bl.ROOT / "web/app.js").read_text("utf-8")
+    js = web_js()
     block = js.split("const BLOG_THEMES = {")[1]
     block = block.split("};")[0]
     for t in bl.THEMES:

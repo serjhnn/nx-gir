@@ -6,7 +6,6 @@ languages are those of the blog."""
 import json
 import re
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 
@@ -16,9 +15,9 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import nxgir_blog as blog  # noqa: E402
+from conftest import node, web_js  # noqa: E402
 
 I18N = ROOT / "web/i18n.js"
-APP = ROOT / "web/app.js"
 
 # i18n.js with what a browser gives it, then the
 # keys and the kind of value of each language
@@ -49,12 +48,7 @@ console.log(JSON.stringify({ langs: out.LANGS,
 def ui():
     if not shutil.which("node"):
         pytest.skip("needs Node.js")
-    got = subprocess.run(
-        ["node", "-e", LOAD, str(I18N)],
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
+    got = node(LOAD, None, str(I18N))
     return json.loads(got)
 
 
@@ -78,9 +72,9 @@ def test_browser_language_and_paths(ui):
 
 def used_keys():
     """The keys app.js asks t() for by name."""
-    js = APP.read_text("utf-8")
+    js = web_js()
     keys = set(re.findall(r'\bt\("([\w.]*\w)"', js))
-    # MENU, TABS, MORE: labels that are keys
+    # TABS, MORE: labels that are keys
     keys |= set(re.findall(r'"(nav\.\w+)"', js))
     return keys
 

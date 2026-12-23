@@ -88,6 +88,7 @@ const UI = {
     "nav.continue": "Շարունակել",
     "nav.search": "Որոնում",
     "nav.recent": "Ընթերցումներ",
+    "nav.notes": "Նշումներ",
     "nav.reference": "Տեղեկատու",
     "nav.blog": "Բլոգ",
     "nav.map": "Քարտեզ",
@@ -168,7 +169,88 @@ const UI = {
       + "մեքենայական սևագրեր. դրանք նշված են, մինչև "
       + "մարդը վերանայի։ Կոդը և տեքստերը GitHub-ում "
       + "են, և ցանկացողը կարող է օգնել։",
+    "ab.voice.h": "Բարձրաձայն ընթերցման ձայնը",
+    "ab.voice.t":
+      "Ձայնը davit312-ի piper-TTS-Armenian-ն է "
+      + "(GPL 2.0), որը Piper-ում կոչվում է "
+      + "hy_AM-gor-medium։ Տեքստը հնչյունների է "
+      + "վերածում eSpeak NG-ն (GPL 3)՝ միայն իր հայերեն "
+      + "տվյալներով, զննարկչի համար կառուցված "
+      + "(կառուցման ձևը մեր կոդում է)։ Երկուսն էլ "
+      + "աշխատում են ձեր զննարկչում՝ իրենց "
+      + "լիցենզիաներով, ձայնը՝ անփոփոխ։",
+    "ab.privacy.h": "Ձեր տվյալները",
+    "ab.privacy.t":
+      "Առանց հաշվի ձեր էջանիշները, նշումները, "
+      + "ընտրված գրքերը, պահված որոնումները, որտեղ "
+      + "եք կանգնել և երբ ու որքան եք կարդացել "
+      + "մնում են "
+      + "միայն ձեր զննարկչում։ Եթե մուտք գործեք "
+      + "Google-ով, դրանք պահվում են նաև Google "
+      + "Firebase-ում՝ ձեր անվան և էլ. հասցեի հետ, "
+      + "միայն որպեսզի դրանք ունենաք ձեր բոլոր "
+      + "սարքերում։ Այլ ընթերցողները դրանք չեն "
+      + "տեսնում։ Կայքի հեղինակը դրանց "
+      + "հասանելիություն ունի միայն կայքի աշխատանքն "
+      + "ապահովելու համար և երբեք դրանք ոչ մեկին չի "
+      + "փոխանցում։ Հաշվի ցանկի «Ջնջել հաշիվը» կոճակը"
+      + " ջնջում է ամբողջը։ Այցելությունները հաշվվում"
+      + " են առանց cookie-ների և առանց այցելուի մասին"
+      + " որևէ տվյալի։ Կայքով ուղարկված սխալի"
+      + " հաղորդումը պահվում է Google Firebase-ում՝"
+      + " ձեր հաշվի հետ,"
+      + " որպեսզի կայքի հեղինակը կարդա այն։ Գլխավոր"
+      + " էջից ուղարկված գրքի հայտը պահվում է"
+      + " նույն տեղում՝ ձեր տված էլ. փոստով, եթե"
+      + " տվել եք, միայն որպեսզի ձեզ գրենք, երբ"
+      + " գիրքը լինի․ գրեք հեղինակին, և այն"
+      + " կջնջվի։",
+    "nav.privacy": "Գաղտնիություն",
+    "pv.title": "Գաղտնիության քաղաքականություն",
+    "pv.sub":
+      "Ինչ է պահում Նախագիրը՝ nxgir.am կայքը և նրա "
+      + "Android հավելվածը, ձեր մասին։ Կարճ՝ միայն այն, ինչ "
+      + "դուք եք ընտրում պահել, և դա երբեք չի վաճառվում և "
+      + "ոչ մեկին չի փոխանցվում։",
+    "pv.app.h": "Android հավելվածը",
+    "pv.app.t":
+      "Հավելվածում չկան հաշիվ, գովազդ և այցելությունների "
+      + "հաշվիչ, և այն ձեր մասին ոչինչ ոչ մի տեղ չի "
+      + "ուղարկում. բոլոր գրքերը նրա մեջ են, իսկ ձեր "
+      + "էջանիշները, նշումները, ընտրված գրքերը, որտեղ եք "
+      + "կանգնել, և կարգավորումները մնում են ձեր "
+      + "հեռախոսում։ Եթե հեռախոսի կարգավորումներում "
+      + "պահուստավորումը միացված է, Android-ը դրանք "
+      + "պատճենում է ձեր սեփական Google Drive-ում, ինչպես "
+      + "մյուս հավելվածներինը. հեղինակն այդ պատճենը չի "
+      + "տեսնում։",
+    "pv.site.h": "Կայքը",
+    "pv.other.h": "Այլ կայքեր",
+    "pv.other.t":
+      "Այլ կայքերից ոչինչ չի բեռնվում, բացի բլոգի գրառման "
+      + "տեսանյութից՝ YouTube-ից, երբ այն միացնում եք, և "
+      + "կայքում Google-ով մուտքից, երբ մուտք եք գործում։ "
+      + "Դրանց վրա գործում են իրենց սեփական գաղտնիության "
+      + "կանոնները։",
+    "pv.delete.h": "Ձեր տվյալների ջնջումը",
+    "pv.delete.t":
+      "Հավելվածում՝ ջնջեք հավելվածը կամ մաքրեք նրա "
+      + "տվյալները հեռախոսի կարգավորումներում։ Կայքում "
+      + "հաշվի ցանկի «Ջնջել հաշիվը» կոճակը միանգամից ջնջում "
+      + "է հաշիվը և այն ամենը, ինչ պահված է նրանում։ Եթե "
+      + "այլևս չեք կարողանում մուտք գործել, գրեք հեղինակին "
+      + "(ներքևում), և հաշիվը կջնջվի։",
+    "pv.change.h": "Փոփոխություններ",
+    "pv.change.t":
+      "Ցանկացած փոփոխություն արվում է այս էջում՝ իր "
+      + "ամսաթվով։ Վերջին փոփոխությունը՝ 2026 թ. դեկտեմբերի "
+      + "13։",
+    "ab.privacy.more": "Գաղտնիության քաղաքականությունը →",
     "ab.author.h": "Հեղինակը",
+    "msg.sending": "Ուղարկվում է…",
+    "msg.thanks": "Շնորհակալություն։ Հաղորդումն ուղարկված է։",
+    "msg.empty": "Նախ գրեք ուղղումը կամ մեկնաբանություն։",
+    "msg.fail": "Չհաջողվեց ուղարկել։ Փորձեք կրկին։",
     "post.author": "Սերգեյ Օհանյան",
     "ab.author.t":
       "Նախագիրը ստեղծում են Սերգեյ Օհանյանը և "
@@ -197,6 +279,9 @@ const UI = {
     "theme.menu": "Ոճ և թուղթ",
     // counts
     "n.book": (n) => n + " գիրք",
+    "n.note": (n) => n + " նշում",
+    "n.search": (n) => n + " որոնում",
+    "n.mark": (n) => n + " էջանիշ",
     "n.part": (n) => n + " մաս",
     "n.file": (n) => n + " ֆայլ",
     "n.folder": (n) => n + " թղթապանակ",
@@ -221,6 +306,7 @@ const UI = {
     "mapb.text": "Պատմական դեպքերի վայրերը քարտեզի վրա",
     "mapb.go": "Բացել քարտեզը →",
     "top.about": "Նախագծի մասին →",
+    "board.label": "Գրադարանի գրքերի քարտեզը",
     // readings
     "ago.now": "հենց նոր",
     "ago.min": (n) => n + " րոպե առաջ",
@@ -235,8 +321,17 @@ const UI = {
     "forget.q": "Հեռացնե՞լ ցանկից",
     "forget.note": "Գիրքը չի ջնջվի։ Որտեղ կանգ եք առել՝"
       + " կմնա, և նորից բացելիս այն կվերադառնա ցանկ։",
-    "recent.go": "Շարունակել կարդալ",
     "recent.all": "Բոլոր ընթերցումները →",
+    "home.new": "Նոր թարգմանություններ",
+    "home.kinds": "Ըստ բնագավառի",
+    "home.tolib": "Գնալ Գրադարան",
+    "home.insta": "Նախագիրը Instagram-ում",
+    "home.popular": "Ամենաընթերցվածները",
+    "home.all": "Բոլորը →",
+    "home.part": (n, of, pct) => "Մաս " + n + "/" + of
+      + " · " + pct + "%",
+    "home.prev": "Նախորդները",
+    "home.next": "Հաջորդները",
     "recent.h1": "Իմ ընթերցումները",
     "recent.static": "Պահված է միայն այս դիտարկիչում",
     "recent.local": "Այս համակարգչում",
@@ -250,30 +345,11 @@ const UI = {
     "vol.start": "Սկսել կարդալ →",
     "new.text": "+ Նոր տեքստ",
     "no.books": "Այստեղ գրքեր չկան։",
-    // the welcome on the top page
-    "intro.hi": "Ողջույն",
-    "intro.q1": "Ինչի՞ համար է կայքը։",
-    "intro.a1": "Այստեղ կարող եք կարդալ գրաբարով՝ դասական"
-      + " հայերենով գրված գրքեր։",
-    "intro.q2": "Ինչպե՞ս իմանալ բառի իմաստը։",
-    "intro.a2": "Սեղմեք բառի վրա, և կտեսնեք դրա իմաստը,"
-      + " բառարանային ձևը և այն մյուս տեղերը, որտեղ բառը"
-      + " հանդիպում է գրքում։",
+    // the timeline on the top page
     "intro.q3": "Ի՞նչ փոփոխություններ կան կայքում։",
     "intro.all": "Բոլոր իրադարձությունները →"
       + " Թարմացումներ",
-    "intro.q4": "Ո՞վ է թարգմանել։",
-    "intro.a4": "Թարգմանությունը մեքենայական է և դեռ"
-      + " ստուգված չէ մասնագետի կողմից։",
-    "intro.q5": "Ինչպե՞ս կապվել։",
-    "intro.a5": "Հարցերի, առաջարկների կամ սխալների մասին"
-      + " գրեք նախագծի հեղինակին՝ ",
-    "intro.contacts": "Բոլոր կոնտակտները →",
     "tip.label": "Հուշում",
-    "tip.lib.a": "Գրադարանում սեղմեք",
-    "tip.lib.b": "հեղինակի անվան կողքին՝ նրա մասին"
-      + " կարդալու, կամ",
-    "tip.lib.c": "գրքի կողքին՝ գրքի մասին կարդալու։",
     // the Library
     "lib.done": "թարգմանված",
     "lib.bookpage": "Գրքի էջը →",
@@ -293,6 +369,15 @@ const UI = {
     "star.on": "Աստղանշել",
     "lib.sub": (n) => "Գրաբար գրքեր · " + n + " · ",
     "lib.find": "Որոնել հեղինակ կամ գիրք",
+    "lib.loading": "Գրադարանը բացվում է…",
+    "home.loading": "Էջը բացվում է…",
+    "r.loading": "Գիրքը բացվում է…",
+    "lib.view": "Տեսք",
+    "lib.kinds": "Գրքերի տեսակները",
+    "lib.allkinds": "Բոլոր տեսակները",
+    "lib.century": (n, r) => r + " դ.",
+    "lib.covers": "Շապիկներ",
+    "lib.rows": "Ցանկ",
     "lib.tip": "Գրքերի մեջ տեքստ փնտրելու համար"
       + " օգտվեք ամբողջական որոնումից։",
     "lib.tipgo": "Բացել որոնումը",
@@ -332,10 +417,6 @@ const UI = {
     "co.mission": "Մեր առաքելությունը՝ հին հայերեն գրքերը"
       + " բացել յուրաքանչյուր ընթերցողի համար՝ բառ առ"
       + " բառ, այն լեզվով, որով այսօր խոսում ենք։",
-    "co.aside": "Պատկերացրեք գրչատուն՝ նոր աշակերտով․"
-      + " արհեստական բանականությունն արագ է արտագրում և"
-      + " երբեք մոմ չի խնդրում, բայց վանականը դեռ պետք է"
-      + " ստուգի յուրաքանչյուր տող։",
     "co.sub": "Նախագիրը բաց նախագիծ է՝ հին հայերեն գրքեր"
       + " ժամանակակից հայերեն զուգահեռ"
       + " թարգմանություններով, ազատ՝ յուրաքանչյուրի"
@@ -366,7 +447,8 @@ const UI = {
     "lv.watch": "Ուշադրություն",
     "lv.near": "Սահմանին մոտ",
     "st.cols": ["Ամսաթիվ", "Commit", "Տեքստ", "Կայք",
-  "Git", "Կառուցում"],
+  "Git", "Կառուցում",
+  "Թարգմանված բառեր"],
     "st.none": "Վիճակագրություն այստեղ չկա՝ ",
     "st.sub": (d) => "Որքան է պարունակում գրադարանը, և"
   + " որքան է այն մոտ GitHub-ի ու հեռախոսի"
@@ -388,6 +470,158 @@ const UI = {
     "st.history": "Պատմություն",
     "st.what": "Ինչ է նշանակում յուրաքանչյուր սահման՝ ",
     "st.folders": "Թղթապանակներ",
+    // the admin's page /admin (js/admin.js)
+    "ad.h1": "Կառավարում",
+    "ad.note": "Վիճակագրություն, օգտատերեր, հաշվարկ",
+    "ad.site": "Միայն հրապարակված կայքում։",
+    "ad.only": "Այս էջը կայքի ադմինիստրատորի համար է։",
+    "ad.you": "Ձեր id-ն՝",
+    "ad.visits": "Այցելություններ",
+    "ad.views": (n) => "դիտում · " + n + " օր",
+    "ad.views24": (n) => "դիտում · " + n + " ժամ",
+    "ad.vsnote": "Բոլոր թվերը, GoatCounter-ից",
+    "ad.goat": "Հաշվիչի վահանակը",
+    "ad.users": "Գրանցված օգտատերեր",
+    "ad.msgs": "Նամակներ",
+    "ad.nomsgs": "Նամակներ դեռ չկան։",
+    "ad.newmsgs": (n) => n + " նոր",
+    "ad.kind.error": "սխալ",
+    "ad.kind.msg": "նամակ",
+    "wish.title": "Չե՞ք գտնում ձեր գիրքը",
+    "wish.how": "Գրեք, թե որ գիրքը կամ որ թարգմանությունն եք ուզում տեսնել գրադարանում։",
+    "wish.text": "Ո՞ր գիրքը կամ թարգմանությունը",
+    "wish.textph": "Գրքի անունը, հեղինակը, լեզուն…",
+    "wish.email": "Ձեր էլ. փոստը (ըստ ցանկության)",
+    "wish.emailph": "name@example.com",
+    "wish.note": "Կգրենք ձեզ, երբ գիրքը լինի գրադարանում։",
+    "wish.chatnote": "Պատասխանը կստանաք «Առցանց Կապ» բաժնում։",
+    "wish.send": "Ուղարկել",
+    "wish.empty": "Նախ գրեք, թե որ գիրքն եք ուզում։",
+    "wish.bad": "Էլ. փոստի հասցեն սխալ է։",
+    "wish.thanks": "Շնորհակալություն։ Ձեր հայտն ուղարկված է։",
+    "ad.kind.wish": "հայտ",
+    "r.send": "Ուղարկել կայքով",
+    "ad.total": "ընդամենը",
+    "ad.new": (n) => "նոր · " + n + " օր",
+    "ad.active": (n) => "ակտիվ · " + n + " օր",
+    "ad.joined": "Գրանցումներ՝ վերջին 30 օրը",
+    "ad.find": "Գտնել անունով կամ էլ. փոստով",
+    "ad.nousers": "Դեռ ոչ ոք։",
+    "ad.fail": (e) => "Չհաջողվեց կարդալ («" + e
+      + "»)․ կանոնները տեղադրվա՞ծ են։",
+    "ad.since": (d) => "առաջին՝ " + d,
+    "ad.seen": (d) => "վերջին՝ " + d,
+    "ad.ndays": (n) => n + " օր",
+    "ad.browser": "Այս զննարկիչը",
+    "ad.count": "Հաշվել իմ այցելությունները",
+    "ad.counted": "Այս զննարկչից այցելությունները"
+      + " հաշվվում են։",
+    "ad.notcounted": "Այս զննարկչից այցելությունները"
+      + " չեն հաշվվում։",
+    "ad.links": "Այլ տեղերում",
+    "ad.firebase": "Հաշիվները Firebase-ում",
+    // the page /visits-firebase (js/visits-fb.js)
+    "vf.h1": "Այցելություններ · Firebase",
+    "vf.note": "Երկրորդ հաշվիչը, GoatCounter-ի կողքին",
+    "vf.sum": (n) => "Վերջին " + n + " օրը",
+    "vf.visits": "այց",
+    "vf.new": "նոր այցելու",
+    "vf.both": "Firebase / GoatCounter, ըստ օրերի",
+    "vf.share": (p) => "GoatCounter-ը հաշվել է "
+      + p + "%-ը",
+    "vf.pages": "Էջեր",
+    "vf.books": "Ամենաշատ կարդացված գրքերը, ըստ ժամանակի",
+    "vf.heard": "Ամենաշատ լսված գրքերը (բարձրաձայն)",
+    "vf.heardall": (x) => "ընդամենը " + x,
+    "vf.tz": "ըստ ժամային գոտու",
+    "vf.who": "Նոր և վերադարձող",
+    "vf.bots": "Ռոբոտներ (չեն հաշվվում որպես այցելություն)",
+    "vf.utc": "UTC (առանց երկրի, հաճախ ռոբոտներ)",
+    "vf.bot.google": "Google",
+    "vf.bot.bing": "Bing",
+    "vf.bot.yandex": "Յանդեքս",
+    "vf.bot.baidu": "Baidu",
+    "vf.bot.duckduckgo": "DuckDuckGo",
+    "vf.bot.apple": "Apple",
+    "vf.bot.meta": "Meta (Facebook)",
+    "vf.bot.preview": "հղման նախադիտում (մեսենջերներ)",
+    "vf.bot.ai": "ԱԲ ծառայություններ",
+    "vf.bot.test": "կայքի ստուգիչներ",
+    "vf.bot.headless": "ավտոմատ բրաուզեր",
+    "vf.bot.other": "այլ ռոբոտներ",
+    "vf.isnew": "նոր",
+    "vf.isback": "վերադարձել են",
+    "vf.none": "Դեռ ոչինչ չի հաշվվել։",
+    "vf.view": "Ընթերցողի կարգավորումները",
+    "vf.viewn": (n) => n + " դիտարկիչ·օր",
+    "vf.on": "միացված",
+    "vf.off": "անջատված",
+    "vf.sd.open": "բաց",
+    "vf.sd.rail": "նեղ (պատկերակներ)",
+    "vf.default": "սկզբնական",
+    "vf.defsw": (v) => "սկզբում՝ " + v,
+    "vf.tphone": "կարդում են հեռախոսով",
+    "vf.tdark": "ընտրել են մուգ կամ սև ոճ",
+    "vf.tsize": "փոխել են տեքստի չափը",
+    "vf.tfont": "ընտրել են այլ տառատեսակ",
+    "vf.pwho": "Ով է կարդում",
+    "vf.ptext": "Տեքստը",
+    "vf.psw": "Անջատիչներ · միացվածների բաժինը",
+    "vf.sdonly": "միայն համակարգչում",
+    "vf.set.s": "Էկրան",
+    "vf.set.th": "Ոճ",
+    "vf.set.la": "Լեզու",
+    "vf.set.sz": "Տեքստի չափ (rem)",
+    "vf.set.ui": "Միջերեսի չափ",
+    "vf.set.ln": "Տողերի միջև տարածություն",
+    "vf.set.fo": "Տառատեսակ",
+    "vf.set.pa": "Թուղթ",
+    "vf.set.di": "Տառերի պայծառություն",
+    "vf.set.ce": "Կենտրոնում",
+    "vf.set.pl": "Զուգահեռ տեքստ",
+    "vf.set.se": "Նախադասություններ",
+    "vf.set.fu": "Ամբողջ լայնությամբ",
+    "vf.set.st": "Իրար տակ",
+    "vf.set.pg": "Էջերով",
+    "vf.set.hb": "Վահանակները թաքնվում են",
+    "vf.set.sd": "Կողային ցանկ",
+    // the page /visits (js/visits.js)
+    "vs.h1": "Այցելությունների վիճակագրություն",
+    "vs.readers": (n) => "Ընթերցողներ · վերջին " + n
+      + " օրը",
+    "vs.counted": (d) => "հաշվված՝ " + d,
+    "vs.views": "էջի դիտում",
+    "vs.events": "ընթերցման իրադարձություն",
+    "vs.day": "Մեկ սյուն՝ մեկ օր",
+    "vs.far": "Որքան են կարդում",
+    "vs.time": "Կարդալու ժամանակը",
+    "vs.least": "առնվազն",
+    "vs.hm": (h, m) => (h ? h + " ժ " : "") + m + " ր",
+    "vs.all": "ընդամենը",
+    "vs.each": "միջինը՝ մեկ ընթերցող, մեկ մաս",
+    "vs.min": (m) => "կարդացել են " + m + " ր",
+    "vs.pct": (p) => "հասել են " + p + "%-ի",
+    "vs.langs": "Կայքի լեզուն",
+    "vs.sizes": "Էկրաններ",
+    "vs.size.phone": "հեռախոս",
+    "vs.size.tablet": "պլանշետ",
+    "vs.size.desktop": "համակարգիչ",
+    "vs.size.desktophd": "մեծ էկրան",
+    "vs.size.unknown": "անհայտ",
+    "vs.countries": "Երկրներ",
+    "vs.refs": "Որտեղից են եկել",
+    "vs.direct": "ուղիղ, հավելված",
+    "vs.show": "Ցույց տալ",
+    "vs.num": "Քանակ",
+    "vs.when": "Ժամանակահատված",
+    "vs.days": (n) => n + " օր",
+    "vs.last": "24 ժամ",
+    "vs.hours": (n) => "Ընթերցողներ · վերջին " + n
+      + " ժամը",
+    "vs.until": (d) => "մինչև " + d,
+    "vs.hour": "Մեկ սյուն՝ մեկ ժամ",
+    "vs.none": "Թվեր դեռ չկան․ հրապարակված կայքը"
+      + " դրանք հաշվում է օրը մեկ անգամ։",
     // the Offline page
     "off.h1": "Կարդալ առանց ցանցի",
     "off.here": "Այս օրինակն արդեն աշխատում է այս"
@@ -480,6 +714,19 @@ const UI = {
     "s.deeper": (n) => "Որոնել ավելի խորը՝ մինչև "
       + nf(n) + " տող",
     "s.more": (n) => "Ցույց տալ ևս " + n,
+    // the saved and recent searches
+    "s.kept": "Պահված և վերջին որոնումներ",
+    "s.saved": "Պահված",
+    "s.savedh": "Պահվածները",
+    "s.recent": "Վերջինները",
+    "s.save": "Պահել որոնումը",
+    "s.unsave": "Հանել պահվածներից",
+    "s.forget": "Հեռացնել վերջիններից",
+    "s.clearrecent": "Մաքրել վերջինները",
+    "s.allsaved": "Բոլոր պահված որոնումները →",
+    "s.noforms": "առանց բառաձևերի",
+    "s.spell": (s) => "գրելաձև՝ " + s,
+    "s.deep": "խորը",
     // the reader
     "close": "Փակել",
     "r.meanin": "Իմաստները՝",
@@ -491,20 +738,18 @@ const UI = {
     "blog.copy": "Պատճենել",
     "r.copied": "✓ Պատճենված է",
     "r.linkto": "Հղում այս տողին",
-    "r.link": "🔗 Հղում տողին",
+    "r.link": "Հղում տողին",
     "r.fix": "Ճիշտ տեքստը",
     "r.comment": "Մեկնաբանություն",
-    "r.gh": "Ուղարկել GitHub-ով",
-    "r.mail": "Ուղարկել էլ. փոստով",
     "r.report": "Հաղորդել սխալի մասին",
+    "r.sitehow": "Ուղարկվում է ձեր հաշվով, կարդում է միայն կայքի հեղինակը։ Պատասխանը կգա «Առցանց Կապ» բաժնում։",
+    "r.signhow": "Սխալի մասին հաղորդելու համար մուտք գործեք (անձի կոճակը վերևում)։ Կարդում է միայն կայքի հեղինակը։",
     "r.should": "Ինչպես պետք է լինի",
+    "r.cc": "Ուղարկելով՝ համաձայն եմ, որ իմ ուղղումը հրապարակվի CC BY-SA 4.0 արտոնագրով։",
     "r.note": "Մեկնաբանություն, աղբյուր (ըստ ցանկության)",
-    "r.ghhow": "GitHub-ը բացում է նոր issue, որը կարող եք"
-      + " կարդալ և ուղարկել (պետք է հաշիվ)։ Առանց հաշվի՝"
-      + " ուղարկեք էլ. փոստով։",
-    "r.marked": "★ Էջանշված է",
-    "r.mark": "☆ Էջանիշ",
-    "r.addnote": "✎ Նշում",
+    "r.marked": "Էջանշված է",
+    "r.mark": "Էջանիշ",
+    "r.addnote": "Նշում",
     "r.looking": "Որոնվում է…",
     "r.failed": "Չհաջողվեց գտնել՝ ",
     "r.abbr": "Հապավում",
@@ -527,6 +772,7 @@ const UI = {
     "r.text": "Տեքստ",
     "r.smaller": "Փոքր տառեր",
     "r.bigger": "Մեծ տառեր",
+    "r.dim": "Տառերի պայծառություն",
     "r.center": "Տեքստը կենտրոնում",
     "r.centered": "Տեքստը կենտրոնում է",
     "r.left": "Տեքստը ձախից",
@@ -553,8 +799,26 @@ const UI = {
     "set.sub": "Ինչպես են երևում գրքերը այս սարքում",
     "set.size": "Տառերի չափը",
     "set.spacing": "Տողերի միջակայք",
+    "set.ui": "Ինտերֆեյս",
+    "set.uisize": "Ինտերֆեյսի չափը",
+    "set.uinote": "Ցանկերը, կոճակները և վերնագրերը",
     "set.reading": "Կարդալիս",
     "set.kept": "Կարգավորումները պահվում են այս զննարկչում։",
+    "acc.h": "Հաշիվ",
+    "acc.in": "Մուտք գործել Google-ով",
+    "acc.why": "Էջանիշները, նշումները, ընտրված գրքերը, պահված որոնումները, որտեղ եք կանգնել ամեն գրքում և որքան եք կարդացել՝ ձեր բոլոր սարքերում։",
+    "acc.note": "Այլ ընթերցողները չեն տեսնում ձեր հաշվում պահվածը։ Մուտքը Google-ի միջոցով է (Firebase)։",
+    "acc.kept": "Էջանիշները, նշումները, ընտրված գրքերը, պահված որոնումները, որտեղ եք կանգնել և երբ ու որքան եք կարդացել պահվում են այս զննարկչում և ձեր հաշվում։",
+    "acc.out": "Դուրս գալ",
+    "acc.del": "Ջնջել հաշիվը",
+    "acc.delq": "Ջնջե՞լ հաշիվը",
+    "acc.delnote": "Կջնջվի ձեր հաշիվը և նրանում պահված ամեն ինչ։ Այս զննարկիչը կվերադառնա նրան, ինչ ուներ մինչ մուտքը։",
+    "acc.wait": "Բեռնվում է…",
+    "acc.nonet": "Հաշիվը հասանելի չէ առանց համացանցի։",
+    "acc.busy": "Պահվում է…",
+    "acc.ok": "Պահված է",
+    "acc.fail": "Չհաջողվեց կապվել հաշվի հետ։ Կփորձենք կրկին։",
+    "r.synced": "Պահվում է այս զննարկչում և ձեր հաշվում։",
     "set.site": "Կայքը",
     "set.statsnote": "Որքան է պարունակում գրադարանը",
     "set.back": "Վերադառնալ գրքին",
@@ -562,6 +826,21 @@ const UI = {
     "set.barsnote": "Ներքև ոլորելիս վերևի գործիքները և"
       + " ներքևի ներդիրները հեռանում են, վերև ոլորելիս՝"
       + " վերադառնում",
+    "set.tts": "Կարդալ բարձրաձայն",
+    "set.ttsnote": "Լսել կոճակը ներքևում՝ աշխարհաբար"
+      + " թարգմանություն ունեցող գրքերի համար։ Ձայնը"
+      + " (մոտ 75 ՄԲ) բեռնվում է մեկ անգամ",
+    "tts.h": "Բարձրաձայն ընթերցում",
+    "tts.listen": "Լսել",
+    "tts.pause": "Դադար",
+    "tts.prev": "Նախորդ նախադասությունը",
+    "tts.next": "Հաջորդ նախադասությունը",
+    "tts.speed": "Արագություն",
+    "tts.close": "Փակել",
+    "tts.load": (p) => "Ձայնը՝ " + p + "%",
+    "tts.wait": "Պատրաստվում է…",
+    "tts.at": (k, n) => k + " / " + n,
+    "tts.err": "Չհաջողվեց կարդալ",
     "r.bars": "Թաքցնել վերևի և ներքևի վահանակները ոլորելիս",
     "r.tile.layout": "Իրար տակ",
     "r.saved": "Էջանիշներ և նշումներ",
@@ -571,7 +850,16 @@ const UI = {
     "paper.parchment": "Հին գիրք",
     "paper.vellum": "Մագաղաթ",
     "paper.candle": "Մոմի լույսով",
+    "paper.darkbook": "Մութ հին գիրք",
     "r.fontsample": "Նախագիր",
+    "r.ink": "Տեքստի գույնը",
+    "ink.paper": "Էջի գույնով",
+    "ink.brown": "Շագանակագույն",
+    "ink.blue": "Կապույտ",
+    "ink.green": "Կանաչ",
+    "ink.red": "Որդան կարմիր",
+    "ink.violet": "Մանուշակագույն",
+    "ink.gray": "Մոխրագույն",
     "r.fail": "Չհաջողվեց պահել՝ ",
     "r.line": (n) => "տող " + n,
     "r.prevpage": "Նախորդ էջը",
@@ -584,6 +872,140 @@ const UI = {
       + " ապա՝ ☆ Էջանիշ։",
     "r.nonotes": "Նշումներ դեռ չկան։ Սեղմեք բառի վրա,"
       + " ապա՝ ✎ Նշում։",
+    // the chat (/chat, js/chat.js)
+    "nav.chat": "Առցանց Կապ",
+    "chat.h": "Առցանց Կապ",
+    "chat.how": "Առաջարկեք ուղղում, նոր գիրք կամ թարգմանություն։ Պատասխանը կլինի այստեղ։",
+    "chat.signin": "Մուտք գործեք, որ գրեք մեզ և պատասխանները տեսնեք այստեղ։",
+    "chat.site": "Առցանց Կապն աշխատում է nxgir.am կայքում։",
+    "chat.fail": (e) =>
+      "Չհաջողվեց բեռնել նամակագրությունը («" + e + "»)։",
+    "chat.new": "Նոր",
+    "chat.newh": "Նոր հարցում",
+    "chat.all": "Ընթերցողների բոլոր նամակագրությունները",
+    "chat.none": "Նամակագրություններ դեռ չկան։",
+    "chat.you": "Դուք",
+    "chat.reader": "Ընթերցող",
+    "chat.today": "Այսօր",
+    "chat.hi.title": "Բարի գալուստ",
+    "chat.hi.text": "Ողջույն։ Այստեղ կարող եք գրել nxGir-ին․ առաջարկել ուղղում որևէ գրքում, առաջարկել ավելացնել նոր գիրք կամ թարգմանություն, կամ գրել ցանկացած այլ հարցով։ Սկսեք նոր հարցում, ընտրեք թեման և գրեք ձեր հաղորդագրությունը։",
+    "chat.line": (n) => "տող " + n,
+    "chat.sent": "Ուղարկված է։",
+    "chat.open": "Բացել նամակագրությունը →",
+    "chat.k.fix": "Ուղղում",
+    "chat.k.book": "Նոր գիրք",
+    "chat.k.tr": "Թարգմանություն",
+    "chat.k.other": "Այլ",
+    "chat.kd.fix": "Սխալ գրքում կամ թարգմանության մեջ",
+    "chat.kd.book": "Գիրք, որը գրադարանում չկա",
+    "chat.kd.tr": "Գիրք այլ լեզվով",
+    "chat.kd.other": "Հարց կամ միտք",
+    "chat.st.open": "Բաց",
+    "chat.st.answered": "Պատասխանված",
+    "chat.st.done": "Ավարտված",
+    "chat.unread": (n) =>
+      n + " նոր",
+    "chat.what": "Ինչի՞ մասին է",
+    "chat.title.fix": "Գիրքը և տեղը",
+    "chat.title.book": "Գիրքը և հեղինակը",
+    "chat.title.tr": "Գիրքը և լեզուն",
+    "chat.title.other": "Թեման",
+    "chat.titleph.fix": "Ղազար Փարպեցի, մաս 1, տող 9",
+    "chat.titleph.book": "Վերնագիր, հեղինակ",
+    "chat.titleph.tr": "Գիրքը, որ լեզվով",
+    "chat.titleph.other": "Մի քանի բառով",
+    "chat.text.fix": "Ինչն է սխալ, և ինչպես պետք է լինի",
+    "chat.text.book": "Ինչը կօգնի՝ հրատարակություն, հղում",
+    "chat.text.tr": "Ինչը կօգնի՝ որ մասը, ինչու",
+    "chat.text.other": "Ձեր հաղորդագրությունը",
+    "chat.send": "Ուղարկել",
+    "chat.notitle": "Նախ գրեք թեման։",
+    "chat.empty": "Նախ գրեք հաղորդագրությունը։",
+    "chat.gone": "Այս նամակագրությունը չկա կամ ձերը չէ։",
+    "chat.place": "Բացել տեղը",
+    "chat.full": "Այս նամակագրությունը լցված է։ Սկսեք նորը։",
+    "chat.status": "Կարգավիճակ",
+    "chat.write": "Գրեք հաղորդագրություն…",
+    "chat.as": "Գրել որպես",
+    "chat.admin": "Ադմին",
+    "chat.bot": "Բոտ",
+    // the reader's own reading (/me, js/me.js)
+    "nav.me": "Իմ ընթերցանությունը",
+    "me.h": "Իմ ընթերցանությունը",
+    "hub.me": "Ժամանակ",
+    "me.why": "Որքան, ինչ և երբ եք կարդացել",
+    "me.signin": "Մուտք գործեք՝ տեսնելու, թե որքան,"
+      + " ինչ և երբ եք կարդացել՝ ձեր բոլոր սարքերում։",
+    "me.synced": "ձեր բոլոր սարքերից",
+    "me.local": "Այս զննարկչում։",
+    "me.none": "Դեռ ոչինչ։ Բացեք մի գիրք, և ձեր"
+      + " ընթերցանության ժամանակը կերևա այստեղ։",
+    "me.nothing": "Այս ընթացքում ոչինչ չեք կարդացել։",
+    "me.span": "Ժամանակահատված",
+    "me.day": (d, m) => d == null ? "Օր" : d + " " + [
+      "հնվ", "փտվ", "մրտ", "ապր", "մյս", "հնս",
+      "հլս", "օգս", "սպտ", "հկտ", "նյմ", "դկտ"][m],
+    "me.week": "Շաբաթ",
+    "me.month": (m) => m == null ? "Ամիս" : [
+      "Հունվար", "Փետրվար", "Մարտ", "Ապրիլ",
+      "Մայիս", "Հունիս", "Հուլիս", "Օգոստոս",
+      "Սեպտեմբեր", "Հոկտեմբեր", "Նոյեմբեր",
+      "Դեկտեմբեր"][m],
+    "me.year": "Տարի",
+    "me.all": "Ամբողջը",
+    "me.mon": (m) => ["հնվ", "փտվ", "մրտ", "ապր",
+      "մյս", "հնս", "հլս", "օգս", "սպտ", "հկտ",
+      "նյմ", "դկտ"][m],
+    "me.wd": (d) => ["Երկ", "Երք", "Չրք", "Հնգ",
+      "Ուր", "Շբթ", "Կիր"][d],
+    "me.today": "Այսօր",
+    "me.yesterday": "Երեկ",
+    "me.thisweek": "Այս շաբաթ",
+    "me.since": (m, y) => y + " թ. "
+      + m.toLowerCase() + "ից",
+    "me.older": "Ավելի վաղ",
+    "me.newer": "Ավելի ուշ",
+    "me.read": "կարդացել եք",
+    "me.same": "որքան նախորդում",
+    "me.more": (x) => "▲ " + x + " ավելի, քան նախորդում",
+    "me.less": (x) => "▼ " + x + " պակաս, քան նախորդում",
+    "me.days": () => "օր՝ կարդալով",
+    "me.streak": () => "օր անընդմեջ",
+    "me.books": () => "գիրք",
+    "me.byhour": "Ըստ ժամերի",
+    "me.byday": "Օր առ օր",
+    "me.byweek": "Շաբաթ առ շաբաթ",
+    "me.bymonth": "Ամիս առ ամիս",
+    "me.avg": (x) => "միջինը՝ " + x + " օրը",
+    "me.avgw": (x) => "միջինը՝ " + x + " շաբաթը",
+    "me.avgm": (x) => "միջինը՝ " + x + " ամիսը",
+    "me.bookh": "Գրքեր",
+    "me.bytime": "ըստ ժամանակի",
+    "me.pct": (p) => "կարդացված է " + p + "%",
+    "me.weeks": "Շաբաթ առ շաբաթ",
+    "me.last12": "վերջին 12 շաբաթը",
+    "me.hours": "Օրվա ժամերը",
+    "me.most": (x) => "ամենաշատը՝ " + x,
+    "me.wdays": "Շաբաթվա օրերը",
+    "me.mostday": (d) => "ամենաշատը՝ " + ["երկուշաբթի",
+      "երեքշաբթի", "չորեքշաբթի", "հինգշաբթի",
+      "ուրբաթ", "շաբաթ", "կիրակի"][d],
+    "me.heat": "Օրերն ըստ ժամերի",
+    "nt.find": "Գտնել նշումներում…",
+    "nt.findm": "Գտնել էջանիշներում…",
+    "nt.sort": "Դասավորել",
+    "nt.bybook": "Ըստ գրքի",
+    "nt.newest": "Նորերը",
+    "nt.none": "Ոչինչ չգտնվեց։",
+    "nt.down": "Ներբեռնել բոլորը (.txt)",
+    "nt.signin": "Մուտք գործեք՝ դրանք բոլոր սարքերում ունենալու համար",
+    "nt.all": "Բոլոր նշումները",
+    "nt.allmarks": "Բոլոր էջանիշները",
+    "nt.searches": "Որոնումներ",
+    "nt.finds": "Գտնել որոնումներում…",
+    "nt.nosearch": "Պահված որոնումներ դեռ չկան։ Որոնեք,"
+      + " ապա սեղմեք ☆ արդյունքների վերևում։",
+    "nt.rename": "Վերանվանել",
     "edit": "Խմբագրել",
     "delete": "Ջնջել",
     "r.delnote": "Ջնջե՞լ այս նշումը։",
@@ -647,6 +1069,7 @@ const UI = {
     "nav.continue": "Continue",
     "nav.search": "Search",
     "nav.recent": "Readings",
+    "nav.notes": "Notes",
     "nav.reference": "Reference",
     "nav.blog": "Blog",
     "nav.map": "Map",
@@ -727,7 +1150,80 @@ const UI = {
       + "such until a person reviews them. The code "
       + "and the texts are on GitHub, and anyone can "
       + "help.",
+    "ab.voice.h": "The voice that reads aloud",
+    "ab.voice.t":
+      "The voice is davit312's piper-TTS-Armenian "
+      + "(GPL 2.0), named hy_AM-gor-medium in Piper. "
+      + "eSpeak NG (GPL 3) turns the text into "
+      + "sounds, built for the browser with only its "
+      + "Armenian data (how is in our code). Both run "
+      + "in your browser under their own licenses; "
+      + "the voice is shared unchanged.",
+    "ab.privacy.h": "Your data",
+    "ab.privacy.t":
+      "Without an account, your bookmarks, notes, "
+      + "starred books, saved searches, where you "
+      + "stopped and when and how long you read "
+      + "stay in "
+      + "your browser only. If you sign in with "
+      + "Google, they are also kept in Google "
+      + "Firebase, with your name and email, only so "
+      + "that you have them on all your devices. "
+      + "Other readers cannot see them. The site's "
+      + "author can reach them only to keep the site "
+      + "working, and never shares them with anyone. "
+      + "Delete account in the account menu removes "
+      + "all of it. Visits are counted with no "
+      + "cookies and nothing about the visitor. An "
+      + "error report sent from the site is kept in "
+      + "Google Firebase, with your account, for the "
+      + "site's author to "
+      + "read. A book suggestion sent from the "
+      + "home page is kept there too, with the "
+      + "e-mail you give, if any, only to tell you "
+      + "when the book is here; write to the author "
+      + "and it will be deleted.",
+    "nav.privacy": "Privacy",
+    "pv.title": "Privacy policy",
+    "pv.sub":
+      "What nxGir, the site nxgir.am and its Android app, "
+      + "keeps about you. In short: only what you choose to "
+      + "keep, and it is never sold or shared.",
+    "pv.app.h": "The Android app",
+    "pv.app.t":
+      "The app has no account, no ads and no visit "
+      + "counter, and sends nothing about you anywhere: "
+      + "every book is inside it, and your bookmarks, "
+      + "notes, starred books, where you stopped and your "
+      + "settings stay on your phone. If backup is on in "
+      + "your phone's settings, Android copies them to your "
+      + "own Google Drive, as it does for other apps; the "
+      + "author cannot see that copy.",
+    "pv.site.h": "The web site",
+    "pv.other.h": "Other sites",
+    "pv.other.t":
+      "Nothing is loaded from other sites, except a blog "
+      + "post's video, from YouTube, once you play it, and "
+      + "Google's sign-in on the web site, when you sign "
+      + "in. Their own privacy policies apply to them.",
+    "pv.delete.h": "Deleting your data",
+    "pv.delete.t":
+      "In the app, remove the app or clear its data in "
+      + "your phone's settings. On the web site, Delete "
+      + "account in the account menu removes your account "
+      + "and everything kept with it at once. If you can no "
+      + "longer sign in, write to the author (below), and "
+      + "the account will be deleted.",
+    "pv.change.h": "Changes",
+    "pv.change.t":
+      "Any change is made on this page, with its date. "
+      + "Last changed: 13 December 2026.",
+    "ab.privacy.more": "The privacy policy →",
     "ab.author.h": "The author",
+    "msg.sending": "Sending…",
+    "msg.thanks": "Thank you! Your report has been sent.",
+    "msg.empty": "Write the correction or a comment first.",
+    "msg.fail": "Could not send it. Try again.",
     "post.author": "Sergey Ohanyan",
     "ab.author.t":
       "nxGir is made by Sergey Ohanyan together "
@@ -755,6 +1251,11 @@ const UI = {
     "theme.themes": "Theme",
     "theme.menu": "Theme and paper",
     "n.book": (n) => n + enN(n, " book", " books"),
+    "n.note": (n) => n + enN(n, " note", " notes"),
+    "n.search": (n) => n + enN(n, " search",
+      " searches"),
+    "n.mark": (n) => n + enN(n, " bookmark",
+      " bookmarks"),
     "n.part": (n) => n + enN(n, " part", " parts"),
     "n.file": (n) => n + enN(n, " file", " files"),
     "n.folder": (n) => n
@@ -778,6 +1279,7 @@ const UI = {
     "mapb.text": "The places of history on the map",
     "mapb.go": "Open the map →",
     "top.about": "About the project →",
+    "board.label": "The map of the Library's books",
     // readings
     "ago.now": "just now",
     "ago.min": (n) => n + " min ago",
@@ -795,8 +1297,17 @@ const UI = {
     "forget.note": "The book is not deleted. Where you"
       + " stopped is kept, and opening it again brings it"
       + " back to the list.",
-    "recent.go": "Continue reading",
     "recent.all": "All readings →",
+    "home.new": "New translations",
+    "home.kinds": "By subject",
+    "home.tolib": "Go to the Library",
+    "home.insta": "nxGir on Instagram",
+    "home.popular": "Most read",
+    "home.all": "All →",
+    "home.part": (n, of, pct) => "Part " + n + "/" + of
+      + " · " + pct + "%",
+    "home.prev": "Back",
+    "home.next": "More",
     "recent.h1": "My readings",
     "recent.static": "Kept in this browser only",
     "recent.local": "On this computer",
@@ -810,29 +1321,10 @@ const UI = {
     "vol.start": "Start reading →",
     "new.text": "+ New text",
     "no.books": "No books here.",
-    // the welcome on the top page
-    "intro.hi": "Welcome",
-    "intro.q1": "What is the site for?",
-    "intro.a1": "Here you can read books written in"
-      + " Grabar, Classical Armenian.",
-    "intro.q2": "How do I find what a word means?",
-    "intro.a2": "Tap a word to see its meaning, its"
-      + " dictionary form and the other places in the book"
-      + " where it is found.",
+    // the timeline on the top page
     "intro.q3": "What is new on the site?",
     "intro.all": "All events → Timeline",
-    "intro.q4": "Who translated the books?",
-    "intro.a4": "The translations are made by machine and"
-      + " not yet checked by a specialist.",
-    "intro.q5": "How can I get in touch?",
-    "intro.a5": "Write to the author of the project with"
-      + " questions, ideas or mistakes found: ",
-    "intro.contacts": "All contacts →",
     "tip.label": "Tip",
-    "tip.lib.a": "In the Library, tap",
-    "tip.lib.b": "beside an author's name to read about"
-      + " the author, and",
-    "tip.lib.c": "beside a book to read about the book.",
     // the Library
     "lib.done": "translated",
     "lib.bookpage": "Book page →",
@@ -852,6 +1344,17 @@ const UI = {
     "star.on": "Star",
     "lib.sub": (n) => "Grabar books · " + n + " · ",
     "lib.find": "Find an author or a book",
+    "lib.loading": "Opening the Library…",
+    "home.loading": "Opening the page…",
+    "r.loading": "Opening the book…",
+    "lib.view": "View",
+    "lib.kinds": "Kinds of books",
+    "lib.allkinds": "All kinds",
+    // the books' centuries are the 4th to the 17th
+    "lib.century": (n) => n + (["st", "nd", "rd"][n - 1]
+      || "th") + " c.",
+    "lib.covers": "Covers",
+    "lib.rows": "List",
     "lib.tip": "To search for text inside the books,"
       + " use the full search.",
     "lib.tipgo": "Open search",
@@ -892,10 +1395,6 @@ const UI = {
       + " books to every reader, with parallel"
       + " translations in the language we speak"
       + " today.",
-    "co.aside": "Think of it as a scriptorium with a new"
-      + " apprentice: the AI copies fast and never asks"
-      + " for candles, but a monk still has to check"
-      + " every line.",
     "co.sub": "Նախագիր (nxGir) is an open project: old"
       + " Armenian books with parallel translations"
       + " into modern Armenian, free for anyone to"
@@ -927,7 +1426,8 @@ const UI = {
     "lv.watch": "Watch",
     "lv.near": "Near the limit",
     "st.cols": ["Date", "Commit", "Text", "Site", "Git",
-  "Build"],
+  "Build",
+  "Translated words"],
     "st.none": "No statistics here: ",
     "st.sub": (d) => "How much the library holds, and how"
   + " close it is to the limits of GitHub and of"
@@ -948,6 +1448,159 @@ const UI = {
     "st.history": "History",
     "st.what": "What each limit means: ",
     "st.folders": "Folders",
+    // the admin's page /admin (js/admin.js)
+    "ad.h1": "Admin",
+    "ad.note": "Statistics, readers, counting",
+    "ad.site": "Only on the published site.",
+    "ad.only": "This page is for the site's admin.",
+    "ad.you": "Your id:",
+    "ad.visits": "Visits",
+    "ad.views": (n) => "views · " + n + " days",
+    "ad.views24": (n) => "views · " + n + " hours",
+    "ad.vsnote": "All the numbers, from GoatCounter",
+    "ad.goat": "The counter's dashboard",
+    "ad.users": "Registered readers",
+    "ad.msgs": "Messages",
+    "ad.nomsgs": "No messages yet.",
+    "ad.newmsgs": (n) => n + " new",
+    "ad.kind.error": "error",
+    "ad.kind.msg": "message",
+    "wish.title": "Can't find your book?",
+    "wish.how": "Tell us which book or translation you would like to see in the Library.",
+    "wish.text": "Which book or translation",
+    "wish.textph": "The title, the author, the language…",
+    "wish.email": "Your e-mail (optional)",
+    "wish.emailph": "name@example.com",
+    "wish.note": "We will write to you when the book is in the Library.",
+    "wish.chatnote": "The answer will come in Chat.",
+    "wish.send": "Send",
+    "wish.empty": "Write which book you want first.",
+    "wish.bad": "The e-mail address is not valid.",
+    "wish.thanks": "Thank you! Your suggestion has been sent.",
+    "ad.kind.wish": "suggestion",
+    "r.send": "Send from the site",
+    "ad.total": "in all",
+    "ad.new": (n) => "new · " + n + " days",
+    "ad.active": (n) => "active · " + n + " days",
+    "ad.joined": "Sign-ups, the last 30 days",
+    "ad.find": "Find by name or e-mail",
+    "ad.nousers": "No one yet.",
+    "ad.fail": (e) => "Could not read them (" + e
+      + "): are the rules deployed?",
+    "ad.since": (d) => "first " + d,
+    "ad.seen": (d) => "last " + d,
+    "ad.ndays": (n) => n + (n === 1 ? " day"
+      : " days"),
+    "ad.browser": "This browser",
+    "ad.count": "Count my visits",
+    "ad.counted": "Visits from this browser are"
+      + " counted.",
+    "ad.notcounted": "Visits from this browser are"
+      + " not counted.",
+    "ad.links": "Elsewhere",
+    "ad.firebase": "The accounts in Firebase",
+    // the page /visits-firebase (js/visits-fb.js)
+    "vf.h1": "Visits · Firebase",
+    "vf.note": "The second counter, beside GoatCounter",
+    "vf.sum": (n) => "The last " + n + " days",
+    "vf.visits": "visits",
+    "vf.new": "new visitors",
+    "vf.both": "Firebase / GoatCounter, by day",
+    "vf.share": (p) => "GoatCounter counted " + p
+      + "%",
+    "vf.pages": "Pages",
+    "vf.books": "Most read books, by time",
+    "vf.heard": "Most listened books (read aloud)",
+    "vf.heardall": (x) => x + " in all",
+    "vf.tz": "by time zone",
+    "vf.who": "New and returning",
+    "vf.bots": "Crawlers (not counted as visits)",
+    "vf.utc": "UTC (no country, often crawlers)",
+    "vf.bot.google": "Google",
+    "vf.bot.bing": "Bing",
+    "vf.bot.yandex": "Yandex",
+    "vf.bot.baidu": "Baidu",
+    "vf.bot.duckduckgo": "DuckDuckGo",
+    "vf.bot.apple": "Apple",
+    "vf.bot.meta": "Meta (Facebook)",
+    "vf.bot.preview": "link previews (messengers)",
+    "vf.bot.ai": "AI services",
+    "vf.bot.test": "site checkers",
+    "vf.bot.headless": "automated browsers",
+    "vf.bot.other": "other robots",
+    "vf.isnew": "new",
+    "vf.isback": "came back",
+    "vf.none": "Nothing counted yet.",
+    "vf.view": "Reader settings",
+    "vf.viewn": (n) => n + " browser-days",
+    "vf.on": "on",
+    "vf.off": "off",
+    "vf.sd.open": "open",
+    "vf.sd.rail": "a rail of icons",
+    "vf.default": "default",
+    "vf.defsw": (v) => "default " + v,
+    "vf.tphone": "read on a phone",
+    "vf.tdark": "chose a dark or black theme",
+    "vf.tsize": "changed the text size",
+    "vf.tfont": "picked another font",
+    "vf.pwho": "Who reads",
+    "vf.ptext": "The text",
+    "vf.psw": "Switches · share on",
+    "vf.sdonly": "computers only",
+    "vf.set.s": "Screen",
+    "vf.set.th": "Theme",
+    "vf.set.la": "Language",
+    "vf.set.sz": "Text size (rem)",
+    "vf.set.ui": "Interface size",
+    "vf.set.ln": "Line spacing",
+    "vf.set.fo": "Font",
+    "vf.set.pa": "Paper",
+    "vf.set.di": "Letters' brightness",
+    "vf.set.ce": "Centered",
+    "vf.set.pl": "Parallel text",
+    "vf.set.se": "Sentences",
+    "vf.set.fu": "Full width",
+    "vf.set.st": "Stacked",
+    "vf.set.pg": "In pages",
+    "vf.set.hb": "Bars hide on scrolling",
+    "vf.set.sd": "Side menu",
+    // the page /visits (js/visits.js)
+    "vs.h1": "Visit statistics",
+    "vs.readers": (n) => "Readers · last " + n
+      + " days",
+    "vs.counted": (d) => "counted " + d,
+    "vs.views": "page views",
+    "vs.events": "reading events",
+    "vs.day": "A bar a day",
+    "vs.far": "How far readers get",
+    "vs.time": "Time spent reading",
+    "vs.least": "at least",
+    "vs.hm": (h, m) => (h ? h + " h " : "") + m + " min",
+    "vs.all": "in all",
+    "vs.each": "on average, a reader a part",
+    "vs.min": (m) => "read " + m + " min",
+    "vs.pct": (p) => "reached " + p + "%",
+    "vs.langs": "Language of the site",
+    "vs.sizes": "Screens",
+    "vs.size.phone": "phone",
+    "vs.size.tablet": "tablet",
+    "vs.size.desktop": "desktop",
+    "vs.size.desktophd": "large screen",
+    "vs.size.unknown": "unknown",
+    "vs.countries": "Countries",
+    "vs.refs": "Came from",
+    "vs.direct": "direct or an app",
+    "vs.show": "Show",
+    "vs.num": "Count",
+    "vs.when": "Period",
+    "vs.days": (n) => n + " days",
+    "vs.last": "24 hours",
+    "vs.hours": (n) => "Readers · last " + n
+      + " hours",
+    "vs.until": (d) => "until " + d,
+    "vs.hour": "A bar an hour",
+    "vs.none": "No numbers yet: the published site"
+      + " counts them once a day.",
     // the Offline page
     "off.h1": "Read offline",
     "off.here": "This copy already runs on this device:"
@@ -1042,6 +1695,19 @@ const UI = {
     "s.deeper": (n) => "Search deeper: up to "
       + nf(n) + " lines",
     "s.more": (n) => "Show " + n + " more",
+    // the saved and recent searches
+    "s.kept": "Saved and recent searches",
+    "s.saved": "Saved",
+    "s.savedh": "Saved",
+    "s.recent": "Recent",
+    "s.save": "Save search",
+    "s.unsave": "Remove from saved",
+    "s.forget": "Remove from recent",
+    "s.clearrecent": "Clear recent",
+    "s.allsaved": "All saved searches →",
+    "s.noforms": "without word forms",
+    "s.spell": (s) => "spelling " + s,
+    "s.deep": "deeper",
     // the reader
     "close": "Close",
     "r.meanin": "Meanings in",
@@ -1053,20 +1719,18 @@ const UI = {
     "blog.copy": "Copy",
     "r.copied": "✓ Copied",
     "r.linkto": "Link to this line",
-    "r.link": "🔗 Link to line",
+    "r.link": "Link to line",
     "r.fix": "The correct text",
     "r.comment": "Comment",
-    "r.gh": "Send on GitHub",
-    "r.mail": "Send by email",
     "r.report": "Report an error",
+    "r.sitehow": "It is sent with your account, and only the site's author reads it. The answer comes in Chat.",
+    "r.signhow": "Sign in (the person button at the top) to report an error. Only the site's author reads it.",
     "r.should": "What it should say",
+    "r.cc": "By sending this I agree that my correction is published under CC BY-SA 4.0.",
     "r.note": "Comment, source (optional)",
-    "r.ghhow": "GitHub opens a new issue for you to read"
-      + " and send (an account is needed). With no"
-      + " account, send it by email.",
-    "r.marked": "★ Bookmarked",
-    "r.mark": "☆ Bookmark",
-    "r.addnote": "✎ Add note",
+    "r.marked": "Bookmarked",
+    "r.mark": "Bookmark",
+    "r.addnote": "Add note",
     "r.looking": "Looking up…",
     "r.failed": "Lookup failed: ",
     "r.abbr": "Abbreviation",
@@ -1090,6 +1754,7 @@ const UI = {
     "r.text": "Text",
     "r.smaller": "Smaller text",
     "r.bigger": "Bigger text",
+    "r.dim": "Text brightness",
     "r.center": "Center the text",
     "r.centered": "Text centered",
     "r.left": "Text on the left",
@@ -1112,8 +1777,26 @@ const UI = {
     "set.sub": "How the books look on this device",
     "set.size": "Text size",
     "set.spacing": "Line spacing",
+    "set.ui": "Interface",
+    "set.uisize": "Interface size",
+    "set.uinote": "Menus, buttons and headings",
     "set.reading": "While reading",
     "set.kept": "The settings are kept in this browser.",
+    "acc.h": "Account",
+    "acc.in": "Sign in with Google",
+    "acc.why": "Your bookmarks, notes, starred books, saved searches, where you stopped in each book and how long you read, on all your devices.",
+    "acc.note": "Other readers can't see what is kept in your account. Sign-in is by Google (Firebase).",
+    "acc.kept": "Bookmarks, notes, starred books, saved searches, where you stopped and when and how long you read are kept in this browser and in your account.",
+    "acc.out": "Sign out",
+    "acc.del": "Delete account",
+    "acc.delq": "Delete the account?",
+    "acc.delnote": "Your account and everything kept in it will be deleted. This browser goes back to what it had before you signed in.",
+    "acc.wait": "Loading…",
+    "acc.nonet": "The account needs the internet.",
+    "acc.busy": "Saving…",
+    "acc.ok": "Saved",
+    "acc.fail": "Could not reach the account. It will be tried again.",
+    "r.synced": "Kept in this browser and in your account.",
     "set.site": "The site",
     "set.statsnote": "How much the library holds",
     "set.back": "Back to the book",
@@ -1122,6 +1805,21 @@ const UI = {
     "set.barsnote": "Scrolling down, the tools at the top"
       + " and the tabs at the bottom step aside; scrolling"
       + " up brings them back",
+    "set.tts": "Read aloud",
+    "set.ttsnote": "A Listen button at the bottom, for"
+      + " books with an Ashkharhabar translation. The"
+      + " voice (about 75 MB) is downloaded once",
+    "tts.h": "Reading aloud",
+    "tts.listen": "Listen",
+    "tts.pause": "Pause",
+    "tts.prev": "Previous sentence",
+    "tts.next": "Next sentence",
+    "tts.speed": "Speed",
+    "tts.close": "Close",
+    "tts.load": (p) => "Voice: " + p + "%",
+    "tts.wait": "Getting ready…",
+    "tts.at": (k, n) => k + " / " + n,
+    "tts.err": "Could not read aloud",
     "r.bars": "Hide the top and bottom bars while"
       + " scrolling",
     "r.tile.layout": "Stacked",
@@ -1132,7 +1830,16 @@ const UI = {
     "paper.parchment": "Old book",
     "paper.vellum": "Vellum",
     "paper.candle": "By candlelight",
+    "paper.darkbook": "Dark old book",
     "r.fontsample": "Նախագիր",
+    "r.ink": "Color of the text",
+    "ink.paper": "The page's own",
+    "ink.brown": "Brown",
+    "ink.blue": "Blue",
+    "ink.green": "Green",
+    "ink.red": "Vordan red",
+    "ink.violet": "Violet",
+    "ink.gray": "Gray",
     "r.fail": "Could not save: ",
     "r.line": (n) => "line " + n,
     "r.prevpage": "Previous page",
@@ -1145,6 +1852,141 @@ const UI = {
       + " Bookmark.",
     "r.nonotes": "No notes yet. Tap a word, then ✎ Add"
       + " note.",
+    // the chat (/chat, js/chat.js)
+    "nav.chat": "Chat",
+    "chat.h": "Chat",
+    "chat.how": "Ask for a correction, a new book or a translation. We answer here.",
+    "chat.signin": "Sign in to write to us and see the answers here.",
+    "chat.site": "The chat works on the site nxgir.am.",
+    "chat.fail": (e) =>
+      "Could not load the chat («" + e + "»).",
+    "chat.new": "New",
+    "chat.newh": "New request",
+    "chat.all": "All the readers' chats",
+    "chat.none": "No chats yet.",
+    "chat.you": "You",
+    "chat.reader": "Reader",
+    "chat.today": "Today",
+    "chat.hi.title": "Welcome",
+    "chat.hi.text": "Hello! Here you can write to nxGir: ask for a correction in a book, a new book or a translation, or anything else. Start a new request, choose what it is about and write. The answer comes here, and a dot on More tells you when it has come.",
+    "chat.line": (n) => "line " + n,
+    "chat.sent": "Sent.",
+    "chat.open": "Open the chat →",
+    "chat.k.fix": "Correction",
+    "chat.k.book": "New book",
+    "chat.k.tr": "Translation",
+    "chat.k.other": "Other",
+    "chat.kd.fix": "A mistake in a book or a translation",
+    "chat.kd.book": "A book not in the Library",
+    "chat.kd.tr": "A book in another language",
+    "chat.kd.other": "A question or an idea",
+    "chat.st.open": "Open",
+    "chat.st.answered": "Answered",
+    "chat.st.done": "Done",
+    "chat.unread": (n) =>
+      n + " new",
+    "chat.what": "What is it about?",
+    "chat.title.fix": "Book and place",
+    "chat.title.book": "Book and author",
+    "chat.title.tr": "Book and language",
+    "chat.title.other": "Subject",
+    "chat.titleph.fix": "Ղազար Փարպեցի, part 1, line 9",
+    "chat.titleph.book": "Title, author",
+    "chat.titleph.tr": "The book, into which language",
+    "chat.titleph.other": "In a few words",
+    "chat.text.fix": "What is wrong, and what it should be",
+    "chat.text.book": "Anything that helps: an edition, a link",
+    "chat.text.tr": "Anything that helps: which part, why",
+    "chat.text.other": "Your message",
+    "chat.send": "Send",
+    "chat.notitle": "Write the subject first.",
+    "chat.empty": "Write a message first.",
+    "chat.gone": "This chat is not here, or it is not yours.",
+    "chat.place": "Open the place",
+    "chat.full": "This chat is full. Start a new one.",
+    "chat.status": "Status",
+    "chat.write": "Write a message…",
+    "chat.as": "Write as",
+    "chat.admin": "Admin",
+    "chat.bot": "Bot",
+    // the reader's own reading (/me, js/me.js)
+    "nav.me": "My reading",
+    "me.h": "My reading",
+    "hub.me": "Time read",
+    "me.why": "How much, what and when you read",
+    "me.signin": "Sign in to see how much, what and"
+      + " when you read, on all your devices.",
+    "me.synced": "from all your devices",
+    "me.local": "In this browser.",
+    "me.none": "Nothing yet. Open a book, and the time"
+      + " you read shows here.",
+    "me.nothing": "You read nothing in this time.",
+    "me.span": "Time span",
+    "me.day": (d, m) => d == null ? "Day" : [
+      "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m]
+      + " " + d,
+    "me.week": "Week",
+    "me.month": (m) => m == null ? "Month" : [
+      "January", "February", "March", "April",
+      "May", "June", "July", "August", "September",
+      "October", "November", "December"][m],
+    "me.year": "Year",
+    "me.all": "All",
+    "me.mon": (m) => ["Jan", "Feb", "Mar", "Apr",
+      "May", "Jun", "Jul", "Aug", "Sep", "Oct",
+      "Nov", "Dec"][m],
+    "me.wd": (d) => ["Mon", "Tue", "Wed", "Thu",
+      "Fri", "Sat", "Sun"][d],
+    "me.today": "Today",
+    "me.yesterday": "Yesterday",
+    "me.thisweek": "This week",
+    "me.since": (m, y) => "since " + m + " " + y,
+    "me.older": "Earlier",
+    "me.newer": "Later",
+    "me.read": "read",
+    "me.same": "as much as before",
+    "me.more": (x) => "▲ " + x + " more than before",
+    "me.less": (x) => "▼ " + x + " less than before",
+    "me.days": (n) => enN(n, "day of reading",
+      "days of reading"),
+    "me.streak": (n) => enN(n, "day in a row",
+      "days in a row"),
+    "me.books": (n) => enN(n, "book", "books"),
+    "me.byhour": "Hour by hour",
+    "me.byday": "Day by day",
+    "me.byweek": "Week by week",
+    "me.bymonth": "Month by month",
+    "me.avg": (x) => x + " a day on average",
+    "me.avgw": (x) => x + " a week on average",
+    "me.avgm": (x) => x + " a month on average",
+    "me.bookh": "Books",
+    "me.bytime": "by time read",
+    "me.pct": (p) => p + "% read",
+    "me.weeks": "Week by week",
+    "me.last12": "the last 12 weeks",
+    "me.hours": "Hours of the day",
+    "me.most": (x) => "most at " + x,
+    "me.wdays": "Days of the week",
+    "me.mostday": (d) => "most on " + ["Monday",
+      "Tuesday", "Wednesday", "Thursday", "Friday",
+      "Saturday", "Sunday"][d],
+    "me.heat": "Days by the hours",
+    "nt.find": "Find in your notes…",
+    "nt.findm": "Find in your bookmarks…",
+    "nt.sort": "Order",
+    "nt.bybook": "By book",
+    "nt.newest": "Newest",
+    "nt.none": "Nothing found.",
+    "nt.down": "Download all (.txt)",
+    "nt.signin": "Sign in to keep them on all your devices",
+    "nt.all": "All notes",
+    "nt.allmarks": "All bookmarks",
+    "nt.searches": "Searches",
+    "nt.finds": "Find in searches…",
+    "nt.nosearch": "No saved searches yet. Search,"
+      + " then tap ☆ above the results.",
+    "nt.rename": "Rename",
     "edit": "Edit",
     "delete": "Delete",
     "r.delnote": "Delete this note?",
@@ -1207,6 +2049,7 @@ const UI = {
     "nav.continue": "Продолжить",
     "nav.search": "Поиск",
     "nav.recent": "Чтение",
+    "nav.notes": "Заметки",
     "nav.reference": "Справочник",
     "nav.blog": "Блог",
     "nav.map": "Карта",
@@ -1288,7 +2131,81 @@ const UI = {
       + "черновики; они помечены, пока их не "
       + "проверит человек. Код и тексты лежат на "
       + "GitHub, помочь может каждый.",
+    "ab.voice.h": "Голос для чтения вслух",
+    "ab.voice.t":
+      "Голос — piper-TTS-Armenian от davit312 "
+      + "(GPL 2.0), в Piper он называется "
+      + "hy_AM-gor-medium. Текст в звуки превращает "
+      + "eSpeak NG (GPL 3), собранный для браузера "
+      + "только с армянскими данными (как — в нашем "
+      + "коде). Оба работают в вашем браузере под "
+      + "своими лицензиями; голос — без изменений.",
+    "ab.privacy.h": "Ваши данные",
+    "ab.privacy.t":
+      "Без аккаунта ваши закладки, заметки, "
+      + "избранные книги, сохранённые поиски, место, "
+      + "где вы остановились, и когда и сколько вы "
+      + "читали, хранятся только в вашем "
+      + "браузере. Если вы войдёте через Google, они "
+      + "хранятся также в Google Firebase, вместе с "
+      + "вашим именем и почтой, только чтобы они были"
+      + " на всех ваших устройствах. Другие читатели "
+      + "их не видят. Автор сайта имеет к ним доступ "
+      + "только для поддержки работы сайта и никогда "
+      + "никому их не передаёт. «Удалить аккаунт» в "
+      + "меню аккаунта удаляет всё. Посещения "
+      + "считаются без cookie и без каких-либо данных"
+      + " о посетителе. Сообщение об ошибке,"
+      + " отправленное через сайт, хранится в Google "
+      + "Firebase вместе с вашим аккаунтом, чтобы автор сайта его прочёл."
+      + " Заявка на книгу с главной страницы "
+      + "хранится там же, с e-mail, если вы его "
+      + "указали, только чтобы сообщить вам, когда "
+      + "книга появится; напишите автору, и она "
+      + "будет удалена.",
+    "nav.privacy": "Конфиденциальность",
+    "pv.title": "Политика конфиденциальности",
+    "pv.sub":
+      "Что nxGir — сайт nxgir.am и его приложение для "
+      + "Android — хранит о вас. Коротко: только то, что вы "
+      + "сами сохраняете, и это никогда не продаётся и "
+      + "никому не передаётся.",
+    "pv.app.h": "Приложение для Android",
+    "pv.app.t":
+      "В приложении нет аккаунта, рекламы и счётчика "
+      + "посещений, и оно никуда не отправляет ничего о "
+      + "вас: все книги внутри него, а ваши закладки, "
+      + "заметки, избранные книги, место, где вы "
+      + "остановились, и настройки остаются на телефоне. "
+      + "Если в настройках телефона включено резервное "
+      + "копирование, Android копирует их на ваш "
+      + "собственный Google Диск, как и для других "
+      + "приложений; автор эту копию не видит.",
+    "pv.site.h": "Сайт",
+    "pv.other.h": "Другие сайты",
+    "pv.other.t":
+      "С других сайтов ничего не загружается, кроме видео "
+      + "в записи блога — с YouTube, когда вы его "
+      + "запускаете, — и входа через Google на сайте, когда "
+      + "вы входите. К ним относятся их собственные правила "
+      + "конфиденциальности.",
+    "pv.delete.h": "Удаление данных",
+    "pv.delete.t":
+      "В приложении удалите его или очистите его данные в "
+      + "настройках телефона. На сайте «Удалить аккаунт» в "
+      + "меню аккаунта сразу удаляет аккаунт и всё, что в "
+      + "нём хранится. Если вы больше не можете войти, "
+      + "напишите автору (ниже), и аккаунт будет удалён.",
+    "pv.change.h": "Изменения",
+    "pv.change.t":
+      "Любые изменения вносятся на этой странице, с "
+      + "датой. Последнее изменение: 13 декабря 2026 г.",
+    "ab.privacy.more": "Политика конфиденциальности →",
     "ab.author.h": "Автор",
+    "msg.sending": "Отправка…",
+    "msg.thanks": "Спасибо! Сообщение об ошибке отправлено.",
+    "msg.empty": "Сначала напишите исправление или комментарий.",
+    "msg.fail": "Не удалось отправить. Попробуйте ещё раз.",
     "post.author": "Сергей Оганян",
     "ab.author.t":
       "nxGir делают Сергей Оганян и Claude — "
@@ -1315,6 +2232,12 @@ const UI = {
     "theme.menu": "Тема и бумага",
     "n.book": (n) => n + ruN(n, " книга", " книги",
       " книг"),
+    "n.note": (n) => n + ruN(n, " заметка", " заметки",
+      " заметок"),
+    "n.search": (n) => n + ruN(n, " поиск", " поиска",
+      " поисков"),
+    "n.mark": (n) => n + ruN(n, " закладка", " закладки",
+      " закладок"),
     "n.part": (n) => n + ruN(n, " часть", " части",
       " частей"),
     "n.file": (n) => n + ruN(n, " файл", " файла",
@@ -1343,6 +2266,7 @@ const UI = {
     "mapb.text": "Места исторических событий на карте",
     "mapb.go": "Открыть карту →",
     "top.about": "О проекте →",
+    "board.label": "Карта книг Библиотеки",
     // readings
     "ago.now": "только что",
     "ago.min": (n) => n + " мин. назад",
@@ -1360,8 +2284,17 @@ const UI = {
     "forget.note": "Книга не удаляется. Место, где вы"
       + " остановились, сохранится, и книга вернётся в"
       + " список, когда вы откроете её снова.",
-    "recent.go": "Продолжить чтение",
     "recent.all": "Всё чтение →",
+    "home.new": "Новые переводы",
+    "home.kinds": "По темам",
+    "home.tolib": "Перейти в Библиотеку",
+    "home.insta": "nxGir в Instagram",
+    "home.popular": "Самые читаемые",
+    "home.all": "Все →",
+    "home.part": (n, of, pct) => "Часть " + n + "/" + of
+      + " · " + pct + "%",
+    "home.prev": "Назад",
+    "home.next": "Дальше",
     "recent.h1": "Моё чтение",
     "recent.static": "Хранится только в этом браузере",
     "recent.local": "На этом компьютере",
@@ -1375,29 +2308,10 @@ const UI = {
     "vol.start": "Начать чтение →",
     "new.text": "+ Новый текст",
     "no.books": "Здесь нет книг.",
-    // the welcome on the top page
-    "intro.hi": "Добро пожаловать",
-    "intro.q1": "Для чего этот сайт?",
-    "intro.a1": "Здесь можно читать книги, написанные на"
-      + " грабаре — классическом армянском языке.",
-    "intro.q2": "Как узнать значение слова?",
-    "intro.a2": "Нажмите на слово, и вы увидите его"
-      + " значение, словарную форму и другие места в"
-      + " книге, где оно встречается.",
+    // the timeline on the top page
     "intro.q3": "Что нового на сайте?",
     "intro.all": "Все события → Хронология",
-    "intro.q4": "Кто перевёл книги?",
-    "intro.a4": "Переводы машинные и ещё не проверены"
-      + " специалистом.",
-    "intro.q5": "Как связаться?",
-    "intro.a5": "С вопросами, предложениями или найденными"
-      + " ошибками пишите автору проекта: ",
-    "intro.contacts": "Все контакты →",
     "tip.label": "Совет",
-    "tip.lib.a": "В Библиотеке нажмите",
-    "tip.lib.b": "рядом с именем автора, чтобы прочитать"
-      + " об авторе, или",
-    "tip.lib.c": "рядом с книгой, чтобы прочитать о книге.",
     // the Library
     "lib.done": "переведено",
     "lib.bookpage": "Страница книги →",
@@ -1417,6 +2331,15 @@ const UI = {
     "star.on": "В избранное",
     "lib.sub": (n) => "Книги на грабаре · " + n + " · ",
     "lib.find": "Найти автора или книгу",
+    "lib.loading": "Библиотека открывается…",
+    "home.loading": "Страница открывается…",
+    "r.loading": "Книга открывается…",
+    "lib.view": "Вид",
+    "lib.kinds": "Виды книг",
+    "lib.allkinds": "Все виды",
+    "lib.century": (n, r) => r + " в.",
+    "lib.covers": "Обложки",
+    "lib.rows": "Список",
     "lib.tip": "Чтобы искать текст внутри книг,"
       + " используйте полный поиск.",
     "lib.tipgo": "Открыть поиск",
@@ -1457,10 +2380,6 @@ const UI = {
       + " книги каждому читателю, с параллельными"
       + " переводами, на языке, на котором мы"
       + " говорим сегодня.",
-    "co.aside": "Представьте скрипторий с новым учеником:"
-      + " ИИ переписывает быстро и никогда не просит"
-      + " свечей, но монах всё равно должен проверить"
-      + " каждую строку.",
     "co.sub": "Նախագիր (nxGir) — открытый проект: старые"
       + " армянские книги с параллельными переводами"
       + " на современный армянский, свободные для всех."
@@ -1491,7 +2410,8 @@ const UI = {
     "lv.watch": "Внимание",
     "lv.near": "Близко к пределу",
     "st.cols": ["Дата", "Коммит", "Текст", "Сайт", "Git",
-  "Сборка"],
+  "Сборка",
+  "Переведено слов"],
     "st.none": "Здесь нет статистики: ",
     "st.sub": 
       (d) => "Сколько вмещает библиотека и насколько"
@@ -1513,6 +2433,160 @@ const UI = {
     "st.history": "История",
     "st.what": "Что значит каждый предел: ",
     "st.folders": "Папки",
+    // the admin's page /admin (js/admin.js)
+    "ad.h1": "Админ-панель",
+    "ad.note": "Статистика, читатели, подсчёт",
+    "ad.site": "Только на опубликованном сайте.",
+    "ad.only": "Эта страница для администратора"
+      + " сайта.",
+    "ad.you": "Ваш id:",
+    "ad.visits": "Посещения",
+    "ad.views": (n) => "просмотров · " + n + " дн.",
+    "ad.views24": (n) => "просмотров · " + n + " ч",
+    "ad.vsnote": "Все цифры, из GoatCounter",
+    "ad.goat": "Панель счётчика",
+    "ad.users": "Зарегистрированные читатели",
+    "ad.msgs": "Сообщения",
+    "ad.nomsgs": "Сообщений пока нет.",
+    "ad.newmsgs": (n) => n + " новых",
+    "ad.kind.error": "ошибка",
+    "ad.kind.msg": "сообщение",
+    "wish.title": "Не нашли свою книгу?",
+    "wish.how": "Напишите, какую книгу или какой перевод вы хотели бы видеть в библиотеке.",
+    "wish.text": "Какая книга или перевод",
+    "wish.textph": "Название, автор, язык…",
+    "wish.email": "Ваш e-mail (по желанию)",
+    "wish.emailph": "name@example.com",
+    "wish.note": "Мы напишем вам, когда книга появится в библиотеке.",
+    "wish.chatnote": "Ответ придёт в Чат.",
+    "wish.send": "Отправить",
+    "wish.empty": "Сначала напишите, какую книгу вы хотите.",
+    "wish.bad": "Неверный адрес e-mail.",
+    "wish.thanks": "Спасибо! Ваша заявка отправлена.",
+    "ad.kind.wish": "заявка",
+    "r.send": "Отправить через сайт",
+    "ad.total": "всего",
+    "ad.new": (n) => "новых · " + n + " дн.",
+    "ad.active": (n) => "активных · " + n + " дн.",
+    "ad.joined": "Регистрации за последние 30 дней",
+    "ad.find": "Найти по имени или почте",
+    "ad.nousers": "Пока никого.",
+    "ad.fail": (e) => "Не удалось прочитать (" + e
+      + "): правила развёрнуты?",
+    "ad.since": (d) => "впервые " + d,
+    "ad.seen": (d) => "последний раз " + d,
+    "ad.ndays": (n) => n + " " + ruN(n, "день",
+      "дня", "дней"),
+    "ad.browser": "Этот браузер",
+    "ad.count": "Считать мои посещения",
+    "ad.counted": "Посещения из этого браузера"
+      + " считаются.",
+    "ad.notcounted": "Посещения из этого браузера"
+      + " не считаются.",
+    "ad.links": "В других местах",
+    "ad.firebase": "Аккаунты в Firebase",
+    // the page /visits-firebase (js/visits-fb.js)
+    "vf.h1": "Посещения · Firebase",
+    "vf.note": "Второй счётчик, рядом с GoatCounter",
+    "vf.sum": (n) => "Последние " + n + " дн.",
+    "vf.visits": "визитов",
+    "vf.new": "новых посетителей",
+    "vf.both": "Firebase / GoatCounter по дням",
+    "vf.share": (p) => "GoatCounter насчитал " + p
+      + "%",
+    "vf.pages": "Страницы",
+    "vf.books": "Самые читаемые книги, по времени",
+    "vf.heard": "Самые прослушанные книги (вслух)",
+    "vf.heardall": (x) => "всего " + x,
+    "vf.tz": "по часовому поясу",
+    "vf.who": "Новые и вернувшиеся",
+    "vf.bots": "Роботы (не считаются посещениями)",
+    "vf.utc": "UTC (без страны, часто роботы)",
+    "vf.bot.google": "Google",
+    "vf.bot.bing": "Bing",
+    "vf.bot.yandex": "Яндекс",
+    "vf.bot.baidu": "Baidu",
+    "vf.bot.duckduckgo": "DuckDuckGo",
+    "vf.bot.apple": "Apple",
+    "vf.bot.meta": "Meta (Facebook)",
+    "vf.bot.preview": "превью ссылок (мессенджеры)",
+    "vf.bot.ai": "ИИ-сервисы",
+    "vf.bot.test": "проверка сайтов",
+    "vf.bot.headless": "автоматические браузеры",
+    "vf.bot.other": "другие роботы",
+    "vf.isnew": "новые",
+    "vf.isback": "вернулись",
+    "vf.none": "Пока ничего не посчитано.",
+    "vf.view": "Настройки чтения",
+    "vf.viewn": (n) => n + " браузеро-дней",
+    "vf.on": "вкл.",
+    "vf.off": "выкл.",
+    "vf.sd.open": "открыто",
+    "vf.sd.rail": "узкая полоса значков",
+    "vf.default": "по умолчанию",
+    "vf.defsw": (v) => "по умолчанию " + v,
+    "vf.tphone": "читают с телефона",
+    "vf.tdark": "выбрали тёмную или чёрную тему",
+    "vf.tsize": "изменили размер текста",
+    "vf.tfont": "выбрали другой шрифт",
+    "vf.pwho": "Кто читает",
+    "vf.ptext": "Текст",
+    "vf.psw": "Переключатели · доля включённых",
+    "vf.sdonly": "только на компьютере",
+    "vf.set.s": "Экран",
+    "vf.set.th": "Тема",
+    "vf.set.la": "Язык",
+    "vf.set.sz": "Размер текста (rem)",
+    "vf.set.ui": "Размер интерфейса",
+    "vf.set.ln": "Межстрочный интервал",
+    "vf.set.fo": "Шрифт",
+    "vf.set.pa": "Бумага",
+    "vf.set.di": "Яркость букв",
+    "vf.set.ce": "По центру",
+    "vf.set.pl": "Параллельный текст",
+    "vf.set.se": "Предложения",
+    "vf.set.fu": "Во всю ширину",
+    "vf.set.st": "Друг под другом",
+    "vf.set.pg": "Постранично",
+    "vf.set.hb": "Панели прячутся при прокрутке",
+    "vf.set.sd": "Боковое меню",
+    // the page /visits (js/visits.js)
+    "vs.h1": "Статистика посещений",
+    "vs.readers": (n) => "Читатели · последние " + n
+      + " дней",
+    "vs.counted": (d) => "подсчитано " + d,
+    "vs.views": "просмотров страниц",
+    "vs.events": "событий чтения",
+    "vs.day": "Столбик — один день",
+    "vs.far": "Как далеко читают",
+    "vs.time": "Время чтения",
+    "vs.least": "не меньше",
+    "vs.hm": (h, m) => (h ? h + " ч " : "") + m + " мин",
+    "vs.all": "всего",
+    "vs.each": "в среднем, читатель на часть",
+    "vs.min": (m) => "читали " + m + " мин",
+    "vs.pct": (p) => "дошли до " + p + "%",
+    "vs.langs": "Язык сайта",
+    "vs.sizes": "Экраны",
+    "vs.size.phone": "телефон",
+    "vs.size.tablet": "планшет",
+    "vs.size.desktop": "компьютер",
+    "vs.size.desktophd": "большой экран",
+    "vs.size.unknown": "неизвестно",
+    "vs.countries": "Страны",
+    "vs.refs": "Откуда пришли",
+    "vs.direct": "прямо, приложение",
+    "vs.show": "Показывать",
+    "vs.num": "Количество",
+    "vs.when": "Период",
+    "vs.days": (n) => n + " дней",
+    "vs.last": "24 часа",
+    "vs.hours": (n) => "Читатели · последние " + n
+      + " часа",
+    "vs.until": (d) => "до " + d,
+    "vs.hour": "Столбик — один час",
+    "vs.none": "Чисел пока нет: опубликованный сайт"
+      + " считает их раз в день.",
     // the Offline page
     "off.h1": "Читать офлайн",
     "off.here": "Эта копия уже работает на этом"
@@ -1610,6 +2684,19 @@ const UI = {
     "s.deeper": (n) => "Искать глубже: до " + nf(n)
       + " строк",
     "s.more": (n) => "Показать ещё " + n,
+    // the saved and recent searches
+    "s.kept": "Сохранённые и недавние поиски",
+    "s.saved": "Сохранено",
+    "s.savedh": "Сохранённые",
+    "s.recent": "Недавние",
+    "s.save": "Сохранить поиск",
+    "s.unsave": "Убрать из сохранённых",
+    "s.forget": "Убрать из недавних",
+    "s.clearrecent": "Очистить недавние",
+    "s.allsaved": "Все сохранённые поиски →",
+    "s.noforms": "без словоформ",
+    "s.spell": (s) => "написание " + s,
+    "s.deep": "глубже",
     // the reader
     "close": "Закрыть",
     "r.meanin": "Значения на",
@@ -1621,20 +2708,18 @@ const UI = {
     "blog.copy": "Копировать",
     "r.copied": "✓ Скопировано",
     "r.linkto": "Ссылка на эту строку",
-    "r.link": "🔗 Ссылка на строку",
+    "r.link": "Ссылка на строку",
     "r.fix": "Правильный текст",
     "r.comment": "Комментарий",
-    "r.gh": "Отправить через GitHub",
-    "r.mail": "Отправить по почте",
     "r.report": "Сообщить об ошибке",
+    "r.sitehow": "Отправляется от вашего аккаунта, читает только автор сайта. Ответ придёт в Чат.",
+    "r.signhow": "Чтобы сообщить об ошибке, войдите (кнопка с человеком вверху). Читает только автор сайта.",
     "r.should": "Как должно быть",
+    "r.cc": "Отправляя, я согласен(на), что моё исправление будет опубликовано под лицензией CC BY-SA 4.0.",
     "r.note": "Комментарий, источник (необязательно)",
-    "r.ghhow": "GitHub откроет новый issue, который вы"
-      + " прочтёте и отправите (нужен аккаунт). Без"
-      + " аккаунта отправьте по почте.",
-    "r.marked": "★ В закладках",
-    "r.mark": "☆ Закладка",
-    "r.addnote": "✎ Заметка",
+    "r.marked": "В закладках",
+    "r.mark": "Закладка",
+    "r.addnote": "Заметка",
     "r.looking": "Поиск…",
     "r.failed": "Не удалось найти: ",
     "r.abbr": "Сокращение",
@@ -1656,6 +2741,7 @@ const UI = {
     "r.text": "Текст",
     "r.smaller": "Мельче",
     "r.bigger": "Крупнее",
+    "r.dim": "Яркость текста",
     "r.center": "Текст по центру",
     "r.centered": "Текст по центру",
     "r.left": "Текст слева",
@@ -1680,8 +2766,26 @@ const UI = {
     "set.sub": "Как выглядят книги на этом устройстве",
     "set.size": "Размер текста",
     "set.spacing": "Межстрочный интервал",
+    "set.ui": "Интерфейс",
+    "set.uisize": "Размер интерфейса",
+    "set.uinote": "Меню, кнопки и заголовки",
     "set.reading": "При чтении",
     "set.kept": "Настройки хранятся в этом браузере.",
+    "acc.h": "Аккаунт",
+    "acc.in": "Войти через Google",
+    "acc.why": "Закладки, заметки, избранные книги, сохранённые поиски, место, где вы остановились в каждой книге, и сколько вы читали — на всех ваших устройствах.",
+    "acc.note": "Другие читатели не видят то, что хранится в вашем аккаунте. Вход через Google (Firebase).",
+    "acc.kept": "Закладки, заметки, избранные книги, сохранённые поиски, место, где вы остановились, и когда и сколько вы читали хранятся в этом браузере и в вашем аккаунте.",
+    "acc.out": "Выйти",
+    "acc.del": "Удалить аккаунт",
+    "acc.delq": "Удалить аккаунт?",
+    "acc.delnote": "Аккаунт и всё, что в нём хранится, будут удалены. Браузер вернётся к тому, что в нём было до входа.",
+    "acc.wait": "Загрузка…",
+    "acc.nonet": "Для аккаунта нужен интернет.",
+    "acc.busy": "Сохранение…",
+    "acc.ok": "Сохранено",
+    "acc.fail": "Не удалось связаться с аккаунтом. Попробуем ещё раз.",
+    "r.synced": "Хранится в этом браузере и в вашем аккаунте.",
     "set.site": "Сайт",
     "set.statsnote": "Сколько всего в библиотеке",
     "set.back": "Вернуться к книге",
@@ -1689,6 +2793,21 @@ const UI = {
     "set.barsnote": "При прокрутке вниз инструменты сверху"
       + " и вкладки снизу убираются, при прокрутке вверх"
       + " возвращаются",
+    "set.tts": "Читать вслух",
+    "set.ttsnote": "Кнопка «Слушать» внизу — для книг с"
+      + " переводом на ашхарабар. Голос (около 75 МБ)"
+      + " загружается один раз",
+    "tts.h": "Чтение вслух",
+    "tts.listen": "Слушать",
+    "tts.pause": "Пауза",
+    "tts.prev": "Предыдущее предложение",
+    "tts.next": "Следующее предложение",
+    "tts.speed": "Скорость",
+    "tts.close": "Закрыть",
+    "tts.load": (p) => "Голос: " + p + "%",
+    "tts.wait": "Подготовка…",
+    "tts.at": (k, n) => k + " / " + n,
+    "tts.err": "Не удалось прочитать вслух",
     "r.bars": "Скрывать верхнюю и нижнюю панели при"
       + " прокрутке",
     "r.tile.layout": "Стопкой",
@@ -1699,7 +2818,16 @@ const UI = {
     "paper.parchment": "Старая книга",
     "paper.vellum": "Пергамент",
     "paper.candle": "При свече",
+    "paper.darkbook": "Тёмная старая книга",
     "r.fontsample": "Նախագիր",
+    "r.ink": "Цвет текста",
+    "ink.paper": "Как у страницы",
+    "ink.brown": "Коричневый",
+    "ink.blue": "Синий",
+    "ink.green": "Зелёный",
+    "ink.red": "Вордан кармир",
+    "ink.violet": "Фиолетовый",
+    "ink.gray": "Серый",
     "r.fail": "Не удалось сохранить: ",
     "r.line": (n) => "строка " + n,
     "r.prevpage": "Предыдущая страница",
@@ -1712,6 +2840,146 @@ const UI = {
       + " затем ☆ Закладка.",
     "r.nonotes": "Заметок пока нет. Нажмите на слово,"
       + " затем ✎ Заметка.",
+    // the chat (/chat, js/chat.js)
+    "nav.chat": "Чат",
+    "chat.h": "Чат",
+    "chat.how": "Попросите исправление, новую книгу или перевод. Ответ придёт сюда.",
+    "chat.signin": "Войдите, чтобы написать нам и видеть ответы здесь.",
+    "chat.site": "Чат работает на сайте nxgir.am.",
+    "chat.fail": (e) =>
+      "Не удалось загрузить чат («" + e + "»).",
+    "chat.new": "Новый",
+    "chat.newh": "Новый запрос",
+    "chat.all": "Все чаты читателей",
+    "chat.none": "Чатов пока нет.",
+    "chat.you": "Вы",
+    "chat.reader": "Читатель",
+    "chat.today": "Сегодня",
+    "chat.hi.title": "Добро пожаловать",
+    "chat.hi.text": "Здравствуйте! Здесь можно написать nxGir: попросить исправление в книге, новую книгу или перевод, или написать о другом. Начните новый запрос, выберите, о чём он, и напишите. Ответ придёт сюда, а точка на «Ещё» покажет, что он пришёл.",
+    "chat.line": (n) => "строка " + n,
+    "chat.sent": "Отправлено.",
+    "chat.open": "Открыть чат →",
+    "chat.k.fix": "Исправление",
+    "chat.k.book": "Новая книга",
+    "chat.k.tr": "Перевод",
+    "chat.k.other": "Другое",
+    "chat.kd.fix": "Ошибка в книге или переводе",
+    "chat.kd.book": "Книга, которой нет в библиотеке",
+    "chat.kd.tr": "Книга на другом языке",
+    "chat.kd.other": "Вопрос или идея",
+    "chat.st.open": "Открыт",
+    "chat.st.answered": "Есть ответ",
+    "chat.st.done": "Готово",
+    "chat.unread": (n) =>
+      "Новых: " + n,
+    "chat.what": "О чём запрос?",
+    "chat.title.fix": "Книга и место",
+    "chat.title.book": "Книга и автор",
+    "chat.title.tr": "Книга и язык",
+    "chat.title.other": "Тема",
+    "chat.titleph.fix": "Ղազար Փարպեցի, часть 1, строка 9",
+    "chat.titleph.book": "Название, автор",
+    "chat.titleph.tr": "Книга, на какой язык",
+    "chat.titleph.other": "В нескольких словах",
+    "chat.text.fix": "Что не так и как должно быть",
+    "chat.text.book": "Всё, что поможет: издание, ссылка",
+    "chat.text.tr": "Всё, что поможет: какая часть, зачем",
+    "chat.text.other": "Ваше сообщение",
+    "chat.send": "Отправить",
+    "chat.notitle": "Сначала напишите тему.",
+    "chat.empty": "Сначала напишите сообщение.",
+    "chat.gone": "Этого чата нет, или он не ваш.",
+    "chat.place": "Открыть место",
+    "chat.full": "Этот чат заполнен. Начните новый.",
+    "chat.status": "Статус",
+    "chat.write": "Напишите сообщение…",
+    "chat.as": "Писать как",
+    "chat.admin": "Админ",
+    "chat.bot": "Бот",
+    // the reader's own reading (/me, js/me.js)
+    "nav.me": "Моё чтение",
+    "me.h": "Моё чтение",
+    "hub.me": "Время чтения",
+    "me.why": "Сколько, что и когда вы читали",
+    "me.signin": "Войдите, чтобы видеть, сколько, что"
+      + " и когда вы читали, на всех ваших"
+      + " устройствах.",
+    "me.synced": "со всех ваших устройств",
+    "me.local": "В этом браузере.",
+    "me.none": "Пока ничего. Откройте книгу, и время"
+      + " чтения появится здесь.",
+    "me.nothing": "В это время вы ничего не читали.",
+    "me.span": "Период",
+    "me.day": (d, m) => d == null ? "День" : d + " "
+      + ["янв", "фев", "мар", "апр", "мая", "июн",
+        "июл", "авг", "сен", "окт", "ноя", "дек"][m],
+    "me.week": "Неделя",
+    "me.month": (m) => m == null ? "Месяц" : [
+      "Январь", "Февраль", "Март", "Апрель", "Май",
+      "Июнь", "Июль", "Август", "Сентябрь",
+      "Октябрь", "Ноябрь", "Декабрь"][m],
+    "me.year": "Год",
+    "me.all": "Всё",
+    "me.mon": (m) => ["янв", "фев", "мар", "апр",
+      "май", "июн", "июл", "авг", "сен", "окт",
+      "ноя", "дек"][m],
+    "me.wd": (d) => ["Пн", "Вт", "Ср", "Чт", "Пт",
+      "Сб", "Вс"][d],
+    "me.today": "Сегодня",
+    "me.yesterday": "Вчера",
+    "me.thisweek": "Эта неделя",
+    "me.since": (m, y) => "с " + m.toLowerCase()
+      + " " + y,
+    "me.older": "Раньше",
+    "me.newer": "Позже",
+    "me.read": "прочитано",
+    "me.same": "столько же, сколько прежде",
+    "me.more": (x) => "▲ на " + x + " больше, чем"
+      + " прежде",
+    "me.less": (x) => "▼ на " + x + " меньше, чем"
+      + " прежде",
+    "me.days": (n) => ruN(n, "день чтения",
+      "дня чтения", "дней чтения"),
+    "me.streak": (n) => ruN(n, "день подряд",
+      "дня подряд", "дней подряд"),
+    "me.books": (n) => ruN(n, "книга", "книги",
+      "книг"),
+    "me.byhour": "По часам",
+    "me.byday": "По дням",
+    "me.byweek": "По неделям",
+    "me.bymonth": "По месяцам",
+    "me.avg": (x) => "в среднем " + x + " в день",
+    "me.avgw": (x) => "в среднем " + x + " в неделю",
+    "me.avgm": (x) => "в среднем " + x + " в месяц",
+    "me.bookh": "Книги",
+    "me.bytime": "по времени чтения",
+    "me.pct": (p) => "прочитано " + p + "%",
+    "me.weeks": "По неделям",
+    "me.last12": "последние 12 недель",
+    "me.hours": "Часы дня",
+    "me.most": (x) => "чаще всего в " + x,
+    "me.wdays": "Дни недели",
+    "me.mostday": (d) => "чаще всего: " + ["понедельник",
+      "вторник", "среда", "четверг", "пятница",
+      "суббота", "воскресенье"][d],
+    "me.heat": "Дни по часам",
+    "nt.find": "Найти в заметках…",
+    "nt.findm": "Найти в закладках…",
+    "nt.sort": "Порядок",
+    "nt.bybook": "По книгам",
+    "nt.newest": "Новые",
+    "nt.none": "Ничего не найдено.",
+    "nt.down": "Скачать всё (.txt)",
+    "nt.signin": "Войдите, чтобы они были на всех устройствах",
+    "nt.all": "Все заметки",
+    "nt.allmarks": "Все закладки",
+    "nt.searches": "Поиски",
+    "nt.finds": "Найти в поисках…",
+    "nt.nosearch": "Сохранённых поисков пока нет."
+      + " Найдите что-нибудь и нажмите ☆ над"
+      + " результатами.",
+    "nt.rename": "Переименовать",
     "edit": "Править",
     "delete": "Удалить",
     "r.delnote": "Удалить эту заметку?",

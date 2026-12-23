@@ -94,6 +94,82 @@ def extract_lstm(traineddata, out):
     )
 
 
+def _run(cmd):
+    subprocess.run(cmd, check=True, capture_output=True)
+
+
+def add_chars(base, chars, work, lang="ext"):
+    """A starter .traineddata: base's letters + chars.
+
+    Tesseract learns a new character (the abbreviation
+    mark ՟) only from a model whose unicharset has it:
+    the base's unicharset is extended, and its
+    punctuation and number lists are kept. Its word
+    list is not: no word in it has the new letter, so
+    it would keep the model from reading one (on
+    Ոսկեփորիկ: 35% of the marks found with it, 71%
+    without; the letters 0.3 points better with it).
+    """
+    work = Path(work)
+    out = work / lang
+    out.mkdir(parents=True, exist_ok=True)
+    old = work / "base."
+    _run(["combine_tessdata", "-u", str(base), str(old)])
+    uni = f"{old}lstm-unicharset"
+    lists = {}
+    for part, flag in (
+        ("punc", "--puncs"),
+        ("number", "--numbers"),
+    ):
+        dawg = Path(f"{old}lstm-{part}-dawg")
+        if dawg.exists():
+            txt = work / f"{part}.txt"
+            _run(
+                ["dawg2wordlist", uni, str(dawg), str(txt)]
+            )
+            lists[flag] = txt
+    add = work / "add.txt"
+    add.write_text(" ".join(chars) + "\n", encoding="utf8")
+    extra = work / "add.unicharset"
+    _run(
+        [
+            "unicharset_extractor",
+            "--output_unicharset",
+            str(extra),
+            "--norm_mode",
+            "2",
+            str(add),
+        ]
+    )
+    merged = work / "merged.unicharset"
+    _run(
+        ["merge_unicharsets", uni, str(extra), str(merged)]
+    )
+    # combine_lang_model wants a radical table (for Han
+    # only): one line is enough for other scripts
+    script = work / "script"
+    script.mkdir(exist_ok=True)
+    (script / "radical-stroke.txt").write_text(
+        "3400\t3.2\n"
+    )
+    cmd = [
+        "combine_lang_model",
+        "--input_unicharset",
+        str(merged),
+        "--script_dir",
+        str(script),
+        "--output_dir",
+        str(work),
+        "--lang",
+        lang,
+        "--pass_through_recoder",
+    ]
+    for flag, txt in lists.items():
+        cmd += [flag, str(txt)]
+    _run(cmd)
+    return out / f"{lang}.traineddata"
+
+
 def fine_tune(
     base,
     lstm,
@@ -102,8 +178,13 @@ def fine_tune(
     work,
     steps,
     rate=0.0002,
+    old=None,
 ):
-    """Run lstmtraining; returns the checkpoint prefix."""
+    """Run lstmtraining; returns the checkpoint prefix.
+
+    With old (the model lstm comes from), base is a
+    starter with more letters (add_chars).
+    """
     work = Path(work)
     work.mkdir(parents=True, exist_ok=True)
     prefix = work / "model"
@@ -124,6 +205,8 @@ def fine_tune(
         "--learning_rate",
         str(rate),
     ]
+    if old:
+        cmd += ["--old_traineddata", str(old)]
     log = work / "train.log"
     with open(log, "w") as fh:
         subprocess.run(

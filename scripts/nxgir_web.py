@@ -22,6 +22,8 @@ tests/test_web.py); Handler only moves bytes.
   GET  /api/comics             the comics series
   GET  /api/map                the places and their stories
   GET  /api/bookmarks          every bookmark
+  GET  /api/saved              every bookmark and note,
+                               by book (the Notes page)
   GET  /api/recent?n=          the books read last
   GET  /api/stats              how close to the limits
   GET  /api/library            the Grabar books
@@ -136,9 +138,11 @@ NOT_COUNTED = ("grabar/bible/",) + tuple(
 # pages load only their own files: no inline scripts
 # or styles, nothing from other sites, but for a
 # YouTube video in a blog post, framed only when the
-# reader plays it
+# reader plays it; WebAssembly for reading aloud
+# (web/tts-worker.js)
 CSP = (
     "default-src 'self'; img-src 'self' data:;"
+    " script-src 'self' 'wasm-unsafe-eval';"
     " frame-src https://www.youtube-nocookie.com;"
     " frame-ancestors 'none'"
 )
@@ -312,14 +316,14 @@ def shelf_crumbs(app, folder):
     crumbs = []
     for i in range(len(parts) - 1):
         at = "/".join(parts[: i + 1])
-        to = "#/f/" + at
+        to = "/f/" + at
         if parts[0] in PARALLEL and i >= 1:
             # a book's page, or an author's if it is
             # Bible-like
             if i >= 2 or flat_author(
                 app, parts[0], parts[1]
             ):
-                to = "#/b/" + at
+                to = "/b/" + at
         crumbs.append(
             {"label": labels[i], "folder": at, "to": to}
         )
@@ -380,19 +384,57 @@ def link_to(app, link):
 def timeline(app):
     """The Timeline page: the events, newest first,
     the plans apart, and counts for its top: the
-    Grabar books and the parts translated."""
+    Grabar books and the parts translated, and the
+    translation meter of the Statistics page."""
     events = app.events()
     done = tl.done(events)
     books = 0
     if folder_exists(app.files, PARALLEL[0]):
         books = folder_count(app.files, PARALLEL[0])[0]
+    # parts the same as the meter below them
+    done_tr = translation(app)
     return {
         "start": done[0]["date"] if done else "",
         "books": books,
-        "parts": sum(b["done"] for b in status(app)),
+        "parts": done_tr["done"],
+        "translation": done_tr,
         "events": done[::-1],
         "next": events[len(done) :],
     }
+
+
+# words of a file, by (path, mtime): the Timeline
+# counts them again only for a changed file
+WORDS = {}
+
+
+def words_in(path):
+    key = (str(path), os.stat(path).st_mtime_ns)
+    if key not in WORDS:
+        with open(path, encoding="utf-8") as f:
+            WORDS[key] = len(f.read().split())
+    return WORDS[key]
+
+
+def translation(app):
+    """How much of grabar/ on the shelf is
+    translated, as translation() in nxgir_limits.py
+    counts it (the Statistics page): parts and words,
+    the Bible left out."""
+    out = dict(parts=0, done=0, words=0, done_words=0)
+    top = PARALLEL[0] + "/"
+    for name, _, path in app.files:
+        if not name.startswith(top) or name.startswith(
+            top + "bible/"
+        ):
+            continue
+        words = words_in(path)
+        done = bool(app.parallel(name))
+        out["parts"] += 1
+        out["done"] += done
+        out["words"] += words
+        out["done_words"] += words * done
+    return out
 
 
 def blog(app):
@@ -517,11 +559,11 @@ def book_cards(app, lang=None):
                 v,
             )
             if cid != b["id"]:
-                to = "#/" + a["folder"].join(["b/", ""])
+                to = "/" + a["folder"].join(["b/", ""])
             elif b["parts"] > 1:
-                to = "#/b/" + b["first"].rpartition("/")[0]
+                to = "/b/" + b["first"].rpartition("/")[0]
             else:
-                to = "#/read/" + b["first"]
+                to = "/read/" + b["first"]
             people = b["with"] + [
                 {"id": who, "name": a["name"]}
             ]
@@ -763,9 +805,16 @@ def library(app):
     folder of parts ("title · n/N") or a single
     file; its name is the short one in LIBRARY.tsv,
     or its title. "done" counts the parts with a
-    translation (PARALLEL)."""
+    translation (PARALLEL), "translated" is the
+    newest date of theirs in TRANSLATIONS.tsv (or
+    ""). "kind" and "century"
+    are its card's (GROUPS in nxgir_authors.py; a
+    file of a grouped book, the Bible's, has its
+    group's), or None; "kinds" names the kinds."""
     top = PARALLEL[0] + "/"
     names = read_names(app.library)
+    kinds = book_kinds(app)
+    table = tr.read(app.translations)
     authors = {}
     for name, _, path in app.files:
         rest = name[len(top) :]
@@ -793,11 +842,22 @@ def library(app):
                 "first": name,
                 "parts": 0,
                 "done": 0,
+                "translated": "",
             },
         )
+        if "kind" not in b:
+            group = "/".join(b["id"].split("/")[:2])
+            b["kind"], b["century"] = kinds.get(
+                b["id"]
+            ) or kinds.get(group, (None, None))
         b["parts"] += 1
-        if app.parallel(name):
+        other = app.parallel(name)
+        if other:
             b["done"] += 1
+            e = tr.find(table, other[0]) or {}
+            b["translated"] = max(
+                b["translated"], e.get("date") or ""
+            )
     order = list(names)
 
     def place(who):
@@ -828,7 +888,42 @@ def library(app):
         # a page of its own, as the Bible's
         a["page"] = flat_author(app, PARALLEL[0], who)
         out.append(a)
-    return {"authors": out}
+    return {
+        "authors": out,
+        # the Bible last, as on the shelf
+        "kinds": sorted(
+            (
+                {"id": gid, "name": name}
+                for gid, name, _ in author_info.GROUPS
+            ),
+            key=lambda k: k["id"] == "bible",
+        ),
+    }
+
+
+def book_kinds(app):
+    """The kind (GROUPS) and the century of each
+    book with a card, by id, from its English card:
+    {id: (kind, century)}."""
+    if not app.authors:
+        return {}
+    out = {}
+    for cid, card in author_info.read_books(
+        app.authors
+    ).items():
+        en = next(
+            (
+                v
+                for v in card["versions"]
+                if v["lang"] == "en"
+            ),
+            card["versions"][0],
+        )
+        out[cid] = (
+            author_info.group_of(en["kind"]),
+            author_info.century_of(en["written"]),
+        )
+    return out
 
 
 # a group heading that is a range: ԳԼՈՒԽ Ա-Ե
@@ -881,11 +976,11 @@ def up_links(app, folder):
     [{label, to}]."""
     top, _, key = folder.partition("/")
     who = key.partition("/")[0]
-    up = [{"label": "Գրադարան", "to": "#/library"}]
+    up = [{"label": "Գրադարան", "to": "/library"}]
     if "/" not in key:
         return up
     flat = flat_author(app, top, who)
-    to = f"#/b/{top}/{who}" if flat else f"#/library/{who}"
+    to = f"/b/{top}/{who}" if flat else f"/library/{who}"
     # a book's co-authors before its author
     people = coauthors(app, key)
     up.append({"label": author_label(people), "to": to})
@@ -1028,6 +1123,53 @@ def bookmarks(app):
                 }
             )
     return {"items": items}
+
+
+def saved_all(app):
+    """Every bookmark and note, book by book (the
+    books read last first), for the Notes page:
+    {"books": [{"name", "title", "seen", "marks":
+    [{"pos", "line" (1-based), "text": the start of
+    its line}], "notes": [{"i": its index in
+    notes(), "pos", "line", "quote", "text",
+    "date"}]}]}. Only books on the shelf."""
+    st = app.state()
+    names = sorted(
+        st.books,
+        key=lambda k: -st.books[k].get("seen", 0),
+    )
+    books = []
+    for name in names:
+        marks = st.marks(name)
+        notes = st.notes(name)
+        if name not in app.paths or not (marks or notes):
+            continue
+        lines = book_text(app, name).splitlines()
+
+        def text_of(line):
+            text = lines[line] if line < len(lines) else ""
+            return quote(text.strip(), 90)
+
+        books.append(
+            {
+                "name": name,
+                "title": book_title(app, name),
+                "seen": st.books[name].get("seen", 0),
+                "marks": [
+                    {
+                        "pos": m,
+                        "line": m[0] + 1,
+                        "text": text_of(m[0]),
+                    }
+                    for m in marks
+                ],
+                "notes": [
+                    dict(n, i=i, line=n["pos"][0] + 1)
+                    for i, n in enumerate(notes)
+                ],
+            }
+        )
+    return {"books": books}
 
 
 def book_text(app, name):
@@ -1484,6 +1626,8 @@ def get(app, route, query):
         return map_data(app)
     if route == "/api/bookmarks":
         return bookmarks(app)
+    if route == "/api/saved":
+        return saved_all(app)
     if route == "/api/recent":
         n = arg("n", "0")
         if not n.isdigit():
@@ -1529,6 +1673,36 @@ def post(app, route, body):
     if not isinstance(body, dict):
         raise ApiError(400, "send a JSON object")
     return POSTS[route](app, body)
+
+
+APP_RE = re.compile(r"<!-- app\b(.*?)<!-- /app -->", re.S)
+
+
+def app_scripts(web_dir=WEB_DIR):
+    """The scripts of the app, in the order
+    index.html loads them (between <!-- app -->
+    and <!-- /app -->; notes/app-js-split.md)."""
+    html = (Path(web_dir) / "index.html").read_text("utf-8")
+    m = APP_RE.search(html)
+    if not m:
+        raise ValueError("index.html: no <!-- app -->")
+    return re.findall(r'<script src="([^"?]+)["?]', m[1])
+
+
+LAZY_RE = re.compile(r"const LAZY = \{(.*?)\};", re.S)
+
+
+def lazy_scripts(web_dir=WEB_DIR):
+    """The scripts loaded when their page opens
+    (LAZY and need() in js/core.js), in its order."""
+    js = "\n".join(
+        (Path(web_dir) / n).read_text("utf-8")
+        for n in app_scripts(web_dir)
+    )
+    m = LAZY_RE.search(js)
+    if not m:
+        raise ValueError("no const LAZY in the scripts")
+    return re.findall(r'"([\w/.-]+\.js)"', m[1])
 
 
 def static_file(route, web_dir=WEB_DIR):

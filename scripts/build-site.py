@@ -2,7 +2,10 @@
 """Build the published, read-only copy of the web
 reader: plain files for GitHub Pages, no server.
 
-    scripts/build-site.py [--zip] [OUT]   (default: site/)
+    scripts/build-site.py [--zip] [--covers]
+        [--app DIR] [OUT]
+        (OUT: site/ by default; --covers: the covers
+        baked as files, scripts/bake-covers.py)
 
 It holds the pages of web/ and, under data/, the
 answers `nxgir web` would give, worked out once with
@@ -26,6 +29,12 @@ the same functions (nxgir_web.py):
     data/titles.json                each book's title,
         for /api/recent (the rest is in the browser)
     data/library.json               /api/library
+    data/popular.json               the most read
+        books, from the visit counter
+        (nxgir_popular.py); empty unless main()
+        counts them
+    data/visits.json                the counter's
+        numbers, for the page /visits (the same)
     data/volume/<folder>.json       /api/volume, for each
         folder two or more levels into grabar/ and
         ashkharhabar/
@@ -81,6 +90,10 @@ the whole site as one file to read with no network
         page
     download.json    its name and size, not in it
 
+With --app DIR, the same files go into DIR, the web
+folder of the Android app (app_copy(),
+app/README.md).
+
 The test texts of data/ and the user's own texts in
 interpretations/ are left out.
 
@@ -93,10 +106,12 @@ saved state on this computer goes into it.
 to main and publishes OUT.
 """
 
+import datetime as dt
 import hashlib
 import html as htm
 import importlib.util
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -113,10 +128,27 @@ sys.path.insert(0, str(HERE))
 
 import nxgir_limits as lim  # noqa: E402
 import nxgir_map as nm  # noqa: E402
+import nxgir_popular as pop  # noqa: E402
 import nxgir_web as web  # noqa: E402
 
+
+def _script(name):
+    """A script of scripts/ with a dash in its name,
+    as a module."""
+    path = HERE / f"{name}.py"
+    spec = importlib.util.spec_from_file_location(
+        name.replace("-", "_"), path
+    )
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+# the covers baked as files (--covers)
+BAKE = _script("bake-covers")
+
 # files the words are spread over, per language;
-# as BUCKETS in web/app.js
+# as BUCKETS in web/js/core.js
 BUCKETS = 256
 # marks a folder this script made, so it may be
 # emptied and made again
@@ -129,7 +161,6 @@ VERSIONED = (
     "style.css",
     "static.js",
     "i18n.js",
-    "app.js",
 )
 # GoatCounter (goatcounter.com): the site's code,
 # CODE.goatcounter.com, where the published copy
@@ -146,7 +177,7 @@ DESCRIBE = 155
 
 def bucket(w):
     """Which file a word is in: FNV-1a over its code
-    points; as bucket() in web/app.js."""
+    points; as bucket() in web/js/core.js."""
     x = 0x811C9DC5
     for ch in w:
         x = ((x ^ ord(ch)) * 0x01000193) & 0xFFFFFFFF
@@ -175,6 +206,8 @@ STATIC_JS = (
     "// the published copy: app.js reads data/\n"
     "window.NXGIR_STATIC = true;\n"
 )
+# the voice of reading aloud (scripts/fetch-tts.py)
+TTS_VOICE = "hy_AM-gor-medium.onnx"
 # the offline copy: a zip of the site (offline_zip())
 ZIP = "nxgir-site.zip"
 # the languages of the pages (LANGS in web/i18n.js),
@@ -187,6 +220,11 @@ NOT_OFFLINE = tuple(f"{x}/" for x in LANGS) + (
     "robots.txt",
     "sw.js",
     "offline.json",
+    # the sign-in (js/account.js) needs the network
+    "vendor/firebase/",
+    # reading aloud: the voice, 75 MB, fetched when
+    # first asked for (web/tts-worker.js)
+    "tts/",
 )
 # not saved by "Save for offline" either (sw.js)
 NOT_SAVED = NOT_OFFLINE + (
@@ -198,7 +236,9 @@ NOT_SAVED = NOT_OFFLINE + (
 )
 
 
-def pages(out, counter=GOATCOUNTER, download=False):
+def pages(
+    out, counter=GOATCOUNTER, download=False, covers=False
+):
     """The pages of web/, told to read the files, and
     where to count visits (counter: a GoatCounter
     code, or "").
@@ -230,6 +270,23 @@ def pages(out, counter=GOATCOUNTER, download=False):
             else ""
         )
         + 'window.NXGIR_SW = "sw.js";\n'
+        # the covers baked as files (bake_covers())
+        + (
+            f'window.NXGIR_COVERS = "{BAKE.FOLDER}/";\n'
+            if covers
+            else ""
+        )
+        # sign in (js/account.js): not in a copy read
+        # with no network (offline_static())
+        + "window.NXGIR_ACCOUNTS = true;\n"
+        # reading aloud, when the voice is there
+        # (scripts/fetch-tts.py; not in the app)
+        + (
+            "window.NXGIR_TTS = true;\n"
+            if (out / "tts" / TTS_VOICE).is_file()
+            else ""
+        )
+        + lazy_versions(out)
         + count,
         encoding="utf-8",
     )
@@ -239,21 +296,45 @@ def pages(out, counter=GOATCOUNTER, download=False):
     mark = 'const BUILD = "dev";'
     if mark not in sw:
         raise SystemExit("sw.js: no BUILD line")
-    (out / "sw.js").write_text(
-        sw.replace(mark, f'const BUILD = "{build}";'),
-        encoding="utf-8",
+    sw = sw.replace(mark, f'const BUILD = "{build}";')
+    scripts = web.app_scripts(out) + web.lazy_scripts(out)
+    mark = "const SCRIPTS = ["
+    i = sw.find(mark)
+    if i < 0:
+        raise SystemExit("sw.js: no SCRIPTS line")
+    j = sw.index("]", i)
+    sw = (
+        sw[:i]
+        + mark[:-1]
+        + json.dumps(scripts)
+        + sw[j + 1 :]
     )
+    (out / "sw.js").write_text(sw, encoding="utf-8")
     index = out / "index.html"
     html = index.read_text(encoding="utf-8")
-    tag = '<script src="app.js"></script>'
-    if tag not in html:
-        raise SystemExit("index.html: no app.js script")
+    mark = "<!-- app"
+    if mark not in html:
+        raise SystemExit("index.html: no <!-- app -->")
     html = html.replace(
-        tag, '<script src="static.js"></script>\n' + tag
+        mark, '<script src="static.js"></script>\n' + mark
     )
     index.write_text(versioned(html, out), "utf-8")
     # GitHub Pages: serve the files as they are
     (out / ".nojekyll").write_text("")
+
+
+def version(path):
+    """A short hash of a file's content: ?v= of it."""
+    return hashlib.sha256(path.read_bytes()).hexdigest()[
+        :10
+    ]
+
+
+def lazy_versions(out):
+    """The line of static.js with the version of each
+    script app.js loads later (need()): NXGIR_V."""
+    v = {n: version(out / n) for n in web.lazy_scripts(out)}
+    return f"window.NXGIR_V = {json.dumps(v)};\n"
 
 
 def versioned(html, out):
@@ -263,9 +344,8 @@ def versioned(html, out):
     app.js or theme.js would be broken. With a new
     name for each change the page and its files go
     together."""
-    for name in VERSIONED:
-        data = (out / name).read_bytes()
-        v = hashlib.sha256(data).hexdigest()[:10]
+    for name in VERSIONED + tuple(web.app_scripts(out)):
+        v = version(out / name)
         for attr in ("src", "href"):
             old = f'{attr}="{name}"'
             if old not in html:
@@ -285,13 +365,19 @@ def build(
     places=web.place_map.PLACES,
     authors=web.author_info.AUTHORS,
     zip_site=False,
+    counts=None,
+    covers=False,
 ):
     """Write the site for files [(name, size, path)],
     the events of timeline (timeline.tsv), the
     posts in blog (blog/) and the Features page
     (features/) into out; with zip_site, also the
-    site as one zip file (offline_zip()). Returns
-    (books, folders, words)."""
+    site as one zip file (offline_zip()); counts,
+    the visit counter's numbers for the ids of the
+    Library (popular()), or None for none; with
+    covers, the art of the covers baked as files
+    (scripts/bake-covers.py, needs node and
+    Playwright). Returns (books, folders, words)."""
     start = time.monotonic()
     out = Path(out)
     if out.exists():
@@ -303,7 +389,7 @@ def build(
         shutil.rmtree(out)
     out.mkdir(parents=True)
     (out / MARK).write_text("")
-    pages(out, download=zip_site)
+    pages(out, download=zip_site, covers=covers)
     data = out / "data"
     with tempfile.TemporaryDirectory() as tmp:
         # an empty state: positions stay at home
@@ -322,7 +408,16 @@ def build(
         write_json(
             data / "timeline.json", web.timeline(app)
         )
-        write_json(data / "library.json", web.library(app))
+        lib = web.library(app)
+        write_json(data / "library.json", lib)
+        books = {
+            b["id"]
+            for a in lib["authors"]
+            for b in a["books"]
+        }
+        counted = counts(books) if counts else pop.EMPTY
+        for name in pop.KEYS:
+            write_json(data / f"{name}.json", counted[name])
         write_json(data / "blog.json", web.blog(app))
         write_json(
             data / "features.json", web.features(app)
@@ -347,7 +442,7 @@ def build(
             )
         write_json(data / "map.json", web.map_data(app))
         # for the list of readings, which only has
-        # the names (recentHere() in app.js)
+        # the names (recentHere() in js/core.js)
         write_json(
             data / "titles.json",
             {
@@ -390,6 +485,9 @@ def build(
         data / "stats.json",
         stats(out, words, time.monotonic() - start),
     )
+    if covers:
+        n, size = BAKE.bake(out)
+        print(f"covers: {n}, {size / 1024:.0f} KB")
     offline_list(out)
     if zip_site:
         offline_zip(out)
@@ -432,15 +530,40 @@ def search_files(data, app):
             )
 
 
+def build_of(out):
+    """The build id, as static.js names it."""
+    return re.search(
+        r'NXGIR_BUILD = "(\w+)"',
+        (out / "static.js").read_text("utf-8"),
+    ).group(1)
+
+
+# the files the Library fetches first (libraryPage()
+# in js/covers.js, knownBooks() in js/cards.js,
+# data/titles.json in js/core.js): asked for by its
+# page with the page, not after all the scripts
+LIBRARY_DATA = ("library", "titles", "authors")
+
+
+def preloads(out, names):
+    """<link rel=preload> lines for data/<name>.json,
+    at the address json() in js/core.js asks for."""
+    if not names:
+        return ""
+    build = build_of(out)
+    return "".join(
+        '<link rel="preload" as="fetch" crossorigin'
+        f' href="data/{n}.json?b={build}">\n'
+        for n in names
+    )
+
+
 def offline_list(out):
     """offline.json: the build and every file the
     service worker keeps when asked to save the
     whole site, [path, bytes] (web/sw.js). The pages
     for search engines are not in it."""
-    build = re.search(
-        r'NXGIR_BUILD = "(\w+)"',
-        (out / "static.js").read_text("utf-8"),
-    ).group(1)
+    build = build_of(out)
     files = []
     for p in sorted(out.rglob("*")):
         rel = p.relative_to(out).as_posix()
@@ -452,43 +575,50 @@ def offline_list(out):
     )
 
 
+def offline_files(out):
+    """The files of the site that read with no
+    network, as (published path, file): the pages
+    and data, not the pages for search engines, the
+    zip, the worker or static.js (offline_static())."""
+    for p in sorted(out.rglob("*")):
+        rel = p.relative_to(out).as_posix()
+        if (
+            not p.is_file()
+            or rel in (ZIP, MARK, "static.js")
+            or rel == "download.json"
+            or rel.startswith(NOT_OFFLINE)
+        ):
+            continue
+        yield rel, p
+
+
+def offline_static(out):
+    """static.js of a copy read with no network: no
+    visit counter, worker or link to the zip."""
+    static = (out / "static.js").read_text("utf-8")
+    return "".join(
+        x
+        for x in static.splitlines(keepends=True)
+        if x.startswith(("//", "window.NXGIR_STATIC"))
+        or "NXGIR_BUILD" in x
+        or "NXGIR_V" in x
+    )
+
+
 def offline_zip(out):
     """The site as one file, ZIP, to read with no
-    network: the pages and data (not the pages for
-    search engines), a static.js with no visit
-    counter and no link to this file, and
-    scripts/offline/ (README.txt, serve.py: file://
-    cannot read the data files). The address and
-    size of the file go to download.json, which is
-    not in it."""
+    network (offline_files()), with scripts/offline/
+    (README.txt, serve.py: file:// cannot read the
+    data files). The address and size of the file go
+    to download.json, which is not in it."""
     base = "nxgir-site/"
     path = out / ZIP
     with zipfile.ZipFile(
         path, "w", zipfile.ZIP_DEFLATED, compresslevel=9
     ) as z:
-        for p in sorted(out.rglob("*")):
-            rel = p.relative_to(out).as_posix()
-            if (
-                not p.is_file()
-                or p == path
-                or rel == MARK
-                or rel == "static.js"
-                or rel.startswith(NOT_OFFLINE)
-            ):
-                continue
+        for rel, p in list(offline_files(out)):
             z.write(p, base + rel)
-        static = (out / "static.js").read_text("utf-8")
-        z.writestr(
-            base + "static.js",
-            "".join(
-                x
-                for x in static.splitlines(keepends=True)
-                if x.startswith(
-                    ("//", "window.NXGIR_STATIC")
-                )
-                or "NXGIR_BUILD" in x
-            ),
-        )
+        z.writestr(base + "static.js", offline_static(out))
         for p in sorted(
             (ROOT / "scripts/offline").iterdir()
         ):
@@ -496,6 +626,40 @@ def offline_zip(out):
     write_json(
         out / "download.json",
         {"file": ZIP, "bytes": path.stat().st_size},
+    )
+
+
+def app_copy(out, dest):
+    """The site for the Android app (app/README.md)
+    in dest, its web folder: what offline_zip() packs,
+    as files. dest is emptied first."""
+    if dest.exists():
+        shutil.rmtree(dest)
+    for rel, p in offline_files(out):
+        to = dest / rel
+        to.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(p, to)
+    (dest / "static.js").write_text(
+        offline_static(out), "utf-8"
+    )
+    for p in dest.rglob("*.html"):
+        p.write_text(
+            edge_to_edge(p.read_text("utf-8")),
+            "utf-8",
+        )
+
+
+def edge_to_edge(html):
+    """A page of the app: drawn under the status bar
+    and the gesture bar (viewport-fit=cover), whose
+    heights MainActivity gives (--app-top,
+    --app-bottom). Not on the site: Chrome on Android
+    would draw it under the gesture bar from the
+    first load, the tab bar behind it."""
+    return html.replace(
+        "initial-scale=1,",
+        "initial-scale=1, viewport-fit=cover,",
+        1,
     )
 
 
@@ -508,7 +672,7 @@ def page_path(name):
 def route_url(path):
     """The full address of the page at path: with a
     slash at the end, as GitHub Pages gives a folder.
-    Each part is %-escaped as in enc() of app.js."""
+    Each part is %-escaped as in enc() of js/core.js."""
     return f"{SITE}/{quote(path)}/" if path else SITE + "/"
 
 
@@ -530,7 +694,7 @@ def describe(lines, n=DESCRIBE):
 
 def named(html):
     """Escaped HTML with each nxGir in the accent
-    color, as named() in app.js."""
+    color, as named() in js/core.js."""
     return html.replace(
         "nxGir", '<span class="nxgir">nxGir</span>'
     )
@@ -603,6 +767,24 @@ LISTS = {
             "nxGir — бесплатная библиотека и читалка"
             " книг на грабаре. Автор — Сергей Оганян"
             " вместе с Claude.",
+        ),
+    },
+    # its words are pv.* in web/i18n.js
+    "privacy": {
+        "hy": (
+            "Գաղտնիության քաղաքականություն",
+            "Ինչ է պահում Նախագիրը՝ կայքը և Android"
+            " հավելվածը, ձեր մասին։",
+        ),
+        "en": (
+            "Privacy policy",
+            "What nxGir, the site and the Android"
+            " app, keeps about you.",
+        ),
+        "ru": (
+            "Политика конфиденциальности",
+            "Что nxGir — сайт и приложение для"
+            " Android — хранит о вас.",
         ),
     },
 }
@@ -939,6 +1121,7 @@ def route_page(out, path, text, alt="", lang="hy", **kw):
         f'<link rel="canonical" href="{canon}">\n'
         + alt
         + head
+        + preloads(out, kw.get("preload", ()))
         + "</head>",
         1,
     )
@@ -965,8 +1148,9 @@ def blog_block(block, lang="hy"):
     """One block of a blog post as HTML."""
     kind, text, *alt = block
     if kind == "link":
-        # "#/3d/id" is the page /<lang>/3d/id
-        href = route_url(f"{lang}/{alt[0][2:]}")
+        # "/3d/id" is the page /<lang>/3d/id
+        page = alt[0].removeprefix("/")
+        href = route_url(f"{lang}/{page}")
         return (
             f'<p><a href="{htm.escape(href)}">'
             f"{named(htm.escape(text))}</a></p>"
@@ -1005,7 +1189,7 @@ def blog_block(block, lang="hy"):
 def post_byline(date, lang):
     """The line over a post's text: its date and its
     author, linked to the About page (postMeta() in
-    app.js)."""
+    js/blog.js)."""
     return (
         f'<p><time datetime="{date}">{date}</time> · '
         f'<a rel="author" href="/{lang}/about/">'
@@ -1128,7 +1312,7 @@ def feature_pages(out, app):
 
 
 # the title and the first words of the Map page, in
-# each language (MAP_UI in app.js)
+# each language (MAP_UI in js/map.js)
 MAP_PAGE = {
     "hy": (
         "Քարտեզ",
@@ -1422,7 +1606,7 @@ def cards_page(out, app):
     esc = htm.escape
     body = []
     for c in web.book_cards(app, "hy")["books"]:
-        to = "hy/" + c["to"].removeprefix("#/")
+        to = "hy/" + c["to"].removeprefix("/")
         who = " · ".join(p["name"] for p in c["authors"])
         body.append(
             f'<h2><a href="/{esc(to)}/">'
@@ -1490,6 +1674,7 @@ def author_page(out, app, author, books, ids, names):
             [b["title"] for b in author["books"]],
         ),
         text="\n".join(body),
+        preload=LIBRARY_DATA,
         og_type="profile",
         kind="ProfilePage",
         ld={
@@ -1506,7 +1691,8 @@ def hub_pages(out, app, dirs):
     """The lists: hy/library/ (the authors and their
     books), hy/b/<folder>/ (volume_pages()), and in
     each language <lang>/blog/, <lang>/comics/,
-    <lang>/timeline/ and <lang>/about/. Returns
+    <lang>/timeline/, <lang>/about/ and
+    <lang>/privacy/. Returns
     [(path, title)]."""
     esc = htm.escape
     info = web.authors(app)
@@ -1551,6 +1737,7 @@ def hub_pages(out, app, dirs):
         text="<p>Grabar (Classical Armenian) books,"
         " by author, with Modern Armenian"
         " translations.</p>\n" + "\n".join(body),
+        preload=LIBRARY_DATA,
     )
     links = [("hy/library", "Library")] + more
     links.append(cards_page(out, app))
@@ -1612,18 +1799,19 @@ def hub_pages(out, app, dirs):
             alt=lang_alt("timeline"),
         )
         links.append((f"{lang}/timeline", title))
-    for lang in LANGS:
-        title, desc = LISTS["about"][lang]
-        route_page(
-            out,
-            f"{lang}/about",
-            lang=lang,
-            title=title,
-            desc=desc,
-            text=f"<p>{esc(desc)}</p>",
-            alt=lang_alt("about"),
-        )
-        links.append((f"{lang}/about", title))
+    for page in ("about", "privacy"):
+        for lang in LANGS:
+            title, desc = LISTS[page][lang]
+            route_page(
+                out,
+                f"{lang}/{page}",
+                lang=lang,
+                title=title,
+                desc=desc,
+                text=f"<p>{esc(desc)}</p>",
+                alt=lang_alt(page),
+            )
+            links.append((f"{lang}/{page}", title))
     return links
 
 
@@ -1984,6 +2172,21 @@ def stats(out, words, took, root=ROOT):
     return lim.stats(m, lim.history(), len(words))
 
 
+def popular(books):
+    """The most read of books (ids of the Library)
+    and the visit counter's numbers: counted by
+    GoatCounter with the token in
+    GOATCOUNTER_TOKEN, else those the site
+    published last (nxgir_popular.py)."""
+    return pop.counted(
+        books,
+        GOATCOUNTER,
+        os.environ.get("GOATCOUNTER_TOKEN", ""),
+        SITE,
+        dt.date.today(),
+    )
+
+
 def shelf_files():
     """The books, as the CLI finds them, without the
     test texts of data/ and interpretations/."""
@@ -2022,15 +2225,37 @@ def size(path):
 
 def main(argv):
     zip_site = "--zip" in argv
-    argv = [a for a in argv if a != "--zip"]
+    covers = "--covers" in argv
+    argv = [
+        a for a in argv if a not in ("--zip", "--covers")
+    ]
+    app = None
+    if "--app" in argv:
+        i = argv.index("--app")
+        app = Path(argv[i + 1])
+        del argv[i : i + 2]
     out = Path(argv[0]) if argv else ROOT / "site"
     books, dirs, words = build(
-        out, shelf_files(), zip_site=zip_site
+        out,
+        shelf_files(),
+        zip_site=zip_site,
+        counts=popular,
+        covers=covers,
     )
     print(
         f"{out}: {books} books, {dirs} folders,"
         f" {words} words, {size(out)}"
     )
+    most = json.loads(
+        (out / "data" / "popular.json").read_text()
+    )
+    print(
+        f"most read: {len(most['books'])} books,"
+        f" counted {most['fetched'] or 'never'}"
+    )
+    if app:
+        app_copy(out, app)
+        print(f"{app}: {size(app)}")
     return 0
 
 

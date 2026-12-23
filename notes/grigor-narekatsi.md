@@ -120,14 +120,120 @@ the Grabar `02.txt`)
   `[ՀԱ]`).
 - The unclear places listed above.
 
-## How to do the next part
+## Part 3
 
-Part 3 (`03.txt`, 1,795 lines) is next. Follow
-`TRANSLATION_GUIDE.md`: check the part boundaries,
-translate in chunks of 75 to 150 lines, one chapter
-at a time works well (the chapters are 50 to 250
-lines), and run the check after every chunk. Take
-care that a fragment line is not joined with the line
-after it: most slips in part 2 were two Grabar lines
-written as one. Keep the status `machine` until a
-person has reviewed it.
+Translated in full on 2026-12-06 by GPT-6 into modern
+Eastern Armenian. The Grabar and translation each have
+1,795 reader lines; blank-line positions match. All 21
+chapter markers (`[ՀԵ]` to `[ՂԵ]`, chapters 75 to 95)
+are copied exactly and the Contents entries match at
+the same line positions. Spelling is reformed (`և`).
+The translation is `machine` in
+`books/TRANSLATIONS.tsv`; no human or Grabar
+specialist has read it.
+
+The title is `Մատյան ողբերգության · 3/3`, following
+parts 1 and 2. The verse sections keep one fragment
+per line; sentences run across lines. The later sections
+include extended meditations on the wooden sounding
+instrument (`[ՂԲ]`) and the holy anointing oil, myron
+(`[ՂԳ]`), with biblical allusions and dense theological
+language.
+
+### Terms and readings for human review
+
+- `ժամահար` is rendered as `փայտե ժամահար` in the
+  title; check whether it denotes the wooden clapper or
+  sounding board used to call people to prayer.
+- The etymological explanation of `մյուռոն` and
+  `մեռ` in `[ՂԳ]`, parts `ԺԹ` and `Ի` (lines 1676
+  and 1678), is difficult; the translation follows
+  the source's wordplay and needs specialist review.
+- The long theological interpretation of myron
+  (`[ՂԳ]`) and the extended metaphors and biblical
+  references in `[ՂԲ]` deserve close review.
+- The marker `[ՁԴ ]` at line 957 has a space before
+  `]`; it is copied exactly.
+- The marker for chapter 87 at line 1130 reads
+  `[ԶԷ]`, not `[ՁԷ]`; it is copied as it is.
+- `Բելիար` is kept as a name. `Քեզ` and `Քո` for God
+  are capitalised, as in parts 1 and 2.
+
+## Status
+
+All three parts of the Book of Lamentations now have
+machine translations. No further part remains; all
+three drafts await human review.
+
+## Գանձեր և տաղեր (Գրիգոր Նարեկացի)
+
+Source: Digilib book 3052, `Գանձեր եւ Տաղեր`, one Grabar part:
+`books/grabar/grigor-narekatsi/2-gandzer-tagher/01.txt`.
+The collection is attributed to Grigor Narekatsi by Digilib;
+this is the catalogue's attribution, not an independent
+authentication of every poem.
+
+### Part 1
+
+Translated in full on 2026-12-02 by GPT-6 into modern
+Eastern Armenian. The Grabar and translation each have
+2,327 reader lines; blank-line positions match. The
+reader's Contents extraction gives 36 entries in both
+files at the same line positions. The translation is
+recorded as `machine` in `books/TRANSLATIONS.tsv`.
+It has not been reviewed by a human or a Grabar specialist.
+
+The collection contains 31 principal numbered headings
+from Ա to ԼԱ, alongside subheadings (including Էա, Էբ,
+and ԺԹա) and a separate `Գանձեր` heading. It includes
+hymns and songs on the Resurrection, Nativity, the
+Presentation, Lazarus, Ascension, the Holy Spirit,
+the Church, the Holy Cross, Vardavar and the Dormition,
+as well as homilies on the Nativity, John the Baptist,
+the Holy Spirit, the Church, the Transfiguration,
+and the apostles.
+
+The translation keeps the source's repeated title lines,
+poetic repetitions, and line breaks. One Grabar line has
+unusual punctuation: line 783 ends in `։,` (a full stop
+followed by a comma). The source also has apparent
+transcription or typing irregularities in headings,
+including `ԵԿԵՂԵՑԻՈ8` at line 746 and unusual spellings
+in some headings; these have not been silently changed
+in the Grabar file.
+
+### Terms and readings for human review
+
+- Poetic and rare vocabulary in the opening hymns:
+  `խոլրձան`, `կորնկան`, `սամիք`, `ապրիշիմ`,
+  and `սամոտիք`.
+- Difficult or possibly corrupted forms in later songs:
+  `քաոադեան`, `նշդարենի`, `ստղի-հտղի`,
+  `կարկեհան`, and `հազրէվարդին`.
+- Biblical and place names in the songs and homilies,
+  including Saba, Edom, Bethany, Bethel, Gethsemane,
+  Hermon, Tabor, and Carmel, should be checked against
+  a reliable edition.
+- The long theological passages on the Trinity,
+  Incarnation, Eucharist, and the nature of the Church
+  need specialist review. Some poetic metaphors and
+  compressed constructions have more than one possible
+  reading; the draft gives a best-effort rendering rather
+  than a critical-edition interpretation.
+
+### Points for human review
+
+- Compare the complete collection against a scholarly
+  edition, especially where the Grabar appears garbled
+  or contains unusual compounds and phonetic wordplay.
+- Review the repeated and parallel refrain lines: keep
+  their repetitions and confirm that each fragment is
+  interpreted in context.
+- Check the many biblical allusions and names in the
+  Nativity, Lazarus, Ascension, Transfiguration and
+  Dormition sections.
+- Check the headings with unusual source spellings and
+  verify that the modern Armenian titles accurately
+  describe the corresponding songs and homilies.
+- The translation is a machine draft, not a reviewed
+  scholarly translation.

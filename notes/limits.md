@@ -14,7 +14,7 @@ builds the Pages site in a temporary folder (about a
 quarter of a minute today).
 
 The same numbers are on the **Statistics** page of
-the web reader (`#/stats`, linked under the shelf
+the web reader (`/stats`, linked under the shelf
 and from the Timeline). On the Pages site they are
 measured at every publish, with the site's real size
 and build time; the git history is the last size in
@@ -107,6 +107,53 @@ the latest main-branch additions and the Sargis Pitsak
 translation: 292 book files, 54.1 MB of text; the site
 321.9 MB (31%); git 86.0 MB (8%); the build 65 s
 (11%). The largest part is unchanged (35%).
+
+On 2026-12-02 (commit d4034fb, after the translations
+of Narekatsi's Gandzer ev Tagher and the other parts
+merged on 2026-12-01 and 12-02): 310 book files (18
+more), 52.2 MB of text; the site 310.3 MB (30%); git
+94.9 MB (9%); the build 73 s (12%). 69 of the 235
+Grabar parts (the Bible left out) are translated, 23%
+of the words. The largest part is unchanged (35%).
+Later that day (commit db1a087, after Matthew of
+Edessa's Patmutiun: its Grabar cut into sentence lines
+and its four parts translated): 314 book files, 53.1 MB
+of text; the site 313.9 MB (31%); git 95.9 MB (9%); the
+build 67 s (11%). 73 of 235 parts translated, 25% of the
+words.
+Then (working tree on aa14084, after the Syriac
+Chronicle of Edessa and its translation, and the
+Syriac font, 17 KB): 316 book files, 53.1 MB of text;
+the site 314.5 MB (31%); git 96.0 MB (9%); the build
+78 s (13%). 74 of 236 parts translated, 25% of the
+words. The largest part is unchanged (35%).
+On 2026-12-06 (on 7b13d8b, with the third and last
+part of Narekatsi's Matean in translation): 322 book
+files, 54.5 MB of text; the site 321.3 MB (31%); git
+107.1 MB (10%); the build 74 s (12%). 80 of 236 parts
+translated, 28% of the words. The largest part is
+Knik havatoy 02 (360 KB, 35%).
+On 2026-12-16 (on 1ab1cece, with Tovma Metsopetsi's
+History in translation): 335 book files, 57.8 MB of
+text; the site 334.9 MB (33%); git 91.1 MB (9%); the
+build 94 s (16%). 93 of 236 parts translated, 35% of
+the words. The largest part is unchanged (35%).
+
+Since 2026-12-02 `limits.tsv` also records the
+translation: `tr_parts` and `tr_words`, the parts and
+words of `books/grabar/` with a translation at the same
+path in `books/ashkharhabar/`, and `grabar_words`, all
+its words (the Bible left out in both, as on the
+Statistics page's meter). `check-limits.py` prints them
+as the `words` row, and the History table on the
+Statistics page shows the words and their share. The
+older rows were filled in from each row's commit, counted
+the same way; 2026-11-13 (`3859010`, no longer in the
+history) stays empty. The share falls when Grabar books
+come in faster than translations (from 32% on 11-14 to
+17% on 11-19, while the Grabar text doubled), and
+rises again with the translations of 12-01 and 12-02
+(23%).
 
 Since 29dc9cf (2026-11-14): the site fell from 116 MB
 to 104 MB because the zip of the site is no longer
@@ -201,7 +248,7 @@ out: a translated part adds about 250 KB.
   about 15 s.
 - [x] Run `check-limits.py --site --record` after
   each new book or every few translated parts, and
-  compare with the line above (last run 2026-12-01).
+  compare with the line above (last run 2026-12-02).
 - [ ] When the site passes 50% (500 MB): look at
   the word lookups first (only the words of the
   books, fewer or smaller buckets), then at the book

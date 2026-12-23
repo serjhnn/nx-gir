@@ -5,13 +5,18 @@
 As soon as possible: a text-to-speech engine, so the
 reader can read a part aloud.
 
-- [ ] Pick an engine (offline first; Grabar and
-  Armenian voices) and note the choice here.
-- [ ] A first working version in the reader.
+- [x] Pick an engine: Piper's Armenian voice,
+  run in the browser (`notes/tts.md`). OhanTTS was
+  looked at: 3.3 GB, needs a GPU, non-commercial.
+- [x] A first working version in the reader
+  (`nxgir web`; Ashkharhabar only).
+- [ ] The published site and the app: the plan in
+  `notes/tts.md`.
+- [ ] Grabar: no voice reads it yet.
 
 ## About page
 
-Done: `/about` (`aboutPage()` in `web/app.js`, keys
+Done: `/about` (`aboutPage()` in `web/js/news.js`, keys
 `ab.*` in `web/i18n.js`), linked from the footer and
 from the author's name there.
 
@@ -56,3 +61,18 @@ Not sure it pays; measure first.
   when `window.Worker` is missing or fails.
 - [ ] Add the file to `offline_list()` and `sw.js`;
   check the CSP allows `worker-src 'self'`.
+
+## Foreign literature
+
+Idea (2026-12-09): books by foreign authors in
+Armenian, beside the Armenian ones. First wish: the
+Brothers Grimm (Գրիմ եղբայրներ), the user's favourite.
+
+- [ ] Find Armenian translations of the Grimms' tales
+  that are free to use (old Grabar or Ashkharhabar
+  editions, public domain); note them in `sources/`.
+- [ ] Decide how the Library shows them: a part of
+  its own ("Foreign literature") or among the rest.
+- [ ] Add the Grimms first, with all a new book needs
+  (Contents, `LIBRARY.tsv`, Timeline, limits).
+- [ ] Then other authors worth having.

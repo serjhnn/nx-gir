@@ -7,6 +7,8 @@ the engine's confidence give the triage numbers: how
 much text must be re-read to catch how many errors.
 """
 
+import bisect
+import re
 from collections import Counter
 from dataclasses import dataclass, field
 
@@ -76,6 +78,59 @@ def score_page(page_no, words, ref):
     for n, (idx, _) in enumerate(pairs):
         res.flags.append((words[idx].conf, n not in bad))
     return res
+
+
+def mark_score(words, ref, mark):
+    """(found, extra, missed): words with the mark.
+
+    The comparison key leaves the mark out, so the page
+    is aligned as for the CER; each OCR word is matched
+    to the typed word most of its letters align with.
+    A marked OCR word on a marked typed word is found,
+    on an unmarked one extra; a marked typed word that
+    no marked OCR word matches is missed.
+    """
+    pairs = word_keys(words)
+    text = "".join(k for _, k in pairs)
+    span = ref.locate(text) if len(text) >= 20 else None
+    if span is None:
+        return None
+    window = ref.text[span[0] : span[1]]
+    items, start, end = metrics.ops(text, window, True)
+    if end <= start:
+        return None
+    lo = ref.orig[span[0] + start]
+    hi = ref.orig[span[0] + end - 1] + 1
+    toks = list(re.finditer(r"\S+", ref.raw[lo:hi]))
+    starts = [lo + t.start() for t in toks]
+    marked = {
+        i for i, t in enumerate(toks) if mark in t.group()
+    }
+    owner = []
+    for n, (_, k) in enumerate(pairs):
+        owner.extend([n] * len(k))
+    links = {}
+    a, b = 0, span[0] + start
+    for op, _, _ in items:
+        if op in "=~":
+            r = bisect.bisect_right(starts, ref.orig[b]) - 1
+            links.setdefault(owner[a], Counter())[r] += 1
+        if op != "+":
+            a += 1
+        if op != "-":
+            b += 1
+    found, extra, hit = 0, 0, set()
+    for n, (idx, _) in enumerate(pairs):
+        if mark not in words[idx].text:
+            continue
+        best = links.get(n)
+        r = best.most_common(1)[0][0] if best else None
+        if r in marked:
+            found += 1
+            hit.add(r)
+        else:
+            extra += 1
+    return found, extra, len(marked - hit)
 
 
 def triage(results, thresholds=(50, 60, 70, 80, 90)):

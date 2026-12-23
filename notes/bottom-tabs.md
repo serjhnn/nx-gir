@@ -10,7 +10,7 @@ reader (no bar):
 ![built](bottom-tabs/built-pages.jpg)
 
 Code: `TABS`, `MORE`, `tabFor()`, `tabBar()` in
-`web/app.js`; `.tabbar` at the end of `web/style.css`.
+`web/js/home.js`; `.tabbar` at the end of `web/style.css`.
 Below is the original plan.
 
 ## Why
@@ -43,10 +43,10 @@ Reader (right: word panel open, bar visible). See
 
 | Tab | Icon | Goes to | Active on |
 | --- | --- | --- | --- |
-| Գրադարան | book | `#/library` | `#/`, `library`, `b/`, `f/` |
-| Բլոգ | pen | `#/blog` | `blog/*`, `comics/*` |
-| Քարտեզ | map | `#/map` | `map/*` |
-| Որոնում | search | `#/search` | `search` |
+| Գրադարան | book | `/library` | `/`, `library`, `b/`, `f/` |
+| Բլոգ | pen | `/blog` | `blog/*`, `comics/*` |
+| Քարտեզ | map | `/map` | `map/*` |
+| Որոնում | search | `/search` | `search` |
 | Ավելին | menu | opens a sheet | the rest |
 
 "Ավելին" (More) opens a sheet from the bottom with the
@@ -57,7 +57,7 @@ of the top page (`headerMenu()`), which then is not
 needed on a phone.
 
 Open question for the user: is Search better than
-Readings (`#/recent`, "continue where I stopped") as
+Readings (`/recent`, "continue where I stopped") as
 the fourth tab? Search already has a box at the top of
 every page, so Readings may be the more useful tab.
 
@@ -82,8 +82,9 @@ All in `web/`, no build step, no inline styles (CSP).
    `body { padding-bottom }` equal to the bar so the
    footer is never covered, `min-height: 52px` touch
    targets, accent for the active tab. Only under
-   `@media (max-width: 40rem)`; on wide screens the
-   header stays as it is. Works in light, dark and
+   `@media (max-width: 59.9375rem)`, phones and
+   tablets: from 60rem the side menu (`sideNav()`)
+   takes its place. Works in light, dark and
    black themes with the existing variables.
 4. Things at the bottom that must move up by the
    bar's height (a `--tabbar` variable): the word

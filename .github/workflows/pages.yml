@@ -1,5 +1,6 @@
 # Publish the read-only web reader to GitHub Pages on
-# every push to main (scripts/build-site.py).
+# every push to main (scripts/build-site.py), or by
+# hand (workflow_dispatch). No daily schedule.
 # Turn it on once in the repository: Settings, Pages,
 # Source: GitHub Actions.
 name: pages
@@ -21,7 +22,9 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # Playwright (the covers, below) supports this
+    # Ubuntu; not yet ubuntu-latest (26.04)
+    runs-on: ubuntu-24.04
     steps:
       # the whole history: the dates of the sitemap are
       # those of the last commit of each file
@@ -31,7 +34,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python3 scripts/build-site.py site
+      # the covers are baked by the site's own code in
+      # a browser (scripts/bake-covers.py, --covers)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: |
+          npm install --no-save --prefix scripts \
+            playwright@1.55.0
+          scripts/node_modules/.bin/playwright install \
+            --with-deps chromium
+      # reading aloud: the voice and ONNX Runtime
+      # Web (75 MB, not in git), kept between runs
+      - uses: actions/cache@v4
+        with:
+          path: web/tts
+          key: tts-${{ hashFiles('scripts/fetch-tts.py') }}
+      - run: python3 scripts/fetch-tts.py
+      # the token reads the visit counter's numbers
+      # (repository secret); without it the build
+      # keeps the list published last
+      - run: python3 scripts/build-site.py --covers site
+        env:
+          GOATCOUNTER_TOKEN: >-
+            ${{ secrets.GOATCOUNTER_TOKEN }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

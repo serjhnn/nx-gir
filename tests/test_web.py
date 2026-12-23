@@ -1,10 +1,14 @@
 import http.client
 import json
+import math
 import re
+import shutil
+import subprocess
 import threading
 
 import nxgir_web as web
 import pytest
+from conftest import few, web_js
 from nxgir_web import ApiError, App
 
 
@@ -177,6 +181,27 @@ def test_bookmarks_of_all_books(app):
     assert [x["line"] for x in items] == [1, 2]
     assert items[0]["name"] == name
     assert items[1]["text"] == "Եւ Բանն էր առ ա՟ծ։"
+
+
+def test_saved_all_books(app):
+    assert web.get(app, "/api/saved", {}) == {"books": []}
+    name = "grabar/john.txt"
+    for pos in ([1, 1], [0, 0]):
+        web.post(
+            app, "/api/mark", {"name": name, "pos": pos}
+        )
+    web.post(
+        app,
+        "/api/note",
+        {"name": name, "pos": [1, 2], "text": "a note"},
+    )
+    (b,) = web.get(app, "/api/saved", {})["books"]
+    assert b["name"] == name
+    assert [m["line"] for m in b["marks"]] == [1, 2]
+    assert b["marks"][1]["text"] == "Եւ Բանն էր առ ա՟ծ։"
+    (n,) = b["notes"]
+    assert n["i"] == 0 and n["line"] == 2
+    assert n["text"] == "a note" and n["quote"]
 
 
 def test_book_position_and_sentences(app):
@@ -408,7 +433,7 @@ def test_fonts_are_there():
 
 
 def test_fonts_match_app_js():
-    js = web.static_file("/app.js").read_text()
+    js = web_js()
     names = re.search(
         r"const FONTS = \[([^\]]*)\]", js
     ).group(1)
@@ -531,8 +556,33 @@ def test_dzeragir_thin_font():
         assert ink(thin, ch) < 0.85 * ink(reg, ch), ch
 
 
+def test_own_fonts_side_bearings():
+    """Our fonts (scripts/render-font.py, save()):
+    each glyph's lsb is its left edge, as the
+    OpenType spec asks. Browsers ignore it for CFF,
+    but other apps, and a .ttf made from the font,
+    move the glyph to sit there: with 0, a letter
+    with a tail to the left (յ, ք) ran into the one
+    before."""
+    pytest.importorskip("brotli")
+    ttlib = pytest.importorskip("fontTools.ttLib")
+    for n in ("bolorgir", "dzeragir", "dzeragirthin"):
+        f = ttlib.TTFont(
+            web.static_file(f"/fonts/{n}-400-normal.woff2")
+        )
+        top = f["CFF "].cff.topDictIndex[0]
+        cs = top.CharStrings
+        bad = []
+        for g in f.getGlyphOrder():
+            b = cs[g].calcBounds(cs)
+            want = math.floor(b[0]) if b else 0
+            if f["hmtx"][g][1] != want:
+                bad.append(g)
+        assert not bad, (n, bad[:5])
+
+
 def js_key(w):
-    """wordKey() in web/app.js."""
+    """wordKey() in web/js/reader.js."""
     return (
         w.lower()
         .translate(str.maketrans("", "", "՛՜՞'’"))
@@ -552,10 +602,8 @@ def test_js_word_key_matches_normalize():
                 words.update(WORD_RE.findall(text))
     assert words
     bad = [w for w in words if js_key(w) != normalize(w)]
-    assert bad == []
-    assert "wordKey" in web.static_file(
-        "/app.js"
-    ).read_text(encoding="utf-8")
+    assert not bad, few(bad)
+    assert "wordKey" in web_js()
 
 
 # -- editing interpretations --
@@ -917,7 +965,19 @@ def test_library(tmp_path):
         "ann/1-book/\tՔարոզ\nbible\tԱստվածաշունչ\n",
         encoding="utf-8",
     )
-    app = App(files, tmp_path / "s.json", library=names)
+    tsv = tmp_path / "TRANSLATIONS.tsv"
+    tsv.write_text(
+        "ashkharhabar/ann\tmachine\t\t2026-11-01\n"
+        "ashkharhabar/ann/1-book/02.txt\tmachine"
+        "\t\t2026-12-06\n",
+        encoding="utf-8",
+    )
+    app = App(
+        files,
+        tmp_path / "s.json",
+        library=names,
+        translations=tsv,
+    )
     got = web.get(app, "/api/library", {})["authors"]
     # authors in the order of LIBRARY.tsv, then the
     # ones not listed
@@ -934,6 +994,10 @@ def test_library(tmp_path):
             "first": d + "01.txt",
             "parts": 2,
             "done": 1,
+            # its newest translated part's date
+            "translated": "2026-12-06",
+            "kind": None,
+            "century": None,
             "with": [],
         },
         # no short name: its first line
@@ -944,6 +1008,9 @@ def test_library(tmp_path):
             "first": "grabar/ann/2-poem.txt",
             "parts": 1,
             "done": 0,
+            "translated": "",
+            "kind": None,
+            "century": None,
             "with": [],
         },
     ]
@@ -1141,7 +1208,7 @@ def test_volume(tmp_path):
     ]
     # an author with part-books: no page of its own,
     # the author on the Library page
-    assert got["up"][1]["to"] == "#/library/ann"
+    assert got["up"][1]["to"] == "/library/ann"
     # single files: groups, a short name as the title,
     # and the author has a page
     bib = web.volume(app, "grabar/bib")
@@ -1153,12 +1220,12 @@ def test_volume(tmp_path):
         bib["groups"][0]["parts"][0]["title"] == "Մատթէոս"
     )
     assert bib["up"] == [
-        {"label": "Գրադարան", "to": "#/library"}
+        {"label": "Գրադարան", "to": "/library"}
     ]
     nt = web.volume(app, "grabar/bib/nt")
     assert nt["up"][1] == {
         "label": "Բիբլիա",
-        "to": "#/b/grabar/bib",
+        "to": "/b/grabar/bib",
     }
     # the book page links up from a part too
     two = web.parts(app, d + "02.txt")
@@ -1189,19 +1256,19 @@ def test_shelf_crumbs(tmp_path):
     d = "grabar/ann/1-book"
     # an author of single files has a page of its own
     bib = web.shelf_crumbs(app, "grabar/bib/nt/mt.txt")
-    assert bib[0][1]["to"] == "#/b/grabar/bib"
+    assert bib[0][1]["to"] == "/b/grabar/bib"
     got = web.shelf_crumbs(app, d)
     assert got == (
         [
             {
                 "label": "grabar",
                 "folder": "grabar",
-                "to": "#/f/grabar",
+                "to": "/f/grabar",
             },
             {
                 "label": "Աննա",
                 "folder": "grabar/ann",
-                "to": "#/f/grabar/ann",
+                "to": "/f/grabar/ann",
             },
         ],
         "Գիրքը",
@@ -1258,37 +1325,29 @@ def test_part_title():
     assert web.part_title([]) == ""
 
 
-def test_report_url(tmp_path):
-    """reportUrl() in web/app.js builds the issue."""
-    import shutil
-    import subprocess
-
+def test_report_text(tmp_path):
+    """reportText() in web/js/reader.js: the chat
+    an error report starts from the reader."""
     node = shutil.which("node")
     if not node:
         pytest.skip("no node")
-    src = web.static_file("/app.js").read_text(
-        encoding="utf-8"
-    )
+    src = web_js()
     code = src[
         src.index("// REPORT-START") : src.index(
             "// REPORT-END"
         )
     ]
     js = (
-        'const ISSUES = "https://x/issues/new";\n'
-        'const CONTACT = ["a", "b.c"];\n'
-        + code
-        + "\nconst a = reportUrl({name:"
-        ' "ashkharhabar/b/01.txt", par: "grabar/b/01.txt",'
-        ' line: 3, quote: "ab\\ncd", fix: "x y",'
-        ' comment: "", link: "https://x/#/r"});\n'
-        "const b = reportUrl({name: 'grabar/b/01.txt',"
-        " line: 4, quote: 'q'.repeat(900), fix: '',"
-        " comment: 'c', link: 'l'});\n"
-        "const c = reportMail({name: 'grabar/b/01.txt',"
-        " line: 4, quote: 'q w', fix: 'x&y', comment: '',"
-        " link: 'l'});\n"
-        "console.log(JSON.stringify([a, b, c]));"
+        code + "\nconst a = reportText({name:"
+        ' "ashkharhabar/b/01.txt", book: "B",'
+        ' line: 3, where: "line 3",'
+        ' quote: "ab\\ncd", fix: "x y",'
+        ' comment: "", cc: "CC BY-SA"});\n'
+        "const b = reportText({name: 'grabar/b/01.txt',"
+        " line: 4, where: 'line 4',"
+        " quote: 'q'.repeat(900), fix: '',"
+        " comment: 'c', cc: 'CC BY-SA'});\n"
+        "console.log(JSON.stringify([a, b]));"
     )
     f = tmp_path / "t.js"
     f.write_text(js, encoding="utf-8")
@@ -1297,24 +1356,20 @@ def test_report_url(tmp_path):
     )
     assert out.returncode == 0, out.stderr
     import json
-    from urllib.parse import parse_qs, urlparse
 
-    a, b, mail = json.loads(out.stdout)
-    a, b = (parse_qs(urlparse(u).query) for u in (a, b))
-    m = urlparse(mail)
-    assert m.scheme == "mailto" and m.path == "a@b.c"
-    mq = parse_qs(m.query)
-    assert "line 4" in mq["subject"][0]
-    assert "x&y" in mq["body"][0]
-    assert a["labels"] == ["translation"]
-    assert "line 3" in a["title"][0]
-    assert "> ab cd" in a["body"][0]
-    assert "CC BY-SA" in a["body"][0]
-    assert "x y" in a["body"][0]
-    assert b["labels"] == ["grabar-text"]
-    assert "CC BY-SA" not in b["body"][0]
-    assert "q" * 601 not in b["body"][0]
-    assert "**Comment:**" in b["body"][0]
+    a, b = json.loads(out.stdout)
+    assert a["tr"] and not b["tr"]
+    assert a["title"] == "B, line 3"
+    # no book's name: its file
+    assert b["title"] == "grabar/b/01.txt, line 4"
+    assert a["text"].startswith("«ab cd»")
+    assert "→ x y" in a["text"]
+    assert "books/ashkharhabar/b/01.txt:3" in a["text"]
+    assert "CC BY-SA" in a["text"]
+    assert "CC BY-SA" not in b["text"]
+    assert "q" * 601 not in b["text"]
+    assert "\n\nc\n\n" in b["text"]
+    assert "→" not in b["text"]
 
 
 def test_status_leaves_out_short_shirakatsi_works(tmp_path):
@@ -1331,16 +1386,88 @@ def test_status_leaves_out_short_shirakatsi_works(tmp_path):
     assert got == ["grabar/anania-shirakatsi/15-c"]
 
 
-def test_tab_bar_covers_the_menu():
-    """Every MENU page is a tab or in the More sheet
-    (TABS and MORE in web/app.js)."""
-    js = web.static_file("/app.js").read_text()
+# -- the app's scripts (notes/app-js-split.md) --
 
-    def links(name):
-        start = js.index(f"const {name} = [")
-        end = js.index("\n];", start)
-        return set(
-            re.findall(r'\["(#/\w+)"', js[start:end])
-        )
 
-    assert links("MENU") <= links("TABS") | links("MORE")
+def test_app_scripts():
+    names = web.app_scripts()
+    assert names and names[-1] == "app.js"
+    for n in names:
+        assert web.static_file("/" + n), n
+    assert "i18n.js" not in names
+    lazy = web.lazy_scripts()
+    assert lazy == [
+        "js/search.js",
+        "js/map.js",
+        "js/visits.js",
+        "js/account.js",
+        "js/notes.js",
+        "js/blog.js",
+        "js/stats.js",
+        "js/admin.js",
+        "js/visits-fb.js",
+        "js/tts.js",
+        "js/me.js",
+        "js/chat.js",
+    ]
+    for n in lazy:
+        assert web.static_file("/" + n), n
+        assert n not in names
+
+
+TOP_NAME = re.compile(
+    r"^(?:async\s+)?(?:function\*?|const|let|class)"
+    r"\s+(\w+)",
+    re.M,
+)
+
+
+def test_no_name_in_two_scripts():
+    """Classic scripts share one scope: a name
+    declared in two of them stops the second one (a
+    function: the last one wins, in one file too)."""
+    seen = {}
+    twice = []
+    for n in web.app_scripts() + web.lazy_scripts():
+        text = web.static_file("/" + n).read_text("utf-8")
+        for name in TOP_NAME.findall(text):
+            if name in seen:
+                twice.append(f"{name} ({seen[name]}, {n})")
+            seen[name] = n
+    assert not twice, few(twice)
+
+
+def test_load_order():
+    """Code that runs at load uses only what is
+    defined before it (scripts/check-load-order.js):
+    the scripts can be split and loaded in order."""
+    if not shutil.which("node"):
+        pytest.skip("no node")
+    js = web.ROOT / "scripts" / "check-load-order.js"
+    names = web.app_scripts() + ["--"]
+    names += web.lazy_scripts()
+    files = [
+        n if n == "--" else str(web.WEB_DIR / n)
+        for n in names
+    ]
+    r = subprocess.run(
+        ["node", str(js), *files],
+        capture_output=True,
+        text=True,
+    )
+    if r.returncode == 2:
+        pytest.skip("no typescript")
+    assert r.returncode == 0, r.stdout[-2000:]
+
+
+def test_pages_are_paths_not_hashes():
+    """A page is named by its path, "/library"
+    (setRoute() in js/core.js); "#/library" is only
+    an old link, read once at start."""
+    hashed = re.compile(r"""(^|[\s"'`(])#\\?/""")
+    for line in web_js().splitlines():
+        if hashed.search(line):
+            assert "location.hash" in line, line
+    # check-pages.js opens old links on purpose (OLD)
+    mem = web.ROOT / "scripts" / "measure-memory.js"
+    assert '"#/' not in mem.read_text()

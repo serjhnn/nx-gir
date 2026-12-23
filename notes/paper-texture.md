@@ -1,7 +1,7 @@
 # The paper texture: what went wrong, what helped
 
 The papers (papyrus, parchment, vellum, candle;
-`PAPERS` in `app.js`, the colors and textures in
+`PAPERS` in `js/reader.js`, the colors and textures in
 `web/style.css`) draw a texture behind the text:
 noise from SVG filters (`feTurbulence`, data: URLs,
 no image files) in two or three layers, and a darker
@@ -106,9 +106,9 @@ cost is in blending several semi-transparent layers
 over the whole page, not only in the filter.
 Flattening them into one opaque picture does.
 
-### The fix: `bakePaper()` in `app.js`
+### The fix: `bakePaper()` in `js/reader.js`
 
-When a paper is set (`applyView()`), `app.js` reads
+When a paper is set (`applyView()`), `js/reader.js` reads
 the paper's `--paper-img` and `--paper-size`, draws
 the SVG layers once into a canvas, on the paper's
 `--bg`, bottom layer first, and sets the result (a

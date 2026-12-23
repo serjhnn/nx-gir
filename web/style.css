@@ -91,7 +91,7 @@
 
 /* -- the papers: a page like papyrus or an old
    book, picked in the text settings (PAPERS in
-   app.js, data-paper on <html>, which theme.js
+   js/reader.js, data-paper on <html>, which theme.js
    sets early, and on the samples in the list). A
    paper sets its own colors over the theme's, and
    its texture is the page's background, so it
@@ -260,6 +260,52 @@ radial-gradient(ellipse at center,
   --paper-size: 700px 700px, 175px 175px, auto;
 }
 
+/* a dark old book: a worn, browned page in the dark,
+   soft spots of age, a fine grain, darker edges */
+:root[data-paper="darkbook"],
+.paper-sample[data-paper="darkbook"] {
+  color-scheme: dark;
+  --bg: #221a12;
+  --surface: #2a2017;
+  --text: #dccba6;
+  --muted: #a8926d;
+  --rule: #3f3122;
+  --hover: #30251a;
+  --mark: #5b3d1f;
+  --accent: #c99a52;
+  --accent-ink: #d9b06c;
+  --on-accent: #221a12;
+  --panel: #33271b;
+  --panel-rule: #574430;
+  --shadow: rgba(0, 0, 0, 0.5);
+  --paper-img:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2\
+000/svg' width='700' height='700'><filter id='n' x='0' y='\
+0' width='1' height='1'><feTurbulence type='fractalNoise' \
+baseFrequency='0.008' numOctaves='4' seed='31' stitchTiles\
+='stitch'/><feColorMatrix values='0 0 0 0 0.32 0 0 0 0 0.2\
+7 0 0 0 0 0.11 0.5 0 0 0 -0.28'/></filter><rect width='100\
+%' height='100%' filter='url(%23n)'/></svg>"),
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2\
+000/svg' width='350' height='350'><filter id='n' x='0' y='\
+0' width='1' height='1'><feTurbulence type='fractalNoise' \
+baseFrequency='0.03 0.09' numOctaves='3' seed='13' stitchT\
+iles='stitch'/><feColorMatrix values='0 0 0 0 0.0 0 0 0 0 \
+0.0 0 0 0 0 0.0 0.6 0 0 0 -0.28'/></filter><rect width='100\
+%' height='100%' filter='url(%23n)'/></svg>"),
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2\
+000/svg' width='175' height='175'><filter id='n' x='0' y='\
+0' width='1' height='1'><feTurbulence type='fractalNoise' \
+baseFrequency='0.9' numOctaves='2' seed='5' stitchTiles='s\
+titch'/><feColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.36 0 \
+0 0 0 0.18 0.5 0 0 0 -0.22'/></filter><rect width='100%' h\
+eight='100%' filter='url(%23n)'/></svg>"),
+radial-gradient(ellipse at center,
+      transparent 50%, rgba(0, 0, 0, 0.38));
+  --paper-size: 700px 700px, 350px 350px, 175px 175px,
+    auto;
+}
+
 /* the samples in the paper list: each a bit of
    its paper, in its colors (the rules above) */
 .paper-sample {
@@ -376,8 +422,39 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* the interface's size, picked in Settings
+   (UI_SIZES in js/reader.js): sizes in rem follow it */
+:root[data-ui="80"] { font-size: 80%; }
+:root[data-ui="90"] { font-size: 90%; }
+:root[data-ui="115"] { font-size: 115%; }
+:root[data-ui="130"] { font-size: 130%; }
+
+/* the screen's edges under the phone's status bar
+   and the gesture bar: in the Android app (which
+   draws under them) set by MainActivity.java as
+   --app-top and --app-bottom (and viewport-fit=
+   cover, edge_to_edge() in build-site.py); in a
+   browser env(), mostly 0: the site does not draw
+   under the bars (Chrome on Android would put the
+   tab bar behind the gesture bar). At the bottom
+   no env() at all: padding and heights made of
+   safe-area-inset-bottom make Chrome on Android
+   stop sliding its bottom bar away while the
+   page has made room for it, so the tab bar went
+   under Chrome's bar while scrolling */
+:root {
+  --safe-top: var(--app-top,
+    env(safe-area-inset-top, 0px));
+  --safe-bottom: var(--app-bottom, 0px);
+  /* for the floating tab bar only (style below) */
+  --bar-bottom: var(--app-bottom,
+    env(safe-area-inset-bottom, 0px));
+}
+
 body {
   margin: 0;
+  /* below the status bar */
+  padding-top: var(--safe-top);
   background: var(--bg);
   color: var(--text);
   font: 16px/1.5 var(--sans);
@@ -386,6 +463,24 @@ body {
 
 a {
   color: inherit;
+}
+
+/* behind the status bar: the page's color, a little
+   see-through and blurred, over the text scrolled
+   under it */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  height: var(--safe-top);
+  background: color-mix(in srgb, var(--bg) 70%,
+    transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
 }
 
 /* hidden wins over display: flex and the like */
@@ -431,7 +526,9 @@ main {
 
 .brand {
   display: flex;
-  align-items: baseline;
+  /* the name in the middle of the row, as the
+     logo and the buttons */
+  align-items: center;
   /* the logo, then the name beside it */
   gap: 0.5rem;
   text-decoration: none;
@@ -453,7 +550,7 @@ main {
     var(--serif);
 }
 
-/* nxGir in the texts (named() in app.js) */
+/* nxGir in the texts (named() in js/core.js) */
 .nxgir {
   color: var(--accent);
 }
@@ -532,7 +629,7 @@ h1 {
   font-size: 0.9rem;
 }
 
-/* the welcome on the library page */
+/* the timeline box on the top page */
 .intro {
   margin: 0 0 1.75rem;
   padding: 1rem 1.25rem;
@@ -554,13 +651,17 @@ h1 {
   color: var(--accent-ink);
 }
 
+.intro h3:first-child {
+  margin-top: 0;
+}
+
 .intro p {
   margin: 0;
   font-size: 0.88rem;
   line-height: 1.6;
 }
 
-/* a tip (tip() in app.js): a double frame, its label
+/* a tip (tip() in js/home.js): a double frame, its label
    in a pill on the top line, a diamond on the bottom */
 .tip {
   position: relative;
@@ -656,7 +757,7 @@ h1 {
 }
 
 /* the books read last, on the top page and on
-   #/recent */
+   /recent */
 .recent {
   margin: 0 0 1.25rem;
   padding: 0.9rem 1.25rem 1rem;
@@ -743,35 +844,371 @@ h1 {
   text-decoration: none;
 }
 
-/* the menu buttons of the top page: one line to
-   swipe on a phone, with a dot per button under it,
-   wrapped on a wide screen (menuBar() in app.js) */
-.menu-bar {
-  margin: 0.5rem 0 0.9rem;
+/* the top of the home page (wishBox() in
+   js/home.js): a box to ask for a book */
+.wish {
+  margin: 0.5rem 0 1.25rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
 }
-.lib-btn {
+.wish h2 {
   margin: 0;
-  padding: 0.5rem 0 0.35rem;
+  font: 600 1.15rem/1.3 var(--serif);
+}
+.wish-how,
+.wish-note {
+  margin: 0.3rem 0 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.wish input[type="email"] {
+  display: block;
+  width: 100%;
+  margin: 0.25rem 0 0.25rem;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font: 1rem/1.5 var(--sans);
+}
+.wish input[type="email"]:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+.wish .actions {
+  margin: 0;
+}
+.wish .msg-said:empty {
+  display: none;
+}
+
+/* the shelves of covers on the home page (coverRow()
+   in js/home.js): a line to swipe; ‹ › on a wide
+   screen */
+.shelf-row {
+  margin: 1.1rem 0 0.6rem;
+  --cw: 6.8rem;
+}
+.shelf-head {
   display: flex;
-  flex-wrap: nowrap;
-  gap: 0.5rem;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.4rem;
+}
+.shelf-head h2 {
+  margin: 0;
+  font: 600 1.15rem/1.3 var(--serif);
+}
+.shelf-head a {
+  flex: none;
+  color: var(--accent-ink);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+.row-wrap {
+  position: relative;
+}
+
+/* the home page: a link to the Library on a line
+   of its own, above the search box (homeFind()) */
+.lib-go {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 0.6rem;
+  padding: 0.7rem 1rem;
+  color: var(--accent-ink);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  text-decoration: none;
+  font-size: 1.02rem;
+  font-weight: 600;
+}
+/* first on the top page (no board, no wish
+   box): the room the board had above it */
+main > .sr-only:first-child + .lib-go {
+  margin-top: 0.5rem;
+}
+.lib-go:hover,
+.lib-go:focus-visible {
+  border-color: var(--accent);
+}
+.lib-go svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+.lib-go-arrow {
+  margin-left: auto;
+}
+/* the site's Instagram (instaLink()): at the end
+   of the top page, the handle in grey */
+.ig-go {
+  margin: 1.2rem 0 0.6rem;
+}
+.ig-go .lib-go-arrow {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.92rem;
+}
+
+/* the shelf of one kind at a time: its switches
+   (kindShelf()) */
+.kind-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 0.7rem;
   overflow-x: auto;
   scrollbar-width: none;
 }
-.lib-btn::-webkit-scrollbar {
+.kind-tabs::-webkit-scrollbar {
   display: none;
 }
-.lib-btn .icon-btn {
+/* the same chips as .filters */
+.kind-tabs button {
+  flex: none;
+  padding: 0.3rem 0.8rem;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.kind-tabs button:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+.kind-tabs button[aria-selected="true"] {
+  color: var(--on-accent);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.cover-row {
+  display: flex;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0.35rem 0.2rem 0.9rem;
+  list-style: none;
+  overflow-x: auto;
+  /* a finger's swipe sideways is the page's, which
+     makes it glide further (flingRow() in
+     js/home.js); not taken for the browser's back.
+     No snap: a swipe stops where it stops */
+  touch-action: pan-y;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.cover-row::-webkit-scrollbar {
+  display: none;
+}
+.cover-row li {
   flex: none;
 }
-@media (min-width: 700px) {
-  .wide .lib-btn {
-    flex-wrap: wrap;
-    overflow-x: visible;
+.cover-row a {
+  display: block;
+  width: var(--cw);
+  color: var(--text);
+  text-decoration: none;
+}
+/* under a cover: its name and author in plain
+   letters (bookTile() in js/home.js), on two lines
+   and one at most */
+.tile-name,
+.tile-by {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-family: var(--sans);
+  line-height: 1.25;
+}
+.tile-name {
+  -webkit-line-clamp: 2;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.tile-by {
+  -webkit-line-clamp: 1;
+  margin-top: 0.1rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+/* all its covers drawn (baked, watchShelf()), so
+   none is laid out while it is swiped in */
+.cover-row .cover {
+  width: var(--cw);
+  content-visibility: visible;
+}
+@media (hover: hover) {
+  .cover-row a:hover .cover {
+    transform: translateY(-3px);
   }
 }
+.cover-row a:focus-visible .cover {
+  transform: translateY(-3px);
+}
+.row-arrow {
+  display: none;
+  position: absolute;
+  top: calc(var(--cw) * 0.75 - 0.9rem);
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 2px 8px var(--shadow);
+  cursor: pointer;
+}
+.row-arrow svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+.row-arrow.l { left: -1.1rem; }
+.row-arrow.r { right: -1.1rem; }
+@media (min-width: 700px) {
+  .wide .shelf-row { --cw: 7rem; }
+  .wide .row-arrow { display: flex; }
+  .wide .row-arrow[hidden] { display: none; }
+}
+
+/* the banners as cards the size of a book
+   (bannerShelf() in js/home.js): the picture fills
+   it, its name over a shade at the bottom, its line
+   under it */
+.banner-row {
+  --cw: 8.6rem;
+}
+.banner-card {
+  position: relative;
+  width: var(--cw);
+}
+.banner-card > a {
+  display: block;
+  color: var(--text);
+  text-decoration: none;
+}
+.nb-face {
+  position: relative;
+  display: block;
+  container-type: inline-size;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 2px 6px 6px 2px;
+  background: #1d140e;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3),
+    0 3px 8px rgba(0, 0, 0, 0.18);
+  transition: transform 0.2s ease;
+}
+.nb-face > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.nb-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 45%,
+    rgb(0 0 0 / 0.8));
+}
+.nb-words {
+  position: absolute;
+  left: 0.55rem;
+  right: 0.55rem;
+  bottom: 0.55rem;
+  z-index: 1;
+  color: #fff;
+}
+.nb-kind {
+  display: block;
+  margin-bottom: 0.2rem;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 500 0.55rem/1.2 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+/* its longest word on one line: no larger than
+   --tw (bannerTile()) of the card's width */
+.nb-words b {
+  display: block;
+  overflow-wrap: anywhere;
+  font: 600 min(0.95rem, var(--tw, 10cqw))/1.2
+    var(--serif);
+}
+/* a card of books: their covers fanned out */
+.nb-books {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 35%,
+    #4a3322, #1d140e);
+}
+.nb-books .cover {
+  position: absolute;
+  top: 14%;
+  width: 48%;
+}
+.nb-books .cover:nth-child(1) {
+  left: 6%;
+  transform: rotate(-12deg);
+}
+.nb-books .cover:nth-child(2) {
+  top: 10%;
+  left: 26%;
+  z-index: 1;
+}
+.nb-books .cover:nth-child(3) {
+  left: 46%;
+  transform: rotate(12deg);
+}
+.nb-text {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin-top: 0.45rem;
+  overflow-wrap: anywhere;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+@media (hover: hover) {
+  .banner-card > a:hover .nb-face {
+    transform: translateY(-3px);
+  }
+}
+.banner-card > a:focus-visible .nb-face {
+  transform: translateY(-3px);
+}
+.banner-card .m3-badge {
+  top: 0.4rem;
+  right: 0.4rem;
+  z-index: 2;
+  padding: 0.2rem 0.45rem;
+  font-size: 0.7rem;
+}
+@media (min-width: 700px) {
+  .wide .banner-row { --cw: 10rem; }
+}
+
 /* the language slider in the top bar (langButton() in
-   app.js): three links, a tinted thumb with an accent
+   js/core.js): three links, a tinted thumb with an accent
    outline slides under the current one (--i, 0 to 2) */
 .lang-slider {
   --i: 0;
@@ -831,8 +1268,8 @@ h1 {
   display: none;
 }
 /* a phone: the brand and the theme button do not leave
-   room, so the slider takes a row of its own, with the
-   full names */
+   room, so the slider opens as a panel of its own,
+   with the full names */
 @media (max-width: 30rem) {
   .bar {
     flex-wrap: wrap;
@@ -841,6 +1278,7 @@ h1 {
   .bar .top-btns {
     display: contents;
   }
+  .top-btns > .acc-menu,
   .top-btns > .theme-menu,
   .top-btns > .lang-globe {
     order: 2;
@@ -849,29 +1287,103 @@ h1 {
   .top-btns > .theme-menu {
     margin-left: auto;
   }
+  /* the account button first, when there is one */
+  .top-btns > .acc-menu {
+    margin-left: auto;
+  }
+  .top-btns > .acc-menu + .theme-menu {
+    margin-left: 0;
+  }
   /* the menu under the bar, narrow, at its right */
   .bar {
     position: relative;
   }
-  .top-btns > .theme-menu {
+  .top-btns > .theme-menu,
+  .top-btns > .acc-menu {
     position: static;
   }
+  .top-btns > .acc-menu > .acc-list,
   .top-btns > .theme-menu > .theme-list {
     top: 3.4rem;
     left: auto;
     right: 16px;
     width: min(15rem, calc(100vw - 32px));
   }
+  .top-btns > .acc-menu > .acc-list {
+    width: min(19rem, calc(100vw - 32px));
+  }
+  /* the slider: a panel under the bar, at its
+     right, as the More sheet: the full names, one
+     under the other, the current one marked */
   .lang-slider {
-    order: 3;
-    flex: 1 0 100%;
-    width: auto;
+    position: absolute;
+    top: 3.4rem;
+    right: 16px;
+    z-index: 40;
+    display: block;
+    width: min(12.5rem, calc(100vw - 32px));
+    padding: 0.4rem;
+    border: 1px solid var(--panel-line);
+    border-radius: 12px;
+    background: var(--panel-bg);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: var(--panel-glow);
+    font-size: 0.85rem;
+  }
+  .lang-slider::before {
+    display: none;
+  }
+  .lang-slider a {
+    display: block;
+    padding: 0.55rem 0.7rem;
+    border-radius: 10px;
+    text-align: left;
+    color: var(--text);
+  }
+  .lang-slider a[aria-current] {
+    background: var(--mark);
+    color: var(--accent-ink);
   }
   .lang-slider .ls {
     display: none;
   }
   .lang-slider .lf {
     display: inline;
+  }
+}
+/* a bigger interface (data-ui) on a phone: the logo
+   and the name keep their size, so the globe and
+   the theme button stay beside them */
+@media (max-width: 30rem) {
+  :root:is([data-ui="115"], [data-ui="130"])
+    :is(.brand-hy, .brand-en) {
+    font-size: 20px;
+  }
+  :root:is([data-ui="115"], [data-ui="130"])
+    .brand-mark {
+    width: 25.6px;
+    height: 28px;
+  }
+  :root:is([data-ui="115"], [data-ui="130"])
+    .brand-sep {
+    height: 19.2px;
+  }
+}
+/* 130% on a small phone: the buttons closer
+   together too, as on the narrowest phones */
+@media (max-width: 25rem) {
+  :root[data-ui="130"] .bar {
+    padding-left: 12px;
+    padding-right: 12px;
+    column-gap: 4px;
+  }
+  :root[data-ui="130"] .bar .top-btns {
+    column-gap: 4px;
+  }
+  :root[data-ui="130"] .top-btns > .icon-btn {
+    padding-left: 5px;
+    padding-right: 5px;
   }
 }
 /* the narrowest phones: a little less room taken by
@@ -898,7 +1410,7 @@ h1 {
   }
 }
 /* the ☰ button in the top bar and the list it opens
-   (headerMenu() in app.js) */
+   (headerMenu() in js/home.js) */
 .bar {
   position: relative;
 }
@@ -950,7 +1462,7 @@ h1 {
    and adds a line under it) */
 body.home .bar {
   position: sticky;
-  top: 0;
+  top: var(--safe-top);
   z-index: 20;
   background: var(--bg);
 }
@@ -1022,36 +1534,7 @@ body.home .bar::before,
 .scrolled body.home .bar {
   box-shadow: 0 1px 0 var(--rule);
 }
-.menu-dots {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 12px;
-  padding-bottom: 0.3rem;
-}
-.menu-dots[hidden] {
-  display: none;
-}
-.menu-dots span {
-  width: 6px;
-  height: 6px;
-  margin: 0 4px;
-  border-radius: 50%;
-  background: var(--rule);
-  transition: background 0.2s, transform 0.2s;
-}
-.menu-dots span.on {
-  background: var(--accent);
-  transform: scale(1.25);
-}
-.lib-btn .icon-btn {
-  color: var(--accent-ink);
-  border-color: var(--accent);
-  font-size: 0.95rem;
-  padding: 8px 14px;
-}
-
-/* #/blog: the posts, newest first */
+/* /blog: the posts, newest first */
 .blog .post {
   margin: 0 0 2rem;
   padding-bottom: 1.5rem;
@@ -1189,7 +1672,7 @@ body.home .bar::before,
     var(--bg));
 }
 
-/* #/blog: one card per post, a link to its page;
+/* /blog: one card per post, a link to its page;
    the first paragraph cut at three lines */
 .blog:not(.one) {
   display: grid;
@@ -1243,7 +1726,7 @@ body.home .bar::before,
   }
 }
 
-/* #/features: one card per feature, two columns
+/* /features: one card per feature, two columns
    on a wide screen */
 .features {
   list-style: none;
@@ -1275,7 +1758,7 @@ body.home .bar::before,
   margin-bottom: 0;
 }
 
-/* #/contribute: the ways to contribute, a table in
+/* /contribute: the ways to contribute, a table in
    the look of the cards above it */
 .ways {
   margin: 0 0 2rem;
@@ -1359,7 +1842,7 @@ body.home .bar::before,
   }
 }
 
-/* #/contribute: a wide picture on top, and the
+/* /contribute: a wide picture on top, and the
    way to start */
 .hero {
   margin: 0.5rem 0 1.25rem;
@@ -1381,11 +1864,6 @@ body.home .bar::before,
   margin: 0;
   font: italic 1.15rem/1.45 var(--serif);
 }
-.mission .aside {
-  margin-top: 0.4rem;
-  color: var(--muted);
-  font: 0.9rem/1.5 var(--sans);
-}
 .cta {
   display: flex;
   flex-wrap: wrap;
@@ -1393,16 +1871,21 @@ body.home .bar::before,
   gap: 0.6rem 1.2rem;
   margin: 0 0 1.5rem;
 }
+/* filled in the accent, as Continue (.go-btn) and
+   Read (.bc-read) */
 .cta .cta-main {
   padding: 0.6rem 1.1rem;
   border-radius: 999px;
-  background: var(--accent-ink);
-  color: var(--bg);
+  background: var(--accent);
+  color: var(--on-accent);
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
+}
+.cta .cta-main:hover {
+  background: var(--accent-ink);
 }
 
-/* #/news: the whole picture, its words in it */
+/* /news: the whole picture, its words in it */
 .hero.wide img {
   aspect-ratio: 3 / 2;
 }
@@ -1424,7 +1907,7 @@ body.home .bar::before,
   margin: 0 0 1.5rem;
 }
 
-/* #/news: the banners of the top page, one under
+/* /news: the banners of the top page, one under
    the other */
 .news-list {
   margin: 1rem 0 2rem;
@@ -1551,6 +2034,115 @@ body.home .bar::before,
   text-decoration: underline;
 }
 
+/* the top page with nothing read: a map of all
+   the covers, side by side, to move and zoom
+   (boardBanner()); the untranslated dimmer */
+.board-banner {
+  height: 11rem;
+  background: #0a0705;
+}
+/* a window onto the books in space: they fade
+   into the dark at every side */
+.board-banner::after {
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #0a0705,
+      rgb(10 7 5 / 0) 22%, rgb(10 7 5 / 0) 78%,
+      #0a0705),
+    linear-gradient(180deg, #0a0705,
+      rgb(10 7 5 / 0) 25%, rgb(10 7 5 / 0) 75%,
+      #0a0705),
+    radial-gradient(closest-side,
+      rgb(10 7 5 / 0) 60%, rgb(10 7 5 / 0.6));
+  box-shadow: inset 0 0 2.5rem 1rem #0a0705;
+}
+.board-view {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.board-view:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.board-view.dragging {
+  cursor: grabbing;
+}
+.board {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  grid-template-columns:
+    repeat(var(--cols), 5.2rem);
+  gap: 22px;
+  padding: 22px;
+  width: max-content;
+  transform-origin: 0 0;
+}
+.square {
+  position: relative;
+  display: block;
+}
+/* the books float, each in its own time (--fl,
+   --fd: boardBanner()) */
+.floating .square {
+  animation: float var(--fd, 8s) ease-in-out
+    var(--fl, 0s) infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(0); }
+  25% { transform: translate(2px, -5px)
+    rotate(-1deg); }
+  50% { transform: translate(-1px, -8px)
+    rotate(0.6deg); }
+  75% { transform: translate(-3px, -3px)
+    rotate(1deg); }
+}
+/* the snow of winter, a canvas over the window
+   (boardSnow()) */
+.board-view .snow {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating .square {
+    animation: none;
+  }
+}
+/* wider than 64px: its title shows, not only its
+   letter (@container on .cover) */
+.square .cover {
+  width: 5.2rem;
+  content-visibility: visible;
+  /* moved a frame at a time (boardWave()) */
+  transition: box-shadow 0.2s, opacity 0.2s;
+}
+.square.dim .cover {
+  opacity: 0.5;
+  filter: saturate(0.5);
+}
+/* under the mouse or tapped: the cover rises out
+   of the map (its size and the waves, .up:
+   boardWave()) */
+.square.up {
+  z-index: 1;
+}
+.square.up .cover {
+  opacity: 1;
+  filter: none;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.75);
+}
 /* the About page: the note that the site is being
    built, an outline with the accent on the left */
 .dev-banner {
@@ -1612,8 +2204,8 @@ body.home .bar::before,
   100% { box-shadow: 0 0 0 0 transparent; }
 }
 
-/* the top page: a narrow banner to #/contribute,
-   its picture behind the words */
+/* a narrow banner (of an announcement, on
+   /news), its picture behind the words */
 .join-banner {
   position: relative;
   display: block;
@@ -1651,15 +2243,6 @@ body.home .bar::before,
   max-width: 24rem;
   font-size: 0.85rem;
   line-height: 1.35;
-}
-/* the map: a crop of the painted picture */
-.map-banner img {
-  object-position: 50% 50%;
-}
-.map-banner .join-text {
-  background: linear-gradient(90deg,
-    rgb(0 0 0 / 0.88), rgb(0 0 0 / 0.65) 55%,
-    rgb(0 0 0 / 0.15));
 }
 /* the announcement: a crop of the picture (the
    face, none of its words) on the right */
@@ -1702,7 +2285,7 @@ body.home .bar::before,
   pointer-events: auto;
 }
 
-/* #/library: the Grabar books, by author */
+/* /library: the Grabar books, by author */
 .library .author {
   margin: 0 0 1.5rem;
 }
@@ -1794,7 +2377,7 @@ body.home .bar::before,
 .library .star:focus-visible {
   background: var(--hover);
 }
-/* a book with a card (bookItem() in app.js): its
+/* a book with a card (bookItem() in js/cards.js): its
    icon is a button over the row's own, which
    opens the card about the book */
 .library .shelf li.has-card {
@@ -1827,6 +2410,1104 @@ body.home .bar::before,
 .book-info:focus-visible {
   background: var(--hover);
 }
+
+/* -- book covers (bookCover() in js/library.js) --
+   a leather binding of its kind's color, a gold
+   frame, the name in nxGir Bolorgir; sizes inside
+   it follow its width (cqw). Each cover has its
+   own offsets of the textures (--gx, --mx, --wx),
+   light (--lx, --ly), corners (--r1, --r2) and
+   wear (--cs, --rub), set in bookCover(), so no two
+   look alike and nothing repeats from one to the
+   next */
+.cover {
+  --cv: #6e2a24;
+  --gold: #f3dc9f;
+  position: relative;
+  display: block;
+  width: 2.3rem;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  /* drawn only near the screen: its size comes from
+     its width and aspect-ratio, not from what is in
+     it, so nothing moves when it is drawn */
+  content-visibility: auto;
+  container-type: inline-size;
+  border-radius: 2px var(--r1, 5px) var(--r2, 5px)
+    2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3),
+    0 3px 8px rgba(0, 0, 0, 0.18);
+  color: var(--gold);
+  transition: transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+/* the leather and all on it, inside the cover */
+/* the leather and all on it, inside the cover. Its
+   layers are kept as variables, so a cover baked
+   into one picture (.baked, bakeCover() in js/covers.js)
+   takes the light ones over it */
+.cv-art {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  /* the spine, round, and the groove of its hinge */
+  --l-spine:
+    linear-gradient(90deg,
+      rgba(0, 0, 0, 0.5) 0,
+      rgba(0, 0, 0, 0.15) 1.5%,
+      rgba(255, 255, 255, 0.16) 3.5%,
+      rgba(255, 255, 255, 0.05) 5.5%,
+      rgba(0, 0, 0, 0.18) 7.5%,
+      rgba(0, 0, 0, 0.38) 9.6%,
+      rgba(255, 255, 255, 0.1) 10.6%,
+      transparent 13%);
+  /* sun faded at the top, as on a shelf */
+  --l-sun:
+    linear-gradient(180deg,
+      rgb(var(--rubc) / calc(var(--sun) * 0.22)),
+      transparent 26%);
+  --l-light:
+    radial-gradient(130% 90%
+      at var(--lx, 30%) var(--ly, 15%),
+      rgba(255, 255, 255, 0.16), transparent 60%);
+  /* patina: darker toward the edges */
+  --l-patina:
+    radial-gradient(ellipse at 55% 45%,
+      transparent 50%, rgba(0, 0, 0, 0.22));
+  --l-shade:
+    radial-gradient(120% 80% at 80% 110%,
+      rgba(0, 0, 0, 0.3), transparent 60%);
+  /* on a dark page, dimmer (not a filter: cheaper) */
+  --l-dim: linear-gradient(rgb(0 0 0 / var(--dim, 0)),
+    rgb(0 0 0 / var(--dim, 0)));
+  /* no leather is of one color: soft patches */
+  --mottle:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/\
+2000/svg' width='300' height='300'><filter id='n' x='0' y=\
+'0' width='1' height='1'><feTurbulence type='fractalNoise'\
+ baseFrequency='0.011' numOctaves='3' seed='4' stitchTiles\
+='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 \
+0 0 0 0 0 0 1.1 -0.4'/></filter><rect width='100%' height=\
+'100%' filter='url(%23n)'/></svg>");
+  /* a dye of its own: a little warmer or cooler */
+  background-color:
+    color-mix(in srgb, var(--leather, var(--cv)) 90%,
+      var(--tint, #8a8070));
+  background-image: var(--l-dim), var(--l-spine),
+    var(--crease, none), var(--l-sun),
+    var(--l-light), var(--l-patina), var(--l-shade),
+    var(--scratch, none), var(--wear, none),
+    var(--mottle), var(--grain, none);
+  background-size: auto, auto, 7% 100%, auto, auto,
+    auto, auto, 200px 200px, var(--wear-size, auto),
+    300px 300px, var(--grain-size, auto);
+  background-position: 0 0, 0 0, 7.5% 0, 0 0, 0 0,
+    0 0, 0 0, var(--mx, 0) var(--gy, 0),
+    var(--wx, 0) var(--wy, 0),
+    var(--mx, 0) var(--my, 0),
+    var(--gx, 0) var(--gy, 0);
+  background-repeat: no-repeat, no-repeat,
+    no-repeat, no-repeat, no-repeat, no-repeat,
+    no-repeat, repeat, repeat, repeat, repeat;
+}
+/* baked: the leather, its textures, its color, its
+   light (coverLight()), its gold frame (::before,
+   coverFrame()) and its wear (::after,
+   coverWear()) in one opaque picture */
+.cover.baked .cv-art::after,
+.cover.baked .cv-art::before {
+  display: none;
+}
+/* waiting to be baked: only its color, cheap to
+   draw, so it is not drawn twice */
+.cover.wait .cv-art {
+  background-image: none;
+}
+.cover.wait .cv-art::before,
+.cover.wait .cv-art::after {
+  display: none;
+}
+/* over the baked picture only the creases */
+.cover.baked .cv-art {
+  background-image: var(--crease, none),
+    var(--baked);
+  background-size: 7% 100%, 100% 100%;
+  background-position: 7.5% 0, 0 0;
+  background-repeat: no-repeat;
+}
+.cv-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5cqw;
+  padding: 16cqw 13cqw 16cqw 19cqw;
+  text-align: center;
+}
+/* the leather of each kind of book (GROUPS in
+   nxgir_authors.py), on the covers and the chips;
+   a cover in one of three shades of it (data-s) */
+[data-k] { --kc: #5c3a20; }
+[data-k="history"] { --kc: #7d2b22; }
+[data-k="theology"] { --kc: #4d2a5a; }
+[data-k="sermons"] { --kc: #263b62; }
+[data-k="bible"] { --kc: #262120; }
+[data-k="law"] { --kc: #2c4a33; }
+[data-k="poetry"] { --kc: #1b5052; }
+[data-k="letters"] { --kc: #8e5f34; }
+[data-k="philosophy"] { --kc: #3d4250; }
+[data-k="science"] { --kc: #7a5a17; }
+.cover[data-k] { --cv: var(--kc); }
+.cover[data-k][data-s="0"] {
+  --cv: color-mix(in srgb, var(--kc) 78%, #000);
+}
+.cover[data-k][data-s="2"] {
+  --cv: color-mix(in srgb, var(--kc) 92%, #fff);
+}
+/* the age of a book (data-age, bookAge() in
+   js/library.js): the older, the more the leather fades
+   toward a dusty brown, the gold dulls, the edges
+   and corners are rubbed and, oldest, pale stains */
+.cover[data-age="1"] {
+  --leather: color-mix(in srgb, var(--cv) 88%,
+    var(--fade, #a08a68));
+}
+.cover[data-age="2"] {
+  --leather: color-mix(in srgb, var(--cv) 74%,
+    var(--fade, #a08a68));
+  --gold: #e8d099;
+  --wear:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/\
+2000/svg' width='160' height='160'><filter id='n' x='0' y=\
+'0' width='1' height='1'><feTurbulence type='fractalNoise'\
+ baseFrequency='0.045' numOctaves='3' seed='5' stitchTiles\
+='stitch'/><feColorMatrix values='0 0 0 0 0.83 0 0 0 0 0.7\
+5 0 0 0 0 0.58 0 0 0 0.9 -0.62'/></filter><rect width='100\
+%' height='100%' filter='url(%23n)'/></svg>");
+  --wear-size: 160px;
+}
+.cover[data-age="3"] {
+  --leather: color-mix(in srgb, var(--cv) 60%,
+    var(--fade, #a08a68));
+  --gold: #dcc493;
+  --wear:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/\
+2000/svg' width='160' height='160'><filter id='n' x='0' y=\
+'0' width='1' height='1'><feTurbulence type='fractalNoise'\
+ baseFrequency='0.05' numOctaves='4' seed='9' stitchTiles=\
+'stitch'/><feColorMatrix values='0 0 0 0 0.83 0 0 0 0 0.75\
+ 0 0 0 0 0.58 0 0 0 1.1 -0.72'/></filter><rect width='100%\
+' height='100%' filter='url(%23n)'/></svg>");
+  --wear-size: 160px;
+}
+/* wear where hands and shelves touch a book: the
+   corners of the fore-edge rounded and lighter
+   (their size --cs per book), the spine's hinge,
+   the bottom edge and a thumb's place on the
+   fore-edge; how much, --rub (by age) */
+.cover {
+  --rub: 0.15;
+  --sun: 0.25;
+  --rubc: 226 206 166;
+}
+.cover[data-age="1"] { --rub: 0.4; --sun: 0.5; }
+.cover[data-age="2"] { --rub: 0.7; --sun: 0.75; }
+.cover[data-age="3"] { --rub: 1; --sun: 1; }
+/* on a dark page light wear glows: less of it, of
+   a darker dust, and the leather fades to darker */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .cover {
+    --rubc: 170 150 118;
+    --fade: #6e5d45;
+    --dim: 0.16;
+  }
+}
+:root:is([data-theme="dark"], [data-theme="black"])
+  .cover,
+:root:is([data-paper="candle"],
+  [data-paper="darkbook"]) .cover {
+  --rubc: 170 150 118;
+  --fade: #6e5d45;
+  --dim: 0.16;
+}
+/* fine creases by the hinge (more when older) and,
+   on old books, a few scratches (one of three sets,
+   data-x, from a place of its own) */
+.cover[data-age="1"] {
+  --crease:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/\
+2000/svg' width='20' height='300' viewBox='0 0 20 300' pre\
+serveAspectRatio='none'><path d='M5 43Q10 43 18 42M4 135Q1\
+0 133 18 133M3 248Q10 248 18 245M1 215Q10 213 20 217M3 11Q\
+10 10 20 11M0 127Q10 127 14 127' fill='none' stroke='rgb(0\
+,0,0)' stroke-opacity='0.22' stroke-width='0.9'/><path d='\
+M5 43Q10 43 18 42M4 135Q10 133 18 133M3 248Q10 248 18 245M\
+1 215Q10 213 20 217M3 11Q10 10 20 11M0 127Q10 127 14 127' \
+transform='translate(0 1.1)' fill='none' stroke='rgb(255,2\
+40,210)' stroke-opacity='0.09' stroke-width='0.7'/></svg>");
+}
+.cover[data-age="2"],
+.cover[data-age="3"] {
+  --crease:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/\
+2000/svg' width='20' height='300' viewBox='0 0 20 300' pre\
+serveAspectRatio='none'><path d='M6 283Q10 285 12 281M4 21\
+9Q10 219 14 220M1 174Q10 175 15 173M6 294Q10 294 16 294M0 \
+14Q10 14 16 13M3 264Q10 262 16 263M1 99Q10 100 16 102M5 57\
+Q10 59 18 59M5 227Q10 229 15 230M5 51Q10 51 18 51M6 147Q10\
+ 146 16 149M5 262Q10 263 16 262M3 215Q10 216 14 214M5 52Q1\
+0 52 14 55' fill='none' stroke='rgb(0,0,0)' stroke-opacity\
+='0.35' stroke-width='0.9'/><path d='M6 283Q10 285 12 281M\
+4 219Q10 219 14 220M1 174Q10 175 15 173M6 294Q10 294 16 29\
+4M0 14Q10 14 16 13M3 264Q10 262 16 263M1 99Q10 100 16 102M\
+5 57Q10 59 18 59M5 227Q10 229 15 230M5 51Q10 51 18 51M6 14\
+7Q10 146 16 149M5 262Q10 263 16 262M3 215Q10 216 14 214M5 \
+52Q10 52 14 55' transform='translate(0 1.1)' fill='none' s\
+troke='rgb(255,240,210)' stroke-opacity='0.14' stroke-widt\
+h='0.7'/></svg>");
+}
+.cover[data-age="2"][data-x="0"],
+.cover[data-age="3"][data-x="0"] {
+  --scratch:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/\
+2000/svg' width='200' height='200'><path d='M133 69Q139 63\
+ 144 52' transform='translate(0.7 0.7)' stroke='rgb(0,0,0)\
+' stroke-opacity='0.12' stroke-width='0.7' fill='none'/><p\
+ath d='M133 69Q139 63 144 52' stroke='rgb(236,222,190)' st\
+roke-opacity='0.25' stroke-width='0.7' fill='none' stroke-\
+linecap='round'/><path d='M47 54Q59 40 75 29' transform='t\
+ranslate(0.7 0.7)' stroke='rgb(0,0,0)' stroke-opacity='0.1\
+4' stroke-width='0.8' fill='none'/><path d='M47 54Q59 40 7\
+5 29' stroke='rgb(236,222,190)' stroke-opacity='0.28' stro\
+ke-width='0.8' fill='none' stroke-linecap='round'/><path d\
+='M65 56Q71 56 72 58' transform='translate(0.7 0.7)' strok\
+e='rgb(0,0,0)' stroke-opacity='0.10' stroke-width='1.1' fi\
+ll='none'/><path d='M65 56Q71 56 72 58' stroke='rgb(236,22\
+2,190)' stroke-opacity='0.20' stroke-width='1.1' fill='non\
+e' stroke-linecap='round'/><path d='M161 113Q164 112 164 1\
+09' transform='translate(0.7 0.7)' stroke='rgb(0,0,0)' str\
+oke-opacity='0.11' stroke-width='1.1' fill='none'/><path d\
+='M161 113Q164 112 164 109' stroke='rgb(236,222,190)' stro\
+ke-opacity='0.21' stroke-width='1.1' fill='none' stroke-li\
+necap='round'/><path d='M135 70Q139 74 138 72' transform='\
+translate(0.7 0.7)' stroke='rgb(0,0,0)' stroke-opacity='0.\
+14' stroke-width='1.1' fill='none'/><path d='M135 70Q139 7\
+4 138 72' stroke='rgb(236,222,190)' stroke-opacity='0.27' \
+stroke-width='1.1' fill='none' stroke-linecap='round'/><pa\
+th d='M160 38Q164 35 166 37' transform='translate(0.7 0.7)\
+' stroke='rgb(0,0,0)' stroke-opacity='0.13' stroke-width='\
+1.0' fill='none'/><path d='M160 38Q164 35 166 37' stroke='\
+rgb(236,222,190)' stroke-opacity='0.26' stroke-width='1.0'\
+ fill='none' stroke-linecap='round'/><path d='M150 87Q154 \
+83 154 85' transform='translate(0.7 0.7)' stroke='rgb(0,0,\
+0)' stroke-opacity='0.15' stroke-width='1.0' fill='none'/>\
+<path d='M150 87Q154 83 154 85' stroke='rgb(236,222,190)' \
+stroke-opacity='0.29' stroke-width='1.0' fill='none' strok\
+e-linecap='round'/></svg>");
+}
+.cover[data-age="2"][data-x="1"],
+.cover[data-age="3"][data-x="1"] {
+  --scratch:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/\
+2000/svg' width='200' height='200'><path d='M153 52Q160 47\
+ 173 37' transform='translate(0.7 0.7)' stroke='rgb(0,0,0)\
+' stroke-opacity='0.11' stroke-width='0.8' fill='none'/><p\
+ath d='M153 52Q160 47 173 37' stroke='rgb(236,222,190)' st\
+roke-opacity='0.22' stroke-width='0.8' fill='none' stroke-\
+linecap='round'/><path d='M168 121Q171 111 177 102' transf\
+orm='translate(0.7 0.7)' stroke='rgb(0,0,0)' stroke-opacit\
+y='0.14' stroke-width='0.5' fill='none'/><path d='M168 121\
+Q171 111 177 102' stroke='rgb(236,222,190)' stroke-opacity\
+='0.28' stroke-width='0.5' fill='none' stroke-linecap='rou\
+nd'/><path d='M181 76Q186 71 186 71' transform='translate(\
+0.7 0.7)' stroke='rgb(0,0,0)' stroke-opacity='0.14' stroke\
+-width='1.5' fill='none'/><path d='M181 76Q186 71 186 71' \
+stroke='rgb(236,222,190)' stroke-opacity='0.28' stroke-wid\
+th='1.5' fill='none' stroke-linecap='round'/><path d='M92 \
+109Q94 106 97 107' transform='translate(0.7 0.7)' stroke='\
+rgb(0,0,0)' stroke-opacity='0.12' stroke-width='0.9' fill=\
+'none'/><path d='M92 109Q94 106 97 107' stroke='rgb(236,22\
+2,190)' stroke-opacity='0.24' stroke-width='0.9' fill='non\
+e' stroke-linecap='round'/><path d='M166 52Q165 56 168 54'\
+ transform='translate(0.7 0.7)' stroke='rgb(0,0,0)' stroke\
+-opacity='0.13' stroke-width='1.5' fill='none'/><path d='M\
+166 52Q165 56 168 54' stroke='rgb(236,222,190)' stroke-opa\
+city='0.26' stroke-width='1.5' fill='none' stroke-linecap=\
+'round'/><path d='M146 147Q150 146 152 148' transform='tra\
+nslate(0.7 0.7)' stroke='rgb(0,0,0)' stroke-opacity='0.11'\
+ stroke-width='1.2' fill='none'/><path d='M146 147Q150 146\
+ 152 148' stroke='rgb(236,222,190)' stroke-opacity='0.21' \
+stroke-width='1.2' fill='none' stroke-linecap='round'/></s\
+vg>");
+}
+.cover[data-age="2"][data-x="2"],
+.cover[data-age="3"][data-x="2"] {
+  --scratch:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/\
+2000/svg' width='200' height='200'><path d='M137 19Q144 26\
+ 150 35' transform='translate(0.7 0.7)' stroke='rgb(0,0,0)\
+' stroke-opacity='0.12' stroke-width='0.6' fill='none'/><p\
+ath d='M137 19Q144 26 150 35' stroke='rgb(236,222,190)' st\
+roke-opacity='0.25' stroke-width='0.6' fill='none' stroke-\
+linecap='round'/><path d='M163 115Q171 129 176 137' transf\
+orm='translate(0.7 0.7)' stroke='rgb(0,0,0)' stroke-opacit\
+y='0.13' stroke-width='0.7' fill='none'/><path d='M163 115\
+Q171 129 176 137' stroke='rgb(236,222,190)' stroke-opacity\
+='0.26' stroke-width='0.7' fill='none' stroke-linecap='rou\
+nd'/><path d='M136 120Q141 117 141 117' transform='transla\
+te(0.7 0.7)' stroke='rgb(0,0,0)' stroke-opacity='0.13' str\
+oke-width='1.4' fill='none'/><path d='M136 120Q141 117 141\
+ 117' stroke='rgb(236,222,190)' stroke-opacity='0.25' stro\
+ke-width='1.4' fill='none' stroke-linecap='round'/><path d\
+='M182 127Q186 125 187 122' transform='translate(0.7 0.7)'\
+ stroke='rgb(0,0,0)' stroke-opacity='0.12' stroke-width='1\
+.0' fill='none'/><path d='M182 127Q186 125 187 122' stroke\
+='rgb(236,222,190)' stroke-opacity='0.23' stroke-width='1.\
+0' fill='none' stroke-linecap='round'/><path d='M19 106Q23\
+ 102 22 99' transform='translate(0.7 0.7)' stroke='rgb(0,0\
+,0)' stroke-opacity='0.12' stroke-width='1.3' fill='none'/\
+><path d='M19 106Q23 102 22 99' stroke='rgb(236,222,190)' \
+stroke-opacity='0.25' stroke-width='1.3' fill='none' strok\
+e-linecap='round'/><path d='M84 129Q84 131 87 134' transfo\
+rm='translate(0.7 0.7)' stroke='rgb(0,0,0)' stroke-opacity\
+='0.17' stroke-width='1.3' fill='none'/><path d='M84 129Q8\
+4 131 87 134' stroke='rgb(236,222,190)' stroke-opacity='0.\
+34' stroke-width='1.3' fill='none' stroke-linecap='round'/\
+><path d='M64 117Q66 119 70 118' transform='translate(0.7 \
+0.7)' stroke='rgb(0,0,0)' stroke-opacity='0.17' stroke-wid\
+th='1.3' fill='none'/><path d='M64 117Q66 119 70 118' stro\
+ke='rgb(236,222,190)' stroke-opacity='0.34' stroke-width='\
+1.3' fill='none' stroke-linecap='round'/></svg>");
+}
+
+.cover .cv-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 100% 0,
+      rgb(var(--rubc) / calc(var(--rub) * 0.5)),
+      transparent calc(var(--cs, 1) * 18%)),
+    radial-gradient(circle at 100% 100%,
+      rgb(var(--rubc) / calc(var(--rub) * 0.55)),
+      transparent calc(var(--cs, 1) * 21%)),
+    radial-gradient(circle at 0 100%,
+      rgb(var(--rubc) / calc(var(--rub) * 0.25)),
+      transparent calc(var(--cs, 1) * 12%)),
+    /* the thumb, a little below the middle */
+    radial-gradient(10% 16% at 100% var(--th, 56%),
+      rgb(var(--rubc) / calc(var(--rub) * 0.3)),
+      transparent),
+    /* the hinge of the spine */
+    linear-gradient(90deg, transparent 9%,
+      rgb(var(--rubc) / calc(var(--rub) * 0.22))
+        10.5%,
+      transparent 12.5%),
+    /* the bottom edge, on the shelf */
+    linear-gradient(0deg,
+      rgb(var(--rubc) / calc(var(--rub) * 0.35)),
+      transparent 3.5%);
+  box-shadow: inset 0 0 0 1px
+      rgb(var(--rubc) / calc(var(--rub) * 0.25)),
+    inset 0 0 calc(var(--rub) * 8px)
+      rgb(var(--rubc) / calc(var(--rub) * 0.25));
+}
+/* the gold pressed into the leather: a shadow above
+   each line and letter, a glint below; and it is
+   metal: lighter where the light falls (--g-hi),
+   darker away from it (--g-lo), the name in a
+   sheen at its own angle (--ga); old gold has dirt
+   in its lines */
+.cover {
+  --g-hi: color-mix(in srgb, var(--gold) 55%,
+    #fff9e6);
+  --g-lo: color-mix(in srgb, var(--gold) 74%,
+    #5a3b12);
+}
+/* (shadows of the frame's box, not a filter: much
+   cheaper to draw) */
+.cover .cv-art::before {
+  box-shadow: 0 -0.6px 0 rgba(0, 0, 0, 0.45),
+    inset 0 0.6px 0 rgba(0, 0, 0, 0.35),
+    0 0.6px 0 rgba(255, 238, 200, 0.16);
+}
+.cover[data-age="2"] .cv-art::before,
+.cover[data-age="3"] .cv-art::before {
+  box-shadow: 0 -0.6px 0 rgba(0, 0, 0, 0.45),
+    inset 0 0.6px 0 rgba(0, 0, 0, 0.35),
+    0 0 1px rgba(35, 20, 5, 0.6),
+    inset 0 0 1px rgba(35, 20, 5, 0.6);
+}
+/* the bands have no sides: no shadow of a box */
+.cover[data-o="2"] .cv-art::before {
+  box-shadow: none;
+}
+/* small, in the list: only the leather, its light
+   and the letter; no wear, worn gold or creases */
+.lib-panes:not(.grid) .cover {
+  --crease: none;
+  --scratch: none;
+}
+.lib-panes:not(.grid) .cv-art::after {
+  display: none;
+}
+.lib-panes:not(.grid) .cover .cv-art::before,
+.lib-panes:not(.grid) .cover .cv-face {
+  box-shadow: none;
+  -webkit-mask: none;
+  mask: none;
+}
+/* old gold wears away in patches: a mask of noise
+   breaks the frame (age 2 and 3) and the letters
+   (age 3), from a place of its own on each cover */
+.cover[data-age="2"] .cv-art::before,
+.cover[data-age="3"] .cv-art::before,
+.cover[data-age="3"] .cv-face {
+  -webkit-mask-size: 90px 90px, auto;
+  mask-size: 90px 90px, auto;
+  -webkit-mask-position: var(--gx, 0) var(--wy, 0),
+    0 0;
+  mask-position: var(--gx, 0) var(--wy, 0), 0 0;
+}
+.cover[data-age="2"] .cv-art::before,
+.cover[data-age="3"] .cv-art::before {
+  -webkit-mask-image: var(--mask-frame);
+  mask-image: var(--mask-frame);
+}
+/* the letters worn, never gone: never under 80% */
+.cover[data-age="3"] .cv-face {
+  -webkit-mask-image: var(--mask-text),
+    linear-gradient(rgb(0 0 0 / 0.8),
+      rgb(0 0 0 / 0.8));
+  mask-image: var(--mask-text),
+    linear-gradient(rgb(0 0 0 / 0.8),
+      rgb(0 0 0 / 0.8));
+}
+.cover {
+  --mask-frame:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/\
+2000/svg' width='90' height='90'><filter id='n' x='0' y='0\
+' width='1' height='1'><feTurbulence type='fractalNoise' b\
+aseFrequency='0.12' numOctaves='3' seed='6' stitchTiles='s\
+titch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0\
+ 0 0 0 0 7 -2.3'/></filter><rect width='100%' height='100%\
+' filter='url(%23n)'/></svg>");
+  --mask-text:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/\
+2000/svg' width='90' height='90'><filter id='n' x='0' y='0\
+' width='1' height='1'><feTurbulence type='fractalNoise' b\
+aseFrequency='0.12' numOctaves='3' seed='12' stitchTiles='\
+stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 \
+0 0 0 0 0 9 -2.4'/></filter><rect width='100%' height='100\
+%' filter='url(%23n)'/></svg>");
+}
+.cover[data-age="2"] .cv-art::before {
+  opacity: 0.7;
+}
+.cover[data-age="3"] .cv-art::before {
+  opacity: 0.6;
+}
+/* the century, after the kind, kept whole */
+.cv-cent {
+  white-space: nowrap;
+  text-transform: none;
+}
+.cv-cent::before {
+  content: " · ";
+}
+/* the kind, small, above the name */
+.cv-kind {
+  font: 500 5.6cqw/1.2 var(--sans, sans-serif);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+@container (max-width: 64px) {
+  .cv-kind {
+    display: none;
+  }
+}
+/* the kinds above the shelf: a drop-down (its
+   button names the kind shown) of chips of their
+   color */
+.kind-drop {
+  position: relative;
+  display: inline-block;
+  margin: 0 0 1.2rem;
+}
+.kind-drop summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.7rem 0.4rem 0.5rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-size: 0.9rem;
+  list-style: none;
+  cursor: pointer;
+}
+.kind-drop summary::-webkit-details-marker {
+  display: none;
+}
+.kind-drop summary:hover {
+  background: var(--hover);
+}
+.kind-now {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.kind-now .count {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+/* "all kinds": a dot of every color */
+.kind-now .dot:not([data-k]) {
+  background: conic-gradient(#7d2b22 0 25%,
+    #4d2a5a 0 50%, #2c4a33 0 75%, #7a5a17 0);
+}
+.kind-drop .chev {
+  width: 1rem;
+  height: 1rem;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+.kind-drop[open] .chev {
+  transform: rotate(180deg);
+}
+.kinds {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  width: min(23rem, calc(100vw - 2rem));
+  padding: 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.kinds .kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem 0.3rem 0.45rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.kinds .dot,
+.kind-now .dot {
+  width: 0.95rem;
+  height: 0.95rem;
+  border-radius: 50%;
+  background: var(--kc);
+  box-shadow: inset 0 0 0 1.5px
+    rgba(230, 199, 132, 0.8);
+}
+.kinds .count {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.kinds .kind:hover {
+  background: var(--hover);
+}
+.kinds .kind[aria-pressed="true"] {
+  border-color: var(--kc);
+  background: var(--kc);
+  color: #f3e3bd;
+}
+.kinds .kind[aria-pressed="true"] .count {
+  color: inherit;
+  opacity: 0.8;
+}
+/* the leather's grain (data-g; 0 is plain): a tile
+   of noise drawn once and repeated, as the
+   papers' (notes/paper-texture.md) */
+/* a smooth calf, a fine grain */
+.cover[data-g="1"] {
+  --grain:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/\
+2000/svg' width='128' height='128'><filter id='n' x='0' y=\
+'0' width='1' height='1'><feTurbulence type='fractalNoise'\
+ baseFrequency='0.9' numOctaves='2' seed='3' stitchTiles='\
+stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 \
+0 0 0 0 0 -0.9 0.5'/></filter><rect width='100%' height='1\
+00%' filter='url(%23n)'/></svg>");
+  --grain-size: 128px;
+}
+/* a goat's morocco, pebbled */
+.cover[data-g="2"] {
+  --grain:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/\
+2000/svg' width='160' height='160'><filter id='n' x='0' y=\
+'0' width='1' height='1'><feTurbulence type='fractalNoise'\
+ baseFrequency='0.45' numOctaves='3' seed='8' stitchTiles=\
+'stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0\
+ 0 0 0 0 0 -1.4 0.7'/></filter><rect width='100%' height='\
+100%' filter='url(%23n)'/></svg>");
+  --grain-size: 160px;
+}
+/* an old hide, cracked */
+.cover[data-g="3"] {
+  --grain:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/\
+2000/svg' width='240' height='240'><filter id='n' x='0' y=\
+'0' width='1' height='1'><feTurbulence type='turbulence' b\
+aseFrequency='0.05 0.09' numOctaves='3' seed='2' stitchTil\
+es='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 \
+0 0 0 0 0 0 0 -2.2 0.45'/></filter><rect width='100%' heig\
+ht='100%' filter='url(%23n)'/></svg>");
+  --grain-size: 240px;
+}
+
+/* the frame: double, single with an inner line,
+   or the bands of an old binding */
+.cover .cv-art::before {
+  content: "";
+  position: absolute;
+  inset: 6cqw 6cqw 6cqw 12cqw;
+  border: 3cqw double var(--gold);
+  border-radius: 1px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+.cover[data-o="1"] .cv-art::before {
+  border: 1.2cqw solid var(--gold);
+  outline: 0.8cqw solid var(--gold);
+  outline-offset: -4cqw;
+}
+.cover[data-o="2"] .cv-art::before {
+  inset: 9cqw 0 9cqw 12cqw;
+  border-width: 3.5cqw 0;
+}
+/* the frame lit from above: lighter on top */
+.cover .cv-art::before,
+.cover[data-o] .cv-art::before {
+  border-color: var(--g-hi) var(--gold) var(--g-lo)
+    var(--gold);
+}
+.cv-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  font: 400 var(--fs, 14cqw)/1.12 "nx Bolorgir",
+    var(--serif);
+  overflow-wrap: anywhere;
+  /* metal: a sheen across the letters, which are
+     pressed in, a shadow above, a glint below */
+  background: linear-gradient(var(--ga, 170deg),
+    var(--g-hi) 0%, var(--gold) 35%,
+    var(--g-lo) 58%, var(--gold) 78%,
+    var(--g-hi) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 -0.6px 0 rgba(0, 0, 0, 0.6))
+    drop-shadow(0 0.7px 0 rgba(255, 238, 200, 0.18));
+}
+.cover[data-age="2"] .cv-title,
+.cover[data-age="3"] .cv-title {
+  filter: drop-shadow(0 -0.6px 0 rgba(0, 0, 0, 0.6))
+    drop-shadow(0 0 1px rgba(35, 20, 5, 0.55));
+}
+/* a small diamond between the name and the author */
+.cv-orn {
+  flex: none;
+  width: 5cqw;
+  height: 5cqw;
+  background: linear-gradient(135deg, var(--g-hi),
+    var(--gold) 50%, var(--g-lo));
+  transform: rotate(45deg);
+  opacity: 0.8;
+}
+.cv-by {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  font: 400 7.5cqw/1.2 var(--serif);
+  opacity: 0.85;
+}
+.cv-by:empty,
+.cv-by:empty ~ * {
+  display: none;
+}
+.cv-cap {
+  display: none;
+  font: 400 52cqw/1 "nx Bolorgir", var(--serif);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+}
+/* small, in a row: the first letter alone */
+@container (max-width: 64px) {
+  .cv-title,
+  .cv-orn,
+  .cv-by {
+    display: none;
+  }
+  .cv-cap {
+    display: block;
+  }
+}
+/* a book in parts: the next volumes behind it */
+.cover.stack {
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3),
+    2px -2px 0 -1px var(--bg),
+    3px -3px 0 -1px var(--cv),
+    4px -4px 0 -2px var(--bg),
+    5px -5px 0 -2px var(--cv);
+}
+.row:hover .cover {
+  transform: translateY(-2px);
+}
+
+/* in a row of the list: the cover in place of the
+   icon; its card button over it, a badge in its
+   corner */
+.library .shelf.covers .row {
+  grid-template-columns: 2.3rem 1fr auto;
+  padding-left: 0.6rem;
+}
+/* the i of a book's card: a small round badge */
+.info-i {
+  display: inline-grid;
+  place-items: center;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px var(--accent);
+  color: var(--accent-ink);
+  font: italic 700 0.75rem/1 Georgia, var(--serif);
+}
+/* in a row: on the small cover's top left corner,
+   the button only as big as the cover */
+.library .covers .has-card .book-info {
+  z-index: 1;
+  top: 50%;
+  bottom: auto;
+  left: 0.25rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  margin-top: -2.05rem;
+  border-radius: 50%;
+}
+@media (max-width: 480px) {
+  .library .covers .has-card .book-info {
+    margin-top: -2.15rem;
+  }
+}
+@media (max-width: 480px) {
+  .library .shelf.covers .row {
+    grid-template-columns: 2.3rem 1fr;
+  }
+  .library .shelf.covers .row .cover {
+    grid-row: span 2;
+  }
+}
+
+/* the Library while its data comes (libraryWait()
+   in js/covers.js): grey shapes where the words
+   and covers go, a light passing over them */
+.sk {
+  display: block;
+  border-radius: 6px;
+  background: linear-gradient(90deg,
+    var(--sk) 30%, var(--hover) 50%,
+    var(--sk) 70%) 100% 0 / 300% 100%;
+  --sk: color-mix(in srgb, var(--rule) 55%,
+    var(--surface));
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sk {
+    animation: sk-shine 1.4s ease-in-out infinite;
+  }
+}
+@keyframes sk-shine {
+  to { background-position: 0 0; }
+}
+.library .cover.sk {
+  box-shadow: none;
+}
+.sk-head {
+  width: 10rem;
+  height: 1.05rem;
+  margin: 0.15rem 0;
+}
+.sk-text {
+  width: 60%;
+  height: 0.8rem;
+}
+.sk-meta {
+  width: 3rem;
+  height: 0.7rem;
+  margin-top: 0.2rem;
+}
+.sk-num {
+  display: inline-block;
+  width: 1.4rem;
+  height: 0.7rem;
+  vertical-align: middle;
+}
+.cover-row .cover.sk {
+  box-shadow: none;
+}
+.sk-tile {
+  width: 80%;
+  height: 0.75rem;
+  margin-top: 0.6rem;
+}
+.sk-by {
+  width: 55%;
+  height: 0.65rem;
+  margin-top: 0.35rem;
+}
+.sk-kind {
+  flex: none;
+  width: 5.2rem;
+  height: 2rem;
+  border-radius: 999px;
+}
+/* the reader (readerWait() in js/part.js): the
+   lines at the size of the text, a translation's
+   lighter and set in, as in the book */
+.sk-crumb {
+  width: 14rem;
+  height: 0.85rem;
+  margin: 0.3rem 0;
+}
+.sk-title {
+  width: 70%;
+  height: 2rem;
+  margin: 0.3rem 0;
+}
+.sk-sub {
+  width: 13rem;
+  height: 0.85rem;
+}
+.sk-who {
+  width: 12rem;
+  height: 0.6rem;
+  margin: 0.2rem 0;
+}
+.sk-tool {
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 999px;
+}
+.sk-tool.wide {
+  width: 5.5rem;
+}
+.text[aria-busy] {
+  min-height: 100vh;
+}
+.sk-tool.small {
+  width: 2.2rem;
+  height: 2.2rem;
+}
+/* none on a phone (the bottom bar's width): the
+   card of grey buttons was more than the page */
+@media (max-width: 59.9375rem) {
+  .tools.sk-tools {
+    display: none;
+  }
+}
+.sk-tools-end {
+  display: flex;
+  flex: 1 1 100%;
+  justify-content: flex-end;
+}
+.sk-par {
+  margin: 0 0 1.6em;
+}
+.sk-line {
+  height: 0.8em;
+  margin: 0.55em 0 0.95em;
+}
+.sk-line.tr {
+  height: 0.7em;
+  margin-left: 0.8rem;
+  opacity: 0.6;
+}
+.sk-chip {
+  width: 8.5rem;
+  height: 2.2rem;
+  margin: 0 0 1.2rem;
+  border-radius: 999px;
+}
+
+/* the view switch beside the heading */
+.lib-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.lib-view {
+  display: flex;
+  flex: none;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+.lib-view .icon-btn {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 999px;
+}
+.lib-view .icon-btn[aria-pressed="true"] {
+  background: var(--hover);
+  color: var(--accent-ink);
+}
+
+/* as covers: a shelf of them, three on a phone;
+   the name is on the cover (and for a screen
+   reader); the marks under it */
+.lib-panes.grid .shelf.covers {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 1.4rem 1rem;
+  padding: 0.6rem 0.2rem 1.2rem;
+  border-top: 0;
+}
+.lib-panes.grid .shelf.covers > li {
+  display: block;
+  position: relative;
+  border: 0;
+}
+.lib-panes.grid .covers .row {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  padding: 0;
+}
+.lib-panes.grid .covers .cover {
+  width: 100%;
+}
+.lib-panes.grid .covers .cover.stack {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3),
+    3px -3px 0 -1px var(--bg),
+    4px -4px 0 -1px var(--cv),
+    7px -7px 0 -3px var(--bg),
+    8px -8px 0 -3px var(--cv);
+}
+.lib-panes.grid .covers .row:hover .cover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+}
+.lib-panes.grid .covers .row:hover .cover.stack {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28),
+    3px -3px 0 -1px var(--bg),
+    4px -4px 0 -1px var(--cv),
+    7px -7px 0 -3px var(--bg),
+    8px -8px 0 -3px var(--cv);
+}
+.lib-panes.grid .covers .row .name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+.lib-panes.grid .covers .row .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.5rem;
+  min-height: 1.1rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  text-align: left;
+}
+.lib-panes.grid .covers .meta .done {
+  display: inline;
+}
+.lib-panes.grid .covers .meta .progress {
+  flex: 1 0 100%;
+}
+.lib-panes.grid .covers .chev {
+  display: none;
+}
+/* the star, the card and forget: chips on the
+   cover's top corners */
+.lib-panes.grid .covers .star,
+.lib-panes.grid .covers .forget,
+.lib-panes.grid .covers .has-card .book-info {
+  position: absolute;
+  top: 0.3rem;
+  bottom: auto;
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(20, 12, 8, 0.42);
+  color: #f3e3bd;
+  font-size: 1rem;
+  box-shadow: none;
+}
+.lib-panes.grid .covers .star {
+  right: 0.3rem;
+}
+.lib-panes.grid .covers .star[aria-pressed="false"] {
+  opacity: 0.7;
+}
+.lib-panes.grid .covers .star[aria-pressed="true"] {
+  color: #ffd27a;
+}
+.lib-panes.grid .covers .forget {
+  right: 2.35rem;
+}
+/* the card's i: small, on the top left corner */
+.lib-panes.grid .covers .has-card .book-info {
+  top: 0.2rem;
+  left: 0.35rem;
+  margin: 0;
+  width: 1.6rem;
+  height: 1.6rem;
+  background: none;
+}
+.lib-panes.grid .covers .book-info .info-i {
+  width: 1.15rem;
+  height: 1.15rem;
+  background: rgba(20, 12, 8, 0.45);
+  box-shadow: 0 0 0 1px rgba(243, 227, 189, 0.7);
+  color: #f3e3bd;
+}
+.tip-ic .info-i {
+  vertical-align: -0.15em;
+}
+.lib-panes.grid .covers .star:hover,
+.lib-panes.grid .covers .forget:hover {
+  background: rgba(20, 12, 8, 0.65);
+}
+.lib-panes.grid .covers .book-info:hover .info-i {
+  background: rgba(20, 12, 8, 0.75);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cover {
+    transition: none;
+  }
+  .row:hover .cover {
+    transform: none;
+  }
+}
 /* the tabs: all the books, the starred ones, the
    ones being read; lines above and below only, the
    chosen tab's in the accent color (they slide) */
@@ -1841,7 +3522,7 @@ body.home .bar::before,
   /* kept at the top of the screen on scrolling,
      below the search box (--stick, app.js) */
   position: sticky;
-  top: var(--stick, 0px);
+  top: calc(var(--safe-top) + var(--stick, 0px));
   z-index: 2;
   background: var(--bg);
 }
@@ -1874,7 +3555,7 @@ body.home .bar::before,
   border: 0;
   background: none;
   color: var(--muted);
-  font: 500 0.95rem/1.3 var(--serif);
+  font: 500 0.92rem/1.3 var(--sans);
   white-space: nowrap;
   cursor: pointer;
   transition: color 0.2s ease;
@@ -1907,7 +3588,7 @@ body.home .bar::before,
   opacity: 0.8;
 }
 /* a swipe to the next tab: the rows slide in
-   (slideIn() in app.js), never wider than the page */
+   (slideIn() in js/covers.js), never wider than the page */
 .lib-panes {
   overflow-x: clip;
 }
@@ -1947,7 +3628,7 @@ body.home .bar::before,
   font-size: 0.8rem;
 }
 
-/* #/b/<folder>: a book's page, its parts */
+/* /b/<folder>: a book's page, its parts */
 .volume h1 {
   margin-top: 0.5rem;
 }
@@ -2255,10 +3936,12 @@ body.home .bar::before,
   gap: 6px;
   margin: 0 0 1.5rem;
 }
+/* the chips that pick what a page shows: one look
+   on every page (.kind-tabs on the top page too) */
 .filters button {
-  padding: 0.3rem 0.75rem;
+  padding: 0.3rem 0.8rem;
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: var(--muted);
   background: none;
   border: 1px solid var(--rule);
@@ -2268,6 +3951,7 @@ body.home .bar::before,
 }
 .filters button:hover {
   color: var(--text);
+  background: var(--hover);
 }
 .filters button[aria-pressed="true"] {
   color: var(--on-accent);
@@ -2275,8 +3959,8 @@ body.home .bar::before,
   border-color: var(--accent);
 }
 .filters a {
-  padding: 0.3rem 0.75rem;
-  font-size: 0.8rem;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
   color: var(--muted);
   text-decoration: none;
   border: 1px solid var(--rule);
@@ -2284,20 +3968,45 @@ body.home .bar::before,
 }
 .filters a:hover {
   color: var(--text);
+  background: var(--hover);
 }
 .filters a[aria-current="page"] {
   color: var(--on-accent);
   background: var(--accent);
   border-color: var(--accent);
 }
-/* the blog's theme and language buttons: the chosen
-   one is an outline in the accent color, as the main
-   button */
-.filters.outline button[aria-pressed="true"],
-.filters.outline a[aria-current="page"] {
+/* the tabs of the pages that share one link of
+   the menus (HUBS, withHub() in js/home.js) */
+/* the tabs of a hub: the page's in the accent,
+   bold, a thick line under it */
+.hub-tabs {
+  display: flex;
+  gap: 1.2rem;
+  margin: 0 0 1.2rem;
+  border-bottom: 1px solid var(--rule);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.hub-tabs::-webkit-scrollbar {
+  display: none;
+}
+.hub-tabs a {
+  flex: none;
+  margin-bottom: -1px;
+  padding: 0.5rem 0;
+  font-size: 0.9rem;
+  color: var(--text);
+  white-space: nowrap;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+.hub-tabs a:hover {
+  border-bottom-color: var(--rule);
+}
+.hub-tabs a[aria-current="page"] {
   color: var(--accent-ink);
-  background: transparent;
-  border-color: var(--accent);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
 }
 /* seen by screen readers and search engines only */
 .sr-only {
@@ -2415,7 +4124,7 @@ body.home .bar::before,
    watch, near), the same in every theme, and
    always come with the level in words */
 :root {
-  --ok: #0ca30c;
+  --ok: #3f9a4f;
   --watch: #fab219;
   --near: #d03b3b;
 }
@@ -2491,6 +4200,11 @@ body.home .bar::before,
 }
 .limit[data-level="near"] .meter span {
   background: var(--near);
+}
+/* the translation progress: not a status, the
+   accent color */
+.limit[data-level="progress"] .meter span {
+  background: var(--accent);
 }
 .limit-foot {
   font-size: 0.85rem;
@@ -2595,7 +4309,9 @@ body.home .bar::before,
 /* -- reader -- */
 
 body.reading main,
-body.reading .bar {
+body.reading .bar,
+:root.to-read main,
+:root.to-read .bar {
   max-width: 68rem;
 }
 
@@ -2603,6 +4319,124 @@ body.reading .bar {
   max-width: 34em;
   font: var(--text-size, 1.15rem) /
     var(--text-line, 1.75) var(--book);
+  /* the dim slider (dimSlider() in js/reader.js):
+     the letters toward the paper; the ink, if one
+     is picked, else the page's */
+  color: color-mix(in srgb, var(--ink, var(--text))
+    var(--text-dim, 100%), var(--bg));
+}
+
+/* -- the inks: the color of the book's letters,
+   picked in the text settings (INKS in
+   js/reader.js, data-ink on <html>, which theme.js
+   sets early, and on the samples in the list).
+   Each has four shades, all of one lightness in
+   OKLCH within a set (so no ink stands out), at
+   least 7:1 on their page:
+   --ink-l  light pages;
+   --ink-d  the dark theme (a light paper off);
+   --ink-k  the black theme: dimmer, less glare;
+   --ink-w  the dark old book: old inks, the cool
+            ones warmed;
+   --ink-c  candlelight: as a candle shows them,
+            golden: slate blue, olive green,
+            vermilion, amber, dusky rose, smoke.
+   Only .text takes it, not the interface. -- */
+
+[data-ink="brown"] {
+  --ink-l: #5a3517;
+  --ink-d: #ebb989;
+  --ink-k: #deac7d;
+  --ink-w: #e3b47d;
+  --ink-c: #eeb976;
+}
+
+[data-ink="blue"] {
+  --ink-l: #1d3a72;
+  --ink-d: #9ac7ff;
+  --ink-k: #8ebaf4;
+  --ink-w: #a1c1e4;
+  --ink-c: #9eccdf;
+}
+
+[data-ink="green"] {
+  --ink-l: #1f4d33;
+  --ink-d: #95d6ab;
+  --ink-k: #88c99e;
+  --ink-w: #b3c695;
+  --ink-c: #c5ca8d;
+}
+
+[data-ink="red"] {
+  --ink-l: #8c1f16;
+  --ink-d: #ffa99a;
+  --ink-k: #f69c8d;
+  --ink-w: #f8a78a;
+  --ink-c: #ffa883;
+}
+
+[data-ink="violet"] {
+  --ink-l: #4b2763;
+  --ink-d: #d3b4f9;
+  --ink-k: #c6a7eb;
+  --ink-w: #ddadcc;
+  --ink-c: #e7b3c6;
+}
+
+[data-ink="gray"] {
+  --ink-l: #4a4945;
+  --ink-d: #c7c4bc;
+  --ink-k: #bab7af;
+  --ink-w: #c6bcac;
+  --ink-c: #cfc2b1;
+}
+
+/* the shade for the page, on <html> and on each
+   sample in the list (its own ink); with no ink
+   picked --ink is unset and the text keeps the
+   page's color */
+:root,
+.ink-sample {
+  --ink: var(--ink-l);
+}
+
+:root:is([data-theme="dark"],
+  [data-theme="black"]):not([data-paper="papyrus"],
+  [data-paper="parchment"], [data-paper="vellum"]),
+:root:is([data-theme="dark"],
+  [data-theme="black"]):not([data-paper="papyrus"],
+  [data-paper="parchment"], [data-paper="vellum"])
+  .ink-sample {
+  --ink: var(--ink-d);
+}
+
+:root[data-theme="black"]:not([data-paper]),
+:root[data-theme="black"]:not([data-paper])
+  .ink-sample {
+  --ink: var(--ink-k);
+}
+
+:root[data-paper][data-paper="darkbook"],
+:root[data-paper][data-paper="darkbook"]
+  .ink-sample {
+  --ink: var(--ink-w);
+}
+
+:root[data-paper][data-paper="candle"],
+:root[data-paper][data-paper="candle"]
+  .ink-sample {
+  --ink: var(--ink-c);
+}
+
+/* the samples in the list, in the page's shade
+   and the book's font */
+.ink-sample {
+  font-family: var(--book);
+  color: var(--text);
+}
+
+.ink-sample:not([data-ink="paper"]) {
+  color: var(--ink);
 }
 
 /* A long part is 2,000 paragraphs, 125,000 nodes:
@@ -2688,6 +4522,56 @@ body.reading .bar {
   }
 }
 
+/* the dim slider: an icon, the slider, the
+   percent; in the row, the slider short */
+.dim {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.dim svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+.dim-range {
+  width: 5.5rem;
+  min-width: 3rem;
+  accent-color: var(--accent);
+}
+
+.dim-val {
+  min-width: 2.6em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.tools .dim-val {
+  display: none;
+}
+
+.tools.collapsed.open .view .dim {
+  padding: 0.2rem 0.3rem;
+}
+
+.tools.collapsed.open .view .dim-range {
+  flex: 1;
+  width: auto;
+}
+
+.tools.collapsed.open .view .dim-val {
+  display: inline;
+}
+
+.set-line .dim-range {
+  width: 9rem;
+}
+
 .view .icon-btn {
   min-width: 2.5rem;
   justify-content: center;
@@ -2709,8 +4593,8 @@ body.reading .bar {
   /* a long name shrinks it, not the row */
   min-width: 0;
   max-width: 12rem;
-  height: 2.1rem;
-  padding: 0 28px 0 10px;
+  min-height: 2.1rem;
+  padding: 0.15rem 28px 0.15rem 10px;
   border: 1px solid var(--rule);
   border-radius: 999px;
   background: transparent;
@@ -2728,7 +4612,26 @@ body.reading .bar {
   background-repeat: no-repeat;
 }
 
+/* the label over the name (listPick()) */
+.font-pick .font-text {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  line-height: 1.15;
+  text-align: start;
+}
+
+.font-pick .font-label {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.68rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
 .font-pick .font-name {
+  max-width: 100%;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -2763,6 +4666,12 @@ body.reading .bar {
 
 .font-list[hidden] {
   display: none;
+}
+
+/* the toolbar, with the fonts open, over the word
+   panel and the contents (z-index 10) */
+.tools:has(.font-list:not([hidden])) {
+  z-index: 11;
 }
 
 .font-opt {
@@ -2879,6 +4788,14 @@ body.reading .bar {
   overflow-wrap: break-word;
 }
 
+/* a line in Syriac (the Chronicle of Edessa):
+   right to left (dir, set by app.js) in a Syriac
+   font, whatever font the reader picked */
+[lang="syr"][dir="rtl"] {
+  font-family: "nx Noto Sans Syriac", var(--book);
+  font-size: 1.1em;
+}
+
 /* Sentences (¶): each sentence from a new line,
    with a little space above it */
 .text .cut {
@@ -2966,7 +4883,7 @@ body.reading .bar {
    search box (--stick, set by app.js) */
 .tools {
   position: sticky;
-  top: var(--stick, 0px);
+  top: calc(var(--safe-top) + var(--stick, 0px));
   z-index: 5;
   display: flex;
   flex-wrap: wrap;
@@ -3350,6 +5267,15 @@ body.panel-open main {
   cursor: pointer;
 }
 
+/* a line icon before the name (the bookmarks and
+   notes tabs) */
+.seg button svg {
+  width: 1.15em;
+  height: 1.15em;
+  margin-inline-end: 0.35em;
+  vertical-align: -0.2em;
+}
+
 .seg button[aria-pressed="true"] {
   background: var(--bg);
   color: var(--text);
@@ -3404,8 +5330,8 @@ body.panel-open main {
     position: sticky;
     /* below the toolbar: --tools is its height,
        set by app.js */
-    top: calc(var(--stick, 0px) + var(--tools, 84px)
-      + 8px);
+    top: calc(var(--safe-top) + var(--stick, 0px)
+      + var(--tools, 84px) + 8px);
     max-height: calc(100vh - var(--stick, 0px)
       - var(--tools, 84px) - 24px);
     border: 1px solid var(--rule);
@@ -3415,6 +5341,30 @@ body.panel-open main {
 
   .wide body.panel-open main {
     padding-bottom: 4rem;
+  }
+}
+
+/* a laptop with two versions side by side: no room
+   for a third column, the word panel and Contents
+   come up from the bottom, as on a phone */
+@media (min-width: 64rem) and (max-width: 79.9375rem) {
+  .wide body.parallel .reader {
+    display: block;
+  }
+
+  .wide body.parallel .panel {
+    position: fixed;
+    top: auto;
+    left: var(--side-w);
+    max-height: 45vh;
+    border: 0;
+    border-top: 1px solid var(--rule);
+    border-radius: 14px 14px 0 0;
+    box-shadow: 0 -6px 24px var(--shadow);
+  }
+
+  .wide body.parallel.panel-open main {
+    padding-bottom: 50vh;
   }
 }
 
@@ -3442,10 +5392,30 @@ body.panel-open main {
 
 .text.parallel .par:not(.par-head) {
   margin-bottom: 0.6em;
-  padding-left: 0.75em;
-  border-left: 2px solid var(--rule);
+  /* inline-start: on the right of a Syriac line */
+  padding-inline-start: 0.75em;
+  border-inline-start: 2px solid var(--rule);
   color: var(--muted);
   font-size: 0.9em;
+}
+
+/* an ink picked: the other version in the ink at
+   75%, its hue turned by 50 degrees (oklch) where
+   the browser has relative colors: a color near
+   the text's, not only paler. The dim slider is
+   for the main text only. */
+:root[data-ink] .text.parallel .par:not(.par-head) {
+  color: color-mix(in srgb, var(--ink) 75%,
+    var(--bg));
+}
+
+@supports (color: oklch(from red l c h)) {
+  :root[data-ink] .text.parallel
+    .par:not(.par-head) {
+    color: color-mix(in oklch, oklch(from
+      var(--ink) l max(c, 0.07) calc(h + 50)) 75%,
+      var(--bg));
+  }
 }
 
 /* no second empty line under an empty one */
@@ -3459,8 +5429,18 @@ body.panel-open main {
   letter-spacing: 0.02em;
 }
 
+/* the other version's name links to it, but looks
+   like the name over the first column; the line
+   shows on hover */
 .text .par-head a {
   color: inherit;
+  text-decoration: none;
+}
+
+.text .par-head a:hover,
+.text .par-head a:focus-visible {
+  color: var(--accent-ink);
+  text-decoration: underline;
 }
 
 /* on a phone only the other version's name */
@@ -3551,7 +5531,9 @@ body.panel-open main {
 /* a computer: room for the word panel beside */
 @media (min-width: 64rem) {
   .wide body.reading.parallel main,
-  .wide body.reading.parallel .bar {
+  .wide body.reading.parallel .bar,
+  .wide main:is(.to-par *),
+  .wide .bar:is(.to-par *) {
     max-width: 100rem;
   }
 
@@ -3593,11 +5575,10 @@ body.reading.full .bar {
   }
 }
 
-/* the home button: only in between a phone and a
-   computer, while the toolbar is stuck at the top
-   of the screen. A phone (40rem or less) has Home in
-   its tab bar, a computer (60rem and more) in the
-   menu rail at the left. */
+/* the home button of the toolbar: not shown. A phone
+   or tablet (under 60rem) has Home in its tab bar, a
+   computer (60rem and more) in the menu rail at the
+   left. */
 .tools .home {
   display: none;
   min-width: 2.5rem;
@@ -3610,15 +5591,20 @@ body.reading.full .bar {
   height: 20px;
 }
 
-@media (min-width: 40.0625rem) and (max-width: 59.9375rem) {
-  .wide .tools.stuck .home {
-    display: inline-flex;
-  }
+
+/* bookmarks and notes: ★ n · ✎ n (line icons,
+   ICONS in js/core.js) */
+.tools .saved-btn {
+  gap: 0.3rem;
 }
 
-/* bookmarks and notes: ★ n · ✎ n */
 .tools .saved-btn .sep {
   opacity: 0.5;
+}
+
+/* a star filled: the word is bookmarked */
+.icon-btn svg.on {
+  fill: currentColor;
 }
 
 /* the switch between the two lists, in the panel */
@@ -3642,7 +5628,7 @@ body.reading.full .bar {
 }
 
 /* When the buttons do not fit in one row (fit() in
-   app.js: a phone, a folding phone, a tablet), the
+   js/reader.js: a phone, a folding phone, a tablet), the
    text settings hide behind the settings button and
    open in a column, each button with its name beside
    it (its aria-label); a long list scrolls instead
@@ -3665,10 +5651,17 @@ body.reading.full .bar {
   display: none;
 }
 
+/* and still too wide: no ‹ › to turn the pages
+   (the pager above and under the page has them),
+   only the number */
+.tools.tight .part-step {
+  display: none;
+}
+
 /* open: a card under the settings button, over the
    text. The size buttons in a row, the toggles as
    small tiles (an icon over a short name, tile() in
-   app.js), then the font and the theme, full width;
+   js/reader.js), then the font and the theme, full width;
    a long list scrolls instead of covering the page */
 .tools.collapsed.open .view {
   position: absolute;
@@ -3990,7 +5983,7 @@ body.reading.full .bar {
   text-shadow: 1px 1px 0 rgba(184, 134, 47, 0.6);
 }
 
-/* #/comics: a card with the first page as its cover;
+/* /comics: a card with the first page as its cover;
    a series with its pages one under the other */
 .comic-card img {
   display: block;
@@ -4009,7 +6002,7 @@ body.reading.full .bar {
   font-size: 0.9rem;
 }
 
-/* #/map: the painted map, panned and zoomed by a
+/* /map: the painted map, panned and zoomed by a
    transform; the pins keep their size (--inv). The
    picture is parchment in every theme, so the pins
    and labels use their own colors */
@@ -4263,7 +6256,7 @@ body.reading.full .bar {
   color: #7a6340;
   font-size: 0.85rem;
 }
-/* the 3D map (#/map3d, web/map3d.js): the canvas
+/* the 3D map (/map3d, web/map3d.js): the canvas
    under the pins; a pin out of view is hidden */
 .m3-view {
   aspect-ratio: 4 / 3;
@@ -4300,7 +6293,7 @@ body.reading.full .bar {
 .m3-go {
   margin: 0 0 1rem;
 }
-/* the names over a 3D model (#/3d/<id>) */
+/* the names over a 3D model (/3d/<id>) */
 .m3-tag {
   position: absolute;
   padding: 0.15rem 0.5rem;
@@ -4396,10 +6389,8 @@ body.reading.full .bar {
     aspect-ratio: 4 / 5;
   }
 }
-/* the top page's map banner, with its 3D badge */
-.m3-banner {
-  position: relative;
-}
+/* the 3D badge on the Map's card on the home page
+   (bannerTile() in js/home.js) */
 .m3-badge {
   position: absolute;
   top: 0.6rem;
@@ -4480,21 +6471,22 @@ body.reading.full .bar {
   color: var(--accent-ink);
 }
 
-/* -- search (searchBox(), searchPage() in app.js) -- */
+/* -- search (searchBox() in app.js, searchPage() in
+   js/search.js) -- */
 
 /* the box at the top of every page, kept in view on
    scrolling: below the pinned top bar on the top
    page (--head) */
 .search-wrap {
   position: sticky;
-  top: 0;
+  top: var(--safe-top);
   z-index: 6;
   margin: 0 0 1rem;
   padding: 8px 0;
   background: var(--bg);
 }
 body.home .search-wrap {
-  top: var(--head, 0px);
+  top: calc(var(--safe-top) + var(--head, 0px));
 }
 .sbox {
   display: flex;
@@ -4806,6 +6798,129 @@ body.home .search-wrap {
 .s-modes {
   margin-top: 0.4rem;
 }
+/* the saved and recent searches, under the search
+   box while it is focused (searchList() in app.js),
+   placed against .search-wrap (sticky) */
+.sbox-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% - 4px);
+  max-height: 60vh;
+  overflow-y: auto;
+  padding: 0.4rem 0;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: 0 6px 20px var(--shadow);
+}
+.sbox-list[hidden] {
+  display: none;
+}
+.sbox-list ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sbox-list li {
+  display: flex;
+  align-items: center;
+}
+.sbox-head {
+  margin: 0.4rem 0.9rem 0.1rem;
+  color: var(--muted);
+  font: 600 0.72rem var(--sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sbox-go {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.sbox-go:hover,
+.sbox-go:focus {
+  background: var(--rule);
+  outline: none;
+}
+.sbox-go svg {
+  flex: none;
+  align-self: center;
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+}
+.sbox-list li.on .sbox-go svg {
+  color: var(--accent);
+}
+.sbox-q {
+  flex: none;
+  max-width: 60%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sbox-about {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sbox-star,
+.sbox-forget {
+  flex: none;
+  padding: 0.45rem 0.6rem;
+  color: var(--muted);
+  font: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.sbox-star[aria-pressed="true"],
+.sbox-star:hover,
+.sbox-forget:hover {
+  color: var(--accent-ink);
+}
+.sbox-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.3rem 0.9rem 0.1rem;
+  font-size: 0.8rem;
+}
+.sbox-foot a {
+  margin-left: auto;
+  color: var(--accent-ink);
+}
+/* the heading of the results and ☆ Save search */
+.s-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+.s-save {
+  padding: 0.3rem 0.8rem;
+  color: var(--muted);
+  font: 0.85rem var(--sans);
+  background: none;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.s-save:hover,
+.s-save[aria-pressed="true"] {
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
 /* the note under the search box: exact match */
 .s-tip {
   margin: 0.5rem 0 1rem;
@@ -4907,7 +7022,7 @@ body.home .search-wrap {
 .sel-search {
   position: fixed;
   left: 50%;
-  bottom: calc(16px + env(safe-area-inset-bottom));
+  bottom: calc(16px + var(--safe-bottom));
   z-index: 30;
   display: flex;
   align-items: center;
@@ -4940,7 +7055,7 @@ body.home .search-wrap {
 }
 
 /* the scroll beside an author's name, and the card
-   it opens (authorInfo() in app.js) */
+   it opens (authorInfo() in js/cards.js) */
 .info-btn {
   display: inline-flex;
   vertical-align: -0.2em;
@@ -4971,7 +7086,7 @@ body.home .search-wrap {
   color: var(--accent-ink);
 }
 /* a book's co-authors and its author (authorNames()
-   in app.js); when they do not fit on one line, the
+   in js/library.js); when they do not fit on one line, the
    last goes on its own, smaller */
 .co-names .co-name {
   white-space: nowrap;
@@ -5089,7 +7204,7 @@ body.home .search-wrap {
 }
 
 /* the authors and books the search finds by
-   name (nameList() in app.js) */
+   name (nameList() in js/search.js) */
 .s-head2 {
   margin: 1.2rem 0 0.4rem;
   font: 500 0.95rem/1.3 var(--sans);
@@ -5111,7 +7226,7 @@ body.home .search-wrap {
 }
 
 /* the question before a reading is taken off the
-   list (askForget() in app.js) */
+   list (askForget() in js/library.js) */
 .ask {
   width: min(24rem, calc(100% - 2rem));
   padding: 0;
@@ -5160,17 +7275,19 @@ body.home .search-wrap {
   background: var(--accent-ink);
 }
 
-/* -- the tab bar of a phone (tabBar() in app.js) --
+/* -- the tab bar of a phone or tablet: under 60rem,
+   where the side menu is not (tabBar() in
+   js/home.js) --
    not in the reader, which has its own tools and
    the word panel at the bottom; not while typing */
 :root {
-  --tabbar: calc(56px + env(safe-area-inset-bottom));
+  --tabbar: calc(56px + var(--safe-bottom));
 }
 .tabbar,
 .more-sheet {
   display: none;
 }
-@media (max-width: 40rem) {
+@media (max-width: 59.9375rem) {
   .tabbar {
     position: fixed;
     left: 0;
@@ -5179,7 +7296,7 @@ body.home .search-wrap {
     z-index: 25;
     display: flex;
     height: var(--tabbar);
-    padding-bottom: env(safe-area-inset-bottom);
+    padding-bottom: var(--safe-bottom);
     background: var(--bg);
     border-top: 1px solid var(--rule);
   }
@@ -5223,12 +7340,15 @@ body.home .search-wrap {
   .tabbar [aria-current="page"] svg:not(.brand-mark) {
     stroke-width: 2.1;
   }
+  /* over the right end of the tab bar, which is
+     centred on a tablet */
   .more-sheet:not([hidden]) {
     position: fixed;
     left: auto;
-    right: 8px;
+    right: max(8px, calc((100% - 44rem + 16px) / 2));
     min-width: min(12.5rem, calc(100vw - 16px));
-    bottom: calc(var(--tabbar) + 8px);
+    bottom: calc(var(--bar-top, var(--tabbar))
+      + 8px);
     z-index: 24;
     display: block;
     padding: 0.4rem;
@@ -5306,12 +7426,15 @@ body.home .search-wrap {
     display: none;
   }
   body.reading:is(.peek, .bars-fixed) .sel-search {
-    bottom: calc(var(--tabbar) + 16px);
+    bottom: calc(var(--bar-top, var(--tabbar))
+      + 16px);
   }
-  body.reading.bars-fixed:not(:has(
+  /* room under the footer: the bar comes in at
+     the very bottom (atEnd() in js/home.js) */
+  body.reading:not(:has(
       input:not([type="search"]):focus,
       textarea:focus)) {
-    padding-bottom: var(--tabbar);
+    padding-bottom: calc(var(--tabbar) + 1rem);
   }
   body.panel-open .tabbar,
   body.panel-open .more-sheet,
@@ -5328,14 +7451,20 @@ body.home .search-wrap {
   }
 }
 
-/* the panels float above the text on a phone: the tab
+/* the panels float above the text on a phone or a
+   tablet (under 60rem): the tab
    bar, the reader's toolbar, the top bar and the
    search box of the top page, the Library's tabs.
    Rounded, a little see-through and blurred, with a
    lifted shadow and a line (--panel-line) */
-@media (max-width: 40rem) {
+@media (max-width: 59.9375rem) {
   :root {
-    --tabbar: calc(64px + env(safe-area-inset-bottom));
+    --tabbar: calc(64px + var(--safe-bottom));
+    /* the top of the floating tab bar from the
+       bottom of the screen, with the gesture bar
+       (--bar-bottom): for what sits above it,
+       only in bottom */
+    --bar-top: calc(60px + var(--bar-bottom));
     --panel-line: color-mix(in srgb,
       var(--text) 30%, transparent);
     --panel-bg: color-mix(in srgb, var(--bg) 94%,
@@ -5388,27 +7517,40 @@ body.home .search-wrap {
   }
   /* an open menu of the bar is over all of them */
   body.home .bar:has(.theme-list:not([hidden]),
+    .acc-list:not([hidden]),
     .menu-panel:not([hidden])) {
     z-index: 30;
   }
+  /* as wide as the text of main under it, centred
+     on a tablet */
   body.home .bar {
-    top: 6px;
-    width: auto;
-    margin: 6px 16px 0;
+    top: calc(6px + var(--safe-top));
+    width: calc(100% - 32px);
+    max-width: calc(44rem - 32px);
+    margin: 6px auto 0;
     padding: 10px 12px;
   }
   .lib-tabs {
     overflow: hidden;
   }
   .tools {
-    top: calc(var(--stick, 0px) + 6px);
+    top: calc(var(--safe-top) + var(--stick, 0px)
+      + 6px);
     margin: 0 -8px 1rem;
     padding: 8px 10px;
   }
+  /* on a tablet no wider than the text, centred */
   .tabbar {
     left: 8px;
     right: 8px;
-    bottom: calc(8px + env(safe-area-inset-bottom));
+    max-width: calc(44rem - 16px);
+    margin-inline: auto;
+    /* above the gesture bar, which Chrome draws
+       the page under once its own bottom bar has
+       slid away: the inset only in bottom, which
+       Chrome moves cheaply, never in padding
+       (--safe-bottom) */
+    bottom: calc(4px + var(--bar-bottom));
     height: 56px;
     padding-bottom: 0;
   }
@@ -5419,7 +7561,7 @@ body.home .search-wrap {
   }
   body.reading:not(.peek):not(.bars-fixed) .tabbar {
     transform: translateY(
-      calc(100% + 16px + env(safe-area-inset-bottom)));
+      calc(100% + 16px + var(--bar-bottom)));
   }
   .tools .readbar {
     right: 16px;
@@ -5430,7 +7572,7 @@ body.home .search-wrap {
     overflow: hidden;
   }
 }
-/* -- the Reference: the book cards (#/reference) -- */
+/* -- the Reference: the book cards (/reference) -- */
 
 /* a grid of cards, two across where they fit; each
    has an edge in its author's color (--hue) */
@@ -5564,7 +7706,7 @@ body.home .search-wrap {
 /* on a phone: each row of chips is one line to
    swipe, and the cards are low banners, the edge
    on the left */
-@media (max-width: 40rem) {
+@media (max-width: 59.9375rem) {
   .bc-chips {
     flex-wrap: nowrap;
     overflow-x: auto;
@@ -5637,7 +7779,7 @@ body.home .search-wrap {
 }
 
 /* a book's parts opened under its row (openParts()
-   in app.js) */
+   in js/covers.js) */
 .library .row .chev {
   width: 1rem;
   height: 1rem;
@@ -5942,8 +8084,8 @@ body.home .search-wrap {
   }
 }
 
-/* -- the settings page (#/settings,
-   settingsPage() in app.js) -- */
+/* -- the settings page (/settings,
+   settingsPage() in js/offline.js) -- */
 
 .settings {
   max-width: 40rem;
@@ -5956,7 +8098,8 @@ body.home .search-wrap {
    cut at the bottom (it is only a sample) */
 .text.set-sample {
   position: sticky;
-  top: calc(var(--stick, 0px) + 0.5rem);
+  top: calc(var(--safe-top) + var(--stick, 0px)
+    + 0.5rem);
   z-index: 3;
   max-width: none;
   max-height: 9.5rem;
@@ -6005,6 +8148,90 @@ body.home .search-wrap {
 
 .set-row {
   cursor: pointer;
+}
+
+/* the account (js/account.js): who is signed in,
+   whether it is saved, sign out and delete */
+.acc-note {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.acc-state {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.acc-btns {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.8rem;
+}
+
+.acc-btns .danger:hover {
+  color: var(--accent);
+}
+
+/* the account button of the bar (drawAccButton()):
+   a guest, or the reader's first letter, as the
+   other buttons; its menu (accountMenu()) */
+.acc-menu {
+  display: inline-flex;
+}
+
+/* round, as high as the buttons beside it */
+.acc-menu {
+  align-items: center;
+}
+
+.acc-btn {
+  justify-content: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  padding: 0;
+}
+
+/* a phone: the bar's three buttons are circles of
+   one size, and the name grows smaller with the
+   screen, so that the logo, the name and the
+   buttons stay on one row */
+@media (max-width: 30rem) {
+  .acc-btn,
+  .bar #theme,
+  .bar .lang-globe {
+    justify-content: center;
+    width: 1.875rem;
+    min-width: 0;
+    height: 1.875rem;
+    padding: 0;
+  }
+  .bar {
+    column-gap: 0.4rem;
+  }
+  .brand {
+    gap: 0.4rem;
+  }
+  .brand-hy,
+  .brand-en {
+    font-size: clamp(0.8rem, 7.4vw - 10.5px,
+      1.25rem);
+  }
+}
+
+.acc-initial {
+  font: 600 0.95rem var(--sans);
+  line-height: 1;
+}
+
+.acc-list {
+  width: min(19rem, calc(100vw - 32px));
+  padding: 0.4rem 1rem 0.9rem;
+}
+
+.acc-list .acc-note:first-child {
+  margin-top: 0.4rem;
 }
 
 .set-name small {
@@ -6088,7 +8315,7 @@ body.home .search-wrap {
   margin: 0 0 1rem;
 }
 
-/* #/about: the contact tiles */
+/* /about: the contact tiles */
 .contact {
   margin: 2rem 0 1rem;
 }
@@ -6149,6 +8376,14 @@ body.home .search-wrap {
 .contact a {
   font: 500 1.05rem/1.3 var(--serif);
 }
+/* the line under the error report's buttons
+   (reportError()): sending, sent, not sent */
+.msg-said {
+  min-height: 1.5em;
+  margin: 0 0 0.6rem;
+  color: var(--muted);
+}
+
 @media (max-width: 520px) {
   .contact ul {
     grid-template-columns: 1fr;
@@ -6174,7 +8409,7 @@ a.set-row {
 button.cta-main {
   border: 0;
   font: inherit;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
 }
 .contact {
@@ -6182,7 +8417,7 @@ button.cta-main {
 }
 
 /* -- the menu at the left of a wide screen
-   (sideNav() in app.js): desktop mode, 60rem and
+   (sideNav() in js/home.js): desktop mode, 60rem and
    more, not in the reader. Open, or a rail of
    icons (.side-rail) on <html>.
    The page moves right to make room for it
@@ -6192,7 +8427,8 @@ button.cta-main {
   --side-w: 15.5rem;
 }
 
-:is(:root.side-rail, :root:has(body.reading)) {
+:is(:root.side-rail, :root.to-read,
+  :root:has(body.reading)) {
   --side-w: 4.4rem;
 }
 
@@ -6213,6 +8449,7 @@ button.cta-main {
     z-index: 30;
     width: var(--side-w);
     padding: 12px 8px 2rem;
+    padding-top: calc(12px + var(--safe-top));
     overflow-y: auto;
     background-color: color-mix(
       in srgb, var(--bg) 92%, #000);
@@ -6262,7 +8499,7 @@ button.cta-main {
     background: transparent;
     border-color: transparent;
     position: fixed;
-    top: 12px;
+    top: calc(12px + var(--safe-top));
     left: 8px;
     z-index: 31;
   }
@@ -6313,21 +8550,36 @@ button.cta-main {
   .wide .sidenav a[aria-current="page"] {
     border-color: var(--accent);
   }
-  /* the page, to the right of it */
-  .wide body:not(.reading) .menu-more {
+  /* its links are the menu (in the reader the
+     rail), so no ☰ in the top bar */
+  .wide .menu-more {
     display: none;
   }
+  /* centered in the room the menu leaves, not
+     in the whole window */
   .wide body .bar,
   .wide body main {
-    margin-left: max(var(--side-w),
-      calc((100% - 44rem) / 2));
+    --col: 44rem;
+    margin-left: calc(var(--side-w) + max(0px,
+      (100% - var(--side-w) - var(--col)) / 2));
     margin-right: auto;
+  }
+}
+
+/* pages of shelves and cards (.broad, route() in
+   app.js) use more of a wide screen */
+@media (min-width: 80rem) {
+  .wide body.broad .bar,
+  .wide body.broad main {
+    --col: 68rem;
+    max-width: var(--col);
   }
 }
 
 /* the rail: icons only, the names are tips (same
    weight as the rules above, and after them) */
-:is(:root.side-rail, :root:has(body.reading)) .sidenav {
+:is(:root.side-rail, :root.to-read,
+  :root:has(body.reading)) .sidenav {
   gap: 0.5rem;
   padding: 64px 8px 2rem;
 }
@@ -6335,22 +8587,28 @@ button.cta-main {
   justify-content: center;
   padding: 0;
 }
-:is(:root.side-rail, :root:has(body.reading)) .sidenav .side-head,
-:is(:root.side-rail, :root:has(body.reading)) .sidenav .side-sec {
+:is(:root.side-rail, :root.to-read,
+  :root:has(body.reading)) .sidenav .side-head,
+:is(:root.side-rail, :root.to-read,
+  :root:has(body.reading)) .sidenav .side-sec {
   display: none;
 }
-:is(:root.side-rail, :root:has(body.reading)) .sidenav .side-group + .side-group {
+:is(:root.side-rail, :root.to-read,
+  :root:has(body.reading))
+  .sidenav .side-group + .side-group {
   padding-top: 0.5rem;
   border-top: 1px solid var(--rule);
 }
-:is(:root.side-rail, :root:has(body.reading)) .sidenav a.icon-btn {
+:is(:root.side-rail, :root.to-read,
+  :root:has(body.reading)) .sidenav a.icon-btn {
   justify-content: center;
   /* the hidden name is still an item of the row */
   gap: 0;
   padding: 0;
   font-size: 0;
 }
-:is(:root.side-rail, :root:has(body.reading)) .sidenav a.icon-btn svg {
+:is(:root.side-rail, :root.to-read,
+  :root:has(body.reading)) .sidenav a.icon-btn svg {
   width: 22px;
   height: 22px;
 }
@@ -6359,21 +8617,1204 @@ button.cta-main {
    ☰ button, and the page keeps clear of it: its own
    room (the body's padding), centered in what is
    left */
-:root.wide body.reading .side-toggle {
+:root.wide body.reading .side-toggle,
+:root.wide.to-read .side-toggle {
   display: none;
 }
 
-:root:has(body.reading) .sidenav {
+:is(:root.to-read, :root:has(body.reading)) .sidenav {
   padding-top: 12px;
 }
 
 :root.wide body.reading .bar,
-:root.wide body.reading main {
+:root.wide body.reading main,
+:root.wide.to-read .bar,
+:root.wide.to-read main {
   margin-left: auto;
 }
 
 @media (min-width: 60rem) {
-  .wide body.reading {
+  .wide body.reading,
+  .wide body:is(.to-read *) {
     padding-left: var(--side-w);
   }
+}
+
+/* a book or an author hidden by a kind chip
+   (kindChips() in js/covers.js), also on the shelf of
+   covers, whose li is a block */
+.library .shelf li[hidden],
+.library .author[hidden] {
+  display: none;
+}
+
+/* "all kinds" chosen: it has no color of a kind */
+.kinds .kind:not([data-k])[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--hover);
+  color: var(--accent-ink);
+}
+
+/* the page /visits (js/visits.js): the visit
+   counter's numbers, each part on a card */
+.term {
+  margin: 1rem 0 2rem;
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  --bar: var(--accent);
+}
+.vs-sec {
+  margin-bottom: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.term p {
+  margin: 0.2rem 0;
+}
+.term-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0 1rem;
+  margin: 0 0 0.7rem;
+}
+.term-head h2 {
+  margin: 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+}
+.term-head span {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+/* a setting's name over its values (the reader's
+   settings, /visits-firebase) */
+.vs-sec h3 {
+  margin: 1rem 0 0.3rem;
+  font: inherit;
+  font-size: 0.9em;
+  color: var(--muted);
+}
+/* the reader's settings card (vfViews()): its
+   three parts, a heading each */
+.vs-sec h4.vf-part {
+  margin: 1.4rem 0 0.2rem;
+  color: var(--muted);
+  font: 600 0.72rem var(--sans);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.vs-sec h3 small {
+  font-size: 0.85em;
+  font-weight: 400;
+}
+/* "▾ default" at the end of a heading */
+.vs-sec h3:has(.vf-mark) {
+  display: flex;
+  align-items: baseline;
+}
+.vf-mark {
+  margin-left: auto;
+}
+.vf-def {
+  color: var(--muted);
+  font-size: 0.78em;
+}
+.vs-tiles.vf-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 0.2rem;
+}
+/* a setting with an order: a column a value, its
+   height --h (the share of the highest, 0 to 1) */
+.vf-cols {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 2px;
+  align-items: end;
+  height: 64px;
+  margin-top: 1rem;
+  border-bottom: 1px solid var(--rule);
+}
+.vf-col {
+  position: relative;
+  height: calc(var(--h, 0) * 100%);
+  min-height: 2px;
+  border-radius: 4px 4px 0 0;
+  background: var(--bar);
+}
+.vf-col.is-def::before {
+  content: "▾";
+  position: absolute;
+  top: -1.1em;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--text);
+  font-size: 0.7rem;
+  line-height: 1;
+}
+.vf-ticks {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 2px;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.7rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.vf-ticks .is-def {
+  color: var(--text);
+  font-weight: 600;
+}
+/* the switches: a name may take two lines */
+.term-rows.bars.vf-sw {
+  grid-template-columns: 1fr 5.5em auto;
+}
+.term-rows.bars.vf-sw > .term-label {
+  white-space: normal;
+}
+.term-rows.bars .term-n.vf-odd {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+/* a card that folds (/visits-firebase): its
+   heading the button, a chevron at its end */
+.vs-fold > summary {
+  justify-content: flex-start;
+  align-items: center;
+  list-style: none;
+  cursor: pointer;
+}
+.vs-fold > summary::-webkit-details-marker {
+  display: none;
+}
+.vs-fold:not([open]) > summary {
+  margin-bottom: 0;
+}
+.vs-fold .chev {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin-left: auto;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+.vs-fold[open] .chev {
+  transform: rotate(180deg);
+}
+/* the totals: views and reading events */
+.vs-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  margin: 0.4rem 0;
+}
+.vs-tile {
+  display: flex;
+  flex-direction: column;
+}
+.vs-tile b {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.vs-tile span {
+  color: var(--muted);
+  font-size: 0.85em;
+}
+/* a day (or an hour) a block */
+.term .term-spark {
+  margin-top: 0.6rem;
+  color: var(--bar);
+  font-family: ui-monospace, "DejaVu Sans Mono",
+    monospace;
+  letter-spacing: 0;
+  white-space: pre;
+  overflow-x: auto;
+}
+.term-n {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+/* most read: rank, book · author, reads; a line
+   each, a long name cut */
+.vs-top {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: vs;
+}
+.vs-top li {
+  display: grid;
+  grid-template-columns: 1.6em 1fr auto;
+  gap: 0 0.6em;
+  align-items: baseline;
+  padding: 0.35rem 0;
+  counter-increment: vs;
+}
+.vs-top li + li {
+  border-top: 1px solid var(--rule);
+}
+.vs-top li::before {
+  content: counter(vs);
+  color: var(--muted);
+}
+.vs-top a,
+.vs-top .vs-path {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: inherit;
+  text-decoration: none;
+}
+.vs-top a:hover .vs-book {
+  text-decoration: underline;
+}
+.vs-book {
+  font-weight: 500;
+}
+.vs-author {
+  color: var(--muted);
+}
+/* label, bar, number: the bars of every card
+   start at one place */
+.term-rows.bars {
+  display: grid;
+  grid-template-columns: 8.5em 1fr auto;
+  gap: 0.45rem 0.8em;
+  align-items: center;
+}
+.term-rows.bars > .term-label {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+/* a page's label a button: a tap shows its whole
+   path on a line of its own under it (vfPageRows()) */
+.term-label.term-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.term-label.term-open[aria-expanded="true"] {
+  color: var(--accent);
+}
+.term-full {
+  grid-column: 1 / -1;
+  margin-top: -0.25rem;
+  color: var(--muted);
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+.term-rows.bars .term-n {
+  min-width: 3ch;
+  color: var(--muted);
+}
+/* a bar on its track, as long as --w (termBar()) */
+.term-bar {
+  position: relative;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--rule);
+}
+.term-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--w, 0) * 100%);
+  min-width: 3px;
+  border-radius: 4px;
+  background: var(--bar);
+}
+.term-bar.none::after {
+  content: none;
+}
+
+/* the reader's own reading, /me (js/me.js): the
+   switch of spans, the span between ‹ ›, numbers
+   on tiles, and charts drawn in SVG on cards */
+.me {
+  margin-top: 0.6rem;
+}
+.me-seg {
+  display: flex;
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.me-seg button {
+  padding: 5px 12px;
+  font-size: 0.85rem;
+}
+.me-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.7rem 0;
+}
+.me-nav b {
+  font-weight: 600;
+  text-align: center;
+}
+.me-nav button[disabled] {
+  visibility: hidden;
+}
+.me-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+@media (min-width: 700px) {
+  .wide .me-tiles {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.me-tile {
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.me-tile b {
+  display: block;
+  color: var(--accent-ink, var(--accent));
+  font-size: 1.3rem;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.me-tile span {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+.me-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.me-grid {
+  stroke: var(--rule);
+}
+.me-bar {
+  fill: var(--bar);
+  opacity: 0.5;
+}
+.me-bar.hi {
+  opacity: 1;
+}
+.me-avg {
+  stroke: var(--text);
+  stroke-dasharray: 4 3;
+  opacity: 0.45;
+}
+.me-cell {
+  fill: var(--bar);
+}
+.me-cell.none {
+  fill: var(--rule);
+  opacity: 0.5;
+}
+.me-lab {
+  fill: var(--muted);
+  font: 10px var(--sans);
+  text-anchor: middle;
+}
+.me-lab.start {
+  text-anchor: start;
+}
+.me-row {
+  --cw: 92px;
+}
+.me-time {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--accent-ink, var(--accent));
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.me-pct {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+.me-pct .term-bar {
+  flex: 1;
+  height: 5px;
+}
+.me-pct small {
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.7rem;
+}
+a.acc-me {
+  text-decoration: none;
+}
+/* counts or percentages (termSwitch()) */
+.term-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.8rem 0 0;
+}
+/* the minutes and the parts seen, one under the
+   other */
+.term-rows.bars + .term-rows.bars {
+  margin-top: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* the bars in each look's own ink: the accent on
+   plain light, a soft amber in the dark, a dim one
+   on black, and each paper's ink (later rules win:
+   a paper over a theme) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .term {
+    --bar: #d6a26e;
+  }
+}
+:root[data-theme="dark"] .term {
+  --bar: #d6a26e;
+}
+:root[data-theme="black"] .term {
+  --bar: #b08a5c;
+}
+:root[data-paper="papyrus"] .term {
+  --bar: #8a5a2b;
+}
+:root[data-paper="parchment"] .term {
+  --bar: #9c4a2f;
+}
+:root[data-paper="vellum"] .term {
+  --bar: #a33a2a;
+}
+:root[data-paper="candle"] .term {
+  --bar: #e0a458;
+}
+:root[data-paper="darkbook"] .term {
+  --bar: #c99a52;
+}
+
+/* -- the pages /notes, /bookmarks, /searches
+   (js/notes.js): every note, bookmark or saved
+   search -- */
+.nt-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.6rem 0 0.2rem;
+}
+
+.nt-tools[hidden] {
+  display: none;
+}
+
+.nt-find {
+  flex: 1 1 14rem;
+  min-width: 0;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+
+.nt-find:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+.nt-book {
+  margin-top: 1.6rem;
+}
+
+.nt-book h2 {
+  margin: 0;
+  font: 600 1.05rem var(--sans);
+}
+
+.nt-book h2 a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.nt-book h2 a:hover {
+  color: var(--accent-ink);
+}
+
+.nt-count {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.nt-items {
+  margin: 0.3rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nt-item {
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.nt-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.nt-btns {
+  display: flex;
+  flex: none;
+  gap: 1rem;
+}
+
+/* the quote and the note: one link, to the line */
+.nt-open {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nt-item .item-quote {
+  display: block;
+  margin: 0.35rem 0 0.25rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+  font-style: italic;
+}
+
+.nt-text {
+  display: block;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.nt-open:hover .nt-text {
+  color: var(--accent-ink);
+}
+
+/* a saved search: its words, under its name if
+   renamed */
+.nt-q {
+  font-size: 1.05rem;
+}
+.nt-sq {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.nt-name {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0.4rem 0;
+  padding: 0.45rem 0.7rem;
+  color: var(--text);
+  font: inherit;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+}
+
+.nt-edit-btns {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.nt-signin,
+.nt-down {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.nt-down {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+/* the reader's panel: a link to all of them */
+.saved-all {
+  display: inline-block;
+  margin-top: 0.8rem;
+  color: var(--accent-ink);
+  font-size: 0.85rem;
+}
+
+/* the admin's page (js/admin.js): the readers,
+   one a line, and the box to find one */
+.ad-find {
+  width: 100%;
+  margin: 0.6rem 0 0.2rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+/* /admin: the messages (adminInbox()) */
+.ad-msgs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ad-msgs li {
+  padding: 0.8rem 0 0.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+.ad-msgs li:last-child {
+  border-bottom: 0;
+}
+.ad-msgs p {
+  margin: 0 0 0.4rem;
+}
+.ad-msg-head {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  color: var(--muted);
+}
+.ad-kind {
+  font: 0.75rem/1.2 var(--sans);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.ad-msgs .is-new .ad-kind {
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.ad-msg-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.55;
+}
+.ad-who a,
+.ad-msgs small a {
+  overflow-wrap: anywhere;
+}
+
+.ad-users {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ad-users li {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.ad-users li:last-child {
+  border-bottom: 0;
+}
+.ad-name {
+  font-weight: 600;
+}
+.ad-mail,
+.ad-when {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+/* -- reading aloud (js/tts.js): the Listen button
+   at the bottom, centred; above the tab bar while
+   it is shown; the player once it plays; the line
+   read lit -- */
+.tts {
+  position: fixed;
+  left: 50%;
+  bottom: calc(24px + var(--safe-bottom));
+  z-index: 26;
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  max-width: calc(100vw - 32px);
+  padding: 0.3rem;
+  border: 1px solid var(--panel-line, var(--rule));
+  border-radius: 999px;
+  background: var(--panel-bg, var(--bg));
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--panel-glow,
+    0 4px 16px var(--shadow));
+  transform: translateX(-50%);
+  transition: bottom 0.2s;
+}
+.tts .icon-btn {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+}
+.tts svg {
+  width: 20px;
+  height: 20px;
+}
+/* the first look: one button in the accent */
+.tts:not(.open) {
+  padding: 0;
+  border-color: transparent;
+  background: var(--accent-ink);
+}
+.tts .tts-listen {
+  width: auto;
+  gap: 0.45rem;
+  padding: 0 1.15rem 0 0.95rem;
+  border-radius: 999px;
+  color: var(--on-accent);
+  font-size: 0.95rem;
+}
+.tts .tts-listen svg {
+  fill: currentColor;
+}
+.tts .tts-main {
+  color: var(--on-accent);
+  background: var(--accent-ink);
+}
+.tts .tts-main svg {
+  fill: currentColor;
+}
+.tts .tts-speed {
+  width: auto;
+  min-width: 40px;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.tts-at {
+  width: 6.5rem;
+  padding: 0 0.4rem;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.text p.tts-now {
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--accent)
+    16%, transparent);
+  box-shadow: 0 0 0 4px color-mix(in srgb,
+    var(--accent) 16%, transparent);
+}
+/* not over a selection's search, the More menu,
+   the word panel or the keyboard (reading goes
+   on) */
+body:has(.sel-search:not([hidden])) .tts,
+body:has(.more-sheet:not([hidden])) .tts,
+body.panel-open .tts,
+body.kbd .tts {
+  display: none;
+}
+@media (max-width: 59.9375rem) {
+  .tts {
+    bottom: calc(16px + var(--safe-bottom));
+  }
+  body.reading:is(.peek, .bars-fixed) .tts {
+    bottom: calc(var(--bar-top, var(--tabbar))
+      + 12px);
+  }
+}
+/* the About page's links to the voice's sources */
+.ab-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+}
+
+/* Read aloud on or off (ttsRow() in
+   js/reader.js): in the tool row of a wide screen
+   a round button, its icon in the accent when on
+   (no wider, or the row would fold sooner); in the
+   card a row with its name and a switch, as in
+   Settings */
+.tts-row {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 2.1rem;
+  height: 2.1rem;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+.tts-row svg {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+.tts-row .set-name,
+.tts-row .set-switch {
+  display: none;
+}
+.tts-row[aria-checked="true"] {
+  border-color: var(--accent-ink);
+  color: var(--accent-ink);
+}
+.tools.collapsed.open .view .tts-row,
+.tools.collapsed.open .view
+  .tts-row[aria-checked="true"] {
+  width: 100%;
+  height: auto;
+  min-height: 2.6rem;
+  gap: 0.7rem;
+  padding: 0.4rem 0.8rem;
+  border-color: var(--panel-rule);
+  color: var(--text);
+}
+.tools.collapsed.open .view .tts-row .set-name {
+  display: block;
+  flex: 1;
+  text-align: left;
+}
+.tools.collapsed.open .view .tts-row .set-switch {
+  display: block;
+}
+
+/* -- the chat (/chat, js/chat.js): the list of
+   conversations, a new one, the messages -- */
+.chat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.chat-sign {
+  margin: 1rem 0;
+}
+.chat-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  border-top: 1px solid var(--rule);
+}
+.chat-list li {
+  border-bottom: 1px solid var(--rule);
+}
+.chat-list a {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 2px;
+  color: inherit;
+  text-decoration: none;
+}
+.chat-list a:hover {
+  background: var(--hover);
+}
+.chat-ico {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+}
+.chat-ico svg {
+  width: 22px;
+  height: 22px;
+}
+.chat-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.chat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.chat-title,
+.chat-last {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-row small {
+  flex: none;
+  color: var(--muted);
+}
+.chat-last {
+  color: var(--muted);
+  font-size: 0.92em;
+}
+.chat-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.chat-tag {
+  align-self: flex-start;
+  font-size: 0.8em;
+  padding: 1px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--muted);
+}
+.chat-tag.answered {
+  background: var(--mark);
+  border-color: transparent;
+  color: var(--accent-ink);
+}
+.chat-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-top: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.chat-kinds {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,
+    minmax(9.5rem, 1fr));
+  gap: 10px;
+  margin: 0.5rem 0 1rem;
+}
+.chat-kind {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.chat-kind svg {
+  width: 24px;
+  height: 24px;
+  color: var(--accent-ink);
+}
+.chat-kind span {
+  font-size: 0.85em;
+  color: var(--muted);
+}
+.chat-kind[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--mark);
+}
+.chat-form input,
+.chat-reply textarea,
+.chat-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.chat-admin {
+  margin: 0.5rem 0;
+}
+.chat-from {
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+.chat-admin select {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.chat-msgs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--rule);
+}
+.chat-day {
+  align-self: center;
+  margin: 0;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.8em;
+}
+.chat-msg {
+  max-width: 85%;
+  padding: 8px 14px;
+  border-radius: 18px;
+  overflow-wrap: anywhere;
+}
+.chat-msg p {
+  margin: 0;
+}
+.chat-msg.me {
+  align-self: flex-end;
+  background: var(--mark);
+  border-bottom-right-radius: 6px;
+}
+.chat-msg.them {
+  align-self: flex-start;
+  background: var(--surface);
+  border-bottom-left-radius: 6px;
+}
+.chat-msg.bot {
+  background: var(--bg);
+  border: 1px dashed var(--accent);
+}
+.chat-who {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82em;
+  font-weight: 600;
+  color: var(--accent-ink);
+}
+.chat-text {
+  white-space: pre-wrap;
+}
+.chat-at {
+  text-align: right;
+  font-size: 0.75em;
+  color: var(--muted);
+}
+.chat-av {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.75em;
+}
+.chat-badge {
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 0.8em;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.chat-av.adm,
+.chat-badge.adm {
+  background: var(--text);
+  color: var(--bg);
+}
+.chat-reply {
+  padding: 8px 0;
+  background: var(--bg);
+  border-top: 1px solid var(--rule);
+}
+.chat-box {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+}
+.chat-as {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px;
+  color: var(--muted);
+}
+.chat-seg {
+  display: inline-flex;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.chat-seg button {
+  border: 0;
+  padding: 5px 12px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--text);
+  background: none;
+  cursor: pointer;
+}
+.chat-seg button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.chat-reply .msg-said:empty {
+  display: none;
+}
+.chat-form .rep-label + .rep-label {
+  margin-top: 12px;
+}
+/* a new message in the chat (chatDot() in
+   js/core.js): a dot on More and on the links
+   to /chat */
+html.chat-new .tabbar [data-tab="more"],
+html.chat-new a[href$="/chat"] {
+  position: relative;
+}
+html.chat-new .tabbar [data-tab="more"]::after,
+html.chat-new a[href$="/chat"]::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg);
+}
+html.chat-new .tabbar [data-tab="more"]::after {
+  right: calc(50% - 20px);
 }

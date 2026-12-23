@@ -543,7 +543,7 @@ show the whole library:
 
 TODO:
 
-- [ ] Choose its address (e.g. `#/contents`) and
+- [ ] Choose its address (e.g. `/contents`) and
       what it is called in Armenian
 - [ ] An API answer with every book, its parts and
       their translation status (and the same file
@@ -599,13 +599,116 @@ Left as it is, with its reason:
       lines; a bare number has no title (as in the
       Gospels, where the next line is a verse)
 
+## Plan: visits counted in Firebase too
+
+GoatCounter misses some visits: blockers stop
+`*.goatcounter.com`, and `visit()` is sent only
+once a page has loaded, as an image that may be
+dropped when the tab closes. A second counter, in
+our own Firestore (already used by the accounts,
+`web/js/account.js`), runs beside it for a few
+weeks; then compare the two and decide.
+
+What is counted, a document a day (Yerevan's day,
+as GoatCounter's), `stats/<YYYY-MM-DD>`, each field
+a number raised by one:
+
+- `p.<page>`: each page opened (the same path as
+  GoatCounter's, `/en/library`)
+- `e.<event>`: the reading events, `/read/<book>/
+  50%` and `/read/<book>/10min` (`depth()`,
+  `tick()`)
+- `v.new`, `v.back`: the first page of a visit,
+  by a browser new to the site or one seen before
+  (a mark in localStorage: visitors without an id
+  of any kind)
+- `c.<time zone>`: the visitor's time zone, once
+  a visit (see Countries below)
+- `r.<site>`: where they came from, the host only
+  (`google.com`), once a visit
+- `s.phone`, `s.tablet`, `s.desktop`: from the
+  screen width, once a visit
+
+One write a page (a `documents:commit` with field
+increments, by plain `fetch`, no Firebase library,
+as `account.js` does): the free plan's 20,000
+writes a day is far off. The fields' names are made
+safe by one function (`statKey()`, the same in JS
+and Python, tested).
+
+Countries: the browser does not know the country,
+and Firestore does not tell it (no IP reaches us,
+and we want none). The time zone does
+(`Intl.DateTimeFormat().resolvedOptions()
+.timeZone`, `Asia/Yerevan`); the page turns it into
+a country with the IANA table (`zone1970.tab`, a
+time zone to its countries). Good enough for
+countries (Armenia, Russia, USA, France); not for
+cities, and a zone shared by countries
+(`Europe/Berlin` also covers Denmark, Norway...) is
+shown as its first one. GoatCounter still has the
+real countries, from the IP, to check against.
+
+The page, `/visits-firebase` (`js/visits-fb.js`,
+loaded when it opens), for the admin only: it reads
+the last 30 days straight from Firestore, signed in
+(30 reads, no build step, no key in GitHub). Like
+`/visits`: totals, pages and books most read, how
+far they got, countries, where from, phones and
+computers, new and returning; and, for each day,
+Firebase's count beside GoatCounter's
+(`data/visits.json`), to see how many GoatCounter
+misses.
+
+Built (2026-12-09). Unlike the plan: each write
+also names its counts in `k` (the rules cannot
+take a name out of a set); the time zones from
+`zone.tab` (one country a zone) and the old names,
+in `web/zones.tsv`; no Python `statKey()`, as
+nothing in Python reads the counts yet. Left: the
+rules deployed (`firebase/README.md`).
+
+TODO:
+
+- [x] First, in `core.js`: send the count as soon
+      as the route is known, not after the page
+      loads; count a page that fails too; send by
+      `navigator.sendBeacon()`, the image only where
+      it is missing. Both counters gain
+- [x] `stat()` in `core.js` beside `beacon()`: the
+      same switch (`notCounted()`, `navigator
+      .webdriver`, published copy only), one
+      commit a page, `keepalive`
+- [x] `firestore.rules`: `stats/{day}`, anyone may
+      create or update, only fields of the known
+      kinds, each one more than before (or 1 when
+      new), at most a few fields a write, the day
+      a real date; only the admin reads. Deploy
+      (`firebase/README.md`)
+- [x] Check a write that only increments makes the
+      day's document when it is not there yet
+- [x] The page: route, `LAZY`, `need()`; its words
+      in the three languages of `UI` (`i18n.js`);
+      a link from `/admin`
+- [x] The time zone table (`zone1970.tab` as a
+      small file in `data/`, built by a script, a
+      copy in `sources/`)
+- [x] Tests: `statKey()` in JS and Python alike;
+      the rules (`tests/test_admin.py`); the route
+- [ ] Later, if wanted: a public part on `/visits`
+      (`build-site.py` reads Firestore with a
+      service account, a GitHub secret), or the
+      Most read shelf from these counts
+- [ ] Too many fake counts (anyone can add one):
+      Firebase App Check
+
 ## TODO: the website
 
 - [ ] A separate email address for the project
       (e.g. nxgir.project@gmail.com, if it is still
       free), so the author's own address
       is not on the site; then put it in `CONTACT` in
-      `web/app.js` (kept in two parts there, so that
+      `web/js/home.js` (kept in two parts there, so that
       programs gathering addresses do not find it)
 - [ ] Faster Pages builds, when they get slow (more
       than about 5 minutes; now 2–3 from push to

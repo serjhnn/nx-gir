@@ -25,6 +25,8 @@
 # ashkharhabar/bible/ (Psalm 118, Etchmiadzin 1994)
 # is not ours and not under this license.
 ashkharhabar/grigor-tatevatsi/2-dzmeran-hator/01.txt	review	serjhnn	2026-11-10
+ashkharhabar/grigor-tatevatsi/2-dzmeran-hator/04.txt	machine		2026-12-07	GPT-6
+ashkharhabar/grigor-tatevatsi/2-dzmeran-hator/05.txt	machine		2026-12-07	GPT-6
 ashkharhabar/grigor-tatevatsi/3-amaran-hator/01.txt	review	serjhnn	2026-11-10
 ashkharhabar/grigor-tatevatsi/3-amaran-hator/02.txt	review	serjhnn	2026-11-10
 ashkharhabar/grigor-tatevatsi/3-amaran-hator/03.txt	review	serjhnn	2026-11-10
@@ -40,12 +42,23 @@ ashkharhabar/grigor-tatevatsi/3-amaran-hator/12.txt	review	serjhnn	2026-11-10
 ashkharhabar/grigor-tatevatsi/3-amaran-hator/13.txt	review	serjhnn	2026-11-10
 ashkharhabar/grigor-tatevatsi/3-amaran-hator/14.txt	review	serjhnn	2026-11-10
 ashkharhabar/grigor-tatevatsi/3-amaran-hator/15.txt	review	serjhnn	2026-11-10
+ashkharhabar/grigor-tatevatsi/3-amaran-hator/16.txt	machine		2026-12-12	Claude Opus 5.5
+ashkharhabar/grigor-tatevatsi/3-amaran-hator/17.txt	machine		2026-12-12	Claude Opus 5.5
+ashkharhabar/grigor-tatevatsi/3-amaran-hator/18.txt	machine		2026-12-12	Claude Opus 5.5
+ashkharhabar/grigor-tatevatsi/3-amaran-hator/19.txt	machine		2026-12-12	Claude Opus 5.5
+ashkharhabar/grigor-tatevatsi/3-amaran-hator/20.txt	machine		2026-12-12	Claude Opus 5.5
+ashkharhabar/grigor-tatevatsi/3-amaran-hator/21.txt	machine		2026-12-12	Claude Opus 5.5
+ashkharhabar/grigor-tatevatsi/3-amaran-hator/22.txt	machine		2026-12-12	Claude Opus 5.5
+ashkharhabar/grigor-tatevatsi/3-amaran-hator/23.txt	machine		2026-12-18	Claude Opus 5.5
+ashkharhabar/grigor-tatevatsi/3-amaran-hator/24.txt	machine		2026-12-18	Claude Opus 5.5
 ashkharhabar/mkhitar-gosh/1-datastanagirk-a/01.txt	machine		2026-11-11
 ashkharhabar/mkhitar-gosh/1-datastanagirk-a/02.txt	machine		2026-11-12
 ashkharhabar/mkhitar-gosh/2-datastanagirk-b/01.txt	machine		2026-11-12	GPT-6
 ashkharhabar/mkhitar-gosh/2-datastanagirk-b/02.txt	machine		2026-11-12	GPT-6
 ashkharhabar/grigor-tatevatsi/1-girk-harcmanc/01.txt	machine		2026-11-12	GPT-6
 ashkharhabar/grigor-tatevatsi/1-girk-harcmanc/02.txt	machine		2026-11-13	Claude Sonnet 5.5
+ashkharhabar/grigor-tatevatsi/1-girk-harcmanc/03.txt	machine		2026-12-13	Claude Opus 5.5
+ashkharhabar/grigor-tatevatsi/1-girk-harcmanc/04.txt	machine		2026-12-13	Claude
 ashkharhabar/anania-shirakatsi/4-yishatakaran/01.txt	machine		2026-11-13	Claude Sonnet 5.5
 ashkharhabar/anania-shirakatsi/8-mghonachapk/01.txt	machine		2026-11-13	Claude Sonnet 5.5
 ashkharhabar/anania-shirakatsi/13-akanc-patuakanac/01.txt	machine		2026-11-13	Claude Sonnet 5.5
@@ -56,7 +69,9 @@ ashkharhabar/anania-shirakatsi/18-kshroy-kshroc/01.txt	machine		2026-11-13	Claud
 ashkharhabar/anania-shirakatsi/15-ashkharhacuyc/01.txt	machine		2026-11-13	Claude Sonnet 5.5
 ashkharhabar/grigor-narekatsi/1-matean-voghbergutyan/01.txt	machine		2026-11-15	GPT-6
 ashkharhabar/agathangelos/1-patmutiun-hayots/01.txt	machine		2026-11-15	GPT-6
+ashkharhabar/agathangelos/1-patmutiun-hayots/02.txt	machine		2026-12-18	Claude
 ashkharhabar/yeghishe/2-meknutiun-ararodzots/01.txt	machine		2026-11-15	GPT-6
+ashkharhabar/yeghishe/2-meknutiun-ararodzots/02.txt	machine		2026-12-06	GPT-6
 ashkharhabar/smbat-sparapet/1-datastanagirk/01.txt	machine		2026-11-15
 ashkharhabar/smbat-sparapet/2-taregirk/01.txt	machine		2026-11-16
 ashkharhabar/smbat-sparapet/2-taregirk/02.txt	machine		2026-11-16
@@ -92,3 +107,41 @@ ashkharhabar/anania-shirakatsi/2-ampoc-nshanac/01.txt	machine		2026-12-01	GPT-6
 ashkharhabar/nerses-shnorhali/2-voghb-edesioy/01.txt	machine		2026-12-01	GPT-6
 ashkharhabar/vrtanes-kertogh/1-patkeramartits/01.txt	machine		2026-12-01	GPT-6
 ashkharhabar/vardan-areveltsi/3-meknutiun-kerakani/01.txt	machine		2026-12-01	GPT-6
+ashkharhabar/grigor-narekatsi/2-gandzer-tagher/01.txt	machine		2026-12-02	GPT-6
+ashkharhabar/matthew-urhayetsi/1-patmutiun/01.txt	machine		2026-12-02	GPT-6
+ashkharhabar/matthew-urhayetsi/1-patmutiun/02.txt	machine		2026-12-02	GPT-6
+ashkharhabar/matthew-urhayetsi/1-patmutiun/03.txt	machine		2026-12-02	GPT-6
+ashkharhabar/matthew-urhayetsi/1-patmutiun/04.txt	machine		2026-12-02	GPT-6
+ashkharhabar/anonymous-edessa/1-zhamanakagrutiun/01.txt	machine		2026-12-02
+ashkharhabar/komitas-aghtsetsi/1-knik-havatoy/01.txt	machine		2026-12-06	GPT-6
+ashkharhabar/komitas-aghtsetsi/1-knik-havatoy/02.txt	machine		2026-12-06	GPT-6
+ashkharhabar/komitas-aghtsetsi/1-knik-havatoy/03.txt	machine		2026-12-06	GPT-6
+ashkharhabar/komitas-aghtsetsi/1-knik-havatoy/04.txt	machine		2026-12-06	GPT-6
+ashkharhabar/grigor-narekatsi/1-matean-voghbergutyan/03.txt	machine		2026-12-06	GPT-6
+ashkharhabar/grigor-tatevatsi/2-dzmeran-hator/02.txt	machine		2026-12-07	GPT-6
+ashkharhabar/grigor-tatevatsi/2-dzmeran-hator/03.txt	machine		2026-12-07	GPT-6
+ashkharhabar/grigor-tatevatsi/2-dzmeran-hator/06.txt	machine		2026-12-07	GPT-6
+ashkharhabar/grigor-tatevatsi/2-dzmeran-hator/07.txt	machine		2026-12-07	GPT-6
+ashkharhabar/grigor-tatevatsi/2-dzmeran-hator/08.txt	machine		2026-12-09	GPT-6
+ashkharhabar/grigor-tatevatsi/2-dzmeran-hator/09.txt	machine		2026-12-09	GPT-6
+ashkharhabar/grigor-tatevatsi/2-dzmeran-hator/10.txt	machine		2026-12-10	GPT-6
+ashkharhabar/grigor-tatevatsi/2-dzmeran-hator/11.txt	machine		2026-12-10	GPT-6
+ashkharhabar/grigor-tatevatsi/2-dzmeran-hator/12.txt	machine		2026-12-10	GPT-6
+ashkharhabar/grigor-tatevatsi/2-dzmeran-hator/13.txt	machine		2026-12-10	GPT-6
+ashkharhabar/grigor-tatevatsi/2-dzmeran-hator/14.txt	machine		2026-12-19	Claude Opus 5.5
+ashkharhabar/grigor-tatevatsi/2-dzmeran-hator/15.txt	machine		2026-12-19	Claude Opus 5.5
+ashkharhabar/grigor-tatevatsi/2-dzmeran-hator/16.txt	machine		2026-12-22	Claude Opus 5.5
+ashkharhabar/grigor-tatevatsi/2-dzmeran-hator/17.txt	machine		2026-12-22	Claude Opus 5.5
+ashkharhabar/grigor-tatevatsi/2-dzmeran-hator/18.txt	machine		2026-12-22	Claude Opus 5.5
+ashkharhabar/grigor-lusavorich/2-kanonk-parthevi/01.txt	machine		2026-12-08	GPT-6
+ashkharhabar/nerses-shnorhali/1-tught-yndhanrakan/01.txt	machine		2026-12-13
+ashkharhabar/grigoris-arsharuni/1-meknutiun/01.txt	machine		2026-12-16	Claude
+ashkharhabar/grigoris-arsharuni/1-meknutiun/02.txt	machine		2026-12-16	Claude
+ashkharhabar/ghazar-parpetsi/2-tught/01.txt	machine		2026-12-16	Claude
+ashkharhabar/tovma-metsopetsi/1-patmagrutiun/01.txt	machine		2026-12-16
+ashkharhabar/nerses-shnorhali/6-yaghags-yerkni/01.txt	machine		2026-12-17	Claude
+ashkharhabar/nerses-shnorhali/5-tagher/01.txt	machine		2026-12-17	Claude
+ashkharhabar/nerses-shnorhali/4-gandzer/01.txt	machine		2026-12-17	Claude
+ashkharhabar/nerses-shnorhali/3-vipasanutyun/01.txt	machine		2026-12-17	Claude
+ashkharhabar/yeghishe/1-vasn-vardanay/01.txt	machine		2026-12-18	Claude
+ashkharhabar/yeghishe/1-vasn-vardanay/02.txt	machine		2026-12-18	Claude

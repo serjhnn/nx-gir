@@ -1,5 +1,6 @@
-// Runs the cases of gen.py through findLines() of app.js
-// in a browser, against a running `nxgir web`:
+// Runs the cases of gen.py through findLines() of
+// js/search.js in a browser, against a running
+// `nxgir web`:
 //
 //   NODE_PATH=$(npm root -g) BASE=http://localhost:8088 \
 //     node run.js

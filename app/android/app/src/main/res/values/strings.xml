@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Նախագիր</string>
+    <string name="title_activity_main">Նախագիր</string>
+    <string name="package_name">am.nxgir.app</string>
+    <string name="custom_url_scheme">am.nxgir.app</string>
+</resources>

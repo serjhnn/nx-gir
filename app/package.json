@@ -1,0 +1,10 @@
+{
+  "name": "nxgir-app",
+  "private": true,
+  "description": "The Android app of nxGir (README.md)",
+  "dependencies": {
+    "@capacitor/android": "7.6.11",
+    "@capacitor/cli": "7.6.11",
+    "@capacitor/core": "7.6.11"
+  }
+}

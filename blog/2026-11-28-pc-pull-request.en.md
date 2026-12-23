@@ -13,7 +13,7 @@ The same way as on a phone, now on a computer: you need no git and no command, C
 
 The steps of the setup, with pictures, are in the post for the phone. On a computer they are the same.
 
-[Send a translation from your phone with ChatGPT](#/blog/chatgpt-pull-request)
+[Send a translation from your phone with ChatGPT](/blog/chatgpt-pull-request)
 
 ## The test
 

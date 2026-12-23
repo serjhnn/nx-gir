@@ -106,7 +106,7 @@ async function open(view) {
 // open a part as a reader would: to its end,
 // three words looked up
 async function read(page, book) {
-  await page.goto(BASE + "#/read/" +
+  await page.goto(BASE + "hy/read/" +
     encodeURIComponent(book));
   // a handle left open keeps the page in memory
   await (await page.waitForSelector(".w",
@@ -204,7 +204,7 @@ async function why(book) {
     if (how === "home") {
       await page.goto(BASE);
     } else {
-      await page.goto(BASE + "#/read/" +
+      await page.goto(BASE + "hy/read/" +
         encodeURIComponent(book));
       await (await page.waitForSelector(".w"))
         .dispose();

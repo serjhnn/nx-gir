@@ -70,6 +70,10 @@ eleven pages: ա դ ե զ է ը ի լ խ կ հ ձ ղ մ յ ն շ ո
    unclear, so each is one copy, chosen by eye by
    the user among the copies found (ծ from image
    120, թ from image 290), its edge only smoothed.
+   բ the same: the average of five filled the
+   notch of its top and left a knob of the joining
+   stroke; now one copy, chosen by the user (image
+   190, in «զբաժանեն»), cut where it joins ա.
 
 9. Punctuation. The manuscript gives only the dot
    (`.`, and ։ as two of them). The other marks of
@@ -78,7 +82,11 @@ eleven pages: ա դ ե զ է ը ի լ խ կ հ ձ ղ մ յ ն շ ո
    his weight, so they are as heavy as his letters
    (`marks/`, listed in `marks.tsv`). The ASCII
    colon is drawn as his ։. The digits 0-9 are
-   drawn the same way, leaning with his hand.
+   drawn with his pen by
+   `scripts/render-scan-digits.py`: old-style
+   figures swept by a broad nib of the size and
+   angle measured on his letters, leaning with his
+   hand, their edges roughened like his ink.
 
 10. Capitals (`capitals/`, `capitals.tsv`). The
    text has no black capitals: its sentences open
@@ -139,8 +147,9 @@ eleven pages: ա դ ե զ է ը ի լ խ կ հ ձ ղ մ յ ն շ ո
    neither (nor were they found in a hymnal, W.547),
    so, at the user's asking, Claude composed them
    from his own capitals: Ր is his Ո with the right
-   leg ended short, Ղ his Լ with the hump of his Ի
-   on its stem; Ջ, which none of his forms gave
+   leg ended short, Ղ his Լ with the arch and left
+   leg of his Ո on top of its stem, the leg ended
+   short; Ջ, which none of his forms gave
    well, is the printed Ջ as nxGir Bolorgir writes
    it with a broad pen (Noto's letter, OFL),
    leaned like his hand (copies 0 in

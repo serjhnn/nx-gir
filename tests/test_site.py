@@ -6,6 +6,7 @@ import subprocess
 from pathlib import Path
 
 import pytest
+from conftest import node, web_js  # noqa: E402
 
 ROOT = Path(__file__).parent.parent
 path = ROOT / "scripts/build-site.py"
@@ -23,6 +24,27 @@ def files(tmp_path):
         "Ի սկզբանէ էր Բանն, ած։\n", encoding="utf-8"
     )
     return [("grabar/john.txt", 1, john)]
+
+
+@pytest.fixture(scope="module")
+def built(tmp_path_factory):
+    """One site built for the tests that only read
+    it: a build takes seconds."""
+    tmp = tmp_path_factory.mktemp("built")
+    books = tmp / "books" / "grabar"
+    books.mkdir(parents=True)
+    john = books / "john.txt"
+    john.write_text(
+        "Ի սկզբանէ էր Բանն, ած։\n", encoding="utf-8"
+    )
+    tsv = tmp / "timeline.tsv"
+    tsv.write_text(
+        "2026-10-18\tBooks\t*\tJohn\t\tgrabar/john.txt\n",
+        encoding="utf-8",
+    )
+    out = tmp / "site"
+    bs.build(out, [("grabar/john.txt", 1, john)], tsv)
+    return out
 
 
 def test_build(tmp_path, files):
@@ -72,7 +94,8 @@ def test_build(tmp_path, files):
     lib = json.loads(
         (data / "library.json").read_text("utf-8")
     )
-    assert lib == {"authors": []}
+    assert lib["authors"] == []
+    assert lib["kinds"]
     # the blog, from blog/
     blog = json.loads(
         (data / "blog.json").read_text("utf-8")
@@ -154,11 +177,55 @@ def test_build_again_and_not_elsewhere(tmp_path, files):
         bs.build(other, files)
 
 
+def test_build_popular(tmp_path, files, built):
+    # none counted: empty lists (the page shows no
+    # shelf, /visits says there are none yet)
+    data = built / "data"
+    most = json.loads((data / "popular.json").read_text())
+    assert most["books"] == [] and not most["fetched"]
+    seen = json.loads((data / "visits.json").read_text())
+    assert seen["daily"] == [] and not seen["fetched"]
+    # counted for the books of the Library
+    asked = []
+
+    def counts(ids):
+        asked.append(ids)
+        return {
+            "popular": {
+                "fetched": "2026-12-05",
+                "books": [],
+            },
+            "visits": {
+                "fetched": "2026-12-04",
+                "daily": [],
+            },
+        }
+
+    out = tmp_path / "site"
+    bs.build(out, files, counts=counts)
+    assert asked == [set()]
+    data = out / "data"
+    most = json.loads((data / "popular.json").read_text())
+    assert most["fetched"] == "2026-12-05"
+    seen = json.loads((data / "visits.json").read_text())
+    assert seen["fetched"] == "2026-12-04"
+
+
+def test_pages_workflow_token():
+    # the token goes to the build only; no daily
+    # build (on push and by hand only)
+    yml = (ROOT / ".github/workflows/pages.yml").read_text()
+    assert "schedule:" not in yml
+    assert yml.count("secrets.GOATCOUNTER_TOKEN") == 1
+    run = yml.index("build-site.py --covers site")
+    assert yml.index("GOATCOUNTER_TOKEN", run) > run
+
+
 @pytest.mark.skipif(
     not shutil.which("node"), reason="needs Node.js"
 )
 def test_bucket_matches_app_js():
-    js = (ROOT / "web/app.js").read_text("utf-8")
+    js = web_js()
     start = js.index("function bucket(")
     end = js.index("\n}\n", start) + 3
     words = ["ած", "Բանն", "եւ", "x", "Ա𐀀"]
@@ -168,12 +235,7 @@ def test_bucket_matches_app_js():
         + f"console.log(JSON.stringify("
         f"{json.dumps(words)}.map(bucket)))"
     )
-    got = subprocess.run(
-        ["node", "-e", src],
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
+    got = node(src, None)
     assert json.loads(got) == [bs.bucket(w) for w in words]
 
 
@@ -212,12 +274,11 @@ def test_pages_count_visits(tmp_path):
     assert "NXGIR_COUNT" not in js
 
 
-def test_searchable(tmp_path, files):
+def test_searchable(built):
     # search engines see no pages of app.js: each
     # book is a folder of its own with index.html,
     # the app with its own words, in the sitemap
-    out = tmp_path / "site"
-    bs.build(out, files)
+    out = built
     page = out / "hy/read/grabar/john.txt/index.html"
     html = page.read_text("utf-8")
     assert "<p>Ի սկզբանէ էր Բանն, ած։</p>" not in html
@@ -338,6 +399,11 @@ def test_searchable(tmp_path, files):
     ab = (out / "ru/about/index.html").read_text("utf-8")
     assert "Сергей Оганян" in ab
     assert f"{bs.SITE}/en/about/" in sm
+    # the privacy policy, a page Google Play links
+    for lang in ("hy", "en", "ru"):
+        pv = out / lang / "privacy/index.html"
+        assert 'hreflang="ru"' in pv.read_text("utf-8")
+    assert f"{bs.SITE}/en/privacy/" in sm
     # none of these are saved for offline
     off = json.loads((out / "offline.json").read_text())
     saved = [f[0] for f in off["files"]]
@@ -492,15 +558,9 @@ def test_offline_zip(tmp_path, files):
     )
 
 
-def test_no_zip_by_default(tmp_path, files):
+def test_no_zip_by_default(built):
     # the zip is kept for later, not built now
-    out = tmp_path / "site"
-    tsv = tmp_path / "timeline.tsv"
-    tsv.write_text(
-        "2026-10-18\tBooks\t*\tJohn\t\tgrabar/john.txt\n",
-        encoding="utf-8",
-    )
-    bs.build(out, files, tsv)
+    out = built
     assert not (out / bs.ZIP).exists()
     assert not (out / "download.json").exists()
     js = (out / "static.js").read_text("utf-8")
@@ -510,14 +570,8 @@ def test_no_zip_by_default(tmp_path, files):
     assert (out / "offline.json").is_file()
 
 
-def test_service_worker(tmp_path, files):
-    out = tmp_path / "site"
-    tsv = tmp_path / "timeline.tsv"
-    tsv.write_text(
-        "2026-10-18\tBooks\t*\tJohn\t\tgrabar/john.txt\n",
-        encoding="utf-8",
-    )
-    bs.build(out, files, tsv)
+def test_service_worker(built):
+    out = built
     js = (out / "static.js").read_text("utf-8")
     build = re.search(r'NXGIR_BUILD = "(\w+)"', js).group(1)
     assert 'NXGIR_SW = "sw.js"' in js
@@ -526,6 +580,15 @@ def test_service_worker(tmp_path, files):
     sw = (out / "sw.js").read_text("utf-8")
     assert f'const BUILD = "{build}";' in sw
     assert 'BUILD = "dev"' not in sw
+    # a new build waits, warmed, until the page
+    # asks for it (takeBuild() in js/offline.js,
+    # from route() in app.js)
+    assert 'type === "take"' in sw
+    assert "await warm(cache)" in sw
+    js = (out / "js" / "offline.js").read_text("utf-8")
+    assert '{ type: "take" }' in js
+    app = (out / "app.js").read_text("utf-8")
+    assert "takeBuild(" in app
     # the list of what "Save for offline" keeps
     info = json.loads(
         (out / "offline.json").read_text("utf-8")
@@ -573,11 +636,10 @@ def ld_of(html):
     return json.loads(m.group(1))["@graph"]
 
 
-def test_social_tags(tmp_path, files):
+def test_social_tags(built):
     # every page tells sites what it is: og: and
     # twitter: lines, its locale, structured data
-    out = tmp_path / "site"
-    bs.build(out, files)
+    out = built
     page = out / "hy/read/grabar/john.txt/index.html"
     html = page.read_text("utf-8")
     assert 'name="twitter:card"' in html
@@ -725,9 +787,8 @@ def test_part_author():
     assert bs.part_author("grabar/a/1.txt", ids) == ""
 
 
-def test_part_page_head(tmp_path, files):
-    out = tmp_path / "site"
-    bs.build(out, files)
+def test_part_page_head(built):
+    out = built
     page = out / "hy/read/grabar/john.txt/index.html"
     html = page.read_text("utf-8")
     title = "Ի սկզբանէ էր Բանն, ած։"
@@ -904,3 +965,167 @@ def test_place_desc():
         "Բջնի: Բանն էր։"
     )
     assert bs.place_desc("Բջնի", []) == "Բջնի"
+
+
+def test_app_copy(tmp_path, built):
+    # the web folder of the Android app: what the
+    # zip holds, as files
+    out = built
+    app = tmp_path / "www"
+    (app / "old").mkdir(parents=True)
+    bs.app_copy(out, app)
+    assert not (app / "old").exists()
+    for n in ("index.html", "app.js"):
+        assert (app / n).is_file()
+    assert (
+        app / "data/book/grabar/john.txt.json"
+    ).is_file()
+    for n in ("sw.js", "offline.json", "sitemap.xml"):
+        assert not (app / n).exists()
+    for x in bs.LANGS:
+        assert not (app / x).exists()
+    # edge to edge in the app only
+    page = (app / "index.html").read_text("utf-8")
+    assert "viewport-fit=cover" in page
+    site = (out / "index.html").read_text("utf-8")
+    assert "viewport-fit=cover" not in site
+    js = (app / "static.js").read_text("utf-8")
+    assert "NXGIR_STATIC = true" in js
+    assert "NXGIR_BUILD" in js
+    for x in ("NXGIR_COUNT", "NXGIR_SW"):
+        assert x not in js
+
+
+def test_app_scripts_in_the_build(built):
+    # static.js first, each script with its ?v=,
+    # and the worker keeps every one
+    names = bs.web.app_scripts(built)
+    html = (built / "index.html").read_text("utf-8")
+    first = html.index(f'src="{names[0]}?v=')
+    assert html.index('src="static.js?v=') < first
+    for n in names:
+        assert f'src="{n}?v=' in html, n
+    sw = (built / "sw.js").read_text("utf-8")
+    lazy = bs.web.lazy_scripts(built)
+    want = json.dumps(names + lazy)
+    want = "const SCRIPTS = " + want + ";"
+    assert want in sw
+    # those loaded later: their versions in static.js
+    js = (built / "static.js").read_text("utf-8")
+    v = json.loads(
+        re.search(r"NXGIR_V = (\{.*\});", js).group(1)
+    )
+    assert v == {
+        n: bs.version(built / n)
+        for n in bs.web.lazy_scripts(built)
+    }
+    assert "js/search.js" in v
+
+
+def test_pages_covers(tmp_path):
+    # with --covers static.js names the folder of the
+    # baked covers (bakeCover() in js/covers.js)
+    on = tmp_path / "on"
+    on.mkdir()
+    bs.pages(on, covers=True)
+    js = (on / "static.js").read_text("utf-8")
+    assert 'NXGIR_COVERS = "covers/"' in js
+    off = tmp_path / "off"
+    off.mkdir()
+    bs.pages(off)
+    js = (off / "static.js").read_text("utf-8")
+    assert "NXGIR_COVERS" not in js
+
+
+def test_library_preloads(built):
+    # the Library's pages ask for its data with
+    # themselves, at the address json() asks for
+    build = bs.build_of(built)
+    for path in ("hy/library", "hy/library/john"):
+        page = built / path / "index.html"
+        if not page.exists():
+            continue
+        html = page.read_text("utf-8")
+        for name in bs.LIBRARY_DATA:
+            assert (
+                '<link rel="preload" as="fetch"'
+                f' crossorigin href="data/{name}.json'
+                f'?b={build}">'
+            ) in html, (path, name)
+    about = (
+        built / "hy" / "about" / "index.html"
+    ).read_text("utf-8")
+    assert 'as="fetch"' not in about
+
+
+def bake_line(theme, bid, data=b"RIFF"):
+    import base64
+
+    return json.dumps(
+        {
+            "theme": theme,
+            "id": bid,
+            "webp": base64.b64encode(data).decode(),
+        }
+    )
+
+
+def test_bake_write(tmp_path):
+    # each cover in its theme's folder, by its id
+    lines = [
+        bake_line("light", "a/1-x", b"one"),
+        bake_line("dark", "a/1-x", b"two!"),
+        "",
+    ]
+    assert bs.BAKE.write(tmp_path, lines) == (2, 7)
+    c = tmp_path / "covers"
+    assert (c / "light/a/1-x.webp").read_bytes() == b"one"
+    assert (c / "dark/a/1-x.webp").read_bytes() == b"two!"
+    # nothing outside the folder, no other theme
+    for bad in (
+        bake_line("light", "../x"),
+        bake_line("light", "/x"),
+        bake_line("sepia", "a/1-x"),
+    ):
+        with pytest.raises(ValueError):
+            bs.BAKE.write(tmp_path, [bad])
+
+
+def has_playwright():
+    if not shutil.which("node"):
+        return False
+    r = subprocess.run(
+        ["node", "-e", "require('playwright')"],
+        capture_output=True,
+        cwd=ROOT / "scripts",
+    )
+    return r.returncode == 0
+
+
+def test_bake_covers(tmp_path):
+    # the covers drawn by the site's own code in a
+    # browser, light and dark, as WebP; a book of
+    # the Library (LIBRARY.tsv names it)
+    if not has_playwright():
+        pytest.skip("no node with Playwright")
+    name = "grabar/smbat-sparapet/1-datastanagirk/01.txt"
+    path = ROOT / "books" / name
+    out = tmp_path / "site"
+    bs.build(out, [(name, 1, path)], covers=True)
+    lib = json.loads(
+        (out / "data" / "library.json").read_text("utf-8")
+    )
+    ids = [
+        b["id"] for a in lib["authors"] for b in a["books"]
+    ]
+    assert ids
+    for theme in bs.BAKE.THEMES:
+        for bid in ids:
+            f = out / "covers" / theme / f"{bid}.webp"
+            data = f.read_bytes()
+            assert (
+                data[:4] == b"RIFF"
+                and data[8:12] == b"WEBP"
+            )
+    offline = (out / "offline.json").read_text("utf-8")
+    assert f"covers/light/{ids[0]}.webp" in offline

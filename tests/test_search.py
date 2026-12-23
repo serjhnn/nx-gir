@@ -3,7 +3,6 @@
 import json
 import re
 import shutil
-import subprocess
 import sys
 import threading
 from pathlib import Path
@@ -14,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import nxgir_search as srch  # noqa: E402
+from conftest import few, node, web_js  # noqa: E402
 from nxgir_reader import WORD_RE  # noqa: E402
 
 
@@ -150,7 +150,7 @@ def js_function(js, name):
     not shutil.which("node"), reason="needs Node.js"
 )
 def test_loose_matches_app_js():
-    js = (ROOT / "web/app.js").read_text("utf-8")
+    js = web_js()
     words = set()
     for p in (ROOT / "books" / "grabar").rglob("*.txt"):
         words.update(WORD_RE.findall(p.read_text("utf-8")))
@@ -171,20 +171,68 @@ def test_loose_matches_app_js():
         ".readFileSync(0, 'utf8'));\n"
         "console.log(JSON.stringify(ws.map(loose)))"
     )
-    got = subprocess.run(
-        ["node", "-e", src],
-        input=json.dumps(words),
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
+    got = node(src, words)
     want = [srch.loose(w) for w in words]
     bad = [
         (w, a, b)
         for w, a, b in zip(words, json.loads(got), want)
         if a != b
     ]
-    assert bad == []
+    assert not bad, few(bad)
+
+
+@pytest.mark.skipif(
+    not shutil.which("node"), reason="needs Node.js"
+)
+def test_modern_keys_in_app_js():
+    """A word is found in the modern cases too: the
+    key with a modern ending, and from a key with one
+    its stem with the others."""
+    js = web_js()
+    start = js.index("const MODERN_ENDINGS")
+    stop = js.index("const STEM_MIN")
+    consts = js[start : js.index("\n", stop) + 1]
+    keys = [
+        "ոսրոյենեում",
+        "ոսրոյենություն",
+        "ուռհա",
+        "ուռհայի",
+        "ուռհայում",
+        "քաղաք",
+        "քաղաքի",
+        "քաղաքներից",
+        "քաղաքական",
+        "մարկիոն",
+        "մարկիոնը",
+    ]
+    queries = [
+        "ոսրոյենե",
+        "ուռհայում",
+        "քաղաք",
+        "մարկիոն",
+        "քաղաքական",
+        "ուռ",
+    ]
+    src = (
+        consts
+        + js_function(js, "modernKeys")
+        + "const [qs, keys] = JSON.parse(require('fs')"
+        ".readFileSync(0, 'utf8'));\n"
+        "console.log(JSON.stringify(qs.map((q) =>"
+        " modernKeys(q, keys))))"
+    )
+    got = node(src, [queries, keys])
+    assert json.loads(got) == [
+        ["ոսրոյենեում"],
+        ["ուռհա", "ուռհայի"],
+        ["քաղաքի", "քաղաքներից"],
+        # a name ending in ն keeps its own forms
+        ["մարկիոնը"],
+        # no ending: another word is not a form
+        [],
+        # too short a stem
+        [],
+    ]
 
 
 @pytest.mark.skipif(
@@ -195,7 +243,7 @@ def test_name_hits_in_app_js():
     each word starts a word of the name, in either
     spelling, and an author by its English or
     Russian name too."""
-    js = (ROOT / "web/app.js").read_text("utf-8")
+    js = web_js()
     parts = {
         "authors": [
             ["mkhitar-gosh", "Մխիթար Գոշ"],
@@ -253,13 +301,7 @@ def test_name_hits_in_app_js():
         " b.also ? [b.key, b.also] : b.key)];"
         " })))"
     )
-    got = subprocess.run(
-        ["node", "-e", src],
-        input=json.dumps([queries, parts, names, titles]),
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
+    got = node(src, [queries, parts, names, titles])
     assert json.loads(got) == [
         [[["mkhitar-gosh", None]], []],
         [[["yeghishe", None]], []],
@@ -406,7 +448,7 @@ def test_lemmas_join_a_word_with_an_article():
     assert srch.loose("հարց") not in got[0]
 
 
-# -- fuzzy shards, and the ranking in app.js --
+# -- fuzzy shards, and the ranking in js/search.js --
 
 
 def test_fuzz_bucket_is_the_same_in_js():
@@ -466,8 +508,8 @@ def test_api_search_fuzzy(app):
 
 
 def run_js(names, code, data):
-    """Run functions of app.js in Node on data."""
-    js = (ROOT / "web/app.js").read_text("utf-8")
+    """Run functions of the web scripts in Node."""
+    js = web_js()
     src = (
         "const SEARCH_WORD = /\\p{L}+(?:[՛՜՞՟'’]"
         "\\p{L}*)*/gu;\n"
@@ -475,13 +517,7 @@ def run_js(names, code, data):
         + "const d = JSON.parse(require('fs')"
         ".readFileSync(0, 'utf8'));\n" + code
     )
-    got = subprocess.run(
-        ["node", "-e", src],
-        input=json.dumps(data),
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
+    got = node(src, data)
     return json.loads(got)
 
 
@@ -622,7 +658,8 @@ def test_has_phrase_needs_the_words_in_a_row():
     assert got == [True, False, False, False]
 
 
-# -- the real search of app.js, on a small library --
+# -- the real search (js/search.js), on a small
+# library --
 
 # one Grabar part; line numbers are the ids "0:n"
 LIB = [
@@ -682,12 +719,15 @@ def find_lines(
     deep=False,
     consts=None,
 ):
-    """app.js's findLines() for each query, against the
+    """findLines() (js/search.js) for each query, on the
     server at url: the ids of its lines, in order, and
     the rest of what it found."""
-    js = (ROOT / "web/app.js").read_text("utf-8")
+    js = web_js()
+    # the constants: in app.js, and in js/search.js
     a = js.index("const SEARCH_WORD")
     b = js.index("let searchParts = null;")
+    c = js.index("const SEARCH_FIRST")
+    d = js.index("let searchLemmas = null;")
     names = [
         "wordKey",
         "loose",
@@ -699,6 +739,8 @@ def find_lines(
         "linesOf",
         "fuzzyGroup",
         "fuzzyKeys",
+        "modernKeys",
+        "modernForms",
         "near1",
         "fuzzBucket",
         "wordHits",
@@ -712,7 +754,7 @@ def find_lines(
         "needOf",
         "findLines",
     ]
-    head = js[a:b]
+    head = js[a:b] + js[c:d]
     # smaller limits, to try them on a small library
     for k, v in (consts or {}).items():
         head, n = re.subn(
@@ -745,13 +787,7 @@ def find_lines(
         "console.log(JSON.stringify(out));\n"
         "})();\n"
     )
-    got = subprocess.run(
-        ["node", "-e", src, url],
-        input=json.dumps([queries, mode, forms, deep]),
-        capture_output=True,
-        text=True,
-        check=True,
-    ).stdout
+    got = node(src, [queries, mode, forms, deep], url)
     return json.loads(got)
 
 

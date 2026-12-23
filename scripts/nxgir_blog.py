@@ -21,10 +21,11 @@ by empty lines; "## " starts a subheading; a line
 web/img/; ![alt](youtube:ID name.jpg) alone is a
 YouTube video, name.jpg its still in web/img/
 (the page loads YouTube only when it is played);
-a line [text](#/3d/id) alone is a link to a page of
-the site; lines starting "> " are a note under it;
-lines between two lines of ``` are a prompt, a panel
-to copy; lines starting "- " are a list. read()
+a line [text](/3d/id) alone is a link to a page of
+the site (the old (#/3d/id) too); lines starting
+"> " are a note under it; lines between two lines
+of ``` are a prompt, a panel to copy; lines
+starting "- " are a list. read()
 checks every file and stops on a bad one, so a
 mistake shows when the site is built. Tested in
 tests/test_blog.py.
@@ -40,7 +41,8 @@ BLOG = ROOT / "blog"
 # page offers them: Armenian first
 LANGS = ("hy", "en", "ru")
 # the themes of the posts, in the order the page
-# offers them: app.js has their names (BLOG_THEMES)
+# offers them: js/blog.js has their names
+# (BLOG_THEMES)
 THEMES = ("site", "authors", "books", "tech")
 THEME_RE = re.compile(r"theme: *([a-z]+)")
 # "place: ani, duin": ids of map/places.tsv
@@ -52,8 +54,14 @@ NAME_RE = re.compile(
 )
 
 
-# a link to a page of the site: [text](#/3d/id)
-LINK_RE = re.compile(r"\[([^\]]+)\]\((#/[A-Za-z0-9/_-]+)\)")
+# a link to a page of the site: [text](/3d/id), or
+# as written before pages were paths, (#/3d/id); the
+# page is "/3d/id" either way; a dot is allowed (a
+# part of a book, /read/grabar/x/01.txt), ".." not
+LINK_RE = re.compile(
+    r"\[([^\]]+)\]\(#?(?!.*\.\.)"
+    r"(/[A-Za-z0-9_-][A-Za-z0-9/_.-]*)\)"
+)
 IMG_RE = re.compile(
     r"!\[([^\]]*)\]\(([A-Za-z0-9_-]+\.(?:jpg|png|webp))\)"
 )
@@ -111,7 +119,7 @@ def parse(text, name):
     ["p", text], ["h", text], ["cap", text] (a note,
     lines starting "> "), ["img", file, alt] and
     ["video", YouTube id, alt, still] and
-    ["link", text, "#/page"] and
+    ["link", text, "/page"] and
     ["prompt", text] (lines between two ``` lines, to
     copy) and ["list", [item, ...]] (lines starting
     "- "), a paragraph's lines joined by spaces."""

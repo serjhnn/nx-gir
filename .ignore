@@ -1,0 +1,17 @@
+# Kept out of searches (rg, Claude Code's search):
+# bulk text and data. Search them by path when needed.
+books/*/
+sources/
+grabar/*.tsv
+ocr/results/
+ocr/cache/
+web/vendor/
+web/fonts/
+notes/digilib.tsv
+notes/search-eval/
+*.min.js
+*.webp
+*.jpg
+*.png
+*.mp4
+*.woff2

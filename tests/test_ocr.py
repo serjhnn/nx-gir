@@ -682,3 +682,67 @@ def test_files_backend_writes_requests_and_reads_answers(
     assert (
         again.pending == [] and again.usage["cached"] == 1
     )
+
+
+def test_frame_box_cuts_inside_ornament_frame():
+    # a white page, a dark frame band on each side,
+    # grey "text" inside that never reaches the band
+    arr = np.full((400, 300), 255, np.uint8)
+    arr[20:30, 10:290] = 0  # top band
+    arr[370:380, 10:290] = 0  # bottom band
+    arr[20:380, 10:13] = 0  # left band
+    arr[20:380, 287:290] = 0  # right band
+    arr[60:340:12, 40:260] = 0  # text lines
+    left, top, right, bottom = prep.frame_box(
+        Image.fromarray(arr)
+    )
+    assert 13 <= left < 40
+    assert 30 <= top < 60
+    assert 260 < right <= 290
+    assert 340 < bottom <= 370
+
+
+def test_frame_box_leaves_page_without_frame():
+    arr = np.full((400, 300), 255, np.uint8)
+    arr[60:340:12, 40:260] = 0
+    img = Image.fromarray(arr)
+    assert prep.frame_box(img) == (0, 0, 300, 400)
+
+
+def test_mark_score_counts_found_extra_missed():
+    m = "\u055f"
+    typed = (
+        f"վ{m}րդ եկն ի քաղաքն եւ թ{m}գր նստաւ"
+        " ընդ նմա եւ ժողովուրդն ուրախ էր"
+    )
+    ref = locate.Reference([typed])
+    # the mark read on վրդ, missed on թգր, and seen
+    # on քաղաքն where there is none
+    read = (
+        f"վ{m}րդ եկն ի քա{m}ղաքն եւ թգր նստաւ"
+        " ընդ նմա եւ ժողովուրդն ուրախ էր"
+    )
+    got = evaluate.mark_score(words_of(read), ref, m)
+    assert got == (1, 1, 1)
+
+
+def _has_tools():
+    import shutil
+
+    tools = ("combine_lang_model", "unicharset_extractor")
+    return all(shutil.which(t) for t in tools)
+
+
+def test_add_chars_puts_letter_in_starter(tmp_path):
+    import pytest
+
+    model = (
+        ROOT / "ocr" / "models" / "hye_grabar.traineddata"
+    )
+    if not _has_tools() or not model.exists():
+        pytest.skip("no Tesseract training tools")
+    m = "\u055f"
+    out = train.add_chars(model, m, tmp_path)
+    uni = tmp_path / "ext" / "ext.unicharset"
+    assert out.exists()
+    assert m in uni.read_text(encoding="utf8").split()

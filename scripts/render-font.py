@@ -311,6 +311,22 @@ def build(out=OUT):
     save(out, glyphs, pen.space())
 
 
+def side_bearings(font, metrics):
+    """metrics {name: (advance, lsb)} with each lsb
+    the glyph's left edge (xMin of its outline), as
+    the OpenType spec asks. Browsers draw a CFF
+    glyph where its points are, but other apps
+    (and a .ttf made from it) move the glyph to sit
+    at the lsb: with 0 there, a letter with a tail
+    to the left ran into the one before."""
+    cs = font["CFF "].cff.topDictIndex[0].CharStrings
+    out = {}
+    for name, (width, _) in metrics.items():
+        b = cs[name].calcBounds(cs)
+        out[name] = (width, math.floor(b[0]) if b else 0)
+    return out
+
+
 def save(
     out,
     glyphs,
@@ -351,7 +367,9 @@ def save(
         strings,
         {},
     )
-    fb.setupHorizontalMetrics(metrics)
+    fb.setupHorizontalMetrics(
+        side_bearings(fb.font, metrics)
+    )
     fb.setupHorizontalHeader(ascent=top, descent=bottom)
     fb.setupNameTable(
         {

@@ -6,6 +6,7 @@ import nxgir_blog as bl
 import nxgir_map as mp
 import nxgir_web as web
 import pytest
+from conftest import web_js  # noqa: E402
 from nxgir_web import ApiError, App
 
 ROOT = au.ROOT
@@ -169,7 +170,7 @@ def test_site_author_api():
 
 
 def test_ui_langs_match():
-    js = (ROOT / "web" / "app.js").read_text("utf-8")
+    js = web_js()
     block = js.split("const AUTHOR_UI = {", 1)[1]
     block = block.split("\n};", 1)[0]
     keys = re.findall(r"^  (\w+): \{", block, re.M)
@@ -272,13 +273,33 @@ def test_book_cards():
         for c in cards:
             assert c["lang"] == lang
             assert c["name"] and c["lead"]
-            assert c["to"].startswith(("#/b/", "#/read/"))
+            assert c["to"].startswith(("/b/", "/read/"))
             assert c["authors"]
-    js = (ROOT / "web" / "app.js").read_text("utf-8")
+    js = web_js()
     block = js.split("const CARDS_UI = {", 1)[1]
     block = block.split("\n};", 1)[0]
     keys = re.findall(r"^  (\w+): \{", block, re.M)
     assert tuple(keys) == au.LANGS
+
+
+def test_library_kinds():
+    """Every book of the Library has a kind (its
+    card's, or its group's), the color of its cover
+    (bookCover() in js/library.js); each kind has a color
+    in style.css and names in every language."""
+    app = App(bs.shelf_files())
+    lib = web.library(app)
+    gids = [k["id"] for k in lib["kinds"]]
+    for a in lib["authors"]:
+        for b in a["books"]:
+            assert b["kind"] in gids, b["id"]
+            # the century ages the cover, when known
+            c = b["century"]
+            assert c is None or 1 <= c <= 21, b["id"]
+    css = (ROOT / "web" / "style.css").read_text("utf-8")
+    for k in lib["kinds"]:
+        assert f'[data-k="{k["id"]}"]' in css, k["id"]
+        assert set(k["name"]) == set(au.LANGS)
 
 
 def test_groups_and_centuries():

@@ -254,6 +254,192 @@ this book: the word-list step, a count of how many typed
 pages are enough (try 500, 1000 and 2000 lines), a larger
 sample than 30 pages.
 
+## A book of its own: Ոսկեփորիկ, Constantinople 1746
+
+Grigor Tatevatsi's Ոսկեփորիկ in its first print:
+an older typeface, many abbreviations (՟), and an
+ornament frame around every page. No typed text of it
+exists anywhere, so 60 pages were typed from the scan
+(`sources/oskeporik-1746/`: how to get the PDF, and how
+the pages are typed): 60-79 from nothing, 80-119 by
+correcting the output of the first tuned model.
+
+`--frame` (`prep.frame_box`) cuts inside the ornament
+frame of each page (use it with `--top 0 --bottom 0`);
+without it the frame is read as letters.
+
+    P=voskeporik1746.pdf R=sources/oskeporik-1746/typed
+    python3 ocr/run.py samples $P --ref $R --pages 60-119 \
+        --out ocr/cache/osk --frame --top 0 --bottom 0 \
+        --lang hye_grabar --tessdata ocr/models
+    python3 ocr/run.py train --out ocr/cache/osk \
+        --name osk_smbat --start hye_grabar --steps 10000
+    python3 ocr/run.py eval $P --ref $R --pages 60-119 \
+        --heldout --frame --top 0 --bottom 0 \
+        --lang osk_smbat --tessdata ocr/models
+
+Every fourth block of five pages is held out: 75-79,
+95-99 and 115-119 (356 lines); the other 45 pages
+train (1044 lines). These samples were cut with the
+first-round model as `--lang` in place of `hye_grabar`:
+it reads more lines close enough to be placed.
+10000 steps take about 10 minutes on 4 CPUs. Run one
+training at a time: two at once on 4 CPUs made no
+progress in 30 minutes, where one alone does 100 steps
+in 5 seconds.
+
+First round: 20 pages (60-74 train, 332 lines), 2000
+steps, held out 75-79:
+
+| Model | CER | WER |
+|-------|----:|----:|
+| stock `hye` | 31.9% | 66.9% |
+| `hye_grabar` (Smbat) | 19.8% | 51.0% |
+| `osk_stock` (tuned from stock) | 10.5% | 26.9% |
+| `osk_smbat` (tuned from `hye_grabar`) | 9.3% | 24.3% |
+
+Second round: 60 pages, all three held-out blocks
+(15 pages), every model tuned from `hye_grabar`:
+
+| Model | Train lines | Steps | CER | WER |
+|-------|-----:|-----:|----:|----:|
+| `hye_grabar` | - | - | 19.9% | 49.1% |
+| first round | 332 | 2000 | 9.4% | 23.6% |
+| 60 pages | 1044 | 4000 | 8.8% | 21.6% |
+| 60 pages | 1044 | 10000 | 8.1% | 19.4% |
+
+By page (the last model): 75-79: 3.5, 7.2, 5.9, 11.1,
+12.6%; 95-99: 2.7, 18.8, 14.5, 5.2, 13.7%; 115-119:
+8.3, 4.7, 6.6, 4.9, 6.0%.
+
+- Three times the lines take one point and a half off;
+  the training error was still falling at 10000 steps
+  (3.0%), so the held-out pages are now the limit.
+- Most of what is left is letters left out (∅ -> ն,
+  ւ, ե), and the worst pages are layout, not letters:
+  96 has a chapter heading and a decorated initial,
+  97 and 99 are blurred in the scan (and their typed
+  text is partly guessed), 78-79 have a line skipped or
+  read twice.
+- Before tuning, the known-word rate (`proxy`, 10 pages
+  over 20-580, before `--frame`) was 68% with
+  `hye_grabar` and 44% with stock.
+
+### Reading the abbreviation mark ՟
+
+The stock Armenian model has no ՟, so the first
+models read վ՟ս as վս and lose which words are cut
+short. The typed pages now carry the mark (put in by
+rule: `sources/README.md`), and `--add-chars` teaches
+it to the model:
+
+    python3 ocr/run.py samples $P --ref $R --pages 60-119 \
+        --out ocr/cache/osk --frame --top 0 --bottom 0 \
+        --lang osk_smbat --tessdata ocr/models \
+        --add-chars ՟
+    python3 ocr/run.py train --out ocr/cache/osk \
+        --name osk_abbr --start hye_grabar --steps 20000 \
+        --add-chars ՟
+    python3 ocr/run.py eval $P --ref $R --pages 60-119 \
+        --heldout --frame --top 0 --bottom 0 \
+        --lang osk_abbr --tessdata ocr/models --marks ՟
+
+`samples --add-chars` keeps the lines with ՟ (else
+dropped, as letters the model lacks); `train
+--add-chars` (`train.add_chars`) makes a starter model
+with the base's letters and ՟, and lstmtraining maps
+the old model onto it (`--old_traineddata`). `eval
+--marks ՟` counts the marked words: found, missed,
+and put where the typed text has none. The CER leaves
+the mark out, so it compares with the models above.
+
+Held out as above (15 pages, 290 marked words, 1051
+training lines with 779 marks):
+
+| Model | Steps | Word list | CER | Marks found | Extra |
+|-------|------:|-----------|----:|------------:|------:|
+| no ՟ (above) | 10000 | yes | 8.1% | - | - |
+| no ՟ (above) | 10000 | no | 8.4% | - | - |
+| with ՟ | 10000 | yes | 9.4% | 35% | 5 |
+| with ՟ | 10000 | no | 9.5% | 71% | 12 |
+| with ՟ | 20000 | no | 9.0% | 77% | 19 |
+
+- The model's word list (from the stock model) has no
+  word with ՟, and holds the mark back: without it
+  twice the marks are found, for 0.3 points of CER.
+  `add_chars` leaves the word list out.
+- Nine of ten marks read are right, and three of four
+  are found; the letters are half a point worse than
+  without the mark.
+- Some "extra" marks are on the print and missing in
+  the typed text: the rules miss a word typed in full
+  (սրովն, իւրէնց on page 66) and the second half of a
+  word broken at the line end (page 117). Checking the marks against the
+  scan would raise both numbers.
+- With the mark read, the short forms can be written
+  out from `grabar/abbreviations.tsv` (վ՟ս ->
+  վասն): the mark says which words to expand.
+
+### After checking the typed pages against the scan
+
+All marks on pages 60-119 were then checked against
+the print (`sources/README.md`: թ՟ի, թ՟ին, թ՟բ, թ՟ե,
+՚ի kept). The models were trained again with ՚ as a
+letter too (`--add-chars ՟՚`, 20000 steps, no word
+list). The samples are cut with a model of this book
+(`--lang`): with `hye_grabar` they align worse.
+
+| Model | Samples cut with | Lines | CER | ՟ found | Extra ՟ | ՚ found |
+|-------|------------------|------:|----:|--------:|--------:|--------:|
+| `osk_abbr3` | `hye_grabar` | 1026 | 10.0% | 71% | 14 | 19% |
+| `osk_abbr4` | `osk_abbr3` | 1049 | 9.6% | 74% | 29 | 18% |
+
+- The references changed (296 marked words held out,
+  other letters in the endings), so these do not
+  compare exactly with the table above; the old model
+  was not kept to score it again.
+- ՚ is rarely read (68 words held out): it is small and
+  often touches ի. The worst pages (96, 97, 99) have a
+  decorated initial or a blurred line.
+
+### With pages 120-179
+
+Pages 120-179 were typed from the scan (the first
+models read them too badly to correct) and both
+models scored again, held out from all of 60-179
+(714 lines, 514 marked words, 142 with ՚):
+
+    python3 ocr/run.py samples $P --ref $R --pages 60-179 \
+        --out ocr/cache/osk5 --frame --top 0 --bottom 0 \
+        --lang osk_abbr4 --tessdata ocr/models \
+        --add-chars ՟՚
+    python3 ocr/run.py train --out ocr/cache/osk5 \
+        --name osk_abbr5 --start hye_grabar --steps 20000 \
+        --add-chars ՟՚
+
+| Model | Pages | Lines | CER | WER | ՟ found | Extra ՟ | ՚ found |
+|-------|-------|------:|----:|----:|--------:|--------:|--------:|
+| `osk_abbr4` | 60-119 | 1049 | 8.8% | 23.9% | 70% | 49 | 21% |
+| `osk_abbr5` | 60-179 | 1987 | 8.2% | 22.0% | 80% | 25 | 24% |
+
+- Twice the lines: the letters gain half a point, the
+  marks ten points, with half the false marks.
+- ՚ stays poor. The worst pages are still 96 and 97.
+
+Training longer did not help. `osk_abbr6` is the same
+data with the lines cut by `osk_abbr5` and 40000 steps:
+
+| Model | CER | WER | ՟ found | Extra ՟ | ՚ found | Extra ՚ |
+|-------|----:|----:|--------:|--------:|--------:|--------:|
+| `osk_abbr5` | 8.2% | 22.0% | 80% | 25 | 24% | 3 |
+| `osk_abbr6` | 8.2% | 21.5% | 77% | 26 | 25% | 6 |
+
+- The model has learned what 2000 lines can teach;
+  more typed pages are the way on, not more steps.
+
+The models are not kept (3-6 MB each): the commands
+above make them again.
+
 ## Other scans of Smbat Sparapet
 
 Searched on the Internet Archive for scans to test the Smbat

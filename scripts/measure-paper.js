@@ -12,8 +12,8 @@
 // the text not yet painted, and sums the time of the
 // raster tasks in a trace (ms): the work of
 // painting the new tiles. SVG=1 takes the baked
-// tile away (bakePaper() in app.js), to see the SVG
-// layers as style.css draws them.
+// tile away (bakePaper() in js/reader.js), to see
+// the SVG layers as style.css draws them.
 //
 // Not a screenshot's time: a noisy picture takes
 // longer to save as PNG, which is not the browser's
