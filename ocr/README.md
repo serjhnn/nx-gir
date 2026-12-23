@@ -437,6 +437,34 @@ data with the lines cut by `osk_abbr5` and 40000 steps:
 - The model has learned what 2000 lines can teach;
   more typed pages are the way on, not more steps.
 
+### With pages 180-269
+
+Pages 180-269 were typed from `osk_abbr5` drafts and
+checked against the scan. `osk_abbr7` is trained like
+`osk_abbr5` on 60-269 (samples cut with `osk_abbr5`,
+20000 steps, `--add-chars ՟՚`): 3568 training lines,
+1139 held out.
+
+Held out from 180-269 (195-199, 215-219, 235-239,
+255-259; neither model trained on them):
+
+| Model | CER | WER | ՟ found | Extra ՟ | ՚ found | Extra ՚ |
+|-------|----:|----:|--------:|--------:|--------:|--------:|
+| `osk_abbr5` | 11.4% | 24.2% | 78% | 27 | 29% | 3 |
+| `osk_abbr7` | 11.4% | 23.2% | 75% | 23 | 28% | 1 |
+
+- The total hides the gain: two pages are read
+  badly by both (199, and 216, which `osk_abbr5`
+  cannot place at all) and weigh on the sum. On the
+  other 18 pages `osk_abbr7` is better on every page:
+  7.1% CER on average against 8.9%, a fifth fewer
+  errors.
+- Over all held-out pages (60-269): CER 9.4% -> 8.4%,
+  WER 22.8% -> 19.7%.
+- The marks do not gain: ՟ is found a little less
+  often and put falsely a little less often; ՚ stays
+  poor.
+
 The models are not kept (3-6 MB each): the commands
 above make them again.
 
