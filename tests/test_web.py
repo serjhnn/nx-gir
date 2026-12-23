@@ -1325,6 +1325,53 @@ def test_part_title():
     assert web.part_title([]) == ""
 
 
+def test_part_title_more():
+    def e(title, n="", level=2):
+        return {"title": title, "n": n, "level": level}
+
+    # a new book starts the numbers again at Ա
+    two = [e("x", "Ժ"), e("y", "ԻԹ"), e("z", "Ա")]
+    assert web.part_title(two) == "ԳԼՈՒԽ Ժ-ԻԹ, Ա"
+    # a lower number not Ա is a slip: read on
+    slip = [e("x", "ՀԵ"), e("y", "ԶԷ"), e("z", "ՂԵ")]
+    assert web.part_title(slip) == "ԳԼՈՒԽ ՀԵ-ՂԵ"
+    # the same chapters again: once
+    eds = [e("a", "Ա"), e("b", "Բ"), e("c", "Ա")]
+    eds += [e("d", "Բ")]
+    assert web.part_title(eds) == "ԳԼՈՒԽ Ա-Բ"
+    # numbers in the headings themselves
+    heads = [
+        e("[ՊՐԱԿՔ Ա]"),
+        e("ՊՐԱԿՔՍ ԼԱ"),
+    ]
+    assert web.part_title(heads) == "ՊՐԱԿՔ Ա-ԼԱ"
+    words = [
+        e("ՃԱՌ ՀԻՆԳԵՐՈՐԴ · Վասն Զատկի"),
+        e("ՃԱՌ ԻՆՆԵՐՈՐԴ · Ի բանն"),
+    ]
+    assert web.part_title(words) == "ՃԱՌ Ե-Թ"
+    one = [e("ԳԼՈՒԽ ԵՐԿՐՈՐԴ", level=1)]
+    assert web.part_title(one) == "ԳԼՈՒԽ Բ"
+    # years, as in a chronicle: no word
+    years = [e("400"), e("557")]
+    assert web.part_title(years) == "400-557"
+    # a heading that only starts with a number
+    assert web.part_title([e("1 Եւ")]) == "1 Եւ"
+
+
+def test_part_title_no_headings():
+    # Digilib's section marks
+    lines = ["Գիրք · 2/3", "", "[30]", "տող", "[54]"]
+    assert web.part_title([], lines) == "[30]-[54]"
+    # else its first line of words, cut short
+    lines = ["Գիրք · 2/2", "", "Ա.", "Հրատարակութիւն Գ."]
+    assert web.part_title([], lines) == "Հրատարակութիւն Գ."
+    long = "բառ " * 30
+    got = web.part_title([], ["Գիրք · 1/2", long])
+    assert got.endswith("…")
+    assert len(got) <= web.INCIPIT + 1
+
+
 def test_report_text(tmp_path):
     """reportText() in web/js/reader.js: the chat
     an error report starts from the reader."""

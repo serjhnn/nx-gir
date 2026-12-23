@@ -147,7 +147,13 @@ static site.
   `volume()` in `nxgir_web.py`; on the site
   `data/volume/<folder>.json`): the parts of a book
   under `grabar/` or `ashkharhabar/` in order, with
-  their first heading, a ⇆ mark and progress; a
+  a name (`part_title()`: its range heading, else
+  the range of its numbered chapters, `ԳԼՈՒԽ Ժ-ԻԹ,
+  Ա` where a new book starts again at Ա, `ՃԱՌ Ե-Թ`
+  from the headings' own numbers, `400-557` for
+  years; else its first heading; with none, its
+  `[1]-[29]` section marks or its first line), a ⇆
+  mark and progress; a
   folder of single files (the Bible) is grouped by
   sub-folder, named in `LIBRARY.tsv`. The Library,
   the reader's back button and `folderHref()` in

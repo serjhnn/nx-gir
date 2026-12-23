@@ -928,33 +928,168 @@ def book_kinds(app):
 
 # a group heading that is a range: ԳԼՈՒԽ Ա-Ե
 RANGE_RE = re.compile(r"^ԳԼՈՒԽ \S+-\S+$")
-# numbers written out in a heading, as letters
-ORDINALS = {"ԱՌԱՋԻՆ": "Ա"}
+# the letters of Armenian numbers and their values
+NUM_LETTERS = "ԱԲԳԴԵԶԷԸԹԺԻԼԽԾԿՀՁՂՃՄՅՆՇՈՉՊՋՌՍՎՏՐՑՒՓՔ"
+NUM_VALUES = {
+    c: (i % 9 + 1) * 10 ** (i // 9)
+    for i, c in enumerate(NUM_LETTERS)
+}
+# numbers written out in a heading
+ORDINALS = {
+    "ԱՌԱՋԻՆ": 1,
+    "ԱՌԱՋՆԵՐՈՐԴ": 1,
+    "ԵՐԿՐՈՐԴ": 2,
+    "ԵՐՐՈՐԴ": 3,
+    "ՉՈՐՐՈՐԴ": 4,
+    "ՀԻՆԳԵՐՈՐԴ": 5,
+    "ՎԵՑԵՐՈՐԴ": 6,
+    "ԵՕԹՆԵՐՈՐԴ": 7,
+    "ԵՒԹՆԵՐՈՐԴ": 7,
+    "ԵԹՆԵՐՈՐԴ": 7,
+    "ՅՈԹԵՐՈՐԴ": 7,
+    "ՈՒԹԵՐՈՐԴ": 8,
+    "ԻՆՆԵՐՈՐԴ": 9,
+    "ՏԱՍՆԵՐՈՐԴ": 10,
+    "ՄԵՏԱՍԱՆԵՐՈՐԴ": 11,
+    "ԵՐԿՈՏԱՍԱՆԵՐՈՐԴ": 12,
+    "ԵՐԵՔՏԱՍԱՆԵՐՈՐԴ": 13,
+    "ՉՈՐԵՔՏԱՍԱՆԵՐՈՐԴ": 14,
+    "ՀՆԳԵՏԱՍԱՆԵՐՈՐԴ": 15,
+    "ՎԵՑԵՏԱՍԱՆԵՐՈՐԴ": 16,
+    "ԵՒԹՆԵՏԱՍԱՆԵՐՈՐԴ": 17,
+    "ՈՒԹԵՏԱՍԱՆԵՐՈՐԴ": 18,
+    "ԻՆՆԵՏԱՍԱՆԵՐՈՐԴ": 19,
+    "ՔՍԱՆԵՐՈՐԴ": 20,
+}
+# a heading that numbers itself: ԳԼՈՒԽ ԺԱ, ՃԱՌ
+# ՀԻՆԳԵՐՈՐԴ · ..., [ՊՐԱԿՔ Ա], ՊՐԱԿՔՍ ԼԲ, 410
+HEAD_NUM_RE = re.compile(
+    r"^\[?(?:(ԳԼՈՒԽ|ՊՐԱԿՔ|ՃԱՌ|ՏԵՍՈՒԹԻՒՆ)Ս?\s+)?"
+    r"([^\s\].:·]+)[\].:]?(?:\s|$)"
+)
+# Digilib's section marks, in a part with no
+# headings: [12]
+SECTION_MARK_RE = re.compile(r"^\[(\d+)\]$")
+# the longest first line that names a part
+INCIPIT = 60
 
 
-def part_title(entries):
+def num_value(tok):
+    """The value of a number in a heading: Ժէ, 410,
+    ՀԻՆԳԵՐՈՐԴ; None if it is not one."""
+    tok = tok.upper()
+    if tok.isdigit():
+        return int(tok)
+    if tok in ORDINALS:
+        return ORDINALS[tok]
+    if tok and all(c in NUM_VALUES for c in tok):
+        return sum(NUM_VALUES[c] for c in tok)
+    return None
+
+
+def num_letters(v):
+    """A number in Armenian letters: 12 → ԺԲ."""
+    out = ""
+    for k in range(3, -1, -1):
+        d = v // 10**k % 10
+        if d:
+            out += NUM_LETTERS[k * 9 + d - 1]
+    return out
+
+
+def numbered(e):
+    """(word, shown, value) of a heading that has a
+    number, or None: its kind and n, or a number in
+    the heading itself."""
+    tok, word = e.get("n", ""), e.get("kind")
+    if not (tok and e["level"] == 2):
+        m = HEAD_NUM_RE.match(e["title"].upper())
+        if not m or e["level"] > 2:
+            return None
+        bare = m.group(2) == e["title"].strip()
+        if not m.group(1) and not (
+            bare and m.group(2).isdigit()
+        ):
+            return None
+        word, tok = m.group(1), m.group(2)
+    v = num_value(tok)
+    if v is None:
+        return None
+    if tok.isdigit():
+        shown = tok
+    elif tok.upper() in ORDINALS:
+        shown = num_letters(v)
+    else:
+        shown = tok.upper()
+    return (word or "Գլուխ").upper(), shown, v
+
+
+def incipit(lines):
+    """What a part with no headings is named by: the
+    range of its section marks ([1]-[29]), else its
+    first line of words, cut short."""
+    marks = [
+        m.group(1)
+        for m in map(SECTION_MARK_RE.match, lines)
+        if m
+    ]
+    if marks:
+        a, b = marks[0], marks[-1]
+        return f"[{a}]" + (f"-[{b}]" if b != a else "")
+    for line in lines[1:]:
+        line = line.strip()
+        if len(line.split()) < 2:
+            continue
+        if len(line) <= INCIPIT:
+            return line
+        cut = line[:INCIPIT].rpartition(" ")[0]
+        return (cut or line[:INCIPIT]) + "…"
+    return ""
+
+
+def part_title(entries, lines=()):
     """What a part is named on its book's page: its
     own range heading (ԳԼՈՒԽ Ա-Ե, as in the Ամառան
     հատոր), else the range of its numbered sermons or
     chapters (ԳԼՈՒԽ Ա-Զ; ՊՐԱԿ Բ-Զ for a book of
-    questions), else its first heading, or "" if none
-    (entries: contents())."""
+    questions; ԳԼՈՒԽ Ժ-ԻԹ, Ա-Բ where a new book
+    starts the numbers again), else its first
+    heading, else incipit() of its lines, or ""
+    (entries: contents(); lines: the part's text)."""
     heads = [e for e in entries if not e.get("start")]
     if not heads:
-        return ""
+        return incipit(lines)
     if RANGE_RE.match(heads[0]["title"]):
         return heads[0]["title"]
     kinds = [e for e in heads if e.get("kind")]
-    use = kinds or [e for e in heads if e["level"] == 2]
-    nums = [e["n"].upper() for e in use if e["n"]]
+    nums = [x for x in map(numbered, kinds or heads) if x]
     if not nums:
         return heads[0]["title"]
-    first, last = (
-        ORDINALS.get(n, n) for n in (nums[0], nums[-1])
-    )
-    word = use[0].get("kind", "Գլուխ").upper()
-    return f"{word} {first}" + (
-        f"-{last}" if last != first else ""
+    # a new run where the numbers start again at Ա
+    # (a new book); a lower number that is not Ա is
+    # a slip of the text, read on
+    runs = []
+    for x in nums:
+        if runs and not (x[2] == 1 < runs[-1][-1][2]):
+            runs[-1].append(x)
+        else:
+            runs.append([x])
+
+    def span(run):
+        a, b = run[0], run[-1]
+        if b[2] < a[2]:
+            b = max(run, key=lambda x: x[2])
+        return a[1] + (f"-{b[1]}" if b[1] != a[1] else "")
+
+    word = nums[0][0]
+    spans = []
+    for r in map(span, runs):
+        # the same chapters again (another edition)
+        if r not in spans:
+            spans.append(r)
+    text = ", ".join(spans)
+    return (
+        text if nums[0][1].isdigit() else f"{word} {text}"
     )
 
 
@@ -1022,7 +1157,7 @@ def volume(app, folder):
             book_name = book_name or m.group(1)
             lines = book_text(app, name).splitlines()
             n = int(m.group(2))
-            title = part_title(contents(lines))
+            title = part_title(contents(lines), lines)
         else:
             file_key = name.partition("/")[2]
             n = len(groups.get(sub, ())) + 1
@@ -1296,7 +1431,7 @@ def parts(app, name):
         return {
             "name": by_n[k],
             "n": k,
-            "title": part_title(contents(lines)),
+            "title": part_title(contents(lines), lines),
         }
 
     # its short name in LIBRARY.tsv, for grabar/ and
