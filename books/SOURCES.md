@@ -261,6 +261,11 @@ How the files are made:
   `։.` (629, 653) and `։՞` (678). A run `։։` at the
   end of a paragraph (733) also stays whole.
   Line 348 is a bare `207`, as on Digilib.
+- `1-girk-harcmanc/05.txt` went from 1,597 to 3,825
+  lines. No `։` has no space after it. Digilib
+  655-656 is an OCR break inside a sentence
+  (`Եւ Մովսէս զի։` / `նչ էր բարձեալ.`), kept as it
+  is; line 836 begins with a stray `լ `.
 
 ## ashkharhabar/grigor-tatevatsi/3-amaran-hator/
 

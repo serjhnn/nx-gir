@@ -8,42 +8,39 @@ method is in `TRANSLATION_GUIDE.md`.
 
 ## How to do the next part
 
-Parts 1 to 4 are done. To do part 5 (of 12):
+Parts 1 to 5 are done. To do part 6 (of 12):
 
-1. The Grabar of part 5 is still in Digilib
-   paragraphs (1,597 lines). Cut it into sentences
-   with the script in step 1 of
-   `notes/3-amaran-hator.md`, commit the split on its
-   own, and count the `։` without a space after it.
-   Then look for lines that begin with `՝`, `՞`, `.`
-   or are only `։`: the script cuts after a `։` that
-   another mark follows (`։՝`, `։.`), and splits a
-   run `։։` at the end of a paragraph. In part 4 such
-   bits were joined back to the line before (see
-   `books/SOURCES.md`).
-2. Translate in chunks of about 200 lines into
-   `books/ashkharhabar/.../05.txt`; the title line is
-   `Հարցումների գիրք · 5/12`. Check each chunk with
-   the check of `TRANSLATION_GUIDE.md`. Part 4 ends
-   in the fifth volume (on man), with the thirty ways
-   man is the image of God (Պրակ ԻԸ); part 5 goes on
-   with (Պրակ ԻԹ), the image and the likeness, under
-   the table of contents at lines 1711-1813 of
-   part 4.
+1. The Grabar of part 6 is still in Digilib
+   paragraphs. Cut it into sentences with the script
+   in step 1 of `notes/3-amaran-hator.md`, commit the
+   split on its own, and count the `։` without a
+   space after it. Then look for lines that begin
+   with `՝`, `՞`, `.` or are only `։`: the script
+   cuts after a `։` that another mark follows
+   (`։՝`, `։.`), and splits a run `։։` at the end of
+   a paragraph. In part 4 such bits were joined back
+   to the line before (see `books/SOURCES.md`).
+2. Translate in chunks of about 150 lines into
+   `books/ashkharhabar/.../06.txt`; the title line is
+   `Հարցումների գիրք · 6/12`. Check each chunk with
+   the check of `TRANSLATION_GUIDE.md`. Part 5 ends
+   in the sixth volume (the five books of Moses),
+   with the manna (Պրակ ԻԹ, Վասն Մանանային); part 6
+   goes on with the next (Պրակ Լ) under the same
+   volume.
 3. Keep every `(Պրակ X)` line as it is (the letter in
-   a capital, `(Պրակ բ)` becomes `(Պրակ Բ)`) and
-   translate its topic: the Contents lists these
-   headings with their topics, and the check of the
-   guide compares the two lists. A `Գլուխ X` line is
-   copied as it is (`Գլուխ ԺԴ ի մեծ ցանկէն` too).
+   a capital) and translate its topic: the Contents
+   lists these headings with their topics, and the
+   check of the guide compares the two lists. A
+   `Գլուխ X` line is copied as it is (`Գլուխ ԺԴ ի
+   մեծ ցանկէն` too).
 4. Doubtful lines get a trailing ` *`, as in parts 1
-   to 4; every other line of a sentence ends with
-   `։`. A line that is a heading with a full stop
-   in the Grabar (`Հարցումն առաջին.`) may end with
+   to 5; every other line of a sentence ends with
    `։`.
-5. Watch for `թէպէտ` standing alone where a number
-   is meant: in part 4 it is the letter Թ (nine) read
-   as a word by the OCR.
+5. Add « » only where the Grabar line has them; the
+   check counts the added marks (`extra_marks`).
+   A quoted word in the notes of a line (`Որ է`)
+   keeps no marks if the Grabar has none.
 6. Records: this file, `books/SOURCES.md`,
    `books/TRANSLATIONS.tsv`, `timeline.tsv`.
 
@@ -374,3 +371,69 @@ Notes on the text and choices:
   end with `.`, `,` or nothing, as in the Grabar
   (1066, 1224, 1267, 1617, 2386, 3013, 3322, 3533,
   3789, 3865).
+
+## Part 5
+
+Translated 2026-12-23 by Claude, status `machine`.
+The Grabar was cut into sentences first (1,597
+Digilib lines became 3,825; no `։` without a space
+after it, see `books/SOURCES.md`). 3,825 lines on both
+sides, blank lines in the same places, `Contents`
+identical (45 entries, with `Գլուխ ԺԸ`, `ԺԹ`, `Ի`).
+The title line is `Հարցումների գիրք · 5/12`.
+
+What it covers (line numbers in both files):
+
+- 3-589 (Պրակ ԻԹ-Խ): the fifth volume, on man: the
+  image and the likeness, man's properties, woman,
+  Adam's commandment, the twelve gifts, the ten
+  steps of the fall, the skin garment. 590 closes
+  the volume (`Կատարումն Հինգերորդ Մատենի`).
+- 591-823: the table of contents of the sixth
+  volume, on the five books of Moses.
+- 824-2687 (Պրակ Ա-ԻԱ): Genesis: Abel, Enoch, the
+  ages, the ark, the languages (`ՀԲ`), the
+  forefathers, Melchizedek, Lot, Abraham and Isaac,
+  Rachel, Joseph, the lion, the bonds, the eternal
+  mountains.
+- 2688-3127 (Պրակ ԻԲ): Job: his sons, the seven
+  trials, the dunghill and the potsherd, the five
+  weapons against Satan, why the friends opposed
+  him, his years, Job as a type of Adam and of
+  Christ, the land of Uz.
+- 3128-3638 (Պրակ ԻԳ-ԻԷ): Exodus: Moses and Christ
+  in thirty ways, the burning bush, the signs, the
+  ten plagues, the magicians, the hardened heart,
+  the spoiling of the Egyptians.
+- 3639-3711 (Պրակ ԻԸ): the years of the bondage, the
+  date of the Exodus, the crossing of the sea, the
+  pillar of light, the bones of Joseph.
+- 3712-3825 (Պրակ ԻԹ): the manna, as a type of the
+  name of God and of the body of Christ.
+
+Notes on the source and the translation:
+
+- Digilib 655-656 (Grabar): an OCR break in the middle
+  of a sentence, `Եւ Մովսէս զի։` then `նչ էր
+  բարձեալ.`; the two lines are translated as two
+  sentences (`Եվ Մովսեսի մասին։` and `Ի՞նչ էր
+  վերցրել...`). The Grabar was not changed.
+- Line 836 begins with a stray `լ `; the line is
+  read as `Յոթ տեսակ ...`.
+- Stray `»` and `&` marks of the OCR stay in the
+  Grabar and are not copied.
+- Numbers written in letters are put in words. The
+  doubtful ones carry a `*`: the `ՀԲ` list of
+  languages, `եճ եւ իե ամաց`, `ԶՃՌՔ`, the years of
+  Job (Ճ, Հ, Ը, ԼԸ, ՄԽԸ), the sums of the years
+  from Adam to the Exodus (3259, 2242, 942, 435,
+  3279, 4259), the 215 and 144 years in Egypt.
+- Slips in the Grabar, translated as they stand: the
+  passage on the years of Job and on Job as a type
+  of Adam and of Christ is written twice in a row
+  (the second time with other spelling and with
+  some letters read differently); both are
+  translated.
+- Lines that end with ` *` (find them with
+  `grep -n ' \*$'`): 89. The check counts them as
+  `no_end`.
