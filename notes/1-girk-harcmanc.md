@@ -8,9 +8,9 @@ method is in `TRANSLATION_GUIDE.md`.
 
 ## How to do the next part
 
-Parts 1 to 6 are done. To do part 7 (of 12):
+Parts 1 to 7 are done. To do part 8 (of 12):
 
-1. The Grabar of part 7 is still in Digilib
+1. The Grabar of part 8 is still in Digilib
    paragraphs. Cut it into sentences with the script
    in step 1 of `notes/3-amaran-hator.md`, commit the
    split on its own, and count the `։` without a
@@ -21,13 +21,12 @@ Parts 1 to 6 are done. To do part 7 (of 12):
    a paragraph. In part 4 such bits were joined back
    to the line before (see `books/SOURCES.md`).
 2. Translate in chunks of about 150 lines into
-   `books/ashkharhabar/.../07.txt`; the title line is
-   `Հարցումների գիրք · 7/12`. Check each chunk with
-   the check of `TRANSLATION_GUIDE.md`. Part 6 ends
-   in the sixth volume (the five books of Moses),
-   with the question on what hangs (Պրակ ՀԶ, Վասն
-   կախեալ հարցումն); part 7 goes on with the next
-   Պրակ.
+   `books/ashkharhabar/.../08.txt`; the title line is
+   `Հարցումների գիրք · 8/12`. Check each chunk with
+   the check of `TRANSLATION_GUIDE.md`. Part 7 ends
+   in the eighth volume (the Incarnation), in the middle
+   of Պրակ ԺԵ (the ways of the union, the fifth way);
+   part 8 goes on from there.
 3. Keep every `(Պրակ X)` line as it is (the letter in
    a capital) and translate its topic: the Contents
    lists these headings with their topics, and the
@@ -500,4 +499,86 @@ Notes on the source and the translation:
   misread by the OCR.
 - Lines that end with ` *` (find them with
   `grep -n ' \*$'`): 182. The check counts them as
+  `no_end`.
+
+## Part 7
+
+Translated 2026-12-23 by Claude, status `machine`.
+The Grabar was cut into sentences first (1,209
+Digilib lines became 3,643; two `։` have no space
+after them, see `books/SOURCES.md`). 3,643 lines on
+both sides, blank lines in the same places,
+`Contents` identical (63 entries, with `Գլուխ ԻԴ` to
+`ԻԹ` and `Լ`). The title line is
+`Հարցումների գիրք · 7/12`.
+
+What it covers (line numbers in both files):
+
+- 3-374 (Պրակ ՀԷ-ՁԲ): the end of the sixth volume:
+  the blessing, God's anger, the two testaments, the
+  blessings of Moses, the body of Moses, God's
+  speeches and the names of the Creator (ՁԲ, 361).
+- 375-484: the list of the seventh volume (Joshua,
+  Judges and the four books of Kingdoms). 486 is the
+  locked `Գլուխ ԻԴ`.
+- 487-1016 (Պրակ Ա-Է): Joshua (Ա from 520), the
+  fleece and Samson (Է, 866); 778 is the locked
+  `Գլուխ ԻԵ`.
+- 1017-2229 (Պրակ Ը-ԻԹ): 1 to 4 Kingdoms: Samuel,
+  Saul, Dawid, Solomon, Elijah, Elisha and the
+  captivities (Ը from 1019). Locked lines: `Գլուխ ԻԶ`
+  (1017), `ԻԷ` (1290), `ԻԸ` (1694), `ԻԹ` (2056).
+- 2230-2531 (Պրակ Լ-ԼԵ): the sevens of Daniel
+  (Լ, 2230), the canon of the Bible (ԼԱ, 2262), the
+  counts of the years from Adam to Christ (ԼԳ, 2415;
+  ԼԴ; ԼԵ, 2519). 2530 ends the seventh volume.
+- 2532-3643: the eighth volume, on the Incarnation:
+  the list of its topics (2532-2653); 2654 is the
+  locked `Գլուխ Լ`; then the Preface (2655) and
+  Պրակ Ա-ԺԵ: God is faithful, mercy and justice, the
+  genealogy of the Virgin and Joseph (Գ, 2846), her
+  holiness, the angel's good news, the greeting, her
+  seven words, `Աստվածածին` (Է, 3150), the times of
+  the Incarnation (Ը, 3197), why the Word and not
+  the Father, the birth from the womb, the birth of
+  Christ, the Only Begotten and the First-born,
+  `Հիսուս` (ԺԳ, 3514), the Anointed, and the ways of
+  union (ԺԵ, 3602).
+
+Notes on the source and the translation:
+
+- Numbers written in letters are put in words. The
+  doubtful ones carry a `*`: the Adam-to-the-Armenian
+  era sum `ՐԹՃՀԶ` and `ՏՃԿԹ` are kept in letters;
+  `ՐՃ ԼԸ` (5,138) is read as it stands, while the
+  later sum `ՐՃՂԸ` is 5,198; `ՐՄ ԿԳ` is kept in
+  letters; `ԼՌ` is read as 30,000; `ՍՄ ԽԲ` as 2,242.
+- Slips in the Grabar, translated as they stand:
+  `Զաքար` for `Աքար` (722), `Դադան` for `Դաթան`; the
+  lines about Paul in Acts and Eli are repeated
+  (about lines 790-792); the numbering `Հինգերորդ
+  երրորդ`; `ԻԹ գլուխ Լ համարն` for 4 Kingdoms;
+  the heading `(Պրակ. Թ)` has a dot, kept; two
+  Jeroboams spelled `Րոբովամ` and `Ռոբովամ`
+  (translated Երոբովամ and Ռոբովամ); in the years
+  of the kings the two sums disagree (Solomon
+  reigns 40 years and lives 52 and 70 in two
+  places); `Երկրորդ` stands for `Երրորդ` in the six
+  kinds of birth (the second is repeated, 3445); the
+  `Սողոմոնի` for `Սողոմէ` among the three sisters;
+  the `Ելի`, `Ղևի` of the two genealogies.
+- Words kept or guessed, with ` *`: `գայլախաղ`,
+  `երաստանք`, `խորիսխ`, `գզաթ`, `զրեկանս`,
+  `վակաս`, `ժժ`, `յողոգոմեանն`, `Նաքարկիտ`,
+  `ա՞. Ք ՃԻԹ`, `նավակատիք`, `պրոպատիկ`, `Ռաղմանասար`
+  (the Grabar has a Latin `R` there, written in
+  Armenian letters), and many OCR-damaged lines
+  in the preface of the eighth volume and in the
+  last part (the union).
+- The six words of the acrostic on `Հիսուս` (about
+  line 3560) cannot be kept in Armenian; the six
+  lines are translated, and the initials no longer
+  spell the name.
+- Lines that end with ` *` (find them with
+  `grep -n ' \*$'`): 358. The check counts them as
   `no_end`.

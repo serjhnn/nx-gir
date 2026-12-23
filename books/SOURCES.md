@@ -269,6 +269,11 @@ How the files are made:
 - `1-girk-harcmanc/06.txt` went from 1,557 to 3,761
   lines. No `։` has no space after it, and no line
   is a stray fragment.
+- `1-girk-harcmanc/07.txt` went from 1,209 to 3,643
+  lines. Two `։` have no space after them
+  (`սուզեաց։Եւ Տէր`, `…վրդեանն։Եւ այս`) and were
+  cut there. No line is a stray fragment. The
+  title line is `Գիրք հարցմանց · 7/12`.
 
 ## ashkharhabar/grigor-tatevatsi/3-amaran-hator/
 
