@@ -3635,6 +3635,52 @@ ht='100%' filter='url(%23n)'/></svg>");
 .volume .intro-btn {
   margin: 1rem 0 1.5rem;
 }
+/* the switch between the text and its translation
+   (sideSwitch()): two halves, a thumb that slides */
+.side-switch {
+  position: relative;
+  display: inline-grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0.25rem 0 0.75rem;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  --i: 0;
+}
+.side-switch[data-side="ashkharhabar"] {
+  --i: 1;
+}
+.side-switch .thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: calc(3px + var(--i) * (100% - 6px) / 2);
+  width: calc((100% - 6px) / 2);
+  border-radius: 999px;
+  background: var(--accent);
+  transition: left 0.22s ease;
+}
+.side-switch button {
+  position: relative;
+  padding: 0.35rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.22s ease;
+}
+.side-switch button[aria-pressed="true"] {
+  color: var(--bg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .side-switch .thumb,
+  .side-switch button {
+    transition: none;
+  }
+}
 .volume-group {
   margin: 0 0 1.5rem;
 }

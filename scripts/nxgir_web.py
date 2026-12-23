@@ -1173,11 +1173,13 @@ def volume(app, folder):
     ashkharhabar/ at least two levels deep. {folder,
     book (its short name in LIBRARY.tsv, or its title,
     or the folder's name), title, up (links to the
-    Library and the author), total, done (parts with a
-    translation), groups}: groups are [{label, parts}],
-    one per sub-folder (label "" for the folder's own
-    files), each part {name, n, title (its first
-    heading, or the book's name for a single file),
+    Library and the author), sides (the book's folder
+    in each of PARALLEL that has parts), total, done
+    (parts with a translation), groups}: groups are
+    [{label, parts}], one per sub-folder (label ""
+    for the folder's own files), each part {name, n,
+    title (part_title(), or the book's name for a
+    single file),
     translated, progress, seen}."""
     folder = folder.strip("/")
     top, _, key = folder.partition("/")
@@ -1239,6 +1241,16 @@ def volume(app, folder):
         "up": up,
         # its co-authors, then its author
         "authors": coauthors(app, key),
+        # the book's folders that have parts: grabar/
+        # and its translation, for the page's switch
+        "sides": [
+            f"{side}/{key}"
+            for side in PARALLEL
+            if any(
+                n.startswith(f"{side}/{key}/")
+                for n, _, _ in app.files
+            )
+        ],
         "total": len(rows),
         "done": sum(r["translated"] for r in rows),
         "groups": out,

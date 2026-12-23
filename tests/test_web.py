@@ -1195,6 +1195,15 @@ def test_volume(tmp_path):
     assert got["book"] == "Գիրքը"
     assert got["title"] == "Գիրք"
     assert (got["total"], got["done"]) == (2, 1)
+    # the switch: both sides of the book; one side
+    # for a book with no translation
+    assert got["sides"] == [
+        "grabar/ann/1-book",
+        "ashkharhabar/ann/1-book",
+    ]
+    mod = web.volume(app, "ashkharhabar/ann/1-book")
+    assert mod["sides"] == got["sides"]
+    assert mod["total"] == 1
     # in order, whatever the order of the files
     parts = got["groups"][0]["parts"]
     assert [p["n"] for p in parts] == [1, 2]

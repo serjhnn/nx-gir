@@ -205,6 +205,37 @@ function partRow(p, here) {
   return a;
 }
 
+// the switch of a book's page between its text and
+// its translation (volume()'s sides): the thumb
+// slides over, then the other side's page opens
+function sideSwitch(folder, sides) {
+  const top = folder.split("/")[0];
+  const box = h("div", { class: "side-switch",
+    role: "group", "data-side": top,
+    "aria-label": t("vol.side") },
+  h("span", { class: "thumb", "aria-hidden": "true" }));
+  for (const to of sides) {
+    const side = to.split("/")[0];
+    const b = h("button", { type: "button",
+      "aria-pressed": String(side === top) },
+    t("shelf." + side));
+    b.addEventListener("click", () => {
+      if (side === top) return;
+      box.dataset.side = side;
+      for (const o of box.querySelectorAll("button")) {
+        o.setAttribute("aria-pressed",
+          String(o === b));
+      }
+      const still = matchMedia(
+        "(prefers-reduced-motion: reduce)").matches;
+      setTimeout(() => goTo("/b/" + enc(to), true),
+        still ? 0 : 220);
+    });
+    box.append(b);
+  }
+  return box;
+}
+
 // /b/<folder>: a book, its parts in order; the
 // button goes on from where it was left
 async function bookPage(folder) {
@@ -253,12 +284,15 @@ async function bookPage(folder) {
         own ? authorInfoBtn(folder.split("/")[1],
           data.book) : null),
       own ? null : by,
+      (data.sides || []).length > 1
+        ? sideSwitch(folder, data.sides) : null,
       data.title !== data.book
         ? h("p", { class: "sub", lang: "hy" },
           data.title) : null,
       h("p", { class: "sub" }, plural(data.total,
         "part") + (data.done ? t("vol.done",
         data.done, data.total) : "")),
+
       h("p", { class: "intro-btn" },
         h("a", { class: "icon-btn primary",
           href: "/read/" + enc(go.name) },

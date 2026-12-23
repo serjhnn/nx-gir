@@ -155,7 +155,11 @@ static site.
   (`is_year()`: Սմբատ, Մատթէոս Ուռհայեցի; AD is the
   era + 551, `ERA`; ԹՎԱԿԱՆ in a translation); else its first heading; with none, its
   `[1]-[29]` section marks or its first line), a ⇆
-  mark and progress; a
+  mark and progress; a book with a translation
+  has a Գրաբար | Աշխարհաբար switch under its
+  author (`sideSwitch()` in `js/library.js`,
+  `sides` of `volume()`: the thumb slides, then
+  the other side's page replaces this one); a
   folder of single files (the Bible) is grouped by
   sub-folder, named in `LIBRARY.tsv`. The Library,
   the reader's back button and `folderHref()` in

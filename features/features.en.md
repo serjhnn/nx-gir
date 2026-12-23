@@ -59,7 +59,7 @@ On a phone or a tablet, a bar at the bottom of every page leads to the Home page
 
 ## From one part to the next
 
-Every long book has a page of its own: open it from the Library to see all its parts in order, each with the chapters it begins with, a ⇆ mark where a translation exists and how far you have read. A button there starts the book or goes on from where you stopped. While reading, the back button returns to the book's page with all its parts. At the end of each part, two cards lead to the part before and the part after it, with the chapters each one begins with, and a link to all the parts of the book. At the bottom of every page are the main pages of the site, the license of the translations and how to help.
+Every long book has a page of its own: open it from the Library to see all its parts in order, each with the chapters it begins with, a ⇆ mark where a translation exists and how far you have read. A button there starts the book or goes on from where you stopped. On a translated book, the Grabar | Modern Armenian switch opens the other side of the same book. Each part has a name: the range of its chapters (ԳԼՈՒԽ Ա-ԻԴ), in a chronicle its years in the Armenian era and AD (ԹՈՒԱԿԱՆ 410-513 (961-1064)), and for a part with no headings its section numbers or first line. While reading, the back button returns to the book's page with all its parts. At the end of each part, two cards lead to the part before and the part after it, with the chapters each one begins with, and a link to all the parts of the book. At the bottom of every page are the main pages of the site, the license of the translations and how to help.
 
 ## Comics
 

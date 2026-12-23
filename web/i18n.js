@@ -343,6 +343,7 @@ const UI = {
   + done + "/" + total,
     "vol.go": "Շարունակել → ",
     "vol.start": "Սկսել կարդալ →",
+    "vol.side": "Գրքի լեզուն",
     "new.text": "+ Նոր տեքստ",
     "no.books": "Այստեղ գրքեր չկան։",
     // the timeline on the top page
@@ -1319,6 +1320,7 @@ const UI = {
   + done + "/" + total,
     "vol.go": "Continue → ",
     "vol.start": "Start reading →",
+    "vol.side": "The language of the book",
     "new.text": "+ New text",
     "no.books": "No books here.",
     // the timeline on the top page
@@ -2306,6 +2308,7 @@ const UI = {
   + done + "/" + total,
     "vol.go": "Продолжить → ",
     "vol.start": "Начать чтение →",
+    "vol.side": "Язык книги",
     "new.text": "+ Новый текст",
     "no.books": "Здесь нет книг.",
     // the timeline on the top page
