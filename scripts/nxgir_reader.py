@@ -1030,6 +1030,42 @@ def year_ad(n, era):
     return sum(vals) + era
 
 
+# a chronicle's year as a heading of its own, a
+# line between blank lines (Digilib's Տարեգիրք of
+# Սմբատ Սպարապետ): "410", "642 - 643"
+YEAR_HEAD_RE = re.compile(r"(\d{3,4})(?: - (\d{3,4}))?")
+
+
+def year_heads(out, lines):
+    """out (entries) with the headings that are only a
+    year (YEAR_HEAD_RE) as years, when there are at
+    least YEARS_MIN: "n" the year ("642 - 643" for
+    two, "n_end" the second), "year": True, the title
+    the line of text below."""
+    heads = [
+        (e, m)
+        for e in out
+        if (m := YEAR_HEAD_RE.fullmatch(e["title"]))
+    ]
+    if len(heads) < YEARS_MIN:
+        return out
+    for e, m in heads:
+        e["n"] = m.group(0)
+        e["year"] = True
+        if m.group(2):
+            e["n_end"] = m.group(2)
+        below = next(
+            (
+                x.strip()
+                for x in lines[e["line"] + 1 :]
+                if x.strip()
+            ),
+            "",
+        )
+        e["title"] = short(below) if below else m.group(0)
+    return out
+
+
 # homilies headed in capitals: "ՃԱՌ ՀԻՆԳԵՐՈՐԴ" and the
 # next line the subject (Սեբերիանոս Եմեսացի, Ճառք)
 HOMILY_RE = re.compile(r"ՃԱՌ\s+[Ա-Ֆ]+|ՅԱՌԱՋԱԲԱՆ")
@@ -1267,12 +1303,17 @@ def contents(lines, era=None):
         out = title_lines(lines)
     if not out:
         out = one_entries(lines)
+    out = year_heads(out, lines)
     if era is not None:
         for e in out:
-            if e.get("year"):
-                ad = year_ad(e["n"], era)
-                if ad is not None:
-                    e["ad"] = ad
+            if not e.get("year"):
+                continue
+            first = e["n"].split(" - ")[0]
+            ad = year_ad(first, era)
+            if ad is not None:
+                e["ad"] = ad
+            if e.get("n_end"):
+                e["ad_end"] = year_ad(e["n_end"], era)
     # the text before the first heading is reachable
     # too: an entry for the start of the text
     first = next(

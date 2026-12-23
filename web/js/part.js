@@ -59,8 +59,10 @@ function tocLabel(c) {
   if (!c.year) {
     return (c.kind || t("r.chapter")) + " " + c.n;
   }
+  const year = (y) => y > 0 ? y : t("r.bc", 1 - y);
   const ad = c.ad == null ? ""
-    : " (" + (c.ad > 0 ? c.ad : t("r.bc", 1 - c.ad))
+    : " (" + year(c.ad)
+      + (c.ad_end == null ? "" : " - " + year(c.ad_end))
       + ")";
   return t("r.year") + " " + c.n + ad;
 }

@@ -1280,6 +1280,30 @@ def test_contents_of_years():
     assert (got[1]["n"], got[1]["ad"]) == ("410", 961)
 
 
+def test_contents_of_year_heads():
+    # Digilib's Տարեգիրք: the year a heading of its
+    # own between blank lines, "410", "642 - 643"
+    lines = ["Տարեգիրք · 1/2", ""]
+    for y in range(410, 419):
+        lines += [str(y), "", f"Ի թուին {y} շարժ։", ""]
+    lines += ["642 - 643", "", "Ի թուին ՈԽԲ։", ""]
+    got = contents(lines, era=ERA_ARMENIAN)
+    years = [e for e in got if e.get("year")]
+    assert len(years) == 10
+    assert years[0]["n"] == "410"
+    assert years[0]["ad"] == 961
+    assert years[0]["title"] == "Ի թուին 410 շարժ։"
+    assert years[-1]["n"] == "642 - 643"
+    assert (years[-1]["ad"], years[-1]["ad_end"]) == (
+        1193,
+        1194,
+    )
+    # fewer than ten: left as titles
+    assert not any(
+        e.get("year") for e in contents(lines[:30])
+    )
+
+
 def test_year_ad():
     # the Armenian era + 551, digits or letters
     assert year_ad("410", ERA_ARMENIAN) == 961

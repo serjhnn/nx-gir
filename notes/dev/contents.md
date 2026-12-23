@@ -89,7 +89,12 @@ headings of a part, and what to do for a new book.
   year after Christ (`year_ad()`; none for letters
   out of order, a misprint: `ԴՃԻ`). The reader
   shows them as `Թվական 413 (964)` (`tocLabel()`
-  in `js/part.js`, `r.year`, `r.bc`).
+  in `js/part.js`, `r.year`, `r.bc`). Titles that
+  are only a year, a line between blank lines (at
+  least 10; Digilib's Տարեգիրք: `410`, `642 - 643`),
+  become such entries too (`year_heads()`), titled
+  by the line below; a range has `n_end`,
+  `ad_end`.
   Homilies headed `ՃԱՌ ՀԻՆԳԵՐՈՐԴ` (three or
   more in a part; Սեբերիանոս Եմեսացի) are entries,
   titled with the subject line below
