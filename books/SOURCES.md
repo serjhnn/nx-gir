@@ -283,6 +283,11 @@ How the files are made:
   lines. No `։` has no space after it, and no line
   is a stray fragment. The title line is
   `Գիրք հարցմանց · 9/12`.
+- `1-girk-harcmanc/10.txt` went from 1,054 to 3,213
+  lines. No `։` has no space after it. Seven lines
+  are only `Հարց։` or `Հարց` (1144, 1204, 1993, 2000,
+  2488, 3086, 3132): real question markers, kept as
+  lines. The title line is `Գիրք հարցմանց · 10/12`.
 
 ## ashkharhabar/grigor-tatevatsi/3-amaran-hator/
 

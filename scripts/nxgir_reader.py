@@ -296,7 +296,9 @@ SERMON_RE = re.compile(r"Քարոզ\.?\s+([Ա-Ֆ]{1,4})\.\s*(.*)")
 # a section of a book of questions: (Պրակ Ա) Title։
 # Հարց։ (the title may be on the next line, and a
 # small letter is the same as a capital)
-PRAK_RE = re.compile(r"\(Պրակ\s+([Ա-Ֆա-ֆ]{1,4})\)\s*(.*)")
+PRAK_RE = re.compile(
+    r"\(Պրակ\.?\s+([Ա-Ֆա-ֆ]{1,4})\)\s*(.*)"
+)
 # lines that open a question, not a title
 PRAK_SKIP = ("հարց", "պատասխան", "պատասխանեմք")
 # Digilib's section number on a line of its own,

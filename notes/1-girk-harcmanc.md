@@ -8,25 +8,27 @@ method is in `TRANSLATION_GUIDE.md`.
 
 ## How to do the next part
 
-Parts 1 to 9 are done. To do part 10 (of 12):
+Parts 1 to 10 are done. To do part 11 (of 12):
 
-1. The Grabar of part 10 is still in Digilib
-   paragraphs. Cut it into sentences with the script
-   in step 1 of `notes/3-amaran-hator.md`, commit the
-   split on its own, and count the `։` without a
-   space after it. Then look for lines that begin
-   with `՝`, `՞`, `.` or are only `։`: the script
-   cuts after a `։` that another mark follows
-   (`։՝`, `։.`), and splits a run `։։` at the end of
-   a paragraph. In part 4 such bits were joined back
-   to the line before (see `books/SOURCES.md`).
+1. Check whether the Grabar of part 11 is still in
+   Digilib paragraphs. If so, cut it into sentences
+   with the script in step 1 of
+   `notes/3-amaran-hator.md`, commit the split on its
+   own, and count the `։` without a space after it.
+   Then look for lines that begin with `՝`, `՞`, `.`
+   or are only `։`: the script cuts after a `։` that
+   another mark follows (`։՝`, `։.`), and splits a run
+   `։։` at the end of a paragraph. In part 4 such bits
+   were joined back to the line before (see
+   `books/SOURCES.md`). In part 10 the lines that are
+   only `Հարց` were kept: they are question markers.
 2. Translate in chunks of about 150 lines into
-   `books/ashkharhabar/.../10.txt`; the title line is
-   `Հարցումների գիրք · 10/12`. Check each chunk with
-   the check of `TRANSLATION_GUIDE.md`. Part 9 ends
-   in the ninth volume, at the end of Պրակ ԼԵ (marriage,
-   `Վասն պսակի`); part 10 begins with Պրակ ԼԶ (kinship,
-   `Վասն ազգականութեան`).
+   `books/ashkharhabar/.../11.txt`; the title line is
+   `Հարցումների գիրք · 11/12`. Check each chunk with
+   the check of `TRANSLATION_GUIDE.md`. Part 10 ends
+   in the tenth volume, at the end of Պրակ Է
+   (`Վասն երկրորդ աւուրն`, the second day after a
+   death); part 11 goes on from there.
 3. Keep every `(Պրակ X)` line as it is (the letter in
    a capital) and translate its topic: the Contents
    lists these headings with their topics, and the
@@ -723,3 +725,52 @@ Notes on the source and the translation:
   well as they can be; they carry ` *`. Lines that
   end with ` *` (find them with `grep -n ' \*$'`):
   169. The check counts them as `no_end`.
+
+## Part 10
+
+Translated 2026-12-23 by Claude, status `machine`.
+The Grabar was cut into sentences first (1,054
+Digilib lines became 3,213; no `։` lacks a space
+after it). 3,213 lines on both sides, blank lines in
+the same places, `Contents` identical (31 entries).
+The title line is `Հարցումների գիրք · 10/12`.
+Lines that end with ` *` (find them with
+`grep -n ' \*$'`): 393. The check counts them as
+`no_end`.
+
+What it covers (line numbers in both files):
+
+- 3-2207 (Պրակ ԼԶ-): the end of the ninth volume's
+  matter: kinship and marriage, then the church
+  building, prayer, the hours, incense, tears, the
+  Trisagion, the hymns (shaṙakans) and their authors,
+  the psalms, the reading of Scripture, the censer,
+  the Sabbath feasts, the fasts, the blessing of the
+  table, the offering (mataɫ) and the blessing rites.
+- 2208-2330: the table of contents of the tenth
+  volume. 2210 is the locked `Գլուխ ԼԶ ի մեծ
+  ցանկէն`.
+- 2333-3213 (Պրակ Ա-Է): the tenth volume on the
+  dress and change of man, illness, the ways,
+  death, the dying, mourning, the funeral rite, the
+  priest's burial, the grave and the second day.
+
+Notes on the source and the translation:
+
+- `(Պրակ. ԼԶ)` at line 3 has a dot. The Contents
+  regex `PRAK_RE` in `scripts/nxgir_reader.py` now
+  accepts `(Պրակ. X)` too (with a test), so the
+  Grabar and the translation give the same list.
+- Slips in the Grabar, translated as they stand:
+  line 1157 has an unmatched « »; 2111-2112 repeat
+  `Երրորդ, զիւղ անոյշ մատուցանեմք։`; 1018 (`Ի Ն եւ
+  Լ ամն`) and 2134 are garbled; 2008-2010 and 2166
+  are Digilib breaks; `մտջեն՞՞՞՞՞` is OCR garbage,
+  read as `մտնեն`; 2243 has the heading `Տասներորդ
+  հատոր`; `Խը` (48) is put as forty-eight; `ԻԱ
+  գլուխն` is read as `քսանմեկերորդ գլխում`; 2549
+  has a stray `»`; 2906 an unmatched « ».
+- The hymn authors' names are kept as in the Grabar.
+- Words kept in Armenian letters because the OCR or
+  the Grabar do not allow a reading: `Ֆարտ`, `ահեակ`,
+  `ջուխտ`, `Հոլաթևյան`.
