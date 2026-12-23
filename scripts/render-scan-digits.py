@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Draw the digits of nxGir Dzeragir with the scribe's
-pen (sources/w541/marks/0030.png ... 0039.png).
+pen (sources/w541/marks/0030.png ... 0039.png), and
+ֆ Ֆ (0586.png, 0556.png), which he never wrote.
 
 He wrote no digits (numbers are letters in his
 Gospels), so they are drawn: old-style figures, 0 1 2
@@ -161,6 +162,42 @@ DIGITS = {
 }
 
 
+# ֆ and Ֆ, which he never wrote (the letter came
+# later, for foreign words), drawn with the same
+# nib: ֆ with the stem of his փ, as tall above
+# the line (2.1) and below it (-0.55), the curl
+# coming in from the left at the top of the small
+# letters and turning down into the bowl; Ֆ the
+# same, as tall as Օ, the stem on the line
+LETTERS = {
+    "ֆ": [
+        [(0.36, 2.00), (0.40, 2.08)],
+        [(0.40, 2.08), (0.39, 0.90), (0.36, -0.55)],
+        [
+            (-0.16, 0.42),
+            (-0.10, 0.72),
+            (0.40, 0.84),
+            (0.90, 0.74),
+            (1.06, 0.44),
+            (0.88, 0.16),
+            (0.38, 0.13),
+        ],
+    ],
+    "Ֆ": [
+        [(0.52, 2.06), (0.50, 1.00), (0.46, 0.13)],
+        [
+            (-0.14, 1.02),
+            (-0.08, 1.40),
+            (0.48, 1.56),
+            (1.02, 1.36),
+            (1.16, 0.82),
+            (0.96, 0.28),
+            (0.46, 0.13),
+        ],
+    ],
+}
+
+
 def smooth(pts, n=24):
     """Points along a Catmull-Rom curve through pts,
     n between each two."""
@@ -299,7 +336,7 @@ def main():
     ap.add_argument("--out", type=Path, default=OUT)
     a = ap.parse_args()
     a.out.mkdir(parents=True, exist_ok=True)
-    for ch, strokes in DIGITS.items():
+    for ch, strokes in {**DIGITS, **LETTERS}.items():
         # each its own wobble: one changed leaves
         # the others as they are
         rng = np.random.default_rng([SEED, ord(ch)])

@@ -518,8 +518,9 @@ def test_dzeragir_font():
     assert ord("a") not in cmap
     # the scribe's և for a typed ե ւ
     assert 0x587 in cmap
-    # heavy marks of its own, not Noto's, and օ Օ
-    for ch in "՝՛՞՜,;«»-֊():։0123456789օՕ":
+    # heavy marks of its own, not Noto's, and the
+    # letters he never wrote, drawn: օ Օ ֆ Ֆ
+    for ch in "՝՛՞՜,;«»-֊():։0123456789օՕֆՖ":
         assert ord(ch) in cmap, ch
     tags = [
         r.FeatureTag
