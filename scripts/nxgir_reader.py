@@ -1032,8 +1032,12 @@ def year_ad(n, era):
 
 # a chronicle's year as a heading of its own, a
 # line between blank lines (Digilib's Տարեգիրք of
-# Սմբատ Սպարապետ): "410", "642 - 643"
-YEAR_HEAD_RE = re.compile(r"(\d{3,4})(?: - (\d{3,4}))?")
+# Սմբատ Սպարապետ): "410", "642 - 643"; in the
+# translation "Թվական 410 (961)"
+YEAR_HEAD_RE = re.compile(
+    r"(?:Թվական )?(\d{3,4})(?: - (\d{3,4}))?"
+    r"(?: \([^)]*\))?"
+)
 
 
 def year_heads(out, lines):
@@ -1050,7 +1054,9 @@ def year_heads(out, lines):
     if len(heads) < YEARS_MIN:
         return out
     for e, m in heads:
-        e["n"] = m.group(0)
+        e["n"] = m.group(1) + (
+            " - " + m.group(2) if m.group(2) else ""
+        )
         e["year"] = True
         if m.group(2):
             e["n_end"] = m.group(2)
@@ -1062,7 +1068,7 @@ def year_heads(out, lines):
             ),
             "",
         )
-        e["title"] = short(below) if below else m.group(0)
+        e["title"] = short(below) if below else e["n"]
     return out
 
 

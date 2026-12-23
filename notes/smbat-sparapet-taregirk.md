@@ -318,7 +318,10 @@ it, none in part 2). Digilib's paragraphs became 1,041 and
 
 - The year headings (a bare number, `ՈԿԸ [668=1219]` at
   the start of an entry) are kept as they are; the
-  Contents are the same as the Grabar's.
+  Contents are the same as the Grabar's. A bare
+  number alone on its line reads `Թվական 410 (961)`
+  in the translation (the year after Christ, + 551;
+  `642 - 643 (1193 - 1194)`).
 - Digilib's page marks inside the text (`/12ա/`: 354 of
   them) are not part of the sentences and are left out
   of the translation. The editor's brackets are kept

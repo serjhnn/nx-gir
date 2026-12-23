@@ -91,7 +91,8 @@ headings of a part, and what to do for a new book.
   shows them as `Թվական 413 (964)` (`tocLabel()`
   in `js/part.js`, `r.year`, `r.bc`). Titles that
   are only a year, a line between blank lines (at
-  least 10; Digilib's Տարեգիրք: `410`, `642 - 643`),
+  least 10; Digilib's Տարեգիրք: `410`, `642 - 643`;
+  its translation `Թվական 410 (961)`),
   become such entries too (`year_heads()`), titled
   by the line below; a range has `n_end`,
   `ad_end`.

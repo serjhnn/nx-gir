@@ -1302,6 +1302,15 @@ def test_contents_of_year_heads():
     assert not any(
         e.get("year") for e in contents(lines[:30])
     )
+    # the translation: "Թվական 410 (961)", read alike
+    mod = [
+        f"Թվական {x} (…)" if x[:1].isdigit() else x
+        for x in lines
+    ]
+    assert [
+        (e["line"], e["n"], e.get("ad"))
+        for e in contents(mod, era=ERA_ARMENIAN)
+    ] == [(e["line"], e["n"], e.get("ad")) for e in got]
 
 
 def test_year_ad():
