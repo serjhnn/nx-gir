@@ -8,27 +8,26 @@ method is in `TRANSLATION_GUIDE.md`.
 
 ## How to do the next part
 
-Parts 1 to 10 are done. To do part 11 (of 12):
+All 12 parts are done: the whole book, as far as the
+Digilib text goes (it ends in part 12, after Պրակ
+ԼԸ). The steps below are kept for a part done again:
 
-1. Check whether the Grabar of part 11 is still in
-   Digilib paragraphs. If so, cut it into sentences
-   with the script in step 1 of
-   `notes/3-amaran-hator.md`, commit the split on its
-   own, and count the `։` without a space after it.
-   Then look for lines that begin with `՝`, `՞`, `.`
-   or are only `։`: the script cuts after a `։` that
-   another mark follows (`։՝`, `։.`), and splits a run
-   `։։` at the end of a paragraph. In part 4 such bits
-   were joined back to the line before (see
-   `books/SOURCES.md`). In part 10 the lines that are
-   only `Հարց` were kept: they are question markers.
+1. If the Grabar of a part is in Digilib paragraphs,
+   cut it into sentences with the script in step 1
+   of `notes/3-amaran-hator.md`, commit the split on
+   its own, and count the `։` without a space after
+   it. Then look for lines that begin with `՝`, `՞`,
+   `.` or are only `։`: the script cuts after a `։`
+   that another mark follows (`։՝`, `։.`), and splits
+   a run `։։` at the end of a paragraph. In part 4
+   such bits were joined back to the line before (see
+   `books/SOURCES.md`). In parts 10 and 11 the lines
+   that are only `Հարց` were kept: they are question
+   markers.
 2. Translate in chunks of about 150 lines into
-   `books/ashkharhabar/.../11.txt`; the title line is
-   `Հարցումների գիրք · 11/12`. Check each chunk with
-   the check of `TRANSLATION_GUIDE.md`. Part 10 ends
-   in the tenth volume, at the end of Պրակ Է
-   (`Վասն երկրորդ աւուրն`, the second day after a
-   death); part 11 goes on from there.
+   `books/ashkharhabar/.../NN.txt`; the title line is
+   `Հարցումների գիրք · N/12`. Check each chunk with
+   the check of `TRANSLATION_GUIDE.md`.
 3. Keep every `(Պրակ X)` line as it is (the letter in
    a capital) and translate its topic: the Contents
    lists these headings with their topics, and the
@@ -774,3 +773,99 @@ Notes on the source and the translation:
 - Words kept in Armenian letters because the OCR or
   the Grabar do not allow a reading: `Ֆարտ`, `ահեակ`,
   `ջուխտ`, `Հոլաթևյան`.
+
+## Part 11
+
+Translated 2026-12-25 by Claude, status `machine`.
+The Grabar was cut into sentences first (818 Digilib
+lines became 2,672; two `։` lacked a space, after a
+broken OCR character). 2,672 lines on both sides,
+blank lines in the same places, `Contents` identical
+(34 entries). The title line is `Հարցումների գիրք ·
+11/12`. Lines that end with ` *` (find them with
+`grep -n ' \*$'`): 68. The check counts them as
+`no_end`.
+
+What it covers (line numbers in both files):
+
+- 3-160 (Պրակ Ը, Թ): the end of the tenth volume:
+  the third, seventh, thirtieth and yearly days of
+  the dead, the Monday after Easter, the blessing of
+  graves and of houses.
+- 162-437 (`Գլուխ ԼԷ`, Պրակ Ժ, ԺԱ): the souls after
+  death (what they know, whether they pray, how they
+  appear) and their abodes: six opinions, and the
+  right-hand and left-hand tabernacles.
+- 438-665 (Պրակ ԺԲ, ԺԳ): thirty testimonies that the
+  reward comes only at the Judgement, then the
+  opponents' testimonies and the answers.
+- 666-913 (Պրակ ԺԴ, ԺԵ): that there is no purgatory
+  of fire (the Franks' `բերքաթուր`): fifteen proofs,
+  then their arguments and the answers.
+- 915-1090 (`Գլուխ ԼԸ`, Պրակ ԺԶ): Satan bound for a
+  thousand years, the Antichrist (birth, names, the
+  number, his deceits), Gog and Magog, Enoch and
+  Elijah, his reign of three and a half years.
+- 1092-1845 (`Գլուխ ԼԹ`, Պրակ ԺԷ-ԻԸ): the first and
+  second resurrection, the thousand years, the
+  twenty-four elders, the white robe, the palm, the
+  crown, the censer and the harp, the trumpet, the
+  resurrection of the body (all at once, how the
+  soul knows its body, the seeds, the seven
+  adornments, immortality, all members, the age of
+  thirty), what remains after the end, the renewal of
+  creation, the falling stars and the heaven rolled
+  up like a scroll.
+- 1846-2672 (`Գլուխ Խ`, Պրակ ԻԹ-ԼԷ): the Second
+  Coming and its signs, the fire, the Cross and why
+  it does not decay, the Judgement: the hour, the
+  throne, the valley of Jehoshaphat, the judges,
+  those judged, the sentence, the witnesses, the
+  books, the just judgement, eternal punishment, the
+  scales, and how long the Judgement lasts (six
+  hours).
+
+Notes on the source and the translation:
+
+- There is no Պրակ ԻԵ in the Grabar: ԻԴ (1588) is
+  followed by ԻԶ (1697). Both files give the same
+  Contents.
+- Slips in the Grabar, translated as they stand:
+  1074 gives the Antichrist's reign as Ռ երկերիւր Հ
+  եւ Ը (1,278 days); 1360 quotes Romans as
+  Corinthians; repeats at 683 (`ի դժոխս ի դժոխս`),
+  829 (`որ զգեցեալք`), 1032 (`նեռն գտանիցէ`) and
+  2092 (`թէ Քրիստոս`); 647 is only `Ա`; 1608-1610
+  and 2016-2018 are Digilib breaks. « » that do not
+  match are kept as in the Grabar (365, 519, 579,
+  747, 865, 900, 1446, 1887, 2062, 2168, 2469,
+  2666).
+- Readings: `ԻԶ օրս` (1390) read as six days;
+  `ԻԼ դարս` (2660) kept as `ԻԼ`; `ի քարոզին` (966)
+  read as Chorazin; `չորքն` (403) as `չարքն`;
+  `օդիք` as sheep; `Պատ.` and `Պատաս։` kept as the
+  Grabar abbreviates them. All carry ` *`.
+- Words kept in Armenian letters: `բերքաթուր`
+  (purgatorium), the names of the Antichrist
+  (`արնավիմե`, `անթեվիոս`, `տիտան`, the garbled
+  `Դ ղմատերեն`), his father `Ռոմելոե`, and
+  `Հռասիմ`.
+
+## Part 12
+
+Translated 2026-12-25 by Claude, status `machine`.
+The Grabar was cut into sentences first (30 lines
+became 86). 86 lines on both sides, `Contents`
+identical (2 entries). One line ends with ` *` (49).
+
+What it covers: Պրակ ԼԸ, the winepresses of the
+wicked and of the good (Revelation 14), the smoke
+that goes up for ever, why the fire has no end, and
+why the torment has no rest. The Digilib text of the
+book ends here.
+
+Notes: the list of winepresses goes from the third
+to the seventh (29) with no fourth to sixth, and
+line 32 repeats `անապական ճմլեցաւ եւ ետ մեզ
+ուրախարար գինի`: both translated as they stand.
+
