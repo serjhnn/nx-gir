@@ -215,10 +215,73 @@ conversion:
   (Աղձնիք, Կորդուք, Ծոփք, Գուգարք, Ռշտունիք, Մոկք,
   Սյունիք, Ծավդեք, Ուտիք).
 
-## How to do the next part
+## Part 4 · 04.txt
 
-`04.txt` (104 lines) is the last part. Translate it line
-for line as parts 2 and 3 were (the Grabar is not cut
-into sentences), with the same choices; run the check
-after every chunk; add its line to
-`books/TRANSLATIONS.tsv` as `machine`.
+`04.txt`, 104 lines (sections ՃԻԱ–ՃԻԸ), translated line
+for line on 2026-12-26 by Claude in 11 chunks, each run
+through the check of `TRANSLATION_GUIDE.md`. A machine
+draft, not read by a person. The check on the whole
+part: lines, blank lines and locked lines match, no
+`եւ`, no Latin letters, no added marks, no lost `։`;
+the verse numbers stand as in the Grabar; Contents
+9 = 9. As in parts 2 and 3, the Grabar was not cut
+into sentences.
+
+| Lines | What |
+|------:|------|
+| 1-17 | ՃԻԱ–ՃԻԲ: the monks, the priests' sons made the first bishops (Աղբիանոս ... Կյուրակոս), Gregory in the wilderness, the teacher's example |
+| 19-35 | ՃԻԳ–ՃԻԴ: four hundred bishops, the king's covenant, Gregory's sons Վրթանես and Արիստակես brought, Արիստակես ordained in his place, the king's learning |
+| 37-43 | ՃԻԵ: Constantine's reign and victories, the angel who crowns him |
+| 45-59 | ՃԻԶ: Tiridates and Gregory go to Rome, Constantine and Eusebius receive them, the covenant, the gifts brought home |
+| 61-80 | ՃԻԷ: Nicaea, Արիստակես brings its canons, Gregory's later writings and life; after `* * *`, the author's closing words to Tiridates |
+| 82-104 | ՃԻԸ: after `***`, the creed (verses 1-22) |
+
+### Choices
+
+- As in parts 1-3: verse numbers stand as in the
+  Grabar; a leading `*` (or `* *`) stays, also where
+  it stands in place of a verse number; the `*`
+  inside a line is left out; the lines `* * *` (71)
+  and `***` (84) are copied.
+- Footnote letters glued to a quoted verse are left
+  out (`լինիմա`, `Քրիստոսիբ`, `ուսուցանելա`,
+  `անգիտանալ բ`, `գիտէ»գ`, `ուսուցանել՝դ`,
+  `իրանացն ա`, `գիշերի»ա`, `լսիցեն»ա`, `որ գալոցն
+  են ա`, `ճարտարի բ`, `ընթեռնուցու գ`,
+  `ժողովրդոցե`, `ազգսզ`, `երկնիցէ`, `իւրեանցա`,
+  `դուք բ`).
+- Digilib's «» pairs are kept where both marks are on
+  the line; its lone `«` or `»` are left out (lines
+  6, 14, 16, 21, 31, 32, 35, 50, 55, 56, 64-67, 75,
+  78, 86, 102; on line 34 the third `»`, on line 51
+  the last `»`, on line 69 the outer `«` before the
+  two quoted verses).
+- Words added in `( )`: line 64 `(շարադրել)`, where
+  `սկսեալ ... ճառս` has no verb.
+- Slips kept, not corrected: the verse numbers
+  missing where a line starts `*` (ՃԻԲ 8, ՃԻԳ 2 and
+  5, ՃԻԴ 9, 12, 16, 17, ...);
+  line 100 `Հայր կենդանացոյց զամենեսեան` (past
+  tense, kept as `կենդանացրեց`); line 102 joins two
+  sayings of the Gospel (`Ես եւ Հայր եւ Հոգին
+  ճշմարտութեան որ ի Հաւրէ ելանէ`), kept as written.
+- Unclear words, given a best reading: `ամեթութեամբք`
+  (line 17, read as առատությամբ); `թաւթափել`
+  (line 26, թոթափել); `քարտէզ` (line 74, թերթ, the
+  sheet to write on, not a map); `գտակաւ` (line
+  78, մեկ առ մեկ); `անագնովսաց` (line 23,
+  ընթերցողների: the readers).
+- The text names Eusebius as the bishop of Rome
+  (line 50) and has the beatitudes given on Tabor
+  (line 13): kept as written.
+- Names in their modern form: Աղբիանոս, Եվտաղիոս,
+  Բասեն, Վրթանես, Արիստակես, Կոստանդիանոս,
+  Դիոկղետիանոս, Մաքսիմիանոս, Լիկիանոս,
+  Մաքսենտիոս, Եվսեբիոս, Նիկիա, Դարանաղյաց գավառ,
+  Մանեի Այրեր, Աշոցք, Արվաստան, Շահապիվան։
+
+## Done
+
+All four parts are translated (machine drafts). The
+next step is a review by a person, part by part
+(`CONTRIBUTING.md`).
