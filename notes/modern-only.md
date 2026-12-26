@@ -85,6 +85,19 @@ style). Not code yet.
 
 All under `notes/screens-modern/`.
 
+### Scrolling in the reader
+
+The toolbar (`.tools`) is sticky: it slides up out of
+sight when scrolling down and comes back on scrolling
+up (`.peek`, `app.js`). The new control goes inside it,
+so it behaves the same: hidden while reading, there
+again on the first scroll up. It makes the bar about
+40 px taller. `proposed/S1-today-scrolled.png` is
+today, `proposed/S2-scrolled-row-in-toolbar.png` is the
+proposal. A label button in the row (`⇄ Modern`) does
+not fit on a phone; the settings button drops to a
+second row.
+
 ## Where in the code
 
 - Reader: `view.parallel` and `syncPar()`/`applyView()`
