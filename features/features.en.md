@@ -4,7 +4,7 @@ What Նախագիր can do today. Everything works in the browser, on a phone or
 
 ## Grabar and modern Armenian side by side
 
-Open a translated part and press ⇆ Parallel: the Grabar original and its modern Armenian translation are shown line by line, each line next to its pair. On a wide screen the two can stand in columns or each line under its pair.
+Open a translated part and a switch in the toolbar, Grabar | Modern Armenian | Both, lets you read one version alone or both: the Grabar original and its modern Armenian translation line by line, each line next to its pair. A part opens in one version; the choice is kept. On a wide screen the two can stand in columns or each line under its pair.
 
 ## A Syriac book, right to left
 

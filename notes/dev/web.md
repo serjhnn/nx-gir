@@ -169,6 +169,16 @@ static site.
   (`shelf_crumbs()`), and an old `/f/` link to a
   book's folder redirects there. Keep `PAGED` in
   `js/library.js` equal to `PARALLEL`
+- The reader's version switch (`sideRow()`,
+  `pickSide()`, `readSide()` in `js/reader.js`): in
+  its own row of the toolbar, Grabar | Modern
+  Armenian | Both, for a part with a translation. A
+  part opens in the version of its address; Both is
+  `view.parallel`, saved as `both` in `nxgir-view`
+  (off by default; read by `theme.js` too); the other
+  version alone is its own page, opened at the line
+  the reader is at (`?line=`). `fit()` leaves the row
+  out of its measure
 - The Reference page, Տեղեկատու (`/reference`,
   `referencePage()`, `bookCard()` in `js/cards.js`;
   `/api/book-cards?lang=`, `book_cards()` in

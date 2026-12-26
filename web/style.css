@@ -4954,6 +4954,40 @@ body.reading:not(.peek):not(.bars-fixed)
     calc(-100% - var(--stick, 0px) - 4px));
 }
 
+/* which version to read: Grabar, Modern Armenian or
+   both; a row of its own in the middle of the
+   toolbar, as wide as its words */
+.tools .read-side-row {
+  display: flex;
+  flex: 1 1 100%;
+  justify-content: center;
+}
+
+.read-side {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--bg);
+}
+
+.read-side button {
+  padding: 0.3rem 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.read-side button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bg);
+}
+
 .tools .readwho {
   flex: 1 1 100%;
   min-width: 0;

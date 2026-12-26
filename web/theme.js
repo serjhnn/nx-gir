@@ -54,7 +54,7 @@
     if (read.test(location.pathname)) {
       var cl = document.documentElement.classList;
       cl.add("to-read");
-      if (v.parallel !== false && !v.stacked
+      if (v.both === true && !v.stacked
         && !v.full) cl.add("to-par");
     }
   } catch (e) {}

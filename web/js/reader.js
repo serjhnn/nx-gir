@@ -636,14 +636,6 @@ function decorate() {
       class: "icon-btn saved-btn",
       "aria-label": saved, title: saved,
       "aria-expanded": String(savedOpen()) }),
-    R.par ? btn([icon(ICONS.swap),
-      h("span", { class: "long" },
-      t("r.par"))],
-    () => setView({ parallel: !view.parallel }), {
-      "aria-pressed": String(view.parallel),
-      "aria-label": t("r.two"),
-      title: t("r.beside", parLabel(R.par.name)) })
-      : null,
     // on a phone the text tools hide behind this
     btn(icon(ICONS.sliders), () => settingsOpen(
       !R.tools.classList.contains("open")), {
@@ -653,6 +645,7 @@ function decorate() {
       "aria-label": t("r.settings"),
       title: t("r.settings") }),
     viewTools(),
+    sideRow(),
     R.found ? foundStrip() : null,
   ].filter(Boolean));
   fit();
@@ -730,6 +723,7 @@ function fit() {
       e.offsetParent
       && !e.classList.contains("readbar")
       && !e.classList.contains("readwho")
+      && !e.classList.contains("read-side-row")
       && !e.classList.contains("found"));
     const edge = t.getBoundingClientRect().right;
     return !kids.some((e) =>
@@ -810,7 +804,7 @@ function textSize() {
 }
 const view = { size: SIZE, ui: UI_SIZE,
   center: false, line: 0, dim: 100,
-  font: 0, paper: 0, ink: 0, parallel: true,
+  font: 0, paper: 0, ink: 0, parallel: false,
   sentences: false,
   full: false, stacked: true,
   // read in pages: null = yes (the default)
@@ -840,7 +834,8 @@ try {
   view.font = Math.max(0, FONTS.indexOf(v.font));
   view.paper = Math.max(0, PAPERS.indexOf(v.paper));
   view.ink = Math.max(0, INKS.indexOf(v.ink));
-  view.parallel = v.parallel !== false;
+  // "both" (the old "parallel" was on for everyone)
+  view.parallel = v.both === true;
   view.sentences = v.sentences === true;
   view.full = v.full === true;
   view.stacked = v.stacked !== false;
@@ -988,6 +983,52 @@ function applyView() {
     par && !view.stacked);
 }
 
+// Which version the reader shows: the one opened
+// ("grabar" or "ashkharhabar"), or "both" (side by
+// side; view.parallel). One version is the default.
+function readSide() {
+  if (view.parallel) return "both";
+  return R.opening.split("/")[0];
+}
+
+// Pick what to read. The version opened, or both, is
+// the same page; the other one alone is its own page,
+// opened at the line the reader is at (the lines of
+// the two match one for one).
+function pickSide(k) {
+  const mine = R.opening.split("/")[0];
+  if (k === "both") return setView({ parallel: true });
+  if (k === mine) return setView({ parallel: false });
+  const i = R.ready && R.hi > R.lo ? topWord() : -1;
+  const line = i >= 0 ? R.wpos[i][0] + 1 : 0;
+  view.parallel = false;
+  saveView();
+  goTo("/read/" + enc(R.par.name)
+    + (line > 1 ? "?line=" + line : ""), true);
+}
+
+// Grabar | Modern Armenian | Both, in a row of its own
+// in the toolbar, in the middle; none for a part with
+// no translation
+function sideRow() {
+  if (!R.par) return null;
+  const now = readSide();
+  const row = h("div", { class: "read-side",
+    role: "group", "aria-label": t("vol.side") });
+  const wrap = h("div", { class: "read-side-row" },
+    row);
+  for (const [k, name] of [
+    ["grabar", t("shelf.grabar")],
+    ["ashkharhabar", t("shelf.ashkharhabar")],
+    ["both", t("r.both")]]) {
+    const b = h("button", { type: "button",
+      "aria-pressed": String(k === now) }, name);
+    b.addEventListener("click", () => pickSide(k));
+    row.append(b);
+  }
+  return wrap;
+}
+
 function setView(change) {
   // Side by side turned on: its lines first
   if (change.parallel && R.par && !R.par.lines) {
@@ -1031,7 +1072,7 @@ function saveView() {
         font: FONTS[view.font],
         paper: PAPERS[view.paper],
         ink: INKS[view.ink],
-        parallel: view.parallel,
+        both: view.parallel,
         sentences: view.sentences,
         full: view.full,
         stacked: view.stacked,
