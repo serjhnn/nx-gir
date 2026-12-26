@@ -66,6 +66,25 @@ easy to miss, and the second one is invisible.
 Order: 1 and 2 (the reader) fix most of it. 3 is the
 real "simpler for the user"; 4 and 5 are small.
 
+## How it would look
+
+Mockups: the real pages with the proposed controls
+added to the DOM (same fonts, colors, `.side-switch`
+style). Not code yet.
+
+- `proposed/A1-reader-modern-only.png`: a modern part
+  opens with modern text only; one labelled control
+  replaces the ⇄ icon.
+- `proposed/A2-reader-both.png`: "Both" gives today's
+  two lines.
+- `proposed/B-library.png`: "Read in" at the top, a
+  "Translated" filter, a "Modern ›" chip on each card
+  (it opens the modern side).
+- `proposed/C-book-page.png`: "Read in" next to the
+  start button, "2 of 4 parts in modern Armenian".
+
+All under `notes/screens-modern/`.
+
 ## Where in the code
 
 - Reader: `view.parallel` and `syncPar()`/`applyView()`
