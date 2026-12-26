@@ -1320,6 +1320,22 @@ immediately by a non-space character. Sentence 61 has no
 space after its number in the Digilib text. Only line
 breaks were changed in the Grabar file.
 
+### davit-anyaght/1-sahmanq (translated)
+
+The Grabar file `01.txt` was cut at the numbers that
+Digilib puts in front of each unit of the text, one
+unit on a line; only line breaks changed. It had 451
+lines and has 1,157. The section lines (`ՊՐԱԿՔ Ա` and
+the rest, and the ordinal headings of the second work,
+`ԱՌԱՋԻՆ` to `ՄԵՏԱՍԱՆԵՐՈՐԴ`) are kept as they are, and
+so are the editor's notes (`[1] Վերականգնում ենք ըստ
+յուն.`). The title lines are translated. In the notes
+the Greek words in Latin letters are left out, and the
+wrong name in the note of section Ը (Plato for
+Plotinus) is given as printed. Choices and doubtful
+readings of the translation:
+`notes/davit-anyaght-definitions.md`.
+
 ### davit-anyaght/3-nerazutyun (translated)
 
 The Grabar file `01.txt` was cut at the numbers that
