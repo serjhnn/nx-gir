@@ -288,6 +288,21 @@ How the files are made:
   are only `Հարց։` or `Հարց` (1144, 1204, 1993, 2000,
   2488, 3086, 3132): real question markers, kept as
   lines. The title line is `Գիրք հարցմանց · 10/12`.
+- `1-girk-harcmanc/11.txt` went from 818 to 2,672
+  lines. Two `։` have no space after them, both
+  after a broken character of the OCR (`�։ե`,
+  `�։Ե`), and were cut there. The lines that are
+  only `Հարց։` (153, 197, 207 and more) are question
+  markers, kept. Line 647 is only `Ա`, and 1608 /
+  1610 and 2016 / 2018 are Digilib breaks inside a
+  sentence: kept as they are. The title line is
+  `Գիրք հարցմանց · 11/12`.
+- `1-girk-harcmanc/12.txt` went from 30 to 86
+  lines. No `։` has no space after it. The title
+  line is `Գիրք հարցմանց · 12/12`. The Digilib text
+  of the book ends here, in the middle of the
+  questions on hell (after Պրակ ԼԸ, on the
+  winepresses).
 
 ## ashkharhabar/grigor-tatevatsi/3-amaran-hator/
 
@@ -623,6 +638,22 @@ God), made by Claude on 2026-12-13 at the user's
 request, in chunks of about 200 lines, each checked.
 Uncertain or damaged passages are marked with a
 trailing `*` (133 lines). Machine translation, not
+human-reviewed.
+
+`11.txt` and `12.txt`: the same for parts 11 and 12
+of 12 (2,672 and 86 lines: the end of the tenth
+volume, on the third, seventh and later days after a
+death, the souls after death, their abodes, the
+purgatory of the Franks and the answers to it, the
+Antichrist, the resurrection, the end of the world,
+the Second Coming, the Cross, the Judgement and its
+scales; and the last questions, on the winepresses,
+the smoke and the fire without end), made by Claude
+on 2026-12-25 at the user's request, in chunks of
+about 150 lines, each checked. Uncertain or damaged
+passages are marked with a trailing `*` (68 and 1
+lines). Parts 5 to 10 are described in
+`notes/1-girk-harcmanc.md`. Machine translation, not
 human-reviewed.
 
 ## ashkharhabar/hovhan-mamikonean/1-patmutiun-taronoy/
