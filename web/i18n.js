@@ -763,6 +763,7 @@ const UI = {
     "r.contents": "Բովանդակություն",
     "r.edit": "Խմբագրել տեքստը",
     "r.both": "Զուգահեռ",
+    "r.nopar": "Աշխարհաբար տարբերակը դեռ չկա",
     "r.under": "Յուրաքանչյուր տող իր զույգի տակ",
     "r.stacked": "Տողերը մեկը մյուսի տակ (սեղմեք՝ կողք"
       + " կողքի)",
@@ -1745,6 +1746,7 @@ const UI = {
     "r.contents": "Contents",
     "r.edit": "Edit text",
     "r.both": "Both",
+    "r.nopar": "No modern version yet",
     "r.under": "Each line under its pair",
     "r.stacked": "Lines under each other (click for side"
       + " by side)",
@@ -2735,6 +2737,7 @@ const UI = {
     "r.contents": "Содержание",
     "r.edit": "Править текст",
     "r.both": "Обе",
+    "r.nopar": "Версии на ашхарабаре пока нет",
     "r.under": "Каждая строка под своей парой",
     "r.stacked": "Строки друг под другом (нажмите: рядом)",
     "r.side": "Рядом (нажмите: строки друг под другом)",

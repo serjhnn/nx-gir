@@ -4960,6 +4960,7 @@ body.reading:not(.peek):not(.bars-fixed)
 .tools .read-side-row {
   display: flex;
   flex: 1 1 100%;
+  flex-wrap: wrap;
   justify-content: center;
   /* after the buttons: a row of its own */
   order: 9;
@@ -5000,6 +5001,20 @@ body.reading:not(.peek):not(.bars-fixed)
   font-size: 0.8rem;
   white-space: nowrap;
   cursor: pointer;
+}
+
+.read-side button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* a Grabar part with no translation */
+.read-side-note {
+  flex: 1 1 100%;
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
 }
 
 .read-side button[aria-pressed="true"] {

@@ -740,7 +740,10 @@ function fit() {
   // the version switch in the row, with the names of
   // the buttons kept: wide screens
   t.classList.add("side-in");
-  if (!one()) {
+  if (t.querySelector(".read-side-note")) {
+    // with its note it has a row of its own
+    t.classList.remove("side-in");
+  } else if (!one()) {
     t.classList.add("collapsed");
     if (!one()) {
       // not in the row: a row of its own
@@ -1020,12 +1023,15 @@ function pickSide(k) {
     + (line > 1 ? "?line=" + line : ""), true);
 }
 
-// Grabar | Modern Armenian | Both, in a row of its own
-// in the toolbar, in the middle; none for a part with
-// no translation
+// Grabar | Modern Armenian | Both, in the toolbar; for
+// a Grabar part with no translation the two others are
+// greyed, with a short note (no row for other texts)
 function sideRow() {
-  if (!R.par) return null;
-  const now = readSide();
+  const none = !R.par;
+  if (none && !R.opening.startsWith("grabar/")) {
+    return null;
+  }
+  const now = none ? "grabar" : readSide();
   const row = h("div", { class: "read-side",
     role: "group", "aria-label": t("vol.side") });
   const wrap = h("div", { class: "read-side-row" },
@@ -1036,8 +1042,13 @@ function sideRow() {
     ["both", t("r.both")]]) {
     const b = h("button", { type: "button",
       "aria-pressed": String(k === now) }, name);
+    b.disabled = none && k !== "grabar";
     b.addEventListener("click", () => pickSide(k));
     row.append(b);
+  }
+  if (none) {
+    wrap.append(h("p", { class: "read-side-note" },
+      t("r.nopar")));
   }
   return wrap;
 }

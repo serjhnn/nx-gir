@@ -174,7 +174,10 @@ static site.
   the toolbar, Grabar | Modern Armenian | Both, for a
   part with a translation: in the first row when it
   fits (`side-in`, decided by `fit()`), else in a
-  row of its own, in the middle. A
+  row of its own, in the middle; a Grabar part with
+  no translation shows it with Modern and Both
+  greyed and the note `r.nopar` (always a row of its
+  own). A
   part opens in the version of its address; Both is
   `view.parallel`, saved as `both` in `nxgir-view`
   (off by default; read by `theme.js` too); the other
