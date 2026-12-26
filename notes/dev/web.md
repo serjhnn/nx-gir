@@ -29,14 +29,15 @@ static site.
   else the picture, `topBanner()`: both off
   for now, `BOARD_ON`, as the board made
   Chrome on a phone drop the tab bar while
-  scrolling; under it a
-  box to ask for a book or translation not in the
-  Library, with an e-mail if the reader gives one,
-  `wishBox()` (on the published site only:
-  `ACCOUNTS`; the book read last, `continueCard()`,
-  was here and is in the history);
+  scrolling; under it
   a link to the Library above the search box,
-  `homeFind()`; shelves of covers to swipe,
+  `homeFind()`; then a tile to ask for a book not
+  in the Library, `askChat()`, to
+  `/chat/new?kind=book` (on the published site
+  only: `ACCOUNTS`; the form it was, `wishBox()`,
+  is on the Chat page for a guest; the book read
+  last, `continueCard()`, was here and is in the
+  history); shelves of covers to swipe,
   `coverRows()`: the `HOME_NEW` newest translations
   (`translated`, the newest date in
   `TRANSLATIONS.tsv`, from `library()`), the most
@@ -479,7 +480,7 @@ static site.
   server, the sender's `uid`: for a reader signed
   in only (`signedIn()`; the rules check the uid).
   A wish (`kind: wish`, `sendWish()`, from the
-  home page's `wishBox()`) comes from a guest,
+  Chat page's `wishBox()`) comes from a guest,
   with no uid and no auth, and an `email` (a wish
   only); shown on `/admin` as a mailto link. A
   reader signed in starts a chat instead (no

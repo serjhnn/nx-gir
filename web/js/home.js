@@ -41,14 +41,28 @@ function folderRow(item) {
     plural(item.size, item.unit || "book")));
 }
 
-// the top of the home page: a box to ask for a
-// book or a translation not in the Library. A
-// guest gives an e-mail to be told when it comes,
-// if they like (sendWish() in js/core.js; read on
-// /admin); a reader signed in starts a chat
-// (chatStart() in js/chat.js), answered there.
-// None where nothing can be sent (no ACCOUNTS: the
-// app, the offline copy)
+// the home page: a tile to ask for a book not in
+// the Library, to /chat/new (the Chat page asks a
+// guest to sign in and keeps wishBox()). None where
+// nothing can be sent (no ACCOUNTS: the app, the
+// offline copy)
+function askChat() {
+  if (!ACCOUNTS) return null;
+  return h("a", { class: "lib-go",
+    href: "/chat/new?kind=book" },
+  icon(ICONS.chat),
+  h("span", {}, t("home.askchat")),
+  h("span", { class: "lib-go-arrow",
+    "aria-hidden": "true" }, "→"));
+}
+
+// a box to ask for a book or a translation not in
+// the Library, on the Chat page for a reader not
+// signed in. A guest gives an e-mail to be told
+// when it comes, if they like (sendWish() in
+// js/core.js; read on /admin); a reader signed in
+// starts a chat (chatStart() in js/chat.js),
+// answered there
 function wishBox() {
   if (!ACCOUNTS) return null;
   const inChat = signedIn();
@@ -624,15 +638,15 @@ async function shelf(folder) {
       "nxGir · ", h("span", { lang: "hy" },
         "Նախագիր")),
     // at the top: the map of the books (off for
-    // now: BOARD_ON), the box to ask for a book
-    // (wishBox()), the search box and the Library
-    // (homeFind()), the shelves of covers, the
+    // now: BOARD_ON), the search box and the Library
+    // (homeFind()), the tile to ask for a book in
+    // Chat (askChat()), the shelves of covers, the
     // banners as books, the newest steps of the
     // timeline, then the Instagram
     folder || !BOARD_ON ? null
       : boardBanner(books) || topBanner(),
-    folder ? null : wishBox(),
     ...(folder ? [] : homeFind()),
+    folder ? null : askChat(),
     ...rows,
     folder ? null : bannerShelf(books),
     folder ? null : intro(data.news),
