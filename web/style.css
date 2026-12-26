@@ -5427,6 +5427,10 @@ body.panel-open main {
 
   .wide .panel {
     position: sticky;
+    /* under the toolbar (z-index 5): at the end of
+       the page the panel is pushed up and must slide
+       behind it, not over its buttons */
+    z-index: 4;
     /* below the toolbar: --tools is its height,
        set by app.js */
     top: calc(var(--safe-top) + var(--stick, 0px)
