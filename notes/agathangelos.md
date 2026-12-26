@@ -135,3 +135,90 @@ This part is the body of Gregory's teaching
 - Names in their modern form: Կայեն, Աբել, Սեթ,
   Ենովք, Մաթուսաղա, Հեսու, Հովհաննես, Զաքարիա,
   Միքիա, Կղեոպաս, Էմմավուս, Տաբիթա, Կոռնելիոս.
+
+## Part 3 · 03.txt
+
+`03.txt`, 434 lines (sections ՀԲ–ՃԻ), translated line for
+line on 2026-12-26 by Claude in 32 chunks, each run
+through the check of `TRANSLATION_GUIDE.md`. A machine
+draft, not read by a person. The check on the whole
+part: lines, blank lines and locked lines match, no
+`եւ`, no Latin letters, no added marks, no lost `։`;
+the verse numbers stand as in the Grabar; Contents
+50 = 50. As in part 2, the Grabar was not cut into
+sentences: one translated line for each Digilib line.
+
+The part ends Gregory's teaching and tells the
+conversion:
+
+| Lines | What |
+|------:|------|
+| 1-49 | ՀԲ–ՀԶ: the physician and the sun of justice, the fire that burns sin, Babel and the cross, the martyrs as brothers of the Son |
+| 51-101 | ՀԷ–ՁԲ: the narrow gate, the serpent and the dove, the apostles as silver in the furnace, the tower and the cross |
+| 102-158 | ՁԳ–ՁԹ: the apostles as trumpets, spring and the resurrection (trees, flowers, seeds, birds), the fig tree |
+| 159-234 | Ղ–ՂԸ: Pentecost and the signs, the six thousand years, the apostles sent out, the four Gospels, the Trinity; the end of the teaching |
+| 236 | the title of the conversion (Դարձ փրկութեան) |
+| 239-262 | ՂԹ–ՃԱ: the last words, sixty-six days of teaching, the king as a boar |
+| 263-303 | ՃԲ–ՃԴ: Gregory's vision (the four columns, the flocks), its meaning, the martyria built, the coffins |
+| 304-336 | ՃԵ–ՃԸ: the king's hands healed, the stones from Masis, the king and the people healed, the temples of Artashat destroyed |
+| 337-367 | ՃԹ–ՃԺԲ: temples of Thordan, Ani, Erez, Til, Bagayarich destroyed; Gregory chosen; the princes and the king's letter to Caesarea |
+| 368-405 | ՃԺԳ–ՃԺԶ: Gregory ordained at Caesarea, Ashtishat, the relics, the answer of Leontius |
+| 406-434 | ՃԺԷ–ՃԻ: the baptism in the Euphrates, the feast of Navasard, the schools, the bounds of the preaching |
+
+### Choices
+
+- As in parts 1 and 2: verse numbers stand as in the
+  Grabar; a leading `*` (or `* *`) stays; the `*`
+  inside a line is left out, also where it stands in
+  place of a verse number (lines 53, 220); the
+  footnote letters glued to a quoted verse are left
+  out.
+- Digilib's «» pairs are kept where both marks are on
+  the line (lines 243-246 open and close across
+  lines, and are kept); its lone `»` or `«` are left
+  out (lines 19, 261, 325, 332, 340, 346-348, 355,
+  366, 395, 409, 411, 424, 429, 430, 433, 434).
+- Headings: line 236 `Դարձ փրկութեան աշխարհիս
+  Հայաստան` → `Այս Հայաստան աշխարհի փրկության
+  դարձը`; `* ՊԱՏՃԷՆ ՀՐՈՎԱՐՏԱԿԻՆ` (line 361) →
+  `* ՀՐՈՎԱՐՏԱԿԻ ՊԱՏՃԵՆԸ`; `* ԹՂԹՈՅՆ ՊԱՏԱՍԽԱՆԻ`
+  (line 397) → `* ՊԱՏԱՍԽԱՆԻ ԹՈՒՂԹԸ`. `ՃԺԴ` and
+  `ՃԺԶ` lack their period in the text lines (380,
+  394) and keep that.
+- Words added in `( )` where a verb or noun is
+  missing in the Grabar: line 117 `(հղացան)`, line
+  145 `(Ծիծեռնակը)`, and lines 27, 126, 139, 265,
+  282, 285-286, 314, 381.
+- Slips kept, not corrected: line 362, the letter
+  repeats `Ապա ողորմեալ մեզ բարեխաւսութեամբ
+  վայրագասուն գազանս արածել` (verse 8) before verse 9;
+  a few verses lack a number (ՀԲ 3, ՁԷ 8, ...);
+  `Վանս` for `Վասն` (line 79).
+- Unclear words, given a best reading: `ապարասան
+  ապարթանական` (line 9, անսանձ ու ամբարտավան);
+  `խերշատանաց` (line 24, left as «չարության մի
+  պաշար»); `Մեաւք հաճեցարուք` (line 16, «Մեզ հետ
+  հաշտվեցե՛ք», as `Մեաւքակերպ` in part 2);
+  `թափեալ են յաւգնականութեանցն` (line 17); the
+  plants of lines 124-126 not known in modern
+  Armenian stay as written in modern spelling
+  (քնարուկ, սանդ, յակրի, ասպազան, անիար, սմնակ,
+  շամպղիտակ, լոռ, կնյուն, գավարս, դկուղ).
+- Numbers: `ինն եւ տասն բիւր` (line 388) = հարյուր
+  իննսուն հազար; `հնգետասան բիւր` = հարյուր հիսուն
+  հազար; `չորեքարիւր բիւր` = չորս միլիոն.
+- Names in their modern form: Տրդատ, Աշխեն,
+  Խոսրովիդուխտ, Ղևոնդիոս, Մաժաք, Մասիս, Աշտիշատ,
+  Բագավան, Վահագն, Անահիտ, Աստղիկ, Նանե, Միհր,
+  Բարշամին, Ամանոր, Վանատուր, Նավասարդ; the
+  princely houses and lands as in modern histories
+  (Աղձնիք, Կորդուք, Ծոփք, Գուգարք, Ռշտունիք, Մոկք,
+  Սյունիք, Ծավդեք, Ուտիք).
+
+## How to do the next part
+
+`04.txt` (104 lines) is the last part. Translate it line
+for line as parts 2 and 3 were (the Grabar is not cut
+into sentences), with the same choices; run the check
+after every chunk; add its line to
+`books/TRANSLATIONS.tsv` as `machine`.
