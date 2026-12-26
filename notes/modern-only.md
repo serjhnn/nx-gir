@@ -98,6 +98,11 @@ proposal. A label button in the row (`⇄ Modern`) does
 not fit on a phone; the settings button drops to a
 second row.
 
+Narrower row: the switch is as wide as its words, not
+the whole bar (`proposed/N-narrow-row-both-languages.png`):
+English about 195 px, Armenian (Գրաբար | Աշխարհաբար |
+Զուգահեռ, the last as in `r.par`) about 305 px.
+
 ## Where in the code
 
 - Reader: `view.parallel` and `syncPar()`/`applyView()`
