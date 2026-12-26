@@ -636,6 +636,9 @@ function decorate() {
       class: "icon-btn saved-btn",
       "aria-label": saved, title: saved,
       "aria-expanded": String(savedOpen()) }),
+    // Grabar | Modern | Both: in the row when it fits
+    // (fit()), else a row of its own
+    sideRow(),
     // on a phone the text tools hide behind this
     btn(icon(ICONS.sliders), () => settingsOpen(
       !R.tools.classList.contains("open")), {
@@ -645,7 +648,6 @@ function decorate() {
       "aria-label": t("r.settings"),
       title: t("r.settings") }),
     viewTools(),
-    sideRow(),
     R.found ? foundStrip() : null,
   ].filter(Boolean));
   fit();
@@ -723,7 +725,8 @@ function fit() {
       e.offsetParent
       && !e.classList.contains("readbar")
       && !e.classList.contains("readwho")
-      && !e.classList.contains("read-side-row")
+      && (!e.classList.contains("read-side-row")
+        || t.classList.contains("side-in"))
       && !e.classList.contains("found"));
     const edge = t.getBoundingClientRect().right;
     return !kids.some((e) =>
@@ -734,7 +737,17 @@ function fit() {
   const stuck = t.classList.contains("stuck");
   t.classList.add("stuck");
   t.classList.remove("collapsed", "compact", "tight");
+  // the version switch in the row, with the names of
+  // the buttons kept: wide screens
+  t.classList.add("side-in");
   if (!one()) {
+    t.classList.add("collapsed");
+    if (!one()) {
+      // not in the row: a row of its own
+      t.classList.remove("side-in", "collapsed");
+    }
+  }
+  if (!t.classList.contains("side-in") && !one()) {
     t.classList.add("collapsed");
     if (!one()) t.classList.add("compact");
     if (!one()) t.classList.add("tight");

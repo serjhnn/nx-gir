@@ -171,8 +171,10 @@ static site.
   `js/library.js` equal to `PARALLEL`
 - The reader's version switch (`sideRow()`,
   `pickSide()`, `readSide()` in `js/reader.js`): in
-  its own row of the toolbar, Grabar | Modern
-  Armenian | Both, for a part with a translation. A
+  the toolbar, Grabar | Modern Armenian | Both, for a
+  part with a translation: in the first row when it
+  fits (`side-in`, decided by `fit()`), else in a
+  row of its own, in the middle. A
   part opens in the version of its address; Both is
   `view.parallel`, saved as `both` in `nxgir-view`
   (off by default; read by `theme.js` too); the other

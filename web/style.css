@@ -4961,6 +4961,25 @@ body.reading:not(.peek):not(.bars-fixed)
   display: flex;
   flex: 1 1 100%;
   justify-content: center;
+  /* after the buttons: a row of its own */
+  order: 9;
+}
+
+/* in the row (fit()), in the middle of the free
+   space */
+.tools.side-in .read-side-row {
+  flex: 0 0 auto;
+  order: 0;
+  margin-inline: auto;
+}
+
+.tools.side-in.collapsed .more,
+.tools.side-in .view {
+  margin-left: 0;
+}
+
+.tools .found {
+  order: 10;
 }
 
 .read-side {
