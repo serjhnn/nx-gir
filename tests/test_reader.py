@@ -623,6 +623,20 @@ def test_contents_of_sermons():
     ]
     # a number with no heading above it is left out
     assert contents(["(Գլուխ. Ա)"]) == []
+    # the reference in English, on the number's line
+    en = [
+        "A sermon.",
+        "(Unless one.)",
+        "John 3:5 (Գլուխ ԼԲ)",
+    ]
+    assert contents(["x", ""] + en)[1:] == [
+        {
+            "line": 2,
+            "n": "ԼԲ",
+            "title": "A sermon.",
+            "level": 2,
+        },
+    ]
 
 
 def test_contents_of_sections():

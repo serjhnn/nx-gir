@@ -14,8 +14,10 @@ part number its chapters 1, 2, 3 (`armNumber()` in
 (`03.txt`, 1470 lines, ԳԼՈՒԽ ԺԱ-Ի, sermons 11-20,
 the check passes; `machine`). Part 4 too (`04.txt`,
 1204 lines, ԳԼՈՒԽ ԻԱ-Լ, sermons 21-30, the check
-passes; `machine`). Next: the owner's reading, then
-`main`; then part 5.
+passes; `machine`). Part 5 too (`05.txt`, 1516
+lines, ԳԼՈՒԽ ԼԱ-Խ, sermons 31-40, the check passes;
+`machine`). Next: the owner's reading, then `main`;
+then part 6.
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar
@@ -101,6 +103,56 @@ translated as it stands):
   Prov. 24:30, Hos. 10:12, Ps. 10:8.
 - Lines 363 and 869 begin with `*` in the Grabar:
   kept.
+- No model in its `TRANSLATIONS.tsv` line, as part 3.
+
+Choices made in part 5 (sermons 31-40: wronging, the
+seven sacraments, ordination, the priesthood, monks),
+as in parts 3 and 4:
+
+- Terms: `notes/english-names.tsv` (the sacraments,
+  the orders, the monks' ranks and habit, the parts
+  of the Liturgy, the angels' ranks, the planets).
+  Greek and Arabic words the text explains are
+  transliterated (proskhume, orthi, ase otheos;
+  Zohal, Mushtari...).
+- Slips kept: 21 "put him to death" twice; 227,
+  228, 697, 701-702, 750, 1030, 1102, 1110, 1137,
+  1160-1161, 1307, 1333 words or lines repeated;
+  346 and 1286 a number repeated ("Third", "The
+  second"); 680 eight things announced, numbered
+  First, First, Second...; 1153 the seventh order
+  missing; 1227 four things, three named; 1306 two
+  ranks named, a third (schema-bearers) after;
+  stray or unclosed parentheses (226, 481, 1089,
+  1410); 1505 and 1507 "the other eighth seals".
+- Lines broken mid-sentence with a blank line
+  (104-105, 147-149, 709-711): kept.
+- Words read as meant (the modern version reads them
+  so too): 12, 15 the unjust; 42 hired workers
+  (`վարձկանաց`); 81 both; 233 strip (`մերկացուցանեն`;
+  the modern: take out of the font); 530 the priest
+  comes down; 574 the all-knowing God; 592 hated;
+  723 the second coming; 753 the nerves; 814 the
+  cross; 872 a mountain; 948 the unholy; 1083 "do
+  not have" a good free will; 1105 earthly; 1246
+  did not bring; 1447 cannot; 1462 a surgeon
+  (`ճառահ`).
+- Unclear, best reading: 199 «Բէլն», Bel; 687 the
+  matter (`կոպար`); 738 the host's inscription as it
+  stands, "Lord God of Jesus Christ"; 1238 the
+  fragment "And the upper form."
+- 808 «Ոզիա»: Uzzah, whose story it is (he touched
+  the ark and died), not King Uzziah.
+- Words added in parentheses: 214 the godfather;
+  1070 the first; 1233 of Christ; others where the
+  Grabar leaves a verb out.
+- Line 1360 begins `Խ.`, the sermon's number: in
+  English `40.`, as in part 3.
+- Lines 268, 827 and 872 begin with `*`: kept.
+- The heading of sermon 32 has the reference and the
+  chapter mark on one line (`John 3:5 (Գլուխ ԼԲ)`):
+  the Contents now read an English reference there
+  (`REF_RE` in `nxgir_reader.py`).
 - No model in its `TRANSLATIONS.tsv` line, as part 3.
 
 The English text has a Latin face like each book

@@ -315,8 +315,10 @@ SECTION_RE = re.compile(
 )
 MS_PAGE_RE = re.compile(r"[Ա-Ֆ]\.\s+\d+[ա-ֆ]")
 # a verse at the end: Սաղ. 131. 9. or 1 Թագ. 2. 7։
+# a Bible reference: Յօհ. 3. 5, or in English John 3:5
 REF_RE = re.compile(
-    r"(\d\s+)?\S+\.?\s+\d+\s*[.։]\s*\d+[\d\s,-]*[.։]?\s*$"
+    r"(\d\s+)?\S+\.?\s+\d+\s*[.։:]\s*\d+"
+    r"[\d\s,-]*[.։]?\s*$"
 )
 TITLE_MAX = 120
 
