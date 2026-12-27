@@ -191,7 +191,9 @@ static site.
   version is its own page, `readVersion()`) and
   Beside (`setBeside()`, greyed in One language; the
   version read greyed in it), ⇆ between them swaps
-  the two; always a row of its own. The version
+  the two; always a row of its own, with the lists
+  beside the switch when they fit (`one-row`,
+  measured by `fit()`), else under it. The version
   beside: `besideOf()` in `js/part.js`
   (`view.beside`, saved as `beside`, else the
   Grabar beside a translation, else the

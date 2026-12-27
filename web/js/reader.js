@@ -760,6 +760,16 @@ function fit() {
     if (!one()) t.classList.add("tight");
   }
   t.classList.toggle("stuck", stuck);
+  // the version lists (langRow()): the switch and
+  // the two lists in one row if they fit, else the
+  // lists under the switch
+  const langs = t.querySelector(".read-langs");
+  if (langs) {
+    langs.classList.add("one-row");
+    if (langs.scrollWidth > langs.clientWidth + 1) {
+      langs.classList.remove("one-row");
+    }
+  }
 }
 
 let fitting = 0;

@@ -5093,20 +5093,28 @@ body.reading:not(.peek):not(.bars-fixed)
   cursor: default;
 }
 
-@media (min-width: 45rem) {
-  .wide .tools .read-langs {
-    flex-direction: row;
-    gap: 12px;
-  }
+/* all in one row, when they fit (one-row, decided
+   by fit() in js/reader.js) */
+.tools .read-langs {
+  /* no wider than the toolbar, so that fit() sees
+     the row overflow */
+  min-width: 0;
+  max-width: 100%;
+}
 
-  .wide .read-langs .lang-picks {
-    width: auto;
-  }
+.tools .read-langs.one-row {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 12px;
+}
 
-  .wide .lang-picks .font-menu {
-    flex: none;
-    width: 12rem;
-  }
+.read-langs.one-row .lang-picks {
+  width: auto;
+}
+
+.read-langs.one-row .lang-picks .font-menu {
+  flex: none;
+  width: 12rem;
 }
 
 .tools.side-in.collapsed .more,
