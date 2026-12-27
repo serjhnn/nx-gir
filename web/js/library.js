@@ -23,8 +23,21 @@ function ago(seen) {
   return day(d.toISOString().slice(0, 10), true);
 }
 
-// the language of a book, from its top folder
-const SHELF_LANGS = ["grabar", "ashkharhabar"];
+// the folders of the Library: Grabar, then its
+// translations at the same paths (PARALLEL in
+// nxgir_web.py); a book in one has a page
+// (volume()), and its folder names its language
+// (shelf.<folder> in UI). An author's own folder,
+// two levels down, stays on the shelf.
+const PAGED = ["grabar", "ashkharhabar", "english"];
+
+// a part of a translation as the Grabar part it
+// translates; a Grabar part as it is
+const TR_TOP = new RegExp(
+  "^(?:" + PAGED.slice(1).join("|") + ")/");
+function grabarOf(name) {
+  return name.replace(TR_TOP, PAGED[0] + "/");
+}
 
 // a styled question before a reading is taken off
 // the list: true when answered yes
@@ -88,7 +101,7 @@ function readingList(items) {
     const fill = h("span");
     fill.style.width = pct + "%";
     const top = r.name.split("/")[0];
-    const lang = SHELF_LANGS.includes(top)
+    const lang = PAGED.includes(top)
       ? t("shelf." + top) : "";
     const when = ago(r.seen);
     const x = h("button", { type: "button",
@@ -139,11 +152,6 @@ async function recentPage() {
 }
 
 // -- a book's page --
-
-// the folders of the Library, whose books have a
-// page (volume() in nxgir_web.py); an author's own
-// folder, two levels down, stays on the shelf
-const PAGED = ["grabar", "ashkharhabar"];
 
 function dirOf(name) {
   return name.split("/").slice(0, -1).join("/");
@@ -350,8 +358,7 @@ function readingBooks(data, items) {
   }
   const out = new Map();
   for (const r of items) {
-    const name = r.name.replace(
-      /^ashkharhabar\//, "grabar/");
+    const name = grabarOf(r.name);
     const x = of.get(name) || of.get(dirOf(name));
     if (!x || out.has(x.b.first)) continue;
     const m = /· (\d+\/\d+)$/.exec(r.title || "");
@@ -363,8 +370,7 @@ function readingBooks(data, items) {
   }
   // every part read of a book, to take it off
   for (const r of items) {
-    const name = r.name.replace(
-      /^ashkharhabar\//, "grabar/");
+    const name = grabarOf(r.name);
     const x = of.get(name) || of.get(dirOf(name));
     if (x && out.has(x.b.first)) {
       out.get(x.b.first).names.push(r.name);
@@ -376,8 +382,7 @@ function readingBooks(data, items) {
 // the book of the Library a part belongs to (a
 // translation counts for its book), or null
 function bookOfPart(data, part) {
-  const name = part.replace(
-    /^ashkharhabar\//, "grabar/");
+  const name = grabarOf(part);
   for (const a of data.authors) {
     for (const b of a.books) {
       const key = b.parts > 1 ? dirOf(b.first)

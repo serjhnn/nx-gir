@@ -581,11 +581,11 @@ function styled(t, at, spans) {
 // the CSS puts it under its line on a phone and
 // beside it on a wide screen --
 
-// the name of a version (grabar, ashkharhabar) in
+// the name of a version (a folder of PAGED) in
 // LANG
 function parLabel(name) {
   const top = name.split("/")[0];
-  return SHELF_LANGS.includes(top) ? t("shelf." + top)
+  return PAGED.includes(top) ? t("shelf." + top)
     : top;
 }
 

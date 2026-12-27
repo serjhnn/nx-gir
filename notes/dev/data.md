@@ -6,10 +6,21 @@ blog, features, timeline, and the scripts that fetch
 them.
 
 - `books/`: the library; `data/`: test texts.
-  A book under `grabar/` and its translation at the
-  same path under `ashkharhabar/` are read side by
-  side in the web reader (`PARALLEL` in
-  `nxgir_web.py`); keep their lines one for one
+  A book under `grabar/` and its translations at the
+  same path under `ashkharhabar/` (and `english/`,
+  coming: `notes/translations-english.md`) are read
+  side by side in the web reader (`PARALLEL` in
+  `nxgir_web.py`, from `TRANSLATIONS`: folder and
+  language); keep their lines one for one. The
+  meters (Statistics, Timeline, the Library's
+  "translated", a book page's progress) count the
+  Modern Armenian one only (`MODERN`,
+  `App.translated()`). A new language: a line in
+  `TRANSLATIONS`, `PAGED` in `js/library.js`,
+  `TOPS` in `nxgir_popular.py`, the regex in
+  `reportText()`, `shelf.<folder>` in `UI`, and
+  `PART_KIND` in `build-site.py`
+  (`test_paged_is_parallel`)
 - `books/LIBRARY.tsv`: the Library page
   (`/library`, `/api/library`): author names and
   short book names for `books/grabar/` (content; a

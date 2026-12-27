@@ -328,7 +328,9 @@ function linkButton() {
 // translation)
 // REPORT-START
 function reportText(info) {
-  const tr = info.name.startsWith("ashkharhabar/");
+  // a translation (PAGED after grabar)
+  const tr = /^(?:ashkharhabar|english)\//
+    .test(info.name);
   const quote = info.quote.length > 600
     ? info.quote.slice(0, 599) + "…" : info.quote;
   const text = [

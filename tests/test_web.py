@@ -98,6 +98,75 @@ def test_parallel(tmp_path):
     assert app.parallel("notes/grabar/ps.txt") == []
 
 
+def test_parallel_three_versions(tmp_path):
+    # Grabar and two translations: each lists the
+    # others in PARALLEL's order; the meters count
+    # the Modern Armenian one only (MODERN)
+    files = []
+    for name in (
+        "grabar/a/b/01.txt",
+        "ashkharhabar/a/b/01.txt",
+        "english/a/b/01.txt",
+        "grabar/a/b/02.txt",
+        "english/a/b/02.txt",
+    ):
+        p = tmp_path / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        n = name[-6:-4].lstrip("0")
+        p.write_text(f"Գ · {n}/2\nտեքստ\n", "utf-8")
+        files.append((name, 7, p))
+    app = App(files, tmp_path / "state.json")
+    one = "grabar/a/b/01.txt"
+    assert web.book(app, one)["parallel"] == [
+        "ashkharhabar/a/b/01.txt",
+        "english/a/b/01.txt",
+    ]
+    en = web.book(app, "english/a/b/01.txt")
+    assert en["parallel"] == [
+        "grabar/a/b/01.txt",
+        "ashkharhabar/a/b/01.txt",
+    ]
+    two = "grabar/a/b/02.txt"
+    assert web.book(app, two)["parallel"] == [
+        "english/a/b/02.txt"
+    ]
+    assert app.translated(one)
+    assert not app.translated(two)
+    assert app.translated("english/a/b/02.txt")
+    assert not app.translated("english")
+    assert web.translation(app)["done"] == 1
+    vol = web.volume(app, "grabar/a/b")
+    assert vol["done"] == 1
+    assert vol["sides"] == [
+        "grabar/a/b",
+        "ashkharhabar/a/b",
+        "english/a/b",
+    ]
+    assert web.volume(app, "english/a/b")["done"] == 2
+
+
+def test_paged_is_parallel():
+    # the folders of the Library in JS and Python
+    src = (web.WEB_DIR / "js" / "library.js").read_text(
+        "utf-8"
+    )
+    m = re.search(r"^const PAGED = \[(.*?)\];", src, re.M)
+    assert m
+    assert re.findall(r'"(\w+)"', m[1]) == list(
+        web.PARALLEL
+    )
+    # the translations the error report knows
+    src = (web.WEB_DIR / "js" / "reader.js").read_text(
+        "utf-8"
+    )
+    m = re.search(r"/\^\(\?:([\w|]+)\)", src)
+    assert m and m[1].split("|") == list(web.TRANSLATIONS)
+    # each one named in all the languages of UI
+    ui = (web.WEB_DIR / "i18n.js").read_text("utf-8")
+    for top in web.PARALLEL:
+        assert ui.count(f'"shelf.{top}":') == 3, top
+
+
 def test_credit(tmp_path):
     # our translations: who made and reviewed them,
     # and their license
@@ -1442,7 +1511,10 @@ def test_report_text(tmp_path):
         " line: 4, where: 'line 4',"
         " quote: 'q'.repeat(900), fix: '',"
         " comment: 'c', cc: 'CC BY-SA'});\n"
-        "console.log(JSON.stringify([a, b]));"
+        "const e = reportText({name: 'english/b/01.txt',"
+        " line: 1, where: 'line 1', quote: 'q',"
+        " fix: '', comment: '', cc: 'CC BY-SA'});\n"
+        "console.log(JSON.stringify([a, b, e]));"
     )
     f = tmp_path / "t.js"
     f.write_text(js, encoding="utf-8")
@@ -1452,8 +1524,8 @@ def test_report_text(tmp_path):
     assert out.returncode == 0, out.stderr
     import json
 
-    a, b = json.loads(out.stdout)
-    assert a["tr"] and not b["tr"]
+    a, b, e = json.loads(out.stdout)
+    assert a["tr"] and not b["tr"] and e["tr"]
     assert a["title"] == "B, line 3"
     # no book's name: its file
     assert b["title"] == "grabar/b/01.txt, line 4"

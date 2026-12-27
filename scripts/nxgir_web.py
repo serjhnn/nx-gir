@@ -121,10 +121,17 @@ TEXT_LANGS = ("ru", "en", "hy")
 # letters, e.g. ps-118-33-37-pustota-i-put
 SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 LANGS = ("en", "hy")
-# a book and its translation: the same path in the
-# other folder, e.g. grabar/bible/x.txt and
+# the folders of translations, beside grabar/, and
+# the language of their text (BCP 47); keep
+# PAGED in web/js/library.js equal to PARALLEL
+TRANSLATIONS = {"ashkharhabar": "hy", "english": "en"}
+# a book and its translations: the same path in each
+# folder, e.g. grabar/bible/x.txt and
 # ashkharhabar/bible/x.txt, read side by side
-PARALLEL = ("grabar", "ashkharhabar")
+PARALLEL = ("grabar", *TRANSLATIONS)
+# the translation the meters count (the Statistics
+# page, the Timeline, the Library's "translated")
+MODERN = "ashkharhabar"
 # the first line of a part of a long book:
 # "title · 2/24" (see fetch-digilib.py)
 PART_RE = re.compile(r"^(.+) · (\d+)/(\d+)$")
@@ -241,6 +248,21 @@ class App:
             and f"{other}/{rest}" in self.paths
         ]
 
+    def translated(self, name):
+        """True for a part of grabar/ with its Modern
+        Armenian translation (MODERN) on the shelf, or
+        a translation with its Grabar: what the meters
+        count."""
+        top, _, rest = name.partition("/")
+        if not rest:
+            return False
+        if top == PARALLEL[0]:
+            return f"{MODERN}/{rest}" in self.paths
+        return (
+            top in TRANSLATIONS
+            and f"{PARALLEL[0]}/{rest}" in self.paths
+        )
+
     def editable(self, name):
         """True for a .md text in interpretations/:
         the only files the web reader may change."""
@@ -306,7 +328,7 @@ def split_words(line):
 def shelf_crumbs(app, folder):
     """The folders above one, as [{label, folder}], and
     its own label: the names in LIBRARY.tsv under
-    grabar/ and ashkharhabar/, else the folder's name."""
+    the PARALLEL folders, else the folder's name."""
     names = read_names(app.library)
     parts = folder.split("/") if folder else []
     labels = []
@@ -430,7 +452,7 @@ def translation(app):
         ):
             continue
         words = words_in(path)
-        done = bool(app.parallel(name))
+        done = app.translated(name)
         out["parts"] += 1
         out["done"] += done
         out["words"] += words
@@ -721,7 +743,7 @@ def status(app):
                 "first": "",
             }
         b = books[folder]
-        if app.parallel(name):
+        if app.translated(name):
             b["done"] += 1
             b["first"] = b["first"] or name
     return [b for b in books.values() if b["done"]]
@@ -852,10 +874,10 @@ def library(app):
                 b["id"]
             ) or kinds.get(group, (None, None))
         b["parts"] += 1
-        other = app.parallel(name)
-        if other:
+        if app.translated(name):
             b["done"] += 1
-            e = tr.find(table, other[0]) or {}
+            other = MODERN + name[len(PARALLEL[0]) :]
+            e = tr.find(table, other) or {}
             b["translated"] = max(
                 b["translated"], e.get("date") or ""
             )
@@ -1183,8 +1205,8 @@ def up_links(app, folder):
 
 
 def volume(app, folder):
-    """The page of a book: a folder under grabar/ or
-    ashkharhabar/ at least two levels deep. {folder,
+    """The page of a book: a folder under one of
+    PARALLEL at least two levels deep. {folder,
     book (its short name in LIBRARY.tsv, or its title,
     or the folder's name), title, up (links to the
     Library and the author), sides (the book's folder
@@ -1222,7 +1244,7 @@ def volume(app, folder):
             title = part_title(
                 contents(lines, era=era_of(name)),
                 lines,
-                modern=top == "ashkharhabar",
+                modern=top == MODERN,
             )
         else:
             file_key = name.partition("/")[2]
@@ -1232,7 +1254,7 @@ def volume(app, folder):
             "name": name,
             "n": n,
             "title": title,
-            "translated": bool(app.parallel(name)),
+            "translated": app.translated(name),
             "progress": st.progress(name),
             "seen": st.books.get(name, {}).get("seen", 0),
         }
@@ -1512,7 +1534,7 @@ def parts(app, name):
             "title": part_title(
                 contents(lines, era=era_of(by_n[k])),
                 lines,
-                modern=by_n[k].startswith("ashkharhabar/"),
+                modern=by_n[k].startswith(MODERN + "/"),
             ),
         }
 

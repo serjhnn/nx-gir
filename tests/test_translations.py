@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import nxgir_translations as tr
+import nxgir_web as web
 import pytest
 
 ROOT = Path(__file__).parent.parent
@@ -19,8 +20,13 @@ def test_every_translation_listed():
     # each translation in books/ is ours (and under
     # the license) or named in NOT_OURS
     table = tr.read()
-    top = BOOKS / "ashkharhabar"
-    for p in sorted(top.rglob("*.txt")):
+    files = [
+        p
+        for top in web.TRANSLATIONS
+        for p in (BOOKS / top).rglob("*.txt")
+    ]
+    assert files
+    for p in sorted(files):
         name = str(p.relative_to(BOOKS))
         if name.startswith(tr.NOT_OURS):
             assert tr.find(table, name) is None
