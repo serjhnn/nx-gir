@@ -10,8 +10,10 @@ translated into English in full
 (`notes/limits.md`), and the Contents of an English
 part number its chapters 1, 2, 3 (`armNumber()` in
 `js/part.js`). Part 2 too (`02.txt`, 757 lines,
-ԳԼՈՒԽ Զ-Ժ, the check passes; `machine`). Next: the
-owner's reading, then `main`; then part 3.
+ԳԼՈՒԽ Զ-Ժ, the check passes; `machine`). Part 3 too
+(`03.txt`, 1470 lines, ԳԼՈՒԽ ԺԱ-Ի, sermons 11-20,
+the check passes; `machine`). Next: the owner's
+reading, then `main`; then part 4.
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar
@@ -29,6 +31,44 @@ priesthood are three" (two are named); lines 303 and
 `երկինս` read as `երկիր`, "the land"; line 317 the
 pun `աշխարհական` / `աշխարել` kept in transliteration
 (`notes/english-names.tsv`).
+
+Choices made in part 3, the Grabar translated as it
+stands (repeated words and lines kept, numbered lists
+that skip or repeat a number kept):
+
+- Slips kept: line 22 "four" powers, three named;
+  51, 70, 84-86, 703, 1133 words or lines repeated;
+  186, 306, 287, 411, 641/655, 1099, 256 a number
+  or a "second" repeated or wrong; 1131 three kinds,
+  two named.
+- Words read as meant (the modern version reads them
+  so too): 399 and 401, 1430 «ուրախ-» for «ուրան-»,
+  "deny"; 469 the sons of Eli; 473 a coal; 656
+  «զաչս», the eyes; 708 and 1030 «յարիութեան»,
+  courage; 733 «զյոյսն»; 770 "whoever is the
+  Lord's"; 927 «զհին», the Old Law; 1171
+  «զխաւարն», darkness; 1237 «անկարգացեալ»; 1255
+  «սատանայի»; 1261 «զառողջարար»; 1264
+  «որոգայթօք»; 1336 the camel.
+- Unclear, best reading: 361 the line breaks off,
+  "but for (condemnation)"; 405 «գործելոյ», "a
+  thing worked"; 778 «երեւակն», "the visible
+  heaven"; 914 "the beloved animals"; 1136 the
+  philosopher Enosimos, not identified.
+- Line 5 begins `ԺԱ.`, the sermon's number: in
+  English `11.` (no Armenian letters outside the
+  marks).
+- Line 1327 is the only chapter mark in capitals,
+  `(ԳԼՈՒԽ Ի)`; the Contents does not read it (in
+  the Grabar either), so it is copied as it is, and
+  the check takes it as a locked line
+  (`LOCKED_RE` in `nxgir_check.py`).
+- References as the edition gives them, even where
+  they are wrong: 357 Jas. 2:22, 761 John 11:15.
+- The village word յիշոց (1139) transliterated,
+  yishots, with the author's pun on յիշումն.
+- No model in its `TRANSLATIONS.tsv` line: the
+  credit reads the default, Claude.
 
 The English text has a Latin face like each book
 font (`--book-en`, `web/fonts/README.md`).
