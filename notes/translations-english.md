@@ -16,8 +16,9 @@ the check passes; `machine`). Part 4 too (`04.txt`,
 1204 lines, ԳԼՈՒԽ ԻԱ-Լ, sermons 21-30, the check
 passes; `machine`). Part 5 too (`05.txt`, 1516
 lines, ԳԼՈՒԽ ԼԱ-Խ, sermons 31-40, the check passes;
-`machine`). Next: the owner's reading, then `main`;
-then part 6.
+`machine`). Part 6 too (`06.txt`, 994 lines, ԳԼՈՒԽ ԽԱ-Ծ, sermons
+41-50, the check passes; `machine`). Next: the
+owner's reading, then `main`; then part 7.
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar
@@ -153,6 +154,26 @@ as in parts 3 and 4:
   chapter mark on one line (`John 3:5 (Գլուխ ԼԲ)`):
   the Contents now read an English reference there
   (`REF_RE` in `nxgir_reader.py`).
+- No model in its `TRANSLATIONS.tsv` line, as part 3.
+
+Choices made in part 6 (sermons 41-50: the priesthood,
+confession, marriage, sins), as in parts 3-5:
+
+- Slips kept: 11-12 a line twice (the second whole);
+  118-119 a line twice; 303-304 and 333 words or
+  lines repeated; 1049 and the rest as the Grabar
+  has them; the numbering of a list that skips
+  (the "Ninth" after the seventh at 501-502) or
+  repeats; stray parentheses (643, 1-line 464 begins
+  with `*`, kept).
+- Words read as meant: 548 and 569 «երկրից» as
+  "heaven" (the kingdom of heaven); 780 the number
+  ԼԲ as "32" (no Armenian letters outside the marks).
+- Lines 518-520 and 607 are broken in the Grabar
+  (a half sentence, a blank line, then the rest;
+  "with honor and"): kept as they are.
+- The Grabar's «Սաղ. 131. 9. (Գլուխ ԽԱ. )» and the
+  like: `Ps. 131:9. (Գլուխ ԽԱ)`.
 - No model in its `TRANSLATIONS.tsv` line, as part 3.
 
 The English text has a Latin face like each book
