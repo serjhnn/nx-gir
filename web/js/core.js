@@ -365,6 +365,8 @@ const ICONS = {
   sliders: ["M4 7h9M17 7h3M4 17h3M11 17h9",
     "M15 5a2 2 0 1 0 0 4a2 2 0 1 0 0-4z",
     "M9 15a2 2 0 1 0 0 4a2 2 0 1 0 0-4z"],
+  // one column: one version
+  column: ["M7 5h10v14H7z"],
   // two columns: the versions side by side
   columns: ["M4 5h7v14H4zM13 5h7v14h-7z"],
   // two rows: each line under its pair
