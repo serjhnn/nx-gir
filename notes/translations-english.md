@@ -1,0 +1,101 @@
+# More translation languages: English first
+
+Status: proposal (nothing changed in the code yet).
+Screens: `notes/screens-english/` (phone, 390 px, and
+one desktop; a mock drawn over the real reader, the
+lists are the reader's own `listPick()` styles).
+
+First text: Grigor Tatevatsi, Ամառան հատոր, part 1
+(`3-amaran-hator/01.txt`, ԳԼՈՒԽ Ա-Ե, 1222 lines).
+
+## Decided
+
+- Folder: `books/english/X`, lines one for one with
+  `books/grabar/X`, like `ashkharhabar/`. Locked
+  lines (`[Ա]`, `ԳԼՈՒԽ Ա`) copied exactly, so the
+  Contents and `?line=` work as they are.
+- Translated from the Grabar, with the modern
+  Armenian version as a help (not a translation of
+  a translation).
+- Names: the English form where one is in use
+  (Wikipedia, English encyclopaedias and studies:
+  Gregory of Tatev, John of Vorotn); else one fixed
+  transliteration. A list of the names chosen is
+  kept, so every part uses the same ones.
+- The Bible: left out for now.
+- A line in `books/TRANSLATIONS.tsv` for each part,
+  `english/...` as `machine`, with the model.
+
+## The reader's switch
+
+With two versions (Grabar and one translation) the
+switch stays as it is: Grabar | Modern | Both.
+
+With three or more versions:
+
+- A switch **One language | Parallel**, in the
+  reader's `.read-side` style (`E1`, `E3`).
+- Under it two lists, drawn like the font list
+  (`listPick()`: `.font-menu`, `.font-pick`,
+  `.font-list`, `.font-opt`):
+  - **Read in**: the version read (`E2`).
+  - **Beside**: the version beside it, used only in
+    Parallel; in One language it is greyed and
+    can't be opened (`E1`).
+- Each list names the versions in their own
+  language (Գրաբար, Աշխարհաբար, English), with the
+  name in the interface's language under it when
+  it is another (`E2-...-hy`: English, Անգլերեն).
+- In **Beside**, the version chosen in **Read in**
+  is greyed (`E4`); ⇆ between the lists swaps them.
+- Phone: the switch in a row, the two lists side by
+  side under it. Desktop (`E5`): all on one row of
+  its own under the toolbar (not in the first row:
+  it does not fit there).
+- Only the versions a part has are listed.
+- Saved like `view.parallel` today, plus the two
+  versions chosen (`nxgir-view`). The default for
+  Beside: the last one chosen, else the
+  interface's language (English for `en`, Modern
+  Armenian for `hy` and `ru`).
+- New words: keys in all three languages of `UI`
+  (`r.one`, `r.parallel`, `r.readin`, `r.beside`,
+  `shelf.english`).
+
+## The code
+
+- One table of translations in Python, e.g.
+  `TRANSLATIONS = {"ashkharhabar": "hy",
+  "english": "en"}`, `PARALLEL = ("grabar",
+  *TRANSLATIONS)`; JS gets the list from the API
+  (or a constant a test keeps equal, like `PAGED`).
+- Every `ashkharhabar` written in the code becomes
+  "any translation": `nxgir_web.py` (`parallel()`
+  gives all the others), `nxgir_search.py`
+  (`TOPS`), `nxgir_limits.py`, `nxgir_popular.py`,
+  `nxgir_translations.py`, `build-site.py`
+  (`LANG_OF`, `PART_KIND`, JSON-LD); `library.js`
+  (`PAGED`, `SHELF_LANGS`, the `^ashkharhabar/`
+  replacements), `reader.js`, `search.js`,
+  `stats.js`, `tts.js`, `reportText()`;
+  `tests/test_translations.py`.
+- Search: English left out of the index at first
+  (it needs its own normalizing).
+- Reading aloud: the voice is Armenian; it stays on
+  `ashkharhabar/` only.
+- The book page: one more side in `sideSwitch()`;
+  progress counted per language.
+
+## Order
+
+1. The code for any number of translations, with a
+   small `english/` fixture in the tests; nothing
+   seen changes.
+2. The reader's switch, as in the screens.
+3. An English section in `TRANSLATION_GUIDE.md` and
+   its check (lines, locked lines, no Armenian
+   letters outside them); one chunk tried.
+4. `01.txt` in chunks of 75-150 lines.
+5. The site, a line in `features/`, limits, the
+   whole suite; push to the session branch, then
+   ask before `main`.
