@@ -12,8 +12,10 @@ part number its chapters 1, 2, 3 (`armNumber()` in
 `js/part.js`). Part 2 too (`02.txt`, 757 lines,
 ԳԼՈՒԽ Զ-Ժ, the check passes; `machine`). Part 3 too
 (`03.txt`, 1470 lines, ԳԼՈՒԽ ԺԱ-Ի, sermons 11-20,
-the check passes; `machine`). Next: the owner's
-reading, then `main`; then part 4.
+the check passes; `machine`). Part 4 too (`04.txt`,
+1204 lines, ԳԼՈՒԽ ԻԱ-Լ, sermons 21-30, the check
+passes; `machine`). Next: the owner's reading, then
+`main`; then part 5.
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar
@@ -69,6 +71,37 @@ that skip or repeat a number kept):
   yishots, with the author's pun on յիշումն.
 - No model in its `TRANSLATIONS.tsv` line: the
   credit reads the default, Claude.
+
+Choices made in part 4, as in part 3 (the Grabar
+translated as it stands):
+
+- Slips kept: 461, 1049/1050, 1166 a line or half a
+  line repeated; 860 "riches" twice; 236 a clause
+  twice; 678 "And the apostle says" twice; stray or
+  missing parentheses as the Grabar has them (20,
+  100, 258, 274, 284, 290, 326, 1059-1060).
+- Words read as meant (the modern version reads them
+  so too): 120 «երբեմն», Eden; 145 «սովորիմք», we
+  starve; 372 «տնտեսականն», the contemplative; 417
+  «յարութիւն», courage; 453 «ի ձեռն», in winter;
+  772 «չորս», a fourth witness; 954 and 975
+  «արդարութիւն», a just man; 979 those who do "not"
+  believe; 1000 a statement, not a question; 1136
+  the scales "are acceptable to God"; 1185 the mind
+  bends "down".
+- A word added in parentheses: 800 "(death) and
+  life", the Grabar leaves out "death".
+- Puns transliterated in parentheses, as in part 2:
+  125 khot / khotan; 614-616 tser / tsiur / tsayr;
+  638 kin / kes / kenakits; 1152 koghbak, goghi bak
+  (the list's form, `notes/english-names.tsv`).
+- Chapter marks `(Գլուխ. ԻԴ)` etc. become
+  `(Գլուխ ԻԴ)`; references with the letter `Օ` for
+  zero (`1Օ`, `3Օ`) read as numbers: Ps. 48:10,
+  Prov. 24:30, Hos. 10:12, Ps. 10:8.
+- Lines 363 and 869 begin with `*` in the Grabar:
+  kept.
+- No model in its `TRANSLATIONS.tsv` line, as part 3.
 
 The English text has a Latin face like each book
 font (`--book-en`, `web/fonts/README.md`).
