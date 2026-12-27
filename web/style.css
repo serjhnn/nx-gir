@@ -10243,7 +10243,9 @@ html.chat-new .tabbar [data-tab="more"]::after {
   }
 
   .read-langs.one-row .lang-swap {
-    width: 1.7rem;
+    flex: none;
+    box-sizing: border-box;
+    width: calc(1.8rem + 6px);
     padding: 0;
   }
 
@@ -10271,13 +10273,6 @@ html.chat-new .tabbar [data-tab="more"]::after {
 
   .read-langs.one-row .lang-swap {
     flex: none;
-  }
-}
-
-@media (max-width: 30rem) {
-  .read-langs.one-row .lang-swap {
-    border-color: transparent;
-    background: transparent;
   }
 }
 
