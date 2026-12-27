@@ -29,6 +29,10 @@
   --book: "nx Arian Grqi", "nx Noto Serif Armenian",
     "Noto Serif Armenian", "Noto Serif",
     Georgia, "Times New Roman", serif;
+  /* the font of an English translation's text
+     (lang="en"): a Latin face like the book font,
+     set with it by data-font (fonts.css) */
+  --book-en: "nx Grqi Latin", var(--book);
   --sans: system-ui, -apple-system, "Segoe UI",
     "Noto Sans Armenian", Roboto, sans-serif;
 }
@@ -342,11 +346,13 @@ radial-gradient(ellipse at center,
   --book: "nx Noto Serif Armenian",
     "Noto Serif Armenian", "Noto Serif",
     Georgia, "Times New Roman", serif;
+  --book-en: var(--book);
 }
 
 :root[data-font="arianserif"] {
   --book: "nx Arian AMU Serif",
     "nx Noto Serif Armenian", Georgia, serif;
+  --book-en: var(--book);
 }
 
 /* a decorative Armenian face, with Latin and
@@ -354,6 +360,7 @@ radial-gradient(ellipse at center,
 :root[data-font="faulmann"] {
   --book: "nx Faulmann", "nx Noto Serif Armenian",
     Georgia, serif;
+  --book-en: var(--book);
 }
 
 /* its spaces are wide: about 1.2em drawn bigger */
@@ -366,9 +373,21 @@ radial-gradient(ellipse at center,
 :root[data-font="geghagrutyun"] {
   --book: "nx Geghagrutyun", "nx Noto Serif Armenian",
     "Noto Serif Armenian", Georgia, serif;
+  --book-en: "nx Geghagrutyun Latin", var(--book);
 }
 
 :root[data-font="geghagrutyun"] :is(.text, .editor) {
+  word-spacing: -0.3em;
+}
+
+/* its English is Grenze Gotisch's, with spaces of
+   its own; the Armenian beside it as above */
+:root[data-font="geghagrutyun"]
+  :is(.text[lang="en"], .text [lang="en"]) {
+  word-spacing: normal;
+}
+
+:root[data-font="geghagrutyun"] .text [lang="hy"] {
   word-spacing: -0.3em;
 }
 
@@ -377,6 +396,7 @@ radial-gradient(ellipse at center,
 :root[data-font="tumanian"] {
   --book: "nx Tumanian", "nx Noto Serif Armenian",
     Georgia, serif;
+  --book-en: var(--book);
 }
 
 /* old style book fonts; Armenian letters from
@@ -384,11 +404,13 @@ radial-gradient(ellipse at center,
 :root[data-font="garamond"] {
   --book: "nx EB Garamond", "nx FreeSerif Armenian",
     "nx Noto Serif Armenian", Georgia, serif;
+  --book-en: var(--book);
 }
 
 :root[data-font="oldstandard"] {
   --book: "nx Old Standard", "nx FreeSerif Armenian",
     "nx Noto Serif Armenian", Georgia, serif;
+  --book-en: var(--book);
 }
 
 /* our own calligraphic face, a heavy bolorgir
@@ -397,6 +419,7 @@ radial-gradient(ellipse at center,
 :root[data-font="bolorgir"] {
   --book: "nx Bolorgir", "nx Noto Serif Armenian",
     "Noto Serif Armenian", Georgia, serif;
+  --book-en: var(--book);
 }
 
 /* a scribe's hand: Walters Ms. W.541, 17th c.
@@ -404,12 +427,14 @@ radial-gradient(ellipse at center,
 :root[data-font="dzeragir"] {
   --book: "nx Dzeragir", "nx Noto Serif Armenian",
     "Noto Serif Armenian", Georgia, serif;
+  --book-en: "nx Dzeragir Latin", var(--book);
 }
 
 /* the same hand, a thinner pen */
 :root[data-font="dzeragirthin"] {
   --book: "nx Dzeragir Thin", "nx Noto Serif Armenian",
     "Noto Serif Armenian", Georgia, serif;
+  --book-en: "nx Dzeragir Thin Latin", var(--book);
 }
 
 *,
@@ -4487,6 +4512,20 @@ body.reading .bar,
 :root[data-paper][data-paper="candle"]
   .ink-sample {
   --ink: var(--ink-c);
+}
+
+/* an English translation, and its lines beside
+   another version: the Latin face of the book font
+   (--book-en) */
+.text[lang="en"],
+.text [lang="en"] {
+  font-family: var(--book-en);
+}
+
+/* and the Armenian beside an English text: the book
+   font */
+.text [lang="hy"] {
+  font-family: var(--book);
 }
 
 /* the samples in the list, in the page's shade

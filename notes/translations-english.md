@@ -7,11 +7,12 @@ first chunk of part 1 (lines 1-142, the preface and
 sermon Ա) is in `notes/english-trial/`, for the
 owner to read before the rest.
 
-Open, for step 5: the English text is drawn in the
-Armenian book font (its Latin letters, colons and
-digits look odd beside the Grabar); a Latin font for
-`lang="en"` text. The Contents label an English
+The English text has a Latin face like each book
+font (`--book-en`, `web/fonts/README.md`).
+
+Open, for step 5: the Contents label an English
 chapter "Chapter Ա" (its number as in the Grabar).
+
 Screens: `notes/screens-english/` (phone, 390 px, and
 one desktop; a mock drawn over the real reader, the
 lists are the reader's own `listPick()` styles).
