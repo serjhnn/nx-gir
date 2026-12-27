@@ -80,6 +80,8 @@ const R = {
   saved: "", // the position last saved
   timer: 0,
   par: null, // the other version: book() data
+  // the part's versions beside the one open (names)
+  others: [],
   lineEls: [], // the <p> of each line (not .par)
   ready: false, // the lines are in the page
   parBuilt: false, // the other version is in the page
@@ -742,8 +744,8 @@ function fit() {
   // the version switch in the row, with the names of
   // the buttons kept: wide screens
   t.classList.add("side-in");
-  if (t.querySelector(".read-side-note")) {
-    // with its note it has a row of its own
+  if (t.querySelector(".read-side-note, .read-langs")) {
+    // with its note, or as lists, a row of its own
     t.classList.remove("side-in");
   } else if (!one()) {
     t.classList.add("collapsed");
@@ -836,7 +838,10 @@ const view = { size: SIZE, ui: UI_SIZE,
   // see-through, blurred bars and panels (data-glass
   // in style.css); off by default, as they cost
   // more to draw
-  glass: false };
+  glass: false,
+  // the version chosen to read beside (a folder of
+  // PAGED; besideOf()), "" for none yet
+  beside: "" };
 try {
   const v = JSON.parse(
     localStorage.getItem("nxgir-view") || "{}");
@@ -868,6 +873,8 @@ try {
   view.hideBars = v.bars === "hide";
   view.tts = v.tts === true;
   view.glass = v.glass === true;
+  view.beside = PAGED.includes(v.beside)
+    ? v.beside : "";
 } catch (e) {}
 
 // The paper's texture is noise from SVG filters in
@@ -1033,10 +1040,13 @@ function pickSide(k) {
     + (line > 1 ? "?line=" + line : ""), true);
 }
 
-// Grabar | Modern Armenian | Both, in the toolbar; for
-// a Grabar part with no translation the two others are
-// greyed, with a short note (no row for other texts)
+// Grabar | Modern Armenian | Both, in the toolbar, for
+// a part with one other version; with more, lists
+// (langRow()); for a Grabar part with no translation
+// the two others are greyed, with a short note (no
+// row for other texts)
 function sideRow() {
+  if (R.others.length > 1) return langRow();
   const none = !R.par;
   if (none && !R.opening.startsWith("grabar/")) {
     return null;
@@ -1046,9 +1056,11 @@ function sideRow() {
     role: "group", "aria-label": t("vol.side") });
   const wrap = h("div", { class: "read-side-row" },
     row);
+  // the two versions in PAGED's order
+  const two = none ? [PAGED[0], PAGED[1]]
+    : versionTops();
   for (const [k, name] of [
-    ["grabar", t("shelf.grabar")],
-    ["ashkharhabar", t("shelf.ashkharhabar")],
+    ...two.map((x) => [x, t("shelf." + x)]),
     ["both", t("r.both")]]) {
     const b = h("button", { type: "button",
       "aria-pressed": String(k === now) }, name);
@@ -1061,6 +1073,110 @@ function sideRow() {
       t("r.nopar")));
   }
   return wrap;
+}
+
+// the folders of the part's versions, in PAGED's
+// order: the one open and those beside it
+function versionTops() {
+  const tops = [R.opening, ...R.others]
+    .map((n) => n.split("/")[0]);
+  return PAGED.filter((x) => tops.includes(x));
+}
+
+// the part open as it is in the version of folder top
+function versionName(top) {
+  return top + R.opening.slice(
+    R.opening.indexOf("/"));
+}
+
+// a version's name in its own language (Գրաբար,
+// English): the name its own interface gives it
+function ownName(top) {
+  const lang = PAGED_LANGS[PAGED.indexOf(top)];
+  return (UI[lang] || UI.hy)["shelf." + top];
+}
+
+// Read the part in the version of folder top, at the
+// line the reader is at; beside: the version to have
+// beside it then (in Parallel)
+function readVersion(top, beside) {
+  const i = R.ready && R.hi > R.lo ? topWord() : -1;
+  const line = i >= 0 ? R.wpos[i][0] + 1 : 0;
+  view.beside = beside;
+  saveView();
+  goTo("/read/" + enc(versionName(top))
+    + (line > 1 ? "?line=" + line : ""), true);
+}
+
+// Read another version beside this one: its lines
+// fetched first if Parallel is on
+async function setBeside(top) {
+  const name = versionName(top);
+  if (!R.par || R.par.name !== name) {
+    if (R.parBuilt) {
+      for (const e of R.text.querySelectorAll(
+        ".par, .of-par")) e.remove();
+      R.parBuilt = false;
+    }
+    R.par = { name };
+    if (view.parallel) await loadPar();
+  }
+  setView({ beside: top });
+}
+
+// One language | Parallel, and two lists: the
+// version read (Read in, a page of its own) and the
+// one beside it (Beside, only in Parallel: greyed
+// in One language); in Beside the one read is
+// greyed; ⇆ swaps the two (notes/translations-
+// english.md)
+function langRow() {
+  const tops = versionTops();
+  const mine = R.opening.split("/")[0];
+  const near = R.par ? R.par.name.split("/")[0]
+    : tops.find((x) => x !== mine);
+  const par = view.parallel;
+  const seg = h("div", { class: "read-side",
+    role: "group", "aria-label": t("vol.side") });
+  for (const [on, name] of [[false, t("r.one")],
+    [true, t("r.parallel")]]) {
+    const b = h("button", { type: "button",
+      "aria-pressed": String(on === par) }, name);
+    b.addEventListener("click", () => {
+      if (on !== view.parallel) {
+        setView({ parallel: on });
+      }
+    });
+    seg.append(b);
+  }
+  const pick = (label, now, set, o = {}) => listPick({
+    items: tops, label, now: () => tops.indexOf(now),
+    name: (x) => t("shelf." + x),
+    // its own name, and LANG's under it if another
+    sample: (x) => h("span", { class: "font-sample",
+      lang: PAGED_LANGS[PAGED.indexOf(x)] },
+    ownName(x)),
+    sub: (x) => ownName(x) === t("shelf." + x)
+      ? "" : t("shelf." + x),
+    set: (i) => set(tops[i]),
+    ...o });
+  const swap = btn(icon(ICONS.swap),
+    () => readVersion(near, mine), {
+      class: "icon-btn lang-swap",
+      "aria-label": t("r.swap"), title: t("r.swap") });
+  swap.disabled = !par;
+  const picks = h("div", { class: "lang-picks" },
+    pick(t("r.readin"), mine, (x) => {
+      if (x !== mine) {
+        readVersion(x, x === near ? mine : near);
+      }
+    }, { cls: "lang-read" }),
+    swap,
+    pick(t("r.beside"), near, setBeside, {
+      off: (i) => tops[i] === mine,
+      disabled: !par, cls: "lang-near" }));
+  return h("div", { class: "read-side-row read-langs" },
+    seg, picks);
 }
 
 function setView(change) {
@@ -1113,7 +1229,8 @@ function saveView() {
         paged: view.paged,
         bars: view.hideBars ? "hide" : "fixed",
         tts: view.tts,
-        glass: view.glass }));
+        glass: view.glass,
+        beside: view.beside }));
   } catch (e) {}
 }
 
@@ -1307,8 +1424,11 @@ function inkPick() {
 }
 
 // a button that opens a list to pick one from (the
-// fonts, the inks). face(item) is drawn on the
-// button, sample(item) above the name in the list.
+// fonts, the inks, the versions of a part).
+// face(item), if given, is drawn on the button,
+// sample(item) above the name in the list (sub(item)
+// there instead, if given: "" for none); off(i) greys
+// an item, disabled the button; cls a class for it.
 function listPick(o) {
   const name = h("span", { class: "font-name" });
   const face = h("span", { class: "font-face" });
@@ -1323,10 +1443,13 @@ function listPick(o) {
   h("span", { class: "font-label" }, o.label),
   name));
   const opts = o.items.map((f, i) => {
+    const sub = o.sub ? o.sub(f) : o.name(f);
     const b = h("button", { class: "font-opt",
       type: "button", role: "option" },
     o.sample(f),
-    h("span", { class: "font-name" }, o.name(f)));
+    sub ? h("span", { class: "font-name" }, sub)
+      : null);
+    b.disabled = Boolean(o.off && o.off(i));
     b.addEventListener("click", () => {
       o.set(i);
       show();
@@ -1338,13 +1461,15 @@ function listPick(o) {
   const list = h("div", { class: "font-list",
     role: "listbox", "aria-label": o.label,
     hidden: "" }, opts);
-  const wrap = h("div", { class: "font-menu" },
-    pick, list);
+  const wrap = h("div", { class: "font-menu"
+    + (o.cls ? " " + o.cls : "") }, pick, list);
+  pick.disabled = Boolean(o.disabled);
   // the chosen one on the button and in the list
   const show = () => {
     const f = o.items[o.now()];
     name.textContent = o.name(f);
-    face.replaceChildren(o.face(f));
+    face.replaceChildren(o.face ? o.face(f) : "");
+    face.hidden = !o.face;
     opts.forEach((b, i) => b.setAttribute(
       "aria-selected", String(i === o.now())));
   };
@@ -1360,8 +1485,13 @@ function listPick(o) {
       || e.key === "ArrowUp") {
       e.preventDefault();
       const d = e.key === "ArrowDown" ? 1 : -1;
-      const n = k < 0 ? o.now()
-        : (k + d + opts.length) % opts.length;
+      let n = k < 0 ? o.now() : k;
+      if (k >= 0) {
+        // the next one not greyed
+        do {
+          n = (n + d + opts.length) % opts.length;
+        } while (opts[n].disabled && n !== k);
+      }
       opts[n].focus();
     }
   };

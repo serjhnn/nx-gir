@@ -30,6 +30,15 @@ function ago(seen) {
 // (shelf.<folder> in UI). An author's own folder,
 // two levels down, stays on the shelf.
 const PAGED = ["grabar", "ashkharhabar", "english"];
+// the language of the text of each (TRANSLATIONS in
+// nxgir_web.py; Grabar as Armenian)
+const PAGED_LANGS = ["hy", "hy", "en"];
+
+// the language of a book's text, from its folder
+function textLang(name) {
+  const i = PAGED.indexOf(name.split("/")[0]);
+  return i >= 0 ? PAGED_LANGS[i] : "hy";
+}
 
 // a part of a translation as the Grabar part it
 // translates; a Grabar part as it is

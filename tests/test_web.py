@@ -155,6 +155,15 @@ def test_paged_is_parallel():
     assert re.findall(r'"(\w+)"', m[1]) == list(
         web.PARALLEL
     )
+    # and the language of each: Grabar as Armenian
+    m = re.search(
+        r"^const PAGED_LANGS = \[(.*?)\];", src, re.M
+    )
+    assert m
+    assert re.findall(r'"(\w+)"', m[1]) == [
+        "hy",
+        *web.TRANSLATIONS.values(),
+    ]
     # the translations the error report knows
     src = (web.WEB_DIR / "js" / "reader.js").read_text(
         "utf-8"

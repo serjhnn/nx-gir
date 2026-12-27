@@ -617,6 +617,7 @@ async function route() {
   closePanel();
   R.panel = null;
   R.par = null;
+  R.others = [];
   // going to another part keeps the reading layout,
   // or the page would narrow and widen while it loads
   if (!hash.startsWith("read/")) clearReading();

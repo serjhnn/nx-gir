@@ -1,6 +1,8 @@
 # More translation languages: English first
 
-Status: proposal (nothing changed in the code yet).
+Status: steps 1 and 2 done (the code for any number
+of translations, the reader's switch); no English
+text yet.
 Screens: `notes/screens-english/` (phone, 390 px, and
 one desktop; a mock drawn over the real reader, the
 lists are the reader's own `listPick()` styles).

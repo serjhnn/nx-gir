@@ -581,6 +581,24 @@ function styled(t, at, spans) {
 // the CSS puts it under its line on a phone and
 // beside it on a wide screen --
 
+// The version read beside the part open, of the
+// others it has (data.parallel): the one the reader
+// chose last (view.beside), else the Grabar beside a
+// translation, else beside the Grabar the
+// translation in LANG, or the Modern Armenian one;
+// else the first. "" for none.
+function besideOf(others) {
+  const tops = others.map((n) => n.split("/")[0]);
+  const own = PAGED_LANGS.indexOf(LANG, 1);
+  const tr = R.opening.startsWith(PAGED[0] + "/")
+    ? PAGED[own > 0 ? own : 1] : PAGED[0];
+  for (const w of [view.beside, tr]) {
+    const i = tops.indexOf(w);
+    if (w && i >= 0) return others[i];
+  }
+  return others[0] || "";
+}
+
 // the name of a version (a folder of PAGED) in
 // LANG
 function parLabel(name) {
@@ -876,7 +894,8 @@ function quoteEl(tag, ...kids) {
 
 function parLine(line) {
   const parts = R.par.lines[line] || [""];
-  const p = h("p", { class: "par" });
+  const p = h("p", { class: "par",
+    lang: textLang(R.par.name) });
   markSyriac(p, parts.join(""));
   p.style.setProperty("--rows",
     rows(parts.join("").length));
@@ -1106,14 +1125,15 @@ async function book(name, line, found) {
   R.pages = pagesOf();
   // the other version, read beside it on a wide
   // screen
-  const other = (data.parallel || [])[0];
+  R.others = data.parallel || [];
+  const other = besideOf(R.others);
   if (other) {
     // its lines are fetched only when shown
     R.par = { name: other };
     if (view.parallel) await loadPar();
   }
   const text = h("div", { class: "text",
-    lang: "hy" });
+    lang: textLang(R.opening) });
   R.text = text;
   applyView();
   // the page with the line asked for, the saved

@@ -184,7 +184,19 @@ static site.
   (off by default; read by `theme.js` too); the other
   version alone is its own page, opened at the line
   the reader is at (`?line=`). `fit()` leaves the row
-  out of its measure
+  out of its measure. A part with two versions or
+  more beside it (`R.others`, from `data.parallel`)
+  has instead `langRow()`: One language | Parallel
+  and two `listPick()` lists, Read in (another
+  version is its own page, `readVersion()`) and
+  Beside (`setBeside()`, greyed in One language; the
+  version read greyed in it), ⇆ between them swaps
+  the two; always a row of its own. The version
+  beside: `besideOf()` in `js/part.js`
+  (`view.beside`, saved as `beside`, else the
+  Grabar beside a translation, else the
+  translation in `LANG`). Screens:
+  `notes/screens-english/`
 - Glass panels: the floating bars and panels of a
   phone or tablet (tab bar, top bar, search box,
   language and More sheets, the status-bar strip)
