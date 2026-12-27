@@ -1,11 +1,19 @@
 # More translation languages: English first
 
-Status: steps 1-3 done (the code for any number of
-translations, the reader's switch, the guide's
-section 10 and `scripts/check-translation.py`); the
-first chunk of part 1 (lines 1-142, the preface and
-sermon Ա) is in `notes/english-trial/`, for the
-owner to read before the rest.
+Status: steps 1-4 done. Part 1 of the Summer Volume is
+translated into English in full
+(`books/english/grigor-tatevatsi/3-amaran-hator/01.txt`,
+1222 lines, the check passes; `machine`, Claude Opus
+5.5, in `books/TRANSLATIONS.tsv`). Names and terms:
+`notes/english-names.tsv`. Next: step 5 (the site, a
+line in `features/`, limits) and the owner's reading.
+
+Choices made in part 1: Bible quotations translated
+from the Armenian as they stand; a slip in the Grabar
+translated as it is (line 1191 "for years and six
+months", the number of years missing; line 1174
+183 000, as the Grabar's numerals read); Armenian
+numerals of chapters kept in the marks `(Գլուխ Ա)`.
 
 The English text has a Latin face like each book
 font (`--book-en`, `web/fonts/README.md`).
