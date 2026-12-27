@@ -830,7 +830,11 @@ const view = { size: SIZE, ui: UI_SIZE,
   // stay (/settings)
   hideBars: false,
   // reading aloud: the Listen button (js/tts.js)
-  tts: false };
+  tts: false,
+  // see-through, blurred bars and panels (data-glass
+  // in style.css); off by default, as they cost
+  // more to draw
+  glass: false };
 try {
   const v = JSON.parse(
     localStorage.getItem("nxgir-view") || "{}");
@@ -861,6 +865,7 @@ try {
   // saved without being chosen, so it is left
   view.hideBars = v.bars === "hide";
   view.tts = v.tts === true;
+  view.glass = v.glass === true;
 } catch (e) {}
 
 // The paper's texture is noise from SVG filters in
@@ -967,6 +972,9 @@ function applyView() {
   if (view.paper) {
     root.dataset.paper = PAPERS[view.paper];
   } else delete root.dataset.paper;
+  // glass panels: see-through and blurred
+  if (view.glass) root.dataset.glass = "1";
+  else delete root.dataset.glass;
   // the ink: style.css gives it to the text only
   if (view.ink) root.dataset.ink = INKS[view.ink];
   else delete root.dataset.ink;
@@ -1102,7 +1110,8 @@ function saveView() {
         stacked: view.stacked,
         paged: view.paged,
         bars: view.hideBars ? "hide" : "fixed",
-        tts: view.tts }));
+        tts: view.tts,
+        glass: view.glass }));
   } catch (e) {}
 }
 

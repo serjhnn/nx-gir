@@ -465,9 +465,25 @@ a {
   color: inherit;
 }
 
-/* behind the status bar: the page's color, a little
-   see-through and blurred, over the text scrolled
-   under it */
+/* glass panels (Settings, view.glass; data-glass on
+   <html>): off by default, the bars and panels are
+   solid, with no blur, which costs less to draw. On:
+   see-through (--panel-bg below) and blurred */
+:root {
+  --blur: none;
+  --blur-top: none;
+  --top-bg: var(--bg);
+}
+:root[data-glass] {
+  --blur: blur(10px);
+  --blur-top: blur(8px);
+  --top-bg: color-mix(in srgb, var(--bg) 70%,
+    transparent);
+}
+
+/* behind the status bar: the page's color (a little
+   see-through and blurred with glass panels), over
+   the text scrolled under it */
 body::before {
   content: "";
   position: fixed;
@@ -476,10 +492,9 @@ body::before {
   right: 0;
   z-index: 40;
   height: var(--safe-top);
-  background: color-mix(in srgb, var(--bg) 70%,
-    transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  background: var(--top-bg);
+  -webkit-backdrop-filter: var(--blur-top);
+  backdrop-filter: var(--blur-top);
   pointer-events: none;
 }
 
@@ -1326,8 +1341,8 @@ main > .sr-only:first-child + .lib-go {
     border: 1px solid var(--panel-line);
     border-radius: 12px;
     background: var(--panel-bg);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
     box-shadow: var(--panel-glow);
     font-size: 0.85rem;
   }
@@ -7474,8 +7489,8 @@ body.home .search-wrap {
     border: 1px solid var(--panel-line);
     border-radius: 12px;
     background: var(--panel-bg);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
     box-shadow: var(--panel-glow);
     max-height: calc(100dvh - var(--tabbar) - 24px);
     overflow-y: auto;
@@ -7573,8 +7588,9 @@ body.home .search-wrap {
    tablet (under 60rem): the tab
    bar, the reader's toolbar, the top bar and the
    search box of the top page, the Library's tabs.
-   Rounded, a little see-through and blurred, with a
-   lifted shadow and a line (--panel-line) */
+   Rounded, solid (see-through and blurred with
+   glass panels, data-glass), with a lifted shadow
+   and a line (--panel-line) */
 @media (max-width: 59.9375rem) {
   :root {
     --tabbar: calc(64px + var(--safe-bottom));
@@ -7585,10 +7601,13 @@ body.home .search-wrap {
     --bar-top: calc(60px + var(--bar-bottom));
     --panel-line: color-mix(in srgb,
       var(--text) 30%, transparent);
-    --panel-bg: color-mix(in srgb, var(--bg) 94%,
-      transparent);
+    --panel-bg: var(--bg);
     --panel-glow: 0 6px 20px rgba(0, 0, 0, 0.35),
       0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+  :root[data-glass] {
+    --panel-bg: color-mix(in srgb, var(--bg) 94%,
+      transparent);
   }
   .tools,
   .tabbar,
@@ -7596,8 +7615,8 @@ body.home .search-wrap {
   .lib-tabs,
   .search-wrap .sbox {
     background: var(--panel-bg);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
     border: 1px solid var(--panel-line);
     border-radius: 12px;
     box-shadow: var(--panel-glow);
@@ -7620,8 +7639,8 @@ body.home .search-wrap {
   .box-home {
     border-color: var(--panel-line);
     background: var(--panel-bg);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
     box-shadow: var(--panel-glow);
   }
   /* each panel above the one over it, so that its
@@ -9487,8 +9506,8 @@ a.acc-me {
   border: 1px solid var(--panel-line, var(--rule));
   border-radius: 999px;
   background: var(--panel-bg, var(--bg));
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
   box-shadow: var(--panel-glow,
     0 4px 16px var(--shadow));
   transform: translateX(-50%);

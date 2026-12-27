@@ -803,6 +803,9 @@ const UI = {
     "set.ui": "Ինտերֆեյս",
     "set.uisize": "Ինտերֆեյսի չափը",
     "set.uinote": "Ցանկերը, կոճակները և վերնագրերը",
+    "set.glass": "Թափանցիկ վահանակներ",
+    "set.glassnote": "Կիսաթափանց և լղոզված վահանակներ։"
+      + " Թույլ հեռախոսի վրա կարող է դանդաղեցնել էջը։",
     "set.reading": "Կարդալիս",
     "set.kept": "Կարգավորումները պահվում են այս զննարկչում։",
     "acc.h": "Հաշիվ",
@@ -1784,6 +1787,9 @@ const UI = {
     "set.ui": "Interface",
     "set.uisize": "Interface size",
     "set.uinote": "Menus, buttons and headings",
+    "set.glass": "Glass panels",
+    "set.glassnote": "See-through, blurred bars and"
+      + " panels. May slow down an older phone.",
     "set.reading": "While reading",
     "set.kept": "The settings are kept in this browser.",
     "acc.h": "Account",
@@ -2776,6 +2782,9 @@ const UI = {
     "set.ui": "Интерфейс",
     "set.uisize": "Размер интерфейса",
     "set.uinote": "Меню, кнопки и заголовки",
+    "set.glass": "Прозрачные панели",
+    "set.glassnote": "Полупрозрачные размытые панели."
+      + " На слабом телефоне может тормозить.",
     "set.reading": "При чтении",
     "set.kept": "Настройки хранятся в этом браузере.",
     "acc.h": "Аккаунт",

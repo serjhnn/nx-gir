@@ -39,6 +39,10 @@
       document.documentElement.dataset.paper =
         v.paper;
     }
+    // glass panels (view.glass in js/reader.js)
+    if (v.glass === true) {
+      document.documentElement.dataset.glass = "1";
+    }
     // the ink of the letters (INKS in js/reader.js)
     var inks = { brown: 1, blue: 1, green: 1,
       red: 1, violet: 1, gray: 1 };

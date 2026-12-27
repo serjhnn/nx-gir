@@ -185,6 +185,16 @@ static site.
   version alone is its own page, opened at the line
   the reader is at (`?line=`). `fit()` leaves the row
   out of its measure
+- Glass panels: the floating bars and panels of a
+  phone or tablet (tab bar, top bar, search box,
+  language and More sheets, the status-bar strip)
+  are solid, with no blur, by default, as the blur
+  costs more to draw. A switch in Settings (`set.glass`,
+  `view.glass`, saved as `glass` in `nxgir-view`,
+  also read by `theme.js`) sets `data-glass` on
+  `<html>`: then `--panel-bg` is 94% see-through and
+  `--blur` is `blur(10px)` (`style.css`). Not in the
+  reader's stats (`VIEW_MAPS`)
 - The Reference page, Տեղեկատու (`/reference`,
   `referencePage()`, `bookCard()` in `js/cards.js`;
   `/api/book-cards?lang=`, `book_cards()` in
