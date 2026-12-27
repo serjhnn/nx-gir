@@ -5201,9 +5201,16 @@ body.reading:not(.peek):not(.bars-fixed)
 /* the word's x-height in the middle of the button:
    Roboto and Noto Sans Armenian, centred by their
    line box, sit about 1px low */
-.par-word,
-.lang-picks .font-pick .font-name {
+.par-word {
   text-box: trim-both ex alphabetic;
+}
+
+/* not trimmed: the name's overflow is hidden (for
+   the ellipsis), which cut the tall letters */
+.lang-picks .font-pick .font-name {
+  position: relative;
+  top: -1px;
+  line-height: 1.7;
 }
 
 .par-knob {
