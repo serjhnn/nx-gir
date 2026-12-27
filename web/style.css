@@ -10277,3 +10277,10 @@ html.chat-new .tabbar [data-tab="more"]::after {
     background: transparent;
   }
 }
+
+/* ⇆ in the middle of its button */
+.lang-picks .lang-swap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
