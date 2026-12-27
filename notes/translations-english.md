@@ -18,8 +18,9 @@ passes; `machine`). Part 5 too (`05.txt`, 1516
 lines, ԳԼՈՒԽ ԼԱ-Խ, sermons 31-40, the check passes;
 `machine`). Part 6 too (`06.txt`, 994 lines, ԳԼՈՒԽ ԽԱ-Ծ, sermons
 41-50, the check passes; `machine`). Part 7 too (`07.txt`, 961 lines, ԳԼՈՒԽ ԾԱ-Կ, sermons
-51-60, the check passes; `machine`). Next: the
-owner's reading, then `main`; then part 8.
+51-60, the check passes; `machine`). Part 8 too (`08.txt`, 1126 lines, ԳԼՈՒԽ ԿԱ-Հ, sermons
+61-70, the check passes; `machine`). Next: the
+owner's reading, then `main`; then part 9.
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar
@@ -187,6 +188,21 @@ confession, marriage, sins), as in parts 3-5:
 - The Grabar's «Սաղ. 131. 9. (Գլուխ ԽԱ. )» and the
   like: `Ps. 131:9. (Գլուխ ԽԱ)`.
 - No model in its `TRANSLATIONS.tsv` line, as part 3.
+
+Choices made in part 8 (sermons 61-70: pride and
+humility, envy, avarice, gluttony, drunkenness,
+fornication, idolatry):
+
+- Slips kept: a line broken in the Grabar (372
+  ends "for by passion", then a blank); two
+  "Second"s and two "Fourth"s in lists; the last
+  line ends in a cut word ("for ev."); lines
+  where the Grabar joins "Eighth" or "Tenth"
+  onto the line before.
+- Lines 122-123 and 825 style: a `։` inside a
+  parenthesis ends the English line with ".".
+- Terms: «նաժ» "nazh", «թուխմայ» "indigestion",
+  «Սադայէլ» "Satanael"; the numeral Դ as "4".
 
 The English text has a Latin face like each book
 font (`--book-en`, `web/fonts/README.md`).
