@@ -5074,6 +5074,32 @@ body.reading:not(.peek):not(.bars-fixed)
   max-width: none;
 }
 
+/* only the version's name on the button, as high
+   as the switch beside it: what each list picks is
+   its tooltip (and its label for screen readers) */
+.lang-picks .font-pick .font-label {
+  display: none;
+}
+
+.lang-picks .font-pick {
+  min-height: 0;
+  /* the switch's height: its buttons' padding and
+     line, and its own 2px padding (1px border here) */
+  padding-top: calc(0.3rem + 2px);
+  padding-bottom: calc(0.3rem + 2px);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.lang-picks .font-pick .font-text {
+  line-height: 1.5;
+}
+
+.lang-picks .lang-swap {
+  height: calc(1.8rem + 6px);
+  min-height: 0;
+}
+
 /* the list of the first under it, from its left */
 .lang-picks .lang-read .font-list {
   right: auto;
