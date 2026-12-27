@@ -24,7 +24,26 @@ the git size is measured, and the site's size and
 build time are the last ones in `limits.tsv`. So
 record after big additions to keep them fresh.
 
-## State on 2026-12-27 (commit cf555687)
+## State on 2026-12-27 (commit 1828b144)
+
+With Voskeporik (`grigor-tatevatsi/4-oskeporik`, five
+parts, 0.8 MB, read from the 1746 scan) and the
+English and Armenian parts merged from `main`: 384
+book files, 67.3 MB of text.
+
+| What | Now | Limit | Used |
+|---|---|---|---|
+| Pages site | 377.1 MB | 1 GB | 37% |
+| Git history | 110.3 MB | 1 GB | 11% |
+| Largest file | 12.0 MB (`sources/lastivertsi-1963/lastivertsi-grabar-1963.pdf`) | 50 MB | 24% |
+| Largest book part | 359.6 KB (Knik havatoy 02, Grabar) | 1 MB | 35% |
+| Site build | 85 s | 10 min | 14% |
+| Translated (modern Armenian) | 133 of 241 parts, 53% of the words | — | — |
+
+The site is still the closest limit; the new book
+adds 5 untranslated parts.
+
+## State on 2026-12-27, earlier (commit cf555687)
 
 After the first English translation (Amaran hator,
 part 1, `books/english/`, 0.2 MB) and the modern
