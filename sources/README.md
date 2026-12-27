@@ -158,6 +158,16 @@ typed:
   blurred (pages 96, 97, 112). Check against the scan
   before using these pages as text for the library.
 
+`ocr/p0003.txt` ... `p0059.txt`, `p0270.txt` ...
+`p0594.txt`: the rest of the book read by the model
+`osk_abbr7` (`ocr/README.md`), one printed line per line
+as Tesseract found them. Machine text, not checked: about
+one letter in twelve is wrong. The pages the model could
+not read and the lines it garbled are being typed by
+Claude from the scan, with the conventions of `typed/`
+(the progress is at the head of the commit messages).
+Pages 1-2 are the binding and a blank leaf.
+
 ## lastivertsi-1963/
 
 `lastivertsi-grabar-1963.pdf`: Պատմութիւն Արիստակիսի
