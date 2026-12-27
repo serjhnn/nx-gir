@@ -9,8 +9,9 @@ translated into English in full
 (three languages), a Timeline line, a limits record
 (`notes/limits.md`), and the Contents of an English
 part number its chapters 1, 2, 3 (`armNumber()` in
-`js/part.js`). Next: the owner's reading, then
-`main`.
+`js/part.js`). Part 2 too (`02.txt`, 757 lines,
+ԳԼՈՒԽ Զ-Ժ, the check passes; `machine`). Next: the
+owner's reading, then `main`; then part 3.
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar
@@ -18,6 +19,16 @@ translated as it is (line 1191 "for years and six
 months", the number of years missing; line 1174
 183 000, as the Grabar's numerals read); Armenian
 numerals of chapters kept in the marks `(Գլուխ Ա)`.
+
+Choices made in part 2, the Grabar translated as it
+stands: line 410 "Holy, holy" (two, though the next
+words say three times); line 681 "the modes of
+priesthood are three" (two are named); lines 303 and
+304, nearly the same line twice, both kept; line 449
+`(չ)Աստուածք`, "called gods (and are not)"; line 113
+`երկինս` read as `երկիր`, "the land"; line 317 the
+pun `աշխարհական` / `աշխարել` kept in transliteration
+(`notes/english-names.tsv`).
 
 The English text has a Latin face like each book
 font (`--book-en`, `web/fonts/README.md`).
