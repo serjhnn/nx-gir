@@ -5532,6 +5532,15 @@ body.panel-open main {
   font-size: 0.9em;
 }
 
+/* the default book font, Arian Grqi: the parallel
+   lines have their Latin letters (English
+   translations) in Libre Baskerville, the Armenian
+   ones still in Arian Grqi */
+:root:not([data-font])
+  .text.parallel .par:not(.par-head) {
+  font-family: "nx Libre Baskerville", var(--book);
+}
+
 /* an ink picked: the other version in the ink at
    75%, its hue turned by 50 degrees (oklch) where
    the browser has relative colors: a color near
