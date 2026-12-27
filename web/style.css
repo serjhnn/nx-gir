@@ -23,16 +23,18 @@
   --panel-shadow: rgba(0, 0, 0, 0.18);
   --serif: "Noto Serif Armenian", "Noto Serif",
     Georgia, "Times New Roman", serif;
-  /* the font of the books' text only: Arian Grqi,
-     or the one picked in the text settings
+  /* the font of the books' text only: Arian Grqi
+     (its Latin letters in Libre Baskerville), or
+     the one picked in the text settings
      (fonts.css, data-font); the page keeps --serif */
-  --book: "nx Arian Grqi", "nx Noto Serif Armenian",
+  --book: "nx Libre Baskerville", "nx Arian Grqi",
+    "nx Noto Serif Armenian",
     "Noto Serif Armenian", "Noto Serif",
     Georgia, "Times New Roman", serif;
   /* the font of an English translation's text
      (lang="en"): a Latin face like the book font,
      set with it by data-font (fonts.css) */
-  --book-en: "nx Grqi Latin", var(--book);
+  --book-en: var(--book);
   --sans: system-ui, -apple-system, "Segoe UI",
     "Noto Sans Armenian", Roboto, sans-serif;
 }

@@ -10,6 +10,7 @@ text of the books only.
 | `noto-*` | Noto Serif Armenian | SIL OFL 1.1, `OFL-noto-serif-armenian.txt` |
 | `garamond-*` | EB Garamond | SIL OFL 1.1, `OFL-eb-garamond.txt` |
 | `oldstandard-*` | Old Standard TT | SIL OFL 1.1, `OFL-old-standard.txt` |
+| `baskerville-*` | Libre Baskerville, Latin letters of the parallel lines when the book font is Arian Grqi | SIL OFL 1.1, `OFL-libre-baskerville.txt` |
 | `arian-grqi-*` | Arian Grqi | Free license of Ruben Hakobyan (Tarumian), `Arian-AMU-license.txt` |
 | `arian-serif-*` | Arian AMU Serif | the same |
 | `faulmann-*` | Faulmann, by Dare-demo Iie (2020) | no license file; fonter.am: "free to download and free to use, personally or commercially" |
@@ -63,7 +64,9 @@ license lines (checked glyph by glyph), at 40 to 50
 percent of the size. The `.ttf` was 272 KB for Arian
 Grqi, the default book font, and is 97 KB now.
 
-The Noto, EB Garamond and Old Standard files are the
+The Noto, EB Garamond, Old Standard and Libre
+Baskerville (`@fontsource/libre-baskerville` 6.0.1,
+latin and latin-ext, 400, 400 italic and 700) files are the
 woff2 files of the Fontsource npm packages
 (`@fontsource/noto-serif-armenian`,
 `@fontsource/eb-garamond`,
@@ -159,7 +162,8 @@ same.
 An English translation (`lang="en"`) has its own
 Latin face beside each book font (`--book-en` in
 `../style.css`, the faces at the end of
-`../fonts.css`): EB Garamond Italic with Arian Grqi,
+`../fonts.css`): Libre Baskerville with Arian Grqi
+(the same face as for all its Latin letters),
 IM Fell DW Pica Italic with Dzeragir, IM Fell English
 Italic with Dzeragir Thin, Grenze Gotisch with
 Geghagrutyun; the other book fonts have Latin
