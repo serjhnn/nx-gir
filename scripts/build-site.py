@@ -36,8 +36,8 @@ the same functions (nxgir_web.py):
     data/visits.json                the counter's
         numbers, for the page /visits (the same)
     data/volume/<folder>.json       /api/volume, for each
-        folder two or more levels into grabar/ and
-        ashkharhabar/
+        folder two or more levels into a
+        PARALLEL folder
     data/stats.json                 /api/stats, with
         this site's size and build time
     data/search/parts.json          /api/search-parts
@@ -1490,8 +1490,8 @@ def all_names(names, aid, hy=""):
 
 # the language of the text in each folder of books:
 # Grabar is Classical Armenian (xcl), a translation
-# Modern Armenian
-LANG_OF = {"grabar": "xcl", "ashkharhabar": "hy"}
+# its own (TRANSLATIONS in nxgir_web.py)
+LANG_OF = {"grabar": "xcl", **web.TRANSLATIONS}
 
 
 def part_href(part):
@@ -1525,7 +1525,7 @@ def volume_desc(title, by, top):
 
 def volume_pages(out, app, dirs, names):
     """hy/b/<folder>/ for the folder of each book of
-    grabar/ and ashkharhabar/ (a book's page in the
+    the PARALLEL folders (a book's page in the
     app): its parts, linked to their pages. Returns
     [(path, title)] and the set of folders."""
     esc = htm.escape
@@ -1818,7 +1818,7 @@ def hub_pages(out, app, dirs):
 def part_ld(name, credit, author=None, names=()):
     """What a part of a book is, for structured data:
     its language (Grabar is xcl; a translation of ours
-    is Modern Armenian), its author (a Person, or None),
+    its own, LANG_OF), its author (a Person, or None),
     the part it is a translation of or the translation
     of it, if names (all the files) has it, and, for a
     translation, the license of its credit
@@ -1827,17 +1827,23 @@ def part_ld(name, credit, author=None, names=()):
     ld = {"inLanguage": LANG_OF.get(top, "hy")}
     if author:
         ld["author"] = author
-    other = {
-        "ashkharhabar": ("grabar", "translationOfWork"),
-        "grabar": ("ashkharhabar", "workTranslation"),
-    }.get(top)
-    if other and f"{other[0]}/{rest}" in names:
-        ld[other[1]] = {
+    if top == web.PARALLEL[0]:
+        tops, key = web.TRANSLATIONS, "workTranslation"
+    elif top in web.TRANSLATIONS:
+        tops, key = web.PARALLEL[:1], "translationOfWork"
+    else:
+        tops, key = (), ""
+    works = [
+        {
             "@type": "CreativeWork",
-            "url": route_url(
-                page_path(f"{other[0]}/{rest}")
-            ),
+            "url": route_url(page_path(f"{t}/{rest}")),
         }
+        for t in tops
+        if f"{t}/{rest}" in names
+    ]
+    # one work alone, as before there were more
+    if works:
+        ld[key] = works[0] if len(works) == 1 else works
     if credit:
         ld["license"] = credit["url"]
     return ld
@@ -1851,6 +1857,10 @@ PART_KIND = {
         "Աշխարհաբար",
         "Աշխարհաբար թարգմանություն"
         " · Modern Armenian translation",
+    ),
+    "english": (
+        "Անգլերեն",
+        "Անգլերեն թարգմանություն · English translation",
     ),
 }
 # the works with no one author, named in the book

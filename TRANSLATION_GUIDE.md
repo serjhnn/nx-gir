@@ -1,7 +1,8 @@
 # Translation guide
 
 How a Grabar (Classical Armenian) text is translated into
-modern Eastern Armenian in nx-gir. It is written for
+modern Eastern Armenian in nx-gir, and, in section 10,
+into English. It is written for
 **two readers**: contributors, and AI tools (an agent
 with the repository, or a chat window with no access to
 it). Everything an AI tool needs is on this page.
@@ -42,7 +43,8 @@ it). Everything an AI tool needs is on this page.
 ## Files
 
 - Grabar: `books/grabar/<author>/<work>/NN.txt`.
-- Translation: the same path under `books/ashkharhabar/`.
+- Translation: the same path under `books/ashkharhabar/`
+  (English: under `books/english/`, section 10).
 - The web reader shows the two side by side, line against
   line. That is why the lines must match.
 - The notes of each work are in `notes/`; they list what
@@ -366,3 +368,113 @@ Common mistakes:
 - [ ] `ruff` and `pytest` ran, and their result is said.
 - [ ] The branch is pushed. Whoever owns the project
       decides about `main`.
+
+## 10. English translations
+
+An English translation follows sections 1–9, with what
+this section changes. Its files are under
+`books/english/`, at the same path as the Grabar, with
+the same lines, as `books/ashkharhabar/` has them. The
+reader shows it beside the Grabar or the modern
+Armenian version, as the reader chooses.
+
+**Translate from the Grabar.** The modern Armenian
+version, where there is one, is a help for a hard
+place, not the text to translate: a translation of a
+translation drifts.
+
+**The prompt** (instead of section 3):
+
+```
+You translate Classical Armenian (Grabar) into
+English.
+
+The text you get is one chunk of a book, cut into
+lines. Translate it line by line. A modern Armenian
+version of the same lines may follow, after a
+second line with three dashes: use it only to
+understand a hard place, and translate from the
+Grabar.
+
+Rules:
+
+1. Answer with the translation only: no comments,
+   no notes, no quotation marks around it, no code
+   block.
+2. One output line for each input line. Do not
+   merge or split lines. A blank line stays a blank
+   line, at the same place. The output has exactly
+   as many lines as the input.
+3. Plain present-day English, American spelling:
+   "you", never "thou", God addressed too. Keep the
+   author's long sentences; split nothing.
+4. Be faithful, not word for word: the meaning of
+   each sentence, nothing added, nothing left out,
+   no explaining. Keep the author's tone, and every
+   comparison and example.
+5. A line in square brackets, such as `[ՃԸ]`, and
+   a line that starts with `ԳԼՈՒԽ`, are copied
+   exactly. A chapter's mark at the end of a
+   heading, `(Գլուխ. Ա)`, becomes `(Գլուխ Ա)`, in
+   Armenian letters. A title in capital letters is
+   translated and stays in capital letters.
+6. Quoted words stand in parentheses in the Grabar:
+   keep the parentheses. A word you must add to make
+   a sentence whole may also stand in parentheses.
+   Add no quotation marks, no square brackets and
+   no other marks.
+7. Names: the English form in the list given with
+   the chunk; else the title of the English
+   Wikipedia article on the person or place; else
+   transliterate (Hovhannes, Vardan). A Bible
+   reference in English short forms, its numbers as
+   written: `Սաղմ. 118. 35` becomes `Ps. 118:35`.
+8. Every sentence ends with `.`, `?` or `!` (`:`
+   before a quotation on the next line), where the
+   Grabar has `։`.
+9. If a word is unclear, give your best reading.
+   Never leave Armenian words or letters in the
+   translation, but the lines and marks of rule 5.
+
+The chunk follows after the line with three dashes.
+```
+
+**Names and terms**: `notes/english-names.tsv` has the
+form of each name and term used so far, and where it
+comes from: the title of the English Wikipedia article
+(Gregory of Tatev, Ahitophel), else a transliteration;
+terms kept or translated so (`vardapet`, the Summer
+Volume). Give the lines the chunk needs with the
+prompt; add every new name to the file, with its
+source, as you go.
+
+**The check** (instead of section 6): a script, for
+both languages; its language comes from the folder,
+or `--lang en`:
+
+```sh
+scripts/check-translation.py GRABAR TRANSLATION
+```
+
+| Line of the output | Good | If not |
+|---|---|---|
+| `lines` | `N of M`: the lines done, of the Grabar's | |
+| `lines_ok` | `True` | more lines than the Grabar |
+| `blank` | `None` | the first line where a blank line is missing or extra |
+| `locked` | `None` | the first `[..]` or `ԳԼՈՒԽ` line changed |
+| `chapter` | `None` | the first heading whose `(Գլուխ X)` differs |
+| `marks` | `None` | the first line with « », `[` or `]` added |
+| `no_end` | `None` | the first sentence with no end where the Grabar has `։` |
+| `armenian` | `None` | the first line with Armenian left in it |
+| `contents` | `True` | the Contents differ from the Grabar's |
+
+It ends with `OK`, or with the problems in words, and
+exits with 1 then. Run it after every chunk, on the
+chunks joined so far.
+
+**Records**: as in section 7, with the path under
+`english/` in `books/TRANSLATIONS.tsv` (status
+`machine`); a part is written to `books/english/`
+only when it is whole. A chunk tried first, for the
+owner to read, can wait in `notes/english-trial/`.
+The plan and its state: `notes/translations-english.md`.

@@ -20,6 +20,8 @@ text of the books only.
 | `bolorgir-*` | nxGir Bolorgir, our own, made from Noto Serif Armenian and Noto Serif | SIL OFL 1.1, `OFL-bolorgir.txt` |
 | `dzeragir-*` | nxGir Dzeragir, our own: the letters of a scribe (Walters Ms. W.541, CC0 images) | SIL OFL 1.1, `OFL-dzeragir.txt` |
 | `dzeragirthin-*` | nxGir Dzeragir Thin: the same letters, the strokes thinner | the same, `OFL-dzeragir.txt` |
+| `imfell-english-*`, `imfell-dwpica-*` | IM Fell English and IM Fell DW Pica, the Latin italics only (`@fontsource/im-fell-english`, `@fontsource/im-fell-dw-pica` 6.0.0): the English of a translation in Dzeragir Thin and Dzeragir, not in the font list | SIL OFL 1.1, `OFL-im-fell.txt` |
+| `grenze-*` | Grenze Gotisch, the Latin letters only (`@fontsource/grenze-gotisch` 6.0.1): the English of a translation in Geghagrutyun, not in the font list | SIL OFL 1.1, `OFL-grenze-gotisch.txt` |
 | `noto-syriac-*` | Noto Sans Syriac (Estrangela), the Syriac letters only (`@fontsource/noto-sans-syriac` 5.3.0): for the Syriac book's lines, not in the font list | SIL OFL 1.1, `OFL-noto-sans-syriac.txt` |
 
 The Arian fonts are the .ttf files of
@@ -156,3 +158,15 @@ of its strokes before tracing, keeping a thin core of
 every stroke so hairlines and tail ends stay; the
 widths are the full letters', so the spacing is the
 same.
+
+An English translation (`lang="en"`) has its own
+Latin face beside each book font (`--book-en` in
+`../style.css`, the faces at the end of
+`../fonts.css`): Libre Baskerville with Arian Grqi
+(the same face as for all its Latin letters),
+IM Fell DW Pica Italic with Dzeragir, IM Fell English
+Italic with Dzeragir Thin, Grenze Gotisch with
+Geghagrutyun; the other book fonts have Latin
+letters of their own that match. The IM Fell and
+Grenze files are the woff2 files of their Fontsource
+packages, renamed, as they came.
