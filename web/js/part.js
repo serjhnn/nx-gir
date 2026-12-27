@@ -57,7 +57,10 @@ function toggleContents() {
 // Christ, "Թվական 413 (964)"
 function tocLabel(c) {
   if (!c.year) {
-    return (c.kind || t("r.chapter")) + " " + c.n;
+    // an English text's chapters in its own digits
+    const n = textLang(R.opening) === "en"
+      ? armNumber(c.n) || c.n : c.n;
+    return (c.kind || t("r.chapter")) + " " + n;
   }
   const year = (y) => y > 0 ? y : t("r.bc", 1 - y);
   const ad = c.ad == null ? ""
@@ -65,6 +68,19 @@ function tocLabel(c) {
       + (c.ad_end == null ? "" : " - " + year(c.ad_end))
       + ")";
   return t("r.year") + " " + c.n + ad;
+}
+
+// the value of a number in Armenian letters (Ա 1,
+// ԺԲ 12, ՃԻԵ 125), or 0 if it is not one
+const ARM_DIGITS = "ԱԲԳԴԵԶԷԸԹԺԻԼԽԾԿՀՁՂՃՄՅՆՇՈՉՊՋՌ";
+function armNumber(s) {
+  let n = 0;
+  for (const ch of String(s || "")) {
+    const i = ARM_DIGITS.indexOf(ch);
+    if (i < 0) return 0;
+    n += (i % 9 + 1) * 10 ** Math.floor(i / 9);
+  }
+  return n;
 }
 
 function showContents() {

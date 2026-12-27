@@ -1647,3 +1647,34 @@ def test_pages_are_paths_not_hashes():
     # check-pages.js opens old links on purpose (OLD)
     mem = web.ROOT / "scripts" / "measure-memory.js"
     assert '"#/' not in mem.read_text()
+
+
+def test_arm_number():
+    # Armenian letter numbers, for the chapters of
+    # an English text in the Contents (js/part.js)
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("no node")
+    src = (web.WEB_DIR / "js" / "part.js").read_text(
+        "utf-8"
+    )
+    start = src.index("const ARM_DIGITS")
+    end = src.index("function showContents")
+    js = (
+        src[start:end]
+        + "console.log(JSON.stringify(['Ա', 'ԺԲ',"
+        " 'ՃԻԵ', 'ՃՁԸ', 'Ռ', 'x', ''].map(armNumber)))"
+    )
+    out = subprocess.run(
+        [node, "-e", js], capture_output=True, text=True
+    )
+    assert out.returncode == 0, out.stderr
+    assert json.loads(out.stdout) == [
+        1,
+        12,
+        125,
+        188,
+        1000,
+        0,
+        0,
+    ]

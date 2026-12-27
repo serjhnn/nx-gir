@@ -1,12 +1,16 @@
 # More translation languages: English first
 
-Status: steps 1-4 done. Part 1 of the Summer Volume is
+Status: steps 1-5 done. Part 1 of the Summer Volume is
 translated into English in full
 (`books/english/grigor-tatevatsi/3-amaran-hator/01.txt`,
 1222 lines, the check passes; `machine`, Claude Opus
 5.5, in `books/TRANSLATIONS.tsv`). Names and terms:
-`notes/english-names.tsv`. Next: step 5 (the site, a
-line in `features/`, limits) and the owner's reading.
+`notes/english-names.tsv`. Step 5: a Features entry
+(three languages), a Timeline line, a limits record
+(`notes/limits.md`), and the Contents of an English
+part number its chapters 1, 2, 3 (`armNumber()` in
+`js/part.js`). Next: the owner's reading, then
+`main`.
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar
@@ -17,9 +21,6 @@ numerals of chapters kept in the marks `(Գլուխ Ա)`.
 
 The English text has a Latin face like each book
 font (`--book-en`, `web/fonts/README.md`).
-
-Open, for step 5: the Contents label an English
-chapter "Chapter Ա" (its number as in the Grabar).
 
 Screens: `notes/screens-english/` (phone, 390 px, and
 one desktop; a mock drawn over the real reader, the

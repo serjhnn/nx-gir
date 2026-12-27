@@ -196,7 +196,10 @@ static site.
   (`view.beside`, saved as `beside`, else the
   Grabar beside a translation, else the
   translation in `LANG`). Screens:
-  `notes/screens-english/`
+  `notes/screens-english/`. The Contents of an
+  English part number its chapters in digits
+  (`armNumber()` in `js/part.js`, from the Armenian
+  letters of the `(Գլուխ Ա)` marks)
 - Glass panels: the floating bars and panels of a
   phone or tablet (tab bar, top bar, search box,
   language and More sheets, the status-bar strip)

@@ -6,6 +6,10 @@ What Նախագիր can do today. Everything works in the browser, on a phone or
 
 Open a translated part and a switch in the toolbar, Grabar | Modern Armenian | Both, lets you read one version alone or both: the Grabar original and its modern Armenian translation line by line, each line next to its pair. A part opens in one version; the choice is kept. On a wide screen the two can stand in columns or each line under its pair.
 
+## English translations, and three versions side by side
+
+Some parts now have an English translation too, made from the Grabar: the first is part 1 of Grigor Tatevatsi's Summer Volume. For a part with three versions the toolbar has One language | Parallel and two lists: Read in, the version you read, and Beside, the one next to it in Parallel; ⇆ swaps them. The English text is set in a Latin font that matches the book font you chose.
+
 ## A Syriac book, right to left
 
 The Library has one book that is not Armenian: the Syriac Chronicle of Edessa (6th century). Its lines read right to left, in an Estrangela font of the site's own, beside a modern Armenian translation line by line, and its Contents list the chronicle's years.
