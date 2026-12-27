@@ -20,8 +20,10 @@ lines, ԳԼՈՒԽ ԼԱ-Խ, sermons 31-40, the check passes;
 41-50, the check passes; `machine`). Part 7 too (`07.txt`, 961 lines, ԳԼՈՒԽ ԾԱ-Կ, sermons
 51-60, the check passes; `machine`). Part 8 too (`08.txt`, 1126 lines, ԳԼՈՒԽ ԿԱ-Հ, sermons
 61-70, the check passes; `machine`). Part 9 too (`09.txt`, 669 lines, ԳԼՈՒԽ ՀԱ-ՀԵ, sermons
-71-75, the check passes; `machine`). Next: the
-owner's reading, then `main`; then part 10.
+71-75, the check passes; `machine`). Part 10 too (`10.txt`, 823 lines, ԳԼՈՒԽ ՀԶ-Ձ, sermons
+76-80, the check passes; `machine`). That
+completes parts 6-10. Next: the owner's reading,
+then `main`.
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar
@@ -215,6 +217,18 @@ repentance):
   of sermon 72 ends in a cut word ("for ev.").
 - Terms: «գէջ» "foul", «Լաքիսա» "Lachish"; the
   numeral Գ as "3".
+
+Choices made in part 10 (sermons 76-80: repentance,
+compunction, confession):
+
+- Slips kept: the sermon opening mid-sentence at
+  line 416 ("of avarice: he leaves...") and line 422
+  ("and in age or time"), the doubled line "But the
+  wife and his children the grave", the stray `*`.
+- «քահանայ» (priest) is explained as "atoner"
+  (քաւիչ); the Armenian word is not shown, only
+  "the Armenian word for priest".
+- Numerals as digits: "3 kinds", "the 7 senses".
 
 The English text has a Latin face like each book
 font (`--book-en`, `web/fonts/README.md`).
