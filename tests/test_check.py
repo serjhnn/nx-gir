@@ -70,6 +70,16 @@ def test_each_problem_names_its_line():
     assert "Armenian left in the text, at line 8" in text
 
 
+def test_a_mark_in_capitals_is_locked():
+    assert nc.locked("(ԳԼՈՒԽ Ի)")
+    assert not nc.locked("(Գլուխ Ի)")
+    g = GRABAR + ["(ԳԼՈՒԽ Ի)"]
+    r = nc.check(g, ENGLISH + ["(ԳԼՈՒԽ Ի)"], "en")
+    assert nc.ok(r), r
+    r = nc.check(g, ENGLISH + ["(Chapter 20)"], "en")
+    assert r["locked"] == 11
+
+
 def test_a_line_too_many():
     r = nc.check(GRABAR, ENGLISH + ["More."], "en")
     assert not r["lines_ok"]

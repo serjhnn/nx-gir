@@ -12,9 +12,13 @@ import re
 from nxgir_reader import NUMBER_RE, contents
 
 # a line copied as it is: a section mark ([Ա]) or a
-# group of chapters (ԳԼՈՒԽ Ա-Ե); as in
-# benchmark/score.py
-LOCKED_RE = re.compile(r"^(?:\[.*\]|ԳԼՈՒԽ.*)$")
+# group of chapters (ԳԼՈՒԽ Ա-Ե), as in
+# benchmark/score.py; and a chapter's mark in
+# capitals, (ԳԼՈՒԽ Ի), which the Contents does not
+# read (Ամառան հատոր, part 3, line 1327)
+LOCKED_RE = re.compile(
+    r"^(?:\[.*\]|ԳԼՈՒԽ.*|\(ԳԼՈՒԽ [^)]*\))$"
+)
 # the end of a sentence in English: . ? ! (or : before
 # a quotation on the next line) and what may close it
 EN_END_RE = re.compile(r"[.?!…:][)\]\"'’”]*$")
