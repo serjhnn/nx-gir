@@ -231,14 +231,19 @@ function sideSwitch(folder, sides) {
     role: "group", "data-side": top,
     "aria-label": t("vol.side") },
   h("span", { class: "thumb", "aria-hidden": "true" }));
-  for (const to of sides) {
+  // the thumb's place: --i of --n halves, thirds...
+  const at = (i) => box.style.setProperty("--i", i);
+  box.style.setProperty("--n", sides.length);
+  for (const [i, to] of sides.entries()) {
     const side = to.split("/")[0];
     const b = h("button", { type: "button",
       "aria-pressed": String(side === top) },
     t("shelf." + side));
+    if (side === top) at(i);
     b.addEventListener("click", () => {
       if (side === top) return;
       box.dataset.side = side;
+      at(i);
       for (const o of box.querySelectorAll("button")) {
         o.setAttribute("aria-pressed",
           String(o === b));
