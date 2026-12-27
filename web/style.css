@@ -7636,7 +7636,8 @@ body.home .search-wrap {
   /* an open menu of the bar is over all of them */
   body.home .bar:has(.theme-list:not([hidden]),
     .acc-list:not([hidden]),
-    .menu-panel:not([hidden])) {
+    .menu-panel:not([hidden]),
+    .lang-globe[aria-expanded="true"]) {
     z-index: 30;
   }
   /* as wide as the text of main under it, centred
