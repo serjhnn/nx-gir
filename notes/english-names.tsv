@@ -1,0 +1,27 @@
+# The English forms of names and terms in the English
+# translations (books/english/), so that every part
+# uses the same ones (TRANSLATION_GUIDE.md, English).
+#
+# armenian<TAB>english<TAB>source
+#
+#   armenian  the name as the modern Armenian
+#             version has it (its Grabar forms vary)
+#   english   the form to use
+#   source    where it comes from: the English
+#             Wikipedia article (its title), or
+#             "translit" (no English form found:
+#             transliterated), or "term" (a word
+#             kept or translated so, see the note)
+#
+Գրիգոր Տաթևացի	Gregory of Tatev	https://en.wikipedia.org/wiki/Gregory_of_Tatev
+Գրիգոր Եռամեծ	Gregory the Thrice-Great	term: Եռամեծ, his epithet, translated; not on Wikipedia
+Հովհաննես Որոտնեցի	John of Vorotan	https://en.wikipedia.org/wiki/Gregory_of_Tatev (the name of his teacher there; no article)
+Աքիտոփել	Ahitophel	https://en.wikipedia.org/wiki/Ahitophel
+Դավիթ	David	https://en.wikipedia.org/wiki/David
+Սողոմոն	Solomon	https://en.wikipedia.org/wiki/Solomon
+Մովսես	Moses	https://en.wikipedia.org/wiki/Moses
+Եսայի	Isaiah	https://en.wikipedia.org/wiki/Isaiah
+Ադամ	Adam	https://en.wikipedia.org/wiki/Adam
+Ամառան հատոր	the Summer Volume	term: the book's name, translated
+վարդապետ	vardapet	https://en.wikipedia.org/wiki/Vardapet
+Սաղմ.	Ps.	term: books of the Bible in English short forms, the numbers as the Armenian edition has them (Ps. 118:35)

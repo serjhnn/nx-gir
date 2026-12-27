@@ -1,8 +1,17 @@
 # More translation languages: English first
 
-Status: steps 1 and 2 done (the code for any number
-of translations, the reader's switch); no English
-text yet.
+Status: steps 1-3 done (the code for any number of
+translations, the reader's switch, the guide's
+section 10 and `scripts/check-translation.py`); the
+first chunk of part 1 (lines 1-142, the preface and
+sermon Ա) is in `notes/english-trial/`, for the
+owner to read before the rest.
+
+Open, for step 5: the English text is drawn in the
+Armenian book font (its Latin letters, colons and
+digits look odd beside the Grabar); a Latin font for
+`lang="en"` text. The Contents label an English
+chapter "Chapter Ա" (its number as in the Grabar).
 Screens: `notes/screens-english/` (phone, 390 px, and
 one desktop; a mock drawn over the real reader, the
 lists are the reader's own `listPick()` styles).

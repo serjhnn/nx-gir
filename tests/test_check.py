@@ -1,0 +1,121 @@
+"""The check of a translation (nxgir_check.py,
+scripts/check-translation.py)."""
+
+import subprocess
+import sys
+from pathlib import Path
+
+import nxgir_check as nc
+
+ROOT = Path(__file__).resolve().parent.parent
+SCRIPT = ROOT / "scripts" / "check-translation.py"
+
+GRABAR = [
+    "Գիրք · 1/2",
+    "",
+    "ԳԼՈՒԽ Ա-Բ",
+    "",
+    "Քարոզ ի բանն որ ասէ (Գլուխ. Ա)",
+    "",
+    "Երկու են ճանապարհք մարդկան։",
+    "Որպէս ասէ (Տէր) մարգարէն։",
+    "[Բ]",
+    "Իսկ չարն եկամուտ է։",
+]
+ENGLISH = [
+    "Book · 1/2",
+    "",
+    "ԳԼՈՒԽ Ա-Բ",
+    "",
+    "A sermon on the word that says (Գլուխ Ա)",
+    "",
+    "The ways of men are two.",
+    "As the prophet says (Lord).",
+    "[Բ]",
+    "But evil came from outside.",
+]
+
+
+def test_a_good_english_translation():
+    r = nc.check(GRABAR, ENGLISH, "en")
+    assert nc.ok(r), r
+    assert r["lines"] == "10 of 10"
+    assert r["contents"] is True
+    assert nc.report(r)[-1] == "OK"
+
+
+def test_a_part_not_yet_finished():
+    r = nc.check(GRABAR, ENGLISH[:7], "en")
+    assert nc.ok(r), r
+    assert r["lines"] == "7 of 10"
+
+
+def test_each_problem_names_its_line():
+    bad = list(ENGLISH)
+    bad[1] = "x"  # a blank line lost
+    bad[2] = "CHAPTERS 1-2"  # a locked line
+    bad[4] = "A sermon (Chapter 1)"  # the mark
+    bad[6] = "The ways are «two»"  # marks, no end
+    bad[7] = "As the մարգարէ says."  # Armenian
+    r = nc.check(GRABAR, bad, "en")
+    assert not nc.ok(r)
+    assert r["blank"] == 2
+    assert r["locked"] == 3
+    assert r["chapter"] == 5
+    assert r["marks"] == 7
+    assert r["no_end"] == 7
+    assert r["armenian"] == 8
+    text = "\n".join(nc.report(r))
+    assert "PROBLEMS:" in text
+    assert "Armenian left in the text, at line 8" in text
+
+
+def test_a_line_too_many():
+    r = nc.check(GRABAR, ENGLISH + ["More."], "en")
+    assert not r["lines_ok"]
+    assert not nc.ok(r)
+
+
+def test_modern_armenian_rules():
+    hy = [
+        "Գիրք · 1/2",
+        "",
+        "ԳԼՈՒԽ Ա-Բ",
+        "",
+        "Քարոզ այն խոսքի մասին (Գլուխ Ա)",
+        "",
+        "Մարդկանց ճանապարհները երկուսն են։",
+        "Ինչպես ասում է (Տերը) մարգարեն։",
+        "[Բ]",
+        "Իսկ չարը եկամուտ է։",
+    ]
+    assert nc.ok(nc.check(GRABAR, hy, "hy"))
+    hy[6] = "Եւ two ճանապարհ"
+    r = nc.check(GRABAR, hy, "hy")
+    assert r["old_spelling"] == r["latin"] == 7
+    assert r["no_end"] == 7
+
+
+def test_lang_of():
+    assert nc.lang_of("books/english/a/01.txt") == "en"
+    assert nc.lang_of("books/ashkharhabar/a/01.txt") == "hy"
+
+
+def test_the_script(tmp_path):
+    g = tmp_path / "g.txt"
+    t = tmp_path / "english" / "t.txt"
+    t.parent.mkdir()
+    g.write_text("\n".join(GRABAR) + "\n", "utf-8")
+    t.write_text("\n".join(ENGLISH) + "\n", "utf-8")
+    run = [sys.executable, str(SCRIPT), str(g), str(t)]
+    res = subprocess.run(
+        run, capture_output=True, text=True
+    )
+    assert res.returncode == 0, res.stdout + res.stderr
+    assert res.stdout.rstrip().endswith("OK")
+    t.write_text("\n".join(ENGLISH[:-1]) + "\nX\n", "utf-8")
+    res = subprocess.run(
+        run, capture_output=True, text=True
+    )
+    assert res.returncode == 1
+    assert "sentence lost its end, at line 10" in res.stdout
