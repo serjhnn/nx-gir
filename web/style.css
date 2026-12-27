@@ -7777,6 +7777,14 @@ body.home .search-wrap {
     border-radius: 12px;
     box-shadow: var(--panel-glow);
   }
+  /* on a paper too: the paper's own rule above
+     takes their background away, for the bars
+     that lie flat on a wide screen */
+  :root[data-paper] body.home .bar,
+  :root[data-paper] .tools,
+  :root[data-paper] .lib-tabs {
+    background: var(--panel-bg);
+  }
   /* scrolled: no extra line under the floating bar */
   .scrolled body.home .bar {
     box-shadow: var(--panel-glow);
