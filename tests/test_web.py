@@ -445,10 +445,13 @@ def test_fonts_match_app_js():
     # each one's sample in the font panel
     for f in fonts:
         assert f'.font-sample[data-font="{f}"]' in css, f
-    # and the CSS default is that font
+    # and the CSS default is that font, its Latin
+    # letters in Libre Baskerville
     root = css[css.index(":root {") :]
     book = root[root.index("--book:") :]
-    assert book.split(",")[0].endswith('"nx Arian Grqi"')
+    names = book.split(",")
+    assert names[0].endswith('"nx Libre Baskerville"')
+    assert names[1].strip() == '"nx Arian Grqi"'
 
 
 def test_bolorgir_font():
