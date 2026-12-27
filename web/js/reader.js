@@ -1124,9 +1124,9 @@ async function setBeside(top) {
   setView({ beside: top });
 }
 
-// One language | Parallel, and two lists, in one
-// row: the version read (Read in, a page of its
-// own) and the one beside it (Beside, only in Parallel: greyed
+// One language | Parallel, and two lists: the
+// version read (Read in, a page of its own) and the
+// one beside it (Beside, only in Parallel: greyed
 // in One language); in Beside the one read is
 // greyed; ⇆ swaps the two (notes/translations-
 // english.md)
@@ -1138,15 +1138,10 @@ function langRow() {
   const par = view.parallel;
   const seg = h("div", { class: "read-side",
     role: "group", "aria-label": t("vol.side") });
-  // icons, with their names on a wide screen
-  for (const [on, name, ic] of [
-    [false, t("r.one"), "column"],
-    [true, t("r.parallel"), "columns"]]) {
+  for (const [on, name] of [[false, t("r.one")],
+    [true, t("r.parallel")]]) {
     const b = h("button", { type: "button",
-      "aria-pressed": String(on === par),
-      "aria-label": name, title: name },
-    icon(ICONS[ic]),
-    h("span", { class: "seg-name" }, name));
+      "aria-pressed": String(on === par) }, name);
     b.addEventListener("click", () => {
       if (on !== view.parallel) {
         setView({ parallel: on });

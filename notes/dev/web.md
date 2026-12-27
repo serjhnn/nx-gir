@@ -186,10 +186,8 @@ static site.
   the reader is at (`?line=`). `fit()` leaves the row
   out of its measure. A part with two versions or
   more beside it (`R.others`, from `data.parallel`)
-  has instead `langRow()`, in one row under the
-  buttons: One language | Parallel (two icons, with
-  their words on a wide screen) and two `listPick()`
-  lists, each as wide as its name, Read in (another
+  has instead `langRow()`: One language | Parallel
+  and two `listPick()` lists, Read in (another
   version is its own page, `readVersion()`) and
   Beside (`setBeside()`, greyed in One language; the
   version read greyed in it), ⇆ between them swaps

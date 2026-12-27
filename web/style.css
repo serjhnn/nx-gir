@@ -5008,57 +5008,31 @@ body.reading:not(.peek):not(.bars-fixed)
 }
 
 /* with three versions or more (langRow()): the
-   switch One language | Parallel as two icons,
-   then the two lists (Read in, ⇆, Beside), all in
-   one row under the buttons; on a wide screen the
-   switch has its words too */
+   switch One language | Parallel, and under it the
+   two lists side by side (Read in, ⇆, Beside); on
+   a wide screen all in one row */
 .tools .read-langs {
-  flex-wrap: nowrap;
+  flex-direction: column;
   align-items: center;
-  gap: 4px;
-}
-
-.read-langs .read-side {
-  flex: none;
-}
-
-.read-langs .read-side button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.3rem 0.45rem;
-}
-
-.read-langs .read-side svg {
-  width: 16px;
-  height: 16px;
-}
-
-.read-langs .seg-name {
-  display: none;
+  gap: 6px;
 }
 
 .read-langs .lang-picks {
   display: flex;
-  flex: 1 1 auto;
   align-items: center;
+  justify-content: center;
   gap: 4px;
-  min-width: 0;
+  width: 100%;
 }
 
-/* as wide as its name, a long one shrinking first */
 .lang-picks .font-menu {
-  flex: 1 1 auto;
-  min-width: 0;
+  flex: 1 1 0;
+  max-width: 12rem;
 }
 
 .lang-picks .font-pick {
   width: 100%;
   max-width: none;
-  padding-left: 8px;
-  padding-right: 22px;
-  background-position: right 12px center,
-    right 7px center;
 }
 
 /* the list of the first under it, from its left */
@@ -5071,18 +5045,8 @@ body.reading:not(.peek):not(.bars-fixed)
   width: min(16rem, calc(100vw - 32px));
 }
 
-/* ⇆: narrow, no ring, so the names have room */
 .lang-picks .lang-swap {
   flex: none;
-  width: 26px;
-  min-width: 0;
-  padding: 0;
-  border-color: transparent;
-  background: transparent;
-}
-
-.lang-picks .font-pick .font-name {
-  font-size: 0.8rem;
 }
 
 .lang-picks .lang-swap:disabled {
@@ -5092,16 +5056,12 @@ body.reading:not(.peek):not(.bars-fixed)
 
 @media (min-width: 45rem) {
   .wide .tools .read-langs {
-    justify-content: center;
+    flex-direction: row;
     gap: 12px;
   }
 
-  .wide .read-langs .seg-name {
-    display: inline;
-  }
-
   .wide .read-langs .lang-picks {
-    flex: none;
+    width: auto;
   }
 
   .wide .lang-picks .font-menu {
