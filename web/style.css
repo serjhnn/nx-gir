@@ -10248,11 +10248,11 @@ html.chat-new .tabbar [data-tab="more"]::after {
   }
 
   .read-langs.one-row .lang-picks .font-pick {
-    padding-left: 0.4rem;
-    padding-right: 1rem;
+    padding-left: 0.5rem;
+    padding-right: 1.5rem;
     font-size: 0.74rem;
-    background-position: right 9px center,
-      right 5px center;
+    background-position: right 12px center,
+      right 7px center;
   }
 }
 
