@@ -10257,13 +10257,16 @@ html.chat-new .tabbar [data-tab="more"]::after {
 }
 
 @media (max-width: 30rem) {
-  /* share by the length of the names */
-  .read-langs.one-row .lang-picks .font-menu {
-    flex: 1 1 auto;
+  /* as wide as the names, shrinking only when the
+     row is tight */
+  .read-langs.one-row .lang-picks {
+    flex: 0 1 auto;
+    min-width: 0;
   }
 
-  .read-langs.one-row .lang-picks .lang-read {
-    flex-grow: 2;
+  .read-langs.one-row .lang-picks .font-menu {
+    flex: 0 1 auto;
+    width: auto;
   }
 
   .read-langs.one-row .lang-swap {
