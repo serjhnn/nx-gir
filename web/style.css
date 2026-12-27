@@ -8305,9 +8305,14 @@ body.home .search-wrap {
   align-items: center;
 }
 
-.acc-btn {
+/* the bar's three buttons: circles of one size, at
+   any width and text size */
+.acc-btn,
+.bar #theme,
+.bar .lang-globe {
   justify-content: center;
   width: 2.3rem;
+  min-width: 0;
   height: 2.3rem;
   padding: 0;
 }
