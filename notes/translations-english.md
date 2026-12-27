@@ -17,8 +17,9 @@ the check passes; `machine`). Part 4 too (`04.txt`,
 passes; `machine`). Part 5 too (`05.txt`, 1516
 lines, ԳԼՈՒԽ ԼԱ-Խ, sermons 31-40, the check passes;
 `machine`). Part 6 too (`06.txt`, 994 lines, ԳԼՈՒԽ ԽԱ-Ծ, sermons
-41-50, the check passes; `machine`). Next: the
-owner's reading, then `main`; then part 7.
+41-50, the check passes; `machine`). Part 7 too (`07.txt`, 961 lines, ԳԼՈՒԽ ԾԱ-Կ, sermons
+51-60, the check passes; `machine`). Next: the
+owner's reading, then `main`; then part 8.
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar
@@ -105,6 +106,17 @@ translated as it stands):
 - Lines 363 and 869 begin with `*` in the Grabar:
   kept.
 - No model in its `TRANSLATIONS.tsv` line, as part 3.
+
+Choices made in part 7 (sermons 51-60: mortal and
+pardonable sin, the tongue, anger, patience, laughter):
+
+- Lines split or ended to keep the Grabar's `։`: 255,
+  367 and 825 end a sentence the English would have
+  run on.
+- Terms: «մաճլիս» "assembly hall", «շարաբխանէ»
+  "tavern", «նարտ» "backgammon", «կաթողիկէն» "the
+  catholic epistle"; Bible books in short forms
+  (Ps., Wis., Prov., Gen., Ex., Eph., Mal.).
 
 Choices made in part 5 (sermons 31-40: wronging, the
 seven sacraments, ordination, the priesthood, monks),
