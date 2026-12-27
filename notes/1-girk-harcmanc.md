@@ -8,42 +8,39 @@ method is in `TRANSLATION_GUIDE.md`.
 
 ## How to do the next part
 
-Parts 1 to 4 are done. To do part 5 (of 12):
+All 12 parts are done: the whole book, as far as the
+Digilib text goes (it ends in part 12, after Պրակ
+ԼԸ). The steps below are kept for a part done again:
 
-1. The Grabar of part 5 is still in Digilib
-   paragraphs (1,597 lines). Cut it into sentences
-   with the script in step 1 of
-   `notes/3-amaran-hator.md`, commit the split on its
-   own, and count the `։` without a space after it.
-   Then look for lines that begin with `՝`, `՞`, `.`
-   or are only `։`: the script cuts after a `։` that
-   another mark follows (`։՝`, `։.`), and splits a
-   run `։։` at the end of a paragraph. In part 4 such
-   bits were joined back to the line before (see
-   `books/SOURCES.md`).
-2. Translate in chunks of about 200 lines into
-   `books/ashkharhabar/.../05.txt`; the title line is
-   `Հարցումների գիրք · 5/12`. Check each chunk with
-   the check of `TRANSLATION_GUIDE.md`. Part 4 ends
-   in the fifth volume (on man), with the thirty ways
-   man is the image of God (Պրակ ԻԸ); part 5 goes on
-   with (Պրակ ԻԹ), the image and the likeness, under
-   the table of contents at lines 1711-1813 of
-   part 4.
+1. If the Grabar of a part is in Digilib paragraphs,
+   cut it into sentences with the script in step 1
+   of `notes/3-amaran-hator.md`, commit the split on
+   its own, and count the `։` without a space after
+   it. Then look for lines that begin with `՝`, `՞`,
+   `.` or are only `։`: the script cuts after a `։`
+   that another mark follows (`։՝`, `։.`), and splits
+   a run `։։` at the end of a paragraph. In part 4
+   such bits were joined back to the line before (see
+   `books/SOURCES.md`). In parts 10 and 11 the lines
+   that are only `Հարց` were kept: they are question
+   markers.
+2. Translate in chunks of about 150 lines into
+   `books/ashkharhabar/.../NN.txt`; the title line is
+   `Հարցումների գիրք · N/12`. Check each chunk with
+   the check of `TRANSLATION_GUIDE.md`.
 3. Keep every `(Պրակ X)` line as it is (the letter in
-   a capital, `(Պրակ բ)` becomes `(Պրակ Բ)`) and
-   translate its topic: the Contents lists these
-   headings with their topics, and the check of the
-   guide compares the two lists. A `Գլուխ X` line is
-   copied as it is (`Գլուխ ԺԴ ի մեծ ցանկէն` too).
+   a capital) and translate its topic: the Contents
+   lists these headings with their topics, and the
+   check of the guide compares the two lists. A
+   `Գլուխ X` line is copied as it is (`Գլուխ ԺԴ ի
+   մեծ ցանկէն` too).
 4. Doubtful lines get a trailing ` *`, as in parts 1
-   to 4; every other line of a sentence ends with
-   `։`. A line that is a heading with a full stop
-   in the Grabar (`Հարցումն առաջին.`) may end with
+   to 5; every other line of a sentence ends with
    `։`.
-5. Watch for `թէպէտ` standing alone where a number
-   is meant: in part 4 it is the letter Թ (nine) read
-   as a word by the OCR.
+5. Add « » only where the Grabar line has them; the
+   check counts the added marks (`extra_marks`).
+   A quoted word in the notes of a line (`Որ է`)
+   keeps no marks if the Grabar has none.
 6. Records: this file, `books/SOURCES.md`,
    `books/TRANSLATIONS.tsv`, `timeline.tsv`.
 
@@ -374,3 +371,501 @@ Notes on the text and choices:
   end with `.`, `,` or nothing, as in the Grabar
   (1066, 1224, 1267, 1617, 2386, 3013, 3322, 3533,
   3789, 3865).
+
+## Part 5
+
+Translated 2026-12-23 by Claude, status `machine`.
+The Grabar was cut into sentences first (1,597
+Digilib lines became 3,825; no `։` without a space
+after it, see `books/SOURCES.md`). 3,825 lines on both
+sides, blank lines in the same places, `Contents`
+identical (45 entries, with `Գլուխ ԺԸ`, `ԺԹ`, `Ի`).
+The title line is `Հարցումների գիրք · 5/12`.
+
+What it covers (line numbers in both files):
+
+- 3-589 (Պրակ ԻԹ-Խ): the fifth volume, on man: the
+  image and the likeness, man's properties, woman,
+  Adam's commandment, the twelve gifts, the ten
+  steps of the fall, the skin garment. 590 closes
+  the volume (`Կատարումն Հինգերորդ Մատենի`).
+- 591-823: the table of contents of the sixth
+  volume, on the five books of Moses.
+- 824-2687 (Պրակ Ա-ԻԱ): Genesis: Abel, Enoch, the
+  ages, the ark, the languages (`ՀԲ`), the
+  forefathers, Melchizedek, Lot, Abraham and Isaac,
+  Rachel, Joseph, the lion, the bonds, the eternal
+  mountains.
+- 2688-3127 (Պրակ ԻԲ): Job: his sons, the seven
+  trials, the dunghill and the potsherd, the five
+  weapons against Satan, why the friends opposed
+  him, his years, Job as a type of Adam and of
+  Christ, the land of Uz.
+- 3128-3638 (Պրակ ԻԳ-ԻԷ): Exodus: Moses and Christ
+  in thirty ways, the burning bush, the signs, the
+  ten plagues, the magicians, the hardened heart,
+  the spoiling of the Egyptians.
+- 3639-3711 (Պրակ ԻԸ): the years of the bondage, the
+  date of the Exodus, the crossing of the sea, the
+  pillar of light, the bones of Joseph.
+- 3712-3825 (Պրակ ԻԹ): the manna, as a type of the
+  name of God and of the body of Christ.
+
+Notes on the source and the translation:
+
+- Digilib 655-656 (Grabar): an OCR break in the middle
+  of a sentence, `Եւ Մովսէս զի։` then `նչ էր
+  բարձեալ.`; the two lines are translated as two
+  sentences (`Եվ Մովսեսի մասին։` and `Ի՞նչ էր
+  վերցրել...`). The Grabar was not changed.
+- Line 836 begins with a stray `լ `; the line is
+  read as `Յոթ տեսակ ...`.
+- Stray `»` and `&` marks of the OCR stay in the
+  Grabar and are not copied.
+- Numbers written in letters are put in words. The
+  doubtful ones carry a `*`: the `ՀԲ` list of
+  languages, `եճ եւ իե ամաց`, `ԶՃՌՔ`, the years of
+  Job (Ճ, Հ, Ը, ԼԸ, ՄԽԸ), the sums of the years
+  from Adam to the Exodus (3259, 2242, 942, 435,
+  3279, 4259), the 215 and 144 years in Egypt.
+- Slips in the Grabar, translated as they stand: the
+  passage on the years of Job and on Job as a type
+  of Adam and of Christ is written twice in a row
+  (the second time with other spelling and with
+  some letters read differently); both are
+  translated.
+- Lines that end with ` *` (find them with
+  `grep -n ' \*$'`): 89. The check counts them as
+  `no_end`.
+
+## Part 6
+
+Translated 2026-12-23 by Claude, status `machine`.
+The Grabar was cut into sentences first (1,557
+Digilib lines became 3,761; no `։` without a space
+after it, see `books/SOURCES.md`). 3,761 lines on both
+sides, blank lines in the same places, `Contents`
+identical (50 entries, with `Գլուխ ԻԱ`, `ԻԲ`, `ԻԳ`).
+The title line is `Հարցումների գիրք · 6/12`.
+
+What it covers (line numbers in both files):
+
+- 3-785 (Պրակ Լ-ԼԶ): the sixth volume goes on with
+  the ten words of the law, the tabernacle, the
+  ark, the table of the loaves and the altar of
+  incense, the names on the breastplate, the
+  tables of stone, and the shining face of Moses.
+  786 is the locked `Գլուխ ԻԱ`.
+- 788-2145 (Պրակ ԼԷ-ԾԴ): Leviticus: the offerings
+  (the fine flour `նաշիհ`, the oil, the `դորակ`
+  measure), their number and meaning, the new
+  sacrifices, the rights and the blemishes of the
+  priests, the animals, leprosy, the feasts, the
+  gifts, the silver and the plague. 2146 is the
+  locked `Գլուխ ԻԲ`.
+- 2148-3063 (Պրակ ԾԵ-ԿԵ): Numbers: the census and
+  the camp, the priests, the spies, Korah and
+  Dathan, the ashes of the heifer, the rock and the
+  water (ԿԲ), the bronze serpent (ԿԳ), Balaam
+  (ԿԴ), and the vows (ԿԵ, from 2887). 3064 is the
+  locked `Գլուխ ԻԳ`.
+- 3066-3761 (Պրակ ԿԸ-ՀԶ): the Second Law (ԿԸ), the
+  great desert, Moses seeing the land (ԿԹ), the
+  love of God (Հ), bread and the word (ՀԱ), God's
+  benefits (ՀԲ), the prophet's signs (ՀԳ), divorce
+  (ՀԴ), the Law for the Gentiles, blessing and
+  curse (ՀԵ), and what hangs on the tree (ՀԶ).
+  The spoils of war (ԿԶ, 2952) and the cities of
+  refuge (ԿԷ, 3019) come just before 3064.
+
+Notes on the source and the translation:
+
+- Numbers written in letters are put in words. The
+  doubtful ones carry a `*`: the census sums and the
+  counts of the tribes (the line with `ոծ`: the
+  literal reading of the numerals gives 603,650 and
+  not the known 603,550), the 25 nations, the 40 and
+  48 cities, the `ժ`, `իռ` and `բբռ` of the
+  senses near the end.
+- Words kept in Armenian letters, with ` *`:
+  `ապաւառ`, `իմքուֆտ`, `նուարտան`, `ցք`, `րգ`, and
+  the names of the vessels and measures that no
+  dictionary gives. The terms `դորակ` and `նաշիհ`
+  are kept as in the Grabar.
+- Slips in the Grabar, translated as they stand:
+  `Գադան` for `Դադան`; the line `Գլուխն՝ զմիտքն
+  նշանակէ։` (1144) and `Գլուխն նշանակ է մտաց`
+  (2941) are ordinary lines, not locked ones; one
+  line (3710) ends with `՝`; some letters are
+  misread by the OCR.
+- Lines that end with ` *` (find them with
+  `grep -n ' \*$'`): 182. The check counts them as
+  `no_end`.
+
+## Part 7
+
+Translated 2026-12-23 by Claude, status `machine`.
+The Grabar was cut into sentences first (1,209
+Digilib lines became 3,643; two `։` have no space
+after them, see `books/SOURCES.md`). 3,643 lines on
+both sides, blank lines in the same places,
+`Contents` identical (63 entries, with `Գլուխ ԻԴ` to
+`ԻԹ` and `Լ`). The title line is
+`Հարցումների գիրք · 7/12`.
+
+What it covers (line numbers in both files):
+
+- 3-374 (Պրակ ՀԷ-ՁԲ): the end of the sixth volume:
+  the blessing, God's anger, the two testaments, the
+  blessings of Moses, the body of Moses, God's
+  speeches and the names of the Creator (ՁԲ, 361).
+- 375-484: the list of the seventh volume (Joshua,
+  Judges and the four books of Kingdoms). 486 is the
+  locked `Գլուխ ԻԴ`.
+- 487-1016 (Պրակ Ա-Է): Joshua (Ա from 520), the
+  fleece and Samson (Է, 866); 778 is the locked
+  `Գլուխ ԻԵ`.
+- 1017-2229 (Պրակ Ը-ԻԹ): 1 to 4 Kingdoms: Samuel,
+  Saul, Dawid, Solomon, Elijah, Elisha and the
+  captivities (Ը from 1019). Locked lines: `Գլուխ ԻԶ`
+  (1017), `ԻԷ` (1290), `ԻԸ` (1694), `ԻԹ` (2056).
+- 2230-2531 (Պրակ Լ-ԼԵ): the sevens of Daniel
+  (Լ, 2230), the canon of the Bible (ԼԱ, 2262), the
+  counts of the years from Adam to Christ (ԼԳ, 2415;
+  ԼԴ; ԼԵ, 2519). 2530 ends the seventh volume.
+- 2532-3643: the eighth volume, on the Incarnation:
+  the list of its topics (2532-2653); 2654 is the
+  locked `Գլուխ Լ`; then the Preface (2655) and
+  Պրակ Ա-ԺԵ: God is faithful, mercy and justice, the
+  genealogy of the Virgin and Joseph (Գ, 2846), her
+  holiness, the angel's good news, the greeting, her
+  seven words, `Աստվածածին` (Է, 3150), the times of
+  the Incarnation (Ը, 3197), why the Word and not
+  the Father, the birth from the womb, the birth of
+  Christ, the Only Begotten and the First-born,
+  `Հիսուս` (ԺԳ, 3514), the Anointed, and the ways of
+  union (ԺԵ, 3602).
+
+Notes on the source and the translation:
+
+- Numbers written in letters are put in words. The
+  doubtful ones carry a `*`: the Adam-to-the-Armenian
+  era sum `ՐԹՃՀԶ` and `ՏՃԿԹ` are kept in letters;
+  `ՐՃ ԼԸ` (5,138) is read as it stands, while the
+  later sum `ՐՃՂԸ` is 5,198; `ՐՄ ԿԳ` is kept in
+  letters; `ԼՌ` is read as 30,000; `ՍՄ ԽԲ` as 2,242.
+- Slips in the Grabar, translated as they stand:
+  `Զաքար` for `Աքար` (722), `Դադան` for `Դաթան`; the
+  lines about Paul in Acts and Eli are repeated
+  (about lines 790-792); the numbering `Հինգերորդ
+  երրորդ`; `ԻԹ գլուխ Լ համարն` for 4 Kingdoms;
+  the heading `(Պրակ. Թ)` has a dot, kept; two
+  Jeroboams spelled `Րոբովամ` and `Ռոբովամ`
+  (translated Երոբովամ and Ռոբովամ); in the years
+  of the kings the two sums disagree (Solomon
+  reigns 40 years and lives 52 and 70 in two
+  places); `Երկրորդ` stands for `Երրորդ` in the six
+  kinds of birth (the second is repeated, 3445); the
+  `Սողոմոնի` for `Սողոմէ` among the three sisters;
+  the `Ելի`, `Ղևի` of the two genealogies.
+- Words kept or guessed, with ` *`: `գայլախաղ`,
+  `երաստանք`, `խորիսխ`, `գզաթ`, `զրեկանս`,
+  `վակաս`, `ժժ`, `յողոգոմեանն`, `Նաքարկիտ`,
+  `ա՞. Ք ՃԻԹ`, `նավակատիք`, `պրոպատիկ`, `Ռաղմանասար`
+  (the Grabar has a Latin `R` there, written in
+  Armenian letters), and many OCR-damaged lines
+  in the preface of the eighth volume and in the
+  last part (the union).
+- The six words of the acrostic on `Հիսուս` (about
+  line 3560) cannot be kept in Armenian; the six
+  lines are translated, and the initials no longer
+  spell the name.
+- Lines that end with ` *` (find them with
+  `grep -n ' \*$'`): 358. The check counts them as
+  `no_end`.
+
+## Part 8
+
+Translated 2026-12-23 by Claude, status `machine`.
+The Grabar was cut into sentences first (834 Digilib
+lines became 2,810; no `։` lacks a space after it,
+and one line that was only `։` was joined back, see
+`books/SOURCES.md`). 2,810 lines on both sides,
+blank lines in the same places, `Contents` identical
+(26 entries). The title line is
+`Հարցումների գիրք · 8/12`.
+
+What it covers (line numbers in both files):
+
+- 3-523 (Պրակ ԺԶ-ԻԵ): the end of the eighth volume,
+  on the Incarnation: soul and body as the likeness
+  of the union (ԺԶ), the difference, the incomplete
+  age and old age, why male (Ի, 137), the book in
+  hand and the cross on the head, Adam's handwriting,
+  the feast of the Nativity and Theophany, the
+  circumcision and baptism (ԻԵ).
+- 524-971 (Պրակ ԻԶ): the Cross.
+- 972-1155 (Պրակ ԻԷ): the incorruptible body of
+  Christ. 1156-1374 (Պրակ ԻԸ): the hells.
+  1375-1480 (Պրակ ԻԹ): Great Saturday.
+- 1481-1682 (Պրակ Լ): the resurrection.
+  1683-1789 (Պրակ ԼԱ): the ascension. 1790-1982
+  (Պրակ ԼԲ): the coming of the Holy Spirit; 1983
+  ends the eighth volume.
+- 1985-2141: the ninth volume, on the New Law and
+  the Church: the list of its fifty-six topics.
+  2142 is the locked `Գլուխ ԼԱ ի մեծ ցանկէն`.
+- 2148-2810 (Պրակ Ա-Է): the laws and the new
+  blessing (Ա), the Word of God and the many books
+  (Բ, 2193), Christ the head and the foundation of
+  the Church, the one catholic Church and its
+  members (Գ, 2267), the first servants of the Church
+  (Դ, 2397), the two powers (Ե, 2541), the canon,
+  binding and loosing (Զ, 2592), the councils up to
+  the seventh (Է, 2717; 2810 ends it).
+
+Notes on the source and the translation:
+
+- Slips in the Grabar, translated as they stand:
+  `Գ թեւ` (three arms, about line 770) and `Գ
+  կողմն` (about 787) list four items; `Երկրորդ` is
+  repeated (about 1316 and 1318); line 1143 repeats
+  the idea of 1145; the `Եօթներորդ` in the sixth
+  line of the sevens of the Holy Spirit; in the list
+  of the ninth volume the numbers `Երեքտասներորդ`,
+  `Եօթնեւ Ժ`, `Ութեւ Ծ`, `Իննեւ Ծ`, `Քսանեւ`
+  (for 24) are damaged and are read by their place;
+  `Ե երրորդ` and `Ե զատիկ` in the five Passovers.
+- Numbers written in letters are put in words
+  (`ՅԺԸ` as 318, `ՃԾ` as 150, `ԲՃ` as 200, `ՈԼԶ` as
+  636, `ԳՃԿԵ` as 365).
+- Words kept in Armenian letters, because the OCR or
+  the Grabar do not allow a reading: `Անսուաղ`,
+  `թեսըտամեռուկ`, `Գայիսոն`, `Ոչքոր`, `Ռաքոս`,
+  `Ատուր/Թատուր/Գատուր/Սատնատուր`, `Լուսինա`,
+  `Փոտինա`, `Էիա`, `Նսա`, `Փոթամոս`, `վիճիլ`,
+  `գճի`. The line `Վասն Կանանց Հարցումն` (2587)
+  is read as `Կանոնի մասին`.
+- Terms used throughout: `անգոսնելի` as
+  `արհամարհելի`, `անանգոսնելի` as `անարհամարհելի`,
+  `տուտ` as `պոչ`, `ահեակ` as `ձախ`, `պատարագ`
+  stays `պատարագ`.
+- Many lines are OCR-damaged and are translated as
+  well as they can be; they carry ` *`. Lines that
+  end with ` *` (find them with `grep -n ' \*$'`):
+  400. The check counts them as `no_end`.
+
+## Part 9
+
+Translated 2026-12-23 by Claude, status `machine`.
+The Grabar was cut into sentences first (904 Digilib
+lines became 2,864; no `։` lacks a space after it
+and no line is a stray fragment). 2,864 lines on
+both sides, blank lines in the same places,
+`Contents` identical (30 entries). The title line is
+`Հարցումների գիրք · 9/12`.
+
+What it covers (line numbers in both files):
+
+- 3-197 (Պրակ Ը-Թ): the councils of the Armenians,
+  and Peter as the head of the apostles.
+- 198-431 (Պրակ Ժ): why the Armenians are set apart,
+  and the comparison with the Latins, the Syrians
+  and the Greeks. 430 is the locked `Գլուխ ԼԲ ի
+  մեծն ցանկէն`.
+- 432-1073 (Պրակ ԺԲ-Ի): the sins. 1074 is the locked
+  `Գլուխ ԼԳ ի մեծ ցանկէն`.
+- 1076-1760 (Պրակ ԻԱ-ԻԶ): the virtues: faith, hope,
+  love, the four human virtues, the gifts of the
+  Spirit. 1767-2000 (Պրակ ԻԷ-ԻԸ): the beatitudes, and
+  the seven sacraments of the Church (1944 is `Գլուխ
+  ԼԴ Ի մեծ ցանկէն`, copied as it stands).
+- 2004-2203 (Պրակ ԻԹ): baptism. 2205-2235 (Պրակ Լ):
+  confirmation. 2237-2459 (Պրակ ԼԱ): the Eucharist
+  (water in the cup, the one wafer, the sop of
+  Judas, the people's communion).
+- 2461-2575 (Պրակ ԼԲ): repentance. 2577-2640 (Պրակ
+  ԼԳ): the last anointing. 2642-2801 (Պրակ ԼԴ): the
+  orders of the priesthood. 2803-2864 (Պրակ ԼԵ):
+  marriage.
+
+Notes on the source and the translation:
+
+- Slips in the Grabar, translated as they stand:
+  `Է երորդ` (line 5) is read as `յոթ`; line 627
+  says `Ի հրոյ` (fire) for the cold, earthy sadness;
+  `Երկրորդ` is repeated (1442-1443 and 1923); lines
+  1340-1362 are repeated at 1378-1400 and are
+  translated again; `Ղ են պարագայք` (893) is read as
+  six; `Ութներորդ` follows `Վեցերորդ` at 1177, so
+  the seventh is missing; line 1022 has `նախանձն`
+  twice; `Թ երանութիւնք ... ընդ են` (1769) is read
+  as `ըստ էության ութն են`; line 1096 `բարկութեամբ`
+  is put as `բարությամբ` (with `*`); `ԴԶ` (1434) as
+  forty-six; `Քանզի՞` (2324) as `Քանի՞`; the
+  repentance is said to have four parts (`Դ`, 2465)
+  and three are listed; `Վասն բացեալ Պատառին`
+  (2399) is read as `թացեալ`; the Armenian-era year
+  `ՃՀԴ` (line 25) is put as `ՃՀԴ թվականին (725)`
+  (the era plus 551).
+- Numbers written in letters are put in words.
+- Words kept in Armenian letters, because the OCR or
+  the Grabar do not allow a reading: `Գօրտոսակ`,
+  `Կիրակոսակ`, `ուրբաթազեն`, `աղուհաց`,
+  `մաստություն`, `ճիռա`, `եզով`, `Մարկարաու`,
+  `ստանձնովի` and `ձեռքբերովի` (for `յանձնառական`
+  and `մակստացական`), `մաղզմա`, `նափորտ`, `կոպար`,
+  `դորակ`, `նարոտ`, `հոմ`, `բազպան`, `մեսսեդի`.
+- The Frankish `կու` of the baptismal formula (`ես
+  կու մկրտեմ`, 2017-2023, 2213) is kept as it
+  stands. In 2019-2020, 2023 and 2028 the Grabar has
+  no « » and none are added.
+- Many lines are OCR-damaged and are translated as
+  well as they can be; they carry ` *`. Lines that
+  end with ` *` (find them with `grep -n ' \*$'`):
+  169. The check counts them as `no_end`.
+
+## Part 10
+
+Translated 2026-12-23 by Claude, status `machine`.
+The Grabar was cut into sentences first (1,054
+Digilib lines became 3,213; no `։` lacks a space
+after it). 3,213 lines on both sides, blank lines in
+the same places, `Contents` identical (31 entries).
+The title line is `Հարցումների գիրք · 10/12`.
+Lines that end with ` *` (find them with
+`grep -n ' \*$'`): 393. The check counts them as
+`no_end`.
+
+What it covers (line numbers in both files):
+
+- 3-2207 (Պրակ ԼԶ-): the end of the ninth volume's
+  matter: kinship and marriage, then the church
+  building, prayer, the hours, incense, tears, the
+  Trisagion, the hymns (shaṙakans) and their authors,
+  the psalms, the reading of Scripture, the censer,
+  the Sabbath feasts, the fasts, the blessing of the
+  table, the offering (mataɫ) and the blessing rites.
+- 2208-2330: the table of contents of the tenth
+  volume. 2210 is the locked `Գլուխ ԼԶ ի մեծ
+  ցանկէն`.
+- 2333-3213 (Պրակ Ա-Է): the tenth volume on the
+  dress and change of man, illness, the ways,
+  death, the dying, mourning, the funeral rite, the
+  priest's burial, the grave and the second day.
+
+Notes on the source and the translation:
+
+- `(Պրակ. ԼԶ)` at line 3 has a dot. The Contents
+  regex `PRAK_RE` in `scripts/nxgir_reader.py` now
+  accepts `(Պրակ. X)` too (with a test), so the
+  Grabar and the translation give the same list.
+- Slips in the Grabar, translated as they stand:
+  line 1157 has an unmatched « »; 2111-2112 repeat
+  `Երրորդ, զիւղ անոյշ մատուցանեմք։`; 1018 (`Ի Ն եւ
+  Լ ամն`) and 2134 are garbled; 2008-2010 and 2166
+  are Digilib breaks; `մտջեն՞՞՞՞՞` is OCR garbage,
+  read as `մտնեն`; 2243 has the heading `Տասներորդ
+  հատոր`; `Խը` (48) is put as forty-eight; `ԻԱ
+  գլուխն` is read as `քսանմեկերորդ գլխում`; 2549
+  has a stray `»`; 2906 an unmatched « ».
+- The hymn authors' names are kept as in the Grabar.
+- Words kept in Armenian letters because the OCR or
+  the Grabar do not allow a reading: `Ֆարտ`, `ահեակ`,
+  `ջուխտ`, `Հոլաթևյան`.
+
+## Part 11
+
+Translated 2026-12-25 by Claude, status `machine`.
+The Grabar was cut into sentences first (818 Digilib
+lines became 2,672; two `։` lacked a space, after a
+broken OCR character). 2,672 lines on both sides,
+blank lines in the same places, `Contents` identical
+(34 entries). The title line is `Հարցումների գիրք ·
+11/12`. Lines that end with ` *` (find them with
+`grep -n ' \*$'`): 68. The check counts them as
+`no_end`.
+
+What it covers (line numbers in both files):
+
+- 3-160 (Պրակ Ը, Թ): the end of the tenth volume:
+  the third, seventh, thirtieth and yearly days of
+  the dead, the Monday after Easter, the blessing of
+  graves and of houses.
+- 162-437 (`Գլուխ ԼԷ`, Պրակ Ժ, ԺԱ): the souls after
+  death (what they know, whether they pray, how they
+  appear) and their abodes: six opinions, and the
+  right-hand and left-hand tabernacles.
+- 438-665 (Պրակ ԺԲ, ԺԳ): thirty testimonies that the
+  reward comes only at the Judgement, then the
+  opponents' testimonies and the answers.
+- 666-913 (Պրակ ԺԴ, ԺԵ): that there is no purgatory
+  of fire (the Franks' `բերքաթուր`): fifteen proofs,
+  then their arguments and the answers.
+- 915-1090 (`Գլուխ ԼԸ`, Պրակ ԺԶ): Satan bound for a
+  thousand years, the Antichrist (birth, names, the
+  number, his deceits), Gog and Magog, Enoch and
+  Elijah, his reign of three and a half years.
+- 1092-1845 (`Գլուխ ԼԹ`, Պրակ ԺԷ-ԻԸ): the first and
+  second resurrection, the thousand years, the
+  twenty-four elders, the white robe, the palm, the
+  crown, the censer and the harp, the trumpet, the
+  resurrection of the body (all at once, how the
+  soul knows its body, the seeds, the seven
+  adornments, immortality, all members, the age of
+  thirty), what remains after the end, the renewal of
+  creation, the falling stars and the heaven rolled
+  up like a scroll.
+- 1846-2672 (`Գլուխ Խ`, Պրակ ԻԹ-ԼԷ): the Second
+  Coming and its signs, the fire, the Cross and why
+  it does not decay, the Judgement: the hour, the
+  throne, the valley of Jehoshaphat, the judges,
+  those judged, the sentence, the witnesses, the
+  books, the just judgement, eternal punishment, the
+  scales, and how long the Judgement lasts (six
+  hours).
+
+Notes on the source and the translation:
+
+- There is no Պրակ ԻԵ in the Grabar: ԻԴ (1588) is
+  followed by ԻԶ (1697). Both files give the same
+  Contents.
+- Slips in the Grabar, translated as they stand:
+  1074 gives the Antichrist's reign as Ռ երկերիւր Հ
+  եւ Ը (1,278 days); 1360 quotes Romans as
+  Corinthians; repeats at 683 (`ի դժոխս ի դժոխս`),
+  829 (`որ զգեցեալք`), 1032 (`նեռն գտանիցէ`) and
+  2092 (`թէ Քրիստոս`); 647 is only `Ա`; 1608-1610
+  and 2016-2018 are Digilib breaks. « » that do not
+  match are kept as in the Grabar (365, 519, 579,
+  747, 865, 900, 1446, 1887, 2062, 2168, 2469,
+  2666).
+- Readings: `ԻԶ օրս` (1390) read as six days;
+  `ԻԼ դարս` (2660) kept as `ԻԼ`; `ի քարոզին` (966)
+  read as Chorazin; `չորքն` (403) as `չարքն`;
+  `օդիք` as sheep; `Պատ.` and `Պատաս։` kept as the
+  Grabar abbreviates them. All carry ` *`.
+- Words kept in Armenian letters: `բերքաթուր`
+  (purgatorium), the names of the Antichrist
+  (`արնավիմե`, `անթեվիոս`, `տիտան`, the garbled
+  `Դ ղմատերեն`), his father `Ռոմելոե`, and
+  `Հռասիմ`.
+
+## Part 12
+
+Translated 2026-12-25 by Claude, status `machine`.
+The Grabar was cut into sentences first (30 lines
+became 86). 86 lines on both sides, `Contents`
+identical (2 entries). One line ends with ` *` (49).
+
+What it covers: Պրակ ԼԸ, the winepresses of the
+wicked and of the good (Revelation 14), the smoke
+that goes up for ever, why the fire has no end, and
+why the torment has no rest. The Digilib text of the
+book ends here.
+
+Notes: the list of winepresses goes from the third
+to the seventh (29) with no fourth to sixth, and
+line 32 repeats `անապական ճմլեցաւ եւ ետ մեզ
+ուրախարար գինի`: both translated as they stand.
+

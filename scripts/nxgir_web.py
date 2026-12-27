@@ -90,6 +90,7 @@ from nxgir_browse import (
 from nxgir_reader import (
     WORD_RE,
     contents,
+    era_of,
     layout,
     markdown_line,
     note_start,
@@ -120,10 +121,17 @@ TEXT_LANGS = ("ru", "en", "hy")
 # letters, e.g. ps-118-33-37-pustota-i-put
 SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 LANGS = ("en", "hy")
-# a book and its translation: the same path in the
-# other folder, e.g. grabar/bible/x.txt and
+# the folders of translations, beside grabar/, and
+# the language of their text (BCP 47); keep
+# PAGED in web/js/library.js equal to PARALLEL
+TRANSLATIONS = {"ashkharhabar": "hy", "english": "en"}
+# a book and its translations: the same path in each
+# folder, e.g. grabar/bible/x.txt and
 # ashkharhabar/bible/x.txt, read side by side
-PARALLEL = ("grabar", "ashkharhabar")
+PARALLEL = ("grabar", *TRANSLATIONS)
+# the translation the meters count (the Statistics
+# page, the Timeline, the Library's "translated")
+MODERN = "ashkharhabar"
 # the first line of a part of a long book:
 # "title · 2/24" (see fetch-digilib.py)
 PART_RE = re.compile(r"^(.+) · (\d+)/(\d+)$")
@@ -240,6 +248,21 @@ class App:
             and f"{other}/{rest}" in self.paths
         ]
 
+    def translated(self, name):
+        """True for a part of grabar/ with its Modern
+        Armenian translation (MODERN) on the shelf, or
+        a translation with its Grabar: what the meters
+        count."""
+        top, _, rest = name.partition("/")
+        if not rest:
+            return False
+        if top == PARALLEL[0]:
+            return f"{MODERN}/{rest}" in self.paths
+        return (
+            top in TRANSLATIONS
+            and f"{PARALLEL[0]}/{rest}" in self.paths
+        )
+
     def editable(self, name):
         """True for a .md text in interpretations/:
         the only files the web reader may change."""
@@ -305,7 +328,7 @@ def split_words(line):
 def shelf_crumbs(app, folder):
     """The folders above one, as [{label, folder}], and
     its own label: the names in LIBRARY.tsv under
-    grabar/ and ashkharhabar/, else the folder's name."""
+    the PARALLEL folders, else the folder's name."""
     names = read_names(app.library)
     parts = folder.split("/") if folder else []
     labels = []
@@ -429,7 +452,7 @@ def translation(app):
         ):
             continue
         words = words_in(path)
-        done = bool(app.parallel(name))
+        done = app.translated(name)
         out["parts"] += 1
         out["done"] += done
         out["words"] += words
@@ -720,7 +743,7 @@ def status(app):
                 "first": "",
             }
         b = books[folder]
-        if app.parallel(name):
+        if app.translated(name):
             b["done"] += 1
             b["first"] = b["first"] or name
     return [b for b in books.values() if b["done"]]
@@ -851,10 +874,10 @@ def library(app):
                 b["id"]
             ) or kinds.get(group, (None, None))
         b["parts"] += 1
-        other = app.parallel(name)
-        if other:
+        if app.translated(name):
             b["done"] += 1
-            e = tr.find(table, other[0]) or {}
+            other = MODERN + name[len(PARALLEL[0]) :]
+            e = tr.find(table, other) or {}
             b["translated"] = max(
                 b["translated"], e.get("date") or ""
             )
@@ -928,34 +951,228 @@ def book_kinds(app):
 
 # a group heading that is a range: ԳԼՈՒԽ Ա-Ե
 RANGE_RE = re.compile(r"^ԳԼՈՒԽ \S+-\S+$")
-# numbers written out in a heading, as letters
-ORDINALS = {"ԱՌԱՋԻՆ": "Ա"}
+# the letters of Armenian numbers and their values
+NUM_LETTERS = "ԱԲԳԴԵԶԷԸԹԺԻԼԽԾԿՀՁՂՃՄՅՆՇՈՉՊՋՌՍՎՏՐՑՒՓՔ"
+NUM_VALUES = {
+    c: (i % 9 + 1) * 10 ** (i // 9)
+    for i, c in enumerate(NUM_LETTERS)
+}
+# numbers written out in a heading
+ORDINALS = {
+    "ԱՌԱՋԻՆ": 1,
+    "ԱՌԱՋՆԵՐՈՐԴ": 1,
+    "ԵՐԿՐՈՐԴ": 2,
+    "ԵՐՐՈՐԴ": 3,
+    "ՉՈՐՐՈՐԴ": 4,
+    "ՀԻՆԳԵՐՈՐԴ": 5,
+    "ՎԵՑԵՐՈՐԴ": 6,
+    "ԵՕԹՆԵՐՈՐԴ": 7,
+    "ԵՒԹՆԵՐՈՐԴ": 7,
+    "ԵԹՆԵՐՈՐԴ": 7,
+    "ՅՈԹԵՐՈՐԴ": 7,
+    "ՈՒԹԵՐՈՐԴ": 8,
+    "ԻՆՆԵՐՈՐԴ": 9,
+    "ՏԱՍՆԵՐՈՐԴ": 10,
+    "ՄԵՏԱՍԱՆԵՐՈՐԴ": 11,
+    "ԵՐԿՈՏԱՍԱՆԵՐՈՐԴ": 12,
+    "ԵՐԵՔՏԱՍԱՆԵՐՈՐԴ": 13,
+    "ՉՈՐԵՔՏԱՍԱՆԵՐՈՐԴ": 14,
+    "ՀՆԳԵՏԱՍԱՆԵՐՈՐԴ": 15,
+    "ՎԵՑԵՏԱՍԱՆԵՐՈՐԴ": 16,
+    "ԵՒԹՆԵՏԱՍԱՆԵՐՈՐԴ": 17,
+    "ՈՒԹԵՏԱՍԱՆԵՐՈՐԴ": 18,
+    "ԻՆՆԵՏԱՍԱՆԵՐՈՐԴ": 19,
+    "ՔՍԱՆԵՐՈՐԴ": 20,
+}
+# a heading that numbers itself: ԳԼՈՒԽ ԺԱ, ՃԱՌ
+# ՀԻՆԳԵՐՈՐԴ · ..., [ՊՐԱԿՔ Ա], ՊՐԱԿՔՍ ԼԲ, 410
+HEAD_NUM_RE = re.compile(
+    r"^\[?(?:(ԳԼՈՒԽ|ՊՐԱԿՔ|ՃԱՌ|ՏԵՍՈՒԹԻՒՆ)Ս?\s+)?"
+    r"([^\s\].:·]+)[\].:]?(?:\s|$)"
+)
+# Digilib's section marks, in a part with no
+# headings: [12]
+SECTION_MARK_RE = re.compile(r"^\[(\d+)\]$")
+# the longest first line that names a part
+INCIPIT = 60
 
 
-def part_title(entries):
+def num_value(tok):
+    """The value of a number in a heading: Ժէ, 410,
+    ՀԻՆԳԵՐՈՐԴ; None if it is not one."""
+    tok = tok.upper()
+    if tok.isdigit():
+        return int(tok)
+    if tok in ORDINALS:
+        return ORDINALS[tok]
+    if tok and all(c in NUM_VALUES for c in tok):
+        return sum(NUM_VALUES[c] for c in tok)
+    return None
+
+
+def num_letters(v):
+    """A number in Armenian letters: 12 → ԺԲ."""
+    out = ""
+    for k in range(3, -1, -1):
+        d = v // 10**k % 10
+        if d:
+            out += NUM_LETTERS[k * 9 + d - 1]
+    return out
+
+
+def numbered(e):
+    """(word, shown, value) of a heading that has a
+    number, or None: its kind and n, or a number in
+    the heading itself."""
+    tok, word = e.get("n", ""), e.get("kind")
+    if not (tok and e["level"] == 2):
+        m = HEAD_NUM_RE.match(e["title"].upper())
+        if not m or e["level"] > 2:
+            return None
+        bare = m.group(2) == e["title"].strip()
+        if not m.group(1) and not (
+            bare and m.group(2).isdigit()
+        ):
+            return None
+        word, tok = m.group(1), m.group(2)
+    v = num_value(tok)
+    if v is None:
+        return None
+    if tok.isdigit():
+        shown = tok
+    elif tok.upper() in ORDINALS:
+        shown = num_letters(v)
+    else:
+        shown = tok.upper()
+    return (word or "Գլուխ").upper(), shown, v
+
+
+def incipit(lines):
+    """What a part with no headings is named by: the
+    range of its section marks ([1]-[29]), else its
+    first line of words, cut short."""
+    marks = [
+        m.group(1)
+        for m in map(SECTION_MARK_RE.match, lines)
+        if m
+    ]
+    if marks:
+        a, b = marks[0], marks[-1]
+        return f"[{a}]" + (f"-[{b}]" if b != a else "")
+    for line in lines[1:]:
+        line = line.strip()
+        if len(line.split()) < 2:
+            continue
+        if len(line) <= INCIPIT:
+            return line
+        cut = line[:INCIPIT].rpartition(" ")[0]
+        return (cut or line[:INCIPIT]) + "…"
+    return ""
+
+
+# the Armenian era: its year 1 is 552 AD
+ERA = 551
+# a line that dates by it: ի թուականին, ի թուին,
+# թվին
+YEAR_WORD_RE = re.compile(r"թու|թվ", re.IGNORECASE)
+
+
+def is_year(e):
+    """True if a heading's number is a year, as in a
+    chronicle: a heading that is only a number, or
+    one that dates by the era with that number
+    (ի -ՆԱ թուականին, Ի թուին 516), or one
+    contents() marks as a year ("year")."""
+    if e.get("year"):
+        return True
+    title = e["title"].strip()
+    if title.isdigit():
+        return True
+    tok = e.get("n", "")
+    if not tok or not YEAR_WORD_RE.search(title):
+        return False
+    return bool(
+        re.search(
+            rf"(?:^|[\s-]){re.escape(tok)}(?=[\s.:,՝]|$)",
+            title,
+            re.IGNORECASE,
+        )
+    )
+
+
+def part_title(entries, lines=(), modern=False):
     """What a part is named on its book's page: its
     own range heading (ԳԼՈՒԽ Ա-Ե, as in the Ամառան
     հատոր), else the range of its numbered sermons or
     chapters (ԳԼՈՒԽ Ա-Զ; ՊՐԱԿ Բ-Զ for a book of
-    questions), else its first heading, or "" if none
-    (entries: contents())."""
+    questions; ԳԼՈՒԽ Ժ-ԻԹ, Ա-Բ where a new book
+    starts the numbers again; ԹՈՒԱԿԱՆ 410-513
+    (961-1064) for the years of a chronicle), else
+    its first heading, else incipit() of its lines,
+    or "" (entries: contents(); lines: the part's
+    text; modern: a translation, ԹՎԱԿԱՆ)."""
     heads = [e for e in entries if not e.get("start")]
     if not heads:
-        return ""
+        return incipit(lines)
     if RANGE_RE.match(heads[0]["title"]):
         return heads[0]["title"]
     kinds = [e for e in heads if e.get("kind")]
-    use = kinds or [e for e in heads if e["level"] == 2]
-    nums = [e["n"].upper() for e in use if e["n"]]
-    if not nums:
+    pairs = [
+        (e, x) for e in kinds or heads if (x := numbered(e))
+    ]
+    if not pairs:
         return heads[0]["title"]
-    first, last = (
-        ORDINALS.get(n, n) for n in (nums[0], nums[-1])
+    nums = [x for _, x in pairs]
+    # most of its numbers are years: a chronicle
+    years = 2 * sum(is_year(e) for e, _ in pairs) >= len(
+        pairs
     )
-    word = use[0].get("kind", "Գլուխ").upper()
-    return f"{word} {first}" + (
-        f"-{last}" if last != first else ""
+    # a new run where the numbers start again at Ա
+    # (a new book); a lower number that is not Ա is
+    # a slip of the text, read on
+    runs = []
+    for x in nums:
+        new = x[2] == 1 < (runs[-1][-1][2] if runs else 0)
+        if runs and not (new and not years):
+            runs[-1].append(x)
+        else:
+            runs.append([x])
+
+    def ends(run):
+        a, b = run[0], run[-1]
+        if b[2] < a[2]:
+            b = max(run, key=lambda x: x[2])
+        return a, b
+
+    def span(a, b, show=1):
+        if b[show] == a[show]:
+            return str(a[show])
+        return f"{a[show]}-{b[show]}"
+
+    # the era of its years: from the entries' "ad"
+    # (contents() given the book's era), else ERA
+    era = next(
+        (
+            e["ad"] - x[2]
+            for e, x in pairs
+            if e.get("ad") is not None
+        ),
+        ERA,
     )
+    spans = []
+    for a, b in map(ends, runs):
+        r = span(a, b)
+        if years:
+            ad = [(0, x[2] + era) for x in (a, b)]
+            r += f" ({span(*ad)})"
+        # the same chapters again (another edition)
+        if r not in spans:
+            spans.append(r)
+    text = ", ".join(spans)
+    if years:
+        word = "ԹՎԱԿԱՆ" if modern else "ԹՈՒԱԿԱՆ"
+        return f"{word} {text}"
+    return f"{nums[0][0]} {text}"
 
 
 def flat_author(app, top, who):
@@ -988,15 +1205,17 @@ def up_links(app, folder):
 
 
 def volume(app, folder):
-    """The page of a book: a folder under grabar/ or
-    ashkharhabar/ at least two levels deep. {folder,
+    """The page of a book: a folder under one of
+    PARALLEL at least two levels deep. {folder,
     book (its short name in LIBRARY.tsv, or its title,
     or the folder's name), title, up (links to the
-    Library and the author), total, done (parts with a
-    translation), groups}: groups are [{label, parts}],
-    one per sub-folder (label "" for the folder's own
-    files), each part {name, n, title (its first
-    heading, or the book's name for a single file),
+    Library and the author), sides (the book's folder
+    in each of PARALLEL that has parts), total, done
+    (parts with a translation), groups}: groups are
+    [{label, parts}], one per sub-folder (label ""
+    for the folder's own files), each part {name, n,
+    title (part_title(), or the book's name for a
+    single file),
     translated, progress, seen}."""
     folder = folder.strip("/")
     top, _, key = folder.partition("/")
@@ -1022,7 +1241,11 @@ def volume(app, folder):
             book_name = book_name or m.group(1)
             lines = book_text(app, name).splitlines()
             n = int(m.group(2))
-            title = part_title(contents(lines))
+            title = part_title(
+                contents(lines, era=era_of(name)),
+                lines,
+                modern=top == MODERN,
+            )
         else:
             file_key = name.partition("/")[2]
             n = len(groups.get(sub, ())) + 1
@@ -1031,7 +1254,7 @@ def volume(app, folder):
             "name": name,
             "n": n,
             "title": title,
-            "translated": bool(app.parallel(name)),
+            "translated": app.translated(name),
             "progress": st.progress(name),
             "seen": st.books.get(name, {}).get("seen", 0),
         }
@@ -1054,6 +1277,16 @@ def volume(app, folder):
         "up": up,
         # its co-authors, then its author
         "authors": coauthors(app, key),
+        # the book's folders that have parts: grabar/
+        # and its translation, for the page's switch
+        "sides": [
+            f"{side}/{key}"
+            for side in PARALLEL
+            if any(
+                n.startswith(f"{side}/{key}/")
+                for n, _, _ in app.files
+            )
+        ],
         "total": len(rows),
         "done": sum(r["translated"] for r in rows),
         "groups": out,
@@ -1261,7 +1494,9 @@ def book(app, name):
         "editable": app.editable(name),
         "parallel": app.parallel(name),
         "format": md_format(app, name),
-        "contents": contents(text.splitlines()),
+        "contents": contents(
+            text.splitlines(), era=era_of(name)
+        ),
         "credit": credit(app, name),
         "parts": parts(app, name),
         **places(app, name, st, lay),
@@ -1296,7 +1531,11 @@ def parts(app, name):
         return {
             "name": by_n[k],
             "n": k,
-            "title": part_title(contents(lines)),
+            "title": part_title(
+                contents(lines, era=era_of(by_n[k])),
+                lines,
+                modern=by_n[k].startswith(MODERN + "/"),
+            ),
         }
 
     # its short name in LIBRARY.tsv, for grabar/ and

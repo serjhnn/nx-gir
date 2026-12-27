@@ -59,7 +59,10 @@ of `books/SOURCES.md`, which only the translation reads.
 
 - The years: the translation writes the letters as a
   year of the Armenian era (`Հայոց թվագրության ՆԱ
-  թվականին`) without the date after Christ.
+  թվականին`), then the year after Christ in
+  parentheses (`թվականին (952)`, era + 551); none
+  for the two misprinted years of part 1 (lines 46,
+  `ԴՃԻ`, and 349, `ՆՉ`).
 - Names are kept close to the Grabar (`Ջօլե`,
   `Ճօսլին`, `Պաղտին`, `Տանգրի`), not in their usual
   modern forms.

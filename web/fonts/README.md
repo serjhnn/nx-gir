@@ -10,6 +10,7 @@ text of the books only.
 | `noto-*` | Noto Serif Armenian | SIL OFL 1.1, `OFL-noto-serif-armenian.txt` |
 | `garamond-*` | EB Garamond | SIL OFL 1.1, `OFL-eb-garamond.txt` |
 | `oldstandard-*` | Old Standard TT | SIL OFL 1.1, `OFL-old-standard.txt` |
+| `baskerville-*` | Libre Baskerville, Latin letters of the parallel lines when the book font is Arian Grqi | SIL OFL 1.1, `OFL-libre-baskerville.txt` |
 | `arian-grqi-*` | Arian Grqi | Free license of Ruben Hakobyan (Tarumian), `Arian-AMU-license.txt` |
 | `arian-serif-*` | Arian AMU Serif | the same |
 | `faulmann-*` | Faulmann, by Dare-demo Iie (2020) | no license file; fonter.am: "free to download and free to use, personally or commercially" |
@@ -19,6 +20,8 @@ text of the books only.
 | `bolorgir-*` | nxGir Bolorgir, our own, made from Noto Serif Armenian and Noto Serif | SIL OFL 1.1, `OFL-bolorgir.txt` |
 | `dzeragir-*` | nxGir Dzeragir, our own: the letters of a scribe (Walters Ms. W.541, CC0 images) | SIL OFL 1.1, `OFL-dzeragir.txt` |
 | `dzeragirthin-*` | nxGir Dzeragir Thin: the same letters, the strokes thinner | the same, `OFL-dzeragir.txt` |
+| `imfell-english-*`, `imfell-dwpica-*` | IM Fell English and IM Fell DW Pica, the Latin italics only (`@fontsource/im-fell-english`, `@fontsource/im-fell-dw-pica` 6.0.0): the English of a translation in Dzeragir Thin and Dzeragir, not in the font list | SIL OFL 1.1, `OFL-im-fell.txt` |
+| `grenze-*` | Grenze Gotisch, the Latin letters only (`@fontsource/grenze-gotisch` 6.0.1): the English of a translation in Geghagrutyun, not in the font list | SIL OFL 1.1, `OFL-grenze-gotisch.txt` |
 | `noto-syriac-*` | Noto Sans Syriac (Estrangela), the Syriac letters only (`@fontsource/noto-sans-syriac` 5.3.0): for the Syriac book's lines, not in the font list | SIL OFL 1.1, `OFL-noto-sans-syriac.txt` |
 
 The Arian fonts are the .ttf files of
@@ -61,7 +64,9 @@ license lines (checked glyph by glyph), at 40 to 50
 percent of the size. The `.ttf` was 272 KB for Arian
 Grqi, the default book font, and is 97 KB now.
 
-The Noto, EB Garamond and Old Standard files are the
+The Noto, EB Garamond, Old Standard and Libre
+Baskerville (`@fontsource/libre-baskerville` 6.0.1,
+latin and latin-ext, 400, 400 italic and 700) files are the
 woff2 files of the Fontsource npm packages
 (`@fontsource/noto-serif-armenian`,
 `@fontsource/eb-garamond`,
@@ -124,14 +129,21 @@ his ծ, written big, made smaller, as tall as
 his ն, its strokes widened a little. օ and Օ,
 which he never wrote (he writes աւ), are drawn
 with a broad pen in his weight and slant, like the
-marks below. What else he never wrote (ֆ, Latin
-letters) is not in the font; the reader shows it
+marks below. ֆ and Ֆ, which he never wrote
+either, are drawn with his own nib, as the digits
+are (below), in the modern form: an S through
+the stem, a small loop at the top left, the bowl
+at the right on the line, a hook back to the
+left at its foot; ֆ's stem going below the line
+like his փ. What else
+he never wrote (Latin letters) is not in the font; the reader shows it
 in Noto, the next font in the stack. The punctuation he does not give (՝ ՛ ՞
 ՜ , ; « » - ֊ ( ), and : as his ։) is drawn with
 a round pen of his weight and slant
 (`sources/w541/marks/`), so it is as heavy as his
 letters. The digits 0-9 are drawn with his own pen
-by `scripts/render-scan-digits.py`: a broad nib
+by `scripts/render-scan-digits.py` (and ֆ Ֆ): a
+broad nib
 of the size and angle measured on his letters
 (51 by 21 pixels at 120 per x-height, held at 12
 degrees), swept along old-style figures (0 1 2 as
@@ -146,3 +158,15 @@ of its strokes before tracing, keeping a thin core of
 every stroke so hairlines and tail ends stay; the
 widths are the full letters', so the spacing is the
 same.
+
+An English translation (`lang="en"`) has its own
+Latin face beside each book font (`--book-en` in
+`../style.css`, the faces at the end of
+`../fonts.css`): Libre Baskerville with Arian Grqi
+(the same face as for all its Latin letters),
+IM Fell DW Pica Italic with Dzeragir, IM Fell English
+Italic with Dzeragir Thin, Grenze Gotisch with
+Geghagrutyun; the other book fonts have Latin
+letters of their own that match. The IM Fell and
+Grenze files are the woff2 files of their Fontsource
+packages, renamed, as they came.

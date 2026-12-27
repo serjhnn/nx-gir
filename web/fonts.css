@@ -432,15 +432,17 @@
    Walters Ms. W.541 (17th c.), every letter traced
    from the manuscript (scripts/render-scan-font.py);
    Armenian letters only, the rest from Noto; its
-   letters are wide and its capitals tall, so not
-   drawn bigger: it would look bigger than the
-   others at the same size */
+   letters are wide and its small letters tall
+   (0.61 em, Arian Grqi's 0.46), so drawn smaller,
+   to 0.515 em: the height its English (IM Fell,
+   below) is drawn to, so the two match side by
+   side */
 @font-face {
   font-family: "nx Dzeragir";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  size-adjust: 100%;
+  size-adjust: 85%;
   src: url("fonts/dzeragir-400-normal.woff2")
     format("woff2");
 }
@@ -452,7 +454,7 @@
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  size-adjust: 100%;
+  size-adjust: 90%;
   src: url("fonts/dzeragirthin-400-normal.woff2")
     format("woff2");
 }
@@ -469,4 +471,129 @@
     format("woff2");
   unicode-range: U+0307-0308, U+060C, U+0640,
     U+0700-074F, U+200C-200F, U+25CC;
+}
+
+@font-face {
+  font-family: "nx Libre Baskerville";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 90%;
+  src: url("fonts/baskerville-latin-400-normal.woff2")
+    format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153,
+    U+2013-2014, U+2018-201E, U+2026;
+}
+
+@font-face {
+  font-family: "nx Libre Baskerville";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 90%;
+  src: url("fonts/baskerville-latin-400-italic.woff2")
+    format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153,
+    U+2013-2014, U+2018-201E, U+2026;
+}
+
+@font-face {
+  font-family: "nx Libre Baskerville";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 90%;
+  src: url("fonts/baskerville-latin-700-normal.woff2")
+    format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153,
+    U+2013-2014, U+2018-201E, U+2026;
+}
+
+@font-face {
+  font-family: "nx Libre Baskerville";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 90%;
+  src: url("fonts/baskerville-latin-ext-400-normal.woff2")
+    format("woff2");
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-024F,
+    U+1E00-1EFF;
+}
+
+@font-face {
+  font-family: "nx Libre Baskerville";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 90%;
+  src: url("fonts/baskerville-latin-ext-400-italic.woff2")
+    format("woff2");
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-024F,
+    U+1E00-1EFF;
+}
+
+@font-face {
+  font-family: "nx Libre Baskerville";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  size-adjust: 90%;
+  src: url("fonts/baskerville-latin-ext-700-normal.woff2")
+    format("woff2");
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-024F,
+    U+1E00-1EFF;
+}
+
+/* the English of a translation (--book-en in
+   style.css): Latin faces that look like the
+   Armenian ones that have no Latin of their own, or
+   one that does not match. An italic is named as a
+   normal face here, so the text needs no
+   font-style. Arian Grqi: Libre Baskerville, above;
+   Dzeragir: IM Fell DW Pica Italic; Dzeragir Thin:
+   IM Fell English Italic; Geghagrutyun: Grenze
+   Gotisch. The IM Fells are drawn bigger, their
+   small letters to 0.515 em, as high as
+   Dzeragir's */
+
+@font-face {
+  font-family: "nx Dzeragir Latin";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 115%;
+  src: url("fonts/imfell-dwpica-latin-400-italic.woff2")
+    format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153,
+    U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "nx Dzeragir Thin Latin";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  size-adjust: 122%;
+  src: url("fonts/imfell-english-latin-400-italic.woff2")
+    format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153,
+    U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "nx Geghagrutyun Latin";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("fonts/grenze-latin-400-normal.woff2")
+    format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153,
+    U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308,
+    U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+    U+2212, U+2215, U+FEFF, U+FFFD;
 }

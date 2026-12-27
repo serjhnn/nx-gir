@@ -236,6 +236,21 @@ How the files are made:
   sentence-level lines, with blank lines at paragraph
   breaks; one `։` lacked a following space before
   the split (original Digilib line 17, before `Ե`).
+- `2-dzmeran-hator/16.txt` is split into 1,316
+  sentence-level lines, with blank lines at paragraph
+  breaks; one `։` lacked a following space before
+  the split (original Digilib line 38, before `Ե`).
+- `2-dzmeran-hator/17.txt` is split into 1,437
+  sentence-level lines, with blank lines at paragraph
+  breaks; one `։` lacked a following space before
+  the split (original Digilib line 22, before `Ն`).
+- `2-dzmeran-hator/18.txt` is split into 1,432
+  sentence-level lines, with blank lines at paragraph
+  breaks; no `։` lacked a following space. The two
+  indexes at the end (the list of chapters and the
+  alphabetical index, Digilib lines 34–711) keep
+  their lines as they were, one entry to a line,
+  without blank lines between them.
 - `1-girk-harcmanc/01.txt`, `02.txt` and `03.txt`
   are cut the same way (no `։` without a space after
   it in any of them; `03.txt` went from 1,344 to
@@ -246,6 +261,48 @@ How the files are made:
   `։.` (629, 653) and `։՞` (678). A run `։։` at the
   end of a paragraph (733) also stays whole.
   Line 348 is a bare `207`, as on Digilib.
+- `1-girk-harcmanc/05.txt` went from 1,597 to 3,825
+  lines. No `։` has no space after it. Digilib
+  655-656 is an OCR break inside a sentence
+  (`Եւ Մովսէս զի։` / `նչ էր բարձեալ.`), kept as it
+  is; line 836 begins with a stray `լ `.
+- `1-girk-harcmanc/06.txt` went from 1,557 to 3,761
+  lines. No `։` has no space after it, and no line
+  is a stray fragment.
+- `1-girk-harcmanc/07.txt` went from 1,209 to 3,643
+  lines. Two `։` have no space after them
+  (`սուզեաց։Եւ Տէր`, `…վրդեանն։Եւ այս`) and were
+  cut there. No line is a stray fragment. The
+  title line is `Գիրք հարցմանց · 7/12`.
+- `1-girk-harcmanc/08.txt` went from 834 to 2,810
+  lines. No `։` has no space after it. One line that
+  was only `։` (2065) was joined back to the line
+  before, which now ends `Քրիստոսի։։`. The title line
+  is `Գիրք հարցմանց · 8/12`.
+- `1-girk-harcmanc/09.txt` went from 904 to 2,864
+  lines. No `։` has no space after it, and no line
+  is a stray fragment. The title line is
+  `Գիրք հարցմանց · 9/12`.
+- `1-girk-harcmanc/10.txt` went from 1,054 to 3,213
+  lines. No `։` has no space after it. Seven lines
+  are only `Հարց։` or `Հարց` (1144, 1204, 1993, 2000,
+  2488, 3086, 3132): real question markers, kept as
+  lines. The title line is `Գիրք հարցմանց · 10/12`.
+- `1-girk-harcmanc/11.txt` went from 818 to 2,672
+  lines. Two `։` have no space after them, both
+  after a broken character of the OCR (`�։ե`,
+  `�։Ե`), and were cut there. The lines that are
+  only `Հարց։` (153, 197, 207 and more) are question
+  markers, kept. Line 647 is only `Ա`, and 1608 /
+  1610 and 2016 / 2018 are Digilib breaks inside a
+  sentence: kept as they are. The title line is
+  `Գիրք հարցմանց · 11/12`.
+- `1-girk-harcmanc/12.txt` went from 30 to 86
+  lines. No `։` has no space after it. The title
+  line is `Գիրք հարցմանց · 12/12`. The Digilib text
+  of the book ends here, in the middle of the
+  questions on hell (after Պրակ ԼԸ, on the
+  winepresses).
 
 ## ashkharhabar/grigor-tatevatsi/3-amaran-hator/
 
@@ -432,6 +489,51 @@ is a machine translation, not a published or
 human-reviewed text: read it as a help to the
 Grabar, not in its place.
 
+`16.txt`: a translation into modern Eastern
+Armenian of
+`grabar/grigor-tatevatsi/2-dzmeran-hator/16.txt`
+(part 16 of 18 of Ձմեռան հատոր: sermons ՃԽԱ–ՃԽԸ
+on Easter Sunday, New Sunday and Thomas, the
+church and its blessing, the Ascension, the
+Second Palm Sunday and Pentecost; 1,316 reader
+lines), made by Claude (Claude Opus 5.5) on
+2026-12-22 at the user's request, following the
+same line-by-line method. The Grabar repeats a
+few words (lines 94–95, 171, 359, 363); see the
+work notes. It is a machine translation, not a
+published or human-reviewed text: read it as a
+help to the Grabar, not in its place.
+
+`17.txt`: a translation into modern Eastern
+Armenian of
+`grabar/grigor-tatevatsi/2-dzmeran-hator/17.txt`
+(part 17 of 18 of Ձմեռան հատոր: sermons ՃԽԹ–ՃԾԵ
+on the Ascension, the Holy Spirit and Pentecost;
+1,437 reader lines), made by Claude (Claude Opus
+5.5) on 2026-12-22 at the user's request,
+following the same line-by-line method. The
+Grabar repeats a few words and passages (lines
+91, 386, 814, 1159 and 1162); see the work
+notes. It is a machine translation, not a
+published or human-reviewed text: read it as a
+help to the Grabar, not in its place.
+
+`18.txt`: a translation into modern Eastern
+Armenian of
+`grabar/grigor-tatevatsi/2-dzmeran-hator/18.txt`
+(part 18 of 18 of Ձմեռան հատոր: sermons ՃԾԶ–ՃԿ
+on the coming of the Holy Spirit, chapter ՃԿԱ on
+bishop Hovhannes and the building of Tatev, the
+list of chapters, the alphabetical index and the
+colophon of the 1740 edition; 1,432 reader lines),
+made by Claude (Claude Opus 5.5) on 2026-12-22 at
+the user's request, following the same
+line-by-line method. The index entries keep their
+page numbers and their Grabar order; see the work
+notes. It is a machine translation, not a
+published or human-reviewed text: read it as a
+help to the Grabar, not in its place.
+
 ## ashkharhabar/mkhitar-gosh/1-datastanagirk-a/
 
 `01.txt`: a translation into modern Eastern
@@ -536,6 +638,22 @@ God), made by Claude on 2026-12-13 at the user's
 request, in chunks of about 200 lines, each checked.
 Uncertain or damaged passages are marked with a
 trailing `*` (133 lines). Machine translation, not
+human-reviewed.
+
+`11.txt` and `12.txt`: the same for parts 11 and 12
+of 12 (2,672 and 86 lines: the end of the tenth
+volume, on the third, seventh and later days after a
+death, the souls after death, their abodes, the
+purgatory of the Franks and the answers to it, the
+Antichrist, the resurrection, the end of the world,
+the Second Coming, the Cross, the Judgement and its
+scales; and the last questions, on the winepresses,
+the smoke and the fire without end), made by Claude
+on 2026-12-25 at the user's request, in chunks of
+about 150 lines, each checked. Uncertain or damaged
+passages are marked with a trailing `*` (68 and 1
+lines). Parts 5 to 10 are described in
+`notes/1-girk-harcmanc.md`. Machine translation, not
 human-reviewed.
 
 ## ashkharhabar/hovhan-mamikonean/1-patmutiun-taronoy/
@@ -1056,9 +1174,27 @@ between the source paragraphs. Part 2 had 367 lines
 before sentence splitting and has 852 reader lines
 after it, split at `։`, with blank lines between the
 source paragraphs. Across Part 2, 757 full stops were
-found and none lacked a following space. Only line
-breaks and paragraph spacing were changed; the Grabar
-wording is unchanged.
+found and none lacked a following space. Part 3 (the
+editor's notes on the manuscripts and the appendix of
+fragments) had 313 lines before sentence splitting and
+has 978 after it, split at `։`, with blank lines
+between the source paragraphs; of its 633 full stops
+one lacked a following space. Only line breaks and
+paragraph spacing were changed; the Grabar wording is
+unchanged.
+
+## ashkharhabar/yeghishe/2-meknutiun-ararodzots/
+
+`03.txt`: a translation into modern Eastern Armenian
+of `grabar/yeghishe/2-meknutiun-ararodzots/03.txt`,
+the third and last part (the editor's notes on which
+manuscripts name Yeghishe, and the appendix of
+fragments), line for line, made by Claude (Anthropic's
+AI model) on 2026-12-23 at the user's request, in
+twelve chunks of 60-100 lines, each aligned with the
+Grabar (section 6 of `TRANSLATION_GUIDE.md`). It is a
+machine translation, not yet read by a person.
+Choices and doubts: `notes/yeghishe.md`.
 
 ## grabar/yeghishe/4-kanonk/
 
@@ -1183,6 +1319,22 @@ endings use ASCII `:` instead of `։` (sentences 38, 57,
 immediately by a non-space character. Sentence 61 has no
 space after its number in the Digilib text. Only line
 breaks were changed in the Grabar file.
+
+### davit-anyaght/1-sahmanq (translated)
+
+The Grabar file `01.txt` was cut at the numbers that
+Digilib puts in front of each unit of the text, one
+unit on a line; only line breaks changed. It had 451
+lines and has 1,157. The section lines (`ՊՐԱԿՔ Ա` and
+the rest, and the ordinal headings of the second work,
+`ԱՌԱՋԻՆ` to `ՄԵՏԱՍԱՆԵՐՈՐԴ`) are kept as they are, and
+so are the editor's notes (`[1] Վերականգնում ենք ըստ
+յուն.`). The title lines are translated. In the notes
+the Greek words in Latin letters are left out, and the
+wrong name in the note of section Ը (Plato for
+Plotinus) is given as printed. Choices and doubtful
+readings of the translation:
+`notes/davit-anyaght-definitions.md`.
 
 ### davit-anyaght/3-nerazutyun (translated)
 

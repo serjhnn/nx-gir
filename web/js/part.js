@@ -52,6 +52,37 @@ function toggleContents() {
   }
 }
 
+// the label of an entry of the Contents: "Գլուխ
+// Ա", or a chronicle's year with the year after
+// Christ, "Թվական 413 (964)"
+function tocLabel(c) {
+  if (!c.year) {
+    // an English text's chapters in its own digits
+    const n = textLang(R.opening) === "en"
+      ? armNumber(c.n) || c.n : c.n;
+    return (c.kind || t("r.chapter")) + " " + n;
+  }
+  const year = (y) => y > 0 ? y : t("r.bc", 1 - y);
+  const ad = c.ad == null ? ""
+    : " (" + year(c.ad)
+      + (c.ad_end == null ? "" : " - " + year(c.ad_end))
+      + ")";
+  return t("r.year") + " " + c.n + ad;
+}
+
+// the value of a number in Armenian letters (Ա 1,
+// ԺԲ 12, ՃԻԵ 125), or 0 if it is not one
+const ARM_DIGITS = "ԱԲԳԴԵԶԷԸԹԺԻԼԽԾԿՀՁՂՃՄՅՆՇՈՉՊՋՌ";
+function armNumber(s) {
+  let n = 0;
+  for (const ch of String(s || "")) {
+    const i = ARM_DIGITS.indexOf(ch);
+    if (i < 0) return 0;
+    n += (i % 9 + 1) * 10 ** Math.floor(i / 9);
+  }
+  return n;
+}
+
 function showContents() {
   closePanel();
   // the heading the top of the page is under
@@ -64,7 +95,7 @@ function showContents() {
   const list = h("ul", { class: "items toc" });
   R.contents.forEach((c, k) => {
     const meta = c.level === 1 || !c.n ? ""
-      : (c.kind || t("r.chapter")) + " " + c.n + " · ";
+      : tocLabel(c) + " · ";
     const link = h("button", { type: "button",
       class: "item-main" },
     h("span", { class: "item-meta" },
@@ -566,11 +597,29 @@ function styled(t, at, spans) {
 // the CSS puts it under its line on a phone and
 // beside it on a wide screen --
 
-// the name of a version (grabar, ashkharhabar) in
+// The version read beside the part open, of the
+// others it has (data.parallel): the one the reader
+// chose last (view.beside), else the Grabar beside a
+// translation, else beside the Grabar the
+// translation in LANG, or the Modern Armenian one;
+// else the first. "" for none.
+function besideOf(others) {
+  const tops = others.map((n) => n.split("/")[0]);
+  const own = PAGED_LANGS.indexOf(LANG, 1);
+  const tr = R.opening.startsWith(PAGED[0] + "/")
+    ? PAGED[own > 0 ? own : 1] : PAGED[0];
+  for (const w of [view.beside, tr]) {
+    const i = tops.indexOf(w);
+    if (w && i >= 0) return others[i];
+  }
+  return others[0] || "";
+}
+
+// the name of a version (a folder of PAGED) in
 // LANG
 function parLabel(name) {
   const top = name.split("/")[0];
-  return SHELF_LANGS.includes(top) ? t("shelf." + top)
+  return PAGED.includes(top) ? t("shelf." + top)
     : top;
 }
 
@@ -861,7 +910,8 @@ function quoteEl(tag, ...kids) {
 
 function parLine(line) {
   const parts = R.par.lines[line] || [""];
-  const p = h("p", { class: "par" });
+  const p = h("p", { class: "par",
+    lang: textLang(R.par.name) });
   markSyriac(p, parts.join(""));
   p.style.setProperty("--rows",
     rows(parts.join("").length));
@@ -1091,14 +1141,15 @@ async function book(name, line, found) {
   R.pages = pagesOf();
   // the other version, read beside it on a wide
   // screen
-  const other = (data.parallel || [])[0];
+  R.others = data.parallel || [];
+  const other = besideOf(R.others);
   if (other) {
     // its lines are fetched only when shown
     R.par = { name: other };
     if (view.parallel) await loadPar();
   }
   const text = h("div", { class: "text",
-    lang: "hy" });
+    lang: textLang(R.opening) });
   R.text = text;
   applyView();
   // the page with the line asked for, the saved

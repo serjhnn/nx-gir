@@ -23,8 +23,30 @@ function ago(seen) {
   return day(d.toISOString().slice(0, 10), true);
 }
 
-// the language of a book, from its top folder
-const SHELF_LANGS = ["grabar", "ashkharhabar"];
+// the folders of the Library: Grabar, then its
+// translations at the same paths (PARALLEL in
+// nxgir_web.py); a book in one has a page
+// (volume()), and its folder names its language
+// (shelf.<folder> in UI). An author's own folder,
+// two levels down, stays on the shelf.
+const PAGED = ["grabar", "ashkharhabar", "english"];
+// the language of the text of each (TRANSLATIONS in
+// nxgir_web.py; Grabar as Armenian)
+const PAGED_LANGS = ["hy", "hy", "en"];
+
+// the language of a book's text, from its folder
+function textLang(name) {
+  const i = PAGED.indexOf(name.split("/")[0]);
+  return i >= 0 ? PAGED_LANGS[i] : "hy";
+}
+
+// a part of a translation as the Grabar part it
+// translates; a Grabar part as it is
+const TR_TOP = new RegExp(
+  "^(?:" + PAGED.slice(1).join("|") + ")/");
+function grabarOf(name) {
+  return name.replace(TR_TOP, PAGED[0] + "/");
+}
 
 // a styled question before a reading is taken off
 // the list: true when answered yes
@@ -88,7 +110,7 @@ function readingList(items) {
     const fill = h("span");
     fill.style.width = pct + "%";
     const top = r.name.split("/")[0];
-    const lang = SHELF_LANGS.includes(top)
+    const lang = PAGED.includes(top)
       ? t("shelf." + top) : "";
     const when = ago(r.seen);
     const x = h("button", { type: "button",
@@ -139,11 +161,6 @@ async function recentPage() {
 }
 
 // -- a book's page --
-
-// the folders of the Library, whose books have a
-// page (volume() in nxgir_web.py); an author's own
-// folder, two levels down, stays on the shelf
-const PAGED = ["grabar", "ashkharhabar"];
 
 function dirOf(name) {
   return name.split("/").slice(0, -1).join("/");
@@ -205,6 +222,42 @@ function partRow(p, here) {
   return a;
 }
 
+// the switch of a book's page between its text and
+// its translation (volume()'s sides): the thumb
+// slides over, then the other side's page opens
+function sideSwitch(folder, sides) {
+  const top = folder.split("/")[0];
+  const box = h("div", { class: "side-switch",
+    role: "group", "data-side": top,
+    "aria-label": t("vol.side") },
+  h("span", { class: "thumb", "aria-hidden": "true" }));
+  // the thumb's place: --i of --n halves, thirds...
+  const at = (i) => box.style.setProperty("--i", i);
+  box.style.setProperty("--n", sides.length);
+  for (const [i, to] of sides.entries()) {
+    const side = to.split("/")[0];
+    const b = h("button", { type: "button",
+      "aria-pressed": String(side === top) },
+    t("shelf." + side));
+    if (side === top) at(i);
+    b.addEventListener("click", () => {
+      if (side === top) return;
+      box.dataset.side = side;
+      at(i);
+      for (const o of box.querySelectorAll("button")) {
+        o.setAttribute("aria-pressed",
+          String(o === b));
+      }
+      const still = matchMedia(
+        "(prefers-reduced-motion: reduce)").matches;
+      setTimeout(() => goTo("/b/" + enc(to), true),
+        still ? 0 : 220);
+    });
+    box.append(b);
+  }
+  return box;
+}
+
 // /b/<folder>: a book, its parts in order; the
 // button goes on from where it was left
 async function bookPage(folder) {
@@ -253,12 +306,15 @@ async function bookPage(folder) {
         own ? authorInfoBtn(folder.split("/")[1],
           data.book) : null),
       own ? null : by,
+      (data.sides || []).length > 1
+        ? sideSwitch(folder, data.sides) : null,
       data.title !== data.book
         ? h("p", { class: "sub", lang: "hy" },
           data.title) : null,
       h("p", { class: "sub" }, plural(data.total,
         "part") + (data.done ? t("vol.done",
         data.done, data.total) : "")),
+
       h("p", { class: "intro-btn" },
         h("a", { class: "icon-btn primary",
           href: "/read/" + enc(go.name) },
@@ -316,8 +372,7 @@ function readingBooks(data, items) {
   }
   const out = new Map();
   for (const r of items) {
-    const name = r.name.replace(
-      /^ashkharhabar\//, "grabar/");
+    const name = grabarOf(r.name);
     const x = of.get(name) || of.get(dirOf(name));
     if (!x || out.has(x.b.first)) continue;
     const m = /· (\d+\/\d+)$/.exec(r.title || "");
@@ -329,8 +384,7 @@ function readingBooks(data, items) {
   }
   // every part read of a book, to take it off
   for (const r of items) {
-    const name = r.name.replace(
-      /^ashkharhabar\//, "grabar/");
+    const name = grabarOf(r.name);
     const x = of.get(name) || of.get(dirOf(name));
     if (x && out.has(x.b.first)) {
       out.get(x.b.first).names.push(r.name);
@@ -342,8 +396,7 @@ function readingBooks(data, items) {
 // the book of the Library a part belongs to (a
 // translation counts for its book), or null
 function bookOfPart(data, part) {
-  const name = part.replace(
-    /^ashkharhabar\//, "grabar/");
+  const name = grabarOf(part);
   for (const a of data.authors) {
     for (const b of a.books) {
       const key = b.parts > 1 ? dirOf(b.first)

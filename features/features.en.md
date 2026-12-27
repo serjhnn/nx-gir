@@ -4,7 +4,11 @@ What Նախագիր can do today. Everything works in the browser, on a phone or
 
 ## Grabar and modern Armenian side by side
 
-Open a translated part and press ⇆ Parallel: the Grabar original and its modern Armenian translation are shown line by line, each line next to its pair. On a wide screen the two can stand in columns or each line under its pair.
+Open a translated part and a switch in the toolbar, Grabar | Modern Armenian | Both, lets you read one version alone or both: the Grabar original and its modern Armenian translation line by line, each line next to its pair. A part opens in one version; the choice is kept. On a wide screen the two can stand in columns or each line under its pair.
+
+## English translations, and three versions side by side
+
+Some parts now have an English translation too, made from the Grabar: the first is part 1 of Grigor Tatevatsi's Summer Volume. For a part with three versions the toolbar has One language | Parallel and two lists: Read in, the version you read, and Beside, the one next to it in Parallel; ⇆ swaps them. The English text is set in a Latin font that matches the book font you chose.
 
 ## A Syriac book, right to left
 
@@ -55,11 +59,11 @@ On a phone or a tablet, a bar at the bottom of every page leads to the Home page
 
 ## Contents
 
-☰ Contents lists the chapters and sermons of the part you are reading and marks the one you are in. Tap one to go there; tap × or ☰ again to close the list.
+☰ Contents lists the chapters and sermons of the part you are reading and marks the one you are in. Tap one to go there; tap × or ☰ again to close the list. In a chronicle it lists the years, each with the year AD in parentheses: Year 413 (964).
 
 ## From one part to the next
 
-Every long book has a page of its own: open it from the Library to see all its parts in order, each with the chapters it begins with, a ⇆ mark where a translation exists and how far you have read. A button there starts the book or goes on from where you stopped. While reading, the back button returns to the book's page with all its parts. At the end of each part, two cards lead to the part before and the part after it, with the chapters each one begins with, and a link to all the parts of the book. At the bottom of every page are the main pages of the site, the license of the translations and how to help.
+Every long book has a page of its own: open it from the Library to see all its parts in order, each with the chapters it begins with, a ⇆ mark where a translation exists and how far you have read. A button there starts the book or goes on from where you stopped. On a translated book, the Grabar | Modern Armenian switch opens the other side of the same book. Each part has a name: the range of its chapters (ԳԼՈՒԽ Ա-ԻԴ), in a chronicle its years in the Armenian era and AD (ԹՈՒԱԿԱՆ 410-513 (961-1064)), and for a part with no headings its section numbers or first line. While reading, the back button returns to the book's page with all its parts. At the end of each part, two cards lead to the part before and the part after it, with the chapters each one begins with, and a link to all the parts of the book. At the bottom of every page are the main pages of the site, the license of the translations and how to help.
 
 ## Comics
 

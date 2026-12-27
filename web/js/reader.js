@@ -80,6 +80,8 @@ const R = {
   saved: "", // the position last saved
   timer: 0,
   par: null, // the other version: book() data
+  // the part's versions beside the one open (names)
+  others: [],
   lineEls: [], // the <p> of each line (not .par)
   ready: false, // the lines are in the page
   parBuilt: false, // the other version is in the page
@@ -328,7 +330,9 @@ function linkButton() {
 // translation)
 // REPORT-START
 function reportText(info) {
-  const tr = info.name.startsWith("ashkharhabar/");
+  // a translation (PAGED after grabar)
+  const tr = /^(?:ashkharhabar|english)\//
+    .test(info.name);
   const quote = info.quote.length > 600
     ? info.quote.slice(0, 599) + "…" : info.quote;
   const text = [
@@ -636,14 +640,9 @@ function decorate() {
       class: "icon-btn saved-btn",
       "aria-label": saved, title: saved,
       "aria-expanded": String(savedOpen()) }),
-    R.par ? btn([icon(ICONS.swap),
-      h("span", { class: "long" },
-      t("r.par"))],
-    () => setView({ parallel: !view.parallel }), {
-      "aria-pressed": String(view.parallel),
-      "aria-label": t("r.two"),
-      title: t("r.beside", parLabel(R.par.name)) })
-      : null,
+    // Grabar | Modern | Both: in the row when it fits
+    // (fit()), else a row of its own
+    sideRow(),
     // on a phone the text tools hide behind this
     btn(icon(ICONS.sliders), () => settingsOpen(
       !R.tools.classList.contains("open")), {
@@ -730,6 +729,8 @@ function fit() {
       e.offsetParent
       && !e.classList.contains("readbar")
       && !e.classList.contains("readwho")
+      && (!e.classList.contains("read-side-row")
+        || t.classList.contains("side-in"))
       && !e.classList.contains("found"));
     const edge = t.getBoundingClientRect().right;
     return !kids.some((e) =>
@@ -740,12 +741,35 @@ function fit() {
   const stuck = t.classList.contains("stuck");
   t.classList.add("stuck");
   t.classList.remove("collapsed", "compact", "tight");
-  if (!one()) {
+  // the version switch in the row, with the names of
+  // the buttons kept: wide screens
+  t.classList.add("side-in");
+  if (t.querySelector(".read-side-note, .read-langs")) {
+    // with its note, or as lists, a row of its own
+    t.classList.remove("side-in");
+  } else if (!one()) {
+    t.classList.add("collapsed");
+    if (!one()) {
+      // not in the row: a row of its own
+      t.classList.remove("side-in", "collapsed");
+    }
+  }
+  if (!t.classList.contains("side-in") && !one()) {
     t.classList.add("collapsed");
     if (!one()) t.classList.add("compact");
     if (!one()) t.classList.add("tight");
   }
   t.classList.toggle("stuck", stuck);
+  // the version lists (langRow()): the switch and
+  // the two lists in one row if they fit, else the
+  // lists under the switch
+  const langs = t.querySelector(".read-langs");
+  if (langs) {
+    langs.classList.add("one-row");
+    if (langs.scrollWidth > langs.clientWidth + 1) {
+      langs.classList.remove("one-row");
+    }
+  }
 }
 
 let fitting = 0;
@@ -810,9 +834,9 @@ function textSize() {
 }
 const view = { size: SIZE, ui: UI_SIZE,
   center: false, line: 0, dim: 100,
-  font: 0, paper: 0, ink: 0, parallel: true,
+  font: 0, paper: 0, ink: 0, parallel: false,
   sentences: false,
-  full: false, stacked: false,
+  full: false, stacked: true,
   // read in pages: null = yes (the default)
   paged: null,
   // the reader's toolbar and the phone's tab bar
@@ -820,7 +844,14 @@ const view = { size: SIZE, ui: UI_SIZE,
   // stay (/settings)
   hideBars: false,
   // reading aloud: the Listen button (js/tts.js)
-  tts: false };
+  tts: false,
+  // see-through, blurred bars and panels (data-glass
+  // in style.css); off by default, as they cost
+  // more to draw
+  glass: false,
+  // the version chosen to read beside (a folder of
+  // PAGED; besideOf()), "" for none yet
+  beside: "" };
 try {
   const v = JSON.parse(
     localStorage.getItem("nxgir-view") || "{}");
@@ -840,16 +871,20 @@ try {
   view.font = Math.max(0, FONTS.indexOf(v.font));
   view.paper = Math.max(0, PAPERS.indexOf(v.paper));
   view.ink = Math.max(0, INKS.indexOf(v.ink));
-  view.parallel = v.parallel !== false;
+  // "both" (the old "parallel" was on for everyone)
+  view.parallel = v.both === true;
   view.sentences = v.sentences === true;
   view.full = v.full === true;
-  view.stacked = v.stacked === true;
+  view.stacked = v.stacked !== false;
   view.paged = typeof v.paged === "boolean"
     ? v.paged : null;
   // kept as bars: "hide"; an old hideBars was
   // saved without being chosen, so it is left
   view.hideBars = v.bars === "hide";
   view.tts = v.tts === true;
+  view.glass = v.glass === true;
+  view.beside = PAGED.includes(v.beside)
+    ? v.beside : "";
 } catch (e) {}
 
 // The paper's texture is noise from SVG filters in
@@ -956,6 +991,9 @@ function applyView() {
   if (view.paper) {
     root.dataset.paper = PAPERS[view.paper];
   } else delete root.dataset.paper;
+  // glass panels: see-through and blurred
+  if (view.glass) root.dataset.glass = "1";
+  else delete root.dataset.glass;
   // the ink: style.css gives it to the text only
   if (view.ink) root.dataset.ink = INKS[view.ink];
   else delete root.dataset.ink;
@@ -986,6 +1024,167 @@ function applyView() {
   // the page widens for two columns only
   document.body.classList.toggle("parallel",
     par && !view.stacked);
+}
+
+// Which version the reader shows: the one opened
+// ("grabar" or "ashkharhabar"), or "both" (side by
+// side; view.parallel). One version is the default.
+function readSide() {
+  if (view.parallel) return "both";
+  return R.opening.split("/")[0];
+}
+
+// Pick what to read. The version opened, or both, is
+// the same page; the other one alone is its own page,
+// opened at the line the reader is at (the lines of
+// the two match one for one).
+function pickSide(k) {
+  const mine = R.opening.split("/")[0];
+  if (k === "both") return setView({ parallel: true });
+  if (k === mine) return setView({ parallel: false });
+  const i = R.ready && R.hi > R.lo ? topWord() : -1;
+  const line = i >= 0 ? R.wpos[i][0] + 1 : 0;
+  view.parallel = false;
+  saveView();
+  goTo("/read/" + enc(R.par.name)
+    + (line > 1 ? "?line=" + line : ""), true);
+}
+
+// Grabar | Modern Armenian | Both, in the toolbar, for
+// a part with one other version; with more, lists
+// (langRow()); for a Grabar part with no translation
+// the two others are greyed, with a short note (no
+// row for other texts)
+function sideRow() {
+  if (R.others.length > 1) return langRow();
+  const none = !R.par;
+  if (none && !R.opening.startsWith("grabar/")) {
+    return null;
+  }
+  const now = none ? "grabar" : readSide();
+  const row = h("div", { class: "read-side",
+    role: "group", "aria-label": t("vol.side") });
+  const wrap = h("div", { class: "read-side-row" },
+    row);
+  // the two versions in PAGED's order
+  const two = none ? [PAGED[0], PAGED[1]]
+    : versionTops();
+  for (const [k, name] of [
+    ...two.map((x) => [x, t("shelf." + x)]),
+    ["both", t("r.both")]]) {
+    const b = h("button", { type: "button",
+      "aria-pressed": String(k === now) }, name);
+    b.disabled = none && k !== "grabar";
+    b.addEventListener("click", () => pickSide(k));
+    row.append(b);
+  }
+  if (none) {
+    wrap.append(h("p", { class: "read-side-note" },
+      t("r.nopar")));
+  }
+  return wrap;
+}
+
+// the folders of the part's versions, in PAGED's
+// order: the one open and those beside it
+function versionTops() {
+  const tops = [R.opening, ...R.others]
+    .map((n) => n.split("/")[0]);
+  return PAGED.filter((x) => tops.includes(x));
+}
+
+// the part open as it is in the version of folder top
+function versionName(top) {
+  return top + R.opening.slice(
+    R.opening.indexOf("/"));
+}
+
+// a version's name in its own language (Գրաբար,
+// English): the name its own interface gives it
+function ownName(top) {
+  const lang = PAGED_LANGS[PAGED.indexOf(top)];
+  return (UI[lang] || UI.hy)["shelf." + top];
+}
+
+// Read the part in the version of folder top, at the
+// line the reader is at; beside: the version to have
+// beside it then (in Parallel)
+function readVersion(top, beside) {
+  const i = R.ready && R.hi > R.lo ? topWord() : -1;
+  const line = i >= 0 ? R.wpos[i][0] + 1 : 0;
+  view.beside = beside;
+  saveView();
+  goTo("/read/" + enc(versionName(top))
+    + (line > 1 ? "?line=" + line : ""), true);
+}
+
+// Read another version beside this one: its lines
+// fetched first if Parallel is on
+async function setBeside(top) {
+  const name = versionName(top);
+  if (!R.par || R.par.name !== name) {
+    if (R.parBuilt) {
+      for (const e of R.text.querySelectorAll(
+        ".par, .of-par")) e.remove();
+      R.parBuilt = false;
+    }
+    R.par = { name };
+    if (view.parallel) await loadPar();
+  }
+  setView({ beside: top });
+}
+
+// The switch Parallel, and two lists: the
+// version read (Read in, a page of its own) and the
+// one beside it (Beside, only in Parallel: greyed
+// when off); in Beside the one read is
+// greyed; ⇆ swaps the two (notes/translations-
+// english.md)
+function langRow() {
+  const tops = versionTops();
+  const mine = R.opening.split("/")[0];
+  const near = R.par ? R.par.name.split("/")[0]
+    : tops.find((x) => x !== mine);
+  const par = view.parallel;
+  // a switch with its word on the track, the knob
+  // sliding to its end when on
+  const seg = h("button", { type: "button",
+    class: "par-switch", role: "switch",
+    "aria-checked": String(par) },
+  h("span", { class: "par-word" }, t("r.parallel")),
+  h("span", { class: "par-knob",
+    "aria-hidden": "true" }));
+  seg.addEventListener("click", () => {
+    setView({ parallel: !view.parallel });
+  });
+  const pick = (label, now, set, o = {}) => listPick({
+    items: tops, label, now: () => tops.indexOf(now),
+    name: (x) => t("shelf." + x),
+    // its own name, and LANG's under it if another
+    sample: (x) => h("span", { class: "font-sample",
+      lang: PAGED_LANGS[PAGED.indexOf(x)] },
+    ownName(x)),
+    sub: (x) => ownName(x) === t("shelf." + x)
+      ? "" : t("shelf." + x),
+    set: (i) => set(tops[i]),
+    ...o });
+  const swap = btn(icon(ICONS.swap),
+    () => readVersion(near, mine), {
+      class: "icon-btn lang-swap",
+      "aria-label": t("r.swap"), title: t("r.swap") });
+  swap.disabled = !par;
+  const picks = h("div", { class: "lang-picks" },
+    pick(t("r.readin"), mine, (x) => {
+      if (x !== mine) {
+        readVersion(x, x === near ? mine : near);
+      }
+    }, { cls: "lang-read" }),
+    swap,
+    pick(t("r.beside"), near, setBeside, {
+      off: (i) => tops[i] === mine,
+      disabled: !par, cls: "lang-near" }));
+  return h("div", { class: "read-side-row read-langs" },
+    seg, picks);
 }
 
 function setView(change) {
@@ -1031,13 +1230,15 @@ function saveView() {
         font: FONTS[view.font],
         paper: PAPERS[view.paper],
         ink: INKS[view.ink],
-        parallel: view.parallel,
+        both: view.parallel,
         sentences: view.sentences,
         full: view.full,
         stacked: view.stacked,
         paged: view.paged,
         bars: view.hideBars ? "hide" : "fixed",
-        tts: view.tts }));
+        tts: view.tts,
+        glass: view.glass,
+        beside: view.beside }));
   } catch (e) {}
 }
 
@@ -1231,8 +1432,11 @@ function inkPick() {
 }
 
 // a button that opens a list to pick one from (the
-// fonts, the inks). face(item) is drawn on the
-// button, sample(item) above the name in the list.
+// fonts, the inks, the versions of a part).
+// face(item), if given, is drawn on the button,
+// sample(item) above the name in the list (sub(item)
+// there instead, if given: "" for none); off(i) greys
+// an item, disabled the button; cls a class for it.
 function listPick(o) {
   const name = h("span", { class: "font-name" });
   const face = h("span", { class: "font-face" });
@@ -1247,10 +1451,13 @@ function listPick(o) {
   h("span", { class: "font-label" }, o.label),
   name));
   const opts = o.items.map((f, i) => {
+    const sub = o.sub ? o.sub(f) : o.name(f);
     const b = h("button", { class: "font-opt",
       type: "button", role: "option" },
     o.sample(f),
-    h("span", { class: "font-name" }, o.name(f)));
+    sub ? h("span", { class: "font-name" }, sub)
+      : null);
+    b.disabled = Boolean(o.off && o.off(i));
     b.addEventListener("click", () => {
       o.set(i);
       show();
@@ -1262,13 +1469,15 @@ function listPick(o) {
   const list = h("div", { class: "font-list",
     role: "listbox", "aria-label": o.label,
     hidden: "" }, opts);
-  const wrap = h("div", { class: "font-menu" },
-    pick, list);
+  const wrap = h("div", { class: "font-menu"
+    + (o.cls ? " " + o.cls : "") }, pick, list);
+  pick.disabled = Boolean(o.disabled);
   // the chosen one on the button and in the list
   const show = () => {
     const f = o.items[o.now()];
     name.textContent = o.name(f);
-    face.replaceChildren(o.face(f));
+    face.replaceChildren(o.face ? o.face(f) : "");
+    face.hidden = !o.face;
     opts.forEach((b, i) => b.setAttribute(
       "aria-selected", String(i === o.now())));
   };
@@ -1284,8 +1493,13 @@ function listPick(o) {
       || e.key === "ArrowUp") {
       e.preventDefault();
       const d = e.key === "ArrowDown" ? 1 : -1;
-      const n = k < 0 ? o.now()
-        : (k + d + opts.length) % opts.length;
+      let n = k < 0 ? o.now() : k;
+      if (k >= 0) {
+        // the next one not greyed
+        do {
+          n = (n + d + opts.length) % opts.length;
+        } while (opts[n].disabled && n !== k);
+      }
       opts[n].focus();
     }
   };

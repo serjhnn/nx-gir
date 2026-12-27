@@ -504,3 +504,11 @@ def test_term_helpers():
         "<1%",
         "0%",
     ]
+
+
+def test_tops_are_parallel():
+    import nxgir_web as web
+
+    assert pop.TOPS == web.PARALLEL
+    m = pop.PATH_RE.fullmatch("/en/read/english/a/b.txt")
+    assert m and m[2] == "a/b.txt"

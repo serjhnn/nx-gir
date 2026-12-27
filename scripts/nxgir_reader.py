@@ -279,7 +279,8 @@ def sentence_starts(lay):
 # notes, and ՅԱՒԵԼՈՒԱԾ, an appendix, alone on a line:
 # they are groups too)
 GROUP_RE = re.compile(
-    r"ԳԼՈՒԽ\s+\S|(?:ԾԱՆՕԹԱԳՐՈՒԹԻՒՆՆԵՐ|ՅԱՒԵԼՈՒԱԾ)$"
+    r"ԳԼՈՒԽ\s+\S|(?:ԾԱՆՕԹԱԳՐՈՒԹԻՒՆՆԵՐ"
+    r"|ՅԱՒԵԼՈՒԱԾ|ԾԱՆՈԹԱԳՐՈՒԹՅՈՒՆՆԵՐ|ՀԱՎԵԼՎԱԾ)$"
 )
 NUMBER_RE = re.compile(r"\(Գլուխ\.?\s*([^\s.)]+)\.?\s*\)$")
 # (the number is Armenian letters starting with a
@@ -295,7 +296,9 @@ SERMON_RE = re.compile(r"Քարոզ\.?\s+([Ա-Ֆ]{1,4})\.\s*(.*)")
 # a section of a book of questions: (Պրակ Ա) Title։
 # Հարց։ (the title may be on the next line, and a
 # small letter is the same as a capital)
-PRAK_RE = re.compile(r"\(Պրակ\s+([Ա-Ֆա-ֆ]{1,4})\)\s*(.*)")
+PRAK_RE = re.compile(
+    r"\(Պրակ\.?\s+([Ա-Ֆա-ֆ]{1,4})\)\s*(.*)"
+)
 # lines that open a question, not a title
 PRAK_SKIP = ("հարց", "պատասխան", "պատասխանեմք")
 # Digilib's section number on a line of its own,
@@ -750,6 +753,7 @@ def year_entries(lines):
                     "n": m.group(1) or m.group(2),
                     "title": short(t),
                     "level": 2,
+                    "year": True,
                 }
             )
     return out if len(out) >= YEARS_MIN else []
@@ -905,6 +909,7 @@ def syriac_year_entries(lines):
                     "n": str(y),
                     "title": short(line.strip()),
                     "level": 2,
+                    "year": True,
                 }
             )
     return out if len(out) >= YEARS_MIN else []
@@ -987,9 +992,87 @@ def dash_year_entries(lines):
                     "n": y.upper(),
                     "title": short(line.strip()),
                     "level": 2,
+                    "year": True,
                 }
             )
     return out if len(out) >= YEARS_MIN else []
+
+
+# the year after Christ of a chronicle's year
+# ("year" entries): the Armenian era + 551, the
+# era of the Greeks (Seleucid; the Chronicle of
+# Edessa) - 311; 0 or less is before Christ
+ERA_ARMENIAN = 551
+ERA_SELEUCID = -311
+SELEUCID_BOOKS = ("anonymous-edessa/",)
+YEAR_LETTERS = "ԱԲԳԴԵԶԷԸԹԺԻԼԽԾԿՀՁՂՃՄՅՆՇՈՉՊՋՌ"
+
+
+def era_of(name):
+    """The era of the years of the book at name
+    (books/ path), to add to them: ERA_*."""
+    if any(b in name for b in SELEUCID_BOOKS):
+        return ERA_SELEUCID
+    return ERA_ARMENIAN
+
+
+def year_ad(n, era):
+    """The year after Christ of the year n (digits,
+    or Armenian letters) of an era (ERA_*), or None
+    for letters out of order (a misprint: ԴՃԻ)."""
+    if n.isdigit():
+        return int(n) + era
+    vals = []
+    for c in n:
+        i = YEAR_LETTERS.find(c)
+        if i < 0:
+            return None
+        vals.append((i % 9 + 1) * 10 ** (i // 9))
+    if any(a <= b for a, b in zip(vals, vals[1:])):
+        return None
+    return sum(vals) + era
+
+
+# a chronicle's year as a heading of its own, a
+# line between blank lines (Digilib's Տարեգիրք of
+# Սմբատ Սպարապետ): "410", "642 - 643"; in the
+# translation "Թվական 410 (961)"
+YEAR_HEAD_RE = re.compile(
+    r"(?:Թվական )?(\d{3,4})(?: - (\d{3,4}))?"
+    r"(?: \([^)]*\))?"
+)
+
+
+def year_heads(out, lines):
+    """out (entries) with the headings that are only a
+    year (YEAR_HEAD_RE) as years, when there are at
+    least YEARS_MIN: "n" the year ("642 - 643" for
+    two, "n_end" the second), "year": True, the title
+    the line of text below."""
+    heads = [
+        (e, m)
+        for e in out
+        if (m := YEAR_HEAD_RE.fullmatch(e["title"]))
+    ]
+    if len(heads) < YEARS_MIN:
+        return out
+    for e, m in heads:
+        e["n"] = m.group(1) + (
+            " - " + m.group(2) if m.group(2) else ""
+        )
+        e["year"] = True
+        if m.group(2):
+            e["n_end"] = m.group(2)
+        below = next(
+            (
+                x.strip()
+                for x in lines[e["line"] + 1 :]
+                if x.strip()
+            ),
+            "",
+        )
+        e["title"] = short(below) if below else e["n"]
+    return out
 
 
 # homilies headed in capitals: "ՃԱՌ ՀԻՆԳԵՐՈՐԴ" and the
@@ -1081,14 +1164,16 @@ def question_entries(lines):
     return out if len(out) >= QUESTION_MIN else []
 
 
-def contents(lines):
+def contents(lines, era=None):
     """The parts of a book, in order: [{"line": the
     line to go to, "n": its number or "", "title":
     its heading, short, "level": 1 for a group of
     chapters, 2 for a chapter}]; when the first heading
     is not at the start of the text, an entry for the
     start comes first (its title the first line, level
-    1, "start": True)."""
+    1, "start": True). A chronicle's years have
+    "year": True, and with an era (ERA_*) "ad", the
+    year after Christ (year_ad()), when known."""
     out = []
     skip = set()
     for i, line in enumerate(lines):
@@ -1227,6 +1312,17 @@ def contents(lines):
         out = title_lines(lines)
     if not out:
         out = one_entries(lines)
+    out = year_heads(out, lines)
+    if era is not None:
+        for e in out:
+            if not e.get("year"):
+                continue
+            first = e["n"].split(" - ")[0]
+            ad = year_ad(first, era)
+            if ad is not None:
+                e["ad"] = ad
+            if e.get("n_end"):
+                e["ad_end"] = year_ad(e["n_end"], era)
     # the text before the first heading is reachable
     # too: an entry for the start of the text
     first = next(

@@ -23,7 +23,8 @@ answers, and a closing doxology.
 
 ## How to do the next part
 
-Parts 1–15 are done. To do part N (16 next), follow
+Parts 1–18 are done: the whole volume. The steps
+below are kept for a part done again: follow
 "How to do the next part" in
 `notes/3-amaran-hator.md`, with these changes:
 
@@ -768,3 +769,327 @@ Holy Saturday and Easter. Translated by Claude
 - Terms: Սադայէլ → Սադայել (the prince of the
   demons); նաւակատիք → նավակատիք; կիրակամուտ,
   ճրագալույց, նախատոնակ kept.
+
+## Part 16 · Գլուխ ՃԽԱ–ՃԽԸ (sermons 141–148)
+
+Easter to Pentecost. Translated by Claude
+(Claude Opus 5.5), 2026-12-22.
+
+- Lines 3–299 (ՃԽԱ, by another author): Ps
+  117:24; three properties of the day (the sun,
+  the sick, the night creatures); who has a share
+  in the feast; five questions: why the third day
+  (the phoenix, the lion's cub); the seven seals
+  opened; four kinds of seekers of Christ; why
+  the cross was needed (the firstborn of Egypt,
+  the oxen crossing a river, the high priest's
+  death, the cloud); "the Nazarene" as a flower;
+  four gains of the resurrection; fifteen and
+  nine reasons for "touch me not" (Jn 20:17),
+  with a passage of Nerses the Catholicos.
+- Lines 301–481 (ՃԽԲ): New Sunday, Jn 20:26;
+  the four kinds of names (homonym, synonym,
+  paronym, polyonym) and the names of days; why
+  New Sunday and Կրկնազատիկ; the readings of the
+  Gospels; Thomas's hands and side; Judas, Peter
+  and Thomas as three kinds of sinners; whose
+  will comes first in conversion.
+- Lines 483–587 (ՃԽԳ): the church, Ps 67:27; ten
+  likenesses of the stone church and the human
+  one; built for God, for men, for angels and
+  against demons (the lion afraid of wheels,
+  fire, the white cock and the beaten cub).
+- Lines 589–635 (ՃԽԴ): the blessing of a church;
+  the church as heaven, the world, paradise,
+  Noah's ark, Abraham's tent, Sinai, the
+  tabernacle, the temple and the upper room;
+  why it is blessed (fire on the altars).
+- Lines 637–824 (ՃԽԵ): the Ascension, Lk 24:50;
+  where Christ stayed the forty days; why forty;
+  the fifty days (Հինանց) without fasting; the
+  nine days' fast; Bethany; the hands raised as
+  an ordination; the cloud; why the apostles
+  went back with joy; the King of glory at the
+  gates.
+- Lines 826–983 (ՃԽԶ): the Second Palm Sunday
+  (Երկրորդ գալուստ), a feast of the Armenian
+  Church only: the angels of the fourth order who
+  told Gregory in the pit; ten likenesses with
+  Palm Sunday; Lk 12:35, the girdle (four
+  meanings) and the four lamps; the two
+  weddings; the nine orders of angels.
+- Lines 985–1164 (ՃԽԷ): Pentecost, Ps 67:15
+  «ձիւնասցին ի Սաղմոն»; the fifty days (ten
+  readings); Sunday as first, middle and last
+  day; why the third hour (six likenesses of the
+  Trinity); the apostles as kings; twelve
+  likenesses of the Spirit and snow.
+- Lines 1166–1316 (ՃԽԸ): the Ascension again, Eph
+  4:9 and Am 9:6; the going down, the going up
+  (the dividing wall broken: sin, idols, strife,
+  the law), the ascending (what the angels
+  learned from the Church), and the gift.
+
+## Notes on the text · Part 16
+
+- One `։` had no space after it (Digilib line 38,
+  before `Ե`); the split is made there.
+- Lines 94 and 95 both begin `Երկրորդ օր է
+  աշխարհի...` (the first ends `ի հանգստեան`, as if
+  for the third day); both are translated.
+- Repeated words, translated as they stand: 171
+  `մնան ի սէրն` twice; 359 `ներգործութեամբ ըստ
+  մարմնոյ. յորում` twice; 363 a clause on those
+  who believe at the second coming twice.
+- Line 112 quotes Rev 5:5 with «վեց է կնիք նորա»
+  (six seals) though seven are meant; kept as six.
+- Line 1001 announces the gift of the `Դ` (fourth)
+  hour, but the text then speaks of the third;
+  translated as «(երրորդ)».
+- Line 1030 `Ութներորդ յարձակեալ` is read as
+  Ութներորդ (eighth).
+- Line 419 `որպէս առնոյիւ` is read as `առ Նոյիւ`
+  (in Noah's time).
+- References kept as printed: 638 `Ղուկ. 24. 49`
+  (the verse is 24:50–51), 828 `Ղուկ. 15. 35` (it is
+  12:35).
+- Line 973 `երինոս` read as Irenaeus (Իրենիոս, as
+  at line 1256).
+- Lines 84 and 88 start with a small letter, as in
+  the Grabar.
+- Quotations: 713 has `«յորժամ վերասցի, »`; 125,
+  801, 1124, 1130, 1139, 1189 and 1260 open a «
+  never closed, 359 and 1261 open two and close
+  one; 583, 1150 and 1201 close one never opened
+  (583 twice); kept.
+- Terms: Կրկնազատիկ, Նոր կիրակի, Հինանց,
+  Երկրորդ գալուստ (the Second Palm Sunday) kept;
+  նաւակատիք → նավակատիք; կիրակմուտ → կիրակամուտ;
+  the orders of angels as աթոռներ, քերովբեներ,
+  սերովբեներ, տերություններ, զորություններ,
+  իշխանություններ, պետություններ,
+  հրեշտակապետներ, հրեշտակներ.
+
+## Part 17 · Գլուխ ՃԽԹ–ՃԾԵ (sermons 149–155)
+
+The Ascension and the Holy Spirit. Translated by
+Claude (Claude Opus 5.5), 2026-12-22.
+
+- Lines 3–210 (ՃԽԹ, by another author): Mk 16:19;
+  work before rest (Satan sat down first); Christ
+  as the fountain of life (the pipe of the Virgin);
+  why he did not ascend at once (forty days, the
+  sinner's rising shown by motion and the five
+  senses); four things that draw (good, likeness,
+  warmth, emptiness) and three that draw away; how
+  far heaven is (Rabbi Moses' measures); the nine
+  days in the nine orders of angels (the angel of
+  the Illuminator's pit); the ladder of seven
+  steps and Satan's ladder of the seven sins; the
+  articles of faith as steps.
+- Lines 212–411 (ՃԾ, by another author): Lk 24:50;
+  the four chairs of Christ the teacher (womb,
+  manger, world, cross); six reasons it was fit
+  that he ascend; the four wheels of the chariot
+  (Ps 23:3–5); Elijah's chariot, Bethel, Jericho
+  and the Jordan; Enoch, Elijah and Christ; the egg
+  of dew; Elijah's and Pharaoh's chariots; the
+  double spirit and the mantle; the eagle, Jonathan
+  on the rock, the barefoot climber.
+- Lines 413–590 (ՃԾԱ, by another author): Mk 16:19
+  again; he went up by going down; with joy (Jacob's
+  two camps, the gift to the angry Father, the
+  angels' three questions, Is 63, the winepress);
+  the tree of life and the tree of death (Zacchaeus,
+  the tree growing out of the miser in hell); the
+  right hand of the Father; the rope let down to
+  Jeremiah; five helps for a climber (a light load,
+  going on foot, food at the inn, a staff, a girded
+  robe); the complaint of the earth.
+- Lines 592–742 (ՃԾԲ): Wis 7:22 «Գոյ ի նմա հոգի
+  մտաւոր»; God as Է and Գոյ, ten likenesses of
+  being; Solomon and John side by side; the
+  homonym հոգի and the definition of man; ten
+  likenesses of the Spirit and the wind.
+- Lines 744–999 (ՃԾԳ): the same verse; six ways the
+  Spirit is holy; why the Spirit is called
+  «Միածին» (ten marks of the only-begotten Word);
+  against Macedonius (five objections) and against
+  the procession from the Son (eight arguments
+  answered; questions, likenesses and eight
+  witnesses, Chalcedon and Damascene among them).
+- Lines 1001–1277 (ՃԾԴ): Wis 7:25–26 «ճաճանչ է
+  Աստուծոյ զօրութեանն»; the sun and its yellow and
+  white light as the Trinity (ten likenesses, ten
+  differences); the Spirit as mirror and image;
+  Arius and Sabellius; likenesses of three in one;
+  ten things common to Father, Son and Spirit; a
+  closing litany.
+- Lines 1279–1437 (ՃԾԵ): Pentecost, Acts 2:1–3;
+  the name (Syriac "fifth", Greek "fiftieth"); ten
+  reasons the Spirit came after the Ascension; the
+  sound, the fire, the tongues and the sitting
+  (Ezekiel's four creatures, the four evangelists);
+  six questions: the apostles' gifts, the tongues,
+  no feast of the Father, the eight days, the fast,
+  the dove and the fire.
+
+## Notes on the text · Part 17
+
+- One `։` had no space after it (Digilib line 22,
+  before `Ն`); the split is made there.
+- Repeated words and passages, translated as they
+  stand: 91 `արտաքին` twice; 386 a clause on flying
+  low; 611 `ուրեմն` twice; 655 `է` twice; 742
+  `զմեզ` twice; 814 a whole clause twice; 1083
+  `Աստուած զՈրդին` twice; 1159 and 1162 the same
+  sentence; the closing litany (1250–1262) repeats
+  three of its lines.
+- Odd numbering kept: 846 the proofs go first,
+  second, fourth; 1118 the third question is
+  headed `Վասն երկրորդին`; 836 Adam, Eve and Seth
+  are «երեքեանն» after naming two.
+- Readings of slips: 12 `կերաց` as կրեաց; 39
+  `դժոխայ ինքն` as դժոխայինքն; 97 `բարկութեամբն`
+  as բարութեամբն; 283 `արտասուք` as a verb (gain,
+  «(ձեռք բերենք)»); 520 `սովիմբ` as with it; 631
+  `իմաստունսն` as ի մասունսն; 647 `Իսկն` as
+  Սկիզբն; 704 `անդի ելի՞՞՞` as անգիտելի; 854
+  `սիրեցէքն` as the book of Wisdom; 1360
+  `չգընալն` as չգնալն; 1408 `ութն օրէք` as eight
+  days without fasting (ուտիք); 1419 `ընդ օրեայ`
+  as ութօրեայ.
+- Added words in parentheses: 221 «(վարդապետն)»;
+  223 «(աշխարհը)», the first of the three teachers
+  is missing; 440 «(վերադարձավ)».
+- Unclear: 601 `Կահաւորիմ ով դասք լուս երամից`,
+  read as "I prepare, O ranks of the shining
+  flocks"; 612 `փաղանուն` not identified, kept in
+  Armenian letters.
+- References kept as printed: 593 and 744 `Իմաս. 7.
+  44` (the verse is 7:22), 1003 `Իմաս. 7. 27` (it is
+  7:25–26).
+- Quotations: 116 and 1005 have a » after a «...՝»
+  or never opened; 205, 261, 726 close one never
+  opened; 664 and 1037 start with a small letter
+  and close one never opened; 680, 1105 open one
+  never closed; 681, 879, 1373 open two and close
+  one; kept. 985 starts with a small letter.
+- Lines 527, 1107 and 1302 keep their leading `*`.
+- Terms: մաշկեակ → թիկնոց; հաճամաթ →
+  արյունառություն; the Grabar names of God Է and
+  Գոյ kept as names; Պենտեկոստե; Ճրագալույց,
+  Տյառնընդառաջ, Նոր կիրակի kept.
+
+## Part 18 · Գլուխ ՃԾԶ–ՃԿԱ (sermons 156–161)
+
+The coming of the Holy Spirit, the building of
+Tatev, the indexes and the colophon. Translated by
+Claude (Claude Opus 5.5), 2026-12-22.
+
+- Lines 3–134 (ՃԾԶ, by another author): Lk 12:49
+  «Հուր եկի արկանել յերկիր»; the seven lamps and
+  the seven gifts against the seven deadly sins;
+  how the fire is lit (flint, steel, tinder: Christ,
+  the nails, the crown of thorns) and three ways it
+  goes out; six reasons the Spirit came as fire
+  (the broken bell recast, the king who burns the
+  fortress, the old law and the new, the jubilee,
+  silver tried seven times, Abel and Cain, the two
+  travellers and the three houses).
+- Lines 136–267 (ՃԾԷ): the same verse; the farmer
+  who burns the forest; the Church as the garden
+  kept by the fiery sword (milk on the fire and the
+  flies); four signs of the fire in the heart; why
+  tongues (three cities and three tongues, Ezekiel's
+  river to the ankles, knees, loins and neck, four
+  properties of the tongue, six tongues the unclean
+  spirit loves and six the Holy Spirit loves); seven
+  properties of fire and the seven gifts.
+- Lines 269–397 (ՃԾԸ): Acts 2:3; the upper and the
+  lower fire, two loves, five differences; the old
+  coin melted down (the old law and the Pharisees'
+  additions); four ways love is like fire; gifts as
+  a sign of love, five ways the world's love is
+  false; five things the soul does for the body and
+  the Spirit for man (Ps 103:29–30).
+- Lines 399–486 (ՃԾԹ): «Երեւեցան նոցա բաժանեալ
+  լեզուք»; five signs of a full vessel; four things
+  a jar needs before it is filled; six ways the
+  apostles made ready; three times they received the
+  Spirit; the Spirit as seal, pledge and anointing
+  (four signs of oil).
+- Lines 488–689 (ՃԿ): Acts 2:4; the king's four
+  feasts; when (by day, the fiftieth day, the third
+  hour), where (Jerusalem, the house, the upper
+  room), by what signs (sound and sight, fire and
+  tongues, the dove and the breath), the tongues of
+  all nations; the seven gifts against the seven
+  sins and as guards of the soul's three powers;
+  Samson and the seven locks.
+- Lines 691–721 (ՃԿԱ): bishop Hovhannes of Syunik,
+  a poor boy from Norashen who fled to Tatev; the
+  angel's plan of the cathedral of Peter and Paul,
+  begun in the Armenian year 344 under king Smbat,
+  prince Ashot and Catholicos Gevorg Garnetsi; its
+  measures, the column of the Trinity, the buildings
+  of the monastery; the consecration with king
+  Smbat, Catholicos Hovhannes, Gagik of Vaspurakan
+  and Catholicos Simeon of Albania; the bishop's
+  dream of Peter with the key and Paul with the
+  book.
+- Lines 723–882: the list of chapters of the volume
+  (titles as printed, with their numbers).
+- Lines 883–1400: the alphabetical index of notable
+  passages, with page numbers; the single-letter
+  lines (Բ, Գ, Դ ...) stay as they are.
+- Lines 1402–1432: the colophon of the 1740
+  Constantinople edition (Armenian year ՌՃՁԹ,
+  10 December) by Mahtesi Shahnazar, his four
+  reasons for printing, the Summer volume promised,
+  the names of his family, the printer Abraham of
+  Thrace, the typesetter Tiratsu Anton, Ignatios,
+  the illuminator Barsegh, and the corrector
+  Martiros.
+
+## Notes on the text · Part 18
+
+- No `։` lacked a space after it. The two indexes
+  (Digilib lines 34–711) were not split: one entry
+  to a line, no blank lines, as in Digilib.
+- The indexes are translated entry by entry in
+  their Grabar order, so the modern entries are not
+  in alphabetical order; the page numbers are kept
+  as printed (the chapter list has 21 for the first
+  sermon and 16 for 126, and skips 28 and 157). Line
+  878 `Սուրբ Հո` is cut short in the Grabar; kept
+  as «Սուրբ Հո...». Lines 962 and 1160 open a « that
+  is never closed; line 1005 has no space before the
+  page number; kept.
+- Readings of slips: 82 `կային երկրագործէր` as
+  Cain was a farmer; 83 `ի կոյսն` as Cain; 85
+  `ի ջոյց` as իջոյց; 95 `ստանայի` as սատանայի; 185
+  `զանիւ r ծննդեան` (a Latin r in the source) as the
+  wheel of birth; 409 `ամանն Իսրայելի է` as «if the
+  vessel is full» (լի է); 429 `կա մի` as կամի; 464
+  reads «ով այս կնիքով կնքված է» as printed, though
+  the sense wants «not sealed»; 331 and 332
+  `գործելեացն`, `գործելի` read as coals
+  (ածուխների); 680 `Ղումայն Սամփսոնի Գալիլա` as
+  Samson's wife Գալիլա (Delilah), the name kept as
+  printed.
+- Repeated or odd passages kept: 355 repeats «loves
+  someone in wealth» twice; 364 says the Spirit does
+  «things» with no number (the soul does five); 405
+  announces the fourth point as «how the Spirit is
+  life», but 459 treats it as how the Spirit seals;
+  583 has the near/far contrast unfinished.
+- Unclear, kept in Armenian letters: 704
+  `Բաղսձագիկ` (a place name); 708 `Գաղատոսաշէն`
+  («գաղատոսաշեն»); 709 the two columns `Բոյսն ու
+  Յարքումը` (Jachin and Boaz) as printed; the
+  height «հարյուր կանգուն» as printed.
+- Line 1421 keeps its leading `*`.
+- Terms: Ավագ երկուշաբթի ... Ավագ ուրբաթ for the
+  days of Holy Week; Տյառնընդառաջ, Ծաղկազարդ, Նոր
+  կիրակի, Պենտեկոստե; մահտեսի, տիրացու kept.

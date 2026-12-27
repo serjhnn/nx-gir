@@ -86,7 +86,7 @@
   Reference, `build-site.py`.
 - `notes/dev/map-3d.md`: the map, the 3D map, 3D
   models (and `notes/map.md`,
-  `blender/README.md`).
+  `blender/README.md`, `notes/noravank.md`).
 - `notes/dev/tools.md`: the terminal reader, OCR
   (and `ocr/README.md`), limits, render and
   record scripts, fonts, reel, the Android app

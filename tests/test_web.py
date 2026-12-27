@@ -98,6 +98,84 @@ def test_parallel(tmp_path):
     assert app.parallel("notes/grabar/ps.txt") == []
 
 
+def test_parallel_three_versions(tmp_path):
+    # Grabar and two translations: each lists the
+    # others in PARALLEL's order; the meters count
+    # the Modern Armenian one only (MODERN)
+    files = []
+    for name in (
+        "grabar/a/b/01.txt",
+        "ashkharhabar/a/b/01.txt",
+        "english/a/b/01.txt",
+        "grabar/a/b/02.txt",
+        "english/a/b/02.txt",
+    ):
+        p = tmp_path / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        n = name[-6:-4].lstrip("0")
+        p.write_text(f"Գ · {n}/2\nտեքստ\n", "utf-8")
+        files.append((name, 7, p))
+    app = App(files, tmp_path / "state.json")
+    one = "grabar/a/b/01.txt"
+    assert web.book(app, one)["parallel"] == [
+        "ashkharhabar/a/b/01.txt",
+        "english/a/b/01.txt",
+    ]
+    en = web.book(app, "english/a/b/01.txt")
+    assert en["parallel"] == [
+        "grabar/a/b/01.txt",
+        "ashkharhabar/a/b/01.txt",
+    ]
+    two = "grabar/a/b/02.txt"
+    assert web.book(app, two)["parallel"] == [
+        "english/a/b/02.txt"
+    ]
+    assert app.translated(one)
+    assert not app.translated(two)
+    assert app.translated("english/a/b/02.txt")
+    assert not app.translated("english")
+    assert web.translation(app)["done"] == 1
+    vol = web.volume(app, "grabar/a/b")
+    assert vol["done"] == 1
+    assert vol["sides"] == [
+        "grabar/a/b",
+        "ashkharhabar/a/b",
+        "english/a/b",
+    ]
+    assert web.volume(app, "english/a/b")["done"] == 2
+
+
+def test_paged_is_parallel():
+    # the folders of the Library in JS and Python
+    src = (web.WEB_DIR / "js" / "library.js").read_text(
+        "utf-8"
+    )
+    m = re.search(r"^const PAGED = \[(.*?)\];", src, re.M)
+    assert m
+    assert re.findall(r'"(\w+)"', m[1]) == list(
+        web.PARALLEL
+    )
+    # and the language of each: Grabar as Armenian
+    m = re.search(
+        r"^const PAGED_LANGS = \[(.*?)\];", src, re.M
+    )
+    assert m
+    assert re.findall(r'"(\w+)"', m[1]) == [
+        "hy",
+        *web.TRANSLATIONS.values(),
+    ]
+    # the translations the error report knows
+    src = (web.WEB_DIR / "js" / "reader.js").read_text(
+        "utf-8"
+    )
+    m = re.search(r"/\^\(\?:([\w|]+)\)", src)
+    assert m and m[1].split("|") == list(web.TRANSLATIONS)
+    # each one named in all the languages of UI
+    ui = (web.WEB_DIR / "i18n.js").read_text("utf-8")
+    for top in web.PARALLEL:
+        assert ui.count(f'"shelf.{top}":') == 3, top
+
+
 def test_credit(tmp_path):
     # our translations: who made and reviewed them,
     # and their license
@@ -445,10 +523,13 @@ def test_fonts_match_app_js():
     # each one's sample in the font panel
     for f in fonts:
         assert f'.font-sample[data-font="{f}"]' in css, f
-    # and the CSS default is that font
+    # and the CSS default is that font, its Latin
+    # letters in Libre Baskerville
     root = css[css.index(":root {") :]
     book = root[root.index("--book:") :]
-    assert book.split(",")[0].endswith('"nx Arian Grqi"')
+    names = book.split(",")
+    assert names[0].endswith('"nx Libre Baskerville"')
+    assert names[1].strip() == '"nx Arian Grqi"'
 
 
 def test_bolorgir_font():
@@ -518,8 +599,9 @@ def test_dzeragir_font():
     assert ord("a") not in cmap
     # the scribe's և for a typed ե ւ
     assert 0x587 in cmap
-    # heavy marks of its own, not Noto's, and օ Օ
-    for ch in "՝՛՞՜,;«»-֊():։0123456789օՕ":
+    # heavy marks of its own, not Noto's, and the
+    # letters he never wrote, drawn: օ Օ ֆ Ֆ
+    for ch in "՝՛՞՜,;«»-֊():։0123456789օՕֆՖ":
         assert ord(ch) in cmap, ch
     tags = [
         r.FeatureTag
@@ -1195,6 +1277,15 @@ def test_volume(tmp_path):
     assert got["book"] == "Գիրքը"
     assert got["title"] == "Գիրք"
     assert (got["total"], got["done"]) == (2, 1)
+    # the switch: both sides of the book; one side
+    # for a book with no translation
+    assert got["sides"] == [
+        "grabar/ann/1-book",
+        "ashkharhabar/ann/1-book",
+    ]
+    mod = web.volume(app, "ashkharhabar/ann/1-book")
+    assert mod["sides"] == got["sides"]
+    assert mod["total"] == 1
     # in order, whatever the order of the files
     parts = got["groups"][0]["parts"]
     assert [p["n"] for p in parts] == [1, 2]
@@ -1325,6 +1416,91 @@ def test_part_title():
     assert web.part_title([]) == ""
 
 
+def test_part_title_more():
+    def e(title, n="", level=2):
+        return {"title": title, "n": n, "level": level}
+
+    # a new book starts the numbers again at Ա
+    two = [e("x", "Ժ"), e("y", "ԻԹ"), e("z", "Ա")]
+    assert web.part_title(two) == "ԳԼՈՒԽ Ժ-ԻԹ, Ա"
+    # a lower number not Ա is a slip: read on
+    slip = [e("x", "ՀԵ"), e("y", "ԶԷ"), e("z", "ՂԵ")]
+    assert web.part_title(slip) == "ԳԼՈՒԽ ՀԵ-ՂԵ"
+    # the same chapters again: once
+    eds = [e("a", "Ա"), e("b", "Բ"), e("c", "Ա")]
+    eds += [e("d", "Բ")]
+    assert web.part_title(eds) == "ԳԼՈՒԽ Ա-Բ"
+    # numbers in the headings themselves
+    heads = [
+        e("[ՊՐԱԿՔ Ա]"),
+        e("ՊՐԱԿՔՍ ԼԱ"),
+    ]
+    assert web.part_title(heads) == "ՊՐԱԿՔ Ա-ԼԱ"
+    words = [
+        e("ՃԱՌ ՀԻՆԳԵՐՈՐԴ · Վասն Զատկի"),
+        e("ՃԱՌ ԻՆՆԵՐՈՐԴ · Ի բանն"),
+    ]
+    assert web.part_title(words) == "ՃԱՌ Ե-Թ"
+    one = [e("ԳԼՈՒԽ ԵՐԿՐՈՐԴ", level=1)]
+    assert web.part_title(one) == "ԳԼՈՒԽ Բ"
+    # years, as in a chronicle: the era and AD
+    years = [e("400"), e("557")]
+    assert (
+        web.part_title(years)
+        == "ԹՈՒԱԿԱՆ 400-557 (951-1108)"
+    )
+    assert (
+        web.part_title(years, modern=True)
+        == "ԹՎԱԿԱՆ 400-557 (951-1108)"
+    )
+    dated = [
+        e("Իսկ ի -ՆԱ թուականին Հայոց", "ՆԱ"),
+        e("Ի թուին ՆԸ եղեւ", "ՆԸ"),
+        e("Յաղագս սովոյ", "Շ"),
+    ]
+    assert (
+        web.part_title(dated) == "ԹՈՒԱԿԱՆ ՆԱ-Շ (952-1051)"
+    )
+    # years contents() marks ("year"), titled by the
+    # text below (Digilib's Տարեգիրք), and the era
+    # from their "ad" (Edessa's Seleucid years)
+    marked = [
+        dict(e("Իսկ եղեւ շարժ", "400"), year=True),
+        dict(e("Մեռաւ թագաւորն", "557"), year=True),
+    ]
+    assert (
+        web.part_title(marked, modern=True)
+        == "ԹՎԱԿԱՆ 400-557 (951-1108)"
+    )
+    seleucid = [
+        dict(e("Ծնաւ", "513"), year=True, ad=202),
+        dict(e("Եղեւ", "842"), year=True, ad=531),
+    ]
+    assert (
+        web.part_title(seleucid)
+        == "ԹՈՒԱԿԱՆ 513-842 (202-531)"
+    )
+    # a year now and then: still chapters
+    some = [e("Ի թուին Ա", "Ա"), e("x", "Բ")]
+    some += [e("y", "Գ")]
+    assert web.part_title(some) == "ԳԼՈՒԽ Ա-Գ"
+    # a heading that only starts with a number
+    assert web.part_title([e("1 Եւ")]) == "1 Եւ"
+
+
+def test_part_title_no_headings():
+    # Digilib's section marks
+    lines = ["Գիրք · 2/3", "", "[30]", "տող", "[54]"]
+    assert web.part_title([], lines) == "[30]-[54]"
+    # else its first line of words, cut short
+    lines = ["Գիրք · 2/2", "", "Ա.", "Հրատարակութիւն Գ."]
+    assert web.part_title([], lines) == "Հրատարակութիւն Գ."
+    long = "բառ " * 30
+    got = web.part_title([], ["Գիրք · 1/2", long])
+    assert got.endswith("…")
+    assert len(got) <= web.INCIPIT + 1
+
+
 def test_report_text(tmp_path):
     """reportText() in web/js/reader.js: the chat
     an error report starts from the reader."""
@@ -1347,7 +1523,10 @@ def test_report_text(tmp_path):
         " line: 4, where: 'line 4',"
         " quote: 'q'.repeat(900), fix: '',"
         " comment: 'c', cc: 'CC BY-SA'});\n"
-        "console.log(JSON.stringify([a, b]));"
+        "const e = reportText({name: 'english/b/01.txt',"
+        " line: 1, where: 'line 1', quote: 'q',"
+        " fix: '', comment: '', cc: 'CC BY-SA'});\n"
+        "console.log(JSON.stringify([a, b, e]));"
     )
     f = tmp_path / "t.js"
     f.write_text(js, encoding="utf-8")
@@ -1357,8 +1536,8 @@ def test_report_text(tmp_path):
     assert out.returncode == 0, out.stderr
     import json
 
-    a, b = json.loads(out.stdout)
-    assert a["tr"] and not b["tr"]
+    a, b, e = json.loads(out.stdout)
+    assert a["tr"] and not b["tr"] and e["tr"]
     assert a["title"] == "B, line 3"
     # no book's name: its file
     assert b["title"] == "grabar/b/01.txt, line 4"
@@ -1471,3 +1650,34 @@ def test_pages_are_paths_not_hashes():
     # check-pages.js opens old links on purpose (OLD)
     mem = web.ROOT / "scripts" / "measure-memory.js"
     assert '"#/' not in mem.read_text()
+
+
+def test_arm_number():
+    # Armenian letter numbers, for the chapters of
+    # an English text in the Contents (js/part.js)
+    node = shutil.which("node")
+    if not node:
+        pytest.skip("no node")
+    src = (web.WEB_DIR / "js" / "part.js").read_text(
+        "utf-8"
+    )
+    start = src.index("const ARM_DIGITS")
+    end = src.index("function showContents")
+    js = (
+        src[start:end]
+        + "console.log(JSON.stringify(['Ա', 'ԺԲ',"
+        " 'ՃԻԵ', 'ՃՁԸ', 'Ռ', 'x', ''].map(armNumber)))"
+    )
+    out = subprocess.run(
+        [node, "-e", js], capture_output=True, text=True
+    )
+    assert out.returncode == 0, out.stderr
+    assert json.loads(out.stdout) == [
+        1,
+        12,
+        125,
+        188,
+        1000,
+        0,
+        0,
+    ]

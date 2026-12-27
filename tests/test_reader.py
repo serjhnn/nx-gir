@@ -1,5 +1,7 @@
 import nxgir_grabar as grabar
 from nxgir_reader import (
+    ERA_ARMENIAN,
+    ERA_SELEUCID,
     MARGIN_NAMES,
     MARGINS,
     PANEL_HELPS,
@@ -9,6 +11,7 @@ from nxgir_reader import (
     WORD_RE,
     abbr_panel,
     contents,
+    era_of,
     find,
     label_only,
     layout,
@@ -33,6 +36,7 @@ from nxgir_reader import (
     vertical,
     visible_rows,
     wrap_lines,
+    year_ad,
 )
 from nxgir_ui import help_line
 
@@ -842,6 +846,7 @@ def test_contents_of_prak_sections():
         "Տեքստ։",
         "",
         "(Պրակ Դ)",
+        "(Պրակ. Ե) Վասն ազգին։",
     ]
     got = [
         (e["line"], e["n"], e.get("kind"), e["title"])
@@ -853,6 +858,7 @@ def test_contents_of_prak_sections():
         (5, "Գ", "Պրակ", "Ի՞նչ է հանգիստ մտացն։"),
         (10, "Ը", None, "ի մեծ ցանկէն։"),
         (14, "Դ", "Պրակ", ""),
+        (15, "Ե", "Պրակ", "Վասն ազգին"),
     ]
 
 
@@ -1045,6 +1051,24 @@ def test_contents_of_notes_and_appendix_headings():
     assert [e["title"] for e in got[1:]] == [
         "ԾԱՆՕԹԱԳՐՈՒԹԻՒՆՆԵՐ",
         "ՅԱՒԵԼՈՒԱԾ",
+    ]
+    assert got[1]["level"] == 1
+
+
+def test_contents_of_translated_notes_headings():
+    lines = [
+        "Գիրք · 3/3",
+        "",
+        "ԾԱՆՈԹԱԳՐՈՒԹՅՈՒՆՆԵՐ",
+        "Ա. 4 ...",
+        "",
+        "ՀԱՎԵԼՎԱԾ",
+        "Տեքստ։",
+    ]
+    got = contents(lines)
+    assert [e["title"] for e in got[1:]] == [
+        "ԾԱՆՈԹԱԳՐՈՒԹՅՈՒՆՆԵՐ",
+        "ՀԱՎԵԼՎԱԾ",
     ]
     assert got[1]["level"] == 1
 
@@ -1268,6 +1292,70 @@ def test_contents_of_years():
     # nor in [1], [2] sections (Հեթում's chronicle)
     assert contents(["[1]", ""] + lines) == contents(
         ["[1]"]
+    )
+
+    # with the era, the year after Christ
+    got = contents(lines, era=ERA_ARMENIAN)
+    assert got[1]["year"]
+    assert (got[1]["n"], got[1]["ad"]) == ("410", 961)
+
+
+def test_contents_of_year_heads():
+    # Digilib's Տարեգիրք: the year a heading of its
+    # own between blank lines, "410", "642 - 643"
+    # (a long part: TITLES_PART lines at least)
+    def year(head, first):
+        return [head, "", first] + ["Եւ եղեւ։"] * 18 + [""]
+
+    lines = ["Տարեգիրք · 1/2", ""]
+    for y in range(410, 419):
+        lines += year(str(y), f"Ի թուին {y} շարժ։")
+    lines += year("642 - 643", "Ի թուին ՈԽԲ։")
+    got = contents(lines, era=ERA_ARMENIAN)
+    years = [e for e in got if e.get("year")]
+    assert len(years) == 10
+    assert years[0]["n"] == "410"
+    assert years[0]["ad"] == 961
+    assert years[0]["title"] == "Ի թուին 410 շարժ։"
+    assert years[-1]["n"] == "642 - 643"
+    assert (years[-1]["ad"], years[-1]["ad_end"]) == (
+        1193,
+        1194,
+    )
+    # fewer than ten: left as titles
+    few_years = lines[:156]
+    assert len(contents(few_years)) > 1
+    assert not any(
+        e.get("year") for e in contents(few_years)
+    )
+    # the translation: "Թվական 410 (961)", read alike
+    mod = [
+        f"Թվական {x} (…)" if x[:1].isdigit() else x
+        for x in lines
+    ]
+    assert [
+        (e["line"], e["n"], e.get("ad"))
+        for e in contents(mod, era=ERA_ARMENIAN)
+    ] == [(e["line"], e["n"], e.get("ad")) for e in got]
+
+
+def test_year_ad():
+    # the Armenian era + 551, digits or letters
+    assert year_ad("410", ERA_ARMENIAN) == 961
+    assert year_ad("ՆԱ", ERA_ARMENIAN) == 952
+    assert year_ad("ՇԽ", ERA_ARMENIAN) == 1091
+    # letters out of order: a misprint, none
+    assert year_ad("ԴՃԻ", ERA_ARMENIAN) is None
+    assert year_ad("ՆՉ", ERA_ARMENIAN) is None
+    # the Seleucid era (Edessa) - 311, before
+    # Christ at 0 or less
+    assert year_ad("513", ERA_SELEUCID) == 202
+    assert year_ad("309", ERA_SELEUCID) == -2
+    edessa = "grabar/anonymous-edessa/1-x/01.txt"
+    assert era_of(edessa) == ERA_SELEUCID
+    assert (
+        era_of("grabar/smbat-sparapet/2-taregirk")
+        == ERA_ARMENIAN
     )
 
 

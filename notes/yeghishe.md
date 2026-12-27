@@ -39,6 +39,56 @@ departure, marriages, children, and return; the encounter
 with Esau and the events at Shechem; Joseph's sale and
 rise in Egypt; and Jacob's final blessings of his sons.
 
+## Part 3 progress
+
+The original Part 3 file had 313 lines. It was split at
+Armenian full stops into 978 reader lines, keeping
+paragraph breaks. There were 633 full stops; one lacked
+a following space. Only line breaks and paragraph
+spacing were changed.
+
+Part 3: all 978 lines translated in twelve chunks. Line
+counts and blank lines match; the machine draft has not
+been read by a person. The part has two halves:
+
+- ծանոթագրություններ (lines 1-437): the editor's notes,
+  section by section (Ա to ՃԵ), on which manuscripts
+  (Ա to Հ) name Yeghishe, Ephrem, Philo and others as the
+  author of each fragment, with Khachikyan's margin
+  marks. They are in modern Armenian already, with Grabar
+  quotations that are translated.
+- հավելված (lines 438-978): fragments from the
+  «Լուծմունք ի սուրբ գրոց» and «Սրբոյն Եղիշեի»
+  (Matenadaran MS 750 and 4166), then the questions
+  and answers of the «Մատյան գիտության» (ԺԵ-ԺԹ).
+
+Choices and doubts of Part 3:
+
+- The headings ԾԱՆՕԹԱԳՐՈՒԹԻՒՆՆԵՐ and ՅԱՒԵԼՈՒԱԾ became
+  ԾԱՆՈԹԱԳՐՈՒԹՅՈՒՆՆԵՐ and ՀԱՎԵԼՎԱԾ; `GROUP_RE`
+  accepts both, so the Contents of the two files match.
+- Manuscript sigla A-H are written Ա-Հ (A=Ա, B=Բ, C=Գ,
+  D=Դ, E=Ե, F=Զ, G=Է, H=Հ), subsection letters a-e
+  as ա-ե, with the same rule as in Part 2.
+- Quoted titles in the notes keep their Grabar words in
+  the reformed spelling (`եւ` is `և`).
+- An English book title in a reference (Issaverdenz's
+  English version of the apocrypha, 1901) is given in
+  Armenian, as the translation has no Latin letters.
+- The source has two sections numbered ՂԹ (the first is a
+  fragment before ԿԵ, the second the real ՂԹ): kept.
+- The OCR-garbled reference after ՁԵ 19a
+  (`[=ծ. ԸՊՏվՓ …]`) stays as it is; only the Latin `c`
+  before the page numbers became `էջ`.
+- Square brackets that mark restored letters in the
+  ԺԵ fragments (`Ըն[դէր …]`) are left out where the
+  sentence reads whole without them.
+- Two lines of the Grabar are broken (`ոչ ի։`, `տ։`,
+  `գ։` in the appendix); translated as they stand.
+- The Grabar repeats a clause in ԺԸ 21 (`որ առանց
+  աչաց մտաւք գնացին յետս, վասն զի յետոյ լինելոց է
+  հանդերձեալ …`); the translation repeats it too.
+
 ## Translation decisions
 
 - Modern Eastern Armenian, reformed spelling.
@@ -87,8 +137,9 @@ To check in the human review:
 
 ## How to do the next part
 
-Parts 1 and 2 are complete as machine drafts. Next step:
+Parts 1, 2 and 3 are complete as machine drafts. Next step:
 human review against the Grabar source, with particular
 attention to damaged or uncertain OCR passages,
-theological terminology, and the difficult symbolic
-interpretations in Part 2. Then continue with Part 3.
+theological terminology, the difficult symbolic
+interpretations in Part 2, and the sigla and the garbled
+references in Part 3.

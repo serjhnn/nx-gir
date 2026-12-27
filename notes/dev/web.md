@@ -29,14 +29,15 @@ static site.
   else the picture, `topBanner()`: both off
   for now, `BOARD_ON`, as the board made
   Chrome on a phone drop the tab bar while
-  scrolling; under it a
-  box to ask for a book or translation not in the
-  Library, with an e-mail if the reader gives one,
-  `wishBox()` (on the published site only:
-  `ACCOUNTS`; the book read last, `continueCard()`,
-  was here and is in the history);
+  scrolling; under it
   a link to the Library above the search box,
-  `homeFind()`; shelves of covers to swipe,
+  `homeFind()`; then a tile to ask for a book not
+  in the Library, `askChat()`, to
+  `/chat/new?kind=book` (on the published site
+  only: `ACCOUNTS`; the form it was, `wishBox()`,
+  is on the Chat page for a guest; the book read
+  last, `continueCard()`, was here and is in the
+  history); shelves of covers to swipe,
   `coverRows()`: the `HOME_NEW` newest translations
   (`translated`, the newest date in
   `TRANSLATIONS.tsv`, from `library()`), the most
@@ -147,7 +148,19 @@ static site.
   `volume()` in `nxgir_web.py`; on the site
   `data/volume/<folder>.json`): the parts of a book
   under `grabar/` or `ashkharhabar/` in order, with
-  their first heading, a ⇆ mark and progress; a
+  a name (`part_title()`: its range heading, else
+  the range of its numbered chapters, `ԳԼՈՒԽ Ժ-ԻԹ,
+  Ա` where a new book starts again at Ա, `ՃԱՌ Ե-Թ`
+  from the headings' own numbers, `ԹՈՒԱԿԱՆ 410-513
+  (961-1064)` where most numbers are years
+  (`is_year()`: Սմբատ, Մատթէոս Ուռհայեցի; AD is the
+  era + 551, `ERA`; ԹՎԱԿԱՆ in a translation); else its first heading; with none, its
+  `[1]-[29]` section marks or its first line), a ⇆
+  mark and progress; a book with a translation
+  has a Գրաբար | Աշխարհաբար switch under its
+  author (`sideSwitch()` in `js/library.js`,
+  `sides` of `volume()`: the thumb slides, then
+  the other side's page replaces this one); a
   folder of single files (the Bible) is grouped by
   sub-folder, named in `LIBRARY.tsv`. The Library,
   the reader's back button and `folderHref()` in
@@ -157,6 +170,51 @@ static site.
   (`shelf_crumbs()`), and an old `/f/` link to a
   book's folder redirects there. Keep `PAGED` in
   `js/library.js` equal to `PARALLEL`
+- The reader's version switch (`sideRow()`,
+  `pickSide()`, `readSide()` in `js/reader.js`): in
+  the toolbar, Grabar | Modern Armenian | Both, for a
+  part with a translation: in the first row when it
+  fits (`side-in`, decided by `fit()`), else in a
+  row of its own, in the middle; a Grabar part with
+  no translation shows it with Modern and Both
+  greyed and the note `r.nopar` (always a row of its
+  own). A
+  part opens in the version of its address; Both is
+  `view.parallel`, saved as `both` in `nxgir-view`
+  (off by default; read by `theme.js` too); the other
+  version alone is its own page, opened at the line
+  the reader is at (`?line=`). `fit()` leaves the row
+  out of its measure. A part with two versions or
+  more beside it (`R.others`, from `data.parallel`)
+  has instead `langRow()`: the switch Parallel
+  (`.par-switch`, `role="switch"`, its word on the
+  track, the knob at its end when on) and two
+  `listPick()` lists, Read in (another
+  version is its own page, `readVersion()`) and
+  Beside (`setBeside()`, greyed with Parallel off; the
+  version read greyed in it), ⇆ between them swaps
+  the two; always a row of its own, with the lists
+  beside the switch when they fit (`one-row`,
+  measured by `fit()`; the lists narrow, but never
+  cut a name), else under it. The version
+  beside: `besideOf()` in `js/part.js`
+  (`view.beside`, saved as `beside`, else the
+  Grabar beside a translation, else the
+  translation in `LANG`). Screens:
+  `notes/screens-english/`. The Contents of an
+  English part number its chapters in digits
+  (`armNumber()` in `js/part.js`, from the Armenian
+  letters of the `(Գլուխ Ա)` marks)
+- Glass panels: the floating bars and panels of a
+  phone or tablet (tab bar, top bar, search box,
+  language and More sheets, the status-bar strip)
+  are solid, with no blur, by default, as the blur
+  costs more to draw. A switch in Settings (`set.glass`,
+  `view.glass`, saved as `glass` in `nxgir-view`,
+  also read by `theme.js`) sets `data-glass` on
+  `<html>`: then `--panel-bg` is 94% see-through and
+  `--blur` is `blur(10px)` (`style.css`). Not in the
+  reader's stats (`VIEW_MAPS`)
 - The Reference page, Տեղեկատու (`/reference`,
   `referencePage()`, `bookCard()` in `js/cards.js`;
   `/api/book-cards?lang=`, `book_cards()` in
@@ -452,7 +510,7 @@ static site.
   server, the sender's `uid`: for a reader signed
   in only (`signedIn()`; the rules check the uid).
   A wish (`kind: wish`, `sendWish()`, from the
-  home page's `wishBox()`) comes from a guest,
+  Chat page's `wishBox()`) comes from a guest,
   with no uid and no auth, and an `email` (a wish
   only); shown on `/admin` as a mailto link. A
   reader signed in starts a chat instead (no

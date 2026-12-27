@@ -55,7 +55,11 @@ See also `notes/map.md`.
   writes `web/models/<id>/`, a `.gltf` with its `.bin`
   and textures, given as `gltf` by the module; never
   a `.glb` or Draco, the CSP forbids `blob:`); Glakavank
-  is. The viewer draws stone textures with
+  is. Noravank is made in Blender too, from the user's
+  own photographs and video, and is not on the site
+  yet: read `notes/noravank.md` first (the finished
+  files are in `blender/export/`). The viewer draws
+  stone textures with
   relief in the browser (no image files) and soft
   shadows of corners (`vendor/three/fx.min.js`) once
   the view stands still; its kit has the shapes a

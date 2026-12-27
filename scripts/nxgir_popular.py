@@ -43,11 +43,13 @@ API = "https://{code}.goatcounter.com/api/v0"
 AGENT = "nxgir-build"
 TRIES = 5
 
+# the folders of books, PARALLEL in nxgir_web.py
+TOPS = ("grabar", "ashkharhabar", "english")
 # a page or an event of a book: /en/read/<file>,
 # read/<file>/1min, /hy/b/<folder>
 PATH_RE = re.compile(
     r"/?(?:(?:hy|en|ru)/)?(read|b)/"
-    r"(?:grabar|ashkharhabar)/(.+?)"
+    r"(?:" + "|".join(TOPS) + r")/(.+?)"
     r"(?:/(\d+min|\d+%))?"
 )
 # the events that count as a read
@@ -177,7 +179,7 @@ def hits(code, token, start, end, fetch=get):
 
 def book_of(rest, ids):
     """The book (an id of the Library) a file or
-    folder under grabar/ or ashkharhabar/ belongs
+    folder under one of TOPS belongs
     to: itself, or the nearest folder that is one;
     None for none."""
     rest = rest.removesuffix(".txt")

@@ -39,6 +39,10 @@
       document.documentElement.dataset.paper =
         v.paper;
     }
+    // glass panels (view.glass in js/reader.js)
+    if (v.glass === true) {
+      document.documentElement.dataset.glass = "1";
+    }
     // the ink of the letters (INKS in js/reader.js)
     var inks = { brown: 1, blue: 1, green: 1,
       red: 1, violet: 1, gray: 1 };
@@ -54,7 +58,7 @@
     if (read.test(location.pathname)) {
       var cl = document.documentElement.classList;
       cl.add("to-read");
-      if (v.parallel !== false && !v.stacked
+      if (v.both === true && !v.stacked
         && !v.full) cl.add("to-par");
     }
   } catch (e) {}

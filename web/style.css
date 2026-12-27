@@ -23,12 +23,18 @@
   --panel-shadow: rgba(0, 0, 0, 0.18);
   --serif: "Noto Serif Armenian", "Noto Serif",
     Georgia, "Times New Roman", serif;
-  /* the font of the books' text only: Arian Grqi,
-     or the one picked in the text settings
+  /* the font of the books' text only: Arian Grqi
+     (its Latin letters in Libre Baskerville), or
+     the one picked in the text settings
      (fonts.css, data-font); the page keeps --serif */
-  --book: "nx Arian Grqi", "nx Noto Serif Armenian",
+  --book: "nx Libre Baskerville", "nx Arian Grqi",
+    "nx Noto Serif Armenian",
     "Noto Serif Armenian", "Noto Serif",
     Georgia, "Times New Roman", serif;
+  /* the font of an English translation's text
+     (lang="en"): a Latin face like the book font,
+     set with it by data-font (fonts.css) */
+  --book-en: var(--book);
   --sans: system-ui, -apple-system, "Segoe UI",
     "Noto Sans Armenian", Roboto, sans-serif;
 }
@@ -342,11 +348,13 @@ radial-gradient(ellipse at center,
   --book: "nx Noto Serif Armenian",
     "Noto Serif Armenian", "Noto Serif",
     Georgia, "Times New Roman", serif;
+  --book-en: var(--book);
 }
 
 :root[data-font="arianserif"] {
   --book: "nx Arian AMU Serif",
     "nx Noto Serif Armenian", Georgia, serif;
+  --book-en: var(--book);
 }
 
 /* a decorative Armenian face, with Latin and
@@ -354,6 +362,7 @@ radial-gradient(ellipse at center,
 :root[data-font="faulmann"] {
   --book: "nx Faulmann", "nx Noto Serif Armenian",
     Georgia, serif;
+  --book-en: var(--book);
 }
 
 /* its spaces are wide: about 1.2em drawn bigger */
@@ -366,9 +375,21 @@ radial-gradient(ellipse at center,
 :root[data-font="geghagrutyun"] {
   --book: "nx Geghagrutyun", "nx Noto Serif Armenian",
     "Noto Serif Armenian", Georgia, serif;
+  --book-en: "nx Geghagrutyun Latin", var(--book);
 }
 
 :root[data-font="geghagrutyun"] :is(.text, .editor) {
+  word-spacing: -0.3em;
+}
+
+/* its English is Grenze Gotisch's, with spaces of
+   its own; the Armenian beside it as above */
+:root[data-font="geghagrutyun"]
+  :is(.text[lang="en"], .text [lang="en"]) {
+  word-spacing: normal;
+}
+
+:root[data-font="geghagrutyun"] .text [lang="hy"] {
   word-spacing: -0.3em;
 }
 
@@ -377,6 +398,7 @@ radial-gradient(ellipse at center,
 :root[data-font="tumanian"] {
   --book: "nx Tumanian", "nx Noto Serif Armenian",
     Georgia, serif;
+  --book-en: var(--book);
 }
 
 /* old style book fonts; Armenian letters from
@@ -384,11 +406,13 @@ radial-gradient(ellipse at center,
 :root[data-font="garamond"] {
   --book: "nx EB Garamond", "nx FreeSerif Armenian",
     "nx Noto Serif Armenian", Georgia, serif;
+  --book-en: var(--book);
 }
 
 :root[data-font="oldstandard"] {
   --book: "nx Old Standard", "nx FreeSerif Armenian",
     "nx Noto Serif Armenian", Georgia, serif;
+  --book-en: var(--book);
 }
 
 /* our own calligraphic face, a heavy bolorgir
@@ -397,6 +421,7 @@ radial-gradient(ellipse at center,
 :root[data-font="bolorgir"] {
   --book: "nx Bolorgir", "nx Noto Serif Armenian",
     "Noto Serif Armenian", Georgia, serif;
+  --book-en: var(--book);
 }
 
 /* a scribe's hand: Walters Ms. W.541, 17th c.
@@ -404,12 +429,14 @@ radial-gradient(ellipse at center,
 :root[data-font="dzeragir"] {
   --book: "nx Dzeragir", "nx Noto Serif Armenian",
     "Noto Serif Armenian", Georgia, serif;
+  --book-en: "nx Dzeragir Latin", var(--book);
 }
 
 /* the same hand, a thinner pen */
 :root[data-font="dzeragirthin"] {
   --book: "nx Dzeragir Thin", "nx Noto Serif Armenian",
     "Noto Serif Armenian", Georgia, serif;
+  --book-en: "nx Dzeragir Thin Latin", var(--book);
 }
 
 *,
@@ -465,9 +492,25 @@ a {
   color: inherit;
 }
 
-/* behind the status bar: the page's color, a little
-   see-through and blurred, over the text scrolled
-   under it */
+/* glass panels (Settings, view.glass; data-glass on
+   <html>): off by default, the bars and panels are
+   solid, with no blur, which costs less to draw. On:
+   see-through (--panel-bg below) and blurred */
+:root {
+  --blur: none;
+  --blur-top: none;
+  --top-bg: var(--bg);
+}
+:root[data-glass] {
+  --blur: blur(10px);
+  --blur-top: blur(8px);
+  --top-bg: color-mix(in srgb, var(--bg) 70%,
+    transparent);
+}
+
+/* behind the status bar: the page's color (a little
+   see-through and blurred with glass panels), over
+   the text scrolled under it */
 body::before {
   content: "";
   position: fixed;
@@ -476,10 +519,9 @@ body::before {
   right: 0;
   z-index: 40;
   height: var(--safe-top);
-  background: color-mix(in srgb, var(--bg) 70%,
-    transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
+  background: var(--top-bg);
+  -webkit-backdrop-filter: var(--blur-top);
+  backdrop-filter: var(--blur-top);
   pointer-events: none;
 }
 
@@ -1326,8 +1368,8 @@ main > .sr-only:first-child + .lib-go {
     border: 1px solid var(--panel-line);
     border-radius: 12px;
     background: var(--panel-bg);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
     box-shadow: var(--panel-glow);
     font-size: 0.85rem;
   }
@@ -3635,6 +3677,54 @@ ht='100%' filter='url(%23n)'/></svg>");
 .volume .intro-btn {
   margin: 1rem 0 1.5rem;
 }
+/* the switch between the text and its translations
+   (sideSwitch()): --n equal parts, a thumb that
+   slides to part --i (both set by the script) */
+.side-switch {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  max-width: 100%;
+  margin: 0.25rem 0 0.75rem;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  --i: 0;
+  --n: 2;
+}
+.side-switch .thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: calc(3px + var(--i) * (100% - 6px) / var(--n));
+  width: calc((100% - 6px) / var(--n));
+  border-radius: 999px;
+  background: var(--accent);
+  transition: left 0.22s ease;
+}
+.side-switch button {
+  position: relative;
+  padding: 0.35rem 0.8rem;
+  line-height: 1.25;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: color 0.22s ease;
+}
+.side-switch button[aria-pressed="true"] {
+  color: var(--bg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .side-switch .thumb,
+  .side-switch button {
+    transition: none;
+  }
+}
 .volume-group {
   margin: 0 0 1.5rem;
 }
@@ -4428,6 +4518,20 @@ body.reading .bar,
   --ink: var(--ink-c);
 }
 
+/* an English translation, and its lines beside
+   another version: the Latin face of the book font
+   (--book-en) */
+.text[lang="en"],
+.text [lang="en"] {
+  font-family: var(--book-en);
+}
+
+/* and the Armenian beside an English text: the book
+   font */
+.text [lang="hy"] {
+  font-family: var(--book);
+}
+
 /* the samples in the list, in the page's shade
    and the book's font */
 .ink-sample {
@@ -4647,6 +4751,24 @@ body.reading .bar,
 .font-pick[aria-expanded="true"] {
   color: var(--text);
   background-color: var(--hover);
+}
+
+/* a list that can't be opened now (Beside, in One
+   language), and an item that can't be chosen */
+.font-pick:disabled {
+  opacity: 0.4;
+  color: var(--muted);
+  background-color: transparent;
+  cursor: default;
+}
+
+.font-opt:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.font-opt:disabled:hover {
+  background: transparent;
 }
 
 .font-list {
@@ -4906,6 +5028,251 @@ body.reading:not(.peek):not(.bars-fixed)
   .tools.stuck:not(.open) {
   transform: translateY(
     calc(-100% - var(--stick, 0px) - 4px));
+}
+
+/* which version to read: Grabar, Modern Armenian or
+   both; a row of its own in the middle of the
+   toolbar, as wide as its words */
+.tools .read-side-row {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  /* after the buttons: a row of its own */
+  order: 9;
+}
+
+/* in the row (fit()), in the middle of the free
+   space */
+.tools.side-in .read-side-row {
+  flex: 0 0 auto;
+  order: 0;
+  margin-inline: auto;
+}
+
+/* with three versions or more (langRow()): the
+   switch Parallel, and under it the two lists side
+   by side (Read in, ⇆, Beside); all in one row when
+   they fit */
+.tools .read-langs {
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.read-langs .lang-picks {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+}
+
+.lang-picks .font-menu {
+  flex: 1 1 0;
+  max-width: 12rem;
+}
+
+.lang-picks .font-pick {
+  width: 100%;
+  max-width: none;
+}
+
+/* only the version's name on the button, as high
+   as the switch beside it: what each list picks is
+   its tooltip (and its label for screen readers) */
+.lang-picks .font-pick .font-label {
+  display: none;
+}
+
+.lang-picks .font-pick {
+  min-height: 0;
+  /* as high as the switch and ⇆ beside it */
+  height: calc(1.8rem + 6px);
+  padding-top: 0;
+  padding-bottom: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.lang-picks .font-pick .font-text {
+  line-height: 1.5;
+}
+
+.lang-picks .lang-swap {
+  height: calc(1.8rem + 6px);
+  min-height: 0;
+}
+
+/* the list of the first under it, from its left */
+.lang-picks .lang-read .font-list {
+  right: auto;
+  left: 0;
+}
+
+.lang-picks .font-list {
+  width: min(16rem, calc(100vw - 32px));
+}
+
+.lang-picks .lang-swap {
+  flex: none;
+}
+
+.lang-picks .lang-swap:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* all in one row, when they fit (one-row, decided
+   by fit() in js/reader.js) */
+.tools .read-langs {
+  /* no wider than the toolbar, so that fit() sees
+     the row overflow */
+  min-width: 0;
+  max-width: 100%;
+}
+
+.tools .read-langs.one-row {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 12px;
+}
+
+/* the lists narrow to fit a phone, down to their
+   names: below that fit() puts them under the
+   switch */
+.read-langs.one-row .lang-picks {
+  flex: 0 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
+.read-langs.one-row .lang-picks .font-menu {
+  flex: 0 1 auto;
+  width: 12rem;
+  min-width: auto;
+}
+
+/* a name is never cut: if both do not fit, two
+   rows */
+.read-langs.one-row .lang-picks .font-name {
+  overflow: visible;
+}
+
+.tools .read-langs.one-row {
+  justify-content: center;
+}
+
+.read-langs.one-row .lang-picks .font-pick {
+  padding-left: 0.7rem;
+  padding-right: 1.5rem;
+}
+
+.tools .read-langs.one-row {
+  gap: 6px;
+}
+
+@media (min-width: 40rem) {
+  .wide .tools .read-langs.one-row {
+    gap: 12px;
+  }
+}
+
+/* Parallel (langRow()): a switch with its word on
+   the track; on, the track in the accent and the
+   knob at its end */
+.par-switch {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: calc(1.8rem + 6px);
+  padding: 0 0.75rem 0 3px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--rule);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* the word's x-height in the middle of the button:
+   Roboto and Noto Sans Armenian, centred by their
+   line box, sit about 1px low */
+.par-word,
+.lang-picks .font-pick .font-name {
+  text-box: trim-both ex alphabetic;
+}
+
+.par-knob {
+  order: -1;
+  flex: none;
+  width: calc(1.8rem - 2px);
+  height: calc(1.8rem - 2px);
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.par-switch[aria-checked="true"] {
+  padding: 0 3px 0 0.75rem;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent, var(--bg));
+}
+
+.par-switch[aria-checked="true"] .par-knob {
+  order: 1;
+  background: var(--bg);
+}
+
+.tools.side-in.collapsed .more,
+.tools.side-in .view {
+  margin-left: 0;
+}
+
+.tools .found {
+  order: 10;
+}
+
+.read-side {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--bg);
+}
+
+.read-side button {
+  padding: 0.3rem 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.read-side button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* a Grabar part with no translation */
+.read-side-note {
+  flex: 1 1 100%;
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.read-side button[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--bg);
 }
 
 .tools .readwho {
@@ -5328,6 +5695,10 @@ body.panel-open main {
 
   .wide .panel {
     position: sticky;
+    /* under the toolbar (z-index 5): at the end of
+       the page the panel is pushed up and must slide
+       behind it, not over its buttons */
+    z-index: 4;
     /* below the toolbar: --tools is its height,
        set by app.js */
     top: calc(var(--safe-top) + var(--stick, 0px)
@@ -7356,8 +7727,8 @@ body.home .search-wrap {
     border: 1px solid var(--panel-line);
     border-radius: 12px;
     background: var(--panel-bg);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
     box-shadow: var(--panel-glow);
     max-height: calc(100dvh - var(--tabbar) - 24px);
     overflow-y: auto;
@@ -7455,8 +7826,9 @@ body.home .search-wrap {
    tablet (under 60rem): the tab
    bar, the reader's toolbar, the top bar and the
    search box of the top page, the Library's tabs.
-   Rounded, a little see-through and blurred, with a
-   lifted shadow and a line (--panel-line) */
+   Rounded, solid (see-through and blurred with
+   glass panels, data-glass), with a lifted shadow
+   and a line (--panel-line) */
 @media (max-width: 59.9375rem) {
   :root {
     --tabbar: calc(64px + var(--safe-bottom));
@@ -7467,10 +7839,13 @@ body.home .search-wrap {
     --bar-top: calc(60px + var(--bar-bottom));
     --panel-line: color-mix(in srgb,
       var(--text) 30%, transparent);
-    --panel-bg: color-mix(in srgb, var(--bg) 94%,
-      transparent);
+    --panel-bg: var(--bg);
     --panel-glow: 0 6px 20px rgba(0, 0, 0, 0.35),
       0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+  :root[data-glass] {
+    --panel-bg: color-mix(in srgb, var(--bg) 94%,
+      transparent);
   }
   .tools,
   .tabbar,
@@ -7478,11 +7853,19 @@ body.home .search-wrap {
   .lib-tabs,
   .search-wrap .sbox {
     background: var(--panel-bg);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
     border: 1px solid var(--panel-line);
     border-radius: 12px;
     box-shadow: var(--panel-glow);
+  }
+  /* on a paper too: the paper's own rule above
+     takes their background away, for the bars
+     that lie flat on a wide screen */
+  :root[data-paper] body.home .bar,
+  :root[data-paper] .tools,
+  :root[data-paper] .lib-tabs {
+    background: var(--panel-bg);
   }
   /* scrolled: no extra line under the floating bar */
   .scrolled body.home .bar {
@@ -7502,8 +7885,8 @@ body.home .search-wrap {
   .box-home {
     border-color: var(--panel-line);
     background: var(--panel-bg);
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: var(--blur);
+    backdrop-filter: var(--blur);
     box-shadow: var(--panel-glow);
   }
   /* each panel above the one over it, so that its
@@ -7518,7 +7901,8 @@ body.home .search-wrap {
   /* an open menu of the bar is over all of them */
   body.home .bar:has(.theme-list:not([hidden]),
     .acc-list:not([hidden]),
-    .menu-panel:not([hidden])) {
+    .menu-panel:not([hidden]),
+    .lang-globe[aria-expanded="true"]) {
     z-index: 30;
   }
   /* as wide as the text of main under it, centred
@@ -8186,9 +8570,14 @@ body.home .search-wrap {
   align-items: center;
 }
 
-.acc-btn {
+/* the bar's three buttons: circles of one size, at
+   any width and text size */
+.acc-btn,
+.bar #theme,
+.bar .lang-globe {
   justify-content: center;
   width: 2.3rem;
+  min-width: 0;
   height: 2.3rem;
   padding: 0;
 }
@@ -8272,7 +8661,6 @@ body.home .search-wrap {
   height: calc(1.5rem - 6px);
   border-radius: 50%;
   background: var(--muted);
-  transition: transform 0.15s;
 }
 
 [aria-checked="true"] > .set-switch {
@@ -9363,8 +9751,8 @@ a.acc-me {
   border: 1px solid var(--panel-line, var(--rule));
   border-radius: 999px;
   background: var(--panel-bg, var(--bg));
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
   box-shadow: var(--panel-glow,
     0 4px 16px var(--shadow));
   transform: translateX(-50%);
