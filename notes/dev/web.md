@@ -186,14 +186,17 @@ static site.
   the reader is at (`?line=`). `fit()` leaves the row
   out of its measure. A part with two versions or
   more beside it (`R.others`, from `data.parallel`)
-  has instead `langRow()`: One language | Parallel
-  and two `listPick()` lists, Read in (another
+  has instead `langRow()`: the switch Parallel
+  (`.par-switch`, `role="switch"`, its word on the
+  track, the knob at its end when on) and two
+  `listPick()` lists, Read in (another
   version is its own page, `readVersion()`) and
-  Beside (`setBeside()`, greyed in One language; the
+  Beside (`setBeside()`, greyed with Parallel off; the
   version read greyed in it), ⇆ between them swaps
   the two; always a row of its own, with the lists
   beside the switch when they fit (`one-row`,
-  measured by `fit()`), else under it. The version
+  measured by `fit()`; the lists narrow, but never
+  cut a name), else under it. The version
   beside: `besideOf()` in `js/part.js`
   (`view.beside`, saved as `beside`, else the
   Grabar beside a translation, else the

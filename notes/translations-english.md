@@ -54,14 +54,16 @@ switch stays as it is: Grabar | Modern | Both.
 
 With three or more versions:
 
-- A switch **One language | Parallel**, in the
-  reader's `.read-side` style (`E1`, `E3`).
+- A switch **Parallel** (`.par-switch`, a
+  `role="switch"` button): the word on its track,
+  the knob at its start when off and at its end,
+  in the accent, when on (`E1`, `E3`).
 - Under it two lists, drawn like the font list
   (`listPick()`: `.font-menu`, `.font-pick`,
   `.font-list`, `.font-opt`):
   - **Read in**: the version read (`E2`).
   - **Beside**: the version beside it, used only in
-    Parallel; in One language it is greyed and
+    Parallel; with Parallel off it is greyed and
     can't be opened (`E1`).
 - Each list names the versions in their own
   language (Գրաբար, Աշխարհաբար, English), with the

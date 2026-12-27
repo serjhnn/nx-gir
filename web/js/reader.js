@@ -1134,10 +1134,10 @@ async function setBeside(top) {
   setView({ beside: top });
 }
 
-// One language | Parallel, and two lists: the
+// The switch Parallel, and two lists: the
 // version read (Read in, a page of its own) and the
 // one beside it (Beside, only in Parallel: greyed
-// in One language); in Beside the one read is
+// when off); in Beside the one read is
 // greyed; ⇆ swaps the two (notes/translations-
 // english.md)
 function langRow() {
@@ -1146,19 +1146,17 @@ function langRow() {
   const near = R.par ? R.par.name.split("/")[0]
     : tops.find((x) => x !== mine);
   const par = view.parallel;
-  const seg = h("div", { class: "read-side",
-    role: "group", "aria-label": t("vol.side") });
-  for (const [on, name] of [[false, t("r.one")],
-    [true, t("r.parallel")]]) {
-    const b = h("button", { type: "button",
-      "aria-pressed": String(on === par) }, name);
-    b.addEventListener("click", () => {
-      if (on !== view.parallel) {
-        setView({ parallel: on });
-      }
-    });
-    seg.append(b);
-  }
+  // a switch with its word on the track, the knob
+  // sliding to its end when on
+  const seg = h("button", { type: "button",
+    class: "par-switch", role: "switch",
+    "aria-checked": String(par) },
+  h("span", { class: "par-word" }, t("r.parallel")),
+  h("span", { class: "par-knob",
+    "aria-hidden": "true" }));
+  seg.addEventListener("click", () => {
+    setView({ parallel: !view.parallel });
+  });
   const pick = (label, now, set, o = {}) => listPick({
     items: tops, label, now: () => tops.indexOf(now),
     name: (x) => t("shelf." + x),
