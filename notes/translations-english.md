@@ -34,7 +34,9 @@ Part 14 too (`14.txt`, 735 lines, ԳԼՈՒԽ ՃԺԶ-ՃԻ,
 the check passes; `machine`). That
 Part 15 too (`15.txt`, 771 lines, ԳԼՈՒԽ ՃԻԱ-ՃԻԵ,
 the check passes; `machine`). That
-completes parts 6-15. Next: the owner's reading,
+completes parts 6-15. Part 16 too (`16.txt`, 1056
+lines, ԳԼՈՒԽ ՃԻԶ-ՃԼ, Vardavar and the Dormition; the
+check passes; `machine`). Next: the owner's reading,
 then `main`.
 
 Choices made in part 1: Bible quotations translated
