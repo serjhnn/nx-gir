@@ -304,6 +304,57 @@ How the files are made:
   questions on hell (after Պրակ ԼԸ, on the
   winepresses).
 
+
+## grabar/grigor-tatevatsi/4-oskeporik/
+
+Գիրք որ կոչի Ոսկեփորիկ (the Golden Pouch), read from
+the scan of the Constantinople printing of 1746 in
+`sources/oskeporik-1746/` (where the scan comes from
+and how the pages were read: `sources/README.md`).
+Five parts, one per volume (Հատոր), as the book
+divides itself:
+
+| Part | Volume | PDF pages | Chapters |
+|------|--------|-----------|----------|
+| `01.txt` | the title, the preface, the list, Հատոր Ա | 3-145 | Ա-ԺԴ |
+| `02.txt` | Հատոր Բ | 146-207 | ԺԵ-ԻԳ |
+| `03.txt` | Հատոր Գ | 208-361 | ԻԴ-ԼԳ |
+| `04.txt` | Հատոր Դ | 362-506 | ԼԴ-ԽԵ |
+| `05.txt` | Հատոր Ե, the colophon | 507-584, 594 | ԽԶ-Ծ |
+
+How the files are made from the page files:
+
+- The letters as on the pages: the abbreviations
+  with their mark (ա՟ծ, ս՟բ, վ՟ս), ՚ի, եւ.
+- The page number, signature and catchword at the
+  foot of each page are left out; the subject index
+  (pages 584-593) is left out, as its page numbers
+  point to the printed pages.
+- The printed lines are joined into paragraphs; a
+  paragraph ends where the print ends a short line
+  with ։, and a numbered point (Երկրորդ՝ ...) after a
+  ։ starts a new one. A word broken at a line end
+  (with or without `-`) is joined again; where the
+  print gives no `-`, the join was chosen by how
+  often the whole word and the two halves occur in
+  the library, so a few joins may be wrong.
+- The chapter headings, left out of the page files,
+  are put back from the scan: a heading line, then
+  `(Գլուխ Գ)`, as the print has them (`Գլուխ Բ։`
+  alone where the print has no heading, or where
+  it could not yet be read: Թ, ԺԴ). Each volume
+  begins with `Հատոր Առաջին։` and so on.
+- The poems (the acrostics before volumes 2, 3 and
+  5, and at the end) and the title page keep their
+  lines.
+
+The state of the text: pages 3-269 were typed or
+corrected by hand from the scan and are clean. Pages
+270-584 are the OCR model's output with only the worst
+lines corrected: roughly one word in ten to fifteen is
+still wrong there, most often the first letters of a
+line.
+
 ## ashkharhabar/grigor-tatevatsi/3-amaran-hator/
 
 `01.txt` to `24.txt`: a translation into modern

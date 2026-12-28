@@ -161,11 +161,15 @@ typed:
 `ocr/p0003.txt` ... `p0059.txt`, `p0270.txt` ...
 `p0594.txt`: the rest of the book read by the model
 `osk_abbr7` (`ocr/README.md`), one printed line per line
-as Tesseract found them. Machine text, not checked: about
-one letter in twelve is wrong. The pages the model could
-not read and the lines it garbled are being typed by
-Claude from the scan, with the conventions of `typed/`
-(the progress is at the head of the commit messages).
+as Tesseract found them, then corrected by Claude from
+the scan with the conventions of `typed/`: pages 3-59
+are retyped in full (the model read them poorly); on
+pages 270-594 the pages the model could not read are
+typed and its worst lines corrected, but many words
+are still wrong (the progress is at the head of the
+commit messages). The book in the library,
+`books/grabar/grigor-tatevatsi/4-oskeporik/`, is
+built from these pages (`books/SOURCES.md`).
 Pages 1-2 are the binding and a blank leaf.
 
 ## lastivertsi-1963/
