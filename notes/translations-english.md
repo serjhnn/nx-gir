@@ -47,7 +47,10 @@ too (`20.txt`, 1393 lines, ԳԼՈՒԽ ՃԿԱ-ՃՀ, the last
 things and the saints; the check passes; `machine`).
 Part 21 too (`21.txt`, 851 lines, ԳԼՈՒԽ ՃՀԱ-ՃՀԵ, the
 glory of the kingdom and the feasts; the check passes;
-`machine`). Next: the owner's reading,
+`machine`).
+Part 22 too (`22.txt`, 857 lines, ԳԼՈՒԽ ՃՀԶ-ՃՁ, Saint
+Stephen, Peter and Paul; the check passes; `machine`).
+Next: the owner's reading,
 then `main`.
 
 Choices made in part 1: Bible quotations translated
