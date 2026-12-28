@@ -21,8 +21,11 @@ lines, ԳԼՈՒԽ ԼԱ-Խ, sermons 31-40, the check passes;
 51-60, the check passes; `machine`). Part 8 too (`08.txt`, 1126 lines, ԳԼՈՒԽ ԿԱ-Հ, sermons
 61-70, the check passes; `machine`). Part 9 too (`09.txt`, 669 lines, ԳԼՈՒԽ ՀԱ-ՀԵ, sermons
 71-75, the check passes; `machine`). Part 10 too (`10.txt`, 823 lines, ԳԼՈՒԽ ՀԶ-Ձ, sermons
-76-80, the check passes; `machine`). That
-completes parts 6-10. Next: the owner's reading,
+76-80, the check passes; `machine`). Part 11 too
+(`11.txt`, 1308 lines, ԳԼՈՒԽ ՁԱ-ՂԵ, sermons 81-105
+on prayer, the hours, fasting, the check passes;
+`machine`). That
+completes parts 6-11. Next: the owner's reading,
 then `main`.
 
 Choices made in part 1: Bible quotations translated
