@@ -30,7 +30,9 @@ passes; `machine`; the Grabar's slips kept, e.g.
 `Rev. 123:1`, Bethlehem for Bethel). That
 Part 13 too (`13.txt`, 1139 lines, ԳԼՈՒԽ ՃԶ-ՃԺԵ,
 the check passes; `machine`). That
-completes parts 6-13. Next: the owner's reading,
+Part 14 too (`14.txt`, 735 lines, ԳԼՈՒԽ ՃԺԶ-ՃԻ,
+the check passes; `machine`). That
+completes parts 6-14. Next: the owner's reading,
 then `main`.
 
 Choices made in part 1: Bible quotations translated
