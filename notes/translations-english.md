@@ -38,7 +38,10 @@ completes parts 6-15. Part 16 too (`16.txt`, 1056
 lines, ԳԼՈՒԽ ՃԻԶ-ՃԼ, Vardavar and the Dormition; the
 check passes; `machine`). Part 17 too (`17.txt`, 914
 lines, ԳԼՈՒԽ ՃԼԱ-ՃԼԵ, sermons on the Mother of God;
-the check passes; `machine`). Next: the owner's reading,
+the check passes; `machine`). Part 18 too (`18.txt`,
+1402 lines, ԳԼՈՒԽ ՃԼԶ-ՃԽԵ, the Cross, the martyrs and
+the angels; the check passes; `machine`). Next: the
+owner's reading,
 then `main`.
 
 Choices made in part 1: Bible quotations translated
