@@ -53,7 +53,7 @@ Stephen, Peter and Paul; the check passes; `machine`).
 Part 23 too (`23.txt`, 833 lines, ԳԼՈՒԽ ՃՁԱ-ՃՁԷ, John and
 James, the solitaries, the church, the lament for John of
 Vorotan; the check passes; `machine`).
-Next: the owner's reading,
+Part 24 too (`24.txt`, 1020 lines, the colophon and the alphabetical index of notable sayings; the check passes; `machine`). The whole Summer Volume is now translated. Next: the owner's reading,
 then `main`.
 
 Choices made in part 1: Bible quotations translated
