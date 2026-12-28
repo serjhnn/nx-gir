@@ -366,6 +366,8 @@ space after it. The other parts are still
 paragraphs: they will be cut the same way when
 they are translated, and the page files of `01.txt`
 are not built into it again without the cut.
+`02.txt` is cut the same way, from 137 to 790
+lines.
 
 ## ashkharhabar/grigor-tatevatsi/4-oskeporik/
 
@@ -377,6 +379,12 @@ chapters, the poem on the author and Հատոր Ա,
 (1,421 lines). A machine translation (Claude),
 not yet reviewed; the choices and doubts are in
 `notes/4-oskeporik.md`.
+
+`02.txt`: the same for `02.txt` (Հատոր Բ, Գլուխ
+ԺԵ-ԻԳ: on the Incarnation, Christ against the
+angels, Adam, the prophets and the priests), line
+for line (790 lines), a machine translation not
+yet reviewed.
 
 ## ashkharhabar/grigor-tatevatsi/3-amaran-hator/
 

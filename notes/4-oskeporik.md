@@ -167,3 +167,56 @@ Notes on the text:
 - 1183: վ՟ս պատերազմութ՟ե ("for war") makes no
   sense; read as պարզութեան (purity), a slip of
   the print or of the reading.
+
+## Part 2 · Հատոր Բ, Գլուխ ԺԵ-ԻԳ
+
+`02.txt`, 790 lines, on the Incarnation and
+Christ against the angels, Adam, the prophets
+and the priests of the old law (on Hebrews).
+
+- 3-31: the list of the nine chapters.
+- 33-36: a four-line poem to the Virgin.
+- 38-174: Հատոր Բ, then ԺԵ, on the Incarnation
+  of the Word: the objections of those who deny
+  it, why it was fitting, why the Son and not the Father or the
+  Spirit, ten proofs that Christ is God, then
+  that he is one and God in his flesh.
+- 175-270: ԺԶ, witnesses from Paul (Hebrews 1):
+  the four eternities, the image, sitting at the
+  right hand.
+- 271-453: ԺԷ, the Lord and the angels: the
+  throne, the sceptre, the three anointings, the
+  heavens that pass and whether paradise is
+  corrupted; the church above the angels.
+- 454-496: ԺԸ, Adam and the angels (Psalm 8).
+- 497-526: ԺԹ, the first and the second Adam.
+- 527-596: Ի, the Lord and the prophets: Moses
+  compared, the signs.
+- 597-643: ԻԱ, the high priests of the old law;
+  the kinds of sending; God's oath.
+- 644-699: ԻԲ, Melchizedek; the meaning of the
+  tithe; tithed in the loins of Abraham.
+- 701-790: ԻԳ, the answer to the Jews on the law
+  of Sinai, the four figures of the descent on
+  Sinai, God a consuming fire.
+
+Notes on the text:
+
+- 90: Երկրորդ գլուխն is the second of the four
+  questions of ԺԵ, not a chapter of the book;
+  kept as Երկրորդ գլուխը.
+- 217: Ք՟ս լոյս եկնյ՟խս: the mark is misplaced;
+  read as եկն յաշխարհ (came into the world).
+- 412: Մինչեւ կրկին է: the word մինչեւ (until) of
+  Psalm 110 is meant; given as Մինչև-ը.
+- 537: արարն, the word "made" itself, given as
+  արեց-ը.
+- 25, 688, 690: յերանս (in the loins) is
+  մեջքում.
+- 692: ղեւի յորոյ ցեղէն զքահանայութ՟ին ետ
+  յակօբայ, read literally (Levi, from whose tribe
+  Jacob gave the priesthood).
+- The opening and closing parentheses of the print
+  are kept where they are, also where only the
+  closing one is printed (191, 195, 419-420) and
+  where a quotation runs over two lines (377-378).
