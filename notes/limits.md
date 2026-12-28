@@ -24,6 +24,24 @@ the git size is measured, and the site's size and
 build time are the last ones in `limits.tsv`. So
 record after big additions to keep them fresh.
 
+## State on 2026-12-28 (commit 09e880c5)
+
+After the whole Amaran hator in English (24 parts,
+`books/english/`, 3.0 MB): 399 book files,
+68.9 MB of text.
+
+| What | Now | Limit | Used |
+|---|---|---|---|
+| Pages site | 381.2 MB | 1 GB | 37% |
+| Git history | 110.4 MB | 1 GB | 11% |
+| Largest file | 12.0 MB (`sources/lastivertsi-1963/lastivertsi-grabar-1963.pdf`) | 50 MB | 24% |
+| Largest book part | 359.6 KB (Knik havatoy 02, Grabar) | 1 MB | 35% |
+| Site build | 91 s | 10 min | 15% |
+| Translated (modern Armenian) | 133 of 236 parts, 54% of the words | — | — |
+
+The site is still the closest limit; the English
+parts and the parts since added about 9 MB to it.
+
 ## State on 2026-12-27 (commit cf555687)
 
 After the first English translation (Amaran hator,
