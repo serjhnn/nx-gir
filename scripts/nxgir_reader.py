@@ -1038,9 +1038,10 @@ def year_ad(n, era):
 # a chronicle's year as a heading of its own, a
 # line between blank lines (Digilib's Տարեգիրք of
 # Սմբատ Սպարապետ): "410", "642 - 643"; in the
-# translation "Թվական 410 (961)"
+# translation "Թվական 410 (961)", in English
+# "Year 410 (961)"
 YEAR_HEAD_RE = re.compile(
-    r"(?:Թվական )?(\d{3,4})(?: - (\d{3,4}))?"
+    r"(?:Թվական |Year )?(\d{3,4})(?: - (\d{3,4}))?"
     r"(?: \([^)]*\))?"
 )
 

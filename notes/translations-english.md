@@ -289,6 +289,18 @@ First text: Grigor Tatevatsi, Ամառան հատոր, part 1
 - A line in `books/TRANSLATIONS.tsv` for each part,
   `english/...` as `machine`, with the model.
 
+- Smbat Sparapet, Digilib text (2026-12-28, both
+  parts): the bare year lines read `Year 410 (961)`
+  (Armenian year plus 551); `YEAR_HEAD_RE` takes
+  `Year `. Digilib page marks (`/12ա/`) are left
+  out; editor brackets (`[Աշոտոյ]`, `[424=975]`) and
+  `«` stay. A short paragraph alone between blank
+  lines is a Contents entry (`title_lines`, up to
+  240 characters), so such an English line must stay
+  short as well. Armenian-letter numbers are plain
+  numbers (the bracketed copy merged), բիւր =
+  10,000.
+
 ## The reader's switch
 
 With two versions (Grabar and one translation) the
