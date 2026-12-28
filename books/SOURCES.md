@@ -355,6 +355,29 @@ lines corrected: roughly one word in ten to fifteen is
 still wrong there, most often the first letters of a
 line.
 
+`01.txt` is cut into sentences for its translation
+(the script of `notes/3-amaran-hator.md`, step 1,
+with two changes): it went from 241 to 1,421 lines.
+A blank line stands where a paragraph ended, but
+not inside the title page and the poem, whose
+lines run on without `։`, and not between a
+chapter heading and its `(Գլուխ X)`. No `։` has no
+space after it. The other parts are still
+paragraphs: they will be cut the same way when
+they are translated, and the page files of `01.txt`
+are not built into it again without the cut.
+
+## ashkharhabar/grigor-tatevatsi/4-oskeporik/
+
+`01.txt`: a translation into modern Eastern
+Armenian of `grabar/grigor-tatevatsi/4-oskeporik/01.txt`
+(the title page, the preface, the list of
+chapters, the poem on the author and Հատոր Ա,
+Գլուխ Ա-ԺԴ: on God and the Trinity), line for line
+(1,421 lines). A machine translation (Claude),
+not yet reviewed; the choices and doubts are in
+`notes/4-oskeporik.md`.
+
 ## ashkharhabar/grigor-tatevatsi/3-amaran-hator/
 
 `01.txt` to `24.txt`: a translation into modern
