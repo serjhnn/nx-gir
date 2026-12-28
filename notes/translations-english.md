@@ -50,6 +50,9 @@ glory of the kingdom and the feasts; the check passes;
 `machine`).
 Part 22 too (`22.txt`, 857 lines, ԳԼՈՒԽ ՃՀԶ-ՃՁ, Saint
 Stephen, Peter and Paul; the check passes; `machine`).
+Part 23 too (`23.txt`, 833 lines, ԳԼՈՒԽ ՃՁԱ-ՃՁԷ, John and
+James, the solitaries, the church, the lament for John of
+Vorotan; the check passes; `machine`).
 Next: the owner's reading,
 then `main`.
 
