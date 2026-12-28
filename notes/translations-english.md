@@ -45,7 +45,9 @@ the angels; the check passes; `machine`). Part 19 too
 and the departed; the check passes; `machine`). Part 20
 too (`20.txt`, 1393 lines, ԳԼՈՒԽ ՃԿԱ-ՃՀ, the last
 things and the saints; the check passes; `machine`).
-Next: the owner's reading,
+Part 21 too (`21.txt`, 851 lines, ԳԼՈՒԽ ՃՀԱ-ՃՀԵ, the
+glory of the kingdom and the feasts; the check passes;
+`machine`). Next: the owner's reading,
 then `main`.
 
 Choices made in part 1: Bible quotations translated
