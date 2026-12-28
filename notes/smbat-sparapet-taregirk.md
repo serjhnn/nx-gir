@@ -367,3 +367,20 @@ nothing could be found; the reviewer is to check these first.
 - 2:869 `ֆսուս`: kept; the sense of the game is unclear.
 - 2:1056 `տառայպանք`, `բարիշան`, `Հոտքար`, `Դայմազ`,
   `Ոստան`: kept as in the colophon.
+
+## The English translation (2026-12-28)
+
+`books/english/smbat-sparapet/3-taregirk-digilib/`,
+both parts, line for line from the Grabar, checked by
+`scripts/check-translation.py --lang en`; a machine
+draft until reviewed. Places a reviewer should look at
+first:
+
+- 1:938-1041: `Ռեջարդ`, `Ռիջարդ` read as Richard (of
+  Salerno), `Ռօճէլ` (part 2) as Roger of Antioch.
+- 2:592 `կինջ` (a doe), `ի կատսայ` (kept as katsa),
+  `տամբ` (kept as "household"), `արծւէսքն` ("eagle-
+  bearers"), `Տաճիկքար` (Tajikkar): guesses.
+- 2:1000-1056: the 1246 and 1558 colophons, in
+  Middle Armenian, have lines that are unclear (see
+  the list of hard places above).
