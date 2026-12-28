@@ -28,7 +28,9 @@ on prayer, the hours, fasting, the check passes;
 almsgiving, the church and its door; the check
 passes; `machine`; the Grabar's slips kept, e.g.
 `Rev. 123:1`, Bethlehem for Bethel). That
-completes parts 6-12. Next: the owner's reading,
+Part 13 too (`13.txt`, 1139 lines, ԳԼՈՒԽ ՃԶ-ՃԺԵ,
+the check passes; `machine`). That
+completes parts 6-13. Next: the owner's reading,
 then `main`.
 
 Choices made in part 1: Bible quotations translated
