@@ -42,8 +42,10 @@ the check passes; `machine`). Part 18 too (`18.txt`,
 1402 lines, ԳԼՈՒԽ ՃԼԶ-ՃԽԵ, the Cross, the martyrs and
 the angels; the check passes; `machine`). Part 19 too
 (`19.txt`, 1195 lines, ԳԼՈՒԽ ՃԽԶ-ՃԿ, the angels, death
-and the departed; the check passes; `machine`). Next:
-the owner's reading,
+and the departed; the check passes; `machine`). Part 20
+too (`20.txt`, 1393 lines, ԳԼՈՒԽ ՃԿԱ-ՃՀ, the last
+things and the saints; the check passes; `machine`).
+Next: the owner's reading,
 then `main`.
 
 Choices made in part 1: Bible quotations translated
