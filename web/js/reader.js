@@ -765,10 +765,8 @@ function fit() {
   // lists under the switch
   const langs = t.querySelector(".read-langs");
   if (langs) {
+    // always one row: a long name gets an ellipsis
     langs.classList.add("one-row");
-    if (langs.scrollWidth > langs.clientWidth + 1) {
-      langs.classList.remove("one-row");
-    }
   }
 }
 

@@ -14,8 +14,47 @@ part number its chapters 1, 2, 3 (`armNumber()` in
 (`03.txt`, 1470 lines, ԳԼՈՒԽ ԺԱ-Ի, sermons 11-20,
 the check passes; `machine`). Part 4 too (`04.txt`,
 1204 lines, ԳԼՈՒԽ ԻԱ-Լ, sermons 21-30, the check
-passes; `machine`). Next: the owner's reading, then
-`main`; then part 5.
+passes; `machine`). Part 5 too (`05.txt`, 1516
+lines, ԳԼՈՒԽ ԼԱ-Խ, sermons 31-40, the check passes;
+`machine`). Part 6 too (`06.txt`, 994 lines, ԳԼՈՒԽ ԽԱ-Ծ, sermons
+41-50, the check passes; `machine`). Part 7 too (`07.txt`, 961 lines, ԳԼՈՒԽ ԾԱ-Կ, sermons
+51-60, the check passes; `machine`). Part 8 too (`08.txt`, 1126 lines, ԳԼՈՒԽ ԿԱ-Հ, sermons
+61-70, the check passes; `machine`). Part 9 too (`09.txt`, 669 lines, ԳԼՈՒԽ ՀԱ-ՀԵ, sermons
+71-75, the check passes; `machine`). Part 10 too (`10.txt`, 823 lines, ԳԼՈՒԽ ՀԶ-Ձ, sermons
+76-80, the check passes; `machine`). Part 11 too
+(`11.txt`, 1308 lines, ԳԼՈՒԽ ՁԱ-ՂԵ, sermons 81-105
+on prayer, the hours, fasting, the check passes;
+`machine`). Part 12 too (`12.txt`, 1247 lines, ԳԼՈՒԽ ՂԶ-ՃԵ, on
+almsgiving, the church and its door; the check
+passes; `machine`; the Grabar's slips kept, e.g.
+`Rev. 123:1`, Bethlehem for Bethel). That
+Part 13 too (`13.txt`, 1139 lines, ԳԼՈՒԽ ՃԶ-ՃԺԵ,
+the check passes; `machine`). That
+Part 14 too (`14.txt`, 735 lines, ԳԼՈՒԽ ՃԺԶ-ՃԻ,
+the check passes; `machine`). That
+Part 15 too (`15.txt`, 771 lines, ԳԼՈՒԽ ՃԻԱ-ՃԻԵ,
+the check passes; `machine`). That
+completes parts 6-15. Part 16 too (`16.txt`, 1056
+lines, ԳԼՈՒԽ ՃԻԶ-ՃԼ, Vardavar and the Dormition; the
+check passes; `machine`). Part 17 too (`17.txt`, 914
+lines, ԳԼՈՒԽ ՃԼԱ-ՃԼԵ, sermons on the Mother of God;
+the check passes; `machine`). Part 18 too (`18.txt`,
+1402 lines, ԳԼՈՒԽ ՃԼԶ-ՃԽԵ, the Cross, the martyrs and
+the angels; the check passes; `machine`). Part 19 too
+(`19.txt`, 1195 lines, ԳԼՈՒԽ ՃԽԶ-ՃԿ, the angels, death
+and the departed; the check passes; `machine`). Part 20
+too (`20.txt`, 1393 lines, ԳԼՈՒԽ ՃԿԱ-ՃՀ, the last
+things and the saints; the check passes; `machine`).
+Part 21 too (`21.txt`, 851 lines, ԳԼՈՒԽ ՃՀԱ-ՃՀԵ, the
+glory of the kingdom and the feasts; the check passes;
+`machine`).
+Part 22 too (`22.txt`, 857 lines, ԳԼՈՒԽ ՃՀԶ-ՃՁ, Saint
+Stephen, Peter and Paul; the check passes; `machine`).
+Part 23 too (`23.txt`, 833 lines, ԳԼՈՒԽ ՃՁԱ-ՃՁԷ, John and
+James, the solitaries, the church, the lament for John of
+Vorotan; the check passes; `machine`).
+Part 24 too (`24.txt`, 1020 lines, the colophon and the alphabetical index of notable sayings; the check passes; `machine`). The whole Summer Volume is now translated. Next: the owner's reading,
+then `main`.
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar
@@ -102,6 +141,125 @@ translated as it stands):
 - Lines 363 and 869 begin with `*` in the Grabar:
   kept.
 - No model in its `TRANSLATIONS.tsv` line, as part 3.
+
+Choices made in part 7 (sermons 51-60: mortal and
+pardonable sin, the tongue, anger, patience, laughter):
+
+- Lines split or ended to keep the Grabar's `։`: 255,
+  367 and 825 end a sentence the English would have
+  run on.
+- Terms: «մաճլիս» "assembly hall", «շարաբխանէ»
+  "tavern", «նարտ» "backgammon", «կաթողիկէն» "the
+  catholic epistle"; Bible books in short forms
+  (Ps., Wis., Prov., Gen., Ex., Eph., Mal.).
+
+Choices made in part 5 (sermons 31-40: wronging, the
+seven sacraments, ordination, the priesthood, monks),
+as in parts 3 and 4:
+
+- Terms: `notes/english-names.tsv` (the sacraments,
+  the orders, the monks' ranks and habit, the parts
+  of the Liturgy, the angels' ranks, the planets).
+  Greek and Arabic words the text explains are
+  transliterated (proskhume, orthi, ase otheos;
+  Zohal, Mushtari...).
+- Slips kept: 21 "put him to death" twice; 227,
+  228, 697, 701-702, 750, 1030, 1102, 1110, 1137,
+  1160-1161, 1307, 1333 words or lines repeated;
+  346 and 1286 a number repeated ("Third", "The
+  second"); 680 eight things announced, numbered
+  First, First, Second...; 1153 the seventh order
+  missing; 1227 four things, three named; 1306 two
+  ranks named, a third (schema-bearers) after;
+  stray or unclosed parentheses (226, 481, 1089,
+  1410); 1505 and 1507 "the other eighth seals".
+- Lines broken mid-sentence with a blank line
+  (104-105, 147-149, 709-711): kept.
+- Words read as meant (the modern version reads them
+  so too): 12, 15 the unjust; 42 hired workers
+  (`վարձկանաց`); 81 both; 233 strip (`մերկացուցանեն`;
+  the modern: take out of the font); 530 the priest
+  comes down; 574 the all-knowing God; 592 hated;
+  723 the second coming; 753 the nerves; 814 the
+  cross; 872 a mountain; 948 the unholy; 1083 "do
+  not have" a good free will; 1105 earthly; 1246
+  did not bring; 1447 cannot; 1462 a surgeon
+  (`ճառահ`).
+- Unclear, best reading: 199 «Բէլն», Bel; 687 the
+  matter (`կոպար`); 738 the host's inscription as it
+  stands, "Lord God of Jesus Christ"; 1238 the
+  fragment "And the upper form."
+- 808 «Ոզիա»: Uzzah, whose story it is (he touched
+  the ark and died), not King Uzziah.
+- Words added in parentheses: 214 the godfather;
+  1070 the first; 1233 of Christ; others where the
+  Grabar leaves a verb out.
+- Line 1360 begins `Խ.`, the sermon's number: in
+  English `40.`, as in part 3.
+- Lines 268, 827 and 872 begin with `*`: kept.
+- The heading of sermon 32 has the reference and the
+  chapter mark on one line (`John 3:5 (Գլուխ ԼԲ)`):
+  the Contents now read an English reference there
+  (`REF_RE` in `nxgir_reader.py`).
+- No model in its `TRANSLATIONS.tsv` line, as part 3.
+
+Choices made in part 6 (sermons 41-50: the priesthood,
+confession, marriage, sins), as in parts 3-5:
+
+- Slips kept: 11-12 a line twice (the second whole);
+  118-119 a line twice; 303-304 and 333 words or
+  lines repeated; 1049 and the rest as the Grabar
+  has them; the numbering of a list that skips
+  (the "Ninth" after the seventh at 501-502) or
+  repeats; stray parentheses (643, 1-line 464 begins
+  with `*`, kept).
+- Words read as meant: 548 and 569 «երկրից» as
+  "heaven" (the kingdom of heaven); 780 the number
+  ԼԲ as "32" (no Armenian letters outside the marks).
+- Lines 518-520 and 607 are broken in the Grabar
+  (a half sentence, a blank line, then the rest;
+  "with honor and"): kept as they are.
+- The Grabar's «Սաղ. 131. 9. (Գլուխ ԽԱ. )» and the
+  like: `Ps. 131:9. (Գլուխ ԽԱ)`.
+- No model in its `TRANSLATIONS.tsv` line, as part 3.
+
+Choices made in part 8 (sermons 61-70: pride and
+humility, envy, avarice, gluttony, drunkenness,
+fornication, idolatry):
+
+- Slips kept: a line broken in the Grabar (372
+  ends "for by passion", then a blank); two
+  "Second"s and two "Fourth"s in lists; the last
+  line ends in a cut word ("for ev."); lines
+  where the Grabar joins "Eighth" or "Tenth"
+  onto the line before.
+- Lines 122-123 and 825 style: a `։` inside a
+  parenthesis ends the English line with ".".
+- Terms: «նաժ» "nazh", «թուխմայ» "indigestion",
+  «Սադայէլ» "Satanael"; the numeral Դ as "4".
+
+Choices made in part 9 (sermons 71-75: untimely
+death, the evil day, affliction, chastisement,
+repentance):
+
+- Slips kept: a closing bracket missing at the end
+  of a quotation (line 664); «Ջ» and «Յ» forms of
+  names as the Grabar spells them; the last line
+  of sermon 72 ends in a cut word ("for ev.").
+- Terms: «գէջ» "foul", «Լաքիսա» "Lachish"; the
+  numeral Գ as "3".
+
+Choices made in part 10 (sermons 76-80: repentance,
+compunction, confession):
+
+- Slips kept: the sermon opening mid-sentence at
+  line 416 ("of avarice: he leaves...") and line 422
+  ("and in age or time"), the doubled line "But the
+  wife and his children the grave", the stray `*`.
+- «քահանայ» (priest) is explained as "atoner"
+  (քաւիչ); the Armenian word is not shown, only
+  "the Armenian word for priest".
+- Numerals as digits: "3 kinds", "the 7 senses".
 
 The English text has a Latin face like each book
 font (`--book-en`, `web/fonts/README.md`).
