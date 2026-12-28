@@ -40,8 +40,10 @@ check passes; `machine`). Part 17 too (`17.txt`, 914
 lines, ԳԼՈՒԽ ՃԼԱ-ՃԼԵ, sermons on the Mother of God;
 the check passes; `machine`). Part 18 too (`18.txt`,
 1402 lines, ԳԼՈՒԽ ՃԼԶ-ՃԽԵ, the Cross, the martyrs and
-the angels; the check passes; `machine`). Next: the
-owner's reading,
+the angels; the check passes; `machine`). Part 19 too
+(`19.txt`, 1195 lines, ԳԼՈՒԽ ՃԽԶ-ՃԿ, the angels, death
+and the departed; the check passes; `machine`). Next:
+the owner's reading,
 then `main`.
 
 Choices made in part 1: Bible quotations translated
