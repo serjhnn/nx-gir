@@ -32,7 +32,9 @@ Part 13 too (`13.txt`, 1139 lines, ԳԼՈՒԽ ՃԶ-ՃԺԵ,
 the check passes; `machine`). That
 Part 14 too (`14.txt`, 735 lines, ԳԼՈՒԽ ՃԺԶ-ՃԻ,
 the check passes; `machine`). That
-completes parts 6-14. Next: the owner's reading,
+Part 15 too (`15.txt`, 771 lines, ԳԼՈՒԽ ՃԻԱ-ՃԻԵ,
+the check passes; `machine`). That
+completes parts 6-15. Next: the owner's reading,
 then `main`.
 
 Choices made in part 1: Bible quotations translated
