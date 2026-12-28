@@ -24,8 +24,11 @@ lines, ԳԼՈՒԽ ԼԱ-Խ, sermons 31-40, the check passes;
 76-80, the check passes; `machine`). Part 11 too
 (`11.txt`, 1308 lines, ԳԼՈՒԽ ՁԱ-ՂԵ, sermons 81-105
 on prayer, the hours, fasting, the check passes;
-`machine`). That
-completes parts 6-11. Next: the owner's reading,
+`machine`). Part 12 too (`12.txt`, 1247 lines, ԳԼՈՒԽ ՂԶ-ՃԵ, on
+almsgiving, the church and its door; the check
+passes; `machine`; the Grabar's slips kept, e.g.
+`Rev. 123:1`, Bethlehem for Bethel). That
+completes parts 6-12. Next: the owner's reading,
 then `main`.
 
 Choices made in part 1: Bible quotations translated
