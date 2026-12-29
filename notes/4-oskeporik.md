@@ -74,7 +74,7 @@ witnesses from Scripture, often counted at the end
    N/5`. `(Գլուխ X)` and `Գլուխ X։` stay as they
    are; `Հատոր Առաջին։` is `Հատոր առաջին։`.
 4. Parts 01-04 (pages 3-506) are clean or
-   proofread. Part 05 is mostly the OCR
+   proofread, and translated. Part 05 is mostly the OCR
    model's output (pages 507-584, about one word
    in ten to fifteen wrong): proofread them first,
    a page at a time against the scan, as was done
@@ -228,6 +228,85 @@ Notes on the text:
   are kept where they are, also where only the
   closing one is printed (191, 195, 419-420) and
   where a quotation runs over two lines (377-378).
+
+## Part 4 · Հատոր Դ, Գլուխ ԼԴ-ԽԵ
+
+`04.txt`, 1,777 lines, Christ against the
+unbelievers (his birth, baptism, sufferings,
+death, burial and resurrection) and against the
+two-nature churches.
+
+- 3-93: the list of the twelve chapters.
+- 94: the line on the Nativity (Luke 2:11).
+- 96-174: Հատոր Չորրորդ, then ԼԴ: eight questions
+  of the unbelievers (Muslims and Jews) and the
+  answers; փեղամպէր (145) is kept as փեղամպեր (a
+  prophet, from Persian).
+- 175-267: ԼԵ, the Nativity; հապաշիք (219) is
+  given as հաբեշներ (the Ethiopians).
+- 268-330: ԼԶ, the Baptism.
+- 331-426: ԼԷ, the sufferings.
+- 427-633: ԼԸ, the death on the cross.
+- 634-691: ԼԹ, the burial.
+- 692-831: Խ, the resurrection of Christ and of
+  all; ՚ի յարտեան լերինն (808), unclear, is
+  given as Արտյան լեռան.
+- 832-1094: ԽԱ, ten questions on the
+  resurrection (the guard, the folded cloth, the
+  witnesses, the wonders of the body and the
+  blood, the descent into hell, why on the third
+  day).
+- 1095-1298: ԽԲ, against the councils of the two
+  natures: Aristotle's հոմանուն, փաղանուն,
+  յարանուն (1100-1107) are kept as terms; առինչ
+  (the relatives, 1185-1196) is առնչական; the
+  number twenty-five, and the line, surface and
+  body as figures of the Trinity.
+- 1299-1440: ԽԳ, the questions of the two-nature
+  side and the answers (one nature, one will, one
+  working; the ten questions from Scripture).
+- 1441-1628: ԽԴ, being, nature, person and
+  hypostasis; the kinds of union; Athanasius,
+  Cyril, Dionysius, Hierotheos (յրռեթէոս, given
+  as Հիերոթեոս) and Albert the Great (վարդապետն
+  Ֆռանգաց ալպերտ).
+- 1629-1777: ԽԵ, does the manhood of Christ know
+  the Godhead: thirty answers, from Scripture and
+  the Latin doctors (Albert, Isidore, John of
+  Damascus, Augustine, Thomas); the end of the
+  volume.
+
+Notes on the text:
+
+- 756, 854, 1699: a parenthesis opens and never
+  closes in the print; kept so.
+- 400: մեք փրկեաք, read as a subjunctive.
+- 856: refers to "the fourth volume, number
+  five".
+- 864: տըչութ՟ի, read as տվչություն.
+- 1194: սեռական կամ առաքական, the genitive or
+  the dative (case).
+- 1230-1231: Ալֆ (alef) and երեք ըստեղամբ (with
+  three strokes).
+- 1258: մի իր եւ ս՟բ, so printed, unclear;
+  translated as printed.
+- 1293: անօրէնութեանն խորհուրդ, so printed
+  (perhaps for տնօրէնութեանն); translated as
+  printed.
+- 1433: շամբուշ իմացմամբ, "with a crooked
+  understanding".
+- 1488: յերեքսրբեանն, the Trisagion
+  (Երեքսրբյան).
+- 1557: մին գեհ. մին շեղջ: գեհ unclear, kept;
+  շեղջ is դեզ (a heap).
+- 1755: առեցեալ մարդոյն, so printed (for
+  առեալ?), given as առնված մարդուն.
+- 1760: the line begins with a small ապա in the
+  print; kept.
+- In the proofreading, words split at the old
+  print line ends (and one at a page end, 470)
+  were joined; doubled words left at page ends
+  were taken out.
 
 ## Part 3 · Հատոր Գ, Գլուխ ԻԴ-ԼԳ
 

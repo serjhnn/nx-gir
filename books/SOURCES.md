@@ -376,7 +376,7 @@ lines.
 after the labels of the Revelation chapter (ԼԲ:
 `N գլուխն։`, `Մեկնիչ։`) were put on lines of
 their own.
-`04.txt` likewise, to 1,778 lines, after the
+`04.txt` likewise, to 1,777 lines, after the
 subheadings (Հարց։, Հակառակն ասէ։, Վասն
 Իւղաբեր Կանանցն։ ...) were put on lines of their
 own; the two chapter titles of two sentences (ԼԴ,
@@ -405,6 +405,13 @@ Testament, the Gospels, Acts, the letters, the
 death of John, Revelation with its commentary,
 and the Fathers), line for line (2,081 lines), a
 machine translation not yet reviewed.
+
+`04.txt`: the same for `04.txt` (Հատոր Դ, Գլուխ
+ԼԴ-ԽԵ: Christ against the unbelievers, his birth,
+baptism, sufferings, death, burial and
+resurrection, and against the two-nature
+churches), line for line (1,777 lines), a machine
+translation not yet reviewed.
 
 ## ashkharhabar/grigor-tatevatsi/3-amaran-hator/
 
