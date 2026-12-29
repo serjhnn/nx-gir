@@ -358,3 +358,47 @@ Notes on the text:
   scan, and other doubts of the proofreading, are
   in the commits of each page.
 
+
+## Part 5 · Հատոր Ե, Գլուխ ԽԶ-Ծ
+
+`05.txt`, 643 lines, the last volume: the Trinity,
+the confession of faith, and the end of the book.
+
+- 3-23: the list of the five chapters.
+- 25-351: ԽԶ, Vahram's words on the Trinity and
+  the one Godhead (the names of the persons, the
+  Scriptures on the three and the one, what is and
+  is not said of God, the names of God), ending
+  with a short letter (347-351).
+- 353-398: ԽԷ, Grigor's confession of faith; then
+  two questions (the sight of the mind and of the
+  senses, the beginning and end of reason).
+- 400-423: ԽԸ, the truth of faith.
+- 425-452: ԽԹ, faith, hope and love.
+- 454-532: Ծ, faith and works; the letter to the
+  pupil the book is given to (486-532).
+- 534-611: the acrostic poem on the author, kept
+  line for line; the acrostic is lost in the
+  translation.
+- 613-643: the printer's colophon (1745-1746),
+  kept line for line; the words the print breaks
+  at a line end are broken in the same places
+  where the sense allows.
+
+Notes on the text:
+
+- 231: the print has սկզբ|բանէ across pages
+  543-544; the book has սկզբանէ.
+- 347: ՚Ի նոյն դաւանութ՟ե Վահրամ վարդապետի...
+  is translated as it stands; whose words end
+  where is not clear in the print.
+- 486: the name of the pupil, printed Մատուտշա and
+  hard to read in the scan, is kept; part 1 (line
+  125) names him Մաշդուս.
+- 548: զ՟ եակ քառիւք, unclear, given as "the
+  fives and fours of the book".
+- 539, 581, 608: եփրակայ, ըստ աքէի and
+  պի՛տակացըլ are unclear; kept close to the
+  letters.
+- 618: ռճղե (1195 of the Armenian era, 1746) is
+  kept in letters.
