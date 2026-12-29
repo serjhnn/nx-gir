@@ -73,16 +73,12 @@ witnesses from Scripture, often counted at the end
 3. The title line: `Գիրք, որ կոչվում է Ոսկեփորիկ ·
    N/5`. `(Գլուխ X)` and `Գլուխ X։` stay as they
    are; `Հատոր Առաջին։` is `Հատոր առաջին։`.
-4. Parts 01-04 (pages 3-506) are clean or
-   proofread, and translated. Part 05 is mostly the OCR
-   model's output (pages 507-584, about one word
-   in ten to fifteen wrong): proofread them first,
-   a page at a time against the scan, as was done
-   for 03 (`notes/todo.md`), or the translation
-   follows the misreadings. Watch for lines the
-   OCR lost (whole printed lines missing), page
-   footers left in the text, and words split at a
-   line end with no `+`.
+4. All five parts (pages 3-584) are clean or
+   proofread against the scan. When proofreading,
+   watch for lines the OCR lost (whole printed
+   lines missing), page footers left in the text,
+   and words split at a line end or across a page
+   with no `+`.
 
 ## Part 1 · Հատոր Ա, Գլուխ Ա-ԺԴ
 

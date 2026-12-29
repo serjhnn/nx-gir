@@ -350,12 +350,9 @@ How the files are made from the page files:
 
 The state of the text: pages 3-269 were typed or
 corrected by hand from the scan and are clean;
-pages 270-506 (the rest of `03.txt`, and
-`04.txt`) were proofread line by line against the
-scan. Pages 507-584 are the OCR model's output with
-only the worst lines corrected: roughly one word in
-ten to fifteen is still wrong there, most often the
-first letters of a line.
+pages 270-584 (the rest of `03.txt`, `04.txt`
+and `05.txt`) were proofread line by line against
+the scan.
 
 `01.txt` is cut into sentences for its translation
 (the script of `notes/3-amaran-hator.md`, step 1,

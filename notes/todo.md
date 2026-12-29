@@ -83,20 +83,15 @@ The book is in the Library
 (`books/grabar/grigor-tatevatsi/4-oskeporik/`), built
 from the page files in `sources/oskeporik-1746/`
 (`books/SOURCES.md`). Pages 3-269 are typed or
-corrected by hand; pages 507-584 are the OCR model's
-output with only the worst lines fixed (about one word
-in ten to fifteen is still wrong, most often the first
-letters of a line). Pages 270-506 (parts 03 and
-04) are proofread.
+corrected by hand; pages 270-584 (parts 03-05) are
+proofread line by line against the scan.
 
-- [ ] Proofread pages 507-584 against the scan, ten
-  pages at a time, as pages 60-269 were; fix the page
-  files in `sources/oskeporik-1746/ocr/`, then build
-  the book again from them.
 - [ ] Read the headings left unread or cut short:
   chapters Թ (p96) and ԺԴ (p142), the two title lines
   above Հատոր Առաջին (p11), the ends of the headings on
-  p297, p509 and p563, the first word on p211.
+  p297 and p563, the headings above the colophon
+  (p575) and the closing poem (p581), the first
+  word on p211.
 - [ ] Check the words joined at line ends where the
   print has no `-` (joined by how often the words
   occur in the library).
