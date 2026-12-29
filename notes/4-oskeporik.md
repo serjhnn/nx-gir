@@ -165,8 +165,9 @@ Notes on the text:
   արարած է: the subject of արարած is the Word,
   added in parentheses.
 - 1183: վ՟ս պատերազմութ՟ե ("for war") makes no
-  sense; read as պարզութեան (purity), a slip of
-  the print or of the reading.
+  sense; read as պարզութեան (purity). The scan
+  (PDF page 124) has պատերազմութ՟ե: a slip of the
+  1746 print, not of the reading.
 
 ## Part 2 · Հատոր Բ, Գլուխ ԺԵ-ԻԳ
 
@@ -205,8 +206,11 @@ Notes on the text:
 - 90: Երկրորդ գլուխն is the second of the four
   questions of ԺԵ, not a chapter of the book;
   kept as Երկրորդ գլուխը.
-- 217: Ք՟ս լոյս եկնյ՟խս: the mark is misplaced;
-  read as եկն յաշխարհ (came into the world).
+- 217: Ք՟ս լոյս եկն յ՟խս: the scan has եկն at the
+  end of one line and յ՟խս at the start of the
+  next; they were joined with no space when the
+  pages were built into the book. Fixed (only the
+  space); read as եկն յաշխարհս.
 - 412: Մինչեւ կրկին է: the word մինչեւ (until) of
   Psalm 110 is meant; given as Մինչև-ը.
 - 537: արարն, the word "made" itself, given as
@@ -214,7 +218,7 @@ Notes on the text:
 - 25, 688, 690: յերանս (in the loins) is
   մեջքում.
 - 692: ղեւի յորոյ ցեղէն զքահանայութ՟ին ետ
-  յակօբայ, read literally (Levi, from whose tribe
+  յակօբայ (so in the scan), read literally (Levi, from whose tribe
   Jacob gave the priesthood).
 - The opening and closing parentheses of the print
   are kept where they are, also where only the
