@@ -357,7 +357,9 @@ line.
 
 `01.txt` is cut into sentences for its translation
 (the script of `notes/3-amaran-hator.md`, step 1,
-with two changes): it went from 241 to 1,421 lines.
+with two changes): it went from 241 to 1,421 lines;
+the title page was then joined into sentences by
+hand (1,411 lines).
 A blank line stands where a paragraph ended, but
 not inside the title page and the poem, whose
 lines run on without `։`, and not between a
@@ -376,7 +378,7 @@ Armenian of `grabar/grigor-tatevatsi/4-oskeporik/01.txt`
 (the title page, the preface, the list of
 chapters, the poem on the author and Հատոր Ա,
 Գլուխ Ա-ԺԴ: on God and the Trinity), line for line
-(1,421 lines). A machine translation (Claude),
+(1,411 lines). A machine translation (Claude),
 not yet reviewed; the choices and doubts are in
 `notes/4-oskeporik.md`.
 

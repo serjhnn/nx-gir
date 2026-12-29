@@ -81,53 +81,52 @@ witnesses from Scripture, often counted at the end
 
 ## Part 1 · Հատոր Ա, Գլուխ Ա-ԺԴ
 
-`01.txt`, 1,421 lines, on God and the Trinity.
+`01.txt`, 1,411 lines, on God and the Trinity.
 
-- 3-19: the title page (lines as printed; the
-  words cut at the line ends, Տա / թեւացւոյն, are
-  cut in the same place).
-- 21-39: the publishers' preface (the name of the
+- 3-9: the title page (joined into sentences by
+  hand after the translation, in both files).
+- 11-29: the publishers' preface (the name of the
   book, the gold of Havilah, the ark, Aaron's rod;
   the book of Grigor Vkayaser bound with it).
-- 41-71: the list of the fourteen chapters.
-- 73-77: the poem on the author (four lines and a
+- 31-61: the list of the fourteen chapters.
+- 63-67: the poem on the author (four lines and a
   half, kept as printed).
-- 79-140: Գլուխ Ա, without a heading: the
+- 69-130: Գլուխ Ա, without a heading: the
   kingdom of heaven like a treasure hidden in a
   field, ten meanings of kingdom; to brother
   Mashdus.
-- 142-181: Գլուխ Բ: the three beginnings (God,
+- 132-171: Գլուխ Բ: the three beginnings (God,
   love, prudence); the author's foreword.
-- 183-261: Գ, on theology: the five ways God is
+- 173-251: Գ, on theology: the five ways God is
   known, the four questions (is it, what is it,
   of what kind, why).
-- 263-313: Դ, against those who say there is no
+- 253-303: Դ, against those who say there is no
   God (Epicurus).
-- 315-423: Ե, that God is: ten proofs from reason,
+- 305-413: Ե, that God is: ten proofs from reason,
   then faith, Scripture, comparison, the saints,
   the creatures.
-- 425-582: Զ, against many gods: the causes of
+- 415-572: Զ, against many gods: the causes of
   idolatry, its kinds, against the worship of
   demons, of the stars, of idols.
-- 584-697: Է, against two gods (the Manicheans):
+- 574-687: Է, against two gods (the Manicheans):
   five objections and the answers.
-- 699-832: Ը, that God is one: twelve proofs, the
+- 689-822: Ը, that God is one: twelve proofs, the
   Scripture, four things to know about one.
-- 834-879: Թ (the heading not yet read): against
+- 824-869: Թ (the heading not yet read): against
   Sabellius, the Jews and the pagans.
-- 881-1130: Ժ, that the Trinity is true: sixty-two
+- 871-1120: Ժ, that the Trinity is true: sixty-two
   witnesses of Scripture, ten from the
   philosophers, ten images (the sun, the soul,
   Adam, Eve and Seth, the apple ...).
-- 1132-1203: ԺԱ, against Arius; light from light.
-- 1205-1283: ԺԲ, the Holy Spirit, against
+- 1122-1193: ԺԱ, against Arius; light from light.
+- 1195-1273: ԺԲ, the Holy Spirit, against
   Macedonius.
-- 1285-1383: ԺԳ, against those who say the Spirit
+- 1275-1373: ԺԳ, against those who say the Spirit
   proceeds from the Father and the Son: questions,
   images, witnesses.
-- 1385-1421: ԺԴ (the heading not yet read): the
+- 1375-1411: ԺԴ (the heading not yet read): the
   equal names of the three persons, and a short
-  confession of the Trinity (from 1413).
+  confession of the Trinity (from 1403).
 
 Terms:
 
@@ -147,27 +146,27 @@ Terms:
   opponents is a colon or a comma; the quotations
   keep the parentheses of the print, with the
   unclosed ones left unclosed (101, 117, 385,
-  1253).
+  1243).
 
 Notes on the text:
 
-- 308: Չորրորդ follows Երկրորդ, with no Երրորդ;
+- 298: Չորրորդ follows Երկրորդ, with no Երրորդ;
   kept.
-- 640: ա՟ծ ստեղծանէ զչարն ՚ի մարդկանէ եւ թէ ՚ի
+- 630: ա՟ծ ստեղծանէ զչարն ՚ի մարդկանէ եւ թէ ՚ի
   դեւաց, read as it is (God creates the evil one,
   of men or of demons: the one who then became
   evil).
-- 919: Դարձեալ՝ իսկ, Հայր. բան, Որդի. է, Հոգին
+- 909: Դարձեալ՝ իսկ, Հայր. բան, Որդի. է, Հոգին
   ս՟բ: three words taken as figures of the three
   persons; kept as words, it is not clear from
   which verse.
-- 1078: Եւ թէ ասէ հակառակն ունի ա՟ծ բան. այլ
+- 1068: Եւ թէ ասէ հակառակն ունի ա՟ծ բան. այլ
   արարած է: the subject of արարած is the Word,
   added in parentheses.
-- 1183: վ՟ս պատերազմութ՟ե ("for war") makes no
+- 1173: վ՟ս պատերազմութ՟ե ("for war") makes no
   sense; read as պարզութեան (purity). The scan
   (PDF page 124) has պատերազմութ՟ե: a slip of the
-  1746 print, not of the reading.
+  1736 print, not of the reading.
 
 ## Part 2 · Հատոր Բ, Գլուխ ԺԵ-ԻԳ
 
