@@ -349,8 +349,10 @@ How the files are made from the page files:
   lines.
 
 The state of the text: pages 3-269 were typed or
-corrected by hand from the scan and are clean. Pages
-270-584 are the OCR model's output with only the worst
+corrected by hand from the scan and are clean;
+pages 270-361 (the rest of `03.txt`) were
+proofread line by line against the scan. Pages
+362-584 are the OCR model's output with only the worst
 lines corrected: roughly one word in ten to fifteen is
 still wrong there, most often the first letters of a
 line.
@@ -370,6 +372,10 @@ they are translated, and the page files of `01.txt`
 are not built into it again without the cut.
 `02.txt` is cut the same way, from 137 to 790
 lines.
+`03.txt` likewise, from 415 to 2,081 lines,
+after the labels of the Revelation chapter (ԼԲ:
+`N գլուխն։`, `Մեկնիչ։`) were put on lines of
+their own.
 
 ## ashkharhabar/grigor-tatevatsi/4-oskeporik/
 
@@ -387,6 +393,13 @@ not yet reviewed; the choices and doubts are in
 angels, Adam, the prophets and the priests), line
 for line (790 lines), a machine translation not
 yet reviewed.
+
+`03.txt`: the same for `03.txt` (Հատոր Գ, Գլուխ
+ԻԴ-ԼԳ: the witnesses about Christ from the Old
+Testament, the Gospels, Acts, the letters, the
+death of John, Revelation with its commentary,
+and the Fathers), line for line (2,081 lines), a
+machine translation not yet reviewed.
 
 ## ashkharhabar/grigor-tatevatsi/3-amaran-hator/
 

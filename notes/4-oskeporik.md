@@ -73,11 +73,16 @@ witnesses from Scripture, often counted at the end
 3. The title line: `Գիրք, որ կոչվում է Ոսկեփորիկ ·
    N/5`. `(Գլուխ X)` and `Գլուխ X։` stay as they
    are; `Հատոր Առաջին։` is `Հատոր առաջին։`.
-4. Part 02 (pages 146-207) is clean. Parts 03-05
-   are mostly the OCR model's output (pages
-   270-584, about one word in ten to fifteen
-   wrong): proofread them first (`notes/todo.md`),
-   or the translation follows the misreadings.
+4. Parts 01-03 (pages 3-361) are clean or
+   proofread. Parts 04-05 are mostly the OCR
+   model's output (pages 362-584, about one word
+   in ten to fifteen wrong): proofread them first,
+   a page at a time against the scan, as was done
+   for 03 (`notes/todo.md`), or the translation
+   follows the misreadings. Watch for lines the
+   OCR lost (whole printed lines missing), page
+   footers left in the text, and words split at a
+   line end with no `+`.
 
 ## Part 1 · Հատոր Ա, Գլուխ Ա-ԺԴ
 
@@ -223,3 +228,58 @@ Notes on the text:
   are kept where they are, also where only the
   closing one is printed (191, 195, 419-420) and
   where a quotation runs over two lines (377-378).
+
+## Part 3 · Հատոր Գ, Գլուխ ԻԴ-ԼԳ
+
+`03.txt`, 2,081 lines, the witnesses about Christ
+gathered from Scripture and the Fathers.
+
+- 3-35: the list of the ten chapters.
+- 37-41: a two-couplet poem to the Virgin.
+- 43-196: Հատոր Երրորդ, then ԻԴ: the appearances
+  of the Word to the patriarchs, the prophets on
+  Christ, his descent from Adam.
+- 197-354: ԻԵ, from Matthew (and Mark with it).
+- 355-453: ԻԶ, from Luke.
+- 454-597: ԻԷ, from John.
+- 598-671: ԻԸ, from Paul, Romans to Titus
+  (Hebrews was taken in part 2).
+- 672-826: ԻԹ, from Acts, with the ends of Paul
+  and Peter.
+- 828-987: Լ, from the seven Catholic letters.
+- 989-1054: ԼԱ, from the death of John (his
+  prayer and last words).
+- 1056-1871: ԼԲ, Revelation in seventy-two
+  sections, each `N գլուխն։` (given as `N-րդ
+  գլուխը։`, a section, not a chapter of the book)
+  with its commentary under `Մեկնիչ։` (Մեկնիչը).
+- 1873-2081: ԼԳ, the Fathers: Grigor the
+  Illuminator, Gregory the Theologian (the
+  Nativity sermon), Gregory the Wonderworker, Basil
+  (fire in iron), Epiphanius, Cyril against
+  Nestorius, Athanasius on the Virgin; the end of
+  the volume.
+
+Notes on the text:
+
+- 1112, 1119: անկատաածն, so printed (no ր), read
+  as անկատարածն (without end).
+- 1482: չկզ, the number of the beast (600, 60, 6)
+  in letters, kept as letters; 1487, Hippolytus'
+  names for it (լամպէտին, տիտան) are kept as
+  names; 1488, the words whose letters make the
+  number, translated.
+- 1548: եօթն վէրս զինի, so printed, unclear;
+  translated as seven plagues (Revelation 15:1).
+- 1566: է՟ է՟ (seven and seven) is յոթ-յոթ.
+- 1595: գալի, so printed, unclear; read as "to
+  come".
+- 1689: a phrase printed twice (որ ունի
+  զխորհուրդ կրկին...), translated once.
+- 1992: ա՟րդ տուէն, unclear in the scan.
+- 2069: ապենիազն, unclear in the scan; left out of
+  the sense (Աստված մկրտվում էր).
+- Lines the OCR lost and that were added from the
+  scan, and other doubts of the proofreading, are
+  in the commits of each page.
+
