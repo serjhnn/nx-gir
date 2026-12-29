@@ -350,12 +350,12 @@ How the files are made from the page files:
 
 The state of the text: pages 3-269 were typed or
 corrected by hand from the scan and are clean;
-pages 270-361 (the rest of `03.txt`) were
-proofread line by line against the scan. Pages
-362-584 are the OCR model's output with only the worst
-lines corrected: roughly one word in ten to fifteen is
-still wrong there, most often the first letters of a
-line.
+pages 270-506 (the rest of `03.txt`, and
+`04.txt`) were proofread line by line against the
+scan. Pages 507-584 are the OCR model's output with
+only the worst lines corrected: roughly one word in
+ten to fifteen is still wrong there, most often the
+first letters of a line.
 
 `01.txt` is cut into sentences for its translation
 (the script of `notes/3-amaran-hator.md`, step 1,
@@ -376,6 +376,11 @@ lines.
 after the labels of the Revelation chapter (ԼԲ:
 `N գլուխն։`, `Մեկնիչ։`) were put on lines of
 their own.
+`04.txt` likewise, to 1,778 lines, after the
+subheadings (Հարց։, Հակառակն ասէ։, Վասն
+Իւղաբեր Կանանցն։ ...) were put on lines of their
+own; the two chapter titles of two sentences (ԼԴ,
+ԽԲ) were joined again on one line.
 
 ## ashkharhabar/grigor-tatevatsi/4-oskeporik/
 
