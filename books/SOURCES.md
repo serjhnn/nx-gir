@@ -350,12 +350,9 @@ How the files are made from the page files:
 
 The state of the text: pages 3-269 were typed or
 corrected by hand from the scan and are clean;
-pages 270-506 (the rest of `03.txt`, and
-`04.txt`) were proofread line by line against the
-scan. Pages 507-584 are the OCR model's output with
-only the worst lines corrected: roughly one word in
-ten to fifteen is still wrong there, most often the
-first letters of a line.
+pages 270-584 (the rest of `03.txt`, `04.txt`
+and `05.txt`) were proofread line by line against
+the scan.
 
 `01.txt` is cut into sentences for its translation
 (the script of `notes/3-amaran-hator.md`, step 1,
@@ -366,10 +363,8 @@ A blank line stands where a paragraph ended, but
 not inside the title page and the poem, whose
 lines run on without `։`, and not between a
 chapter heading and its `(Գլուխ X)`. No `։` has no
-space after it. The other parts are still
-paragraphs: they will be cut the same way when
-they are translated, and the page files of `01.txt`
-are not built into it again without the cut.
+space after it. The page files are not built into
+the parts again without the cut.
 `02.txt` is cut the same way, from 137 to 790
 lines.
 `03.txt` likewise, from 415 to 2,081 lines,
@@ -381,6 +376,7 @@ subheadings (Հարց։, Հակառակն ասէ։, Վասն
 Իւղաբեր Կանանցն։ ...) were put on lines of their
 own; the two chapter titles of two sentences (ԼԴ,
 ԽԲ) were joined again on one line.
+`05.txt` likewise, from 164 to 643 lines.
 
 ## ashkharhabar/grigor-tatevatsi/4-oskeporik/
 
@@ -412,6 +408,14 @@ baptism, sufferings, death, burial and
 resurrection, and against the two-nature
 churches), line for line (1,777 lines), a machine
 translation not yet reviewed.
+
+`05.txt`: the same for `05.txt` (Հատոր Ե, Գլուխ
+ԽԶ-Ծ: Vahram's words on the Trinity, the
+confession of faith, truth, faith, hope and love,
+faith and works, the closing letter, the poem on
+the author and the printer's colophon), line for
+line (643 lines), a machine translation not yet
+reviewed.
 
 ## ashkharhabar/grigor-tatevatsi/3-amaran-hator/
 

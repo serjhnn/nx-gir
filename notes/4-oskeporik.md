@@ -73,16 +73,12 @@ witnesses from Scripture, often counted at the end
 3. The title line: `Գիրք, որ կոչվում է Ոսկեփորիկ ·
    N/5`. `(Գլուխ X)` and `Գլուխ X։` stay as they
    are; `Հատոր Առաջին։` is `Հատոր առաջին։`.
-4. Parts 01-04 (pages 3-506) are clean or
-   proofread, and translated. Part 05 is mostly the OCR
-   model's output (pages 507-584, about one word
-   in ten to fifteen wrong): proofread them first,
-   a page at a time against the scan, as was done
-   for 03 (`notes/todo.md`), or the translation
-   follows the misreadings. Watch for lines the
-   OCR lost (whole printed lines missing), page
-   footers left in the text, and words split at a
-   line end with no `+`.
+4. All five parts (pages 3-584) are clean or
+   proofread against the scan. When proofreading,
+   watch for lines the OCR lost (whole printed
+   lines missing), page footers left in the text,
+   and words split at a line end or across a page
+   with no `+`.
 
 ## Part 1 · Հատոր Ա, Գլուխ Ա-ԺԴ
 
@@ -362,3 +358,47 @@ Notes on the text:
   scan, and other doubts of the proofreading, are
   in the commits of each page.
 
+
+## Part 5 · Հատոր Ե, Գլուխ ԽԶ-Ծ
+
+`05.txt`, 643 lines, the last volume: the Trinity,
+the confession of faith, and the end of the book.
+
+- 3-23: the list of the five chapters.
+- 25-351: ԽԶ, Vahram's words on the Trinity and
+  the one Godhead (the names of the persons, the
+  Scriptures on the three and the one, what is and
+  is not said of God, the names of God), ending
+  with a short letter (347-351).
+- 353-398: ԽԷ, Grigor's confession of faith; then
+  two questions (the sight of the mind and of the
+  senses, the beginning and end of reason).
+- 400-423: ԽԸ, the truth of faith.
+- 425-452: ԽԹ, faith, hope and love.
+- 454-532: Ծ, faith and works; the letter to the
+  pupil the book is given to (486-532).
+- 534-611: the acrostic poem on the author, kept
+  line for line; the acrostic is lost in the
+  translation.
+- 613-643: the printer's colophon (1745-1746),
+  kept line for line; the words the print breaks
+  at a line end are broken in the same places
+  where the sense allows.
+
+Notes on the text:
+
+- 231: the print has սկզբ|բանէ across pages
+  543-544; the book has սկզբանէ.
+- 347: ՚Ի նոյն դաւանութ՟ե Վահրամ վարդապետի...
+  is translated as it stands; whose words end
+  where is not clear in the print.
+- 486: the name of the pupil, printed Մատուտշա and
+  hard to read in the scan, is kept; part 1 (line
+  125) names him Մաշդուս.
+- 548: զ՟ եակ քառիւք, unclear, given as "the
+  fives and fours of the book".
+- 539, 581, 608: եփրակայ, ըստ աքէի and
+  պի՛տակացըլ are unclear; kept close to the
+  letters.
+- 618: ռճղե (1195 of the Armenian era, 1746) is
+  kept in letters.
