@@ -40,3 +40,16 @@ translations use the same paths under
   `ովիտս` (→ «այգիներ»), `յուռութսն`, `Հիւսման
   Պիտոյից`: uncertain.
 - `բաջաղանք(ներ)` stands for the Grabar `բաջաղ`.
+
+## Part 3 · 03.txt (Book 3)
+
+- Same colon change and sentence cut as in part 1
+  (`02.txt` was cut in the same commit).
+- Line for line, 396 lines; the check passed.
+- Doubts: the lament of the last section (ԿԸ) has
+  rare words (`հէք`, `տայգեր`, `յօրայն`, `սարասի`,
+  `ատեր`, `պղոտենիոս`) rendered as best as could be
+  read; the speech of Sahak before Vram (ԿԴ) and the
+  passage on Alexandria (ԿԲ) are very dense and
+  should be checked first. Letters inside the text
+  are given without the `« »` of the Grabar.

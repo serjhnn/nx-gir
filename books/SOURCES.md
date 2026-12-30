@@ -1254,7 +1254,8 @@ sentence end as an ASCII `:`; all 913 were changed
 to `։` (24 real `։` were already there), and the
 file was cut one sentence per line, with a blank
 line between paragraphs (1,662 lines). Nothing else
-was changed. `02.txt` and `03.txt` are not yet cut.
+was changed. `02.txt` (1,380 lines) and `03.txt` (396 lines) got
+the same change (colons to `։`, one sentence per line).
 
 ## ashkharhabar/movses-khorenatsi/1-patmutiun-hayots/
 
@@ -1263,6 +1264,8 @@ Armenian of `grabar/movses-khorenatsi/1-patmutiun-hayots/01.txt`
 (Book 1), line for line (1,662 lines). A machine
 translation (Claude), not yet reviewed; the doubts
 are in `notes/movses-khorenatsi.md`.
+
+`03.txt`: the same for Book 3 (396 lines).
 
 ## grabar/yeghishe/1-vasn-vardanay/
 
