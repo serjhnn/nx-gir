@@ -80,6 +80,13 @@ def test_a_mark_in_capitals_is_locked():
     assert r["locked"] == 11
 
 
+def test_a_section_number_alone_is_locked():
+    assert nc.locked("ԺԱ.")
+    assert nc.locked("Լ")
+    assert not nc.locked("11.")
+    assert not nc.locked("Ա. Title")
+
+
 def test_a_line_too_many():
     r = nc.check(GRABAR, ENGLISH + ["More."], "en")
     assert not r["lines_ok"]

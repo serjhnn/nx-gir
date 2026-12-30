@@ -15,9 +15,12 @@ from nxgir_reader import NUMBER_RE, contents
 # group of chapters (ԳԼՈՒԽ Ա-Ե), as in
 # benchmark/score.py; and a chapter's mark in
 # capitals, (ԳԼՈՒԽ Ի), which the Contents does not
-# read (Ամառան հատոր, part 3, line 1327)
+# read (Ամառան հատոր, part 3, line 1327); and a
+# section's number alone on its line (Ա., Թովմա
+# Մեծոփեցի), which the Contents reads in letters
 LOCKED_RE = re.compile(
-    r"^(?:\[.*\]|ԳԼՈՒԽ.*|\(ԳԼՈՒԽ [^)]*\))$"
+    r"^(?:\[.*\]|ԳԼՈՒԽ.*|\(ԳԼՈՒԽ [^)]*\)"
+    r"|[Ա-Ֆ]{1,4}\.?)$"
 )
 # the end of a sentence in English: . ? ! (or : before
 # a quotation on the next line) and what may close it
