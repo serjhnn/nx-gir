@@ -1240,6 +1240,26 @@ source paragraphs. No `։` lacked a following space in
 the source. Only line breaks and paragraph spacing were
 changed; the Grabar wording is unchanged.
 
+## grabar/movses-khorenatsi/1-patmutiun-hayots/
+
+*Պատմութիւն Հայոց* by Movses Khorenatsi, from
+Digilib, in three books (`01.txt`-`03.txt`).
+
+`01.txt` (Book 1): the Digilib text wrote every
+sentence end as an ASCII `:`; all 913 were changed
+to `։` (24 real `։` were already there), and the
+file was cut one sentence per line, with a blank
+line between paragraphs (1,662 lines). Nothing else
+was changed. `02.txt` and `03.txt` are not yet cut.
+
+## ashkharhabar/movses-khorenatsi/1-patmutiun-hayots/
+
+`01.txt`: a translation into modern Eastern
+Armenian of `grabar/movses-khorenatsi/1-patmutiun-hayots/01.txt`
+(Book 1), line for line (1,662 lines). A machine
+translation (Claude), not yet reviewed; the doubts
+are in `notes/movses-khorenatsi.md`.
+
 ## grabar/yeghishe/1-vasn-vardanay/
 
 *Վասն Վարդանայ եւ Հայոց պատերազմին* by Yeghishe,
