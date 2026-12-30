@@ -53,3 +53,27 @@ translations use the same paths under
   passage on Alexandria (ԿԲ) are very dense and
   should be checked first. Letters inside the text
   are given without the `« »` of the Grabar.
+
+## Part 2 · 02.txt (Book 2)
+
+- Same colon change and sentence cut as in part 1;
+  line for line, 1,380 lines; the check passed
+  (lines, blank lines, headings, contents).
+- Doubts, to check first: rare or garbled words
+  rendered as best as could be read: `առիւ`
+  (ԺԱ, «առյուծի պես»), `նգախարխար` (ԻԸ, left as
+  in the Grabar), `պաղանձով քուաւոր` (ԽԵ),
+  `տայգեր` (ԼԲ, ԽԱ), `եղուզակ(ներ)` (ԽԴ),
+  `անունողաց` (Ի), `հինից` (ԻԹ, letter of
+  Arshak), `խորանաւոր` and `վիշապ` (the dragon
+  standards, ԼԷ), `ճապաղել` (= «հապաղել»).
+- The sentence `Ասէ ցամենայն նախարարութիւնս …`
+  stands twice in ՁԴ in the Grabar; both are
+  translated.
+- The lament and the long letters (Shapuh, Arshak,
+  the nobles, Khosrov) are given without the
+  `« »` of the Grabar; the heading
+  `Բովանդակեցան Գիրք Երկրորդ …` ends with `։`.
+- Biblical quotations (ՂԲ) are rendered in the
+  modern sense, not in the wording of any existing
+  translation.

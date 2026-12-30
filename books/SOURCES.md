@@ -1265,6 +1265,8 @@ Armenian of `grabar/movses-khorenatsi/1-patmutiun-hayots/01.txt`
 translation (Claude), not yet reviewed; the doubts
 are in `notes/movses-khorenatsi.md`.
 
+`02.txt`: the same for Book 2 (1,380 lines).
+
 `03.txt`: the same for Book 3 (396 lines).
 
 ## grabar/yeghishe/1-vasn-vardanay/
