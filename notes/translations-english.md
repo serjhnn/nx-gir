@@ -110,6 +110,13 @@ that skip or repeat a number kept):
   yishots, with the author's pun on յիշումն.
 - No model in its `TRANSLATIONS.tsv` line: the
   credit reads the default, Claude.
+- Lines 1351-1470 (the last 120, theoretical
+  wisdom and the ten praises of Prov. 3:13-20) were
+  missing from the first commit and added later.
+  Kept as in the Grabar: 1353 «այլեւ. այլ», "but
+  also; but"; 1462 a `)` with no opening one; 1468
+  begins with a small "and"; 1405 the numeral `Գ`
+  as 3.
 
 Choices made in part 4, as in part 3 (the Grabar
 translated as it stands):
