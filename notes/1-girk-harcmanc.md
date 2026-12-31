@@ -288,6 +288,81 @@ Job's kin, Keturah's sons, Jannes and Jambres).
   tongues (1477): the names known in English so, the
   others transliterated without the plural -k.
 
+## English, part 6
+
+Translated 2026-12-31 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/06.txt`,
+3,761 lines, the check passes, the Contents the same.
+Names and terms: `notes/english-names.tsv` (the twelve
+stones, the vestments, the breads of the offerings,
+Gershon, Kohath, Merari, Sihon and Og, Nehushtan,
+Ebal and Gerizim, the hymns of the hours).
+
+- What it covers: Sections 30-36, Exodus (the ten
+  words, the tabernacle, the ark, the lampstand, the
+  vestments and the stones, the tablets, the face of
+  Moses); `Chapter 21 from the great index` (786),
+  Sections 37-54, Leviticus; `Chapter 22` (2146),
+  Sections 55-67, Numbers; `Chapter 23` (3064),
+  Sections 68-76, Deuteronomy.
+- Section 50 is missing in the Grabar (Section 49,
+  then 51 at 1902): kept.
+- The letters as numbers: `է` as 7 throughout
+  (lampstand, lambs, ages, the seven words of Balaam),
+  `թէպէտ` as 9 (182, 223), `բաժան` as 12 (496, 1044,
+  1080, 1083, 2160, 2266); 1102 `բճծբ` 252 (`ԲՃ` 200,
+  as in part 4); 2257 600,000, "60 myriads and 3,000
+  and 650" (`ոծ`; the Bible has 550); 2266 "12
+  myriads and 50,200", as the letters read; 663 `ԻՌ`
+  20,000 years; 1332 `ք` read as 40 days, 1523 `թ`
+  the 9th part, 2320 `իծ` 50, 2237 `Գ, Ժ` 30, 3304
+  `հը` chapter 18 (the modern version reads them so
+  too); 3694 `իռ ... բբռ` best reading "20,000 ...
+  10,000" (Luke 14:31).
+- References as the Grabar gives them: 194 Leviticus
+  number 50; 1397 chapter 16 number 26; 1830 chapter
+  18 number 26; 1967 chapter 35 number 38; 2250
+  chapter 16 number 23; 2777, 2885 chapter 20; 2779
+  chapter 13; 3427 number 20.
+- Words added in parentheses: 2183 "(5) didrachms",
+  2319 "(5) years".
+- Puns transliterated in parentheses: 2235 youth
+  (patanyak), wrapped (pateats).
+- Slips kept: 546-547 "they anointed" twice; 682 3
+  ages, four named; 2229 7 ages, six named and the
+  infant; 1281 a "Fifth" after four "Again"; 1372 ten
+  tables, nine named; 2108 a "Seventh" right after
+  the "First"; 3289, 3295 "Sixth", "Seventh" after
+  heads not numbered; 2997 Philip 40 days outside
+  paradise; « » unbalanced as the Grabar has them
+  (850, 862); 3710 a line that ends with `՝`.
+- Read as meant (the modern version mostly so too):
+  247 `Ժ. են` the 15th of Nisan; 1080 `զզ` the 12
+  loaves; 1571 `իէ` 7 ages; 2447 `Գադան` Dathan;
+  2633 `եղաց` sins; 2666 `ք` Christ; 2686 `էմն` the
+  rock; 2692 `շաչն` the Cross; 2786 `Թէեսթան անուն
+  դրին` they named it Nehushtan; 2885 `կաքարդաց`
+  sorcerers; 3046 `բերքաթուր` purgatory; 3100
+  `կանայք` the stations; 3236 `մեղաց` honey; 3387
+  `Ե` and.
+- Unclear, best reading: 324 `ԻԵ երրորդ` the fifth
+  age, 328 the finger "the thousandth"; 401 Khodes;
+  509 the river Thorkometos; 1657 `տեռատես` "it is
+  seen"; 2055 "it is half a part"; 2107 `ախչիլն` the
+  looking; 2745 `լարս` stings; 2993 `որմունք` "the
+  other 9"; 3042 `գիթվոր` a man who has killed; 3114
+  `յաթէ մարդ` the man of falsehood; 3151 `լրոյ`
+  hearing; 3439 `դերաքասն` the deceiver.
+- Transliterated where no English word was found:
+  imkuft (227), anganak (1103), bokegh, shot, kakar,
+  kaskara, murk, griv (1007-1086), apavar (2534),
+  achar, bej, vhuks, hazimat (2866-2870), gojazm and
+  sutak (511, 514), shtrturmugh (1418), mesedi (2053).
+- Line 1144 and 2941 begin with `Գլուխն` (the head):
+  not chapter marks; the Contents do not read them,
+  in the Grabar or in English.
+
 ## Part 2
 
 Translated 2026-11-13 by Claude (Sonnet 5.5), status

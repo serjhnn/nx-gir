@@ -72,6 +72,10 @@ Part 5 too (`05.txt`, 3,825 lines, the end of the
 fifth volume, then the sixth, on the five books of
 Moses, from Abel to the manna; the check passes;
 `machine`).
+Part 6 too (`06.txt`, 3,761 lines, the rest of the
+sixth volume: Exodus from the law of ten words,
+Leviticus, Numbers, Deuteronomy; the check passes;
+`machine`).
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar
