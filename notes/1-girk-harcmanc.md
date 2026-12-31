@@ -125,6 +125,54 @@ Succensus, Cledonius, Gevorg and others).
   numeral Ի); 1009 `ազդումն`, an influence; the OCR
   spaces inside words read as one word.
 
+## English, part 3
+
+Translated 2026-12-31 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/03.txt`,
+3,513 lines, the check passes, the Contents the same.
+Names: `notes/english-names.tsv` (the nine archangels,
+the planets and their Persian names, the zodiac, the
+planet-gods of the week, the Armenian, Hebrew,
+Albanian, Georgian and Greek months).
+
+- The puns on names are kept, the Armenian word
+  transliterated in parentheses: night (gisher) and
+  garsh- (2855, 3258); the year (tari) carries
+  (tani), 2866-2873 in English words; garun, amarn,
+  ashun, dzmern (3297-3344); the months (3460-3489:
+  nor, navel, horen, sahmanen, krelov, kaghi, arants,
+  ari, ah, mayr, marg, hur otits).
+- The days of the week by their meaning: kiraki the
+  Lord's day, the second ... fifth day of the week,
+  Friday, the Sabbath (2888-2898).
+- Numbers in letters as digits: ՅԽԸ 348, յլը 338,
+  իթ 29, յկե 365, յծդ 354, ռպ 1,800, ժըռ 18,000,
+  շլբ 532; ցպխ (2967) 6,840 (19 times 360, as the
+  sum wants); սբճ (2956) read as 3,200 (24 hours of
+  1,800 minutes are 43,200; the letters as they
+  stand do not make it); ԺՃՌ (359) "ten hundred
+  thousand", as the letters read.
+- Slips kept: 2430 the seven planets are Zohal,
+  Saturn, Mars, the Sun, Jupiter, Mercury and the
+  Moon (Saturn twice, by its Persian and Armenian
+  names, Venus missing); 338-340 "Second" then
+  "Fourth", no Third; 3018 a second Section 25 after
+  Section 26; 3130-3189 the list names the tenth
+  "of time" and its explanation "without end";
+  1037 «ի չարութեան» twice; 2449-2450 "First"
+  twice; 2002 `Հարց (Պրակ ԺԲ)`, "A question (Section
+  12)", the mark twice.
+- Read as meant (the modern version reads them so
+  too): 2545 «լուսնի» as light; 2794 on «բաժան» as
+  twelve; 3253 «զինուայ» as «զի նուազ», the dim
+  lights; 2753 «այք» the eye; 2755 «քձ» Christ;
+  2862 «թէպէտ ժամ» as 9 hours; 3013 «է երրորդն» the
+  seventh; 3235 «մերժ» near; 3487 «զմարդ» the meadow
+  (marg).
+- 691 «Մեդոթ» as Methodius, the name of 989.
+- 1963 the line breaks off: "but nature."
+
 ## Part 2
 
 Translated 2026-11-13 by Claude (Sonnet 5.5), status

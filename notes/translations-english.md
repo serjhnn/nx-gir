@@ -61,6 +61,9 @@ passes; `machine`; choices in `notes/1-girk-harcmanc.md`).
 Part 2 too (`02.txt`, 3,439 lines, the end of
 the second volume and the theology of Dionysius;
 the check passes; `machine`).
+Part 3 too (`03.txt`, 3,513 lines, the angels and
+the demons, then the fourth volume, on the six
+days; the check passes; `machine`).
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar
