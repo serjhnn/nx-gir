@@ -72,3 +72,26 @@ Line numbers are those of both files.
 
 The book is done. A person reading it beside the
 Grabar should start with the readings above.
+
+## English
+
+`books/english/tovma-metsopetsi/1-patmagrutiun/01.txt`,
+1,068 lines, made by Claude on 2026-12-30 from the
+Grabar (not from the modern version), a machine
+translation, `machine` in `books/TRANSLATIONS.tsv`;
+the check passes.
+
+- Section lines (`Ա.`, `ԿԹ.`) stay in Armenian
+  letters, as locked lines (`LOCKED_RE` in
+  `nxgir_check.py`): the Contents reads them so.
+  The empty headings stay empty.
+- The edition's quotations open with `«` and have
+  no `»`: kept so in English.
+- Names are in `notes/english-names.tsv`. `Արճէշ`
+  is Archesh and `Արծկէ` is Artske, two cities.
+- Readings as in the modern version (see above),
+  e.g. line 60 "took captive", line 71 "had left
+  his inheritance", line 164 "her own child".
+- Persian and Turkish words stay in transliteration
+  (khan, qadi, mudarris, danishman, khondkar,
+  kharaj, tanka, dahekan).
