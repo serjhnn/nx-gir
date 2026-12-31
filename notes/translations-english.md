@@ -55,6 +55,9 @@ James, the solitaries, the church, the lament for John of
 Vorotan; the check passes; `machine`).
 Part 24 too (`24.txt`, 1020 lines, the colophon and the alphabetical index of notable sayings; the check passes; `machine`). The whole Summer Volume is now translated. Next: the owner's reading,
 then `main`.
+The Book of Questions, part 1, too
+(`1-girk-harcmanc/01.txt`, 2,863 lines, the check
+passes; `machine`; choices in `notes/1-girk-harcmanc.md`).
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar

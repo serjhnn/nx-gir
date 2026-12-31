@@ -335,10 +335,13 @@ def short(text, n=TITLE_MAX):
 
 
 # the start of a chapter line's text that points at a
-# list ("ի մեծ ցանկէն", "ի մեծն ցանկէն", "from the
-# great list"): no title in itself
+# list ("ի մեծ ցանկէն", "ի մեծն ցանկէն", in English
+# "from the great index"): no title in itself
 POINTER_RE = re.compile(
-    r"(ի\s+)?մեծն?\s+ցանկ(էն|ից)[.։]?\s*", re.IGNORECASE
+    r"(?:(?:ի\s+)?մեծն?\s+ցանկ(?:էն|ից)"
+    r"|,?\s*(?:from\s+)?the\s+great\s+(?:list|index))"
+    r"[.։]?\s*",
+    re.IGNORECASE,
 )
 
 
@@ -363,14 +366,26 @@ LABEL_STEMS = (
     "տետր",  # booklet
     "տրակտատ",  # treatise
     "հարցում",  # question
+    # English
+    "section",
+    "volume",
+    "question",
 )
 LABEL_ORDINALS = (
     "առաջին",
     "երկրորդ",
     "երրորդ",
     "չորրորդ",
+    "first",
+    "second",
+    "third",
+    "fourth",
+    "fifth",
+    "sixth",
+    "seventh",
 )
 LABEL_SMALL = ("եւ", "և", "եվ", "իմ", "մեր", "այս")
+LABEL_SMALL += ("and", "the", "of", "this", "our")
 LABEL_RE = re.compile(
     "|".join(
         [f"({'|'.join(LABEL_STEMS)})\\S*"]

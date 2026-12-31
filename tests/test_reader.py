@@ -798,6 +798,46 @@ def test_contents_title_label_takes_more_lines():
     assert not label_only("ՎԱՍՆ Հոգւոյն Սրբոյ։")
 
 
+def test_contents_english_chapter_lines():
+    # the English of Գլուխ Ա ի մեծ ցանկէն keeps Գլուխ Ա
+    # and points at the list in English; its labels
+    # (Section and Question 1.) take the next line too
+    lines = [
+        "Գլուխ Բ from the great index",
+        "",
+        "The Sixth Section of This Volume.",
+        "On the knowledge of God",
+        "Գլուխ Ե from the great index",
+        "Section and Question 1.",
+        "",
+        "The objections of Arius.",
+        "Գլուխ Է from the great index",
+        "(Պրակ Ա) Against the Nestorians.",
+    ]
+    got = [
+        (e["n"], e["title"])
+        for e in contents(lines)
+        if not e.get("start")
+    ]
+    assert got == [
+        (
+            "Բ",
+            "The Sixth Section of This Volume."
+            " On the knowledge of God",
+        ),
+        (
+            "Ե",
+            "Section and Question 1."
+            " The objections of Arius.",
+        ),
+        ("Է", "from the great index"),
+        ("Ա", "Against the Nestorians."),
+    ]
+    assert pointer_rest("from the great index") == ""
+    assert label_only("Section and Question 12.")
+    assert not label_only("On the Holy Spirit.")
+
+
 def test_contents_pointer_with_a_title_after_it():
     lines = [
         "Գլուխ Լ ի մեծ Ցանկէն։ Նախերգան Հատորիս",

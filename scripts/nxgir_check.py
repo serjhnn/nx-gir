@@ -24,7 +24,8 @@ LOCKED_RE = re.compile(
 )
 # the end of a sentence in English: . ? ! (or : before
 # a quotation on the next line) and what may close it
-EN_END_RE = re.compile(r"[.?!…:][)\]\"'’”]*$")
+# (a » the Grabar has too)
+EN_END_RE = re.compile(r"[.?!…:][)\]\"'’”»]*$")
 # Armenian letters and marks (։ ՛ ՜ ՞ ...)
 ARMENIAN_RE = re.compile("[\u0531-\u058f\ufb13-\ufb17]")
 LATIN_RE = re.compile("[A-Za-z]")
@@ -36,6 +37,26 @@ MARKS = "«»[]"
 def locked(line):
     """True for a line copied as it is."""
     return bool(LOCKED_RE.match(line))
+
+
+# the start of a heading kept in Armenian in an
+# English line, as the Grabar has it: Գլուխ Ա (and
+# then the rest translated), (Պրակ Ա)
+HEAD_RE = re.compile(
+    r"^(?:Գլուխ\s+[Ա-Ֆ][Ա-Ֆա-ֆ]{0,3}"
+    r"|\(Պրակ\s+[Ա-Ֆա-ֆ]{1,4}\))"
+)
+
+
+def heads_off(a, b):
+    """The English line b without its chapter's mark,
+    and without the start of a heading (HEAD_RE) when
+    the Grabar line a starts so too."""
+    b = NUMBER_RE.sub("", b)
+    m = HEAD_RE.match(b)
+    if m and a.startswith(m[0]):
+        b = b[m.end() :]
+    return b
 
 
 def first(lines):
@@ -106,7 +127,7 @@ def check(grabar, tr, lang):
                 i + 1
                 for i, (a, b) in enumerate(pairs)
                 if not locked(a)
-                and ARMENIAN_RE.search(NUMBER_RE.sub("", b))
+                and ARMENIAN_RE.search(heads_off(a, b))
             ]
         )
     else:

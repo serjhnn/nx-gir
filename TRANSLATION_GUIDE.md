@@ -448,6 +448,12 @@ Volume). Give the lines the chunk needs with the
 prompt; add every new name to the file, with its
 source, as you go.
 
+**A book of questions** (Գիրք հարցմանց): a line
+`Գլուխ Ա ի մեծ ցանկէն` becomes `Գլուխ Ա from the
+great index`, and `(Պրակ Ա)` at the start of a line
+is copied; the rest of the line is translated. The
+check allows these Armenian words there.
+
 **The check** (instead of section 6): a script, for
 both languages; its language comes from the folder,
 or `--lang en`:

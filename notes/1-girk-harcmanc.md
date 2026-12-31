@@ -55,6 +55,41 @@ reader of Grabar for the philosophical and
 theological terms and for readings damaged in the
 OCR.
 
+
+## English, part 1
+
+Translated 2026-12-31 by Claude from the Grabar, with
+the modern version as a help (`TRANSLATION_GUIDE.md`,
+section 10), status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/01.txt`,
+2,863 lines, the check passes, the Contents the same.
+Names: `notes/english-names.tsv`.
+
+- The chapter lines keep their start in Armenian:
+  `Գլուխ Ա from the great index`, and `(Պրակ Ա)`
+  stays as it is; the check allows both when the
+  Grabar line starts so (`heads_off()` in
+  `nxgir_check.py`), and the Contents reads the
+  English pointer and labels (`POINTER_RE`,
+  `LABEL_*` in `nxgir_reader.py`). The labels are
+  in words, the numbers in digits: `Section and
+  Question 1.`
+- The lines `Ա`, `Բ` ... alone (the chapters on the
+  Spirit) are copied; numbered lists `Ա )` become
+  `1)`.
+- « » kept where the Grabar has them (it quotes so
+  in this part), unbalanced ones too; a sentence may
+  end before a `»` (`EN_END_RE`).
+- Slips kept: line 9 the list goes 1, 2, 4 (`Գ`
+  missing); 225 «մտադիւր» twice; 958-959 a line
+  twice; 464 "which is fitting" (the sense wants
+  unfitting); 1106 9 months (the modern version
+  says 10); 2263 "we call the sun one" twice; 2735
+  «թէ» twice; 2727-2729 a line broken by a blank.
+- Read as meant: 1607 «Քրիստոս» for «քան», greater
+  than I; 2628 «բռնութիւն» as nature; 1093 the book
+  «հետրին» transliterated, Hetrin.
+
 ## Part 2
 
 Translated 2026-11-13 by Claude (Sonnet 5.5), status

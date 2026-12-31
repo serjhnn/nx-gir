@@ -87,6 +87,30 @@ def test_a_section_number_alone_is_locked():
     assert not nc.locked("Ա. Title")
 
 
+def test_english_keeps_a_heading_start():
+    # Գլուխ Ա and (Պրակ Ա) at the start of a line stay
+    # in Armenian when the Grabar starts so; « » the
+    # Grabar has may close a sentence
+    g = [
+        "Գլուխ Ա ի մեծ ցանկէն",
+        "(Պրակ Ա) Ընդ դէմ նեստորականացն։",
+        "Ասէ. «Ես եմ լոյս»։",
+    ]
+    en = [
+        "Գլուխ Ա from the great index",
+        "(Պրակ Ա) Against the Nestorians.",
+        "He says, «I am the light».",
+    ]
+    r = nc.check(g, en, "en")
+    assert nc.ok(r), r
+    r = nc.check(
+        g, [en[0], "(Պրակ Բ) Against.", en[2]], "en"
+    )
+    assert r["armenian"] == 2
+    r = nc.check(["Ա։", *g[1:]], en, "en")
+    assert r["armenian"] == 1
+
+
 def test_a_line_too_many():
     r = nc.check(GRABAR, ENGLISH + ["More."], "en")
     assert not r["lines_ok"]
