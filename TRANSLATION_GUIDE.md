@@ -469,6 +469,7 @@ stay the same as the Grabar's:
 | `(Գլուխ. ԺԲ)`, `(Գլուխ ԺԲ)` (at the end of a heading) | `(Chapter 12)` |
 | `(ԳԼՈՒԽ Ի)` | `(CHAPTER 20)` |
 | `Գլուխ Ա ի մեծ ցանկէն` | `Chapter 1 from the great index` |
+| `Գլուխ Թ. Յաղագս ...` | `Chapter 9. On ...` |
 | `(Պրակ Ա) Ընդ դէմ ...` | `(Section 1) Against ...` |
 | `Ա.` or `Ա` alone on its line | `1.` or `1` |
 | `[ՃԸ]` | `[ՃԸ]`, copied |

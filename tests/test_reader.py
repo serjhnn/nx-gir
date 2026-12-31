@@ -861,6 +861,10 @@ def test_english_marks_both_ways():
             "Գլուխ Գ from the index",
         ),
         ("(Section 2) Against.", "(Պրակ Բ) Against."),
+        (
+            "Chapter 9. On the Angels.",
+            "Գլուխ Թ. On the Angels.",
+        ),
         ("14.", "ԺԴ."),
         ("7", "Է"),
     ]:

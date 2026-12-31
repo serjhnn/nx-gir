@@ -87,6 +87,44 @@ Names: `notes/english-names.tsv`.
   than I; 2628 «բռնութիւն» as nature; 1093 the book
   «հետրին» transliterated, Hetrin.
 
+## English, part 2
+
+Translated 2026-12-31 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/02.txt`,
+3,439 lines, the check passes, the Contents the same.
+Names: `notes/english-names.tsv` (the Latin vardapets
+Albert, Isidore, Augustine, Thomas; Hierotheus,
+Succensus, Cledonius, Gevorg and others).
+
+- The chapter lines: `Chapter 8 from the great
+  index.` and `Chapter 9. On the Angels.` (the
+  reader now reads a period after the number, as
+  `Գլուխ Թ.`); `(Պրակ բ)` in small letters is
+  `(Section 2)`. The table of the third volume
+  (1552-1675) keeps its `1)` lists.
+- Terms: `յարացոյց` the exemplar, `նախագաղափար`
+  the archetype; the four ways of theology
+  (Section 18) impressive, causal, symbolic,
+  mystical; `բացբարձական` abstract (by taking
+  away), `ուրացական` negating; the ranks of the
+  angels as in `english-names.tsv`.
+- Letters: `այբ`, `քէ` transliterated, ayb and ke
+  (3232-3235, beside alpha and o); `գիծն կոչեցեալ
+  այբ` (1884), the stroke called ayb.
+- Slips kept: 3393-3397 three lines twice
+  (3399-3403); 3030 and 3033 "Second" twice (no
+  "Third"); 3374 Section 6 after Section 3 (4 and 5
+  missing); 2198 «Եմ եմ», "I am, I am He who is";
+  3280-3281 intelligible and intellectual the other
+  way round from what follows; 1475 "it does not
+  know him" twice; « » unbalanced as the Grabar has
+  them (338, 746, 1264).
+- Read as meant: 3113 `ի ի գլուխն ԼԵ համարն`,
+  "chapter 20, number 35" (the second `ի` the
+  numeral Ի); 1009 `ազդումն`, an influence; the OCR
+  spaces inside words read as one word.
+
 ## Part 2
 
 Translated 2026-11-13 by Claude (Sonnet 5.5), status

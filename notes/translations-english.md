@@ -58,6 +58,9 @@ then `main`.
 The Book of Questions, part 1, too
 (`1-girk-harcmanc/01.txt`, 2,863 lines, the check
 passes; `machine`; choices in `notes/1-girk-harcmanc.md`).
+Part 2 too (`02.txt`, 3,439 lines, the end of
+the second volume and the theology of Dionysius;
+the check passes; `machine`).
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar
