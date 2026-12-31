@@ -416,6 +416,68 @@ kings, the genealogies of the Virgin and of Joseph).
 - The acrostic on the name Jesus (3544-3555): the
   six lines translated; the initials do not spell it.
 
+## English, part 8
+
+Translated 2026-12-31 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/08.txt`,
+2,810 lines, the check passes, the Contents the same.
+Names and terms: `notes/english-names.tsv` (the names
+around the Cross, the fathers of the councils).
+
+- What it covers: Sections 16-32 of the eighth
+  volume (3-1983): soul and body, the Nativity on
+  6 January, the circumcision, the baptism, the
+  Cross, the incorrupt body, the hells, Great
+  Saturday, the resurrection, the Ascension, the
+  coming of the Spirit; the list of the ninth
+  volume (1985); `Chapter 31` (2142), Sections 1-7:
+  the laws, the Word of God, the Church, apostles,
+  prophets and vardapets, the two powers, binding
+  and loosing, the councils.
+- Slips kept: 770 "the 3 arms", 787 "the 3 sides"
+  (four named); 836 "some say 3" nails (four
+  names); 1143/1145 a line twice; 1164 "at the
+  middle beam of the scales, that is" twice; 1316
+  and 1318 "Second" twice; 1604 "the second is
+  incomplete" twice; 1655 and 2704 words twice;
+  2243 "or the Father speaks, or the Son" twice;
+  2425 six things, four named; 2166 "a third law
+  too"; 1937 Pentecost "translated fifth"; the
+  lists of 2399-2404 (First, Second, Second).
+- Read as meant (the modern version mostly so too):
+  247, 251-252 `Ի են` the 25th (the modern: 20);
+  571 `եժան` 15 days; 1389 `թէ ժամու` 9 hours;
+  1334 `յանապական` the desert; 1550 `պարագ` the
+  Liturgy; 1579 `որ Ք ամ` as many years; 1739 `ընդ
+  իրս` 8 things; 1859 `ն աէ`; 2571 `Կանանց` the
+  canons; 2743, 2786 `Է մի` of Jerusalem; 2785,
+  2792, 2802 `Ե`, `Զ`, `Է երրորդ` fifth, sixth,
+  seventh.
+- Unclear, best reading: 865 `թէսըտամեռուկ` read
+  `թէ ստամեռուկ`, "lest he be feigning death";
+  621 `Անսուաղ` fasting; 1097-1098 the "first
+  attempt"; 1544 a clause lost after Gregory;
+  1646 and 1935 garbled; 983 an unreadable word
+  left out, as the modern does; 2342 the ram "in
+  the seas"; 2801 `Պոլոքոնոս` Polychronius (the
+  modern: Paul).
+- Kept in letters (no Armenian left): the nails
+  Atur, Tatur, Gatur, Satnatur; Ochkor, Rakos,
+  Lusina, Photina, Berine, Eia, Nikomikos,
+  Pothamos, Nesa; kartosh; port, the Arajavor fast,
+  the Barekendan, the matagh. `նաւակատիք` is "the
+  dedication", as parts 1, 6 and 7; `վիճիլ`
+  "vigil".
+- References in the running text in digits:
+  "chapter 21, number 45" and the like (1127, 1458,
+  1464, 1680, 1980, 2265, 2288, 2470, 2479, 2539,
+  2590, 2637).
+- The headings: `(Պրակ ԺԶ)=Հոգի ...` without the
+  `=`; 1667 `Ներսէս Կաթողիկոսն Հայոց` a short
+  heading, kept short; 1669 has no end in the
+  Grabar, so neither in English.
+
 ## Part 2
 
 Translated 2026-11-13 by Claude (Sonnet 5.5), status

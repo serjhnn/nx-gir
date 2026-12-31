@@ -81,6 +81,11 @@ sixth volume, the seventh, on Joshua, Judges and
 the four Kingdoms, and the eighth, on the
 Incarnation, to the ways of union; the check
 passes; `machine`).
+Part 8 too (`08.txt`, 2,810 lines, the end of the
+eighth volume, on the Incarnation, from the soul
+and the body to the coming of the Holy Spirit, and
+the ninth, on the New Law and the Church, to the
+councils; the check passes; `machine`).
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar
