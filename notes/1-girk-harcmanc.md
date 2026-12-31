@@ -65,18 +65,15 @@ section 10), status `machine`:
 2,863 lines, the check passes, the Contents the same.
 Names: `notes/english-names.tsv`.
 
-- The chapter lines keep their start in Armenian:
-  `Գլուխ Ա from the great index`, and `(Պրակ Ա)`
-  stays as it is; the check allows both when the
-  Grabar line starts so (`heads_off()` in
-  `nxgir_check.py`), and the Contents reads the
-  English pointer and labels (`POINTER_RE`,
-  `LABEL_*` in `nxgir_reader.py`). The labels are
-  in words, the numbers in digits: `Section and
-  Question 1.`
+- The chapter lines in English: `Chapter 1 from
+  the great index`, `(Section 1) Against ...`; the
+  Contents read the English pointer and labels
+  (`POINTER_RE`, `LABEL_*` in `nxgir_reader.py`).
+  The labels are in words, the numbers in digits:
+  `Section and Question 1.`
 - The lines `Ա`, `Բ` ... alone (the chapters on the
-  Spirit) are copied; numbered lists `Ա )` become
-  `1)`.
+  Spirit) become `1`, `2` ...; numbered lists `Ա )`
+  become `1)`.
 - « » kept where the Grabar has them (it quotes so
   in this part), unbalanced ones too; a sentence may
   end before a `»` (`EN_END_RE`).

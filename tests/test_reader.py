@@ -10,9 +10,14 @@ from nxgir_reader import (
     TEXT_MAX,
     WORD_RE,
     abbr_panel,
+    arm_letters,
+    arm_marks,
+    arm_value,
     contents,
+    en_marks,
     era_of,
     find,
+    is_english,
     label_only,
     layout,
     margin,
@@ -799,20 +804,26 @@ def test_contents_title_label_takes_more_lines():
 
 
 def test_contents_english_chapter_lines():
-    # the English of Գլուխ Ա ի մեծ ցանկէն keeps Գլուխ Ա
-    # and points at the list in English; its labels
-    # (Section and Question 1.) take the next line too
+    # an English part writes its marks in English:
+    # read as the Armenian ones, the titles in English;
+    # its labels (Section and Question 1.) take the
+    # next line too
     lines = [
-        "Գլուխ Բ from the great index",
+        "Book · 1/2",
+        "Chapter 2 from the great index",
         "",
         "The Sixth Section of This Volume.",
         "On the knowledge of God",
-        "Գլուխ Ե from the great index",
+        "Chapter 5 from the great index",
         "Section and Question 1.",
         "",
         "The objections of Arius.",
-        "Գլուխ Է from the great index",
-        "(Պրակ Ա) Against the Nestorians.",
+        "Chapter 7 from the great index",
+        "(Section 1) Against the Nestorians.",
+        "CHAPTERS 8-9",
+        "A sermon (Chapter 8)",
+        "12.",
+        "The twelfth.",
     ]
     got = [
         (e["n"], e["title"])
@@ -832,10 +843,37 @@ def test_contents_english_chapter_lines():
         ),
         ("Է", "from the great index"),
         ("Ա", "Against the Nestorians."),
+        ("", "CHAPTERS 8-9"),
+        ("Ը", "A sermon"),
     ]
     assert pointer_rest("from the great index") == ""
     assert label_only("Section and Question 12.")
     assert not label_only("On the Holy Spirit.")
+
+
+def test_english_marks_both_ways():
+    for en, hy in [
+        ("CHAPTERS 1-5", "ԳԼՈՒԽ Ա-Ե"),
+        ("(CHAPTER 20)", "(ԳԼՈՒԽ Ի)"),
+        ("A sermon (Chapter 125)", "A sermon (Գլուխ ՃԻԵ)"),
+        (
+            "Chapter 3 from the index",
+            "Գլուխ Գ from the index",
+        ),
+        ("(Section 2) Against.", "(Պրակ Բ) Against."),
+        ("14.", "ԺԴ."),
+        ("7", "Է"),
+    ]:
+        assert arm_marks(en) == hy
+        assert en_marks(hy) == en
+    assert arm_marks("Chapter one") == "Chapter one"
+    assert en_marks("(Գլուխ Ժթ)") == "(Chapter 19)"
+    assert arm_letters(1984) == "ՌՋՁԴ"
+    assert arm_value("ՌՋՁԴ") == 1984
+    assert arm_value("x") is None
+    assert is_english(["Chapter 1", "A."])
+    assert not is_english(["Chapter 1", "Ա."])
+    assert is_english(["Chapter 1", "[Ա]"])
 
 
 def test_contents_pointer_with_a_title_after_it():

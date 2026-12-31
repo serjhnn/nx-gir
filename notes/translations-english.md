@@ -284,9 +284,28 @@ First text: Grigor Tatevatsi, Ամառան հատոր, part 1
 ## Decided
 
 - Folder: `books/english/X`, lines one for one with
-  `books/grabar/X`, like `ashkharhabar/`. Locked
-  lines (`[Ա]`, `ԳԼՈՒԽ Ա`) copied exactly, so the
-  Contents and `?line=` work as they are.
+  `books/grabar/X`, like `ashkharhabar/`, so
+  `?line=` works as it is.
+- The marks of the headings in English, numbers in
+  digits (2026-12-31, the owner's choice: the books
+  consistent and friendly to readers of English):
+  `CHAPTERS 1-5`, `(Chapter 12)`, `(CHAPTER 20)`,
+  `Chapter 1 from the great index`, `(Section 1)`,
+  `1.`; only `[Ա]` lines are copied. The reader
+  reads each as the Armenian mark it stands for
+  (`arm_marks()`, `contents()` in
+  `nxgir_reader.py`, for a part with no Armenian
+  letters), so the Contents are the Grabar's; the
+  check compares so too (`nxgir_check.py`). The
+  table is in `TRANSLATION_GUIDE.md`, section 10.
+  All the English parts were changed to it at once;
+  the notes on the parts below, written before,
+  name the marks as they were then (`(Գլուխ ԻԴ)`,
+  `ԺԱ.`, `(ԳԼՈՒԽ Ի)`). The reader's Contents name a
+  `(Section 1)` entry Section (`r.section`), and a
+  part's name on its book's page is in English
+  (`en_title()` in `nxgir_web.py`: CHAPTERS 1-5,
+  SECTION 1, YEARS 400-557 (951-1108)).
 - Translated from the Grabar, with the modern
   Armenian version as a help (not a translation of
   a translation).

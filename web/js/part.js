@@ -57,10 +57,13 @@ function toggleContents() {
 // Christ, "Թվական 413 (964)"
 function tocLabel(c) {
   if (!c.year) {
-    // an English text's chapters in its own digits
-    const n = textLang(R.opening) === "en"
-      ? armNumber(c.n) || c.n : c.n;
-    return (c.kind || t("r.chapter")) + " " + n;
+    // an English text's chapters and sections in
+    // English, with its own digits
+    const en = textLang(R.opening) === "en";
+    const n = en ? armNumber(c.n) || c.n : c.n;
+    const kind = c.kind && !en ? c.kind
+      : t(c.kind ? "r.section" : "r.chapter");
+    return kind + " " + n;
   }
   const year = (y) => y > 0 ? y : t("r.bc", 1 - y);
   const ad = c.ad == null ? ""

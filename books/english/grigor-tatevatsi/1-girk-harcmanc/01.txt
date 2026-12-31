@@ -261,7 +261,7 @@ For the refutation of the heresies of all the schismatics.
 And for the resolution of the manifold words of truth.
 To the glory of the one God, and for the benefit of the orthodox children of this holy Catholic Armenian Church of Christ.
 
-Գլուխ Ա from the great index
+Chapter 1 from the great index
 
 The first section of this volume: against those who speak of necessity and fortune
 
@@ -888,7 +888,7 @@ And all the other discourse on good and evil you will find in Dionysius, in the 
 
 So much on this.
 
-Գլուխ Բ from the great index
+Chapter 2 from the great index
 
 The Sixth Section of This Volume.
 On the knowledge of God
@@ -1023,7 +1023,7 @@ And he is one, and is bodiless, and is of boundless power, and is uncreated; and
 
 «So much on this».
 
-Գլուխ Գ from the great index
+Chapter 3 from the great index
 
 The Seventh Section of This Volume, Against the Jews.
 
@@ -1267,7 +1267,7 @@ Twentieth, the questions of the Dyophysites on the incarnation of the Word.
 
 So much against the Dyophysites, and the second part of this book.
 
-Գլուխ Դ from the great index
+Chapter 4 from the great index
 
 And the First Section of This Second Volume.
 On the multitude of the heretics
@@ -1446,7 +1446,7 @@ So too about these it was said beforehand by the apostles and by the vardapets, 
 
 For this reason we too, being in agreement with the holy orthodox fathers, shall set down a few of their objections, and with them the answers.
 
-Գլուխ Ե from the great index
+Chapter 5 from the great index
 
 Section and Question 1.
 
@@ -2120,7 +2120,7 @@ Who, though they did not know the Scriptures, became taught by God because of th
 For this is according to the prophet: «I opened my mouth and drew in the spirit».
 For contending the more is the opening of the mouth.
 
-Գլուխ Զ from the great index
+Chapter 6 from the great index
 
 ON THE Holy Spirit.
 
@@ -2168,7 +2168,7 @@ And the other limited in power and in nature, for he is a creature and a ministe
 But our word is not with all the others, but with those who say the Spirit is a power and a creature.
 For for us the Spirit is a subsistence in himself, and is seen in another, that is, a perfect person in the being of the Father.
 
-Ա
+1
 
 And when they hear of in another, they let loose against us, saying: if he is in another, he is an accident in the Father, as these powers in us.
 And if he is something made active, then with the activity he will cease altogether; he will be a movement and not a mover.
@@ -2192,7 +2192,7 @@ And if it is so, then the Spirit is not a creature.
 And since he is not a creature, he is nothing else but God, as we said.
 And since he is God, he cannot be called created or a creature or a minister or a servant.
 
-Բ
+2
 
 Again they ask: is the Spirit unbegotten, or begotten?
 For if unbegotten, they say, there are two without beginning, and contrary to each other.
@@ -2207,7 +2207,7 @@ If you think the begetting is as with us, the Father would need the twins and th
 And the begetting would be a corruption for you, after Marcion's eight Gods and eight aeons.
 But we call him neither begotten nor unbegotten, but sent out from the Father, as Christ bears witness: «the Spirit who comes forth from the Father»; perhaps he is a truer theologian than you.
 
-Գ
+3
 
 Again they ask: if the Spirit is equal to the Son, what prevents him from being a son? And if not, he is less than the Son.
 
@@ -2215,7 +2215,7 @@ We answer that the Spirit is not less, for the divinity is not imperfect; and it
 And if not: the Son is in need of nothing in all things, how is he not a Father?
 Or further: since the Father too is all-perfect, why is he not a Son, since he is of the same nature?
 
-Դ
+4
 
 They say again: give an example, that of the same nature one should be a begetting and the other not a begetting, and then we shall believe the Spirit is God.
 We answer: show us likewise God, three persons in one nature, and I shall show the one a begetting and the other not a begetting.
@@ -2241,7 +2241,7 @@ So too understand the rest.
 For they have a birth of their like, and they have a going out apart from the birth, as the horse-ape from the horse, and the bee from the ox, and the worm from the others.
 And many other examples of the Trinity were spoken of above, in the three reckoning.
 
-Ե
+5
 
 They say again: the Gospel of John says, «all things came to be through the Son».
 So then the Spirit too came to be through the Son; how is he equal to the Son or to the Father?
@@ -2251,7 +2251,7 @@ And if not, you yourself have lied by your own words, for the Spirit is uncreate
 
 And if not, according to your word the Father too would have come to be through the Son.
 
-Է
+7
 
 They say again: how do you sing to us the Spirit as a God not in Scripture?
 
@@ -2263,7 +2263,7 @@ And to Arius, for he called only the Father God, we say this: we do not have thr
 As we see in the disk of the sun, and we call the sun one, and we call the sun one; but if we look to the light and the heat, we understand 3.
 So too we see one divinity and three persons.
 
-Ը
+8
 
 They say again: the heathen too name all the idols one god, but they are many; as of this humanity one nature is spoken, but men are many.
 So you too have many gods.
@@ -2275,7 +2275,7 @@ But God is not so, but as he is one in nature, (he is) also one in will and in p
 And so great is the union that as much as the one has the nature and the power and the will toward himself, so much he has toward the two too, whether you understand the Father, or the Son, or the Spirit.
 This is the word of the union.
 
-Թ
+9
 
 Again they ask: you say God is three and one nature; but 3 do not share in one nature, but the one shares in one nature, and the two in two, and the three in three.
 For as much as the number is, so much it is numbered with the nature.
@@ -2352,7 +2352,7 @@ Tenth, if the Word of God and the Spirit are created and another nature, then Go
 
 Testimonies about the consubstantial and co-honored Trinity, and the creation of one same working.
 
-Ժ
+10
 
 For the Father is creator, the Son too is creator, the Holy Spirit too is creator.
 As it is also written, «by the mercy of the Lord the earth was filled, and by the word of the Lord the heavens were established, and by the spirit of his mouth all their powers».
@@ -2399,7 +2399,7 @@ The Holy Spirit too is good, according to that: «may your good Spirit lead me»
 
 Testimonies that the Holy Spirit is God, and not a minister and a creature.
 
-ԺԱ
+11
 
 First thus: a temple belongs to no saint, but to God only, as the psalm says, «the Lord in his holy temple».
 And Paul in the First to the Corinthians says, «do you not know that your bodies are the temple of the Holy Spirit?»
@@ -2479,7 +2479,7 @@ But now let us see from the holy books the testimonies of Macedonius, and set ou
 
 The Objections of Macedonius
 
-ԺԲ
+12
 
 First, Macedonius says that to pray and to intercede is not fitting to God.
 For if it is said of you, it is for the humanity.
@@ -2538,7 +2538,7 @@ And so much against the Macedonians.
 
 Against those who say the Spirit is a procession from the Father and from the Son.
 
-ԺԳ
+13
 
 Let us come now and see the errors of those who say the Holy Spirit is a procession from the Father and from the Son.
 
@@ -2786,9 +2786,9 @@ So too the person of the Father is one, and of the Word another, and of the Holy
 
 And so much on the Holy Spirit.
 
-Գլուխ Է from the great index
+Chapter 7 from the great index
 
-(Պրակ Ա) Against the man-worshipping Nestorians.
+(Section 1) Against the man-worshipping Nestorians.
 Who say the Word is in the body by indwelling, as in a temple.
 An opposition from the book of the Scholia.
 

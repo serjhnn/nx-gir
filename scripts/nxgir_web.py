@@ -949,8 +949,17 @@ def book_kinds(app):
     return out
 
 
-# a group heading that is a range: ԳԼՈՒԽ Ա-Ե
-RANGE_RE = re.compile(r"^ԳԼՈՒԽ \S+-\S+$")
+# a group heading that is a range: ԳԼՈՒԽ Ա-Ե (in
+# English CHAPTERS 1-5)
+RANGE_RE = re.compile(r"^(?:ԳԼՈՒԽ|CHAPTERS) \S+-\S+$")
+# the words of a part's name in English (part_title())
+EN_WORDS = {
+    "ԳԼՈՒԽ": ("CHAPTER", "CHAPTERS"),
+    "ՊՐԱԿ": ("SECTION", "SECTIONS"),
+    "ԹՈՒԱԿԱՆ": ("YEAR", "YEARS"),
+}
+# a number in Armenian letters in a part's name
+ARM_NUM_RE = re.compile(r"[Ա-Ֆ]+")
 # the letters of Armenian numbers and their values
 NUM_LETTERS = "ԱԲԳԴԵԶԷԸԹԺԻԼԽԾԿՀՁՂՃՄՅՆՇՈՉՊՋՌՍՎՏՐՑՒՓՔ"
 NUM_VALUES = {
@@ -1100,7 +1109,32 @@ def is_year(e):
     )
 
 
-def part_title(entries, lines=(), modern=False):
+def en_title(title):
+    """A part's name (part_title()) in English:
+    ԳԼՈՒԽ Ա-Ե is CHAPTERS 1-5, ՊՐԱԿ Ա SECTION 1,
+    ԹՈՒԱԿԱՆ 400-557 (951-1108) YEARS 400-557
+    (951-1108); any other name as it is."""
+    word, _, rest = title.partition(" ")
+    if word not in EN_WORDS or not rest:
+        return title
+    rest = ARM_NUM_RE.sub(
+        lambda m: str(num_value(m[0]) or m[0]), rest
+    )
+    one, many = EN_WORDS[word]
+    plural = "-" in rest.split("(")[0] or "," in rest
+    return f"{many if plural else one} {rest}"
+
+
+def part_title(
+    entries, lines=(), modern=False, english=False
+):
+    """part_title_() of a part, in English for an
+    English part (en_title())."""
+    title = part_title_(entries, lines, modern)
+    return en_title(title) if english else title
+
+
+def part_title_(entries, lines=(), modern=False):
     """What a part is named on its book's page: its
     own range heading (ԳԼՈՒԽ Ա-Ե, as in the Ամառան
     հատոր), else the range of its numbered sermons or
@@ -1245,6 +1279,7 @@ def volume(app, folder):
                 contents(lines, era=era_of(name)),
                 lines,
                 modern=top == MODERN,
+                english=top == "english",
             )
         else:
             file_key = name.partition("/")[2]
@@ -1535,6 +1570,7 @@ def parts(app, name):
                 contents(lines, era=era_of(by_n[k])),
                 lines,
                 modern=by_n[k].startswith(MODERN + "/"),
+                english=by_n[k].startswith("english/"),
             ),
         }
 
