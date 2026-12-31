@@ -222,6 +222,72 @@ seven chief members, Pluz Erznkatsi).
   balanced"; 2893 «Փառքն՝ պատրանոց» "glory, the
   veil".
 
+## English, part 5
+
+Translated 2026-12-31 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/05.txt`,
+3,825 lines, the check passes, the Contents the same.
+Names: `notes/english-names.tsv` (the patriarchs and
+their wives, the 72 tongues, Melchizedek's parents,
+Job's kin, Keturah's sons, Jannes and Jambres).
+
+- Puns transliterated in parentheses: woman (kin),
+  half (kes), rib (kogh) ... life (kyank) (211-235);
+  Eber, brought (eber) (1516-1518); Nakhchivan, the
+  first landing (nakh ijevan) (1287); lion (ariuts),
+  I shall take (arits) (2468); gavazan, avazan,
+  sapon (1424). The name He Who Is: Is, Was, Will
+  Be (2268-2282, 3341-3359).
+- `բաժան` as twelve (ԲԺ, as in part 3): 363, 672,
+  716, 718, 740, 1818 (the modern: apart).
+- `է երրորդ` as the seventh (851, 867, 1244 Tishri),
+  `Ե երրորդ` the fifth (3271), `թէպէտ` nine (1072,
+  1075), as in parts 3 and 4.
+- Numbers in letters as digits: բճ 200, ԹՃ 900, դճ
+  400, ճի 120, եճ եւ իե 525, իեռ 25,000, ԶՃՌՔ
+  600,000, ե բիւր 50,000, էռ 7,000, ԲՃԽԸ and մխը
+  248, բիւր մի եւ դռ 14,000; 954 «զշ ամն» 500 years
+  (the modern: a hundred); 1065 «է ժամ» 7 hours (the
+  modern: one); 997 five reasons (the modern: seven);
+  1820 «հօրէ» read as հ, the seventy disciples.
+- The years from Adam (3644-3660) as the letters
+  read: 430 = 205 + 225, 144 in servitude, ծթ 59
+  (the modern: 9); 2,242 + 942 + 505 = 3,689 by the
+  Seventy; գռպթ and վպթ 3,809 with Cainan's 120
+  years, by Eusebius (`ըստ եւ Սեբեայ`). The modern
+  version has other sums.
+- `սիրեցէքն` (1803, 3435, 3753), the first word of
+  Wisdom (Love), as the book of Wisdom (the modern:
+  Sirach).
+- Read as meant (the modern too, mostly): 1679
+  «Ա՛րդ՝ արութիւն» righteousness (Ps. 85:11); 1903
+  the eighth day; 2738 raiders; 2921 «Ափիբերան»
+  speechless; 3156 slaughtered; 3162 bitter; 3169
+  the cloud; 3193 springs; 3225 Dathan's band; 3413
+  «որոտն» the frogs (3469 has գորտն; the modern:
+  thunder); 3664 «Ովսիա» Josiah, who kept the
+  Passover (the modern: Uzziah); 3721 «գնծի»
+  coriander; 954 «Նոյն» Noah; 1123 Josiah.
+- Unclear, best reading: 1186 «սագաշէն» sagashen;
+  1201 «պապ լինի երեսնամենի» a grandfather at thirty
+  (the modern: mature); 2716 «հէճուպն» chamberlain
+  (hejup); 725 nashih, dorak; 1455 «արապն» the Arab,
+  as it stands.
+- Slips kept: 655-656 a word cut across two lines
+  ("And Moses, what." / "was he carrying"); 1162 and
+  3001 a sentence with no end; 2541 four kinds of
+  bonds, three named; 3039 a line that seems to
+  belong elsewhere (the ram, the quail, the stater);
+  3063-3113 the years of Job and Job as a figure of
+  Adam a second time (3003-3040), both translated.
+- Left out: a stray `լ` (836, 2227) and a stray `»`
+  (1825, 2661); 1982 begins with `&` (եւ), "And".
+- Lists with letters as numbers in `1)`, `2)` (2785,
+  2827, 2829, 2896, 3145-3146), as in part 1. The 72
+  tongues (1477): the names known in English so, the
+  others transliterated without the plural -k.
+
 ## Part 2
 
 Translated 2026-11-13 by Claude (Sonnet 5.5), status

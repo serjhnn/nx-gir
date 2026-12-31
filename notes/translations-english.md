@@ -68,6 +68,10 @@ Part 4 too (`04.txt`, 3,962 lines, the elements,
 the winds, plants and animals, paradise, then the
 fifth volume, on the making of man and the soul;
 the check passes; `machine`).
+Part 5 too (`05.txt`, 3,825 lines, the end of the
+fifth volume, then the sixth, on the five books of
+Moses, from Abel to the manna; the check passes;
+`machine`).
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar
