@@ -86,6 +86,10 @@ eighth volume, on the Incarnation, from the soul
 and the body to the coming of the Holy Spirit, and
 the ninth, on the New Law and the Church, to the
 councils; the check passes; `machine`).
+Part 9 too (`09.txt`, 2,864 lines, the end of the
+ninth volume: the councils of the Armenians, the
+sins, the virtues, the seven mysteries; the check
+passes; `machine`).
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar

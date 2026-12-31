@@ -478,6 +478,50 @@ around the Cross, the fathers of the councils).
   heading, kept short; 1669 has no end in the
   Grabar, so neither in English.
 
+## English, part 9
+
+Translated 2026-12-31 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/09.txt`,
+2,864 lines, the check passes, the Contents the same.
+Names and terms: `notes/english-names.tsv` (the
+councils of the Armenians and their catholicoi, the
+false books, the ranks and vestments of the Greek
+church).
+
+- What it covers: Sections 8-10 of the ninth volume
+  (3-427): the seven councils of the Armenians, Peter
+  the head of the apostles, the Armenians apart and
+  where they agree with the others; `Chapter 32`
+  (430), Sections 12-20, the sins; `Chapter 33`
+  (1074), Sections 21-27, the virtues, the gifts of
+  the Spirit, the beatitudes; `Chapter 34` (1944),
+  Sections 28-35, the seven mysteries. Section 11 is
+  missing in the Grabar (10, then 12): kept.
+- `ընդ` read as `Ը`, 8, the eight thoughts of
+  Evagrius (561 says why seven elsewhere): 512, 557,
+  559, 605, 623, 637, 644, 657, 671, 918 (the modern:
+  thoughts, no number); 893 `Ղ` read as 6 (six named,
+  the modern too); 2450 `բաժան ամեայ` 12 years.
+- Read as meant: 1096 `բարկութեամբն` "by his
+  goodness"; 1996 `գիտութեան` "ignorance"; 2551
+  `քահանացւոյն` the Canaanite woman; 2019 the Frankish
+  `կու մկրտեմ` "the I (kou) baptizing"; 2628 `մեծի Ե
+  շաբաթին` Great Thursday.
+- Slips kept: 627 "From fire" twice (cold, earth
+  meant); 830-831 "He who fell with longing" twice;
+  1177 an "Eighth" after the "Sixth"; the signs
+  15-22 and the steps of love (1340-1376) again at
+  1378-1406, as the Grabar repeats them; 1443 and
+  1923 "Second" twice; 2021 a clause twice; 2465
+  four parts of penance, three named; 1831 "And where
+  there is peace." with nothing after; 1837 a half
+  line; 2171 "of the body of the soul"; « » unbalanced
+  as the Grabar has them.
+- The lines `Ա.`, `Բ.` of the beatitudes become `1.`,
+  `2.`; `Դ։`, `Զ։`, `Ը։` alone are `4.`, `6.`, `8.`;
+  the heading `(Պրակ. ԼԵ)` is `(Section 35)`.
+
 ## Part 2
 
 Translated 2026-11-13 by Claude (Sonnet 5.5), status
