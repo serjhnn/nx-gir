@@ -363,6 +363,59 @@ Ebal and Gerizim, the hymns of the hours).
   not chapter marks; the Contents do not read them,
   in the Grabar or in English.
 
+## English, part 7
+
+Translated 2026-12-31 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/07.txt`,
+3,643 lines, the check passes, the Contents the same.
+Names and terms: `notes/english-names.tsv` (the
+judges, the kings of Judah and Israel, the Assyrian
+kings, the genealogies of the Virgin and of Joseph).
+
+- What it covers: Sections 77-82, the end of the
+  sixth volume; the list of the seventh volume (375);
+  `Chapter 24` (486) to `Chapter 29` (2056), Sections
+  1-35 of the seventh: Joshua, Judges, 1-4 Kingdoms,
+  the captivities, the sevens of Daniel, the canon,
+  the years; the list of the eighth volume (2532);
+  `Chapter 30` (2654), the Prelude, Sections 1-15:
+  the Incarnation, to the ways of union.
+- Numbers in letters put in digits (the sums the
+  modern version keeps in letters too): 2419-2424
+  5,263, 5,976, 553; 2460 4,169; 2527-2528 2,242,
+  5,198; 2409-2411 the verses 19,129, 18,591, 37,720
+  (`ա՞.` read as a myriad: the sum agrees); 2236 the
+  sevens 483, 2240 the olympiads 65 and 186; 2945
+  `ԻԴ` read `ի Դ`, "into 4".
+- Slips kept: 289 `եւեւեւեւ`, "and and and and";
+  1246 "Fifth third"; 1431-1446 the answer on the
+  water of Bethlehem twice; 783-784 the line on Paul
+  in Acts twice; 1625, 1646, 1666 "Fiftieth",
+  "Sixtieth", "Seventieth" in the comparison of
+  David; 3253 "not the Father or the Son" (the Spirit
+  meant); 3444-3445 "the second birth" twice; 2044
+  "Why did he pray (7) times" (the `է` missing; added
+  in parentheses).
+- Read as meant: 3074 and 3166 `ի Քրիստոսէ`, "of
+  you"; 722 `Զաքար` is `զԱքար`, Achan; 2476 `Զ
+  չորքս` "these four" (the `Զ` of the object).
+- Unclear, best reading: 660 `սիրեցէքն` "Sirach";
+  1926 `Սամեայ` Shemaiah; 1585 `յողոգոմեանն` "at the
+  hosanna"; 1808 `ի սելով` "at Siloam"; 443 `ժժ`
+  "10 and 10"; 1206 the fatted calf; 1703 `ի
+  դաշտանւոյն գօդի` "in the courses, in the cold";
+  2895 `պրոպատիկէ` the Probatic; 2326 "the Falling
+  Asleep, with the brother".
+- Transliterated: gaylakhagh (the flint knives of
+  Joshua), sen and shan, angosneats and angushneats
+  (90), kaskara (as part 6), jvari (the Georgian
+  word, explained), Nesa, Mount Somoron.
+- `վհուկ` is "witch" here (the witch of Endor), not
+  vhuk as in the list of part 6.
+- The acrostic on the name Jesus (3544-3555): the
+  six lines translated; the initials do not spell it.
+
 ## Part 2
 
 Translated 2026-11-13 by Claude (Sonnet 5.5), status

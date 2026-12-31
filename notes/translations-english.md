@@ -76,6 +76,11 @@ Part 6 too (`06.txt`, 3,761 lines, the rest of the
 sixth volume: Exodus from the law of ten words,
 Leviticus, Numbers, Deuteronomy; the check passes;
 `machine`).
+Part 7 too (`07.txt`, 3,643 lines, the end of the
+sixth volume, the seventh, on Joshua, Judges and
+the four Kingdoms, and the eighth, on the
+Incarnation, to the ways of union; the check
+passes; `machine`).
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar
