@@ -64,6 +64,10 @@ the check passes; `machine`).
 Part 3 too (`03.txt`, 3,513 lines, the angels and
 the demons, then the fourth volume, on the six
 days; the check passes; `machine`).
+Part 4 too (`04.txt`, 3,962 lines, the elements,
+the winds, plants and animals, paradise, then the
+fifth volume, on the making of man and the soul;
+the check passes; `machine`).
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar

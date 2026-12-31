@@ -173,6 +173,55 @@ Albanian, Georgian and Greek months).
 - 691 «Մեդոթ» as Methodius, the name of 989.
 - 1963 the line breaks off: "but nature."
 
+## English, part 4
+
+Translated 2026-12-31 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/04.txt`,
+3,962 lines, the check passes, the Contents the same.
+Names: `notes/english-names.tsv` (the twelve winds,
+Etna and Baku, Semiramis and Ara, the planets of the
+seven chief members, Pluz Erznkatsi).
+
+- Puns transliterated in parentheses: earth (erkir),
+  two things (erku ir), fear (erkir), world
+  (ashkharh), lament (ashkhar) (583-596, 1837); tree
+  (tsar), servant (tsaray), crooked (tsur), old
+  (tser), wood (payt), rotting (ptel) (935-945);
+  soghun, anasun, gazan (1046-1050); the names
+  Adam gave (1330-1333); genius (hanchar) (3793-3796).
+- The two `(Section 51)` heads kept as the Grabar
+  has them (1168 and 1182-1183); 1166 an answer with
+  nothing after it; 950-952 a question and answer
+  with no text.
+- Numbers in letters as digits: յկե 365, ԲՃԽԸ and
+  մխը 248, յկզ 366, ճիը 128 (4 times 32), մլը 238;
+  գճխը (2577) read as 348 (366 less the 18 chief
+  sinews; the modern keeps the letters).
+- `թէպէտ` for the numeral Թ, as in part 3: the right
+  side "nine bones" (2505), "9 months" (3540), the
+  "9th hour" (3641), "9" in 3550-3557.
+- Read as meant (the modern version reads them so
+  too): 3544 «ի գ տարերց» as the 4 elements; 3913
+  «ա անձինք» as 3 persons; 1057 «ռ ազգ» a thousand
+  kinds, 600 on land.
+- Slips kept: 1757 and 1783 the Twentieth of the
+  index twice; 819 "the qualities of colors are 3", four named;
+  3676 a "Fifth" with no second to fourth before it;
+  1514-1515 and 3237-3238 a word cut across two lines
+  ("Now, what." / "do you say ...", "why." / "does
+  it die ..."); 3042 a stray `(`; 3661 a `«` with no
+  close; 171 a sentence with no end, as in the
+  Grabar.
+- 2135 `բացթողում՝ էջ 236 (աջ սիւնեակ)`, the
+  editor's note of a gap, translated: "omitted: page
+  236 (right column)"; the next line begins
+  mid-sentence.
+- Unclear, best reading: 1129 «ապաւառ ... եփենոսին»
+  "armor, like the ephenos"; 3550 «իմ արդն» "the
+  balanced"; 2893 «Փառքն՝ պատրանոց» "glory, the
+  veil".
+
 ## Part 2
 
 Translated 2026-11-13 by Claude (Sonnet 5.5), status
