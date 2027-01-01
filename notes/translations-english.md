@@ -99,6 +99,10 @@ tenth volume, the souls after death, against
 purgatory, the Antichrist, the resurrection, and
 the Second Coming and the Judgement; the check
 passes; `machine`).
+Part 12 too (`12.txt`, 86 lines, Section 38, the
+winepresses, the smoke, the fire without end and the
+torment without rest; the check passes; `machine`).
+The whole Book of Questions is now in English.
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar

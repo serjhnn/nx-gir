@@ -607,6 +607,27 @@ purgatory and the place of atonement).
 - 438 `(Section 12) Testimonies of the Orthodox.`
   ends with a period, for the Grabar's `։`.
 
+
+## English, part 12
+
+Translated 2027-01-01 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/12.txt`,
+86 lines, the check passes, the Contents the same.
+No new names.
+
+- What it covers: Section 38, the winepresses of the
+  wicked and of the good, the smoke that goes up for
+  ever, why the fire has no end and the torment no
+  rest; the last part of the book.
+- Kept as the Grabar has them: 29 the list goes from
+  the third to "seventh"; 32 the repeated half line
+  ("was pressed incorruptibly and gave us the
+  gladdening wine"); 15 and 35 begin with a small
+  letter.
+- Read as meant: 23 `նախածանօթ տեսութիւն` the
+  foreknowledge of God; 53 `չարփով` in measure; 70
+  `մեցաւորքն` the sinners.
 ## Part 2
 
 Translated 2026-11-13 by Claude (Sonnet 5.5), status
