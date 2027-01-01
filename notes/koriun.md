@@ -9,26 +9,35 @@ Claude on 2027-01-01, not yet read by a person).
 
 ## What the files hold
 
-Digilib gives four editions of the same text; all are
-kept and translated, each line for its own Grabar.
+Digilib gives four editions of the same text. The
+library keeps M. Abeghyan's (Yerevan) alone:
+`01.txt`, one part, chapters `[Գլուխ Ա]`-`[ԻԹ]`.
+The other three, each with its machine translation,
+are in `sources/koriun/` (not on the site):
 
-- `01.txt` lines 1-415: Abeghyan (Yerevan), chapters
-  `[Գլուխ Ա]`-`[ԻԹ]`.
-- `01.txt` lines 416-828: Matevosyan (Yerevan). On
-  Digilib it is the Abeghyan text again, line for
-  line, but for its heading; the translation is the
-  same too. If the two are ever corrected apart,
-  correct both.
-- `01.txt` lines 829-1262: Ananean (Venice), with the
-  paragraph numbers 1.-94. kept, its own sentence cuts
-  and a few readings of its own (see below).
-- `02.txt`: Fntglean (Jerusalem, 1930), with no
-  chapter marks; its heading `Ի ԿՈՐԻՒՆ ԱՇԱԿԵՐՏԷ ՆՈՐԱ`
-  is translated `ՆՐԱ ԱՇԱԿԵՐՏ ԿՈՐՅՈՒՆԻՑ`.
+- `grabar-matevosyan.txt`: A. Matevosyan (Yerevan).
+  On Digilib it is the Abeghyan text again, line for
+  line, but for its heading; its translation is the
+  same too.
+- `grabar-ananean.txt`: H. P. Ananean (Venice), with
+  its paragraph numbers 1.-94., its own sentence cuts
+  and a few readings of its own: `Յեփթայեայն` for
+  `Նեբրոտայն`, `Պակիդաս` for `Բաբիլաս`, and added
+  words (`ըստ մարմնոյ`, `ձայնատուր նշանագրաւք`,
+  `Խադունի ազգաւ`, `Արզնականի`).
+- `grabar-fntglean.txt`: G. Fntglean (Jerusalem,
+  1930), with no chapter marks, the old `՚ի`, a stray
+  `՚՚Ի` (line 20) and a sentence cut at `՝։` (lines
+  191-192); its heading `Ի ԿՈՐԻՒՆ ԱՇԱԿԵՐՏԷ ՆՈՐԱ` is
+  translated `ՆՐԱ ԱՇԱԿԵՐՏ ԿՈՐՅՈՒՆԻՑ`.
+
+Counted in words, Ananean's text is about 84% the
+same as Abeghyan's and Fntglean's about 90%; most of
+the rest is spelling and punctuation.
 
 ## Choices
 
-- Title line: `Կորյուն, Մաշտոցի վարքը · N/2`; the
+- Title line: `Կորյուն, Մաշտոցի վարքը · 1/1`; the
   edition lines as `X-ի հրատարակություն, City,`
   (the Grabar's trailing comma kept).
 - Quotations: the Grabar opens them with `«` and
@@ -46,7 +55,7 @@ kept and translated, each line for its own Grabar.
   Հազկերտ, Գողթն, Սյունիք, Տաշիրք, Գարդման, Օշական,
   Աշտիշատ, Կոստանդնուպոլիս; the heretics
   `Բորբորիանոս`/`բարբարիանոս` → բորբորիտներ (in
-  `02.txt` once `բարբարոսաց` → բարբարոսներ, as
+  Fntglean once `բարբարոսաց` → բարբարոսներ, as
   printed).
 - `Ազգաց Ազգի` for `ԶԱԶՔԱՆԱԶԵԱՆ Ազգին`: a reading
   of the opening's play on words; a reviewer should
@@ -56,27 +65,27 @@ kept and translated, each line for its own Grabar.
 
 ## Readings to check
 
-- `01.txt` 38 (and 451): `անարգամեծարն` read as
+- `01.txt` 38 (Matevosyan 36): `անարգամեծարն` read as
   "who honours the despised".
-- `01.txt` 127 (and 540, 948): the Samosata of the
+- `01.txt` 127 (Matevosyan 125, Ananean 120): the Samosata of the
   editions, `Սամուսատական`/`Սամոստական`, written
   Սամոսատ.
-- `01.txt` 192 (605, 1015): `որեարն` read as "son" (the
+- `01.txt` 192 (Matevosyan 190, Ananean 187): `որեարն` read as "son" (the
   Mamikonean son Վարդան); unclear in all editions.
-- `01.txt` 240 (653, 1068): `դիմոսական անդրուար` read
+- `01.txt` 240 (Matevosyan 238, Ananean 240): `դիմոսական անդրուար` read
   as "the public post-carriage".
-- `01.txt` 1065: `ակումիտ անուն` kept as a name,
+- Ananean 237: `ակումիտ անուն` kept as a name,
   `ակումիտ` (the "sleepless" monks' title).
-- `02.txt` 179: `յորոց եւ իմ անարժանիս ելեալ` read
+- Fntglean 177: `յորոց եւ իմ անարժանիս ելեալ` read
   as "of whom, I, unworthy, (say some) rose"; the
   other editions have `գտան արժանիք`. Probably a
   misprint; translated as printed.
-- `02.txt` 289: `Տիտոս` where the other editions have
+- Fntglean 287: `Տիտոս` where the other editions have
   Timothy; kept as printed (a slip of the edition).
-- `02.txt` 292: `ըստ տէրունական հասակին` (the others:
+- Fntglean 290: `ըստ տէրունական հասակին` (the others:
   `ծերունական`), translated as printed.
-- `02.txt` 186: `Անտիոխ` where the others have
+- Fntglean 184: `Անտիոխ` where the others have
   Anatolius; kept.
-- `01.txt` 1245 (Ananean): `[ի կատարումն դարձուցից
+- Ananean 417: `[ի կատարումն դարձուցից
   եւ եւս զբանս]` translated as a sentence of the
   author's.
