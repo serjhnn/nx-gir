@@ -573,6 +573,40 @@ the hours, the rites and who brought them).
   56)`; the numbers in words of the index (2240-2329)
   become Eleventh, Twenty-second and so on.
 
+## English, part 11
+
+Translated 2027-01-01 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/11.txt`,
+2,672 lines, the check passes, the Contents the same.
+Names and terms: `notes/english-names.tsv` (the
+Antichrist's parents and names, the fathers quoted,
+purgatory and the place of atonement).
+
+- What it covers: as the modern part 11 below:
+  Sections 8-37, the end of the tenth volume and
+  Chapters 37-40 from the great index.
+- Terms: `քաւարան` "the place of atonement",
+  `բերքաթուր` "purgatory"; `Պատ.` "Ans." as in
+  part 10; the number alone on line 647 is `1`.
+- Read as meant (the modern reads them so too): 403
+  `չորքն` the wicked; 966 `ի քարոզին` Chorazin; 1390
+  `ԻԶ օրս` six days; 98-99 the acceptable year of the
+  Lord, the 12 months; 2018 `ԲԺ. ան` 12 (streams).
+- Unclear, best reading: 995 `Դ ղմատերէն`
+  transliterated, Dghmateren; 2660 `ԻԼ դարս` "in 7
+  ages"; the Antichrist's parents Hrasim and Romeloe
+  transliterated.
+- Kept as the Grabar has them: 1074 the reign of
+  1,000 two hundred 70 and 8 days; 1360 Romans quoted
+  as Corinthians; repeats at 683, 829, 1032, 2092;
+  1608-1610, 2016-2018 and 2467-2469 Digilib breaks;
+  « » that do not match, as the modern notes list
+  them; the page mark `686 (1)` in 254 left out, as
+  in the modern.
+- 438 `(Section 12) Testimonies of the Orthodox.`
+  ends with a period, for the Grabar's `։`.
+
 ## Part 2
 
 Translated 2026-11-13 by Claude (Sonnet 5.5), status

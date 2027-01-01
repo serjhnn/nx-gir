@@ -94,6 +94,11 @@ Part 10 too (`10.txt`, 3,213 lines, the rites of the
 church: the building, the hours, the hymns, the fasts,
 the table, then the tenth volume, on death and the
 burial; the check passes; `machine`).
+Part 11 too (`11.txt`, 2,672 lines, the end of the
+tenth volume, the souls after death, against
+purgatory, the Antichrist, the resurrection, and
+the Second Coming and the Judgement; the check
+passes; `machine`).
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar
