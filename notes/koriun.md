@@ -57,9 +57,10 @@ the rest is spelling and punctuation.
   `Բորբորիանոս`/`բարբարիանոս` → բորբորիտներ (in
   Fntglean once `բարբարոսաց` → բարբարոսներ, as
   printed).
-- `Ազգաց Ազգի` for `ԶԱԶՔԱՆԱԶԵԱՆ Ազգին`: a reading
-  of the opening's play on words; a reviewer should
-  look at it (it may be `of all nations`).
+- `ԶԱԶՔԱՆԱԶԵԱՆ Ազգին`, the opening word: `the
+  nation of Ashkenaz` (Ասքանազ, the forefather of the
+  Armenians in the old genealogies): `Ասքանազյան
+  ազգի`, in English `the Nation of Ashkenaz`.
 - Bible quotations are translated from Koriun's
   Grabar, not taken from a modern Bible.
 
@@ -89,3 +90,22 @@ the rest is spelling and punctuation.
 - Ananean 417: `[ի կատարումն դարձուցից
   եւ եւս զբանս]` translated as a sentence of the
   author's.
+
+## English
+
+`books/english/koriun/1-vark-mashtotsi/01.txt`, 414
+lines, Abeghyan's edition, made by Claude on
+2027-01-01 from the Grabar (the modern version only
+as a help), a machine translation, `machine` in
+`books/TRANSLATIONS.tsv`; the check passes. The
+other three editions have no English.
+
+- Chapter lines (`[Գլուխ Ա]`, `[Բ]`) stay in
+  Armenian letters, as locked lines.
+- Quotations open with `«` and have no `»`, as in
+  the Grabar (and in Tovma Metsopetsi's English).
+- Names and terms: `notes/english-names.tsv` (the
+  Koriun lines at its end). Vram is Bahram V and
+  Kirman Bahram IV, kept as Koriun names them.
+- The same readings as the modern version (above);
+  `ԶԱԶՔԱՆԱԶԵԱՆ Ազգին` is "the Nation of Ashkenaz".
