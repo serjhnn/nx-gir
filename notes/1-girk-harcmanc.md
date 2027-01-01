@@ -522,6 +522,57 @@ church).
   `2.`; `Դ։`, `Զ։`, `Ը։` alone are `4.`, `6.`, `8.`;
   the heading `(Պրակ. ԼԵ)` is `(Section 35)`.
 
+## English, part 10
+
+Translated 2027-01-01 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/10.txt`,
+3,213 lines, the check passes, the Contents the same.
+Names and terms: `notes/english-names.tsv` (the
+authors of the sharakans, the services and hymns of
+the hours, the rites and who brought them).
+
+- What it covers: Sections 36-56 (3-2207): kinship
+  and marriage, the church building and its blessing,
+  the dedication, the sounding board, incense, the
+  prayers and the hours, tears, the head of the canon
+  and the kublas, the Trisagion, the choirs, the
+  sharakans and their authors, hard sharakans, the
+  voices, the readings, the censer, the lectern, the
+  feasts and eves, the fasts (and the Franks), the
+  table, wine, Barekendan, the matagh, the rites and
+  who brought them; 2208-2330 the index of the Tenth
+  Volume (`Chapter 36 from the great index`, 2210);
+  Sections 1-7 of the tenth volume (2333-3213): the
+  change of man, riches, sickness, the ways, death
+  and the agony, mourning, the order for the dead,
+  the priest's burial, the grave, the second day.
+- Terms: kubla (`գուբղայ`), mesedi, sharakan,
+  Barekendan, aghuhats (`աղուհաց`), matagh, orthi,
+  proskhume, as in earlier parts; the hymns by their
+  first words in English (Let them magnify, the
+  Fathers, Have mercy, May it come).
+- Read as meant: 1324-1325 `Ֆարտ` fard (odd) and
+  `ջուխտ` jukht (even), `ահեակ` left; 2364
+  `մտջեն՞՞՞՞՞` "enter"; 1931 `լերան գլուխն` read
+  as the 30th chapter; 1020 `Ի Ն եւ Լ ամն` "in the
+  50 and 30 years"; 2822 `Ճ նեցաւ` "he contended";
+  3069 `կիբրկոն` transliterated, kibrkon.
+- Kept as the Grabar has them: 2086/2088 a line
+  twice; 2134 a clause twice; 1939 `Պատառ` "A
+  morsel." where an Answer stands; 1997 and 3074
+  `Պատ` "Ans."; 1814 48 cities of refuge; 2011-2013
+  and 2158-2160 lines broken by blanks; lines without
+  an end mark (764, 766, 1174, 1178, 1193); « »
+  unbalanced (877, 907, 1641, 1967, 2549, 2906).
+- The puns on the names of the grave (3097-3106)
+  transliterated in parentheses: gerezman, gir, aman,
+  geri, gere; shirim, sharzhim, shinim; dirk;
+  dambaran.
+- `Հարց (Պրակ ԾԶ)` (2128) is `Question (Section
+  56)`; the numbers in words of the index (2240-2329)
+  become Eleventh, Twenty-second and so on.
+
 ## Part 2
 
 Translated 2026-11-13 by Claude (Sonnet 5.5), status
