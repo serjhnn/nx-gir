@@ -157,9 +157,21 @@ ashkharhabar/grigor-tatevatsi/1-girk-harcmanc/10.txt	machine		2026-12-23	Claude 
 ashkharhabar/davit-anyaght/1-sahmanq/01.txt	machine		2026-12-26	Claude Sonnet 5.5
 ashkharhabar/grigor-tatevatsi/1-girk-harcmanc/11.txt	machine		2026-12-25	Claude
 ashkharhabar/grigor-tatevatsi/1-girk-harcmanc/12.txt	machine		2026-12-25	Claude
+english/grigor-tatevatsi/1-girk-harcmanc/01.txt	machine		2026-12-31	Claude
+english/grigor-tatevatsi/1-girk-harcmanc/02.txt	machine		2026-12-31	Claude
+english/grigor-tatevatsi/1-girk-harcmanc/03.txt	machine		2026-12-31	Claude
+english/grigor-tatevatsi/1-girk-harcmanc/04.txt	machine		2026-12-31	Claude
+english/grigor-tatevatsi/1-girk-harcmanc/05.txt	machine		2026-12-31	Claude
+english/grigor-tatevatsi/1-girk-harcmanc/06.txt	machine		2026-12-31	Claude
+english/grigor-tatevatsi/1-girk-harcmanc/07.txt	machine		2026-12-31	Claude
+english/grigor-tatevatsi/1-girk-harcmanc/08.txt	machine		2026-12-31	Claude
+english/grigor-tatevatsi/1-girk-harcmanc/09.txt	machine		2026-12-31	Claude
+english/grigor-tatevatsi/1-girk-harcmanc/10.txt	machine		2027-01-01	Claude
+english/grigor-tatevatsi/1-girk-harcmanc/11.txt	machine		2027-01-01	Claude
+english/grigor-tatevatsi/1-girk-harcmanc/12.txt	machine		2027-01-01	Claude
 english/grigor-tatevatsi/3-amaran-hator/01.txt	machine		2026-12-27	Claude Opus 5.5
 english/grigor-tatevatsi/3-amaran-hator/02.txt	machine		2026-12-27	Claude Opus 5.5
-english/grigor-tatevatsi/3-amaran-hator/03.txt	machine		2026-12-27
+english/grigor-tatevatsi/3-amaran-hator/03.txt	machine		2026-12-30
 english/grigor-tatevatsi/3-amaran-hator/04.txt	machine		2026-12-27
 english/grigor-tatevatsi/3-amaran-hator/05.txt	machine		2026-12-27
 english/grigor-tatevatsi/3-amaran-hator/06.txt	machine		2026-12-27
@@ -192,3 +204,6 @@ ashkharhabar/movses-khorenatsi/1-patmutiun-hayots/01.txt	machine		2026-12-30	Cla
 ashkharhabar/movses-khorenatsi/1-patmutiun-hayots/02.txt	machine		2026-12-30	Claude
 ashkharhabar/movses-khorenatsi/1-patmutiun-hayots/03.txt	machine		2026-12-30	Claude
 english/tovma-metsopetsi/1-patmagrutiun/01.txt	machine		2026-12-30	Claude
+ashkharhabar/koriun/1-vark-mashtotsi/01.txt	machine		2027-01-01	Claude
+english/koriun/1-vark-mashtotsi/01.txt	machine		2027-01-01	Claude
+english/grigor-tatevatsi/4-oskeporik/01.txt	machine		2027-01-02	Claude

@@ -393,3 +393,24 @@ The names p00 ... p19 used in `blender/noravank.py` and
 p08 = 267.jpg, p19 = 278.jpg). `f0001` ... `f0124` are the
 frames of the flight video `GX010081_stabilized_001_1_1.mp4`
 at 6 a second. Neither is in the repository.
+
+## koriun/
+
+The three editions of Koriun's *Վարք Մաշտոցի* that
+Digilib (book 252) gives beside Abeghyan's, which is
+the one in the library (`books/grabar/koriun/`). Kept
+here so they can be compared; not on the site. Each
+is cut one sentence a line as the library's text is,
+and has a machine translation into modern Armenian,
+line for line (Claude, 2027-01-01, not yet read by a
+person; the check of `TRANSLATION_GUIDE.md` passes):
+
+| Grabar | Translation | Edition |
+|--------|-------------|---------|
+| `grabar-matevosyan.txt` | `ashkharhabar-matevosyan.txt` | A. Matevosyan, Yerevan: on Digilib the same text as Abeghyan's but for its heading |
+| `grabar-ananean.txt` | `ashkharhabar-ananean.txt` | H. P. Ananean, Venice: paragraphs numbered 1.-94., some readings of its own |
+| `grabar-fntglean.txt` | `ashkharhabar-fntglean.txt` | G. Fntglean, Jerusalem, 1930: no chapter marks, old `՚ի`, some misprints |
+
+How they differ from Abeghyan's and the readings to
+check: `notes/koriun.md`.
+

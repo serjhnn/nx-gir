@@ -25,9 +25,9 @@ GRABAR = [
 ENGLISH = [
     "Book · 1/2",
     "",
-    "ԳԼՈՒԽ Ա-Բ",
+    "CHAPTERS 1-2",
     "",
-    "A sermon on the word that says (Գլուխ Ա)",
+    "A sermon on the word that says (Chapter 1)",
     "",
     "The ways of men are two.",
     "As the prophet says (Lord).",
@@ -53,8 +53,8 @@ def test_a_part_not_yet_finished():
 def test_each_problem_names_its_line():
     bad = list(ENGLISH)
     bad[1] = "x"  # a blank line lost
-    bad[2] = "CHAPTERS 1-2"  # a locked line
-    bad[4] = "A sermon (Chapter 1)"  # the mark
+    bad[2] = "CHAPTERS 1-3"  # a locked line
+    bad[4] = "A sermon (Chapter 2)"  # the mark
     bad[6] = "The ways are «two»"  # marks, no end
     bad[7] = "As the մարգարէ says."  # Armenian
     r = nc.check(GRABAR, bad, "en")
@@ -74,9 +74,11 @@ def test_a_mark_in_capitals_is_locked():
     assert nc.locked("(ԳԼՈՒԽ Ի)")
     assert not nc.locked("(Գլուխ Ի)")
     g = GRABAR + ["(ԳԼՈՒԽ Ի)"]
-    r = nc.check(g, ENGLISH + ["(ԳԼՈՒԽ Ի)"], "en")
+    r = nc.check(g, ENGLISH + ["(CHAPTER 20)"], "en")
     assert nc.ok(r), r
-    r = nc.check(g, ENGLISH + ["(Chapter 20)"], "en")
+    r = nc.check(g, ENGLISH + ["(ԳԼՈՒԽ Ի)"], "en")
+    assert r["armenian"] == 11
+    r = nc.check(g, ENGLISH + ["(CHAPTER 21)"], "en")
     assert r["locked"] == 11
 
 
@@ -85,6 +87,40 @@ def test_a_section_number_alone_is_locked():
     assert nc.locked("Լ")
     assert not nc.locked("11.")
     assert not nc.locked("Ա. Title")
+
+
+def test_english_writes_the_marks_in_english():
+    # Գլուխ Ա, (Պրակ Ա), Ա. and Ժթ become Chapter 1,
+    # (Section 1), 1. and 19; « » the Grabar has may
+    # close a sentence; an index letter may be Latin
+    g = [
+        "Գլուխ Ա ի մեծ ցանկէն",
+        "(Պրակ Ա) Ընդ դէմ նեստորականացն։",
+        "Ասէ. «Ես եմ լոյս»։",
+        "Ա.",
+        "Քարոզ (Գլուխ. Ժթ)",
+        "Գ",
+    ]
+    en = [
+        "Chapter 1 from the great index",
+        "(Section 1) Against the Nestorians.",
+        "He says, «I am the light».",
+        "1.",
+        "A sermon (Chapter 19)",
+        "G",
+    ]
+    r = nc.check(g, en, "en")
+    assert nc.ok(r), r
+    r = nc.check(
+        g, ["Գլուխ Ա from the great index", *en[1:]], "en"
+    )
+    assert r["armenian"] == 1
+    r = nc.check(g, [*en[:3], "2.", *en[4:]], "en")
+    assert r["locked"] == 4
+    r = nc.check(
+        g, [*en[:4], "A sermon (Chapter 18)", en[5]], "en"
+    )
+    assert r["chapter"] == 5
 
 
 def test_a_line_too_many():

@@ -9,7 +9,7 @@ tests/test_check.py.
 
 import re
 
-from nxgir_reader import NUMBER_RE, contents
+from nxgir_reader import NUMBER_RE, arm_marks, contents
 
 # a line copied as it is: a section mark ([Ա]) or a
 # group of chapters (ԳԼՈՒԽ Ա-Ե), as in
@@ -22,9 +22,13 @@ LOCKED_RE = re.compile(
     r"^(?:\[.*\]|ԳԼՈՒԽ.*|\(ԳԼՈՒԽ [^)]*\)"
     r"|[Ա-Ֆ]{1,4}\.?)$"
 )
+# a letter alone on its line, and its Latin form
+LETTER_RE = re.compile(r"^[Ա-Ֆ]{1,2}$")
+LATIN_LETTER_RE = re.compile(r"^[A-Z][a-z']{0,2}$")
 # the end of a sentence in English: . ? ! (or : before
 # a quotation on the next line) and what may close it
-EN_END_RE = re.compile(r"[.?!…:][)\]\"'’”]*$")
+# (a » the Grabar has too)
+EN_END_RE = re.compile(r"[.?!…:][)\]\"'’”»]*$")
 # Armenian letters and marks (։ ՛ ՜ ՞ ...)
 ARMENIAN_RE = re.compile("[\u0531-\u058f\ufb13-\ufb17]")
 LATIN_RE = re.compile("[A-Za-z]")
@@ -52,6 +56,24 @@ def check(grabar, tr, lang):
     whole = len(tr) >= len(grabar)
     g = grabar[: len(tr)]
     pairs = list(zip(g, tr))
+    # English writes the marks in English (Chapter 1,
+    # CHAPTERS 1-5, (Section 1), 1.): compared as the
+    # Armenian marks they stand for, the case of the
+    # Grabar's letters aside (Ժթ, ԺԹ)
+    if lang == "en":
+        marked = [(a, arm_marks(b)) for a, b in pairs]
+    else:
+        marked = pairs
+
+    def differ(a, b):
+        if lang != "en":
+            return a != b
+        # a letter of an alphabetical index may be
+        # transliterated (Ա A, Գ G)
+        if LETTER_RE.match(a) and LATIN_LETTER_RE.match(b):
+            return False
+        return a.upper() != b.upper()
+
     blank = [
         i + 1
         for i, (a, b) in enumerate(pairs)
@@ -59,20 +81,21 @@ def check(grabar, tr, lang):
     ]
     lock = [
         i + 1
-        for i, (a, b) in enumerate(pairs)
-        if locked(a) and a != b
+        for i, (a, b) in enumerate(marked)
+        if locked(a) and differ(a, b)
     ]
     # a chapter's mark at the end of its heading:
-    # (Գլուխ. Ա) becomes (Գլուխ Ա), its number kept
+    # (Գլուխ. Ա) becomes (Գլուխ Ա), in English
+    # (Chapter 1), its number kept
     num = [
         i + 1
-        for i, (a, b) in enumerate(pairs)
+        for i, (a, b) in enumerate(marked)
         if bool(NUMBER_RE.search(a))
         != bool(NUMBER_RE.search(b))
         or (
             NUMBER_RE.search(a)
-            and NUMBER_RE.search(a)[1]
-            != NUMBER_RE.search(b)[1]
+            and NUMBER_RE.search(a)[1].upper()
+            != NUMBER_RE.search(b)[1].upper()
         )
     ]
     marks = [
@@ -92,7 +115,7 @@ def check(grabar, tr, lang):
     }
     if lang == "en":
         # the sentence ends; no Armenian left, but in
-        # the locked lines and the chapters' marks
+        # a Digilib section line copied ([Ա])
         out["no_end"] = first(
             [
                 i + 1
@@ -105,8 +128,8 @@ def check(grabar, tr, lang):
             [
                 i + 1
                 for i, (a, b) in enumerate(pairs)
-                if not locked(a)
-                and ARMENIAN_RE.search(NUMBER_RE.sub("", b))
+                if ARMENIAN_RE.search(b)
+                and not (a == b and a.startswith("["))
             ]
         )
     else:
@@ -132,8 +155,8 @@ def check(grabar, tr, lang):
                 if LATIN_RE.search(b)
             ]
         )
-    a = [(c["line"], c["n"]) for c in contents(g)]
-    b = [(c["line"], c["n"]) for c in contents(tr)]
+    a = [(c["line"], c["n"].upper()) for c in contents(g)]
+    b = [(c["line"], c["n"].upper()) for c in contents(tr)]
     out["contents"] = a == b
     return out
 
@@ -165,7 +188,7 @@ def read_lines(path):
 HELP = {
     "lines_ok": "the line count differs",
     "blank": "a blank line missing or extra, from",
-    "locked": "a [..] or ԳԼՈՒԽ line changed, at",
+    "locked": "a [..], ԳԼՈՒԽ or number line changed, at",
     "chapter": "a chapter's (Գլուխ X) mark differs, at",
     "marks": "« » or [ ] added, at",
     "no_end": "a sentence lost its end, at",

@@ -169,6 +169,32 @@ Notes on the text:
   (PDF page 124) has պատերազմութ՟ե: a slip of the
   1736 print, not of the reading.
 
+English (`books/english/.../01.txt`, 2027-01-02,
+`machine`), translated from the Grabar as it
+stands; the check passes and the Contents are the
+same:
+
+- The marks: `Chapter 2.`, `(Chapter 3)` and so on;
+  the title line `The Book Called the Golden Pouch
+  · 1/5`. Names: `notes/english-names.tsv` (Mashdus,
+  Havilah, Averroes, Ninus, the aralez).
+- 63-67: the poem keeps its printed lines, with the
+  word Tatev split over 63-64 as Ta- / tev.
+- 71, 307, 873: the stray `)` after the verse is
+  kept; 91, 405, 755, 1257: a parenthesis that does
+  not close, kept.
+- 298: "Fourth" after "Second", as in the Grabar.
+- 909: the three words kept as words: "in the
+  beginning, the Father; the Word, the Son; was,
+  the Holy Spirit".
+- 1173: read as simplicity, like the modern
+  version (the note above).
+- 1264 «՚ի սիրեցէքն» (the Wisdom of Solomon, from
+  its first words): "in the Book of Wisdom".
+- 1212: «ոսկէբերանն յօհաննէս», "John the
+  Golden-mouthed" (the epithet, as in the Summer
+  Volume).
+
 ## Part 2 · Հատոր Բ, Գլուխ ԺԵ-ԻԳ
 
 `02.txt`, 790 lines, on the Incarnation and

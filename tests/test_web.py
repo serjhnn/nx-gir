@@ -1741,3 +1741,27 @@ def test_arm_number():
         0,
         0,
     ]
+
+
+def test_part_title_in_english():
+    # an English part's name on its book's page
+    assert web.en_title("ԳԼՈՒԽ Ա-Ե") == "CHAPTERS 1-5"
+    assert web.en_title("ՊՐԱԿ Ա") == "SECTION 1"
+    assert web.en_title("ԳԼՈՒԽ Ժ-ԻԹ, Ա-Բ") == (
+        "CHAPTERS 10-29, 1-2"
+    )
+    assert web.en_title("ԹՈՒԱԿԱՆ 400-557 (951-1108)") == (
+        "YEARS 400-557 (951-1108)"
+    )
+    assert web.en_title("The History") == "The History"
+    one = [
+        {
+            "line": 2,
+            "n": "",
+            "title": "CHAPTERS 1-5",
+            "level": 1,
+        },
+    ]
+    assert (
+        web.part_title(one, english=True) == "CHAPTERS 1-5"
+    )

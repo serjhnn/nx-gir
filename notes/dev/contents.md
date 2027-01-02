@@ -35,6 +35,14 @@ headings of a part, and what to do for a new book.
   hand: keep these lines as they are in every book
   and translation, and check the list after a new
   part (step 3 in `notes/3-amaran-hator.md`).
+  An English translation (a part with no Armenian
+  letters but in `[Ա]` lines, `is_english()`) writes
+  these marks in English with digits: `CHAPTERS 1-5`,
+  `(Chapter 12)`, `(CHAPTER 20)`, `Chapter 1 ...`,
+  `(Section 1)`, `1.`; `contents()` reads each as the
+  Armenian mark it stands for (`arm_marks()`) and
+  gives the titles back in English (`en_marks()`),
+  "n" in Armenian letters as for the Grabar.
   A book of regions with none of these headings (the
   Աշխարհացոյց) takes its lines that start with an
   ordinal and ՝ (`Երկրորդ՝ Բրիտանացւոցն է`,

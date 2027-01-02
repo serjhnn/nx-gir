@@ -412,12 +412,18 @@ Rules:
    each sentence, nothing added, nothing left out,
    no explaining. Keep the author's tone, and every
    comparison and example.
-5. A line in square brackets, such as `[ՃԸ]`, and
-   a line that starts with `ԳԼՈՒԽ`, are copied
-   exactly. A chapter's mark at the end of a
-   heading, `(Գլուխ. Ա)`, becomes `(Գլուխ Ա)`, in
-   Armenian letters. A title in capital letters is
-   translated and stays in capital letters.
+5. The marks of the headings are written in
+   English, their numbers in digits (Ա 1, ԺԲ 12,
+   ՃԻԵ 125; see the table below the prompt):
+   `ԳԼՈՒԽ Ա-Ե` becomes `CHAPTERS 1-5`, a chapter's
+   mark at the end of a heading, `(Գլուխ. Ա)`,
+   becomes `(Chapter 1)`, a line `Գլուխ Ա ...`
+   becomes `Chapter 1 ...`, `(Պրակ Ա)` becomes
+   `(Section 1)`, and a number alone on its line,
+   `Ա.`, becomes `1.`. Only a line in square
+   brackets, such as `[ՃԸ]`, is copied exactly. A
+   title in capital letters is translated and stays
+   in capital letters.
 6. Quoted words stand in parentheses in the Grabar:
    keep the parentheses. A word you must add to make
    a sentence whole may also stand in parentheses.
@@ -434,7 +440,9 @@ Rules:
    Grabar has `։`.
 9. If a word is unclear, give your best reading.
    Never leave Armenian words or letters in the
-   translation, but the lines and marks of rule 5.
+   translation, but the `[..]` lines of rule 5. A
+   letter that heads a part of an alphabetical
+   index is transliterated (Ա A, Գ G, Ց Ts').
 
 The chunk follows after the line with three dashes.
 ```
@@ -447,6 +455,32 @@ terms kept or translated so (`vardapet`, the Summer
 Volume). Give the lines the chunk needs with the
 prompt; add every new name to the file, with its
 source, as you go.
+
+**The marks in English** (rule 5), so that a reader
+of English meets no Armenian in the text; the reader
+and the check read each English mark as the Armenian
+one it stands for (`arm_marks()` in
+`nxgir_reader.py`), so the Contents and the lines
+stay the same as the Grabar's:
+
+| Grabar | English |
+|---|---|
+| `ԳԼՈՒԽ Ա-Ե` (a group of chapters) | `CHAPTERS 1-5` |
+| `(Գլուխ. ԺԲ)`, `(Գլուխ ԺԲ)` (at the end of a heading) | `(Chapter 12)` |
+| `(ԳԼՈՒԽ Ի)` | `(CHAPTER 20)` |
+| `Գլուխ Ա ի մեծ ցանկէն` | `Chapter 1 from the great index` |
+| `Գլուխ Թ. Յաղագս ...` | `Chapter 9. On ...` |
+| `(Պրակ Ա) Ընդ դէմ ...` | `(Section 1) Against ...` |
+| `Ա.` or `Ա` alone on its line | `1.` or `1` |
+| `[ՃԸ]` | `[ՃԸ]`, copied |
+
+The numbers are the value of the Armenian letters:
+Ա-Թ 1-9, Ժ-Ղ 10-90, Ճ-Ջ 100-900, Ռ 1000. A number
+the Grabar writes in small letters (`Ժթ`) is the
+same number (19). A label in words, `Պրակ եւ
+Հարցումն ա։`, is translated with its number in
+digits: `Section and Question 1.`
+
 
 **The check** (instead of section 6): a script, for
 both languages; its language comes from the folder,
@@ -461,8 +495,8 @@ scripts/check-translation.py GRABAR TRANSLATION
 | `lines` | `N of M`: the lines done, of the Grabar's | |
 | `lines_ok` | `True` | more lines than the Grabar |
 | `blank` | `None` | the first line where a blank line is missing or extra |
-| `locked` | `None` | the first `[..]` or `ԳԼՈՒԽ` line changed |
-| `chapter` | `None` | the first heading whose `(Գլուխ X)` differs |
+| `locked` | `None` | the first `[..]`, `ԳԼՈՒԽ` or number line whose English mark is not the same (`CHAPTERS 1-5`, `1.`) |
+| `chapter` | `None` | the first heading whose `(Chapter N)` differs from the Grabar's `(Գլուխ X)` |
 | `marks` | `None` | the first line with « », `[` or `]` added |
 | `no_end` | `None` | the first sentence with no end where the Grabar has `։` |
 | `armenian` | `None` | the first line with Armenian left in it |

@@ -1913,3 +1913,34 @@ no dot and no text, empty sections ԽԴ., ԾԱ., ԿԳ.,
 The translation (`ashkharhabar/`, a machine draft)
 is cut to the same lines; its choices and the
 readings to check: `notes/tovma-metsopetsi.md`.
+
+## grabar/koriun/1-vark-mashtotsi/
+
+*Վարք Մաշտոցի* by Koriun, from Digilib (book 252),
+in M. Abeghyan's edition (Yerevan): one part,
+`01.txt`, chapters `[Գլուխ Ա]`-`[ԻԹ]`. Digilib gives
+four editions in two parts; on 2027-01-01 the library
+kept Abeghyan's alone, and the other three (A.
+Matevosyan's, Yerevan, the same text as Abeghyan's
+but for its heading; H. P. Ananean's, Venice; G.
+Fntglean's, Jerusalem, 1930) were moved, with their
+translations, to `sources/koriun/` (see
+`sources/README.md`). The same day the paragraph
+lines were cut one sentence a line, split after `։`
+(a run `։։` and a closing `)` stay on the line),
+with a blank line between the source's paragraphs;
+the wording is unchanged, only line breaks changed.
+No `։` lacked a space after it. Kept as printed:
+quotations opened with `«` and closed with `ե` (a
+lost `»`).
+
+## ashkharhabar/koriun/1-vark-mashtotsi/
+
+`01.txt`: a translation into modern Eastern Armenian
+of `grabar/koriun/1-vark-mashtotsi/01.txt`, line for
+line, made by Claude (Anthropic's AI model) on
+2027-01-01 at the user's request, in chunks of 55-85
+lines, each checked against the Grabar (section 6 of
+`TRANSLATION_GUIDE.md`). It is a machine
+translation, not yet read by a person. Choices and
+doubts: `notes/koriun.md`.

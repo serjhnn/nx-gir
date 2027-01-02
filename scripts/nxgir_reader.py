@@ -335,10 +335,13 @@ def short(text, n=TITLE_MAX):
 
 
 # the start of a chapter line's text that points at a
-# list ("ի մեծ ցանկէն", "ի մեծն ցանկէն", "from the
-# great list"): no title in itself
+# list ("ի մեծ ցանկէն", "ի մեծն ցանկէն", in English
+# "from the great index"): no title in itself
 POINTER_RE = re.compile(
-    r"(ի\s+)?մեծն?\s+ցանկ(էն|ից)[.։]?\s*", re.IGNORECASE
+    r"(?:(?:ի\s+)?մեծն?\s+ցանկ(?:էն|ից)"
+    r"|,?\s*(?:from\s+)?the\s+great\s+(?:list|index))"
+    r"[.։]?\s*",
+    re.IGNORECASE,
 )
 
 
@@ -363,14 +366,26 @@ LABEL_STEMS = (
     "տետր",  # booklet
     "տրակտատ",  # treatise
     "հարցում",  # question
+    # English
+    "section",
+    "volume",
+    "question",
 )
 LABEL_ORDINALS = (
     "առաջին",
     "երկրորդ",
     "երրորդ",
     "չորրորդ",
+    "first",
+    "second",
+    "third",
+    "fourth",
+    "fifth",
+    "sixth",
+    "seventh",
 )
 LABEL_SMALL = ("եւ", "և", "եվ", "իմ", "մեր", "այս")
+LABEL_SMALL += ("and", "the", "of", "this", "our")
 LABEL_RE = re.compile(
     "|".join(
         [f"({'|'.join(LABEL_STEMS)})\\S*"]
@@ -1167,7 +1182,115 @@ def question_entries(lines):
     return out if len(out) >= QUESTION_MIN else []
 
 
+# Armenian numbers in letters: Ա 1 ... Թ 9, Ժ 10 ...
+# Ղ 90, Ճ 100 ... Ջ 900, Ռ 1000 ...
+ARM_NUMBERS = "ԱԲԳԴԵԶԷԸԹԺԻԼԽԾԿՀՁՂՃՄՅՆՇՈՉՊՋՌՍՎՏՐՑՒՓՔ"
+
+
+def arm_letters(v):
+    """A number in Armenian letters: 12 is ԺԲ."""
+    out = ""
+    for k in range(3, -1, -1):
+        d = v // 10**k % 10
+        if d:
+            out += ARM_NUMBERS[k * 9 + d - 1]
+    return out
+
+
+def arm_value(s):
+    """The value of a number in Armenian letters (ԺԲ
+    12, ժբ too), or None."""
+    n = 0
+    for ch in s.upper():
+        i = ARM_NUMBERS.find(ch)
+        if i < 0:
+            return None
+        n += (i % 9 + 1) * 10 ** (i // 9)
+    return n or None
+
+
+# An English part writes the marks of its headings
+# in English, its numbers in digits (TRANSLATION_GUIDE
+# .md, section 10): the Armenian mark each stands for
+# (contents() reads it so), and back
+EN_MARKS = (
+    (r"^CHAPTERS (\d+)-(\d+)$", "ԳԼՈՒԽ {}-{}"),
+    (r"\(CHAPTER (\d+)\)$", "(ԳԼՈՒԽ {})"),
+    (r"\(Chapter (\d+)\)$", "(Գլուխ {})"),
+    (r"^Chapter (\d+)(?=[\s.]|$)", "Գլուխ {}"),
+    (r"^\(Section (\d+)\)", "(Պրակ {})"),
+    (r"^(\d+)(?=\.?$)", "{}"),
+)
+EN_MARKS_RE = [(re.compile(a), b) for a, b in EN_MARKS]
+ARM_MARKS = (
+    (r"^ԳԼՈՒԽ (\S+)-(\S+)$", "CHAPTERS {}-{}"),
+    (r"\(ԳԼՈՒԽ (\S+)\)$", "(CHAPTER {})"),
+    (r"\(Գլուխ (\S+)\)$", "(Chapter {})"),
+    (r"^Գլուխ ([^\s.]+)(?=[\s.]|$)", "Chapter {}"),
+    (r"^\(Պրակ (\S+)\)", "(Section {})"),
+    (r"^([Ա-Ֆ]{1,4})(?=\.?$)", "{}"),
+)
+ARM_MARKS_RE = [(re.compile(a), b) for a, b in ARM_MARKS]
+ARMENIAN_RE = re.compile("[\u0531-\u0587]")
+
+
+def is_english(lines):
+    """True for a part with no Armenian letters (but
+    in Digilib's [Ա] section lines, copied): an
+    English translation."""
+    return not any(
+        ARMENIAN_RE.search(x)
+        for x in lines
+        if not (x.startswith("[") and x.endswith("]"))
+    )
+
+
+def arm_marks(line):
+    """An English line with the Armenian mark its own
+    English one stands for: Chapter 12 is Գլուխ ԺԲ."""
+    for rx, form in EN_MARKS_RE:
+        m = rx.search(line)
+        if m:
+            nums = (arm_letters(int(g)) for g in m.groups())
+            if "" in (nums := list(nums)):
+                return line
+            return (
+                line[: m.start()]
+                + form.format(*nums)
+                + line[m.end() :]
+            )
+    return line
+
+
+def en_marks(line):
+    """arm_marks() undone: Գլուխ ԺԲ is Chapter 12."""
+    for rx, form in ARM_MARKS_RE:
+        m = rx.search(line)
+        if m:
+            nums = [arm_value(g) for g in m.groups()]
+            if None in nums:
+                return line
+            return (
+                line[: m.start()]
+                + form.format(*nums)
+                + line[m.end() :]
+            )
+    return line
+
+
 def contents(lines, era=None):
+    """_contents() of a part; an English part's
+    headings in English (arm_marks()) are read as
+    the Armenian ones, its titles kept in English."""
+    if not is_english(lines):
+        return _contents(lines, era)
+    out = _contents([arm_marks(x) for x in lines], era)
+    for e in out:
+        e["title"] = en_marks(e["title"])
+    return out
+
+
+def _contents(lines, era=None):
     """The parts of a book, in order: [{"line": the
     line to go to, "n": its number or "", "title":
     its heading, short, "level": 1 for a group of

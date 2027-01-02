@@ -55,6 +55,579 @@ reader of Grabar for the philosophical and
 theological terms and for readings damaged in the
 OCR.
 
+
+## English, part 1
+
+Translated 2026-12-31 by Claude from the Grabar, with
+the modern version as a help (`TRANSLATION_GUIDE.md`,
+section 10), status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/01.txt`,
+2,863 lines, the check passes, the Contents the same.
+Names: `notes/english-names.tsv`.
+
+- The chapter lines in English: `Chapter 1 from
+  the great index`, `(Section 1) Against ...`; the
+  Contents read the English pointer and labels
+  (`POINTER_RE`, `LABEL_*` in `nxgir_reader.py`).
+  The labels are in words, the numbers in digits:
+  `Section and Question 1.`
+- The lines `Ա`, `Բ` ... alone (the chapters on the
+  Spirit) become `1`, `2` ...; numbered lists `Ա )`
+  become `1)`.
+- « » kept where the Grabar has them (it quotes so
+  in this part), unbalanced ones too; a sentence may
+  end before a `»` (`EN_END_RE`).
+- Slips kept: line 9 the list goes 1, 2, 4 (`Գ`
+  missing); 225 «մտադիւր» twice; 958-959 a line
+  twice; 464 "which is fitting" (the sense wants
+  unfitting); 1106 9 months (the modern version
+  says 10); 2263 "we call the sun one" twice; 2735
+  «թէ» twice; 2727-2729 a line broken by a blank.
+- Read as meant: 1607 «Քրիստոս» for «քան», greater
+  than I; 2628 «բռնութիւն» as nature; 1093 the book
+  «հետրին» transliterated, Hetrin.
+
+## English, part 2
+
+Translated 2026-12-31 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/02.txt`,
+3,439 lines, the check passes, the Contents the same.
+Names: `notes/english-names.tsv` (the Latin vardapets
+Albert, Isidore, Augustine, Thomas; Hierotheus,
+Succensus, Cledonius, Gevorg and others).
+
+- The chapter lines: `Chapter 8 from the great
+  index.` and `Chapter 9. On the Angels.` (the
+  reader now reads a period after the number, as
+  `Գլուխ Թ.`); `(Պրակ բ)` in small letters is
+  `(Section 2)`. The table of the third volume
+  (1552-1675) keeps its `1)` lists.
+- Terms: `յարացոյց` the exemplar, `նախագաղափար`
+  the archetype; the four ways of theology
+  (Section 18) impressive, causal, symbolic,
+  mystical; `բացբարձական` abstract (by taking
+  away), `ուրացական` negating; the ranks of the
+  angels as in `english-names.tsv`.
+- Letters: `այբ`, `քէ` transliterated, ayb and ke
+  (3232-3235, beside alpha and o); `գիծն կոչեցեալ
+  այբ` (1884), the stroke called ayb.
+- Slips kept: 3393-3397 three lines twice
+  (3399-3403); 3030 and 3033 "Second" twice (no
+  "Third"); 3374 Section 6 after Section 3 (4 and 5
+  missing); 2198 «Եմ եմ», "I am, I am He who is";
+  3280-3281 intelligible and intellectual the other
+  way round from what follows; 1475 "it does not
+  know him" twice; « » unbalanced as the Grabar has
+  them (338, 746, 1264).
+- Read as meant: 3113 `ի ի գլուխն ԼԵ համարն`,
+  "chapter 20, number 35" (the second `ի` the
+  numeral Ի); 1009 `ազդումն`, an influence; the OCR
+  spaces inside words read as one word.
+
+## English, part 3
+
+Translated 2026-12-31 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/03.txt`,
+3,513 lines, the check passes, the Contents the same.
+Names: `notes/english-names.tsv` (the nine archangels,
+the planets and their Persian names, the zodiac, the
+planet-gods of the week, the Armenian, Hebrew,
+Albanian, Georgian and Greek months).
+
+- The puns on names are kept, the Armenian word
+  transliterated in parentheses: night (gisher) and
+  garsh- (2855, 3258); the year (tari) carries
+  (tani), 2866-2873 in English words; garun, amarn,
+  ashun, dzmern (3297-3344); the months (3460-3489:
+  nor, navel, horen, sahmanen, krelov, kaghi, arants,
+  ari, ah, mayr, marg, hur otits).
+- The days of the week by their meaning: kiraki the
+  Lord's day, the second ... fifth day of the week,
+  Friday, the Sabbath (2888-2898).
+- Numbers in letters as digits: ՅԽԸ 348, յլը 338,
+  իթ 29, յկե 365, յծդ 354, ռպ 1,800, ժըռ 18,000,
+  շլբ 532; ցպխ (2967) 6,840 (19 times 360, as the
+  sum wants); սբճ (2956) read as 3,200 (24 hours of
+  1,800 minutes are 43,200; the letters as they
+  stand do not make it); ԺՃՌ (359) "ten hundred
+  thousand", as the letters read.
+- Slips kept: 2430 the seven planets are Zohal,
+  Saturn, Mars, the Sun, Jupiter, Mercury and the
+  Moon (Saturn twice, by its Persian and Armenian
+  names, Venus missing); 338-340 "Second" then
+  "Fourth", no Third; 3018 a second Section 25 after
+  Section 26; 3130-3189 the list names the tenth
+  "of time" and its explanation "without end";
+  1037 «ի չարութեան» twice; 2449-2450 "First"
+  twice; 2002 `Հարց (Պրակ ԺԲ)`, "A question (Section
+  12)", the mark twice.
+- Read as meant (the modern version reads them so
+  too): 2545 «լուսնի» as light; 2794 on «բաժան» as
+  twelve; 3253 «զինուայ» as «զի նուազ», the dim
+  lights; 2753 «այք» the eye; 2755 «քձ» Christ;
+  2862 «թէպէտ ժամ» as 9 hours; 3013 «է երրորդն» the
+  seventh; 3235 «մերժ» near; 3487 «զմարդ» the meadow
+  (marg).
+- 691 «Մեդոթ» as Methodius, the name of 989.
+- 1963 the line breaks off: "but nature."
+
+## English, part 4
+
+Translated 2026-12-31 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/04.txt`,
+3,962 lines, the check passes, the Contents the same.
+Names: `notes/english-names.tsv` (the twelve winds,
+Etna and Baku, Semiramis and Ara, the planets of the
+seven chief members, Pluz Erznkatsi).
+
+- Puns transliterated in parentheses: earth (erkir),
+  two things (erku ir), fear (erkir), world
+  (ashkharh), lament (ashkhar) (583-596, 1837); tree
+  (tsar), servant (tsaray), crooked (tsur), old
+  (tser), wood (payt), rotting (ptel) (935-945);
+  soghun, anasun, gazan (1046-1050); the names
+  Adam gave (1330-1333); genius (hanchar) (3793-3796).
+- The two `(Section 51)` heads kept as the Grabar
+  has them (1168 and 1182-1183); 1166 an answer with
+  nothing after it; 950-952 a question and answer
+  with no text.
+- Numbers in letters as digits: յկե 365, ԲՃԽԸ and
+  մխը 248, յկզ 366, ճիը 128 (4 times 32), մլը 238;
+  գճխը (2577) read as 348 (366 less the 18 chief
+  sinews; the modern keeps the letters).
+- `թէպէտ` for the numeral Թ, as in part 3: the right
+  side "nine bones" (2505), "9 months" (3540), the
+  "9th hour" (3641), "9" in 3550-3557.
+- Read as meant (the modern version reads them so
+  too): 3544 «ի գ տարերց» as the 4 elements; 3913
+  «ա անձինք» as 3 persons; 1057 «ռ ազգ» a thousand
+  kinds, 600 on land.
+- Slips kept: 1757 and 1783 the Twentieth of the
+  index twice; 819 "the qualities of colors are 3", four named;
+  3676 a "Fifth" with no second to fourth before it;
+  1514-1515 and 3237-3238 a word cut across two lines
+  ("Now, what." / "do you say ...", "why." / "does
+  it die ..."); 3042 a stray `(`; 3661 a `«` with no
+  close; 171 a sentence with no end, as in the
+  Grabar.
+- 2135 `բացթողում՝ էջ 236 (աջ սիւնեակ)`, the
+  editor's note of a gap, translated: "omitted: page
+  236 (right column)"; the next line begins
+  mid-sentence.
+- Unclear, best reading: 1129 «ապաւառ ... եփենոսին»
+  "armor, like the ephenos"; 3550 «իմ արդն» "the
+  balanced"; 2893 «Փառքն՝ պատրանոց» "glory, the
+  veil".
+
+## English, part 5
+
+Translated 2026-12-31 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/05.txt`,
+3,825 lines, the check passes, the Contents the same.
+Names: `notes/english-names.tsv` (the patriarchs and
+their wives, the 72 tongues, Melchizedek's parents,
+Job's kin, Keturah's sons, Jannes and Jambres).
+
+- Puns transliterated in parentheses: woman (kin),
+  half (kes), rib (kogh) ... life (kyank) (211-235);
+  Eber, brought (eber) (1516-1518); Nakhchivan, the
+  first landing (nakh ijevan) (1287); lion (ariuts),
+  I shall take (arits) (2468); gavazan, avazan,
+  sapon (1424). The name He Who Is: Is, Was, Will
+  Be (2268-2282, 3341-3359).
+- `բաժան` as twelve (ԲԺ, as in part 3): 363, 672,
+  716, 718, 740, 1818 (the modern: apart).
+- `է երրորդ` as the seventh (851, 867, 1244 Tishri),
+  `Ե երրորդ` the fifth (3271), `թէպէտ` nine (1072,
+  1075), as in parts 3 and 4.
+- Numbers in letters as digits: բճ 200, ԹՃ 900, դճ
+  400, ճի 120, եճ եւ իե 525, իեռ 25,000, ԶՃՌՔ
+  600,000, ե բիւր 50,000, էռ 7,000, ԲՃԽԸ and մխը
+  248, բիւր մի եւ դռ 14,000; 954 «զշ ամն» 500 years
+  (the modern: a hundred); 1065 «է ժամ» 7 hours (the
+  modern: one); 997 five reasons (the modern: seven);
+  1820 «հօրէ» read as հ, the seventy disciples.
+- The years from Adam (3644-3660) as the letters
+  read: 430 = 205 + 225, 144 in servitude, ծթ 59
+  (the modern: 9); 2,242 + 942 + 505 = 3,689 by the
+  Seventy; գռպթ and վպթ 3,809 with Cainan's 120
+  years, by Eusebius (`ըստ եւ Սեբեայ`). The modern
+  version has other sums.
+- `սիրեցէքն` (1803, 3435, 3753), the first word of
+  Wisdom (Love), as the book of Wisdom (the modern:
+  Sirach).
+- Read as meant (the modern too, mostly): 1679
+  «Ա՛րդ՝ արութիւն» righteousness (Ps. 85:11); 1903
+  the eighth day; 2738 raiders; 2921 «Ափիբերան»
+  speechless; 3156 slaughtered; 3162 bitter; 3169
+  the cloud; 3193 springs; 3225 Dathan's band; 3413
+  «որոտն» the frogs (3469 has գորտն; the modern:
+  thunder); 3664 «Ովսիա» Josiah, who kept the
+  Passover (the modern: Uzziah); 3721 «գնծի»
+  coriander; 954 «Նոյն» Noah; 1123 Josiah.
+- Unclear, best reading: 1186 «սագաշէն» sagashen;
+  1201 «պապ լինի երեսնամենի» a grandfather at thirty
+  (the modern: mature); 2716 «հէճուպն» chamberlain
+  (hejup); 725 nashih, dorak; 1455 «արապն» the Arab,
+  as it stands.
+- Slips kept: 655-656 a word cut across two lines
+  ("And Moses, what." / "was he carrying"); 1162 and
+  3001 a sentence with no end; 2541 four kinds of
+  bonds, three named; 3039 a line that seems to
+  belong elsewhere (the ram, the quail, the stater);
+  3063-3113 the years of Job and Job as a figure of
+  Adam a second time (3003-3040), both translated.
+- Left out: a stray `լ` (836, 2227) and a stray `»`
+  (1825, 2661); 1982 begins with `&` (եւ), "And".
+- Lists with letters as numbers in `1)`, `2)` (2785,
+  2827, 2829, 2896, 3145-3146), as in part 1. The 72
+  tongues (1477): the names known in English so, the
+  others transliterated without the plural -k.
+
+## English, part 6
+
+Translated 2026-12-31 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/06.txt`,
+3,761 lines, the check passes, the Contents the same.
+Names and terms: `notes/english-names.tsv` (the twelve
+stones, the vestments, the breads of the offerings,
+Gershon, Kohath, Merari, Sihon and Og, Nehushtan,
+Ebal and Gerizim, the hymns of the hours).
+
+- What it covers: Sections 30-36, Exodus (the ten
+  words, the tabernacle, the ark, the lampstand, the
+  vestments and the stones, the tablets, the face of
+  Moses); `Chapter 21 from the great index` (786),
+  Sections 37-54, Leviticus; `Chapter 22` (2146),
+  Sections 55-67, Numbers; `Chapter 23` (3064),
+  Sections 68-76, Deuteronomy.
+- Section 50 is missing in the Grabar (Section 49,
+  then 51 at 1902): kept.
+- The letters as numbers: `է` as 7 throughout
+  (lampstand, lambs, ages, the seven words of Balaam),
+  `թէպէտ` as 9 (182, 223), `բաժան` as 12 (496, 1044,
+  1080, 1083, 2160, 2266); 1102 `բճծբ` 252 (`ԲՃ` 200,
+  as in part 4); 2257 600,000, "60 myriads and 3,000
+  and 650" (`ոծ`; the Bible has 550); 2266 "12
+  myriads and 50,200", as the letters read; 663 `ԻՌ`
+  20,000 years; 1332 `ք` read as 40 days, 1523 `թ`
+  the 9th part, 2320 `իծ` 50, 2237 `Գ, Ժ` 30, 3304
+  `հը` chapter 18 (the modern version reads them so
+  too); 3694 `իռ ... բբռ` best reading "20,000 ...
+  10,000" (Luke 14:31).
+- References as the Grabar gives them: 194 Leviticus
+  number 50; 1397 chapter 16 number 26; 1830 chapter
+  18 number 26; 1967 chapter 35 number 38; 2250
+  chapter 16 number 23; 2777, 2885 chapter 20; 2779
+  chapter 13; 3427 number 20.
+- Words added in parentheses: 2183 "(5) didrachms",
+  2319 "(5) years".
+- Puns transliterated in parentheses: 2235 youth
+  (patanyak), wrapped (pateats).
+- Slips kept: 546-547 "they anointed" twice; 682 3
+  ages, four named; 2229 7 ages, six named and the
+  infant; 1281 a "Fifth" after four "Again"; 1372 ten
+  tables, nine named; 2108 a "Seventh" right after
+  the "First"; 3289, 3295 "Sixth", "Seventh" after
+  heads not numbered; 2997 Philip 40 days outside
+  paradise; « » unbalanced as the Grabar has them
+  (850, 862); 3710 a line that ends with `՝`.
+- Read as meant (the modern version mostly so too):
+  247 `Ժ. են` the 15th of Nisan; 1080 `զզ` the 12
+  loaves; 1571 `իէ` 7 ages; 2447 `Գադան` Dathan;
+  2633 `եղաց` sins; 2666 `ք` Christ; 2686 `էմն` the
+  rock; 2692 `շաչն` the Cross; 2786 `Թէեսթան անուն
+  դրին` they named it Nehushtan; 2885 `կաքարդաց`
+  sorcerers; 3046 `բերքաթուր` purgatory; 3100
+  `կանայք` the stations; 3236 `մեղաց` honey; 3387
+  `Ե` and.
+- Unclear, best reading: 324 `ԻԵ երրորդ` the fifth
+  age, 328 the finger "the thousandth"; 401 Khodes;
+  509 the river Thorkometos; 1657 `տեռատես` "it is
+  seen"; 2055 "it is half a part"; 2107 `ախչիլն` the
+  looking; 2745 `լարս` stings; 2993 `որմունք` "the
+  other 9"; 3042 `գիթվոր` a man who has killed; 3114
+  `յաթէ մարդ` the man of falsehood; 3151 `լրոյ`
+  hearing; 3439 `դերաքասն` the deceiver.
+- Transliterated where no English word was found:
+  imkuft (227), anganak (1103), bokegh, shot, kakar,
+  kaskara, murk, griv (1007-1086), apavar (2534),
+  achar, bej, vhuks, hazimat (2866-2870), gojazm and
+  sutak (511, 514), shtrturmugh (1418), mesedi (2053).
+- Line 1144 and 2941 begin with `Գլուխն` (the head):
+  not chapter marks; the Contents do not read them,
+  in the Grabar or in English.
+
+## English, part 7
+
+Translated 2026-12-31 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/07.txt`,
+3,643 lines, the check passes, the Contents the same.
+Names and terms: `notes/english-names.tsv` (the
+judges, the kings of Judah and Israel, the Assyrian
+kings, the genealogies of the Virgin and of Joseph).
+
+- What it covers: Sections 77-82, the end of the
+  sixth volume; the list of the seventh volume (375);
+  `Chapter 24` (486) to `Chapter 29` (2056), Sections
+  1-35 of the seventh: Joshua, Judges, 1-4 Kingdoms,
+  the captivities, the sevens of Daniel, the canon,
+  the years; the list of the eighth volume (2532);
+  `Chapter 30` (2654), the Prelude, Sections 1-15:
+  the Incarnation, to the ways of union.
+- Numbers in letters put in digits (the sums the
+  modern version keeps in letters too): 2419-2424
+  5,263, 5,976, 553; 2460 4,169; 2527-2528 2,242,
+  5,198; 2409-2411 the verses 19,129, 18,591, 37,720
+  (`ա՞.` read as a myriad: the sum agrees); 2236 the
+  sevens 483, 2240 the olympiads 65 and 186; 2945
+  `ԻԴ` read `ի Դ`, "into 4".
+- Slips kept: 289 `եւեւեւեւ`, "and and and and";
+  1246 "Fifth third"; 1431-1446 the answer on the
+  water of Bethlehem twice; 783-784 the line on Paul
+  in Acts twice; 1625, 1646, 1666 "Fiftieth",
+  "Sixtieth", "Seventieth" in the comparison of
+  David; 3253 "not the Father or the Son" (the Spirit
+  meant); 3444-3445 "the second birth" twice; 2044
+  "Why did he pray (7) times" (the `է` missing; added
+  in parentheses).
+- Read as meant: 3074 and 3166 `ի Քրիստոսէ`, "of
+  you"; 722 `Զաքար` is `զԱքար`, Achan; 2476 `Զ
+  չորքս` "these four" (the `Զ` of the object).
+- Unclear, best reading: 660 `սիրեցէքն` "Sirach";
+  1926 `Սամեայ` Shemaiah; 1585 `յողոգոմեանն` "at the
+  hosanna"; 1808 `ի սելով` "at Siloam"; 443 `ժժ`
+  "10 and 10"; 1206 the fatted calf; 1703 `ի
+  դաշտանւոյն գօդի` "in the courses, in the cold";
+  2895 `պրոպատիկէ` the Probatic; 2326 "the Falling
+  Asleep, with the brother".
+- Transliterated: gaylakhagh (the flint knives of
+  Joshua), sen and shan, angosneats and angushneats
+  (90), kaskara (as part 6), jvari (the Georgian
+  word, explained), Nesa, Mount Somoron.
+- `վհուկ` is "witch" here (the witch of Endor), not
+  vhuk as in the list of part 6.
+- The acrostic on the name Jesus (3544-3555): the
+  six lines translated; the initials do not spell it.
+
+## English, part 8
+
+Translated 2026-12-31 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/08.txt`,
+2,810 lines, the check passes, the Contents the same.
+Names and terms: `notes/english-names.tsv` (the names
+around the Cross, the fathers of the councils).
+
+- What it covers: Sections 16-32 of the eighth
+  volume (3-1983): soul and body, the Nativity on
+  6 January, the circumcision, the baptism, the
+  Cross, the incorrupt body, the hells, Great
+  Saturday, the resurrection, the Ascension, the
+  coming of the Spirit; the list of the ninth
+  volume (1985); `Chapter 31` (2142), Sections 1-7:
+  the laws, the Word of God, the Church, apostles,
+  prophets and vardapets, the two powers, binding
+  and loosing, the councils.
+- Slips kept: 770 "the 3 arms", 787 "the 3 sides"
+  (four named); 836 "some say 3" nails (four
+  names); 1143/1145 a line twice; 1164 "at the
+  middle beam of the scales, that is" twice; 1316
+  and 1318 "Second" twice; 1604 "the second is
+  incomplete" twice; 1655 and 2704 words twice;
+  2243 "or the Father speaks, or the Son" twice;
+  2425 six things, four named; 2166 "a third law
+  too"; 1937 Pentecost "translated fifth"; the
+  lists of 2399-2404 (First, Second, Second).
+- Read as meant (the modern version mostly so too):
+  247, 251-252 `Ի են` the 25th (the modern: 20);
+  571 `եժան` 15 days; 1389 `թէ ժամու` 9 hours;
+  1334 `յանապական` the desert; 1550 `պարագ` the
+  Liturgy; 1579 `որ Ք ամ` as many years; 1739 `ընդ
+  իրս` 8 things; 1859 `ն աէ`; 2571 `Կանանց` the
+  canons; 2743, 2786 `Է մի` of Jerusalem; 2785,
+  2792, 2802 `Ե`, `Զ`, `Է երրորդ` fifth, sixth,
+  seventh.
+- Unclear, best reading: 865 `թէսըտամեռուկ` read
+  `թէ ստամեռուկ`, "lest he be feigning death";
+  621 `Անսուաղ` fasting; 1097-1098 the "first
+  attempt"; 1544 a clause lost after Gregory;
+  1646 and 1935 garbled; 983 an unreadable word
+  left out, as the modern does; 2342 the ram "in
+  the seas"; 2801 `Պոլոքոնոս` Polychronius (the
+  modern: Paul).
+- Kept in letters (no Armenian left): the nails
+  Atur, Tatur, Gatur, Satnatur; Ochkor, Rakos,
+  Lusina, Photina, Berine, Eia, Nikomikos,
+  Pothamos, Nesa; kartosh; port, the Arajavor fast,
+  the Barekendan, the matagh. `նաւակատիք` is "the
+  dedication", as parts 1, 6 and 7; `վիճիլ`
+  "vigil".
+- References in the running text in digits:
+  "chapter 21, number 45" and the like (1127, 1458,
+  1464, 1680, 1980, 2265, 2288, 2470, 2479, 2539,
+  2590, 2637).
+- The headings: `(Պրակ ԺԶ)=Հոգի ...` without the
+  `=`; 1667 `Ներսէս Կաթողիկոսն Հայոց` a short
+  heading, kept short; 1669 has no end in the
+  Grabar, so neither in English.
+
+## English, part 9
+
+Translated 2026-12-31 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/09.txt`,
+2,864 lines, the check passes, the Contents the same.
+Names and terms: `notes/english-names.tsv` (the
+councils of the Armenians and their catholicoi, the
+false books, the ranks and vestments of the Greek
+church).
+
+- What it covers: Sections 8-10 of the ninth volume
+  (3-427): the seven councils of the Armenians, Peter
+  the head of the apostles, the Armenians apart and
+  where they agree with the others; `Chapter 32`
+  (430), Sections 12-20, the sins; `Chapter 33`
+  (1074), Sections 21-27, the virtues, the gifts of
+  the Spirit, the beatitudes; `Chapter 34` (1944),
+  Sections 28-35, the seven mysteries. Section 11 is
+  missing in the Grabar (10, then 12): kept.
+- `ընդ` read as `Ը`, 8, the eight thoughts of
+  Evagrius (561 says why seven elsewhere): 512, 557,
+  559, 605, 623, 637, 644, 657, 671, 918 (the modern:
+  thoughts, no number); 893 `Ղ` read as 6 (six named,
+  the modern too); 2450 `բաժան ամեայ` 12 years.
+- Read as meant: 1096 `բարկութեամբն` "by his
+  goodness"; 1996 `գիտութեան` "ignorance"; 2551
+  `քահանացւոյն` the Canaanite woman; 2019 the Frankish
+  `կու մկրտեմ` "the I (kou) baptizing"; 2628 `մեծի Ե
+  շաբաթին` Great Thursday.
+- Slips kept: 627 "From fire" twice (cold, earth
+  meant); 830-831 "He who fell with longing" twice;
+  1177 an "Eighth" after the "Sixth"; the signs
+  15-22 and the steps of love (1340-1376) again at
+  1378-1406, as the Grabar repeats them; 1443 and
+  1923 "Second" twice; 2021 a clause twice; 2465
+  four parts of penance, three named; 1831 "And where
+  there is peace." with nothing after; 1837 a half
+  line; 2171 "of the body of the soul"; « » unbalanced
+  as the Grabar has them.
+- The lines `Ա.`, `Բ.` of the beatitudes become `1.`,
+  `2.`; `Դ։`, `Զ։`, `Ը։` alone are `4.`, `6.`, `8.`;
+  the heading `(Պրակ. ԼԵ)` is `(Section 35)`.
+
+## English, part 10
+
+Translated 2027-01-01 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/10.txt`,
+3,213 lines, the check passes, the Contents the same.
+Names and terms: `notes/english-names.tsv` (the
+authors of the sharakans, the services and hymns of
+the hours, the rites and who brought them).
+
+- What it covers: Sections 36-56 (3-2207): kinship
+  and marriage, the church building and its blessing,
+  the dedication, the sounding board, incense, the
+  prayers and the hours, tears, the head of the canon
+  and the kublas, the Trisagion, the choirs, the
+  sharakans and their authors, hard sharakans, the
+  voices, the readings, the censer, the lectern, the
+  feasts and eves, the fasts (and the Franks), the
+  table, wine, Barekendan, the matagh, the rites and
+  who brought them; 2208-2330 the index of the Tenth
+  Volume (`Chapter 36 from the great index`, 2210);
+  Sections 1-7 of the tenth volume (2333-3213): the
+  change of man, riches, sickness, the ways, death
+  and the agony, mourning, the order for the dead,
+  the priest's burial, the grave, the second day.
+- Terms: kubla (`գուբղայ`), mesedi, sharakan,
+  Barekendan, aghuhats (`աղուհաց`), matagh, orthi,
+  proskhume, as in earlier parts; the hymns by their
+  first words in English (Let them magnify, the
+  Fathers, Have mercy, May it come).
+- Read as meant: 1324-1325 `Ֆարտ` fard (odd) and
+  `ջուխտ` jukht (even), `ահեակ` left; 2364
+  `մտջեն՞՞՞՞՞` "enter"; 1931 `լերան գլուխն` read
+  as the 30th chapter; 1020 `Ի Ն եւ Լ ամն` "in the
+  50 and 30 years"; 2822 `Ճ նեցաւ` "he contended";
+  3069 `կիբրկոն` transliterated, kibrkon.
+- Kept as the Grabar has them: 2086/2088 a line
+  twice; 2134 a clause twice; 1939 `Պատառ` "A
+  morsel." where an Answer stands; 1997 and 3074
+  `Պատ` "Ans."; 1814 48 cities of refuge; 2011-2013
+  and 2158-2160 lines broken by blanks; lines without
+  an end mark (764, 766, 1174, 1178, 1193); « »
+  unbalanced (877, 907, 1641, 1967, 2549, 2906).
+- The puns on the names of the grave (3097-3106)
+  transliterated in parentheses: gerezman, gir, aman,
+  geri, gere; shirim, sharzhim, shinim; dirk;
+  dambaran.
+- `Հարց (Պրակ ԾԶ)` (2128) is `Question (Section
+  56)`; the numbers in words of the index (2240-2329)
+  become Eleventh, Twenty-second and so on.
+
+## English, part 11
+
+Translated 2027-01-01 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/11.txt`,
+2,672 lines, the check passes, the Contents the same.
+Names and terms: `notes/english-names.tsv` (the
+Antichrist's parents and names, the fathers quoted,
+purgatory and the place of atonement).
+
+- What it covers: as the modern part 11 below:
+  Sections 8-37, the end of the tenth volume and
+  Chapters 37-40 from the great index.
+- Terms: `քաւարան` "the place of atonement",
+  `բերքաթուր` "purgatory"; `Պատ.` "Ans." as in
+  part 10; the number alone on line 647 is `1`.
+- Read as meant (the modern reads them so too): 403
+  `չորքն` the wicked; 966 `ի քարոզին` Chorazin; 1390
+  `ԻԶ օրս` six days; 98-99 the acceptable year of the
+  Lord, the 12 months; 2018 `ԲԺ. ան` 12 (streams).
+- Unclear, best reading: 995 `Դ ղմատերէն`
+  transliterated, Dghmateren; 2660 `ԻԼ դարս` "in 7
+  ages"; the Antichrist's parents Hrasim and Romeloe
+  transliterated.
+- Kept as the Grabar has them: 1074 the reign of
+  1,000 two hundred 70 and 8 days; 1360 Romans quoted
+  as Corinthians; repeats at 683, 829, 1032, 2092;
+  1608-1610, 2016-2018 and 2467-2469 Digilib breaks;
+  « » that do not match, as the modern notes list
+  them; the page mark `686 (1)` in 254 left out, as
+  in the modern.
+- 438 `(Section 12) Testimonies of the Orthodox.`
+  ends with a period, for the Grabar's `։`.
+
+
+## English, part 12
+
+Translated 2027-01-01 by Claude from the Grabar, with
+the modern version as a help, status `machine`:
+`books/english/grigor-tatevatsi/1-girk-harcmanc/12.txt`,
+86 lines, the check passes, the Contents the same.
+No new names.
+
+- What it covers: Section 38, the winepresses of the
+  wicked and of the good, the smoke that goes up for
+  ever, why the fire has no end and the torment no
+  rest; the last part of the book.
+- Kept as the Grabar has them: 29 the list goes from
+  the third to "seventh"; 32 the repeated half line
+  ("was pressed incorruptibly and gave us the
+  gladdening wine"); 15 and 35 begin with a small
+  letter.
+- Read as meant: 23 `նախածանօթ տեսութիւն` the
+  foreknowledge of God; 53 `չարփով` in measure; 70
+  `մեցաւորքն` the sinners.
 ## Part 2
 
 Translated 2026-11-13 by Claude (Sonnet 5.5), status

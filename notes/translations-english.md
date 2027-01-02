@@ -55,6 +55,59 @@ James, the solitaries, the church, the lament for John of
 Vorotan; the check passes; `machine`).
 Part 24 too (`24.txt`, 1020 lines, the colophon and the alphabetical index of notable sayings; the check passes; `machine`). The whole Summer Volume is now translated. Next: the owner's reading,
 then `main`.
+The Book of Questions, part 1, too
+(`1-girk-harcmanc/01.txt`, 2,863 lines, the check
+passes; `machine`; choices in `notes/1-girk-harcmanc.md`).
+Part 2 too (`02.txt`, 3,439 lines, the end of
+the second volume and the theology of Dionysius;
+the check passes; `machine`).
+Part 3 too (`03.txt`, 3,513 lines, the angels and
+the demons, then the fourth volume, on the six
+days; the check passes; `machine`).
+Part 4 too (`04.txt`, 3,962 lines, the elements,
+the winds, plants and animals, paradise, then the
+fifth volume, on the making of man and the soul;
+the check passes; `machine`).
+Part 5 too (`05.txt`, 3,825 lines, the end of the
+fifth volume, then the sixth, on the five books of
+Moses, from Abel to the manna; the check passes;
+`machine`).
+Part 6 too (`06.txt`, 3,761 lines, the rest of the
+sixth volume: Exodus from the law of ten words,
+Leviticus, Numbers, Deuteronomy; the check passes;
+`machine`).
+Part 7 too (`07.txt`, 3,643 lines, the end of the
+sixth volume, the seventh, on Joshua, Judges and
+the four Kingdoms, and the eighth, on the
+Incarnation, to the ways of union; the check
+passes; `machine`).
+Part 8 too (`08.txt`, 2,810 lines, the end of the
+eighth volume, on the Incarnation, from the soul
+and the body to the coming of the Holy Spirit, and
+the ninth, on the New Law and the Church, to the
+councils; the check passes; `machine`).
+Part 9 too (`09.txt`, 2,864 lines, the end of the
+ninth volume: the councils of the Armenians, the
+sins, the virtues, the seven mysteries; the check
+passes; `machine`).
+Part 10 too (`10.txt`, 3,213 lines, the rites of the
+church: the building, the hours, the hymns, the fasts,
+the table, then the tenth volume, on death and the
+burial; the check passes; `machine`).
+Part 11 too (`11.txt`, 2,672 lines, the end of the
+tenth volume, the souls after death, against
+purgatory, the Antichrist, the resurrection, and
+the Second Coming and the Judgement; the check
+passes; `machine`).
+Part 12 too (`12.txt`, 86 lines, Section 38, the
+winepresses, the smoke, the fire without end and the
+torment without rest; the check passes; `machine`).
+The whole Book of Questions is now in English.
+The Golden Pouch, part 1, too
+(`4-oskeporik/01.txt`, 1,411 lines, the title page,
+the preface, and chapters 1-14 on God and the
+Trinity; the check passes; `machine`; choices in
+`notes/4-oskeporik.md`).
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar
@@ -110,6 +163,13 @@ that skip or repeat a number kept):
   yishots, with the author's pun on յիշումն.
 - No model in its `TRANSLATIONS.tsv` line: the
   credit reads the default, Claude.
+- Lines 1351-1470 (the last 120, theoretical
+  wisdom and the ten praises of Prov. 3:13-20) were
+  missing from the first commit and added later.
+  Kept as in the Grabar: 1353 «այլեւ. այլ», "but
+  also; but"; 1462 a `)` with no opening one; 1468
+  begins with a small "and"; 1405 the numeral `Գ`
+  as 3.
 
 Choices made in part 4, as in part 3 (the Grabar
 translated as it stands):
@@ -274,9 +334,28 @@ First text: Grigor Tatevatsi, Ամառան հատոր, part 1
 ## Decided
 
 - Folder: `books/english/X`, lines one for one with
-  `books/grabar/X`, like `ashkharhabar/`. Locked
-  lines (`[Ա]`, `ԳԼՈՒԽ Ա`) copied exactly, so the
-  Contents and `?line=` work as they are.
+  `books/grabar/X`, like `ashkharhabar/`, so
+  `?line=` works as it is.
+- The marks of the headings in English, numbers in
+  digits (2026-12-31, the owner's choice: the books
+  consistent and friendly to readers of English):
+  `CHAPTERS 1-5`, `(Chapter 12)`, `(CHAPTER 20)`,
+  `Chapter 1 from the great index`, `(Section 1)`,
+  `1.`; only `[Ա]` lines are copied. The reader
+  reads each as the Armenian mark it stands for
+  (`arm_marks()`, `contents()` in
+  `nxgir_reader.py`, for a part with no Armenian
+  letters), so the Contents are the Grabar's; the
+  check compares so too (`nxgir_check.py`). The
+  table is in `TRANSLATION_GUIDE.md`, section 10.
+  All the English parts were changed to it at once;
+  the notes on the parts below, written before,
+  name the marks as they were then (`(Գլուխ ԻԴ)`,
+  `ԺԱ.`, `(ԳԼՈՒԽ Ի)`). The reader's Contents name a
+  `(Section 1)` entry Section (`r.section`), and a
+  part's name on its book's page is in English
+  (`en_title()` in `nxgir_web.py`: CHAPTERS 1-5,
+  SECTION 1, YEARS 400-557 (951-1108)).
 - Translated from the Grabar, with the modern
   Armenian version as a help (not a translation of
   a translation).
