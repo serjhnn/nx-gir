@@ -229,7 +229,7 @@ static site.
   The kind is also the leather of the book's cover
   in the Library (`library()` gives each book its
   `kind`; `bookCover()` in `js/library.js`,
-  `kindChips()` in `js/covers.js`):
+  `libraryFilters()` in `js/covers.js`):
   a new kind needs a `[data-k]` color in
   `style.css` (a test checks it). The century
   (`century_of()`) is written beside the kind and
@@ -257,6 +257,22 @@ static site.
   cover, `SHORT` in `nxgir_authors.py` (Armenian:
   the consonants as a scribe wrote them, `ՊՏՄԹՆ`;
   our own reading), the full name in its tooltip
+- The Library's filters above the shelf
+  (`libraryFilters()` in `js/covers.js`): two
+  drop-downs side by side, the kinds (`kindChips()`)
+  and the translations (`transChips()`: the language,
+  or none yet, and the state). One state `{kind, lang,
+  state}` and one `shelfFits()` (tested in
+  `tests/test_library_filters.py`) decide which
+  books show; a row carries `data-kind` and `data-tr`
+  (`trKey()`), and `refilter()` runs again when
+  `laterGroups()` adds books. The counts in the
+  translations' panel are of the books the other
+  group lets through, a choice with none is
+  disabled, and none yet has no state. A drop-down
+  shuts on a tap outside it (`dropDown()`: by the
+  event's path, a chip drawn again is no longer in
+  it)
 - The Library opens quickly (measured on a
   phone): its page asks for `LIBRARY_DATA` with
   itself (`<link rel=preload>`, `preloads()` in

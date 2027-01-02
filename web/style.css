@@ -3021,6 +3021,26 @@ stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 \
 .kind-drop[open] .chev {
   transform: rotate(180deg);
 }
+/* the filters above the shelf: the kinds and the
+   translations side by side; their panels open under
+   the row, not under their button */
+.lib-filters {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0 0 1.2rem;
+}
+.lib-filters .kind-drop {
+  position: static;
+  margin: 0;
+}
+.lib-nomatch {
+  flex: 1 0 100%;
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
 .kinds {
   position: absolute;
   z-index: 5;
@@ -3073,6 +3093,89 @@ stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 \
 .kinds .kind[aria-pressed="true"] .count {
   color: inherit;
   opacity: 0.8;
+}
+/* the translations' drop-down: the languages as the
+   covers' marks, the states as their colors, in the
+   accent color when a choice is made */
+.tr-drop.on summary {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%,
+    transparent);
+  color: var(--accent-ink);
+}
+.tr-drop .kind-now .dot:not([data-k]) {
+  background: conic-gradient(#a9bbd0 0 33%,
+    #f0b04a 0 66%, #6fd19a 0);
+}
+.tr-panel {
+  display: block;
+}
+.tr-panel h4 {
+  margin: 0.1rem 0 0.4rem;
+  color: var(--muted);
+  font: 600 0.72rem/1 var(--sans, sans-serif);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tr-panel h4:not(:first-child) {
+  margin-top: 0.8rem;
+}
+.tr-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.tr-panel .kind {
+  --kc: var(--accent);
+}
+.tr-panel .kind:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.tr-note {
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+.tr-mark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  min-width: 2rem;
+  height: 1.2rem;
+  padding: 0 0.3rem;
+  border-radius: 0.35rem;
+  background: rgba(20, 12, 8, 0.78);
+  box-shadow: inset 0 0 0 1px
+    rgba(243, 227, 189, 0.35);
+  color: #f3e3bd;
+  font: 700 0.62rem/1 var(--sans, sans-serif);
+  letter-spacing: 0.02em;
+}
+.tr-mark::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: #a9bbd0;
+}
+.tr-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: #a9bbd0;
+}
+.tr-dot[data-st="review"] { background: #f0b04a; }
+.tr-dot[data-st="reviewed"] { background: #6fd19a; }
+.tr-st {
+  display: inline-block;
+}
+.tr-st::first-letter {
+  text-transform: uppercase;
 }
 /* the leather's grain (data-g; 0 is plain): a tile
    of noise drawn once and repeated, as the

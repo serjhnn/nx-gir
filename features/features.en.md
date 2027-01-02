@@ -20,7 +20,7 @@ Our modern Armenian translations are under the CC BY-SA 4.0 license: copy, share
 
 ## Translations on the covers
 
-A book's cover shows which translations it has: a mark for each language in its foot, HYE for modern Armenian and ENG for English. The bar under the letters shows how much of the book is translated, and its color the state of the least reviewed part: grey for machine, amber for in review, green for reviewed. On a computer, point at a mark to read it in words. A book with no mark is not translated yet.
+A book's cover shows which translations it has: a mark for each language in its foot, HYE for modern Armenian and ENG for English. The bar under the letters shows how much of the book is translated, and its color the state of the least reviewed part: grey for machine, amber for in review, green for reviewed. On a computer, point at a mark to read it in words. A book with no mark is not translated yet. Above the shelf, a second drop-down next to the kinds filters the books by translation: by language, by state, or the ones not translated yet, with how many books each choice has.
 
 ## Word lookup
 

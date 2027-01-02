@@ -509,13 +509,88 @@ function rebakeCovers() {
   }
 }
 
+// What the Library's filters let through. f is
+// {kind, lang, state}: "" for any; lang also "none"
+// (no translation) or a translation's folder; state a
+// status of the least reviewed part (lib.st.*).
+// kind: a book's; trs: its translations as
+// trKey() writes them.
+function shelfFits(kind, trs, f) {
+  if (f.kind && kind !== f.kind) return false;
+  if (!f.lang && !f.state) return true;
+  const has = trs ? trs.split(" ").map(
+    (x) => x.split(":")) : [];
+  // no translation has no state
+  if (f.lang === "none") return !f.state && !has.length;
+  return has.some(([lang, st]) =>
+    (!f.lang || lang === f.lang)
+    && (!f.state || st === f.state));
+}
+
+// a book's translations, for shelfFits(): "folder:state
+// folder:state", state "other" for one not ours
+function trKey(b) {
+  return Object.entries(b.tr || {}).map(
+    ([k, x]) => k + ":" + (x.state || "other"))
+    .join(" ");
+}
+
+// the Library's filters above the shelf: the kinds and
+// the translations, two drop-downs side by side. They
+// work together: a book shows when both let it through
+// (shelfFits()). refilter() after books are added
+// (laterGroups()).
+function libraryFilters(data, names) {
+  const f = { kind: "", lang: "", state: "" };
+  const box = h("div", { class: "lib-filters" });
+  const none = h("p", { class: "lib-nomatch",
+    lang: LANG, hidden: "" }, t("lib.nomatch"));
+  const apply = () => {
+    const pane = box.parentElement;
+    if (!pane) return;
+    let shown = false;
+    for (const li of pane.querySelectorAll(
+      "li[data-kind]")) {
+      li.hidden = !shelfFits(li.dataset.kind,
+        li.dataset.tr, f);
+      shown = shown || !li.hidden;
+    }
+    for (const sec of pane.querySelectorAll(
+      ".author")) {
+      sec.hidden = !sec.querySelector(
+        "li[data-kind]:not([hidden])");
+    }
+    none.hidden = shown;
+  };
+  box.refilter = apply;
+  box.append(kindChips(data, names, f, apply),
+    transChips(data, f, apply), none);
+  return box;
+}
+
+// a drop-down (details) that a tap outside it shuts
+function dropDown(cls, now, panel) {
+  const drop = h("details", { class: cls, lang: LANG },
+    h("summary", {}, now, icon(ICONS.down, "chev")),
+    panel);
+  const shut = (e) => {
+    if (!drop.isConnected) {
+      document.removeEventListener("click", shut);
+    } else if (!e.composedPath().includes(drop)) {
+      // the path, not the target: a chip drawn again
+      // on its tap is no longer in the drop-down
+      drop.open = false;
+    }
+  };
+  document.addEventListener("click", shut);
+  return drop;
+}
+
 // the kinds of the Library's books: a drop-down
 // (details) whose button names the kind shown, and
 // in it chips of the kinds' colors with how many,
-// "all" first; a chip shows only the books of its
-// kind in the pane the drop-down is in. A tap
-// outside it shuts it.
-function kindChips(data, names) {
+// "all" first; a chip sets f.kind (libraryFilters())
+function kindChips(data, names, f, changed) {
   const count = {};
   let total = 0;
   for (const a of data.authors) {
@@ -528,10 +603,7 @@ function kindChips(data, names) {
   const list = h("div", { class: "kinds",
     role: "group", "aria-label": t("lib.kinds") });
   const now = h("span", { class: "kind-now" });
-  const drop = h("details", { class: "kind-drop",
-    lang: LANG },
-  h("summary", {}, now, icon(ICONS.down, "chev")),
-  list);
+  const drop = dropDown("kind-drop", now, list);
   const chip = (id, name, n) => {
     const c = h("button", { type: "button",
       class: "kind", "aria-pressed": "false" },
@@ -541,12 +613,13 @@ function kindChips(data, names) {
     if (id) c.dataset.k = id;
     c.addEventListener("click", () => {
       show(id);
+      changed();
       drop.open = false;
     });
     list.append(c);
   };
   const show = (on) => {
-    shown = on;
+    f.kind = on;
     for (const c of list.children) {
       c.setAttribute("aria-pressed",
         String((c.dataset.k || "") === on));
@@ -559,36 +632,90 @@ function kindChips(data, names) {
       on ? names[on] : t("lib.allkinds"),
       h("span", { class: "count" },
         String(on ? count[on] : total)));
-    const pane = drop.parentElement;
-    if (!pane) return;
-    for (const li of pane.querySelectorAll(
-      "li[data-kind]")) {
-      li.hidden = !!on && li.dataset.kind !== on;
-    }
-    for (const sec of pane.querySelectorAll(
-      ".author")) {
-      sec.hidden = !sec.querySelector(
-        "li[data-kind]:not([hidden])");
-    }
-  };
-  // books added after (laterGroups()): the same
-  let shown = "";
-  drop.refilter = () => {
-    if (shown) show(shown);
   };
   chip("", t("lib.allkinds"), total);
   for (const k of data.kinds || []) {
     if (count[k.id]) chip(k.id, names[k.id], count[k.id]);
   }
   show("");
-  const shut = (e) => {
-    if (!drop.isConnected) {
-      document.removeEventListener("click", shut);
-    } else if (!drop.contains(e.target)) {
-      drop.open = false;
-    }
+  return drop;
+}
+
+// the translations of the Library's books: a drop-down
+// whose button names the choice, and in it the
+// languages (the marks of the covers, how many
+// books) and the states, each group with "any"
+// first; they set f.lang and f.state
+// (libraryFilters()). The counts are of the books
+// the other group lets through, and a choice with
+// none is not offered.
+function transChips(data, f, changed) {
+  const keys = data.authors.flatMap(
+    (a) => a.books.map(trKey));
+  const n = (lang, state) => keys.filter(
+    (k) => shelfFits("", k, { lang, state })).length;
+  const langs = PAGED.slice(1).filter(
+    (x) => keys.some((k) => k.includes(x + ":")));
+  const mark = (folder) => h("span", {
+    class: "tr-mark", "aria-hidden": "true" },
+  t("lib.lang." + folder));
+  const dot = (st) => h("span", { class: "tr-dot",
+    "data-st": st, "aria-hidden": "true" });
+  const state = (st) => h("span", { class: "tr-st" },
+    t("lib.st." + st));
+  const now = h("span", { class: "kind-now" });
+  const panel = h("div", { class: "kinds tr-panel",
+    role: "group", "aria-label": t("lib.trs") });
+  const drop = dropDown("kind-drop tr-drop", now, panel);
+  const option = (group, value, inner, k) => {
+    const on = f[group] === value;
+    const off = !on && value !== "" && (!k
+      || (group === "state" && f.lang === "none"));
+    const c = h("button", { type: "button",
+      class: "kind", "aria-pressed": String(on),
+      disabled: off ? "" : null }, inner,
+    h("span", { class: "count" }, String(k)));
+    c.addEventListener("click", () => {
+      f[group] = value;
+      if (f.lang === "none") f.state = "";
+      draw();
+      changed();
+    });
+    return c;
   };
-  document.addEventListener("click", shut);
+  const row = (...chips) => h("div",
+    { class: "tr-row" }, ...chips);
+  const draw = () => {
+    const any = t("lib.f.any");
+    panel.replaceChildren(
+      h("h4", {}, t("lib.f.lang")),
+      row(option("lang", "", any, n("", f.state)),
+        ...langs.map((x) => option("lang", x,
+          [mark(x), t("shelf." + x)], n(x, f.state))),
+        option("lang", "none", t("lib.f.none"),
+          n("none", ""))),
+      h("h4", {}, t("lib.f.state")),
+      row(option("state", "", any, n(f.lang, "")),
+        ...["machine", "review", "reviewed"].map(
+          (st) => option("state", st, [dot(st), state(st)],
+            n(f.lang, st)))),
+      h("p", { class: "tr-note" }, t("lib.f.note")));
+    // the button: the choice, and how many books
+    const all = !f.lang && !f.state;
+    now.replaceChildren(...[
+      all ? h("span", { class: "dot",
+        "aria-hidden": "true" }) : null,
+      all ? t("lib.alltr") : null,
+      f.lang === "none" ? t("lib.f.none") : null,
+      f.lang && f.lang !== "none"
+        ? [mark(f.lang), t("shelf." + f.lang)] : null,
+      f.state ? [dot(f.state), state(f.state)] : null,
+      h("span", { class: "count" },
+        String(n(f.lang, f.state)))]
+      .flat().filter((x) => x != null));
+    drop.classList.toggle("on", !all);
+  };
+  draw();
   return drop;
 }
 
@@ -894,6 +1021,7 @@ async function libraryPage(who) {
       starBtn(b));
       if (b.parts > 1 && !page) openParts(li, b);
       li.dataset.kind = b.kind || "";
+      li.dataset.tr = trKey(b);
       list.append(li);
       return { el: li, names: [b.name, b.title,
         ...own.map((c) => c.name)],
@@ -921,7 +1049,7 @@ async function libraryPage(who) {
   // or where it was left: backToPlace())
   const all = who || restoreY
     || (history.state && history.state.y);
-  const chips = kindChips(data, kindNames);
+  const chips = libraryFilters(data, kindNames);
   const first = [];
   let k = 0;
   let next = 0;
@@ -1229,7 +1357,7 @@ const LIB_FIRST = 24;
 // a few at a time when the page is idle, in order,
 // so the find box finds them as they come, after
 // the covers waiting to be baked (bakeNext()); the
-// kind chosen (kindChips()) shows on them too
+// filters chosen (libraryFilters()) show on them too
 function laterGroups(rest, group, pane, chips) {
   const idle = window.requestIdleCallback
     || ((f) => setTimeout(() => f(null), 16));
