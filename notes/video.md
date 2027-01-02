@@ -72,10 +72,9 @@ Claude, to pick it up again.
   first. `go()` gives up scrolling into view after
   1.5 s (a button in the card never counts as
   stable).
-- The reader opens with no panel (it used to open
-  the Contents beside the text on a wide screen, and
-  `fonts` in `scripts/record.js` still shuts it,
-  harmlessly): scroll to the text.
+- On a wide screen the reader opens with the
+  Contents beside the text: shut it first
+  (`.panel .close`) and scroll to the text.
 - The init script runs before `documentElement`
   exists: guard it.
 - Use a book without sacred words (CLAUDE.md,

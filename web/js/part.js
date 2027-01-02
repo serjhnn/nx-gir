@@ -1254,8 +1254,16 @@ async function book(name, line, found) {
   R.title = title;
   // the first line, for the list of readings
   R.head = (data.lines[0] || []).join("").trim();
-  // no panel opens by itself: the Contents (☰), the
-  // bookmarks and the notes wait for the reader
+  // wide screen: the Contents open beside the text
+  // (not where the panel comes up from the bottom:
+  // a phone, or a laptop with two versions)
+  if (R.contents.length
+    && getComputedStyle(R.panel).position
+      === "sticky") {
+    const y = window.scrollY;
+    showContents();
+    window.scrollTo(0, y);
+  }
   stir();
   savePos();
   // the Listen button (js/tts.js)
