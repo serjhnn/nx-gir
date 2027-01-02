@@ -839,8 +839,8 @@ const view = { size: SIZE, ui: UI_SIZE,
   paged: null,
   // the reader's toolbar and the phone's tab bar
   // slide away on scrolling down; by default they
-  // stay (/settings)
-  hideBars: false,
+  // do (/settings)
+  hideBars: true,
   // reading aloud: the Listen button (js/tts.js)
   tts: false,
   // see-through, blurred bars and panels (data-glass
@@ -876,9 +876,10 @@ try {
   view.stacked = v.stacked !== false;
   view.paged = typeof v.paged === "boolean"
     ? v.paged : null;
-  // kept as bars: "hide"; an old hideBars was
-  // saved without being chosen, so it is left
-  view.hideBars = v.bars === "hide";
+  // kept as bars: "hide" or "fixed"; none saved (or
+  // an old hideBars, saved without being chosen)
+  // is the default, hide
+  view.hideBars = v.bars !== "fixed";
   view.tts = v.tts === true;
   view.glass = v.glass === true;
   view.beside = PAGED.includes(v.beside)
