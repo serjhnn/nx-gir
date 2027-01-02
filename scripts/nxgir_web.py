@@ -822,6 +822,33 @@ def author_label(people):
     return " · ".join(p["name"] for p in people)
 
 
+def count_translations(app, table, name, out):
+    """Count the translation of a part of grabar/ in
+    each language: out[folder] is {"done": how many
+    parts are translated, "state": the least reviewed
+    of them (STATUSES), or "" for one not ours, as
+    the Bible's}."""
+    rest = name[len(PARALLEL[0]) :]
+    for folder in TRANSLATIONS:
+        other = folder + rest
+        if other not in app.paths:
+            continue
+        e = tr.find(table, other)
+        state = e["status"] if e else ""
+        t = out.setdefault(
+            folder, {"done": 0, "state": state}
+        )
+        t["done"] += 1
+        # the least reviewed part names the book's
+        # state; a part not ours (no line) is not one
+        if e and (
+            not t["state"]
+            or tr.STATUSES.index(state)
+            < tr.STATUSES.index(t["state"])
+        ):
+            t["state"] = state
+
+
 def library(app):
     """The Library page: the books in grabar/ by
     author (the folder under grabar/). A book is a
@@ -830,7 +857,8 @@ def library(app):
     or its title. "done" counts the parts with a
     translation (PARALLEL), "translated" is the
     newest date of theirs in TRANSLATIONS.tsv (or
-    ""). "kind" and "century"
+    ""); "tr" counts the parts translated into each
+    language (count_translations()). "kind" and "century"
     are its card's (GROUPS in nxgir_authors.py; a
     file of a grouped book, the Bible's, has its
     group's), or None; "kinds" names the kinds."""
@@ -866,6 +894,7 @@ def library(app):
                 "parts": 0,
                 "done": 0,
                 "translated": "",
+                "tr": {},
             },
         )
         if "kind" not in b:
@@ -881,6 +910,7 @@ def library(app):
             b["translated"] = max(
                 b["translated"], e.get("date") or ""
             )
+        count_translations(app, table, name, b["tr"])
     order = list(names)
 
     def place(who):
@@ -916,7 +946,11 @@ def library(app):
         # the Bible last, as on the shelf
         "kinds": sorted(
             (
-                {"id": gid, "name": name}
+                {
+                    "id": gid,
+                    "name": name,
+                    "short": author_info.SHORT.get(gid, {}),
+                }
                 for gid, name, _ in author_info.GROUPS
             ),
             key=lambda k: k["id"] == "bible",

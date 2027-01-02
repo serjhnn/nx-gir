@@ -300,6 +300,12 @@ def test_library_kinds():
     for k in lib["kinds"]:
         assert f'[data-k="{k["id"]}"]' in css, k["id"]
         assert set(k["name"]) == set(au.LANGS)
+        # a short name is shorter, in a language of ours
+        for lang, short in k["short"].items():
+            assert lang in au.LANGS
+            assert len(short) < len(k["name"][lang]), k
+    # every short name is of a kind there is
+    assert set(au.SHORT) <= set(gids)
 
 
 def test_groups_and_centuries():

@@ -3203,6 +3203,58 @@ ht='100%' filter='url(%23n)'/></svg>");
     display: block;
   }
 }
+/* the translations of a book: a mark for each in the
+   empty foot of the cover (coverLangs() in
+   js/library.js): the language in three letters, a
+   bar under it as long as the share of the parts
+   translated (--p), in the color of its state (the
+   least reviewed part's, data-st) */
+.cv-langs {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12cqw;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 3cqw;
+}
+.cv-lang {
+  --st: #a9bbd0;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  min-width: 20cqw;
+  height: 16cqw;
+  padding: 0 2cqw;
+  box-sizing: border-box;
+  border-radius: 4.5cqw;
+  background: rgba(20, 12, 8, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(243, 227, 189, 0.35);
+  color: #f3e3bd;
+  font: 700 6.8cqw/1 var(--sans, sans-serif);
+  letter-spacing: 0.02em;
+}
+.cv-lang::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(var(--p, 1) * 100%);
+  height: 2.4cqw;
+  background: var(--st);
+}
+.cv-lang[data-st="review"] { --st: #f0b04a; }
+.cv-lang[data-st="reviewed"] { --st: #6fd19a; }
+.cv-lang[data-st="other"] { --st: #d9cdb0; }
+/* small, in a row: the name alone, the marks are
+   the caption's words */
+@container (max-width: 64px) {
+  .cv-langs {
+    display: none;
+  }
+}
 /* a book in parts: the next volumes behind it */
 .cover.stack {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3),
@@ -3476,8 +3528,15 @@ ht='100%' filter='url(%23n)'/></svg>");
   line-height: 1.4;
   text-align: left;
 }
+/* what the marks on the cover say, for a reader
+   who cannot see them */
 .lib-panes.grid .covers .meta .done {
-  display: inline;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
 }
 .lib-panes.grid .covers .meta .progress {
   flex: 1 0 100%;
@@ -3485,8 +3544,9 @@ ht='100%' filter='url(%23n)'/></svg>");
 .lib-panes.grid .covers .chev {
   display: none;
 }
-/* the star, the card and forget: chips on the
-   cover's top corners */
+/* the star, the card and forget: rounded squares of
+   one size on the cover's top corners; the i and the
+   star side by side on the left */
 .lib-panes.grid .covers .star,
 .lib-panes.grid .covers .forget,
 .lib-panes.grid .covers .has-card .book-info {
@@ -3495,17 +3555,23 @@ ht='100%' filter='url(%23n)'/></svg>");
   bottom: auto;
   display: grid;
   place-items: center;
-  width: 1.85rem;
-  height: 1.85rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
   padding: 0;
-  border-radius: 50%;
-  background: rgba(20, 12, 8, 0.42);
+  border-radius: 0.45rem;
+  background: rgba(20, 12, 8, 0.5);
   color: #f3e3bd;
-  font-size: 1rem;
-  box-shadow: none;
+  font-size: 0.95rem;
+  line-height: 1;
+  box-shadow: inset 0 0 0 1px rgba(243, 227, 189, 0.35);
+}
+.lib-panes.grid .covers .has-card .book-info {
+  left: 0.3rem;
 }
 .lib-panes.grid .covers .star {
-  right: 0.3rem;
+  left: 2.05rem;
+  right: auto;
 }
 .lib-panes.grid .covers .star[aria-pressed="false"] {
   opacity: 0.7;
@@ -3514,32 +3580,23 @@ ht='100%' filter='url(%23n)'/></svg>");
   color: #ffd27a;
 }
 .lib-panes.grid .covers .forget {
-  right: 2.35rem;
+  right: 0.3rem;
 }
-/* the card's i: small, on the top left corner */
-.lib-panes.grid .covers .has-card .book-info {
-  top: 0.2rem;
-  left: 0.35rem;
-  margin: 0;
-  width: 1.6rem;
-  height: 1.6rem;
-  background: none;
-}
+/* the card's i: the badge is the button itself */
 .lib-panes.grid .covers .book-info .info-i {
-  width: 1.15rem;
-  height: 1.15rem;
-  background: rgba(20, 12, 8, 0.45);
-  box-shadow: 0 0 0 1px rgba(243, 227, 189, 0.7);
+  width: auto;
+  height: auto;
+  background: none;
+  box-shadow: none;
   color: #f3e3bd;
+  font-size: 0.95rem;
 }
 .tip-ic .info-i {
   vertical-align: -0.15em;
 }
 .lib-panes.grid .covers .star:hover,
-.lib-panes.grid .covers .forget:hover {
-  background: rgba(20, 12, 8, 0.65);
-}
-.lib-panes.grid .covers .book-info:hover .info-i {
+.lib-panes.grid .covers .forget:hover,
+.lib-panes.grid .covers .book-info:hover {
   background: rgba(20, 12, 8, 0.75);
 }
 @media (prefers-reduced-motion: reduce) {

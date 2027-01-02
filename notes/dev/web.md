@@ -235,6 +235,28 @@ static site.
   (`century_of()`) is written beside the kind and
   ages the cover (`bookAge()`, `data-age`: all look
   old, those up to the 9th century the most)
+- What a cover says of the book's translations: a
+  mark in its foot for each language (`coverLangs()`
+  in `js/library.js`, `.cv-lang` in `style.css`): the
+  language in three letters (`lib.lang.<folder>` in
+  `UI`: ԱՇԽ, ԱՆԳ; HYE, ENG; АШХ, АНГ), a bar under
+  it as long as the share of the parts translated,
+  its color the state of the least reviewed part
+  (`data-st`: machine, review, reviewed; `other` for
+  a translation not ours, the Bible's). `library()`
+  gives each book `tr`: `{folder: {done, state}}`
+  (`count_translations()`); a new language needs its
+  `lib.lang.<folder>` in `UI` with the rest of the
+  list above (`data.md`). The marks are text over
+  the art, so the baked covers stay as they are;
+  small covers (rows, 64 px) have none, and the
+  list keeps its "translated" caption (in the grid
+  it is only for a screen reader). The star and the
+  i are rounded squares of one size on the cover's
+  left. A long kind name has a short one on the
+  cover, `SHORT` in `nxgir_authors.py` (Armenian:
+  the consonants as a scribe wrote them, `ՊՏՄԹՆ`;
+  our own reading), the full name in its tooltip
 - The Library opens quickly (measured on a
   phone): its page asks for `LIBRARY_DATA` with
   itself (`<link rel=preload>`, `preloads()` in

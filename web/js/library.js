@@ -559,7 +559,8 @@ function bookCover(b) {
   h("span", { class: "cv-art" },
     h("span", { class: "cv-face" },
     b.kindName ? h("span", { class: "cv-kind",
-      lang: LANG }, b.kindName, b.century
+      lang: LANG, title: b.kindShort ? b.kindName : null },
+    b.kindShort || b.kindName, b.century
       ? h("span", { class: "cv-cent" },
         t("lib.century", b.century, roman(b.century)))
       : null) : null,
@@ -604,6 +605,34 @@ function bookCover(b) {
     66 / (long * 0.93)));
   el.style.setProperty("--fs", fs.toFixed(1) + "cqw");
   el.dataset.id = b.id;
+  const langs = coverLangs(b);
+  if (langs) el.append(langs);
   watchCover(el);
   return el;
+}
+
+// the marks of a book's translations in the foot of
+// its cover, one for each language: its name in three
+// letters, a bar under it for how many of the parts
+// are translated (--p, 0 to 1) and its color for the
+// state of the least reviewed part (data-st; .cv-lang
+// in style.css). Its tooltip says all in words. null
+// for a book with no translation
+function coverLangs(b) {
+  const box = h("span", { class: "cv-langs" });
+  for (const folder of PAGED.slice(1)) {
+    const x = b.tr && b.tr[folder];
+    if (!x) continue;
+    const n = b.parts > 1 ? " " + x.done + "/" + b.parts
+      : "";
+    const mark = h("span", { class: "cv-lang",
+      "data-st": x.state || "other",
+      title: t("shelf." + folder) + n
+        + (x.state ? " · " + t("lib.st." + x.state) : "") },
+    t("lib.lang." + folder));
+    mark.style.setProperty("--p",
+      Math.min(1, x.done / b.parts).toFixed(2));
+    box.append(mark);
+  }
+  return box.firstChild ? box : null;
 }

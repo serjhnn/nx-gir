@@ -724,16 +724,31 @@ function kindNamesOf(data) {
   return names;
 }
 
+// the kinds' short names in LANG, by id, for a cover
+// where the name does not fit (SHORT in
+// nxgir_authors.py); a kind without one is not here
+function kindShortsOf(data) {
+  const shorts = {};
+  for (const k of data.kinds || []) {
+    if (k.short && k.short[LANG]) {
+      shorts[k.id] = k.short[LANG];
+    }
+  }
+  return shorts;
+}
+
 // the books of /api/library in its order, each
 // with what its cover names: the author and the
 // kind (bookCover())
 function libraryBooks(data, names) {
   names = names || kindNamesOf(data);
+  const shorts = kindShortsOf(data);
   const out = [];
   for (const a of data.authors) {
     for (const b of a.books) {
       b.author = a.name;
       b.kindName = names[b.kind] || "";
+      b.kindShort = shorts[b.kind] || "";
       out.push(b);
     }
   }

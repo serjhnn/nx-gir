@@ -355,6 +355,13 @@ const UI = {
     "tip.label": "Հուշում",
     // the Library
     "lib.done": "թարգմանված",
+    // a translation's mark on a cover: its language
+    // in three letters, and its state in the tooltip
+    "lib.lang.ashkharhabar": "ԱՇԽ",
+    "lib.lang.english": "ԱՆԳ",
+    "lib.st.machine": "մեքենայական",
+    "lib.st.review": "խմբագրման մեջ",
+    "lib.st.reviewed": "խմբագրված",
     "lib.bookpage": "Գրքի էջը →",
     "lib.none": "Գրքեր դեռ չկան։",
     "lib.part": (p) => "մաս " + p + " · ",
@@ -1341,6 +1348,13 @@ const UI = {
     "tip.label": "Tip",
     // the Library
     "lib.done": "translated",
+    // a translation's mark on a cover: its language
+    // in three letters, and its state in the tooltip
+    "lib.lang.ashkharhabar": "HYE",
+    "lib.lang.english": "ENG",
+    "lib.st.machine": "machine",
+    "lib.st.review": "in review",
+    "lib.st.reviewed": "reviewed",
     "lib.bookpage": "Book page →",
     "lib.none": "No books yet.",
     "lib.part": (p) => "part " + p + " · ",
@@ -2339,6 +2353,13 @@ const UI = {
     "tip.label": "Совет",
     // the Library
     "lib.done": "переведено",
+    // a translation's mark on a cover: its language
+    // in three letters, and its state in the tooltip
+    "lib.lang.ashkharhabar": "АШХ",
+    "lib.lang.english": "АНГ",
+    "lib.st.machine": "машинный",
+    "lib.st.review": "на редактуре",
+    "lib.st.reviewed": "отредактирован",
     "lib.bookpage": "Страница книги →",
     "lib.none": "Книг пока нет.",
     "lib.part": (p) => "часть " + p + " · ",

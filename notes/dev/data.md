@@ -20,7 +20,9 @@ them.
   `TOPS` in `nxgir_popular.py`, the regex in
   `reportText()`, `shelf.<folder>` in `UI`, and
   `PART_KIND` in `build-site.py`
-  (`test_paged_is_parallel`)
+  (`test_paged_is_parallel`), and `lib.lang.<folder>`
+  in `UI` (the mark on the Library's covers,
+  `notes/dev/web.md`)
 - `books/LIBRARY.tsv`: the Library page
   (`/library`, `/api/library`): author names and
   short book names for `books/grabar/` (content; a

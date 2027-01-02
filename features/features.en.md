@@ -18,6 +18,10 @@ The Library has one book that is not Armenian: the Syriac Chronicle of Edessa (6
 
 Our modern Armenian translations are under the CC BY-SA 4.0 license: copy, share and change them, naming Նախագիր (nxgir.am) and keeping the same license. They were first made by machine (Claude); above each one the reader shows whether it is still a draft, being reviewed or reviewed, and by whom. Anyone can help review them.
 
+## Translations on the covers
+
+A book's cover shows which translations it has: a mark for each language in its foot, HYE for modern Armenian and ENG for English. The bar under the letters shows how much of the book is translated, and its color the state of the least reviewed part: grey for machine, amber for in review, green for reviewed. On a computer, point at a mark to read it in words. A book with no mark is not translated yet.
+
 ## Word lookup
 
 Tap any word to see what it means, in English or in Armenian. The meanings come from Wiktionary; where it has nothing, a meaning written by AI is shown and marked as such.

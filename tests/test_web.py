@@ -6,6 +6,7 @@ import shutil
 import subprocess
 import threading
 
+import nxgir_translations as tr
 import nxgir_web as web
 import pytest
 from conftest import few, web_js
@@ -174,6 +175,11 @@ def test_paged_is_parallel():
     ui = (web.WEB_DIR / "i18n.js").read_text("utf-8")
     for top in web.PARALLEL:
         assert ui.count(f'"shelf.{top}":') == 3, top
+    # and its mark on a cover, and the states
+    for top in web.TRANSLATIONS:
+        assert ui.count(f'"lib.lang.{top}":') == 3, top
+    for state in tr.STATUSES:
+        assert ui.count(f'"lib.st.{state}":') == 3, state
 
 
 def test_credit(tmp_path):
@@ -1078,6 +1084,14 @@ def test_library(tmp_path):
             "done": 1,
             # its newest translated part's date
             "translated": "2026-12-06",
+            # the parts in each language, with the
+            # least reviewed one's state
+            "tr": {
+                "ashkharhabar": {
+                    "done": 1,
+                    "state": "machine",
+                }
+            },
             "kind": None,
             "century": None,
             "with": [],
@@ -1091,6 +1105,7 @@ def test_library(tmp_path):
             "parts": 1,
             "done": 0,
             "translated": "",
+            "tr": {},
             "kind": None,
             "century": None,
             "with": [],
@@ -1116,6 +1131,51 @@ def test_library(tmp_path):
     app = App(files, tmp_path / "s.json", library=names)
     with pytest.raises(ValueError):
         web.library(app)
+
+
+def test_library_translations_by_language(tmp_path):
+    """A book's "tr" counts its parts in each
+    translation folder, and its state is the least
+    reviewed part's; a translation not ours (the
+    Bible's) has no state."""
+    files = []
+    for name in (
+        "grabar/ann/1-b/01.txt",
+        "grabar/ann/1-b/02.txt",
+        "grabar/ann/1-b/03.txt",
+        "ashkharhabar/ann/1-b/01.txt",
+        "ashkharhabar/ann/1-b/02.txt",
+        "english/ann/1-b/01.txt",
+        "grabar/bible/nt/1-mt.txt",
+        "ashkharhabar/bible/nt/1-mt.txt",
+    ):
+        p = tmp_path / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text("Գիրք · 1/3\nտեքստ\n", "utf-8")
+        files.append((name, 10, p))
+    tsv = tmp_path / "TRANSLATIONS.tsv"
+    tsv.write_text(
+        "ashkharhabar/ann/1-b/01.txt\treview\tX"
+        "\t2026-11-01\n"
+        "ashkharhabar/ann/1-b/02.txt\tmachine\t"
+        "\t2026-11-02\n"
+        "english/ann/1-b/01.txt\treviewed\tX"
+        "\t2026-11-03\n",
+        encoding="utf-8",
+    )
+    app = App(files, tmp_path / "s.json", translations=tsv)
+    books = {
+        b["id"]: b
+        for a in web.library(app)["authors"]
+        for b in a["books"]
+    }
+    assert books["ann/1-b"]["tr"] == {
+        "ashkharhabar": {"done": 2, "state": "machine"},
+        "english": {"done": 1, "state": "reviewed"},
+    }
+    assert books["bible/nt"]["tr"] == {
+        "ashkharhabar": {"done": 1, "state": ""}
+    }
 
 
 def test_library_names_are_on_the_shelf():

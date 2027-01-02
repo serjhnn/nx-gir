@@ -331,6 +331,21 @@ GROUPS = (
     ),
 )
 
+# a kind's name on a book's cover, where its full name
+# does not fit: the Armenian one as a scribe wrote it
+# (the consonants, as վրդ for վարդապետ in
+# grabar/abbreviations.tsv; ած for աստուած), no sign.
+# Our own reading (`N` there), not found in a source.
+# Other languages, and every kind not here, use the
+# name
+SHORT = {
+    "history": {"hy": "ՊՏՄԹՆ"},
+    "science": {"hy": "ԳՏԹՆ"},
+    "philosophy": {"hy": "ՓԼՍՓԹՆ"},
+    "theology": {"hy": "ԱԾԲՆԹՆ"},
+    "bible": {"hy": "ԱԾՇՆՉ"},
+}
+
 
 def group_of(kind):
     """The id of the kind (GROUPS) of a book whose
