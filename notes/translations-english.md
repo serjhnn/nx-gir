@@ -103,6 +103,11 @@ Part 12 too (`12.txt`, 86 lines, Section 38, the
 winepresses, the smoke, the fire without end and the
 torment without rest; the check passes; `machine`).
 The whole Book of Questions is now in English.
+The Golden Pouch, part 1, too
+(`4-oskeporik/01.txt`, 1,411 lines, the title page,
+the preface, and chapters 1-14 on God and the
+Trinity; the check passes; `machine`; choices in
+`notes/4-oskeporik.md`).
 
 Choices made in part 1: Bible quotations translated
 from the Armenian as they stand; a slip in the Grabar
